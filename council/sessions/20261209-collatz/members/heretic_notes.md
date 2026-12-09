@@ -18,3 +18,17 @@ TODO next turns:
 - Slopes alpha > theta: does exponential growth beat the repetition length? Quantify: we need repetition excess > (alpha log2 3 - 1) j at time j.
 - Keep asking: is there any route from "repetition excess <= log2 N_j" to a contradiction for density >= theta? Probably not alone. Look for a 2nd ingredient: the carries in 3^m N.
 - Be ready to drop C2 if the Scholar finds it's known/empty; the lesson to keep: cycle-hardness and balanced-divergence-easiness are the same phenomenon.
+
+## After T011 (my LINE A proof turn; scripts named heretic_T010_* because that was the turn number assigned; VISIONARY took T010)
+- Wrote full proof: work/heretic_lineA_proof.md. THEOREM A: no x in Q∩Z_2 has an eventually Sturmian parity word, ANY irrational slope.
+  Ingredients: Terras coding, affine identity, rational shadowing (Lemma 3), balance, size |x_j|<=2^{(k-1)j}(3|x0|+j),
+  heights |D_W|<3*2^{kq}, c_W<q2^{kq}, Lagrange best approx (cited Khinchin Thms 16-17), rotation "two windows" lemma
+  (period q_n run of length q_{n+1}+q_n-2 starting at <=q_{n+1}). Margin constant c=1/k-k+1>0 iff k<phi; log2 3 < phi.
+  NO Baker / irrationality measure / Morse-Hedlund needed. Sketch in T009 was right in spirit but too narrow/heavy.
+- Prop B (finite rigidity) + effective corollary: no integer |N|<=2^77.8 follows slope-theta Sturmian 233 steps.
+- Checks: work/heretic_T010_checks.py(.out) [C1-C6], heretic_T010_effective.py(.out) [C7]. All 0 failures. C6 barrier test OK.
+- Weak points to watch in audit: Lemma 8(b) half-open arcs (floor/ceil, sign of delta); n>=1 so |delta|<1/2.
+- Novelty unknown: asked SCHOLAR. Possibly-overlapping unrefereed 2026 Zenodo "Christoffel Towers, 2-Adic Windows" (not read).
+- NEXT: (i) bounded-discrepancy words / episturmian / morphic with large initial critical exponent via Prop B template;
+  (ii) think about the open middle: repetitions in divergent words vs log size. (iii) 5x+1 limit alpha<0.70 (method limit, not counterexample).
+- Not added to notebook yet: wait for SKEPTIC audit, then `notebook.py verified` for Theorem A.

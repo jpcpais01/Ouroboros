@@ -1,0 +1,8 @@
+m= 4 2^m=     16  #(k,T^m c)=     12  N(m,inf)>=      12 (32 sample y)
+m= 6 2^m=     64  #(k,T^m c)=     38  N(m,inf)>=      38 (32 sample y)
+m= 8 2^m=    256  #(k,T^m c)=    127  N(m,inf)>=     128 (32 sample y)
+m=10 2^m=   1024  #(k,T^m c)=    438  N(m,inf)>=     470 (32 sample y)
+m=12 2^m=   4096  #(k,T^m c)=   1535  N(m,inf)>=    1814 (32 sample y)
+m=14 2^m=  16384  #(k,T^m c)=   5425  N(m,inf)>=    7119 (32 sample y)
+m=16 2^m=  65536  #(k,T^m c)=  19275  N(m,inf)>=   28076 (32 sample y)
+m=18 2^m= 262144  #(k,T^m c)=  68835  N(m,inf)>=  111084 (32 sample y)

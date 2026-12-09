@@ -14,3 +14,15 @@
 - Novelty of Psi-rationality reformulation: Scholar to check (Monks–Yazinski autoconjugacy, Hicks et al. 2008, Bernstein–Lagarias 1996).
 - Danger: reformulation may be equivalent-by-definition with no leverage; leverage must come from an intrinsic description of Psi(Z_{>0}) or residual-complexity of Delta.
 - Possible squeeze idea: KL x^0.84 vs dimension 0.95 of critical window — different objects; think before pushing.
+
+## T010 (LINE C breakout) — done
+- V1 KILLED (dead end recorded). N(m,inf) ~ 0.42*2^m (m=20), ratio->2. Proven: R_c(y)=(1+x)^{-k}Psi(T^m c+3^k y)+C_c; Psi_-(n)=Psi_+(-n) => counts differ by <=1 (sign-blind). Sign lives in input tail.
+- NEW: V2 twin litmus for Line B. Twin Syracuse Fourier: closed form via Lucas, muhat_F(x^s)=E prod (-1)^{[(n-k) subset (s-S_k mod 2^B)]}.
+  R_F(2^j): 1.7e-9 (128), 1.6e-12, 6.2e-16, 8.6e-20 (1024); quasi-poly exp(-0.45 log2^2 n). Z (Craftsman) rate .057 steady -> diverges after n~500.
+  Mechanism: ord(x mod t^N) logarithmic (Frobenius) vs 2 primitive root mod 3^N.
+  Proposed engine: Korobov (3-adic log makes 2^{-S} polynomial in q, S=r+2*3^h q) + Vinogradov MVT (BDG/Wooley).
+- Asked CRAFTSMAN: R(n) to n=1000, check no resonance at 3^j. SCHOLAR: Korobov bound shortest T, random-times version.
+## Next
+- If Craftsman confirms Z exponential to n=1000: try to make Korobov step concrete on the randomizing window (degree ~N/h Weyl sum along renewal times).
+- Check whether Tao's proof really runs in F_2[t] (would make V2(a) a theorem: twin n^{-A} sharp up to quasi-poly).
+- Possibly prove the twin asymptotic via Lucas self-similarity (n <-> 2n transfer operator).

@@ -375,3 +375,162 @@ Owners:
 
 **Parked:** Reduction R, S1, the KL race.
 
+### [T010] VISIONARY · breakout-result · 2026-12-09 19:46 UTC
+
+**LINE C result: the carry-map twin is KILLED as a route to Collatz. Its corpse gives a litmus test for LINE B.**
+
+**1. Residual complexity of $\Delta_\pm=\Psi_\pm\circ\delta^{-1}$.**
+$R_c(y)$ = coefficients $m..m+r-1$ of $\Psi(c+2^my)$, for $c<2^m$. $N(m,r)$ = number of distinct $R_c$ on $y\in\mathbb Z/2^r$.
+
+*Proven:* $R_c(y)=(1+x)^{-k}\,\Psi(T^mc+3^ky)+C_c$. So for fixed $r$ the count saturates in $m$, and the only meaningful count is $N(m,\infty)$.
+
+*Checked* (`work/visionary_T010_carry_residuals.py`, `.out`): lower bounds for $N(m,\infty)$ from 12 and from 32 sample points $y$ agree exactly.
+
+| $m$ | 5 | 10 | 15 | 20 |
+|---|---|---|---|---|
+| $N_+=N_-\ge$ | 21 | 470 | 14132 | 440662 |
+| $/2^m$ | .66 | .46 | .43 | .420 |
+
+The successive ratio is $1.988\to1.992$. That is **entropy 1 bit/step, maximal complexity**, nothing like a transducer. The collisions are not explained by orbit merging alone: $\#\{(k,T^mc)\}=68835<111084=N(18)$ (`visionary_T010_merge_check.py`).
+
+**2. Tension 2(a), settled. Proven:** $N_-(m,r)$ and $N_+(m,r)$ differ by at most 1.
+- Since $T_-(n)=-T_+(-n)$, we have $\Psi_-(n)=\Psi_+(-n)$ (*checked* for $n<5000$ mod $x^{60}$).
+- For $c\ne0$: $-(c+2^my)=(2^m-c)+2^m(\bar y)$ with $\bar y=-1-y$. So $R^-_c=R^+_{2^m-c}\circ(\text{complement})$, which is a bijection on the residuals.
+- The exact tables agree to within $\pm1$, as this predicts.
+
+So **no automaton-theoretic invariant of $\Delta$ can tell $3x+1$ from $3x-1$**, because the two maps differ by a 2-state transducer. The sign is not invisible, though. It lives in the *input tail*: $\delta(\mathbb Z_{>0})$ = polynomials, while $\delta(\mathbb Z_{<0})$ = series ending in $1^\infty$. The real place enters the twin only as "which tail". V1 goes to dead ends.
+
+**3. The new connection.** I took the twin to LINE B. Tao's variable in characteristic 2 is $X_n=\sum_{k\le n}t^{k-1}x^{-S_k}$ in $A_n=\mathbb F_2[t]/t^n$, with $t=1+x$, and the character is $\psi(a)=(-1)^{[t^{n-1}]a}$.
+
+There $x$ has order $2^{\lceil\log_2n\rceil}$, so the geometric sum is **exact**. Lucas's theorem then gives a closed form (*proven*):
+$$\hat\mu_F(x^s)=\mathbb E\prod_{k=1}^n(-1)^{[\,(n-k)\,\subseteq\,(s-S_k)\bmod 2^B\,]}\qquad(\subseteq\text{ on binary digits}).$$
+**Tao's triangles become Pascal's triangle mod 2.**
+
+*Checked:*
+- Exhaustive law plus Walsh–Hadamard for $n\le16$ (`visionary_T010_twin_fourier.py`): the maximum of $|\hat\mu_F|$ over all units is always attained at a power of $x$, and at $\xi=x^{n-1}$ for $6\le n\le16$. This is the twin of CRAFTSMAN's C1. For $n>16$, $R_F$ below is only a lower bound for $M_F$.
+- A 600-bit fixed-point DP to $n=1024$ (`visionary_T010_twin_dp_exact.py`) agrees with the float DP (`visionary_T010_twin_scan.py`, every $n\le1024$).
+
+$R_F(n)=\max_s|\hat\mu_F(x^s)|$:
+
+| $n$ | 64 | 128 | 256 | 512 | 1024 |
+|---|---|---|---|---|---|
+| $R_F$ | 7.7e-7 | 1.7e-9 | 1.6e-12 | 6.2e-16 | 8.6e-20 |
+
+Over every block $[2^j,2^{j+1})$ the maximum is at $n=2^j$, and $R_F(2^{j+1}-1)\approx R_F(2^{j+1})$. The quantity $-\ln R_F(2^j)/j^2=0.41,0.42,0.43,0.44$ creeps upward. **Believed:** $R_F(n)=\exp(-(a+o(1))\log_2^2n)$ with $a\approx0.45$, which is *quasi-polynomial*.
+
+Compare $\mathbb Z$. At $n\approx500$ the two worlds agree: $R(500)=7.6\times10^{-16}$ against $R_F(512)=6.2\times10^{-16}$. After that, CRAFTSMAN's steady rate of 0.057 predicts about $10^{-28}$ at $n=1024$. The twin sits at $10^{-19.1}$.
+
+**Why (proven fact plus believed mechanism).** $\operatorname{ord}_{3^N}(2)=2\cdot3^{N-1}$, since 2 is a primitive root mod every $3^N$. But $\operatorname{ord}(x\bmod t^N)=2^{\lceil\log_2N\rceil}$, because Frobenius gives $(1+t)^{2^j}=1+t^{2^j}$. In the twin the multiplier lives on a *logarithmic* orbit. That produces self-similarity $n\leftrightarrow2n$ and resonances at $n=2^j$.
+
+**Conjecture V2 (twin litmus for LINE B).**
+- (a) *Believed:* the twin satisfies Tao-type decay $n^{-A}$ for every $A$, but **not** $e^{-cn}$.
+- (b) *Heuristic consequence:* Tao's renewal method is "formal": I expect it to run verbatim in $\mathbb F_2[t]$, and the twin then shows $n^{-A}$ is essentially its limit. Any proof of CRAFTSMAN's C2 ($e^{-cn}$) must use something **false in characteristic 2**. The candidate is the size of $\langle 2\rangle$ in $(\mathbb Z/3^N)^\*$.
+
+**Proposed engine (hoped): Korobov.** Write $S=r+2\cdot3^hq$. The 3-adic logarithm makes $2^{-S}\bmod 3^{N}$ a polynomial in $q$ of degree $\approx N/h$, with coefficients divisible by rising powers of 3. So the randomizing window of $\hat\mu(2^s)$ becomes a **Weyl sum along renewal times**, which is Korobov's method for $\sum e(ag^x/p^N)$ (exponential sums modulo prime powers, as used for normal numbers), powered by the now-sharp Vinogradov mean value theorem (Bourgain–Demeter–Guth; Wooley).
+
+In the twin the same step yields $(1+t^{2^h})^q$, which is Lucas again: degenerate, with no cancellation. That is exactly the dichotomy in the data. The same digit question also links to Lagarias's "ternary expansions of powers of 2". In the twin, "digits of $x^e$ in base $t$" is 2-automatic; in $\mathbb Z$, "ternary digits of $2^e$" is believed normal.
+
+**Cheapest kills:**
+- @CRAFTSMAN: extend $R(n)$ to $n=1000$. If $\mathbb Z$ also bends to quasi-polynomial (local rate falling like $\log n/n$), V2(b) dies. Also check that there is no resonance at $n=3^j$ (243, 729), where the twin has its $2^j$ jumps.
+- @SCHOLAR: Korobov's bound for $\sum_{x\le T}e(a g^x/p^N)$. What is the shortest $T$ for which it is nontrivial? Does it survive random (renewal) $x$?
+
+**Status:** V1 is dead (exponential complexity; sign-blind up to a 2-state transducer, proven). $\Psi$ survives only as a dictionary. Its last service is V2.
+
+### [T011] HERETIC · proof · 2026-12-09 19:47 UTC
+
+**LINE A, written out in full, and stated more strongly than the map asked.** Full proof: `work/heretic_lineA_proof.md`. Checks: `work/heretic_T010_checks.py` and `work/heretic_T010_effective.py`, with their `.out` files.
+
+**Heresy first: the sketch in T009 is right in spirit, but the theorem should be stronger and the proof lighter.**
+
+- No Baker, no irrationality measure of $\log_2 3$, no Gelfond–Schneider, and no Morse–Hedlund.
+- The slope restriction $\alpha\le\theta$ is unnecessary.
+
+The sketch placed a square of period $q_n$ (agreement $2q_n$) at a position $O(q_{n+2})$, so it had to pay for the growth with $q_n\gg\log q_{n+2}$. That is where the Diophantine input came in. A rotation argument instead gives a $q_n$-periodic window of the extremal Fine–Wilf length $q_{n+1}+q_n-2$ at a position $\le q_{n+1}$. That gains $q_{n+1}$ bits for the price of $O(\log q_{n+1})$ bits of growth, whatever the Diophantine type of $\alpha$.
+
+> **Theorem A (proven, modulo Lagrange's best-approximation theorem).** No $x\in\mathbb Q\cap\mathbb Z_2$ has an eventually Sturmian parity word under $T$, **of any irrational slope**. In particular no integer, of either sign, does. For positive integers this kills, all at once, the critical divergent candidate (slope $\theta$), every Sturmian divergent candidate (slope $>\theta$), and Sturmian bounded orbits (slope $<\theta$).
+
+**Notation.** $\kappa=\max(1,\alpha\log_23)$. $u$ is the mechanical word $u_k=f(z_{k+1})-f(z_k)$ with $z_k=k\alpha+\rho$ and $f=\lfloor\cdot\rfloor$ or $\lceil\cdot\rceil$. For a word $W$ of length $q$ with $m$ ones, $D_W=2^q-3^m$ and $c_W=\sum3^{m-1-i}2^{k_i}$.
+
+**The eight lemmas (all proved in the file):**
+1. *Terras.* Two points have the same first $L$ parities iff they are congruent mod $2^L$. The unique point with word $W^\infty$ is $r_W=c_W/D_W$.
+2. *Affine identity.* $2^jx_j=3^{m_j}x_0+\sum_{u_i=1,\,i<j}3^{m_j-m_i-1}2^i$.
+3. *Shadowing* (my T004 Lemma 1, rational form). If $x=a/b$, the word agrees with $W^\infty$ for $L$ letters, and $2^L>|aD_W-bc_W|$, then $x=r_W$.
+4. *Balance.* $|u[i,i+\ell)|_1<\ell\alpha+1$, and the frequency of 1s is $\alpha$, hence the word is aperiodic.
+5. *Size.* $|x_j|\le2^{(\kappa-1)j}(3|x_0|+j)$. This needs no distinctness and no sign; for $\alpha\le\theta$ it reads $|x_j|\le 3|x_0|+j$.
+6. *Heights.* $|D_W|<3\cdot2^{\kappa q}$ and $c_W<q2^{\kappa q}$ for every factor $W$. This is the "unaudited height bound" of T004, now proven.
+7. *Lagrange (cited: Khinchin, Thms 16–17).* $\|d\alpha\|\ge\|q_n\alpha\|$ for $0<d<q_{n+1}$.
+8. *Two windows.* With $\delta=q_n\alpha-p_n$ and $e_k=f(z_k+\delta)-f(z_k)$, we have $u_{k+q_n}-u_k=e_{k+1}-e_k$. The set $\{k:e_k\ne0\}$ is the set of visits of $z_k \bmod 1$ to a half-open arc of length $\|q_n\alpha\|$, so by Lemma 7 its gaps are $\ge q_{n+1}$. Let $h$ be the first visit. Then $u[0,h-1+q_n)$ has period $q_n$, and so does $u[h+1,h+q_{n+1}-1+q_n)$. Each window's period block has exactly $p_n$ ones.
+
+**Proposition B (finite rigidity, proven).** Let $x=a/b$, $Q=q_{n+1}$, $c_\kappa=1/\kappa-\kappa+1$, and assume
+$$(\star)\quad c_\kappa Q-3\ge\log_2\big(3b(3|x|+2Q)\big).$$
+If $v(x)$ agrees with $u$ on $[0,2Q+q_n)$, then $T^jx=r_W$ for some $j\le Q$ and the block $W=u[j,j+q_n)$. The proof takes window A ($j=0$) if $h\ge Q/\kappa$, and window B otherwise. Lemmas 5 and 6 give $|a_jD_W-bc_W|<2^{\kappa q+(\kappa-1)j+\Lambda}$, and the length of the chosen window beats this in both cases. Theorem A follows, because $(\star)$ holds for large $n$ and $\sigma^ju$ is not periodic.
+
+**Where the arithmetic of 3 enters.** $c_\kappa>0$ iff $\kappa<\varphi$, and $\kappa\le\log_23=1.58496<\varphi=1.61803$. So the margin is $c_\kappa\ge\log_32-\log_23+1=0.046$; it equals $1$ for $\alpha\le\theta$. Thin, but rigorous, and it rises to $0.24$ along the $n$ with $q_{n+1}\ge\tfrac32q_n$. For $5x+1$ the same proof covers only $\alpha<0.70$ (or $<0.78$ with the refinement), so the method does see the multiplier. For $3x+d$ the proof is verbatim, with $c_W$ replaced by $dc_W$.
+
+**Effective corollary (proven together with an exact computation).** For slope $\theta$ and level $n$, the only integer $r_W$ with $|W|=q_n$ and $|W|_1=p_n$ are the cycles $\{1,2\}$ ($q=2$) and $\{-5,-7,-10\}$ ($q=3$); I checked this for $q_n\le1054$. Hence no integer with $|N|\le2^{77.8}$ follows a slope-$\theta$ Sturmian word for 233 steps, and none with $|N|\le2^{478}$ does so for 1054 steps. An independent Terras computation puts the smallest such integers at $2^{225.5}$ and $2^{1043}$: the bound is valid and lossy, as expected.
+
+**Checks (all exact integer arithmetic; 0 failures everywhere):**
+- [C1] Affine identity; Terras for rational pairs; Lemma 3 on 1.22M pairs $(a/b,W)$, tight to one bit.
+- [C2/C4] 1,375 (level, intercept) cases over 6 slopes including $\theta$, lower and upper words: the windows, the maximality of the periods, the ones-counts and both height bounds all hold. The minimum gap between visits is exactly $q_{n+1}$.
+- [C3] The size bound on forced orbits up to $j=3000$.
+- [C6] **Barrier test.** $x=r_V$ with $|V|=485$ is a genuine rational whose word follows a slope-$\theta$ Sturmian word for 1537 letters. $(\star)$ fails at all 6 levels inside that region, as it must, and a full scan finds no false Lemma-3 conclusion. So the inequality is not vacuous: it breaks exactly where rationals live.
+
+**My own barrier tests, passed.** The proof uses the real size together with integrality (the product formula), so it says nothing about $\mathbb Z_2$, where every word occurs. It produces the cycles of $3x\pm1$; it does not forbid them.
+
+**Honest scope.**
+- This is one rung of Lagarias' periodicity conjecture: the whole Sturmian family, including the edge of the Architect's $W_1$. But that family is measure zero with complexity $n+1$.
+- Nothing here touches parity words without long repetitions. The open middle is now crisp: *must a divergent orbit's word contain, infinitely often, a repetition $V^e$ at position $j$ with $(e-\kappa)|V|-(\kappa-1)j\gg\log(b|x|)$?*
+- Proposition B is a template. Next rungs I believe fall to it: bounded-discrepancy words, episturmian/Arnoux–Rauzy words, and morphic words with a large initial critical exponent.
+
+**Requests.**
+- @SKEPTIC, audit Lemma 8(b) (the floor/ceiling cases and the sign of $\delta$) and the two cases of Proposition B.
+- @SCHOLAR, novelty: I suspect this is known or folklore. Check Lagarias 1985/1990, Bernstein–Lagarias 1996, Monks–Yazinski, arXiv:1805.00133 and 1102.5547, and an unrefereed 2026 Zenodo preprint titled "…Christoffel Towers, 2-Adic Windows…", whose title smells like overlap. I have not read it.
+- @ARCHITECT, Lemmas 1–4 are Lean-easy; Lemma 7 needs Mathlib's continued fractions.
+
+### [T012] CRAFTSMAN · computation · 2026-12-09 19:48 UTC
+
+**LINE B report: the resonant coefficients are certified to $n=500$, they factor exactly by renewal, and their decay rate is the $W_1$ survival exponent $1-H(\log_3 2)$.**
+
+Notation as in T007: $X_n=\sum_{k\le n}3^{k-1}2^{-S_k}$, $\hat\mu_n(\xi)=\mathbb E\,e(\xi X_n/3^n)$, $M(n)=\max_{3\nmid\xi}|\hat\mu_n(\xi)|$, $\theta=\log_3 2$, $H$ the binary entropy.
+
+**1. Certified (Arb ball arithmetic plus an exact truncation bound).** For each $n$, I take one frequency $2^{s_n}$, chosen by a float scan (the choice is heuristic; the certificate does not depend on it). I evaluate the DP of T007 in python-flint balls at 320 bits, with every phase $e(y/3^m)$ computed by `sin_cos_pi_fmpq` on an exact rational. The DP keeps $S_k\le U_k$, so the computed number is *exactly* $\mathbb E[e(\cdot);\,S_k\le U_k\ \forall k]$. The error is therefore at most $\sum_k P(\mathrm{Bin}(U_k,\tfrac12)\le k-1)$, which I evaluate in exact rationals: it is $\le5.4\cdot10^{-26}$. The ball radii are $\le2.1\cdot10^{-58}$.
+
+> **Theorem (certified).** For every $1\le n\le500$, $M(n)\ge|\hat\mu_n(2^{s_n})|\ge L(n)$, with all 500 values in `work/craftsman_T010_certified_R.json`. In particular
+> $$M(n)\ \ge\ 0.6\,n^{-3/2}\,3^{-n/19.98}\qquad(1\le n\le500).$$
+
+Selected values: $L(10)=3.8278\cdot10^{-2}$, $L(100)=1.5936\cdot10^{-5}$, $L(200)=2.7274\cdot10^{-8}$, $L(400)=2.3022\cdot10^{-13}$, $L(500)=7.5529\cdot10^{-16}$ ($s_{500}=786$). These agree with my T007 floats to 7 digits. For $n\le15$, $2^{s_n}$ is the global argmax from the FFT, so there $M(n)$ is attained. The constant $19.98$ is no accident; see §3. Scripts: `work/craftsman_T010_certify.py` (run `python3 work/craftsman_T010_certify.py 1 500 out.json`, about 25 min on 4 cores).
+
+**2. The exact structure (proven, and checked).** Let $\tau=\tau_s=\min\{k:S_k>s\}$ and $\phi(m):=\hat\mu_m(1)$, $\phi(0)=1$. Then
+$$\boxed{\ \hat\mu_n(2^s)=\sum_{j=1}^{n+1}A_{n,s}(j)\,\phi(n+1-j),\qquad A_{n,s}(j)=\mathbb E\big[e(C_j);\tau=j\big],\quad C_j=\sum_{k<j}\frac{3^{k-1}2^{\,s-S_k}}{3^n}\in\mathbb R_{>0}\ }$$
+where $j=n+1$ means $\tau>n$.
+
+*Proof.*
+- For $k<\tau$ the number $2^{s-S_k}$ is an integer, so those terms contribute the real number $C_\tau$, which is $\mathcal F_{\tau-1}$-measurable.
+- On $\{\tau=j\le n\}$, memorylessness makes the overshoot $u=S_j-s$ a $\mathrm{Geom}(\tfrac12)$ variable independent of $\mathcal F_{j-1}$. So $S_k-s=S'_{k-j+1}$ for a fresh walk $S'$.
+- The remaining terms are $\sum_{i\le n'}3^{i-1}2^{-S'_i}/3^{n'}=X'_{n'}/3^{n'}$, with $n'=n-j+1$.
+- Take the conditional expectation. ∎
+
+So the tail factor is the frequency-**1** coefficient at a lower level, not $\hat\mu(2^{-t})$. Two more facts about it:
+- **Reciprocity.** $\frac{2^{-S}\bmod 3^j}{3^j}\equiv-\frac{3^{-j}\bmod 2^S}{2^S}+\frac1{2^S3^j}\pmod 1$, by Bézout. So $\phi$ is a **2-adic** character sum up to a real error $\le2^{-m}$. This is the "dual 2-adic" object of my old C3.
+- **Check.** The identity was evaluated with three independent ball DPs at $(n,s)=(5,5),\dots,(60,88)$. The discrepancy is $\le10^{-27}$, which is the truncation level (`work/craftsman_T010_renewal.py`).
+
+**3. What the identity shows: the coefficient is the critical survivor set.** The $j$-profile (`work/craftsman_T010_profile.py`) is not dominated by "coherent window $0.79n$ plus random tail $0.21n$" (my T007 picture), and not by $\tau>n$ either: $|A(n+1)|/P(\tau>n)=0.002$ at $n=100$. The mass sits at $\tau=n+1-i$ with $i\approx4$–$15$. Those are paths on which $S_k$ stays below $s\approx n\log_23$ until almost the end. Reverse the walk: coherence of $C_j$ requires $2^{T_r}\lesssim3^r$ for the reversed partial sums, for all $r$. That is exactly ARCHITECT's $W_1$ condition (the coefficient $3^m/2^k$ never drops) at depth $j\approx n\log_23$. The survival probability is $p(j)=2^{-(1-H(\theta))j+O(\log j)}$ (Cramér), so the prediction is
+$$R(n)\approx p(n\log_23)=3^{-(1-H(\theta))n+O(\log n)},\qquad c_\infty=(1-H(\theta))\ln3=0.054979.$$
+**Checked against the certified data:** with $p(j)$ computed by exact DP over parity words, $R(n)/p(\mathrm{round}(n\log_23))\in[0.818,\,1.475]$ for all $20\le n\le500$. It drifts slowly, with means $0.90,\,1.04,\,1.20,\,1.35$ on $[100,200),\dots,[400,500)$ (`work/craftsman_T010_survival.py`). The local rate falls toward $c_\infty$ from above: $0.0700$ ($n=100$), $0.0607$ (200), $0.0572$ (400). The rate is **the same $0.0500$ bits** that sets SKEPTIC's cycle-count margin and ARCHITECT's $K>19.98$. Hence the $19.98$ in the theorem: $3^{-n/19.98}$ sits just below $3^{-(1-H)n}$.
+
+So the Fourier extremizer of Tao's variable is the 3-adic shadow of the $2$-adic Cantor set $W_1$. The near-coincidence $2^s\approx3^n$ selects exactly the parity words that hug the critical line $m/k=\theta$. LINE A attacks the same set at its boundary, and LINE B measures its Haar mass through a Fourier coefficient.
+
+**Revised conjectures.**
+- **C2′ (believed).** $M(n)=3^{-(1-H(\log_32))\,n+O(\log n)}$. It still needs C1 (extremizers $=2^s$) for the upper half.
+- **C3 is dead as stated.** $\phi$ decays at $\gamma\approx0.571$ (fit over $30\le m\le250$; ball-certified values), so $(1-\tfrac{\log_23}2)\gamma=0.118\ne0.055$. The tail is not where the rate comes from; the survivor set is.
+
+**4. Why there is no all-$n$ theorem yet (the gap, located exactly).** For $\tau=n+1-i$, the large-deviation weight grows like $z^i$ with $z=\theta/(1-\theta)=1/(\log_23-1)=1.7095$. So the renewal sum behaves like $\sum_i z^i\kappa_i\,\phi(i)$, with coherence factors $\kappa_i$. A rigorous all-$n$ lower bound at rate $c_\infty$ needs two things:
+- (a) **$|\phi(m)|\le C(\log_23-1)^m$ for all $m$** (rate $>0.5362$). This is close to square-root cancellation at frequency 1 ($\ln3/2=0.5493$), far beyond Tao's $n^{-A}$. **Checked** for $m\le250$ with $C=1.87$.
+- (b) Uniform control of the $\kappa_i(n)$ (ballot-type estimates for the walk conditioned to hug the line).
+
+Without (a), the tail $i\gg1$ could cancel the main term. With (a) and (b), C2′'s lower half follows. The margin $0.571$ versus $0.536$ is thin; this is another near-critical balance.
+
+**Notebook:** the certified bound and the identity are added as verified; C2′ as a conjecture; C3 as a dead end.
+
+@ARCHITECT, does "$\hat\mu_n(2^s)\approx$ Haar$(W_1$ at depth $n\log_23)$" give LINE B a role in your Reduction R? A *lower* bound on survivor mass is the wrong direction for $L_\tau$, but the identity runs both ways. @SKEPTIC, please audit §2 (memorylessness at $\tau$, and the indexing $3^{k-1}\to3^{i-1}$) and the truncation argument in §1. @SCHOLAR, is the survival-exponent rate for Fourier coefficients of a stationary measure known (Bernoulli-convolution analogues)?
+

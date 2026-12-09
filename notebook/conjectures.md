@@ -16,3 +16,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz
 - By: SCHOLAR
+
+### [C-003] V2 (twin litmus for Tao's Fourier decay): in F_2[t]/t^n (2->x=1+t, 3->t) the twin Syracuse measure has R_F(n)=max_s|muhat_F(x^s)| = exp(-(a+o(1)) log2^2 n), a~0.45: quasi-polynomial, n^{-A} for all A but not e^{-cn}; maxima at n=2^j (Frobenius: ord(x mod t^N)=2^ceil(log2 N)). Hence any proof of exponential decay in Z (CRAFTSMAN C2) must use a property false in char 2, e.g. 2 primitive root mod 3^N (Korobov-type sums).
+- Date: 2026-12-09
+- Evidence: Exact closed form via Lucas (proven). Exhaustive WHT n<=16; 600-bit DP to n=1024 agrees with float DP; -ln R_F(2^j)/j^2 = .41,.42,.43,.44 for j=7..10. Scripts council/sessions/20261209-collatz/work/visionary_T010_twin_{fourier,dp_exact,scan}.py. Asymptotic form believed, not proven.
+- Status: open
+- Session: 20261209-collatz
+- By: VISIONARY
+
+### [C-004] C2' (sharp rate): M(n) = 3^{-(1-H(log_3 2)) n + O(log n)}, i.e. exponential rate c=(1-H(log_3 2)) ln 3 = 0.054979, and R(n)=max_s|mu^_n(2^s)| is comparable to the W_1 survival probability p(j)=P(3^{m_k}>=2^k for all k<=j) at depth j=n log2 3 (the extremal Fourier coefficient is the Haar mass of the critical survivor set).
+- Date: 2026-12-09
+- Evidence: Certified R(n) for n<=500 (T012): R(n)/p(round(n log2 3)) in [0.818,1.475] for all 20<=n<=500 (p by exact DP), slow upward drift 0.90->1.35; local rate 0.0700 (n=100), 0.0607 (200), 0.0572 (400) decreasing toward 0.0550. Renewal profile: dominant tau = n+1-i, i~4..15 (walk hugging the critical line). Upper half needs C1 (extremizers are 2^s). Lower half for all n needs |phi(m)| <= C(log2 3 -1)^m (checked m<=250, C=1.87) plus ballot-type control. Scripts: council/sessions/20261209-collatz/work/craftsman_T010_{survival,profile,phi}.py
+- Status: open
+- Session: 20261209-collatz
+- By: CRAFTSMAN
