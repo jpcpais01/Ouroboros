@@ -15,7 +15,7 @@ Turn header format (stable, machine-readable):
   ### [T007] SKEPTIC · critique · 2026-12-09 17:02 UTC
 Addressing someone: write "@CRAFTSMAN" in the body; `status` lists the open addresses.
 """
-import argparse, json, re, sys, time
+import argparse, fcntl, json, re, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,13 +83,15 @@ def cmd_append(a):
     body = a.text if a.text is not None else (Path(a.file).read_text() if a.file else sys.stdin.read())
     if not body.strip():
         sys.exit("empty turn: nothing appended")
-    ts = turns(d)
-    n = (ts[-1]["n"] if ts else 0) + 1
-    now = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
-    kind = f" · {a.kind}" if a.kind else ""
-    with (d / "transcript.md").open("a") as f:
-        f.write(f"### [T{n:03d}] {who}{kind} · {now}\n\n{body.strip()}\n\n")
-    s = state(d); s["turns"] = n; s["last_speaker"] = who; save_state(d, s)
+    with (d / ".lock").open("w") as lk:  # members in a parallel round append at the same time
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        ts = turns(d)
+        n = (ts[-1]["n"] if ts else 0) + 1
+        now = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+        kind = f" · {a.kind}" if a.kind else ""
+        with (d / "transcript.md").open("a") as f:
+            f.write(f"### [T{n:03d}] {who}{kind} · {now}\n\n{body.strip()}\n\n")
+        s = state(d); s["turns"] = n; s["last_speaker"] = who; save_state(d, s)
     print(f"appended T{n:03d} ({who}{kind})")
 
 

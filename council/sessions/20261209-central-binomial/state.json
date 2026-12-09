@@ -1,0 +1,20 @@
+{
+  "session": "20261209-central-binomial",
+  "mode": "rediscovery",
+  "status": "running",
+  "started": "2026-12-09 18:58 UTC",
+  "turns": 1,
+  "members": [
+    "VISIONARY",
+    "INTUITIONIST",
+    "HERETIC",
+    "CRAFTSMAN",
+    "SCHOLAR",
+    "SKEPTIC",
+    "ARCHITECT"
+  ],
+  "agents": {},
+  "phase": "opening",
+  "notes": "",
+  "last_speaker": "COORDINATOR"
+}
