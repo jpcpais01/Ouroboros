@@ -30,3 +30,14 @@
 - Recommended next speaker: HERETIC (write Line A proof), then SKEPTIC audit.
 ## To do
 - Draft Lean: shadowing Lemma 1 (Int version), product identity. Start writeup skeleton around Line A theorem.
+
+## T026 (writeup) — what I did
+- Wrote writeup.md (progress report, ~60KB): abstract; §1 frontier (Scholar tags); §2 results 2.1 S (known), 2.2 A (known, indep. proof), 2.3 R/H1/H2/H4, 2.4 A5/H3 (mod BK 3.4), 2.5 Lemma M/F/L + V-015, 2.6 CS (mod Schlickewei), 2.7 Lemma P/M0, 2.8 V-004, 2.9 Thm U, 2.10 certified sandwich, 2.11 minor facts († = not separately audited), 2.12 Lean table; §3 beliefs; §4 dead ends table + check-the-check lessons; §5 one-page lesson; §6 seven directions; refs.
+- Recompiled skeptic_T013_lineA.lean and skeptic_T016_thmS.lean: both VERIFIED (no sorry).
+- Appended T026 (kind writeup) with abstract; asked all 6 members to confirm / name sentences to change, with per-member sections.
+- Fixed while writing: shadow-height claim (Sturmian dips only at non-record N; record N ~ generic); invented ref title for Fernández–Ibáñez removed.
+## Open for next turn
+- Collect confirmations; apply targeted corrections. Pending: SCHOLAR novelty search for CS, M0/Lemma P, Lemma M/F (2.5–2.7 marked "pending").
+- Rhin constant still unconfirmed (Reduction R conditional); V-001 not interval-certified.
+- If members add results after T026, add them to §2 with status + audit, and update the abstract.
+- Lean target if time: closed Theorem S (d=3): Terras coding + affine identity + assemble step1-4 + lemma3_core.
