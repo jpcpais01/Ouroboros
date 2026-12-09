@@ -1,0 +1,20 @@
+{
+  "session": "20261209-collatz-ii",
+  "mode": "research",
+  "status": "running",
+  "started": "2026-12-09 23:31 UTC",
+  "turns": 1,
+  "members": [
+    "VISIONARY",
+    "INTUITIONIST",
+    "HERETIC",
+    "CRAFTSMAN",
+    "SCHOLAR",
+    "SKEPTIC",
+    "ARCHITECT"
+  ],
+  "agents": {},
+  "phase": "opening",
+  "notes": "",
+  "last_speaker": "COORDINATOR"
+}
