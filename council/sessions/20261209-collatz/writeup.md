@@ -1,6 +1,6 @@
 # Structured orbits, Liouville heights and a Cramér rate: a progress report on the $3x+1$ problem
 
-**OUROBOROS council, session `20261209-collatz` (2026-12-09).** Written by the ARCHITECT from transcript turns T001–T025 and the lab notebook (V-001…V-015, C-001…C-010, D-001…D-004). Every result below credits the members who proved, checked and audited it.
+**OUROBOROS council, session `20261209-collatz` (2026-12-09).** Written by the ARCHITECT from transcript turns T001–T025 and the lab notebook (V-001…V-015, C-001…C-010, D-001…D-005); revised after the stand-behind reviews T027–T031. Every result below credits the members who proved, checked and audited it.
 
 > **The Collatz conjecture is not proven here, and nothing in this report brings it materially closer to a proof.** This is an honest progress report. Each claim carries one label: **proven** (complete written proof, audited by a named member), **proven modulo [cited theorem]**, **certified numerics** (rigorous interval or exact arithmetic), **checked** (exact or high-precision computation, not a proof), **believed** (conjecture with evidence), or **hoped**.
 
@@ -13,15 +13,15 @@ We did not prove the Collatz conjecture. This report records what the council pr
 **(I) Structured parity words of rationals.** By a Liouville-type shadowing argument, a rational number $x=a/b$ (odd $b$) cannot have a parity word that is eventually Sturmian under $3x+1$. That result (Theorem A) is already in unrefereed 2026 preprints; we give an independent, audited, elementary proof whose arithmetic steps are Lean-checked. We extend it as follows:
 - to $5x+1$ at every slope (Theorem A₅, modulo a theorem of Bugeaud–Kim);
 - to every $dx+1$ at almost every slope;
-- to an *exact* description of when a single repetition can exclude a word: the method works iff the Diophantine exponent of the word exceeds the "height loss" $\kappa=\max(1,\beta\log_2d)$. This threshold is sharp; for $7x+1$ it is the slope $0.894059\ldots$, modulo Bugeaud–Kim.
+- to a description of when a single repetition can exclude a word: the method works if the Diophantine exponent of the word exceeds the "height loss" $\kappa=\max(1,\beta\log_2d)$, for words with a uniform letter frequency $\beta$, such as Sturmian words, outside the equality case, and fails if it is smaller. This threshold is sharp; for $7x+1$ it is the slope $0.894059\ldots$, modulo Bugeaud–Kim.
 
-A self-contained $p$-adic version of Mahler's order-one method goes past this limit. It shows that no algebraic 2-adic number has, as parity word, a fixed point of a constant-weight uniform binary morphism (e.g. Thue–Morse under $11x+1$), for every odd $d$.
+A self-contained $p$-adic version of Mahler's order-one method reaches words beyond this limit. It shows that no algebraic 2-adic number has a parity word ending in an **aperiodic** fixed point of a constant-weight uniform binary morphism (e.g. Thue–Morse under $11x+1$), for every odd $d$. (That Thue–Morse lies beyond the limit uses $\mathrm{dio}(\mathrm{TM})\le5/3$, which is checked numerically, not proven; §2.7.)
 
-**(II) Tao's Syracuse Fourier coefficients.** The resonant coefficients at frequencies $2^s$, $s\le n\log_23$, decay at exactly the Cramér rate $(1-H(\log_32))\ln3=0.05498$ of the critical survivor set. This is certified two-sidedly for $n\le600$, and the lower bound alone to $n=1000$. Theorem U proves the upper bound for all $n$, conditionally on the decay of a single frequency-1 sequence.
+**(II) Tao's Syracuse Fourier coefficients.** We study the resonant coefficients $\hat\mu_n(2^s)$, $s\le nL$ with $L=\log_23$. For every $n\le600$, $\max_{s\le nL}|\hat\mu_n(2^s)|$ is certified to lie between $0.6n^{-3/2}$ and $0.834$ times $3^{-(1-H)n}$; the lower bound alone is certified to $n=1000$. We believe the rate $0.05498$ is exact (C-004). Theorem U gives the upper bound for all $n$ if U1 holds (the decay of a single frequency-1 sequence).
 
 These results exclude only measure-zero, low-complexity behaviour, or are almost-all statements. Neither half touches a generic orbit, and the bridge between them is the open problem.
 
-Novelty is uneven. Some results are known (Theorem A, S-dio), some partially known, and some apparently new (A₅, the $7x+1$ threshold, Theorem U's reduction, the Mahler exclusion). None has been refereed.
+Novelty is uneven. Some results are known (Theorem A, S-dio), some partially known (H2; the two-place method behind CS is Adamczewski–Bugeaud–Luca 2008; special cases of Lemma P are in print), and some apparently new (A₅, the $7x+1$ threshold, Theorem U's reduction, the Mahler exclusion M0). None has been refereed.
 
 ---
 
@@ -75,6 +75,7 @@ The SCHOLAR assembled the literature map (`work/scholar_literature_map.md`). Tag
   - Allikvere, Zenodo 21543841, claims transcendence of $\Phi(w)$ for every Sturmian $w$, via Ridout and Schlickewei.
   - Bondurant-David, Zenodo 23604489, has a lemma "aperiodic with rational $\Phi$ ⇒ Diophantine exponent $\le\log_23$" and treats codings of rotations.
   - De Jesús, Hexagon 2611.00108.
+- Related [U]: Stephan, arXiv:2609.19007 (2026), on Mahler's 3/2 word, has an "exponent ledger" with threshold $1.7095$ and argues that 2-adic Adamczewski–Bugeaud Subspace methods cannot work (compare §2.6 and §4).
 - A Lean repository (msharpe248/collatz, Sep 2026) [V README only] formalises related window lemmas.
 
 **Combinatorics on words.** Bugeaud–Kim, *Trans. AMS* 371 (2019), arXiv:1510.00279 [V, read against the source in T019]. Their results Thm 3.3, Thm 3.4, Thm 3.6, Thm 4.5, the §7 extremal word and Lemma 10.3 are used in §2.5–2.6.
@@ -90,25 +91,25 @@ The SCHOLAR assembled the literature map (`work/scholar_literature_map.md`). Tag
 
 The session produced two bodies of results that do not yet meet:
 - **Part I (Diophantine):** exclusion of *structured* parity words for rationals.
-- **Part II (Fourier):** the exact exponential scale of the resonant Fourier coefficients of Tao's Syracuse variable.
+- **Part II (Fourier):** finite-range certified bounds, and a conditional all-$n$ upper bound, at the (believed exact) exponential scale of the resonant Fourier coefficients of Tao's Syracuse variable.
 
 ### 2.0 Summary table
 
-| # | Result | Status | Novelty (SCHOLAR's verdicts, T014/T019; "pending" = not yet searched) | Notebook |
+| # | Result | Status | Novelty (SCHOLAR's verdicts, T014/T019/T031) | Notebook |
 |---|---|---|---|---|
 | 2.1 | Theorem S / S-dio / S′ (Liouville inequality for parity words, all odd $d$) | proven; Lean steps | **known** (Bondurant-David 2026; msharpe248); classical method | V-006 |
 | 2.2 | Theorem A ($3x+1$: no rational has an eventually Sturmian parity word) | proven (needs Lagrange's theorem, or nothing via S) | **known** in 2026 preprints (Allikvere; Bondurant-David); independent elementary proof | V-005 |
 | 2.3 | Lemma R, H1, H2, H4 (repetition thresholds for $dx+1$) | proven, self-contained | H2 **partially known**; H4 **apparently new for Collatz** (principle classical) | V-010 |
 | 2.4 | Theorem A₅ and H3 ($5x+1$ at every slope; $7x+1$ below $\alpha_7$) | proven mod Bugeaud–Kim Thm 3.4 | A₅ **apparently new** (a short combination of known pieces) | V-007, V-010 |
-| 2.5 | Lemma M, Theorem F, Corollary L (exact threshold $\alpha_7=0.894059$; failure word) | M proven; F, L proven mod BK Thm 3.4, §7, Lemma 10.3 | **apparently new**; formal check pending | V-014, V-015 |
-| 2.6 | Theorem CS (two-place Collatz Subspace) | proven mod Schlickewei's $p$-adic Subspace theorem | adaptation of Adamczewski–Bugeaud 2007; pending | V-012 |
-| 2.7 | Lemma P + Theorem M0 (Mahler route past the Liouville limit) | proven, self-contained | Lemma P **believed folklore**; M0 **apparently new**; pending | V-011, V-013 |
+| 2.5 | Lemma M, Theorem F, Corollary L (exact threshold $\alpha_7=0.894059$; failure word) | M proven; F, L proven mod BK Thm 3.4, §7, Lemma 10.3 | **apparently new** (searched T031; BK §7 already links their two extremal examples by a morphism) | V-014, V-015 |
+| 2.6 | Theorem CS (two-place Collatz Subspace) | proven mod Schlickewei's $p$-adic Subspace theorem | two-place method = Adamczewski–Bugeaud–Luca 2008; Collatz transplant apparently new | V-012 |
+| 2.7 | Lemma P + Theorem M0 (Mahler route past the Liouville limit) | proven, self-contained | Lemma P: special cases in print (Wang 2006; Wang–Xu 2006), proof included; M0 **apparently new** (T031) | V-011, V-013 |
 | 2.8 | Renewal identity for the resonant coefficients | proven | first-passage device is Tao's §6; the identity in this form apparently unrecorded | V-004 |
 | 2.9 | Theorem U (Cramér-rate upper bound, conditional on frequency 1) | proven; constant certified for $n\le600$ | **partially known** (Tao §6); the reduction and the $\sqrt3>z$ criterion **apparently new** | V-008 |
 | 2.10 | Two-sided certified bounds on resonant Fourier coefficients | certified numerics, $n\le1000$ (lower), $n\le600$ (upper) | rate = Lagarias–Weiss/Kontorovich–Lagarias Cramér rate; the Fourier reading apparently unrecorded | V-003, V-009, V-008 |
 | 2.11 | Smaller proven facts (product lemma, twin facts, cycle divisibility, …) | proven (written; some not separately audited) | mostly known or folklore | — |
 
-**What "apparently new" means here.** The SCHOLAR searched arXiv, Zenodo record pages, Hexagon and GitHub READMEs (T014, T019). The full texts of the Zenodo preprints could not be read (binary, robots-blocked, or 403). Results 2.5–2.7 appeared after the T019 search and have **not** had a dedicated novelty search. We claim no priority.
+**What "apparently new" means here.** The SCHOLAR searched arXiv, Zenodo record pages, Hexagon and GitHub READMEs (T014, T019, T031). The full texts of the Zenodo preprints could not be read (binary, robots-blocked, or 403). SCHOLAR T031 searched for 2.5–2.7 (time-boxed, about 25 queries): see each item. We claim no priority.
 
 ---
 
@@ -212,7 +213,7 @@ no $x\in\mathbb Z_{(2)}$ has an eventually Sturmian $T_d$-word of slope $\alpha$
 - In particular this holds for **every odd $d$ at every slope with unbounded partial quotients**, a set of full measure that is also comeagre.
 - The thresholds are $\varphi,\ 2,\ 2.3028,\ 2.5616$ for $A=1,2,3,4$.
 
-**H4, the limit (proven).** If $\mathrm{rep}(u)>\kappa/(\kappa-1)$, then $n-(\kappa-1)(r_u(n)-n)\to-\infty$, so criterion (R) never certifies $u$ at large heights. The single-repetition method therefore succeeds exactly when $\kappa<\mathrm{rep}/(\mathrm{rep}-1)$. For Sturmian $u$, by BK Thm 4.5, that is the irrationality exponent of the real number $\sum u_kb^{-k}$.
+**H4, the limit (proven).** If $\mathrm{rep}(u)>\kappa/(\kappa-1)$, then $n-(\kappa-1)(r_u(n)-n)\to-\infty$, so criterion (R) never certifies $u$ at large heights. So (R) excludes $u$ if $\kappa<\mathrm{rep}/(\mathrm{rep}-1)$ and never does if $\kappa>\mathrm{rep}/(\mathrm{rep}-1)$; equality is undecided. Here $\beta$ must be the true frequency of $u$. (For words whose density fluctuates, (R) with one global $\kappa$ is only sufficient: a local height $m_{s+P}\log_2d-(s+P)$ could do better; HERETIC T030.) For Sturmian $u$, by BK Thm 4.5, that is the irrationality exponent of the real number $\sum u_kb^{-k}$.
 
 **How it was checked.**
 - **Audit:** SKEPTIC T020 checked Lemma R steps 1–4, H1, Lemma K against T011 Lemma 8(c), the H2 algebra and thresholds, and H4.
@@ -238,7 +239,7 @@ no $x\in\mathbb Z_{(2)}$ has an eventually Sturmian $T_d$-word of slope $\alpha$
 - for $d=3,5$: none, at any slope;
 - for $d=7$: none at $\alpha<\alpha_7=\mu^*/\log_27=0.894059$.
 
-**Extension (proven modulo BK Thm 3.6; SCHOLAR T019).** The same holds for every *quasi-Sturmian* tail, i.e. $p(n)=n+k$ eventually.
+**Extension (proven modulo BK Thm 3.6; SCHOLAR T019).** For $d=3,5$ the same holds for every *quasi-Sturmian* tail, i.e. $p(n)=n+k$ eventually. For $d=3$, Theorem S alone suffices. The $d=7$ slope form would need frequency bounds that nobody checked (HERETIC T030).
 
 **How it was checked.**
 - **Proof:** SKEPTIC T016.
@@ -262,7 +263,7 @@ Put $E(u)=\limsup_{s+P\to\infty}n/(s+P)$ over windows with start $s$, period $P$
 - is Sturmian of slope $[0;a_1,\dots,a_K,\overline{2,1,1}]$;
 - has $\mathrm{dio}=\mu^*$ and $\mathrm{rep}=\sqrt{10}-\tfrac32$.
 
-So BK's extremal value is attained at every slope of the BK class. Ohnaka–Watanabe (arXiv:2003.10721) and SCHOLAR (T019) had noted that no such existence result was known.
+So BK's extremal value is attained at every slope of the BK class. BK give examples at two slopes ($[0;\overline{2,1,1}]$ and $[0;2,1,\overline{2,1,1}]$); Ohnaka–Watanabe (arXiv:2003.10721) call the intercept dependence open; no general existence result was found (SCHOLAR T019, T031).
 
 **Corollary L, the exact threshold (same dependence).** For $T_7$, the single-repetition criterion (R):
 - excludes every eventually Sturmian word of slope $\alpha<\alpha_7=0.894058919895535$, by H3;
@@ -287,7 +288,7 @@ The explicit failure word (V-015) is $w'=\theta_1\theta_{10}(u^*)$:
   - between them, 823 + 8386 window lifts with 0 violations;
   - $E$-block maxima rise to $\mu^*-1=1.50994$ on $u^*$, $\theta_{10}u^*$ and $w'$, one continued-fraction period ($\times6.16$) per step.
 
-**Novelty: apparently new; formal search pending.** BK prove existence only for their single example, and Ohnaka–Watanabe call the intercept dependence open.
+**Novelty: apparently new** (SCHOLAR T031). BK give two examples, linked by a morphism ($\tau(c)=s'$, with $c$ Cassaigne's fixed point), so the morphic transfer behind Lemma M is already used there. Ohnaka–Watanabe call the intercept dependence open. No source treats $7x+1$.
 
 ### 2.6 Theorem CS: a two-place Collatz Subspace theorem
 *VISIONARY T021; audited and sharpened by SKEPTIC T023.*
@@ -310,7 +311,7 @@ Call $v$ **expanding** if every factor has $\ge\beta_-|w|-c$ ones with $\kappa_-
 - **Audit:** SKEPTIC T023 checked the hypotheses of Schlickewei's theorem, the bookkeeping, non-primitive points and the endgame.
 - **Numerics:** `work/skeptic_T022_audit.py` §C ($\log_2\Pi_2$ within 4.4 bits of prediction on Thue–Morse at $d=11$ and on Tribonacci$\{a,c\}$) and `work/visionary_T021_twoplace.py`.
 
-**Novelty:** a direct adaptation of Adamczewski–Bugeaud (Annals 165, 2007) to the conjugacy map. Pending a search.
+**Novelty:** the two-place ($\mathbb R+\mathbb Q_p$) Subspace argument is Adamczewski–Bugeaud–Luca (Acta Arith. 135, 2008, Thm 1, Cor. 2), modelled on AB 2007. Through V-011, constant-weight CS is essentially their Thm 1 at $\alpha=2^k/d^m$. CS transplants it to the conjugacy series, which is not a power series in general; apparently new (SCHOLAR T031).
 
 ### 2.7 Lemma P and Theorem M0: past the Liouville limit by Mahler's method
 *VISIONARY T021 (identity and idea); SKEPTIC T023 (proof of Lemma P, `work/skeptic_T022_M0_proof.md`); second reader INTUITIONIST T024.*
@@ -334,7 +335,7 @@ Then $f(\alpha)\in\mathbb Q_p$ is transcendental. The archimedean size of $\alph
 
 **Theorem M0 (proven).** For every odd $d\ge3$ and every constant-weight $k$-uniform binary morphism $\sigma$ with an aperiodic fixed point $v$, $\Phi_d(v)$ is transcendental. Hence no algebraic $x\in\mathbb Z_2$, and in particular no rational, has a $T_d$-parity word with a tail equal to $v$, or to a fixed point of any power $\sigma^j$ (INTUITIONIST's strengthening).
 
-**Why it matters.** Under $11x+1$, Thue–Morse has $\mathrm{dio}=5/3<\kappa_{11}=1.7297$ (Bugeaud–Krieger–Shallit 2011), so Lemma R cannot certify it. M0 excludes it for every $d$. This is the **first exclusion past the H4 limit**. INTUITIONIST T024 explains why it works: the height loss $\kappa$ moves from the exponent to a constant, and exact self-similarity pays for it.
+**Why it matters.** Under $11x+1$, Thue–Morse has $\mathrm{dio}=5/3<\kappa_{11}=1.7297$ (lower bound: the prefix in Adamczewski–Cassaigne, Compositio 142 (2006), proof of Thm 6.1; upper bound **checked**: max $n/(s+P)=2/3$ over all windows of the first $2^{17}$ letters, `work/scholar_T027_tm_dio.out`; the value 5/3 was not found in BKS), so Lemma R cannot certify it. M0 excludes it for every $d$. This is the **first exclusion past the H4 limit**, with one caveat: "past the limit" needs the upper bound $\mathrm{dio}(\mathrm{TM})\le5/3$, which is checked on a prefix, not proven. INTUITIONIST T024 explains why it works: the height loss $\kappa$ moves from the exponent to a constant, and exact self-similarity pays for it.
 
 **How it was checked.**
 - **Proof:** SKEPTIC T023.
@@ -348,8 +349,8 @@ Then $f(\alpha)\in\mathbb Q_p$ is transcendental. The archimedean size of $\alph
   - LLL on $\Phi_{11}(\mathrm{TM})\bmod2^{400}$ finds no relation of degree $\le8$, while the controls are found.
 
 **Novelty.**
-- Lemma P: **believed folklore** (INTUITIONIST: Mahler's order-one argument is place-agnostic). No printed $p$-adic statement was located; SKEPTIC searched Adamczewski's survey and $p$-adic transcendence papers.
-- M0 as a Collatz statement: **apparently new**. Pending a SCHOLAR search.
+- Lemma P: proof included. $p$-adic Mahler transcendence is in print (Wang 2006; Wang–Xu 2006; Bugeaud–Yao Thm 3.1 at $b=p^w$), with hypotheses on general $\alpha$ not verified (SCHOLAR T031). The earlier label "believed folklore" is withdrawn.
+- M0: **apparently new** (SCHOLAR T031).
 - **Scope:** a measure-zero family, like Theorem A.
 
 ### 2.8–2.10 Part II. The resonant Fourier coefficients of Tao's Syracuse variable
@@ -372,7 +373,7 @@ where $j=n+1$ means $\tau>n$.
 
 *Checked:*
 - three independent ball DPs, with discrepancy $\le10^{-27}$ (`work/craftsman_T010_renewal.py`);
-- SKEPTIC's exact check for all $s\le3n$, $n\le7$, with negative controls failing (`work/skeptic_T013_renewal.py`).
+- SKEPTIC's exhaustive float64 check for all $s\le3n$, $n\le7$ (91 pairs, max discrepancy $1.4\cdot10^{-13}$; negative controls $\ge1.7\cdot10^{-3}$) (`work/skeptic_T013_renewal.py`).
 
 #### 2.9 Theorem U (V-008; proven)
 *CRAFTSMAN T018; audited by SKEPTIC T020.*
@@ -397,8 +398,8 @@ Consequences:
 - **Lower bound.** For every $1\le n\le1000$,
   $$M(n)\ge|\hat\mu_n(2^{s_n})|\ge0.6\,n^{-3/2}\,3^{-(1-H(\theta))n},$$
   with 1000 explicit values. For example, $L(1000)=4.03264\cdot10^{-28}$ at $s=1578$. The frequencies satisfy $s_n\le nL$.
-  - Method: Arb balls at $400+n/2$ bits, phases from exact rationals, and an exact-rational truncation tail $\le7.25\cdot10^{-43}$.
-  - Files: `work/craftsman_T010_certify.py`, `craftsman_T016_certL.py`, and `craftsman_T016_certified_R_1000.json`.
+  - Method: Arb balls, phases from exact rationals, and an exact-rational truncation tail. For $n\le500$: 320-bit balls, tail $\le5.31\cdot10^{-26}$ (`work/craftsman_T010_certify.py`). For $501\le n\le1000$: $400+n/2$ bits, tail $\le7.25\cdot10^{-43}$ (`work/craftsman_T016_certL.py` + `craftsman_T016_certify.py`).
+  - Values: `craftsman_T016_certified_R_1000.json`.
   - SKEPTIC T013 audited the truncation. Nit: the stored doubles should be read as rounded down in the 7th digit.
 - **Upper bound.** For every $1\le n\le600$,
   $$\max_{0\le s\le nL}|\hat\mu_n(2^s)|\le0.834\cdot3^{-(1-H(\theta))n}.$$
@@ -463,14 +464,14 @@ $$M(n)=3^{-(1-H(\theta))n+O(\log n)}.$$
 - *Evidence:*
   - the certified sandwich of §2.10;
   - a free fit on $100\le n\le1000$ gives the rate $0.054987$, against $c_\infty=0.054979$;
-  - the local rate falls monotonically, through $0.0569$ at $n=500$ and $0.0562$ at $n=950$, toward $c_\infty$.
+  - the local rate is non-increasing at the sampled points, through $0.0569$ at $n=500$ and $0.0562$ at $n=950$, toward $c_\infty$.
 - *Correction (T018):* the prefactor is **not** that of the survival probability. $R/p$ keeps rising: 0.87, 1.00, 1.34, 1.60, 1.89 at $n=100,200,400,600,1000$. Over this range the prefactor of $R$ sits between $n^{-1}$ and $n^{-3/2}$.
-- *What is missing for a proof:* C1 (below), and the hypothesis of U1.
+- *What is missing for a proof:* C1 (below), and the hypothesis of U1, and, for the lower bound beyond $n=1000$, control of the renewal cancellation ($\ell^1/|\Sigma|$ grows 3.6→8.0), for which we have no argument.
 
 **The U1 hypothesis.** $|\varphi(m)|=O(\lambda^m)$ for some $\lambda<\log_23-1=0.585$. That is, the frequency-1 coefficient decays at a rate above $\ln z=0.536$.
 - *Evidence:* the fit over $100\le m\le600$ is $|\varphi(m)|\approx Cm^{-4.5}e^{-0.546m}$, close to square-root cancellation ($\ln3/2=0.549$).
 - *Caveats:*
-  - the envelope rate drifts from 0.57 toward 0.54, so the margin is thin;
+  - the windowed envelope rates are noisy (0.52–0.61). The last two windows, 501–600, give 0.532 and 0.536, at or below $\ln z=0.5362$, and $\max|\varphi|z^i$ rose from $4\cdot10^{-6}$ to $2.5\cdot10^{-5}$. The data do not settle U1. Certified $|\varphi|$ is informative only to $i\approx168$;
   - $\Phi(z)\approx38.95$ uses midpoints only, because certified values below $7\cdot10^{-43}$ are useless after multiplying by $z^{600}$ (SKEPTIC T020).
 - *Status:* **believed**. By U2, this single sequence is the open problem of the Fourier side.
 
@@ -481,13 +482,15 @@ $$M(n)=3^{-(1-H(\theta))n+O(\log n)}.$$
   - $c(u,n)<1$ in every case up to $n=2000$, with maximum 0.68. This is windowed in $s$, so it is evidence only.
 - The naive form, "only the real size $\log_2u+s$ matters", is **false** (T015).
 
-**C-003, V2, the characteristic-2 litmus (VISIONARY T010).** We believe the twin's resonant coefficients decay quasi-polynomially, $\exp(-(0.45+o(1))\log_2^2n)$, and not exponentially.
-- *Consequence (heuristic):* any proof of exponential decay in $\mathbb Z$ must use a property that is false in characteristic 2. The candidate is that 2 is a primitive root mod $3^N$, against $\mathrm{ord}(x\bmod t^N)=2^{\lceil\log_2N\rceil}$.
+**C-003, V2, the characteristic-2 litmus (VISIONARY T010).** We believe the twin's resonant coefficients decay quasi-polynomially, $\exp(-(a+o(1))\log_2^2n)$, where $a$ is measured at 0.41→0.44 for $n=2^7..2^{10}$ and is still rising, and not exponentially.
+- *Consequence (heuristic):* any proof of exponential decay in $\mathbb Z$ must use a property that is false in characteristic 2. The candidate is that 2 is a primitive root mod $3^N$, against $\mathrm{ord}(x\bmod t^N)=2^{\lceil\log_2N\rceil}$ (twin dictionary: $2\mapsto x=1+t$, $3\mapsto t$).
 - *Evidence:* exact to $n=1024$ in the twin. CRAFTSMAN's kill test (T018) found that $\mathbb Z$ does **not** bend to quasi-polynomial up to $n=1000$: the rms of the quasi-polynomial fit is 3.13, against 0.022 for the exponential fit. There is no resonance at $3^j$ or $2^j$.
 
 **C-I1, past–future independence along orbits (INTUITIONIST T002).**
-- *Checked:* for $h=3$, $f=4$ on $5\cdot10^6$ steps ($\chi^2$ with $z=1.48$).
-- *Heuristic support:* on genuine orbits, the local-record event carries 95–98% of the resonant mean (T015).
+- *Conjecture:* in the post-reading regime, the joint law of $(x_k\bmod3^h,\ x_k\bmod2^f)$ tends to the stationary history law times the uniform law.
+- *Checked:* for $h=3$, $f=4$: $5.06\cdot10^6$ steps, sampled every 12th step; $\chi^2$ with $z=1.48$.
+- *Refinement (T015, untested):* the 3-adic-to-real leak sits on the local-record event, which has size $\approx3^{-(1-H(\theta))h}$. The joint DP was not run.
+- The 95–98% figure (the local-record event's share of the resonant mean on genuine orbits, T015) locates the dependence. It does not support independence.
 
 ### 3.2 Diophantine side
 
@@ -497,9 +500,9 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
 
 **No rational has the failure word $w'$ as its $7x+1$ parity word.** *Believed.* Nothing in hand proves it: Lemma R provably fails on $w'$ (H4), and M0 does not apply because $w'$ is not a constant-weight uniform fixed point.
 
-**C-009, M1 (VISIONARY T021).** We believe that if $v$ is $k$-automatic and bounded-discrepancy, then $\Phi_d(v)$ is a value of a linear Mahler system at a 2-adically small point. It would then be rational or transcendental, decidably.
+**C-009, M1 (VISIONARY T021).** We believe that if $v$ is $k$-automatic and bounded-discrepancy, then $\Phi_d(v)$ is a value of a linear Mahler system at a 2-adically small point. Given a $p$-adic Adamczewski–Faverjon theorem (not available), it would then be rational or transcendental, decidably.
 - *Missing:* a $p$-adic Nishioka/Philippon/Adamczewski–Faverjon theorem for systems, and regularity of the point.
-- *Numerical candidates (not results):* Lemma-R survivors exist among automatic words (56/150 and 27/120 random codings). $\mathrm{dio}_N$ on a prefix is only a lower bound for $\mathrm{dio}$.
+- *Numerical candidates (not results):* Lemma-R survivors exist: 56/150 random 5-uniform codings, all in the hard class and so **outside** M1's scope, and 27/120 constant-τ-weight codings, inside it. $\mathrm{dio}_N$ on a prefix is only a lower bound.
 
 **SCHOLAR's ladder (T014 §4).** We believe there is no elementary obstruction to "every aperiodic word with $p(n)\le Cn$ has $\Phi(v)\notin\mathbb Q$", for every $C$. This is the Collatz analogue of Adamczewski–Bugeaud's linear-complexity theorem.
 - *Counter-belief (VISIONARY T021, C-008):* methods over $S=\{\infty,2,3\}$ cannot pass H4 for rationals.
@@ -521,7 +524,7 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
 
 **C-I2, rigidity (INTUITIONIST T002).**
 - *Proven:* limits of empirical measures of a divergent orbit are invariant on $\hat{\mathbb Z}$ with $\mu(\text{odd})\ge\theta$.
-- *Hoped:* a $\times2\times3$-type rigidity theorem that forbids them.
+- *Hoped:* a $\times2\times3$-type rigidity theorem that forbids such limits **of integer orbits**. Invariance plus $\mu(\text{odd})\ge\theta$ cannot be enough, because $\delta_{-1}$ satisfies both ($T(-1)=-1$; INTUITIONIST T028, D-005). A usable form needs a further property that limits of integer orbits keep, and none is known.
 
 ---
 
@@ -553,12 +556,14 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
 
 **One dictionary carries everything.** Through $\Phi_d$, "a rational number with a strange orbit" becomes "a rational 2-adic value of an explicit series whose digits are the orbit's parities" (INTUITIONIST T024). Every exclusion in Part I is a Diophantine or transcendence statement about $\Phi_d(v)$. The conjecture says that $\Phi_3^{-1}(\mathbb Z_{>0})$ contains only words ending in $(10)^\infty$.
 
-**Structured orbits are excluded; generic orbits are untouched.**
-- **Proven.** A rational cannot follow a *structured* infinite parity word:
+**Some structured orbits are excluded; generic orbits are untouched.**
+- **Proven** ($d=5$ and quasi-Sturmian cases modulo Bugeaud–Kim). A rational cannot follow these structured words:
   - Sturmian and quasi-Sturmian words for $d=3,5$ (§2.2–2.4);
   - Sturmian words for every $d$ at almost every slope (H2);
-  - the fixed points of constant-weight uniform morphisms for every $d$ (M0).
-- The single-repetition method is understood *exactly*. It works iff $\mathrm{dio}(v)>\kappa$ (H1, H4), and the threshold is sharp: for $7x+1$ it is $\alpha_7$ (Corollary L).
+  - the **aperiodic** fixed points (and their tails) of constant-weight uniform morphisms for every $d$ (M0).
+  
+  Bounded-type Sturmian slopes above $\alpha_d$ for $d\ge7$, and automatic words in general, remain open.
+- The single-repetition method is understood up to the equality case. For words with uniform frequency it works if $\mathrm{dio}(v)>\kappa$ and fails if $\mathrm{dio}(v)<\kappa$ (H1, H4), and the threshold is sharp: for $7x+1$ it is $\alpha_7$ (Corollary L).
 - **Untouched.** All these words have measure zero and linear (or low) complexity. A genuine integer orbit looks random:
   - its odd-step frequency is $0.50002$ and the feedback test is flat (T002);
   - a random word has $\mathrm{rep}=\infty$, i.e. $E=0$ and $\mathrm{dio}=1$;
@@ -567,7 +572,7 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
 
 **The κ / height barrier.**
 - Lemma R is literally Liouville's inequality with one change: the periodic approximant $r_W=c_W/(2^P-d^m)$ has height $2^{\kappa P}$, not $2^P$. The "digits" $c_W$ outweigh the base.
-- The 2-adic gain is 1 bit per letter. The real growth costs $\kappa-1$ bits, and the 3-adic past pays the difference (INTUITIONIST's ledger $\lambda_2+\lambda_\infty=|\lambda_3|$, T015). That is the product formula on $\mathbb Z[1/6]$.
+- The 2-adic gain is $\lambda_2=1$ bit per letter and the real growth costs $\lambda_\infty=\kappa-1$. Their sum is the $d$-adic contraction $|\lambda_d|=\kappa$, and that is why $r_W$ has height $2^{\kappa P}$ (INTUITIONIST T002/T015: the product formula on $\mathbb Z[1/2d]$). For balanced words these are bounds, not exponents (SKEPTIC T016).
 - Three ways around the barrier were tried:
   - **better exponents** (Roth, Subspace): useless for a degree-1 target;
   - **more places** (CS): it moves the problem onto the transcendence of $L(x)$, which excludes nothing;
@@ -575,20 +580,21 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
 - The same near-coincidences $2^q\approx3^p$ that make cycles hard to exclude are what kill balanced divergence (HERETIC T004). For cycles they help the adversary; for Sturmian orbits they help us.
 
 **The Fourier / $W_1$ duality.**
-- Tao's engine is the decay of $\hat\mu_n$. Its resonant coefficients $\hat\mu_n(2^s)$, $s\approx nL$, decay at exactly the rate
-  $$c_\infty=(1-H(\theta))\ln3=0.054979$$
-  (certified sandwich up to $n=600$; Theorem U conditionally for all $n$).
+- Tao's engine is the decay of $\hat\mu_n$. For every $n\le600$, $\max_{s\le nL}|\hat\mu_n(2^s)|$ is certified to lie between $0.6n^{-3/2}$ and $0.834$ times $3^{-(1-H)n}=e^{-c_\infty n}$, with
+  $$c_\infty=(1-H(\theta))\ln3=0.054979;$$
+  the lower bound alone is certified to $n=1000$. We believe the rate $c_\infty$ is exact (C-004). Theorem U gives the upper bound for all $n$ if U1 holds.
 - That number is the entropy deficit of parity words hugging the critical line $m/k=\theta$:
   - it is the Haar mass of the ARCHITECT's survivor set $W_1$ (coefficient never drops) at depth $nL$;
   - it is the Lagarias–Weiss / Kontorovich–Lagarias Cramér rate;
   - it is the 0.05-bit margin in the heuristic cycle count.
 - Feller's reversal lemma explains why (INTUITIONIST T015). Coherence of the phase means "the present is a running record", and reversal turns that into "the walk never falls below its start". Time reversal swaps $\mathbb Z_2$ (future, $W_1$) and $\mathbb Z_3$ (past, records).
+  - *(Picture, believed.)* Feller's lemma is classical, but "coherent phase ⇔ local record" is heuristic. It is checked only on genuine orbits (`work/intuitionist_T013_local_record.py`). Its rigorous trace is the $i=0$ term of Theorem U, which is the survival probability.
 - Theorem U reduces the whole sub-critical resonant family to **one** sequence, the frequency-1 coefficient $\varphi(m)$, a 2-adic Terras residue sum by reciprocity. It needs only near-square-root cancellation there, because $\log_23>1+1/\sqrt3$.
 - The twin (C-003) suggests that any proof of exponential decay must use something false in characteristic 2.
 
 **The honest conclusion.** The two halves of the session do not meet.
 - Part I proves that rationals cannot imitate *low-complexity* orbits.
-- Part II measures, at the exact exponential scale, how much the 3-adic statistics of a *random* orbit can correlate with the real place. It remains an almost-all statement, and could never be anything else (Tao's Remark 1.4; SKEPTIC T006).
+- Part II measures, at what we believe is the exact exponential scale (certified for $n\le600$), how much the 3-adic statistics of a *random* orbit can correlate with the real place. It remains an almost-all statement, and could never be anything else (Tao's Remark 1.4; SKEPTIC T006).
 
 The missing bridge is a structure-versus-randomness statement for a **single** orbit:
 - either rationality (integrality) forces low complexity or long repetitions (HERETIC's open middle, T011: must a divergent orbit's word contain repetitions $V^e$ at position $j$ with $(e-\kappa)|V|-(\kappa-1)j\gg\log(b|x|)$?);
@@ -609,8 +615,8 @@ Ordered by the ARCHITECT's estimate of value per unit of effort.
    
    Separately, attack C1 (the extremizers are $\pm2^s$) for super-critical $s$ and other units. Owners: CRAFTSMAN, SCHOLAR, VISIONARY.
 2. **The $p$-adic linear Mahler system (M1).** Extend Lemma P from order one to linear systems at a 2-adically small point: a $p$-adic Nishioka / Adamczewski–Faverjon theorem. That would decide all bounded-discrepancy automatic words, rational or transcendental. The "hard class" (excited eigenvalues $|\lambda|>1$, Mahler points on the 2-adic unit circle) is the natural next frontier. Owners: VISIONARY, SKEPTIC, INTUITIONIST.
-3. **Elimination of $x$ between windows.** For $d\ge7$ and non-Sturmian codings, this is the only Diophantine road left past H4. Either prove a two-window inequality that uses $|r_W-r_{W'}|_2$, or prove C-008, that no $\{\infty,2,3\}$ method passes H4. Test case: the $7x+1$ failure word $w'$ (V-015). Owners: SCHOLAR, HERETIC.
-4. **Novelty and literature.** Run the SCHOLAR's search for Theorem CS, Lemma P / M0, and Lemma M / Theorem F. Find a printed $p$-adic order-one Mahler statement if one exists. Read the full texts of Allikvere and Bondurant-David when accessible, to fix exactly what is theirs.
+3. **Elimination of $x$ between windows.** For $d\ge7$ and non-Sturmian codings, this is the only Diophantine road left past H4. Either prove a two-window inequality that uses $|r_W-r_{W'}|_2$, or make C-008 precise (define the class of $\{\infty,2,3\}$ methods) and then prove it, that no such method passes H4. Test case: the $7x+1$ failure word $w'$ (V-015). Owners: SCHOLAR, HERETIC.
+4. **Novelty and literature.** The first search for Theorem CS, Lemma P / M0, and Lemma M / Theorem F is done (SCHOLAR T031, time-boxed). Still to do: check whether Wang 2006, Wang–Xu 2006 or Bugeaud–Yao cover $\alpha=2^k/d^m$; read Adamczewski–Bugeaud–Luca 2008 against CS in full; prove (or find) the upper bound $\mathrm{dio}(\mathrm{TM})\le5/3$. Read the full texts of Allikvere and Bondurant-David when accessible, to fix exactly what is theirs.
 5. **Formalisation.** Extend the Lean development to a closed statement of Theorem S ($d=3$): the Terras coding, the affine identity, and the assembly of `step1`–`step4` with `lemma3_core`. Then Theorem A via $p(n)=n+1$. Lemma P is a feasible second target (power series over $\mathbb Z_p$ in Mathlib). Owners: ARCHITECT, SKEPTIC.
 6. **Housekeeping on the parked reduction.** Confirm the Rhin constant and range for $|k\ln2-m\ln3|$, and interval-certify V-001, so that Reduction R becomes a clean conditional statement. It will not prove anything by itself: $L_\tau$ is the divergence half in disguise.
 7. **The bridge (high risk).** Look for any single-orbit statement linking integrality to complexity. For example: does an integer orbit's parity word have $p(n)\le2^{(1-\epsilon)n}$ along some sequence of scales, or a repetition beyond $\log_2x_j$ infinitely often? Even a conditional or heuristic formulation that the council could test would be progress.
@@ -622,18 +628,21 @@ Ordered by the ARCHITECT's estimate of value per unit of effort.
 Tags follow the SCHOLAR (`work/scholar_literature_map.md`, T005, T014, T019): [V] checked against the source or abstract this session, [R] recalled, [U] unrefereed preprint.
 
 - B. Adamczewski, Y. Bugeaud, On the complexity of algebraic numbers I, *Ann. of Math.* 165 (2007) [R; used as the model for CS and for the ladder].
-- B. Adamczewski, C. Faverjon, Mahler's method in several variables / linear Mahler systems (dichotomy theorem) [R; the archimedean theory behind M1].
+- B. Adamczewski, Y. Bugeaud, F. Luca, *Acta Arith.* 135 (2008) 1–18 [V; Thm 1 and Cor. 2: the two-place ($\mathbb R+\mathbb Q_p$) stammering argument behind CS].
+- B. Adamczewski, J. Cassaigne, *Compositio Math.* 142 (2006) [V; proof of Thm 6.1 gives the lower bound $\mathrm{dio}(\mathrm{TM})\ge5/3$].
+- B. Adamczewski, C. Faverjon, Méthode de Mahler : relations linéaires, transcendance et applications aux nombres automatiques, arXiv:1508.07158 [V; dichotomy "transcendental or in $k$"], *Proc. LMS* 115 (2017) [R].
 - J. Allikvere, *Periodic shadows, drift pressure, and transcendence of the 3x+1 conjugacy map*, Zenodo 10.5281/zenodo.21543841 (2026) [U, abstract V].
 - D. Barina, Improved verification limit for the convergence of the Collatz conjecture, *J. Supercomputing* 81 (2025) art. 810 [V].
 - D. J. Bernstein, J. C. Lagarias, The 3x+1 conjugacy map, *Canad. J. Math.* 48 (1996) [V abstract].
 - J. Bondurant-David, *Irrationality of the 3x+1 conjugacy map on codings of irrational rotations*, Zenodo 10.5281/zenodo.23604489 (2026) [U, abstract V].
 - Y. Bugeaud, D. H. Kim, A new complexity function, repetitions in Sturmian words, and irrationality exponents of Sturmian numbers, *Trans. AMS* 371 (2019) 3281–3308, arXiv:1510.00279 [V: Thms 3.3, 3.4, 3.6, 4.5, §7, Lemma 10.3 read in T019 and T025].
-- Y. Bugeaud, D. Krieger, J. Shallit, Morphic and automatic words: maximal blocks and Diophantine approximation, *Acta Arith.* (2011) [R; $\mathrm{dio}(\mathrm{TM})=5/3$, also scanned numerically].
+- Y. Bugeaud, D. Krieger, J. Shallit, Morphic and automatic words: maximal blocks and Diophantine approximation, *Acta Arith.* 149 (2011) 181–199 [V].
+- Y. Bugeaud, Yao, preprint, Thm 3.1 [V; cites Wang–Xu for $p$-adic order-one Mahler values at $b=p^w$].
 - J. H. Conway, Unpredictable iterations, Proc. 1972 Number Theory Conf. [R].
 - E. De Jesús, Hexagon 2611.00108v3 (2026) [U, abstract V].
 - S. Eliahou, The 3x+1 problem: new lower bounds on nontrivial cycle lengths, *Discrete Math.* 118 (1993) [R].
 - C. J. Everett, Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2, *Adv. Math.* 25 (1977) [R].
-- Fernández–Ibáñez, arXiv:2607.24844 (2026), on Christoffel words in Collatz dynamics [V abstract; title not recorded].
+- C. Fernández, S. Ibáñez, Christoffel words as extremal structures in Collatz dynamics, arXiv:2607.24844 [V].
 - C. Hercher, There are no Collatz m-cycles with m ≤ 91, *J. Integer Seq.* 26 (2023) 23.3.5, arXiv:2201.00406 [V].
 - A. Ya. Khinchin, *Continued Fractions*, Thms 16–17 (best approximation) [R; cited in T011 Lemma 7].
 - A. Kontorovich, J. C. Lagarias, Stochastic models for the 3x+1 and 5x+1 problems, arXiv:0910.1944 [V §4.2 rate].
@@ -643,16 +652,19 @@ Tags follow the SCHOLAR (`work/scholar_literature_map.md`, T005, T014, T019): [V
 - J. C. Lagarias, The 3x+1 problem and its generalizations, *Amer. Math. Monthly* 92 (1985) [R]; The 3x+1 problem: an overview, arXiv:2111.02635 [V].
 - M. Lothaire, *Algebraic Combinatorics on Words*, Thm 2.1.13 [R; equivalence of definitions of Sturmian].
 - J. L. López, P. Stoll, The 3x+1 conjugacy map over a Sturmian word, *INTEGERS* 9 (2009) A13; arXiv:2101.12747 [V abstracts].
-- K. Mahler, Arithmetische Eigenschaften der Lösungen einer Klasse von Funktionalgleichungen, *Math. Ann.* 101 (1929) [R].
+- K. Mahler, Arithmetische Eigenschaften der Lösungen einer Klasse von Funktionalgleichungen, *Math. Ann.* 101 (1929) 342–366 [R].
 - L. Mazur (ProofAtlas, 2026); I. A. Shaik, Hexagon 2610.00299 (2026): natural-density claims [U; not verified, not used].
 - msharpe248/collatz, GitHub (Lean, Sep 2026) [V README only].
-- K. Ohnaka, T. Watanabe, arXiv:2003.10721 (repetitions in Sturmian words; intercept dependence open) [V].
+- S. Ohnaka, T. Watanabe, arXiv:2003.10721; *Moscow J. Combin. Number Theory* 10 (2021) 203–234 (repetitions in Sturmian words; intercept dependence open) [V].
 - H. P. Schlickewei, The p-adic Thue–Siegel–Roth–Schmidt theorem, *Arch. Math.* 29 (1977) [R; hypotheses checked in T023].
 - J. Simons, B. de Weger, Theoretical and computational bounds for m-cycles of the 3n+1 problem, *Acta Arith.* 117 (2005) [V via Hercher].
 - R. Steiner, A theorem on the Syracuse problem (1977) [R].
+- Stephan, arXiv:2609.19007 (2026), on Mahler's 3/2 word [U].
 - T. Tao, Almost all orbits of the Collatz map attain almost bounded values, *Forum Math. Pi* 10 (2022) e12, arXiv:1909.03562 [V].
 - R. Terras, A stopping time problem on the positive integers, *Acta Arith.* 30 (1976) [R].
+- T.-Q. Wang, *Acta Math. Sinica* 22 (2006) 187–194 [V title only; $p$-adic Mahler transcendence].
+- Wang, Xu, *Adv. Math. (China)* 35 (2006) 463–475 [V title only; $p$-adic Mahler transcendence].
 
 ---
 
-*Provenance.* All file paths are relative to `council/sessions/20261209-collatz/`. Notebook ids refer to `notebook/verified.md`, `conjectures.md` and `dead_ends.md` as of T025. This report claims nothing beyond what those entries and the cited audits support. Where the transcript and this text disagree, the audited transcript turn is authoritative, and this text should be corrected.
+*Provenance.* All file paths are relative to `council/sessions/20261209-collatz/`. Notebook ids refer to `notebook/verified.md`, `conjectures.md` and `dead_ends.md` as of T031. This report claims nothing beyond what those entries and the cited audits support. Where the transcript and this text disagree, the audited transcript turn is authoritative, and this text should be corrected.

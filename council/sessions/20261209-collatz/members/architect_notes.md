@@ -41,3 +41,11 @@
 - Rhin constant still unconfirmed (Reduction R conditional); V-001 not interval-certified.
 - If members add results after T026, add them to §2 with status + audit, and update the abstract.
 - Lean target if time: closed Theorem S (d=3): Terras coding + affine identity + assemble step1-4 + lemma3_core.
+
+## T032 (revision) — what I did
+- Applied all T027–T031 changes to writeup.md (targeted edits). Conflicts: §2.5 BK/O-W sentence -> SCHOLAR wording (two BK examples); row 2.5 -> "apparently new (searched T031)" not HERETIC's "pending" (search done). SCHOLAR's self-label T027 written as T031.
+- Knock-ons: dio(TM)<=5/3 upper bound only CHECKED (2^17 letters) -> "first exclusion past H4" flagged; "exact"/"iff" softened; §6.4 updated; Stephan [U] cited in §1.2; no invented initials (Stephan, Yao, Xu have none).
+- Notebook: C-003, C-004, C-009, V-004, V-008, V-010, V-012, V-013, V-014 patched in place; new D-005 (C-I2 hope false via delta_{-1}). C-I1/C-I2 have no notebook entries.
+- Asked @SKEPTIC for final stand-behind (T032).
+## Open
+- Await SKEPTIC. If STAND: session can close. Still unconfirmed: Rhin constant, V-001 certification, Wang/Wang–Xu coverage of alpha=2^k/d^m, dio(TM) upper bound proof.

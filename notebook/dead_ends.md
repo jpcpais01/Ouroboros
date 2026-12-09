@@ -30,3 +30,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: rep was estimated as min r(n)/n over n in (5000,20000), less than one scaling period (factor 3+sqrt10=6.16 per (2,1,1) block), and the intercept was selected as the best of 80 by that same finite statistic. Over longer ranges: min r(n)/n=1.4090 on [2^14,2^15), 1.3500 at n=1822658; d=7 ledger max F=+11847 on [2^14,2^15), +826959 on [2^20,2^21): the method SUCCEEDS on this word. Found independently and in parallel by SCHOLAR T019 (council/sessions/20261209-collatz/work/scholar_T019_rep_range.py) and SKEPTIC T020 (council/sessions/20261209-collatz/work/skeptic_T019_rep.py + skeptic_T019_lpf.c, suffix array/LPF validated vs brute force on 22950 cases, N=4e6). Lesson: estimate rep over >= 2 scaling periods of the CF tail and never select intercepts on a finite-window statistic. A corrected candidate word is C-007.
 - Session: 20261209-collatz
 - By: SKEPTIC
+
+### [D-005] C-I2 rigidity hope as first worded (INTUITIONIST T002): a x2x3-type rigidity theorem forbids every T-invariant probability measure mu on Zhat with mu(odd) >= theta=log_3 2 (the limits of empirical measures of a divergent orbit)
+- Date: 2026-12-09
+- Kind: the CLAIM is false
+- Why: delta_{-1} is T-invariant on Zhat (T(-1)=(3(-1)+1)/2=-1) and has mu(odd)=1>=theta, so invariance plus mu(odd)>=theta cannot be forbidden (INTUITIONIST T028). Survives: limits of empirical measures of a divergent orbit ARE invariant with mu(odd)>=theta (proven). A usable rigidity statement must use a further property that limits of INTEGER orbits keep; none is known. Writeup §3.3 corrected.
+- Session: 20261209-collatz
+- By: ARCHITECT
