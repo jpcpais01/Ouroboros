@@ -11,3 +11,15 @@
 - Doubt: C-I2 rigidity as stated is close to tautological; need a constraint from the real place that is not lost in the limit. Think about what "self-consistency" leaves in the limit measure (e.g. joint law of 3-adic past and 2-adic future must be a product?).
 - Next: count self-consistent words of length K with density >= q; cycles via 2 as root of unity mod D=2^k-3^m.
 - Ask Scholar whether Tao 2019 already gives the joint (past,future) statement.
+
+## T015 (insight) — what I said
+- (a) Liouville ledger score F=(L-P)-(kappa-1)(s+P): lambda_2=1, lambda_inf=kappa-1, |lambda_3|=kappa=lambda_2+lambda_inf. Only E(u)=limsup (L-P)/(s+P) vs kappa-1 matters.
+  HERETIC phi = adversary equalizing windows A,B: x(x+1)=r, r>=1 -> x=1/phi. Level choice r>=phi i.o. -> kappa(kappa-1)<phi. SCHOLAR Thm S (T014) = pigeonhole E>=n/p(n) -> kappa<2.
+  Full game numerics: kappa_c(golden) in [2.6,2.7) ~ phi^2. C-005 (C-I3): inf_Sturmian E = phi; dx+1 covered iff d<=5; 5x+1 all slopes = concrete target.
+  Proven: observation-point invariance (3-adic past gives nothing new for single window).
+- (b) Feller duality: resonant coefficient = W_1 reversed = local records. Genuine-orbit check: E_3 carries ~95-98% of mean. u*2^s test: naive 'real size only' FALSE; C-006 (C-I4) cofactor constant c(u)<1, universal rate.
+## Next
+- Try to PROVE kappa_c(golden)=phi^2 (Ostrowski / defect positions h_n across levels; scale invariance 1:phi:phi^2).
+- Check whether inf E over Sturmian is attained at golden (more slopes, larger N via convergent-only periods for speed).
+- Joint DP for C-I1': resonant character x reversed-walk event (ask Craftsman).
+- Bounded-discrepancy slope-theta words: log-vs-log tie; is there a sharper c_W bound to tip it?

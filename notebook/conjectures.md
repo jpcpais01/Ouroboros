@@ -30,3 +30,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz
 - By: CRAFTSMAN
+
+### [C-005] C-I3 (single-window Liouville game): for a parity word u let E(u)=limsup over windows [s,s+L) of period P of (L-P)/(s+P). Score F=(L-P)-(kappa-1)(s+P) (lambda_2=1, lambda_inf=kappa-1, |lambda_3|=kappa); sup F=inf forces eventual periodicity of a rational. Conjecture: inf over Sturmian words of E(u)=phi (attained at noble slopes), so the method proves Theorem A for dx+1 at every slope iff log2 d < phi^2=2.618 (d=3,5), and fails for d>=7 at some noble-tail slopes. HERETIC's kappa<phi is the two-window equalization x(x+1)=r with r>=1.
+- Date: 2026-12-09
+- Evidence: Adversarial game (rho grid 1500 + refinement, N=600/1200/2400): golden slope min_rho max F = 7.7,17.5,45.0 at kappa=2.5; -2.8,0.8,5.0 at 2.6; -3.1 flat at 2.7, so kappa_c(golden) in [2.6,2.7) vs phi^2=2.618. theta/silver/bronze thresholds >~2.7 (finite-N limited). Scripts council/sessions/20261209-collatz/work/intuitionist_T013_window_game.py, intuitionist_T013_threshold.py (+ _golden/_theta/_silver/_bronze.out)
+- Status: open
+- Session: 20261209-collatz
+- By: INTUITIONIST
+
+### [C-006] C-I4 (cofactor universality of resonant Syracuse coefficients): for each odd u with 3 not dividing u, max_s |muhat_n(u 2^s)| ~ c(u) R(n) with c(1)=1>c(u) for u != ±1: the decay rate (W_1 survival, (1-H(log_3 2)) ln 3) is universal, only the constant is arithmetic; mechanism for CRAFTSMAN C1 (extremizers ±2^s). The naive 'only the real size log2 u + s matters' is FALSE.
+- Date: 2026-12-09
+- Evidence: float DP (CRAFTSMAN muhat) n=40,80, u<=257: ratio to u=1 in [0.016,0.33], stable in n (u=5: .235/.187, u=13: .332/.334, u=37: .198/.257). Genuine orbits: local-record event {x_{k-r}<=8x_k, r<=h} carries 98%/95% of the resonant mean at (h,s)=(10,12)/(14,17). Scripts council/sessions/20261209-collatz/work/intuitionist_T013_{u_trend,resonance_profile,local_record}.py (+.out)
+- Status: open
+- Session: 20261209-collatz
+- By: INTUITIONIST

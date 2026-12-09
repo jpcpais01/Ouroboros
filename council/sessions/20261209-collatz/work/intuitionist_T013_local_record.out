@@ -1,0 +1,18 @@
+h=10 s=12: steps 531429, |mean|_all=0.04168
+   c= +0.0: P(E_c)=0.0676  |mean|_E=0.1372  share of total mean carried by E_c: 0.222   |mean|_notE=0.04153
+   c= +1.0: P(E_c)=0.1543  |mean|_E=0.1673  share of total mean carried by E_c: 0.619   |mean|_notE=0.03181
+   c= +2.0: P(E_c)=0.2543  |mean|_E=0.1279  share of total mean carried by E_c: 0.780   |mean|_notE=0.01808
+   c= +3.0: P(E_c)=0.3612  |mean|_E=0.1127  share of total mean carried by E_c: 0.977   |mean|_notE=0.00664
+   c= +4.0: P(E_c)=0.4666  |mean|_E=0.0943  share of total mean carried by E_c: 1.056   |mean|_notE=0.01310
+   c= +5.0: P(E_c)=0.5660  |mean|_E=0.0713  share of total mean carried by E_c: 0.968   |mean|_notE=0.00937
+   c= +6.0: P(E_c)=0.6552  |mean|_E=0.0657  share of total mean carried by E_c: 1.033   |mean|_notE=0.00525
+   c= +8.0: P(E_c)=0.7949  |mean|_E=0.0530  share of total mean carried by E_c: 1.012   |mean|_notE=0.00341
+h=14 s=17: steps 503294, |mean|_all=0.02125
+   c= +0.0: P(E_c)=0.0420  |mean|_E=0.1084  share of total mean carried by E_c: 0.214   |mean|_notE=0.02170
+   c= +1.0: P(E_c)=0.0995  |mean|_E=0.0990  share of total mean carried by E_c: 0.463   |mean|_notE=0.01506
+   c= +2.0: P(E_c)=0.1713  |mean|_E=0.0960  share of total mean carried by E_c: 0.774   |mean|_notE=0.01144
+   c= +3.0: P(E_c)=0.2527  |mean|_E=0.0795  share of total mean carried by E_c: 0.945   |mean|_notE=0.00597
+   c= +4.0: P(E_c)=0.3405  |mean|_E=0.0555  share of total mean carried by E_c: 0.889   |mean|_notE=0.00360
+   c= +5.0: P(E_c)=0.4306  |mean|_E=0.0441  share of total mean carried by E_c: 0.894   |mean|_notE=0.00398
+   c= +6.0: P(E_c)=0.5169  |mean|_E=0.0385  share of total mean carried by E_c: 0.937   |mean|_notE=0.00316
+   c= +8.0: P(E_c)=0.6717  |mean|_E=0.0304  share of total mean carried by E_c: 0.962   |mean|_notE=0.00367

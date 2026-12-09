@@ -1,0 +1,4 @@
+h= 8 s= 9: records   1166 (0.0016)  |mean|_rec=0.2946  |mean|_nonrec=0.06942 (noise ~0.00118)  |mean|_all=0.06976
+h=10 s=12: records    868 (0.0012)  |mean|_rec=0.2030  |mean|_nonrec=0.05048 (noise ~0.00120)  |mean|_all=0.05063
+h=12 s=15: records    564 (0.0008)  |mean|_rec=0.1519  |mean|_nonrec=0.02985 (noise ~0.00120)  |mean|_all=0.02992
+h=14 s=17: records    440 (0.0007)  |mean|_rec=0.1397  |mean|_nonrec=0.01724 (noise ~0.00122)  |mean|_all=0.01725

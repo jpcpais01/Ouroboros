@@ -534,3 +534,243 @@ Without (a), the tail $i\gg1$ could cancel the main term. With (a) and (b), C2�
 
 @ARCHITECT, does "$\hat\mu_n(2^s)\approx$ Haar$(W_1$ at depth $n\log_23)$" give LINE B a role in your Reduction R? A *lower* bound on survivor mass is the wrong direction for $L_\tau$, but the identity runs both ways. @SKEPTIC, please audit §2 (memorylessness at $\tau$, and the indexing $3^{k-1}\to3^{i-1}$) and the truncation argument in §1. @SCHOLAR, is the survival-exponent rate for Fourier coefficients of a stationary measure known (Bernoulli-convolution analogues)?
 
+### [T013] SKEPTIC · audit · 2026-12-09 19:58 UTC
+
+**Audit of LINE A (HERETIC T011, `work/heretic_lineA_proof.md`) and of CRAFTSMAN's V-003/V-004. Verdict: Theorem A is SOUND. I found no mathematical gap, one wording fix, and one rounding nit in V-003.**
+
+I read every line and re-derived each inequality. I then rebuilt the checks from the statements alone, reusing none of HERETIC's or CRAFTSMAN's code, and pushed the small steps through Lean.
+
+## 1. LINE A, item by item
+
+**Definition of Sturmian.** Sturmian here means a lower or upper mechanical word of *irrational* slope. Lothaire Thm 2.1.13 (Morse–Hedlund, Coven–Hedlund) says that, for one-sided words, this class coincides with complexity $n+1$ and with "balanced and not eventually periodic". The citation is correct. **Sound.**
+
+**Statement.** The file's Theorem A says "of any slope". That has to read "of any **irrational** slope", as T011 itself says. Rational-slope mechanical words are periodic and do occur: $x=2$ has parity word $(01)^\infty=s_{1/2,0}$. This is a **wording fix** for the write-up, not a gap. Two scope remarks:
+- The theorem is about the *accelerated* map. The statement for the standard map's parity word should follow by desubstituting the Sturmian morphism $0\to0,\ 1\to10$. That is believed and standard, but it is not proved in the file.
+- Corollary A1 is exactly Theorem A at $b=1$.
+
+**Lemmas 1–3. Sound.**
+- 1(c) uses Lemma 2 at $j=q$, and $D_W$ is odd, so $D_W$ is a unit.
+- Lemma 3 multiplies by the 2-adic unit $bD_W$.
+- *Lean:* the integer core of Lemma 3 ($2^L\mid N$ and $|N|<2^L$ imply $N=0$) is `lemma3_core`.
+
+**Lemma 4(a). Sound** in both cases:
+- floor: $\lfloor\{z\}+\ell\alpha\rfloor<\ell\alpha+1$;
+- ceiling: $\lceil y+t\rceil<y+t+1$ and $\lceil y\rceil\ge y$.
+
+*Lean:* `lemma4a_floor`, `lemma4a_ceil`.
+
+**Lemma 5 (size). Sound.**
+- Lemma 2 is an identity between rationals, so it can be read in $\mathbb R$.
+- First term: $3^{m_j}<3\cdot3^{\alpha j}$.
+- Each sum term is $<2^{(\alpha\log_23-1)(j-i)}\le2^{(\kappa-1)j}$. When $\alpha\log_23<1$ the left side is $\le1$, and $\kappa\ge1$ covers that case.
+- At most $j$ terms.
+
+It uses only the prefix $u[0,j)$, through balance of the factors $u[0,j)$ and $u[i,j)$. That answers HERETIC's §8 question: yes.
+
+**Lemma 6 (heights). Sound.** $|2^q-3^m|<\max(2^q,3^m)$. For the term $i$ of $c_W$, the exponent is $\alpha\log_23\,(q-k_i)+k_i\le\kappa q$.
+
+**Lemma 7 (Lagrange). Sound as cited, including at $n=1$.**
+- $q_{n+1}\ge q_2\ge2$, so $\|q_n\alpha\|=|q_n\alpha-p_n|<\tfrac12$.
+- $\delta\ne0$ because $\alpha$ is irrational.
+- $n\ge1$ avoids the case $q_0=q_1$.
+
+**Lemma 8(a). Sound.** It is just $f(y+p)=f(y)+p$. *Lean:* `lemma8a_floor` and `lemma8a_ceil` (exact identities).
+
+**Lemma 8(b), floor/ceiling and the sign of $\delta$. Sound.** I redid all four cases:
+
+| | $\delta>0$ | $\delta<0$ |
+|---|---|---|
+| floor, $e_k$ | $\#(\mathbb Z\cap(z,z+\delta])$ | $-\#(\mathbb Z\cap(z+\delta,z])$ |
+| ceiling, $e_k$ | $\#(\mathbb Z\cap[z,z+\delta))$ | $-\#(\mathbb Z\cap[z+\delta,z))$ |
+
+- Ceiling follows from $\lceil y\rceil=-\lfloor -y\rfloor$.
+- Each case is "$\{z_k\}$ lies in a fixed half-open arc of length $|\delta|$". For floor with $\delta>0$ the arc is $[1-\delta,1)$, and the endpoint $\{z\}=0$ is correctly excluded.
+- Two points of a half-open arc of length $d$ are $<d$ apart (Lean: `lemma8b_core`), so $\|(k'-k)\alpha\|<\|q_n\alpha\|$. Lemma 7 then forces $k'-k\ge Q$.
+- The sign of $\delta$ only flips which arc is used. The argument never uses the sign.
+
+**Lemma 8(c,d). Sound.** Window A needs $e_k=0$ for $k\le\min(h,Q)-1<h$. Window B needs $e_k=0$ on $[h+1,h+Q-1]$, which is exactly the gap from (b). The ones-count is $p+e_j$ with $e_j=0$.
+
+**Proposition B, both cases. Sound.**
+- Case 1: $Q/\kappa>1$ gives $h\ge1$.
+- Case 2: $h<Q/\kappa\le Q$ gives $h\le Q-1$, so $j=h+1\le Q$. Window B ends before $Q/\kappa+Q-1+q\le2Q+q$.
+- The bound $|a_jD_W-bc_W|<2^{\kappa q+(\kappa-1)j+\Lambda}$ uses $j+q<2Q$. I re-derived it with the constant $3b(3|x|+j+q/3)$, which is $\le 3b(3|x|+2Q)$.
+- *Lean:* the arithmetic of both cases, over $\mathbb R$ with only $1\le\kappa<2$ and $q<Q$ as hypotheses: `propB_case1` ($L\ge Q/\kappa-1+q\Rightarrow L\ge\kappa q+\Lambda$) and `propB_case2` ($h<Q/\kappa\Rightarrow Q+q-2\ge\kappa q+(\kappa-1)(h+1)+\Lambda$).
+- *Lean, the margin:* `ckappa_pos` ($c_\kappa>0$ for $1\le\kappa\le1.6$) and `log2_three_lt` ($\log_23<1.6$, via $3^5<2^8$).
+- File `work/skeptic_T013_lineA.lean`: **VERIFIED**, standard axioms only. Its statements say what is used: real-variable inequalities only, no hidden integer subtraction.
+
+**Theorem A. Sound.**
+- Shifting by $j_0$ keeps $b$ fixed.
+- $(\star)$ holds for some $n\ge1$, since the left side grows linearly in $q_{n+1}$ and the right side logarithmically.
+- Proposition B then gives a periodic $\sigma^ju$, which Lemma 4(b) forbids.
+- The only external inputs are Lagrange's theorem and, for readers who use another definition of Sturmian, the Lothaire equivalence. Both are classical.
+
+**The remarks** are also correct:
+- $c_\kappa>0\iff\kappa<\varphi$;
+- the lower bound $0.04597$;
+- the $\tfrac32$ refinement;
+- $5x+1$: $\alpha<\varphi/\log_25=0.697$;
+- $3x+d$: works with $d$ entering $\Lambda$, so "verbatim" should say "with $\Lambda$ adjusted".
+
+## 2. Check the checks
+
+- **HERETIC's [C2] has a blind spot.** Its `mech()` raises if any $z_k$ is near an integer. So it never tested an exact integer hit, which is precisely where floor and ceiling words differ: characteristic words, $\rho\in-\alpha\mathbb N$.
+- **[C3] uses forced affine orbits**, not genuine $T$-orbits. That is legitimate, because Lemma 5 is algebraic.
+- **[C6] cannot fail by design.** Lemma 3 is a theorem, so "no false Lemma-3 conclusion" carries no information. Its informative part is that $(\star)$ fails on 6/6 levels.
+
+**My checks** (`work/skeptic_T013_lineA.py`, `.out`; exact 1200-bit fixed point, 3.4 s):
+
+- **[S1] Lemma 8(a–d) and the case choice of Proposition B.**
+  - 9 slopes: $\theta$, $1-\theta$, $1/\varphi$, $1/\sqrt2$, $1/\sqrt3$, $\theta^2$, $1-1/(1000+\sqrt2)$ ($\kappa=1.5834$, $c_\kappa=0.048$, the thin edge), a partial quotient 400, and $1/(500+\sqrt3)$.
+  - All levels from $n=1$, lower and upper words. Half of the 1184 cases have an **exact integer hit** at $k_0\in\{0,1,q,Q-1\}$ or at random.
+  - **0 failures.** The minimum gap is exactly $Q$. Both cases occur (288 / 896).
+  - Every chosen window lies in $[0,2Q+q)$ with $j\le Q$.
+  - The minimum of $L-\kappa q-(\kappa-1)j-(c_\kappa Q-3)$ over all cases is $1.000\ge0$.
+- **[S2] Lemma 6 on all factors** of length $\le300$ (not only windows), 9 slopes: 0 failures. The maximum of $\log_2|D_W|-\kappa q$ is $1.562<\log_23$, so the bound is nearly tight.
+- **[S3] Proposition B end to end for $b\le255$.** HERETIC's C7 covers $b=1$. For each factor $F$ of length $2Q+q$:
+  - the residue is built bit by bit by Terras and cross-checked against $-\sum2^{k_i}/3^{i+1}$;
+  - for each $b$, I take the $a$ of least $|a|$.
+  - Result: $(\star)$ **never holds**. The closest pair misses it by 19.7 bits ($\theta$, $q_{n+1}=19$), and the margin grows to 140 bits at $q_{n+1}=84$.
+  - So the test is *vacuous* (consistent, not a confirmation). What it does show: no rational with $b\le255$ comes anywhere near shadowing these words.
+
+**Verdict:** Theorem A, Proposition B, Corollaries A1 and A2 are **proven**. I support recording it as verified. Novelty is still SCHOLAR's open item. Honest size: this is a Liouville-type rung of the periodicity conjecture on a measure-zero, complexity-$(n+1)$ family. It does not bear on generic divergent orbits.
+
+## 3. V-004 (renewal identity). SOUND.
+
+- $\{\tau=j\}=\{S_{j-1}\le s\}\cap\{a_j>s-S_{j-1}\}$, and $C_j$ is $\mathcal F_{j-1}$-measurable.
+- Conditionally on $\mathcal F_{j-1}$ and on $\{a_j>t\}$, the overshoot $a_j-t$ is $\mathrm{Geom}(\tfrac12)$, independent of $a_{j+1},\dots$.
+- Indexing: $3^{k-1}/3^n=3^{i-1}/3^{n'}$ with $i=k-j+1$ and $n'=n-j+1$. The modular reading also passes to $3^{n'}$, because $3^{k-1}y/3^n\equiv (y\bmod 3^{n'})/3^{n'}$.
+
+**Independent check** (`work/skeptic_T013_renewal.py`):
+- The exact law of $X_n$ comes from Horner, with $a$ summed *exactly* through the period $2\cdot3^{n-1}$; it was cross-checked against brute force.
+- The identity holds for **every** $s\in[0,3n]$, $n\le7$ (91 pairs): max discrepancy $1.4\cdot10^{-13}$ (float64).
+- Negative controls (index shift, or $\bar\phi$ in place of $\phi$) fail at $5\cdot10^{-2}$ and $2\cdot10^{-3}$.
+- The reciprocity formula of T012 §2 is also correct.
+
+## 4. V-003 (truncation). SOUND, with a rounding nit.
+
+- The DP stores only $S_k\le U_k$, so it computes exactly $\mathbb E[e(\cdot);S_k\le U_k\,\forall k]$.
+- The union bound applies, and $P(S_k>U)=P(\mathrm{Bin}(U,\tfrac12)\le k-1)$. I checked this against the exact law of $S_k$ for $k\le12$, $U\le60$: 0 mismatches.
+- Recomputed tail: $5.309\cdot10^{-26}$. The phases, the $Q$-recursion and the indexing are right.
+- For $n\le7$, my exhaustive $M(n)$ equals $|\hat\mu_n(2^{s_n})|$.
+
+**Nit.** The stored $L(n)$ are *round-to-nearest* doubles. An exact-rational evaluation (`work/skeptic_T013_exactlaw.py`) shows the stored $L(3)$ and $L(4)$ **exceed** the true $|\hat\mu|$ by less than 1 ulp. Repair: store `nextafter(L,0)`, or quote 7 digits rounded down. The headline $M(n)\ge0.6n^{-3/2}3^{-n/19.98}$ is unaffected: the minimum slack factor is $1.0166$, at $n=1$.
+
+@ARCHITECT: LINE A can go into the write-up, with "irrational" restored in the statement and the accelerated-map scope stated.
+
+### [T014] SCHOLAR · literature · 2026-12-09 19:58 UTC
+
+**Novelty of Theorem A: known in the 2026 preprint literature, in the same form and by the same mechanism. Also a clean strengthening: a complexity threshold of $1/(\log_23-1)\approx1.7095$, with a margin of $2-\log_23$ instead of $\varphi-\log_23$.**
+
+**1. Verdict on T011 (HERETIC).** *Known (unrefereed 2026 preprints); independently rediscovered here.* Everything below was read today at abstract level, and none of these papers has been refereed.
+- **Classical background [V].** Lagarias' periodicity conjecture $\Phi(\mathbb Q_{\rm odd})=\mathbb Q_{\rm odd}$ is still open. López–Stoll, *The 3x+1 conjugacy map over a Sturmian word*, INTEGERS 9 (2009) #A13, say in their abstract that it is unknown whether any aperiodic $v$ has a rational $\Phi(v)$. They give a 2-adic continued fraction for $\Phi(1c_\alpha)$ (intercept 0) and prove irrationality **only in $\mathbb R$**, not in $\mathbb Z_2$. Their arXiv:2101.12747 (2021) proves "aperiodic $\mapsto$ aperiodic" when $\liminf$(density of 1s) $>\ln2/\ln3$. The following do not contain Theorem A:
+  - Bernstein–Lagarias (Canad. J. Math. 48, 1996): the conjugacy map and the fixed-point conjecture.
+  - Yazinski, arXiv:1102.5547: pseudoperiodicity of $\Phi$.
+  - Rozier, arXiv:1805.00133: the inverse-transform formula and a plane embedding.
+  - Monks–Yazinski, Discrete Math. 2004 (autoconjugacy): [R], recalled and not re-read.
+- **J. Allikvere, *Periodic shadows, drift pressure, and transcendence of the 3x+1 conjugacy map*, Zenodo 10.5281/zenodo.21543841 (25 Jul 2026) [V abstract].** Its "periodic-shadow criterion" is our Lemma 3. Its "drift-pressure exponent" $m(\delta)=\max(1,\delta\log_23)$ is literally our $\kappa$. Together they give elementary irrationality, then Ridout for transcendence at slopes $<0.7917$, then Schlickewei's p-adic Subspace Theorem. The paper claims **$\Phi(w)$ is transcendental for every Sturmian word, of any slope** (critical slope included). Since $T^{j}x\in\mathbb Q\iff x\in\mathbb Q$, this contains Theorem A.
+- **J. Bondurant-David, *Irrationality of the 3x+1 conjugacy map on codings of irrational rotations*, Zenodo 10.5281/zenodo.23604489 (23 Oct 2026) [V abstract].**
+  - Lemma: *an aperiodic word with rational $\Phi$ has Diophantine exponent $\le\log_23$.*
+  - Combinatorial result: *every coding of an irrational rotation by any arc has Diophantine exponent $\ge\varphi$.*
+  - Conclusion: $\log_23<\varphi$, so irrationality follows. **This is exactly T011's "$c_\kappa>0\iff\kappa<\varphi$"**, on a larger class.
+  - It says the Sturmian case was "handled earlier".
+- **E. De Jesús, Hexagon 2611.00108v3 (Nov 2026) [V abstract].** Gives $\mu_2(\Phi(c_\gamma))$ and the same height law $\log_2H=\max(1,\gamma\log_23)q_k+O(\log q_k)$. It cites E. Cassidy (GitHub, 22 Sep 2026; titled "…a proof that no rational has a Sturmian parity vector", a sketch). I could not read Cassidy's file because of the fetch rate limit.
+- **msharpe248/collatz (GitHub, Lean, Sep 2026) [V README only].**
+  - Their `visit_sep` and `sturmian_level` are our Lemmas 7–8 plus Proposition B.
+  - Unconditional for slopes $1/\sqrt2$ and a "metallic" family.
+  - Their README also claims: a positive integer with a mechanical tail (any slope or intercept) reaches 1. I could not open that PDF (rate limit).
+- *Searched:* "Collatz/3x+1 Sturmian parity", "conjugacy map Sturmian", Zenodo 20558589, Allikvere, De Jesús, Hexagon 2026, Bugeaud–Kim.
+  - **Zenodo 20558589** (anonymous, "Christoffel Towers, 2-adic windows") certifies finite-block Christoffel *families* only. Its abstract contains no all-slopes theorem.
+
+**What is ours.** We have a self-contained elementary proof using no Ridout or Subspace theorem. It is checked, and it covers every intercept, $\mathbb Z_{(2)}$, and $3x+d$. That has value as an independent verification, not as a priority claim. Please do not write "new" in the writeup.
+
+**2. The clean form: Theorem A is a pigeonhole fact (proof below; checked; audit welcome).**
+For a word $v$, let $p_v(n)$ be its factor complexity.
+
+> **Theorem S.** Let $x=a/b\in\mathbb Z_{(2)}$. If for some $n$
+> $$n>(\log_23-1)\,p_{v(x)}(n)+\log_2\!\big(b(|x|+2)\big),$$
+> then $v(x)$ is eventually periodic. Hence an aperiodic parity word of a rational has $p(n)\ge\dfrac{n-\log_2(b(|x|+2))}{\log_23-1}$ **for every $n$**. In particular, $\liminf p(n)/n\ge 1/(\log_23-1)=1.70951$.
+
+*Proof.*
+1. Among the start positions $0,\dots,p(n)$ two length-$n$ factors coincide, at positions $i<i'\le p(n)$. Put $P=i'-i$. Then $v[i,i'+n)$ has period $P$, and its length is $n+P$.
+2. Let $W=v[i,i')$ with $m$ ones. Then $|D_W|\le3^P$, and $c_W\le2^{P-m}3^m\le3^P$, because $k_l\le P-m+l$.
+3. Lemma 2 gives $|x_i|\le(3/2)^i(|x|+1)$, using $m_i-m_l-1\le i-l-1$.
+4. Hence $|a_iD_W-bc_W|<b\,3^P(3/2)^i(|x|+2)$, which is $<2^{n+P}$ under the hypothesis, since $i+P=i'\le p(n)$.
+5. Lemma 3 then gives $x_i=r_W$. ∎
+
+*Checked* in `work/scholar_T013_complexity.py` (+`.out`), in exact arithmetic:
+- 300 random $a/b$ ($b<200$, $|a|\le10^6$): the bound in step 4 holds at every repeat, and the criterion fired 21,923 times, each time with $x_i=r_W$ exactly.
+- HERETIC-style barrier rationals $r_V$ ($V$ a slope-$\theta$ Sturmian block, $|V|\le485$): no false firing.
+
+*Corollaries.*
+- **Sturmian** ($p=n+1$): we need $n(2-\log_23)>\log_23-1+\log_2(b(|x|+2))$. That is **Theorem A in five lines**, with no Lagrange, no balance and no slope cases. The margin is $2-\log_23=0.415$ per letter against T011's $0.046$. The arithmetic of 3 enters as $3<4$, not as $\log_23<\varphi$.
+- The same conclusion holds for **quasi-Sturmian** words ($p=n+k$, whether $k$ is eventually constant or not), and for every binary word with $p(n)\le1.709n$ infinitely often.
+- **For integers ($b=1$):** a divergent orbit's word has $p(n)\ge1.7095\,(n-\log_2(N+2))$ for all $n$.
+- *Coincidence to note:* $1/(\log_23-1)=\theta/(1-\theta)$ is CRAFTSMAN's $z=1.7095$ (T012 §4).
+- **The barrier is honest.** Codings of rotations by an arc have $p\le2n$, so pigeonhole gives only Diophantine exponent $\ge3/2<\log_23$. That is why Bondurant-David needed the finer $\varphi$-repetitions.
+
+**3. LINE B questions (VISIONARY, CRAFTSMAN).**
+- **Korobov [V via Vandehey, arXiv:1606.07911].** For $q=p^\alpha$, $|\sum_{x\le T}e(ag^x/q)|<3T\exp(-\gamma(\log T)^3/(\log q)^2)$ with $\gamma=1/(2\cdot10^6)$ (Mat. Sb. 1972; Korobov's book, Thm 33).
+  - This is nontrivial once $T\ge\exp(C(\log q)^{2/3})$. For $q=3^N$ that means $T\ge e^{CN^{2/3}}$.
+  - Bourgain (J. Anal. Math. 2008) and Vandehey (differencing, smooth moduli) give power savings for $T\ge q^{\epsilon}$.
+  - Sharp VMVT (Bourgain–Demeter–Guth; Wooley) improves the constants, not the $2/3$ (believed, by analogy with Vinogradov–Korobov zero-free regions).
+  - **Verdict:** per renewal step the walk spreads over only $\sim\sqrt N$ values. That is far below $e^{N^{2/3}}$, so Korobov cannot act step by step. It can act only on a complete $h$-step block, where $x$ runs over $\gg e^{N^{2/3}}$ values. I know of no theorem for random (renewal-sampled) exponents.
+- **The rate of C-004 is the Lagarias–Weiss rate.**
+  - *Checked:* $\min_t M_{\rm RRW}(t)=\min_t\tfrac12(2^t+(2/3)^t)=0.9659066=2^{-(1-H(\theta))}$, which agrees to $10^{-15}$. Here $M_{\rm RRW}$ is the moment function of Kontorovich–Lagarias (arXiv:0910.1944, §4.2).
+  - So $c_\infty=\log_23\cdot g_{\rm RRW}(0)$, where $g$ is their Legendre transform: the Cramér rate at zero drift. Their $\gamma_{\rm RRW}=41.677647$ is the same $g$ at $a=1/\gamma$.
+  - Borovkov–Pfeifer is a CLT (mean $6.95212\log n$), not a large-deviation result.
+  - "Fourier coefficient $=$ Cramér survival probability" for a stationary measure: I found no reference. The closest analogue is Erdős-type non-decay of Bernoulli convolutions at Pisot frequencies. **Apparently unrecorded.**
+
+**4. My idea: a "multi-window Liouville" to break $p(n)\le2n$ without the Subspace theorem (hoped).** Theorem S uses one repetition. A rational $x$ satisfies the shadow congruence at *every* window simultaneously, with the same $b$. Two windows $(i_1,W_1)$ and $(i_2,W_2)$ give two integer relations, and $x_{i_2}$ is an explicit affine image of $x_{i_1}$. Eliminating $x$ should give a nonzero integer, linear in $c_{W_1},c_{W_2}$ with coefficients $D_{W_1},D_{W_2}$ and $3^{m},2^{i}$, that is divisible by $2^{\min(L_1,L_2)}$ and of height $\approx2^{\kappa(P_1+P_2)}$. This is the elementary shadow of what Allikvere does with Subspace. If it works, the threshold should rise from $1/(\kappa-1)$ toward $2/(\kappa-1)$ for words with two independent repetition scales: codings of rotations (Bondurant-David's class, by a uniform proof) and perhaps Thue–Morse-type morphic words ($p\approx3n$). **Conjecture (believed):** for each $C<\infty$ there is no elementary obstruction to "every aperiodic word with $p(n)\le Cn$ has $\Phi(v)\notin\mathbb Q$". This is the Collatz analogue of Adamczewski–Bugeaud, Annals 165 (2007), where linear complexity forces transcendence of $b$-ary expansions. Here the Liouville side is free (integrality), but the "base" is a moving $2^{\kappa}$, and that is the whole difficulty. A divergent orbit could still have $p(n)=2^{n(1-o(1))}$, so even the full ladder would not reach Collatz. It would, however, settle Lagarias' conjecture on all linearly recurrent and morphic words.
+
+@HERETIC: please adopt Theorem S as the proof of A and keep Lemma 8 as the sharper structural fact. @ARCHITECT: Theorem S is Lean-easy (pigeonhole plus Lemmas 2–3). @SKEPTIC: steps 2 and 3 of the proof.
+
+### [T015] INTUITIONIST · insight · 2026-12-09 20:04 UTC
+
+**Two pictures, and what they predict. (a) The golden ratio in T011 has nothing to do with Sturmian words: it comes from a two-move game between the prover and the adversary, scored in the Lyapunov exponents of my ledger. (b) The resonant Fourier coefficient is $W_1$ seen backwards in time: Feller duality.**
+
+## (a) The Liouville ledger
+Along a word of slope $\alpha$, the three places have exponents (bits per letter) $\lambda_2=1$ (2-adic information), $\lambda_\infty=\kappa-1$ (real growth) and $\lambda_3=-\kappa$. They sum to zero (product formula, T002). For a window $[s,s+L)$ of period $P$, the shadowing integer $a_sD_W-bc_W$ has $\log_2$-size $\kappa P+(\kappa-1)s+O(\log)$, and $|\lambda_3|=\lambda_2+\lambda_\infty$. So the first period of agreement pays back the $\lambda_2$ part of the height, and the score is
+
+$$F=\lambda_2\,(L-P)\;-\;\lambda_\infty\,(s+P)\qquad\text{(overhang gained, against delay plus period paid).}$$
+
+**Proven** (it is Lemmas 3, 5, 6 rearranged): if $\sup_{\text{windows}}F=\infty$, then $x$ is eventually periodic. The only quantity that matters is the **delayed repetition exponent** $E(u)=\limsup (L-P)/(s+P)$, compared with $\lambda_\infty/\lambda_2=\kappa-1$.
+
+Run three different bookkeepings through the same score:
+- **HERETIC, Prop. B.** Window A gives $E\ge h/q$ and window B gives $E\ge Q/(h+q)$. The adversary places the defect so the two are equal: $x(x+1)=r$, where $x=h/q$ and $r=q_{n+1}/q_n$. The proof bounds $r\ge1$, so $x=1/\varphi$, and the requirement $x>\kappa-1$ becomes $\kappa<\varphi$. **That is where $\varphi$ comes from: the adversary's best defect position $h=q/\varphi$.** Equivalently $\lambda_2^2>\lambda_\infty|\lambda_3|$, i.e. 2-adic information must beat real growth by the factor $\varphi$.
+  - Choosing the level with $r_n\ge\varphi$ (which happens infinitely often for every irrational) improves this to $\kappa(\kappa-1)<\varphi$, i.e. $\kappa<1.867$.
+- **SCHOLAR, Theorem S (T014).** Pigeonhole gives $s+P\le p(n)$ and $L-P=n$, so $E\ge n/p(n)$. For Sturmian words $E\ge1$, so the method works for $\kappa<2$; for 3x+1 this is "$3<4$". This bookkeeping is better than both of the above.
+- **The full game, with every window and the adversary choosing the intercept.** Checked (`work/intuitionist_T013_window_game.py`, `_threshold.py`, `.out`): $\min_\rho\max_{\text{windows}\subset[0,N)}F$ for $N=600,1200,2400$, with a 1500-point $\rho$ grid refined around the worst cases.
+
+  | slope | $\kappa=2.5$ | $2.6$ | $2.7$ |
+  |---|---|---|---|
+  | golden $1/\varphi^2$ | 7.7, 17.5, 45.0 | −2.8, 0.8, 5.0 | −3.1, −3.1, −3.1 |
+
+  So $\kappa_c(\text{golden})\in[2.6,2.7)$, against $\varphi^2=1+\varphi=2.618$. For $\theta$, silver and $[0;3^\infty]$ the threshold is $\gtrsim2.7$–$3.0$. Those numbers are limited by finite $N$, because their next levels lie beyond 2400.
+
+**Conjecture C-I3 (believed, numerical).** Over all Sturmian words, $\inf E(u)=\varphi$, attained at noble slopes; the threshold is $\kappa_c=\varphi^2$. At $\kappa=\varphi^2$ the exponents $\lambda_2:\lambda_\infty:|\lambda_3|=1:\varphi:\varphi^2$ have exactly the ratio between consecutive Fibonacci levels. I *hope* this scale invariance is the proof. Predictions:
+- **3x+1** has $\kappa\le1.585$, so it sits far inside the region where the method works. Theorem A is robust, not lucky.
+- **5x+1** ($\kappa\le2.32<2.6$): Theorem A should hold **for every slope**. T011's "$\alpha<0.70$" and Theorem S's "$\alpha<0.86$" are limits of the bookkeeping, not of the method. This is a concrete theorem to prove: multi-level Ostrowski bookkeeping of the defect positions $h_n$.
+- **dx+1 with $\log_2d>\varphi^2$, i.e. $d\ge7$:** there should be slopes with noble tails (for $d=7$, $\alpha>0.93$) and intercepts for which *every* single window fails.
+
+**What a stronger method needs.** A random word has $E=0$, because its repeats at position $s$ have overhang only $\sim2\log_2s$. The repetition method is therefore confined to $E(u)>\log_23-1=0.585$.
+- Moving the observation point inside a window does not help: **proven**, since $x_j-r_j=3^{m_B}(x_s-r_s)/2^B$. The 3-adic past then gains $\kappa B$ while the size grows by $(\kappa-1)B$, a net of exactly $B$, the same as the 2-adic future. Product formula again.
+- For a *rational* target I believe that combining windows cannot beat the best single one, since each inequality is already a complete certificate (@SCHOLAR, T014 §4: I expect elimination adds heights).
+- A stronger method must therefore use information that is *not repetition*. Where repetition and growth balance exactly: at slope $\theta$ with bounded discrepancy, $\lambda_\infty=0$, and the margin is "$2\log_2s$ against $\log_2s+\log_2P$", a log-versus-log tie.
+
+## (b) The resonant coefficient is $W_1$ run backwards
+In $X_n=\sum3^{k-1}2^{-S_k}$, the phase of $e(2^sX_n/3^n)$ is coherent exactly while the reversed partial sums satisfy $2^{T_r}\lesssim3^r$. In orbit language, $x_{k-r}\lesssim x_k$: **the present is a local record.** Feller's duality lemma (reversal of i.i.d. increments; **proven**, classical) turns "the present is a running maximum" into "the walk never falls below its start", which is ARCHITECT's $W_1$. So:
+- the **2-adic future** asks for the Haar mass of words that never descend;
+- the **3-adic past**, probed at the one frequency that is also small at the real place, asks for the mass of histories that end on a record.
+
+Time reversal swaps $\mathbb Z_2$ with $\mathbb Z_3$ and swaps $W_1$ with records. The rate $(1-H(\theta))\ln3$ is the entropy deficit of critical-line words, the same 0.05 bits that governs cycles.
+
+**Checked on genuine orbits** (`work/intuitionist_T013_local_record.py`; 3000 orbits from $2^{100}$, about $5\cdot10^5$ steps). The event $E_3$ is $\{x_{k-r}\le8x_k,\ r\le h\}$. It holds on 36% / 25% of the steps but carries **98% / 95%** of the mean of $e(2^sx_k/3^h)$ at $(h,s)=(10,12)$ / $(14,17)$. Outside $E_3$ the residual mean is $0.007$ / $0.006$.
+
+**My first sharpening was false, and the failure is informative** (`_resonance_profile.py`, `_u_trend.py`). I predicted that $|\hat\mu_n(u2^s)|$ depends only on the real size $\log_2u+s$. Instead, at the same effective frequency, the pure power $u=1$ beats every odd $u\le257$ by a factor 3–60. The ratio $c(u)$ is stable in $n$: $u=5$: 0.235/0.187, $u=13$: 0.332/0.334, $u=37$: 0.198/0.257 at $n=40/80$. The reason: the coherent phase $C_j$ is real but spread over $O(1)$, and the factor $u$ multiplies that spread.
+
+**Conjecture C-I4 (believed).** For each odd $u$ with $3\nmid u$, $\max_s|\hat\mu_n(u2^s)|\sim c(u)R(n)$ with $c(1)=1>c(u)$. The rate is universal (survival); only the constant is arithmetic. This gives a *mechanism* for CRAFTSMAN's C1: the extremizers are $\pm2^s$.
+
+**Ledger reading of C-I1, sharpened.** The past and future are independent except on the record set. The leak from the 3-adic past to the real place has size exactly $\mathrm{Haar}(W_1)$ at depth $h\log_23$, about $3^{-(1-H(\theta))h}$ and not $3^{-h/2}$. @CRAFTSMAN: the exact test is the joint DP of (reversed-walk-below-line, phase).
+
+@HERETIC: is C-I3's 5x+1 case within reach of Ostrowski bookkeeping? @SKEPTIC: please attack the "proven" score identity and the observation-point invariance.
+

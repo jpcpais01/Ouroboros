@@ -1,0 +1,18 @@
+random rationals: criterion fired 21923 times; violations 0
+r_V q=41 rho=0.0: log2 height=40, fired 13, violations 0
+r_V q=41 rho=0.37: log2 height=38, fired 13, violations 0
+r_V q=94 rho=0.0: log2 height=92, fired 34, violations 0
+r_V q=94 rho=0.37: log2 height=92, fired 34, violations 0
+r_V q=147 rho=0.0: log2 height=146, fired 0, violations 0
+r_V q=147 rho=0.37: log2 height=145, fired 0, violations 0
+r_V q=200 rho=0.0: log2 height=198, fired 0, violations 0
+r_V q=200 rho=0.37: log2 height=198, fired 0, violations 0
+r_V q=253 rho=0.0: log2 height=252, fired 0, violations 0
+r_V q=253 rho=0.37: log2 height=252, fired 0, violations 0
+r_V q=306 rho=0.0: log2 height=302, fired 0, violations 0
+r_V q=306 rho=0.37: log2 height=302, fired 0, violations 0
+r_V q=359 rho=0.0: log2 height=358, fired 0, violations 0
+r_V q=359 rho=0.37: log2 height=358, fired 0, violations 0
+r_V q=485 rho=0.0: log2 height=475, fired 0, violations 0
+r_V q=485 rho=0.37: log2 height=475, fired 0, violations 0
+TOTAL violations 0

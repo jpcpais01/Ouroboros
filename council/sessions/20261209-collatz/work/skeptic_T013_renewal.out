@@ -1,0 +1,12 @@
+law(n=1) vs brute force (truncated a_i): max diff 6.06e-13
+law(n=2) vs brute force (truncated a_i): max diff 5.49e-13
+law(n=3) vs brute force (truncated a_i): max diff 8.57e-08
+n=1: s=0..3, max |lhs-rhs| so far 3.93e-16; e.g. s=round(n log2 3): lhs=-5.000000e-01-2.886751e-01j
+n=2: s=0..6, max |lhs-rhs| so far 4.22e-16; e.g. s=round(n log2 3): lhs=1.906605e-01-1.140067e-01j
+n=3: s=0..9, max |lhs-rhs| so far 4.29e-15; e.g. s=round(n log2 3): lhs=1.041237e-01-9.009277e-02j
+n=4: s=0..12, max |lhs-rhs| so far 4.29e-15; e.g. s=round(n log2 3): lhs=3.440367e-02+6.937093e-02j
+n=5: s=0..15, max |lhs-rhs| so far 1.97e-14; e.g. s=round(n log2 3): lhs=2.920789e-02-2.776299e-02j
+n=6: s=0..18, max |lhs-rhs| so far 3.41e-14; e.g. s=round(n log2 3): lhs=2.272050e-02-7.775806e-04j
+n=7: s=0..21, max |lhs-rhs| so far 1.42e-13; e.g. s=round(n log2 3): lhs=-1.162930e-02+1.816584e-02j
+91 (n,s) pairs, max discrepancy 1.42e-13
+negative controls at (6,9): index shift n-j -> 4.68e-02; conj(phi) -> 1.74e-03 (both must be >> 1e-12)

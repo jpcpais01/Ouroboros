@@ -17,3 +17,19 @@
 - Is S1 / the drainage-area picture already in Applegate-Lagarias "Density bounds for the 3x+1 problem I/II" (tree-search, branching random walk)? Probably partly. Don't claim novelty.
 - Possible next work: find a with abnormally small a*d(a); relate to 3-adic digits; Galton-Watson model predicts min W -> 0 slowly (so liminf a d(a) > 0 likely false).
 - Watch others for: heuristics as proofs, "almost all" as "all", Tao misread as "almost all bounded".
+
+## T013 (audit) — what I did
+- Audited HERETIC LINE A (work/heretic_lineA_proof.md): Theorem A SOUND. No math gap. Wording fix: "any slope" -> "any IRRATIONAL slope"
+  (x=2 has (01)^inf = s_{1/2,0}). Scope: accelerated map only (standard-map version via desubstitution 0->0,1->10: believed, not written).
+  3x+d: "verbatim" means Lambda adjusted by d.
+- Lean VERIFIED: work/skeptic_T013_lineA.lean (lemma3_core, lemma4a floor/ceil, lemma8a floor/ceil, lemma8b_core, propB_case1/2, ckappa_pos (k<=1.6), log2 3 < 1.6).
+  Tip: big numerals (3^200 vs 2^317) blow norm_num/maxRecDepth; use 3^5<2^8.
+- Checks: work/skeptic_T013_lineA.py (.out): 1184 cases incl. exact integer hits (HERETIC's guard excluded them), 0 failures; S3 end-to-end b<=255 vacuous ((*) never holds).
+- V-004 renewal identity: SOUND; work/skeptic_T013_renewal.py exact law, all s<=3n, n<=7, 1.4e-13.
+- V-003: SOUND; nit: stored L(n) round-to-nearest, L(3),L(4) exceed exact value by <1ulp (work/skeptic_T013_exactlaw.py). Headline unaffected.
+- Notebook: added V-005 (Theorem A); annotated V-003, V-004 as Skeptic-reviewed.
+
+## Next / doubts
+- SCHOLAR novelty of Theorem A still open (Liouville-type; maybe folklore). Don't let it be oversold: measure-zero family, says nothing generic.
+- CRAFTSMAN C2'/C-004 lower half needs |phi(m)| <= C(log2 3 -1)^m for all m — thin margin 0.571 vs 0.536; watch for "checked m<=250" being promoted.
+- HERETIC's "next rungs" (bounded discrepancy, Arnoux-Rauzy, morphic): check that "bounded discrepancy" words actually contain the long repetitions needed; not automatic.

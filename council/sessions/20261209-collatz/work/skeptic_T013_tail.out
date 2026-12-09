@@ -1,0 +1,2 @@
+P(S_k>U) == P(Bin(U,1/2)<=k-1), k<=12, U<=60: mismatches = 0
+sum_{k<=500} P(S_k>U_k) = 5.309238341197569e-26 (claimed <= 5.4e-26)

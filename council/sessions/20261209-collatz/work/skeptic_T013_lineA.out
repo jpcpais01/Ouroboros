@@ -1,0 +1,19 @@
+[S1] theta              kappa=1.0000 c_k=1.0000: 128 cases (64 with exact integer hit), case1/case2 = [21, 107], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S1] 1-theta            kappa=1.0000 c_k=1.0000: 112 cases (56 with exact integer hit), case1/case2 = [23, 89], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S1] 1/phi              kappa=1.0000 c_k=1.0000: 272 cases (136 with exact integer hit), case1/case2 = [71, 201], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S1] 1/sqrt2            kappa=1.1207 c_k=0.7715: 144 cases (72 with exact integer hit), case1/case2 = [41, 103], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.202
+[S1] 1-1/(1000+sqrt2)   kappa=1.5834 c_k=0.0482: 48 cases (24 with exact integer hit), case1/case2 = [27, 21], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 602.577
+[S1] big pq 400         kappa=1.1885 c_k=0.6529: 80 cases (40 with exact integer hit), case1/case2 = [23, 57], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.069
+[S1] 1/(500+sqrt3)      kappa=1.0000 c_k=1.0000: 64 cases (32 with exact integer hit), case1/case2 = [15, 49], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S1] 1/sqrt3            kappa=1.0000 c_k=1.0000: 208 cases (104 with exact integer hit), case1/case2 = [41, 167], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S1] theta^2            kappa=1.0000 c_k=1.0000: 128 cases (64 with exact integer hit), case1/case2 = [26, 102], failures = 0, min gap/Q = 1.000, height failures = 0, min slack of L-kq-(k-1)j-(c_k Q-3) = 1.000
+[S2] Lemma 6 on all factors (9 slopes, |W|<=300): failures = 0; max log2|D_W|-kq = 1.562 (<1.585), max log2 c_W - kq - log2 q = -0.678 (<0)
+[S3] theta      n=4 q=8 Q=19 ell=46: 47 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 19.7 bits
+[S3] theta      n=5 q=19 Q=65 ell=149: 150 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 76.5 bits
+[S3] theta      n=6 q=65 Q=84 ell=233: 234 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 140.5 bits
+[S3] 1/phi      n=6 q=13 Q=21 ell=55: 56 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 27.4 bits
+[S3] 1/phi      n=7 q=21 Q=34 ell=89: 90 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 47.5 bits
+[S3] 1/phi      n=8 q=34 Q=55 ell=144: 145 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 81.1 bits
+[S3] 1/sqrt2    n=3 q=7 Q=17 ell=41: 42 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 17.4 bits
+[S3] 1/sqrt2    n=4 q=17 Q=41 ell=99: 100 factors x 128 odd b<=255: (*) held in 0 cases, conclusion violated in 0; min over (F,b) of Lambda - (c_k Q - 3) = 61.3 bits
+TOTAL S1 failures: 0
