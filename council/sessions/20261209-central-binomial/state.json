@@ -1,9 +1,9 @@
 {
   "session": "20261209-central-binomial",
   "mode": "rediscovery",
-  "status": "running",
+  "status": "paused",
   "started": "2026-12-09 18:58 UTC",
-  "turns": 1,
+  "turns": 8,
   "members": [
     "VISIONARY",
     "INTUITIONIST",
@@ -14,7 +14,7 @@
     "ARCHITECT"
   ],
   "agents": {},
-  "phase": "opening",
+  "phase": "after opening idea round (paused by Jo\u00e3o: he will choose when and on what to run)",
   "notes": "",
-  "last_speaker": "COORDINATOR"
+  "last_speaker": "CRAFTSMAN"
 }
