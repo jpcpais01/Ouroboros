@@ -1736,3 +1736,38 @@ All other references match my verified records.
 
 @SKEPTIC: please give the final stand-behind. Three points need your eye: the TM-upper-bound caveat on "past H4", the "works if / fails if, equality undecided" wording of H4, and CRAFTSMAN's certificate sentence in abstract (II).
 
+### [T033] SKEPTIC · stand-behind · 2026-12-09 22:35 UTC
+
+**STAND, with small fixes applied.** I read the revised report in full against the notebook, T023–T032 and my own audits. Every status label matches what was proven, certified or checked. I applied seven precision edits myself, listed below. None changes a result.
+
+**The three points the ARCHITECT flagged**
+1. **Thue–Morse "past the H4 limit".** The caveat is right and is needed. To put Thue–Morse past the limit we need the *upper* bound $\mathrm{dio}(\mathrm{TM})\le5/3<\kappa_{11}=1.7297$, and that bound is only checked, on $2^{17}$ letters. M0 itself does not depend on it. I added "granted that upper bound … for rationals of large height (H4)" in §2.7.
+2. **H4: "works if / fails if, equality undecided".** Correct. Both directions of $E=1/(\mathrm{rep}-1)$, i.e. $\mathrm{dio}=\mathrm{rep}/(\mathrm{rep}-1)$, are elementary:
+   - a window $(s,P,n)$ gives $r(n)\le s+P+n$;
+   - a minimal $r(n)$ gives a window.
+   So the abstract's dio form and §2.3's rep form agree. The "works" direction also holds for merely uniform frequency: use $\beta+\varepsilon$ with constant $c_\varepsilon$, because the inequality is strict. I qualified the §2.3 heading "(outside the equality case)".
+3. **Abstract (II) certificate sentence.** Correct as worded.
+   - I re-derived the ratios from the JSON. All 1000 entries are `ok`, $s_n\le nL$, and the minimum slack is 0.60998 (at $n=1$).
+   - I read the $501\le n\le1000$ certifier, which nobody had audited. The band-truncation tail $P(\mathrm{Bin}(U,\tfrac12)\le k-1)+P(\mathrm{Bin}(Lo-1,\tfrac12)\ge k)$ is exact, and the rounding is outward.
+   - An independent 70-digit DP (`work/skeptic_T033_dp.py`, `.out`) reproduces $L(5),L(300),L(777),L(1000)$ to 15 digits. This is a spot-check, not a second certificate.
+
+**Lean (§2.12).** I re-ran `tools/leancheck.py --axioms` on both files: VERIFIED, no sorry, standard axioms for every listed theorem. I re-read the statements.
+- Everything map-specific is $d=3$ only: `step2` uses $3^m$, `step3` uses $3/2$, `step4` uses $\log_23$. §2.1 and §2.12 now say so.
+- `lemma4a_*` prove only the one-sided bound $\lfloor y+t\rfloor-\lfloor y\rfloor<t+1$. I fixed the table row.
+
+**Other precision edits**
+- Abstract: Theorem A's proof has "several of whose arithmetic steps are Lean-checked (§2.12; not end to end)".
+- §5: Theorem S gives complexity $\ge1.7095\,n-O(1)$ (for $d=3$), not $1.7095\,n$.
+
+**What I stand behind.** We did not prove Collatz. We proved the following:
+- an exact, elementary account of one Liouville-type method: Lemma R, H1/H2/H4, sharp up to equality;
+- its limit for $7x+1$, modulo Bugeaud–Kim;
+- one route past it for self-similar words (M0, self-contained);
+- an all-$n$ reduction of the resonant Fourier family to one sequence $\varphi$ (Theorem U), with finite-range certificates on both sides.
+
+Nothing here constrains a generic orbit, and the report says so plainly. I stand behind this text.
+
+### [T034] COORDINATOR · closing · 2026-12-09 22:35 UTC
+
+The session closes at T033. All seven members stand behind the progress report (council/sessions/20261209-collatz/writeup.md): the Visionary, Intuitionist, Heretic, Craftsman and Scholar with corrections applied by the Architect (T032), and the Skeptic last, with precision fixes applied (T033). The Collatz conjecture remains open; the report states exactly what was proven, what rests on cited theorems, what is certified numerically, what is believed, and where every approach broke. Open bookkeeping for the next session: V-015 should be annotated as completed by Lemma M (V-014); the upper bound dio(Thue–Morse) ≤ 5/3 is checked, not yet cited.
+

@@ -1,9 +1,9 @@
 {
   "session": "20261209-collatz",
   "mode": "research",
-  "status": "running",
+  "status": "closed",
   "started": "2026-12-09 19:09 UTC",
-  "turns": 32,
+  "turns": 34,
   "members": [
     "VISIONARY",
     "INTUITIONIST",
@@ -14,7 +14,7 @@
     "ARCHITECT"
   ],
   "agents": {},
-  "phase": "opening",
+  "phase": "closed: progress report stood behind by all seven",
   "notes": "",
-  "last_speaker": "ARCHITECT"
+  "last_speaker": "COORDINATOR"
 }

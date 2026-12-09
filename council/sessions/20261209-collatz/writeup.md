@@ -10,7 +10,7 @@
 
 We did not prove the Collatz conjecture. This report records what the council proved, certified, believed and abandoned in one session. The work has two halves.
 
-**(I) Structured parity words of rationals.** By a Liouville-type shadowing argument, a rational number $x=a/b$ (odd $b$) cannot have a parity word that is eventually Sturmian under $3x+1$. That result (Theorem A) is already in unrefereed 2026 preprints; we give an independent, audited, elementary proof whose arithmetic steps are Lean-checked. We extend it as follows:
+**(I) Structured parity words of rationals.** By a Liouville-type shadowing argument, a rational number $x=a/b$ (odd $b$) cannot have a parity word that is eventually Sturmian under $3x+1$. That result (Theorem A) is already in unrefereed 2026 preprints; we give an independent, audited, elementary proof, several of whose arithmetic steps are Lean-checked (§2.12; not end to end). We extend it as follows:
 - to $5x+1$ at every slope (Theorem A₅, modulo a theorem of Bugeaud–Kim);
 - to every $dx+1$ at almost every slope;
 - to a description of when a single repetition can exclude a word: the method works if the Diophantine exponent of the word exceeds the "height loss" $\kappa=\max(1,\beta\log_2d)$, for words with a uniform letter frequency $\beta$, such as Sturmian words, outside the equality case, and fails if it is smaller. This threshold is sharp; for $7x+1$ it is the slope $0.894059\ldots$, modulo Bugeaud–Kim.
@@ -143,7 +143,7 @@ Here $\mathrm{dio}$ and $\mathrm{rep}$ are Bugeaud–Kim's Diophantine and repet
 
 **How it was checked.**
 - **Audit:** SKEPTIC T016, step by step.
-- **Lean VERIFIED** (standard axioms; recompiled by the ARCHITECT today), `work/skeptic_T016_thmS.lean`:
+- **Lean VERIFIED** (standard axioms; recompiled by the ARCHITECT today and by SKEPTIC T033), `work/skeptic_T016_thmS.lean`. Steps 2–4 are formalised for $d=3$ only (constants $3$, $3/2$, $\log_23$); the general-$d$ forms are pen-and-paper:
   - `step1`: pigeonhole implies periodicity;
   - `step2`: $c_W+2^P\le2^{P-m}3^m$;
   - `step3`: the real orbit bound;
@@ -196,7 +196,7 @@ Two scope notes:
 - Bondurant-David [U] proves the irrationality, via $\log_23<\varphi$, on codings of rotations.
 - What the council has is an independent, elementary, audited proof. It uses neither Ridout nor the Subspace theorem, and it covers every intercept, all of $\mathbb Z_{(2)}$, and $3x+d$ (with the constant $\Lambda$ adjusted). **We claim no novelty for Theorem A.**
 
-### 2.3 The repetition exponent decides the single-window method: Lemma R, H1, H2, H4
+### 2.3 The repetition exponent decides the single-window method (outside the equality case): Lemma R, H1, H2, H4
 *HERETIC T017, full proofs in `work/heretic_T016_rep_theorem.md`; audited by SKEPTIC T020.*
 
 **Setting.** $u$ satisfies $(\beta,c)$ if every factor $w$ has $|w|_1\le\beta|w|+c$. Put $\kappa=\max(1,\beta\log_2d)$. Let $r_u(n)$ be Bugeaud–Kim's repetition function: the length of the shortest prefix containing two occurrences of some length-$n$ factor. Then $\mathrm{rep}(u)=\liminf r_u(n)/n$.
@@ -335,7 +335,7 @@ Then $f(\alpha)\in\mathbb Q_p$ is transcendental. The archimedean size of $\alph
 
 **Theorem M0 (proven).** For every odd $d\ge3$ and every constant-weight $k$-uniform binary morphism $\sigma$ with an aperiodic fixed point $v$, $\Phi_d(v)$ is transcendental. Hence no algebraic $x\in\mathbb Z_2$, and in particular no rational, has a $T_d$-parity word with a tail equal to $v$, or to a fixed point of any power $\sigma^j$ (INTUITIONIST's strengthening).
 
-**Why it matters.** Under $11x+1$, Thue–Morse has $\mathrm{dio}=5/3<\kappa_{11}=1.7297$ (lower bound: the prefix in Adamczewski–Cassaigne, Compositio 142 (2006), proof of Thm 6.1; upper bound **checked**: max $n/(s+P)=2/3$ over all windows of the first $2^{17}$ letters, `work/scholar_T027_tm_dio.out`; the value 5/3 was not found in BKS), so Lemma R cannot certify it. M0 excludes it for every $d$. This is the **first exclusion past the H4 limit**, with one caveat: "past the limit" needs the upper bound $\mathrm{dio}(\mathrm{TM})\le5/3$, which is checked on a prefix, not proven. INTUITIONIST T024 explains why it works: the height loss $\kappa$ moves from the exponent to a constant, and exact self-similarity pays for it.
+**Why it matters.** Under $11x+1$, Thue–Morse has $\mathrm{dio}=5/3<\kappa_{11}=1.7297$ (lower bound: the prefix in Adamczewski–Cassaigne, Compositio 142 (2006), proof of Thm 6.1; upper bound **checked**: max $n/(s+P)=2/3$ over all windows of the first $2^{17}$ letters, `work/scholar_T027_tm_dio.out`; the value 5/3 was not found in BKS), so, granted that upper bound, Lemma R cannot certify it for rationals of large height (H4). M0 excludes it for every $d$. This is the **first exclusion past the H4 limit**, with one caveat: "past the limit" needs the upper bound $\mathrm{dio}(\mathrm{TM})\le5/3$, which is checked on a prefix, not proven. INTUITIONIST T024 explains why it works: the height loss $\kappa$ moves from the exponent to a constant, and exact self-similarity pays for it.
 
 **How it was checked.**
 - **Proof:** SKEPTIC T023.
@@ -401,6 +401,7 @@ Consequences:
   - Method: Arb balls, phases from exact rationals, and an exact-rational truncation tail. For $n\le500$: 320-bit balls, tail $\le5.31\cdot10^{-26}$ (`work/craftsman_T010_certify.py`). For $501\le n\le1000$: $400+n/2$ bits, tail $\le7.25\cdot10^{-43}$ (`work/craftsman_T016_certL.py` + `craftsman_T016_certify.py`).
   - Values: `craftsman_T016_certified_R_1000.json`.
   - SKEPTIC T013 audited the truncation. Nit: the stored doubles should be read as rounded down in the 7th digit.
+  - SKEPTIC T033 read the $501\le n\le1000$ code (band truncation, exact binomial tail bounds, outward rounding: correct) and reproduced $L(5)$, $L(300)$, $L(777)$, $L(1000)$ to 15 digits with an independent 70-digit DP (`work/skeptic_T033_dp.py`, `.out`). That is a spot-check, not a second certificate.
 - **Upper bound.** For every $1\le n\le600$,
   $$\max_{0\le s\le nL}|\hat\mu_n(2^s)|\le0.834\cdot3^{-(1-H(\theta))n}.$$
   - CRAFTSMAN's float computation was not rigorous as computed.
@@ -429,12 +430,12 @@ These are stated in the transcript with complete short arguments. Those marked �
 | Finite form of S (exact least shadow height) | CRAFTSMAN T018 §4 | proven (SKEPTIC T020); lattice table not re-run |
 
 ### 2.12 What is formalised in Lean
-Both files were recompiled by the ARCHITECT at write-up time. Each gives `VERIFIED: no errors, no sorry`, and SKEPTIC's runs report standard axioms only.
+Both files were recompiled by the ARCHITECT at write-up time and again by SKEPTIC at T033 (`tools/leancheck.py --axioms`). Each gives `VERIFIED: no errors, no sorry`, with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`) for every theorem below. Everything specific to the map is formalised for $d=3$ only.
 
 | File | Theorems | What they say |
 |---|---|---|
 | `work/skeptic_T013_lineA.lean` | `lemma3_core` | $2^L\mid N$ and $\lvert N\rvert<2^L$ imply $N=0$ (core of the shadowing lemma) |
-| | `lemma4a_floor`, `lemma4a_ceil` | balance of mechanical words |
+| | `lemma4a_floor`, `lemma4a_ceil` | one-sided balance of mechanical words: $\lfloor y+t\rfloor-\lfloor y\rfloor<t+1$ (and the ceiling form) |
 | | `lemma8a_floor`, `lemma8a_ceil`, `lemma8b_core` | the two-windows lemma: shift identity, arc separation |
 | | `propB_case1`, `propB_case2` | real-variable arithmetic of both cases of Proposition B |
 | | `ckappa_pos`, `log2_three_lt` | $c_\kappa>0$ for $1\le\kappa\le1.6$; $\log_23<1.6$ |
@@ -568,7 +569,7 @@ This depends only on the continued-fraction tail of $\alpha$, and equals $\mu^*$
   - its odd-step frequency is $0.50002$ and the feedback test is flat (T002);
   - a random word has $\mathrm{rep}=\infty$, i.e. $E=0$ and $\mathrm{dio}=1$;
   - the least height of a rational following a random word for $N$ steps is $\approx2^{N/2}$, the generic value. Sturmian words have Liouville-type dips far below it: slope $\theta$ gives $H_{\min}(400)=2^{89.3}$. Thue–Morse and Tribonacci sit at the generic value (CRAFTSMAN T018 §4, `work/craftsman_T016_shadow.py`; checked, table not re-run by the auditor).
-- Theorem S says an aperiodic rational word must have complexity at least $1.7095\,n$. Words of maximal complexity satisfy that trivially. **No exclusion proved here constrains a generic word.**
+- Theorem S says an aperiodic rational word must have complexity at least $1.7095\,n-O(1)$ (for $d=3$). Words of maximal complexity satisfy that trivially. **No exclusion proved here constrains a generic word.**
 
 **The κ / height barrier.**
 - Lemma R is literally Liouville's inequality with one change: the periodic approximant $r_W=c_W/(2^P-d^m)$ has height $2^{\kappa P}$, not $2^P$. The "digits" $c_W$ outweigh the base.

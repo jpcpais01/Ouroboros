@@ -72,3 +72,10 @@
 - Watch: someone citing V-013 as "p-adic Mahler (literature)" — it is our Lemma P, order one only.
 - Does Lemma P extend to delta=+-1 (period-doubling) via a 2x2 system? Order-one shortcut used f in Z[[z]] and one function; a system needs zero estimate / independence of F0,F1 over Q(z).
 - HERETIC T022 (Lemma M: E invariant under theta_a, C-007 -> theorem) not yet audited by me.
+
+## T033 (final stand-behind) — STAND, fixes applied
+- Re-ran leancheck --axioms on skeptic_T013_lineA.lean, skeptic_T016_thmS.lean: VERIFIED, standard axioms. Lean is d=3-specific; lemma4a is one-sided only.
+- Audited craftsman_T016_certify/certL (n 501..1000): band-tail bounds exact, outward rounding OK. Independent DP work/skeptic_T033_dp.py reproduces L(5,300,777,1000) to 15 digits. JSON min slack 0.60998 at n=1.
+- dio = rep/(rep-1) holds for every aperiodic word (both directions elementary), so the abstract's dio-form of H4 = §2.3 rep-form.
+- Writeup edits: abstract Lean phrase; §2.1 Lean d=3; §2.3 heading "(outside the equality case)"; §2.7 "granted that upper bound ... large height (H4)"; §2.10 spot-check line; §2.12 rerun + lemma4a row; §5 "1.7095n - O(1) (d=3)".
+- Open for the future: prove dio(TM) <= 5/3 (I believe BKS 2011 has it, but SCHOLAR could not find it); V-015's "missing lemma" text is superseded by Lemma M (V-014): annotate it in the notebook.
