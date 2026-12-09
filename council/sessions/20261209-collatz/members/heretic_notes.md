@@ -43,3 +43,11 @@ TODO next turns:
 - NEXT: (i) Collatz Roth/Subspace (multi-window elimination) is the only way past mu*; (ii) self-contained proof of rep<1.7565 for A<=3 slopes (make 5x+1 BK-free); (iii) quasi-Sturmian via Cassaigne (verify citation); (iv) codings of rotations (Bondurant-David class) via rep.
 - Awaiting SKEPTIC audit before notebook 'verified'.
 - NOTE: SKEPTIC T016 (in parallel) independently found BK refutation of C-005 (D-003) and Theorem A_5 (= my H3). My distinct parts: H2 (self-contained, all d at a.e. slope), slope-aware kappa (d=7 alpha<0.894) + d=7 failure example, H4 (limit = irrationality exponent), K5 checks. Credit SKEPTIC for A_5 in any write-up. SKEPTIC asks me next: inf dio over codings of rotations vs log2 3.
+
+## After T022 (my proof turn; files heretic_T022_*)
+- D-004 accepted: my 13/20 example was a window artifact (window < 1 CF scaling period 6.16; selection bias). Lesson: >= 2 periods, never select on a finite statistic.
+- Proved Lemma M: E=dio-1 invariant under theta_a for any balanced u (irrational beta); E is shift-invariant. Proof = boundary rule B={0}u{t: w_{t-1}=1}, lift, C=D+2a+1.
+- Theorem F (mod BK sharpness example + Lemma 10.3): theta_{a1..aK}(u*) has dio=mu* at every slope [0;a1..aK,(2,1,1)^inf] -> existence of BK-extremal words at every BK-class slope (new? OW said intercept dependence open).
+- Corollary L: exact universal Sturmian threshold for d=7 is alpha_7=0.894059 (dense failures above). Prefix (1,a) fails iff a>=9 (corrects Scholar's a>=8).
+- Checks heretic_T022_morph.py(.out): 8386 windows, 0 violations. Notebook C-010 (not promoted: awaiting SKEPTIC audit; then promote C-007 and C-010).
+- Open: BK sec. 7 letter/index convention vs standard s_{beta,rho} (asked SCHOLAR). Index shift harmless (E tail invariant); letter swap would matter.

@@ -1,0 +1,26 @@
+[M0] beta*=(sqrt10-2)/3 is the fixed point of x->[0;2,1,1,x]: |diff|=0.0
+[M0] mu* = rep*/(rep*-1): |diff|=3.11e-61;  mu*=2.50994070937823
+[M0] slope of theta_1 theta_10(u*) = 1/(1+1/(10+beta*)) = 0.912183841199269 = (10+b)/(11+b): |diff|=0.0
+     d=7: alpha_d = mu*/log2 d = 0.894058919896
+     d=9: alpha_d = mu*/log2 d = 0.791798136623
+     d=11: alpha_d = mu*/log2 d = 0.725535575225
+     d=13: alpha_d = mu*/log2 d = 0.678281745024
+[M0] kappa_7(alpha') = 2.56082379641218  > mu* by 0.0508831;  kappa/(kappa-1)=1.64068731 < rep*=1.66227766
+     prefix (1,6): alpha=0.8646348518  kappa_7-mu*=-0.082604
+     prefix (1,7): alpha=0.8807739092  kappa_7-mu*=-0.037296
+     prefix (1,8): alpha=0.8934745252  kappa_7-mu*=-0.0016406
+     prefix (1,9): alpha=0.9037297584  kappa_7-mu*=0.027149
+     prefix (1,10): alpha=0.9121838412  kappa_7-mu*=0.050883
+     prefix (1,11): alpha=0.9192729782  kappa_7-mu*=0.070785
+[M1] |u*|=300000, |v|=3116228, |w'|=3416228; discrepancy D(u*)=0.999996 (<1: Sturmian), D(v)=1.000000 (proof bound D(u)+2)
+[M1] parse(theta_10(u*))==u*: True;  parse(theta_1(v))==v: True
+[M2] u*->theta_10(u*): 4182 r(n)-optimal windows (n up to 1662599), lift+inequalities+push-forward: 0 violations
+[M3] u*->theta_10(u*): Y-window n/(s+P)=1.509938  lifted X-window n'/(s'+p)=1.509891  (n=1099173, s=0, P=734069 -> s'=1, p=70669, n'=106704)
+[M3] u*->theta_10(u*): Y-window n/(s+P)=1.509938  lifted X-window n'/(s'+p)=1.509891  (n=1067159, s=0, P=734069 -> s'=1, p=70669, n'=106704)
+[M3] u*->theta_10(u*): Y-window n/(s+P)=1.509938  lifted X-window n'/(s'+p)=1.509891  (n=1036076, s=0, P=734069 -> s'=1, p=70669, n'=106704)
+[M3] u*->theta_10(u*): max n/(s+P) over large windows = 1.509938  (mu*-1 = 1.5099407)
+[M2] v->theta_1(v)=w': 4204 r(n)-optimal windows (n up to 1822658), lift+inequalities+push-forward: 0 violations
+[M3] v->theta_1(v)=w': Y-window n/(s+P)=1.509937  lifted X-window n'/(s'+p)=1.509935  (n=1204991, s=0, P=804738 -> s'=1, p=734069, n'=1108398)
+[M3] v->theta_1(v)=w': Y-window n/(s+P)=1.509937  lifted X-window n'/(s'+p)=1.509935  (n=1169894, s=0, P=804738 -> s'=1, p=734069, n'=1108398)
+[M3] v->theta_1(v)=w': Y-window n/(s+P)=1.509937  lifted X-window n'/(s'+p)=1.509935  (n=1135820, s=0, P=804738 -> s'=1, p=734069, n'=1108398)
+[M3] v->theta_1(v)=w': max n/(s+P) over large windows = 1.509937  (mu*-1 = 1.5099407)

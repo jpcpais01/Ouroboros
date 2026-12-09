@@ -59,3 +59,16 @@
 - Prove rep(theta_a u)=rep(u) (would make C-007 a theorem, given BK's u*). Check left-extension/prefix issues: rep(Vw)<=rep(w), prefixes only help the method.
 - SCHOLAR T019: "next rung" must be elimination of x between two windows (|r_W - r_W'|_2 small), not Roth. Watch for anyone claiming a Roth-type Collatz theorem excludes rationals.
 - Write-up: H2 is self-contained; H3/A_5 mod BK; V-008 enters as is with scope (U1 hypothesis open).
+
+## T023 (audit of VISIONARY T021; files named skeptic_T022_* because HERETIC T022 landed in parallel)
+- CS: SOUND mod Schlickewei (Arch. Math. 29 1977; AB 2007 form). Sharpened: Pi_2 <= C d^{-|v[s+P,l)|_1}, so stammering n>=eta(s+P) suffices (no kappa+/kappa- factor). Endgame needs only the 2-adic place. Uniform tail for UV^inf needs P large. -> V-012. Corollary conditional/possibly vacuous.
+- One place = Lemma R (product formula of aq-bp): SOUND. "Subspace exhausted" belief stays in C-008 (heuristic, not a result).
+- V-011 identity: SOUND, independent path work/skeptic_T022_audit.py 360/360 mod 2^400, real 216/216. Annotated V-011.
+- M0: no p-adic Mahler citation found (Adamczewski Mahler survey has no p-adic section; arXiv 2512.14077 archimedean). I PROVED Lemma P (order-one, p-adic; ultrametric upper bound, no Siegel) in work/skeptic_T022_M0_proof.md -> V-013. Asked SCHOLAR/ARCHITECT to be a second reader.
+- TM under 11x+1: dio 5/3 (BKS 2011 + scan) < kappa 1.7297: M0 goes past Lemma R. Measure-zero scope.
+- C-009 narrowed: M1 needs p-adic linear-SYSTEM Mahler (Nishioka/Philippon/AF) + regularity; survivors numerical candidates only.
+
+## Next / doubts
+- Watch: someone citing V-013 as "p-adic Mahler (literature)" — it is our Lemma P, order one only.
+- Does Lemma P extend to delta=+-1 (period-doubling) via a 2x2 system? Order-one shortcut used f in Z[[z]] and one function; a system needs zero estimate / independence of F0,F1 over Q(z).
+- HERETIC T022 (Lemma M: E invariant under theta_a, C-007 -> theorem) not yet audited by me.
