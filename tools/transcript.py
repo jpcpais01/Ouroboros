@@ -4,7 +4,7 @@
   transcript.py new SESSION --problem FILE|TEXT [--mode rediscovery|research|target]
         creates council/sessions/SESSION/ with problem.md, transcript.md, state.json, work/, members/
   transcript.py append SESSION SPEAKER [--kind KIND] < body.md      (or --text "...", or --file body.md)
-        appends one turn. SPEAKER: VISIONARY CRAFTSMAN SKEPTIC SCHOLAR ARCHITECT COORDINATOR
+        appends one turn. SPEAKER: any seat in council/members/ (VISIONARY, CRAFTSMAN, ...) or COORDINATOR
         KIND (free, short): proposal, computation, critique, literature, synthesis, breakout-result, lean, report ...
   transcript.py tail SESSION [-n 6]      the last n turns
   transcript.py since SESSION TURN       every turn after turn number TURN (what a member missed)
@@ -20,7 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SESS = ROOT / "council" / "sessions"
-MEMBERS = ["VISIONARY", "CRAFTSMAN", "SKEPTIC", "SCHOLAR", "ARCHITECT"]
+# The council's seats: one file per member in council/members/ (move a file to members/reserve/ to retire a seat).
+ORDER = ["VISIONARY", "INTUITIONIST", "HERETIC", "CRAFTSMAN", "SCHOLAR", "SKEPTIC", "ARCHITECT"]
+MEMBERS = sorted((p.stem.upper() for p in (ROOT / "council" / "members").glob("*.md")),
+                 key=lambda m: ORDER.index(m) if m in ORDER else len(ORDER))
 HDR = re.compile(r"^### \[T(\d+)\] ([A-Z]+)(?: · ([^·]+))? · (.+)$", re.M)
 
 
@@ -68,7 +71,7 @@ def cmd_new(a):
             f"# {m} private notes · session {a.session}\n\n(Scratch memory for this member across turns. "
             "Read it at the start of every turn; append what you want to remember.)\n")
     save_state(d, {"session": a.session, "mode": a.mode, "status": "running", "started": now, "turns": 0,
-                   "agents": {}, "phase": "opening", "notes": ""})
+                   "members": MEMBERS, "agents": {}, "phase": "opening", "notes": ""})
     print(f"created {d.relative_to(ROOT)}")
 
 
@@ -109,8 +112,8 @@ def cmd_status(a):
     for m in MEMBERS:
         mine = [t["n"] for t in ts if t["who"] == m]
         quiet = last - mine[-1] if mine else last
-        print(f"  {m:10s} spoke {len(mine):3d}x, last at T{mine[-1]:03d} ({quiet} turns ago)" if mine else
-              f"  {m:10s} has not spoken yet")
+        print(f"  {m:12s} spoke {len(mine):3d}x, last at T{mine[-1]:03d} ({quiet} turns ago)" if mine else
+              f"  {m:12s} has not spoken yet")
     # open addresses: @NAME in a turn after which NAME has not spoken
     opened = []
     for t in ts:

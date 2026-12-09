@@ -2,13 +2,14 @@
 
 *The serpent that eats its own tail: ideas that fail feed the next ones, and everything connects back to everything else.*
 
-OUROBOROS is a council of five Claude Opus agents that works like a group of brilliant mathematicians and
+OUROBOROS is a council of seven Claude Opus agents that works like a group of brilliant mathematicians and
 physicists. Its purpose is real research: prove theorems, find new connections between areas of mathematics and
 physics, or reach a given target result. There is no custom model and no external AI: the council itself is the
 system, run inside Claude Code. Its quality comes from three things:
 
-- **Who the members are**: [the creed](council/creed.md) and [five temperaments](council/members/):
-  the Visionary, the Craftsman, the Skeptic, the Scholar and the Architect.
+- **Who the members are**: [the creed](council/creed.md) and [seven temperaments](council/members/),
+  every one of them a thinker: the Visionary, the Intuitionist, the Heretic, the Craftsman, the Scholar, the Skeptic and
+  the Architect.
 - **How they talk**: a free conversation among peers in one shared transcript, lightly moderated
   ([how the council works](council/protocol.md)).
 - **What they can reach**: Python, SymPy, mpmath, dimensional analysis, literature search, Lean 4 + Mathlib, and a
@@ -19,7 +20,7 @@ system, run inside Claude Code. Its quality comes from three things:
 ```
 council/
   creed.md            THE CREED: every member reads it first
-  members/            the five personalities
+  members/            the seven personalities (one file per seat)
   protocol.md         how the council works + the tool list (part of every member's prompt)
   HOW_TO_RUN.md       the Coordinator's exact procedure: spawn, choose speakers, save, close, resume
   painter.md          the court painter: an SVG painting of each session (not a council member)

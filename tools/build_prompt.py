@@ -2,7 +2,7 @@
 """build_prompt: assemble a council member's full prompt = THE CREED + their personality + how the council works
 (with the tool list) + the session context.
 
-  build_prompt.py MEMBER SESSION            print the spawn prompt (MEMBER: visionary craftsman skeptic scholar architect)
+  build_prompt.py MEMBER SESSION            print the spawn prompt (MEMBER: any file in council/members/)
   build_prompt.py MEMBER SESSION --out F    write it to F
 """
 import argparse
@@ -31,7 +31,7 @@ def build(member, session):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("member", choices=["visionary", "craftsman", "skeptic", "scholar", "architect"])
+    ap.add_argument("member", choices=sorted(x.stem for x in (ROOT / "council" / "members").glob("*.md")))
     ap.add_argument("session")
     ap.add_argument("--out")
     a = ap.parse_args()

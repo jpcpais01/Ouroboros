@@ -1,7 +1,7 @@
 # HOW TO RUN A SESSION OF OUROBOROS
 
 This is the exact procedure the Coordinator (the Claude Code session that runs the council) follows. Everything
-runs inside Claude Code on the user's plan: the five members are Claude Code subagents. No API key, no external
+runs inside Claude Code on the user's plan: the seven members are Claude Code subagents. No API key, no external
 model, no image generator.
 
 ## 0. Environment (once per machine or container)
@@ -32,9 +32,10 @@ Lean 4 (via elan) and Mathlib:
    `python3 tools/transcript.py append <session> COORDINATOR --kind opening --file opening.md`
 5. Commit and push (`git add council notebook && git commit -m "session <s>: opened" && git push`).
 
-## 2. Spawn the five members (once)
+## 2. Spawn the members (once)
 
-For each member `m` in visionary, craftsman, skeptic, scholar, architect:
+The seats are the files in `council/members/` (seven by default: visionary, intuitionist, heretic, craftsman,
+scholar, skeptic, architect; move a file to `members/reserve/` to retire a seat). For each member `m`:
 - Build its prompt: `python3 tools/build_prompt.py m <session> --out /tmp/<session>-m.md`
   (THE CREED first, then the personality, then how the council works with the tool list, then the session context).
 - Spawn it with the Agent tool: `subagent_type: general-purpose`, model **opus**, effort **high**, with a clear
@@ -54,6 +55,19 @@ How you continue an agent depends on the Claude Code build:
 If a member is lost (an error, a usage limit), respawn it with its prompt and the line "You are re-joining a session
 in progress: read the whole transcript and your notes first."
 
+## 2b. The opening idea round (independent, in parallel)
+
+Before the open conversation, every member thinks on their own. Message all members at once (parallel Agent calls
+in one message): "Opening idea round. Without reading the others' ideas (they are being written at the same time),
+think hard about the problem in your own way and append ONE turn (kind: idea) with your best initial approaches
+and conjectures: what you think is true, why, and how you would attack it. Be bold and be specific."
+Independent first thoughts give the council real diversity instead of six variations on whoever spoke first.
+Then give the Architect a turn to map the ideas (overlaps, tensions, the two or three most promising lines), and
+open the conversation.
+
+**Idea rounds later.** Whenever the council is stuck (the main line refuted, no progress for ~8 turns), run
+another idea round the same way: everyone, in parallel, proposes a fresh angle in the light of what failed.
+
 ## 3. Each turn: choose who speaks
 
 Run `python3 tools/transcript.py status <session>`, read the last turn, and choose ONE speaker:
@@ -64,8 +78,12 @@ Run `python3 tools/transcript.py status <session>`, read the last turn, and choo
    - an idea needs explicit mathematics → the Craftsman;
    - "has this been done / what is this called?" → the Scholar;
    - the council is circling or many threads are open → the Architect for a stock-take;
-   - stuck, or every direction refuted → the Visionary, to change the frame.
-4. Whoever has been **quiet longest** (more than 6 turns), so all five voices stay in the room.
+   - a proof works but nobody can say why, or a pattern needs a mechanism → the Intuitionist;
+   - the council agreed quickly, or is circling one approach → the Heretic;
+   - stuck, or every direction refuted → the Visionary or the Heretic, to change the frame (or an idea round).
+   Every member is a thinker: do not give the Visionary all the idea turns. Over a session, each member should get
+   turns where they put forward their own conjectures and approaches, not only check or compute others'.
+4. Whoever has been **quiet longest** (more than 6 turns), so every voice stays in the room.
 Do not steer the mathematics. The Coordinator's only words in the transcript are the opening, rare procedural notes
 (time budget, a reminder of the end condition), and the closing.
 
@@ -88,7 +106,7 @@ members at once on separate breakouts (two Agent calls in one message). Each app
 ## 4. Closing the session
 
 The session ends when either:
-- **A result**: someone proposes that the council has it. Run a **stand-behind round**: ask each of the five,
+- **A result**: someone proposes that the council has it. Run a **stand-behind round**: ask each member,
   in turn, "Do you stand behind this result as stated? If not, say exactly what is missing." The Skeptic goes last.
   If anyone objects, the discussion continues on that point.
 - **An honest stop**: a turn budget is reached (default 60 turns, set in the opening), progress has stalled for ~10
@@ -114,7 +132,7 @@ and caption.
 
 The repo is the memory. To resume a session:
 1. `git pull`, then `python3 tools/transcript.py list` and `status <session>`.
-2. Respawn the five members (step 2) with the extra line "You are re-joining a session in progress: read the whole
+2. Respawn the members (step 2) with the extra line "You are re-joining a session in progress: read the whole
    transcript and your notes first." Update `state.json` with the new agent ids.
 3. Continue at step 3 with whoever the status suggests.
 Nothing in a session lives only in an agent's head: turns are in the transcript, private thoughts in the notes files,
