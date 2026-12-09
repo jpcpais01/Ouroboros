@@ -23,3 +23,12 @@
 - Check whether inf E over Sturmian is attained at golden (more slopes, larger N via convergent-only periods for speed).
 - Joint DP for C-I1': resonant character x reversed-walk event (ask Craftsman).
 - Bounded-discrepancy slope-theta words: log-vs-log tie; is there a sharper c_W bound to tip it?
+
+## T024 (review) — second reader of Lemma P / M0 (V-013)
+- Verdict SOUND, no gap. Annotated V-013 in notebook/verified.md ("Second reader" line).
+- Picture: self-similar number; order-1 equation keeps all f(alpha^{k^n}) in K=Q(beta), height O(k^n); aux E of order ~L^2 => smallness L^2 k^n vs cost L k^n. kappa (height loss) only enters a constant that L outgrows (Liouville->Roth analogue via exact self-similarity).
+- Clarification: A(alpha^{k^j}) in Q (no pole in open disc). Strengthening: every tail S^j v, every fixed point of sigma^j. Narrative: argument is place-agnostic, not "easier 2-adically"; believed folklore.
+- Checks: work/intuitionist_T024_lemmaP.py (.out): exact valuations, heights h(B_n)/k^n -> log 11 (TM d=11), explicit L+2>4.32D; LLL no relation deg<=8 for Phi_11(TM); B(alpha)=0 counterexample illustration (transcendence of that f NOT checked).
+- Session lesson (for write-up): rationals cannot imitate STRUCTURED orbits (Lemma R threshold sharp, Mahler beyond); generic/random-looking words untouched -> statistical side (C-004, V-008). Missing bridge: rationality => low complexity.
+## Next
+- If continuing: does Lemma P's argument extend to the |delta|=1 (period-doubling) 2x2 system? Order-one shortcut fails; need p-adic Nishioka-type zero estimate.

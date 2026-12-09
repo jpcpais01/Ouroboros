@@ -52,3 +52,14 @@
   crude constants lose 45-220 bits (kappa). TM/Chacon/Tribo generic 2^{N/2}. Sturmian theta has Liouville shadows.
 - NEXT: (1) push phi to i~1000 (needs bigger band? check rate drift below 0.536?); (2) explain prefactor beta and the
   u=41 beat (complex renewal eigenvalue?); (3) twin analogue of (B); (4) super-critical s: no handle yet.
+
+## T025 (audit of HERETIC T022 Lemma M / Thm F / Cor L) — verdict SOUND, promoted C-010->V-014, C-007->V-015
+- Hand check complete; 4 wording fixes only (dio=1+E needs aperiodicity; "(R) fires on arbitrarily large windows" not "all";
+  in-block factors bounded; Cor L uses BK Thm 3.4 bound + sec.7 example + Lemma 10.3 [BK state 10.3 for ALL infinite words]).
+- BK convention (fetched arXiv 1510.00279v3): s_n=floor((n+1)th+rho)-floor(n th+rho), n>=1; letter 1 freq theta; printed
+  s'=100101001001 = 1 M0 M1 M2..., M_{k+1}=M_k^{a_{k+1}}M_{k-1}. Equals our s_{b*,1/3}[1:] exactly (4e5 letters).
+  KEY: letter swap irrelevant (rep swap-invariant); INTERCEPT matters: s_{b*,2/3} has E~3 (rep~4/3).
+- Tool: work/craftsman_T025_sam.c (online suffix automaton, ell[j]=len(link(last)); E=limsup ell/(j+1-ell) exactly,
+  s+P independent of which earlier occurrence). ~1 min for 4.5e6 letters incl. Python. Reusable for any dio/rep question.
+- NEXT: VISIONARY T021 asked me: rational reconstruction of Phi_3 mod 2^N on the 27 Mahler-class survivors (refute M1?).
+  Still open from T018: phi to i~1000, prefactor beta, u=41 beat.

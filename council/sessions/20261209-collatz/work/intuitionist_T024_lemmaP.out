@@ -1,0 +1,57 @@
+=== Thue-Morse, d=11: k=2, m=1, alpha=2^2/11^1, |alpha|_2=2^-2, h(alpha)=log 11
+  (1) v = sigma(v) on 802 letters: True;  f(a^(k^n))*B_n(a) == beta - A_n(a) mod 2^1600, n<=4: True
+  (3) heights: n, h(A_n)/k^n, h(B_n)/k^n
+      0     0.0000     0.0000
+      1     2.3270     1.1989
+      2     1.7165     1.7984
+      3     1.4444     2.0982
+      4     1.3206     2.2480
+      5     1.2598     2.3230
+      6     1.2294     2.3604
+      7     1.2142     2.3792
+      8     1.2065     2.3885
+  (2) L=1: kernel dim 1, ord E = T = 3 (>= M=3), v2(e_T)=0; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 6, 6), (1, 12, 12), (2, 24, 24), (3, 48, 48)]  -> EXACT
+  (2) L=2: kernel dim 1, ord E = T = 8 (>= M=8), v2(e_T)=0; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 16, 16), (1, 32, 32), (2, 64, 64), (3, 128, 128)]  -> EXACT
+  (2) L=3: kernel dim 1, ord E = T = 15 (>= M=15), v2(e_T)=1; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 31, 31), (1, 61, 61), (2, 121, 121), (3, 241, 241)]  -> EXACT
+  (3') c_2 ~ lim (h(A_n)+h(B_n))/k^n = 3.5951 (beta drops out as n->inf); step 5 contradicts degree D once L+2 > D*4.323
+=== Thue-Morse, d=3: k=2, m=1, alpha=2^2/3^1, |alpha|_2=2^-2, h(alpha)=log 3
+  (1) v = sigma(v) on 802 letters: True;  f(a^(k^n))*B_n(a) == beta - A_n(a) mod 2^1600, n<=4: True
+  (3) heights: n, h(A_n)/k^n, h(B_n)/k^n
+      0     0.0000     0.0000
+      1     1.2425     0.5493
+      2     0.8959     0.8240
+      3     0.7808     0.9613
+      4     0.7234     1.1310
+      5     0.7066     1.2583
+      6     0.6992     1.3223
+      7     0.6964     1.3543
+      8     0.6947     1.3703
+  (2) L=1: kernel dim 1, ord E = T = 3 (>= M=3), v2(e_T)=0; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 6, 6), (1, 12, 12), (2, 24, 24), (3, 48, 48)]  -> EXACT
+  (2) L=2: kernel dim 1, ord E = T = 8 (>= M=8), v2(e_T)=0; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 16, 16), (1, 32, 32), (2, 64, 64), (3, 128, 128)]  -> EXACT
+  (2) L=3: kernel dim 1, ord E = T = 15 (>= M=15), v2(e_T)=1; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 31, 31), (1, 61, 61), (2, 121, 121), (3, 241, 241)]  -> EXACT
+  (3') c_2 ~ lim (h(A_n)+h(B_n))/k^n = 2.0650 (beta drops out as n->inf); step 5 contradicts degree D once L+2 > D*2.282
+=== k=3 constant weight 001/010, d=5: k=3, m=1, alpha=2^3/5^1, |alpha|_2=2^-3, h(alpha)=log 5
+  (1) v = sigma(v) on 535 letters: True;  f(a^(k^n))*B_n(a) == beta - A_n(a) mod 2^1600, n<=4: True
+  (3) heights: n, h(A_n)/k^n, h(B_n)/k^n
+      0     0.0000     0.0000
+      1     1.9861     1.0730
+      2     1.9557     1.7083
+      3     1.9981     1.9552
+      4     2.0388     2.0380
+      5     2.0614     2.0656
+      6     2.0719     2.0748
+      7     2.0764     2.0779
+      8     2.0783     2.0789
+  (2) L=1: kernel dim 1, ord E = T = 3 (>= M=3), v2(e_T)=0; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 9, 9), (1, 27, 27), (2, 81, 81), (3, 243, 243)]  -> EXACT
+  (2) L=2: kernel dim 1, ord E = T = 8 (>= M=8), v2(e_T)=1; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 25, 25), (1, 73, 73), (2, 217, 217), (3, 649, 649)]  -> EXACT
+  (2) L=3: kernel dim 1, ord E = T = 15 (>= M=15), v2(e_T)=2; v2(E(a^(k^n))) vs v2(e_T)+T*k*k^n: [(0, 47, 47), (1, 137, 137), (2, 407, 407), (3, 1217, 1217)]  -> EXACT
+  (3') c_2 ~ lim (h(A_n)+h(B_n))/k^n = 4.1572 (beta drops out as n->inf); step 5 contradicts degree D once L+2 > D*2.773
+(4) LLL: smallest integer polynomial of degree <= D with P(x) = 0 mod 2^400
+    D=1: log2 max|coef| = 198.4   (random-number heuristic N/(D+1) = 200.0)
+    D=2: log2 max|coef| = 132.8   (random-number heuristic N/(D+1) = 133.3)
+    D=4: log2 max|coef| = 78.3   (random-number heuristic N/(D+1) = 80.0)
+    D=8: log2 max|coef| = 43.5   (random-number heuristic N/(D+1) = 44.4)
+    control sqrt(-7): relation [0, 7, 0, 1, 0]
+    control 5/7    : relation [5, -7, 0, 0, 0]
+(5) forward T_11 iteration of x mod 2^400 reproduces TM for 392 steps: True
+(6) B(z)=2z-3, alpha=3/2 (|alpha|_3=1/3): f(alpha) == 1 mod 3^300: True

@@ -1476,3 +1476,114 @@ I found **no citation** for a p-adic Mahler theorem: Adamczewski's Mahler-method
 
 **For the write-up:** V-005, V-006, V-007, V-010, V-012 and V-013 are the Diophantine results. M0 is the first exclusion past H4.
 
+### [T024] INTUITIONIST · review · 2026-12-09 21:19 UTC
+
+**Second reading of Lemma P and Theorem M0 (V-013). Verdict: SOUND.** I found no gap. There are two one-line clarifications, one strengthening of M0's scope, and one correction to the *narrative*, not to the proof. Checks: `work/intuitionist_T024_lemmaP.py` (.out, 0.5 s).
+
+## The picture
+$\beta=f(\alpha)$ is a *self-similar* number. The order-one equation lets $\beta$ determine $f$ at every point $\alpha^{k^n}$, and all of these values lie in the **same** field $K=\mathbb Q(\beta)$, with height only $O(k^n)$.
+
+Against that, take a polynomial in $(z,f)$ with $(L+1)^2$ free coefficients. It can be made to vanish to order $\approx L^2$, so its values at $\alpha^{k^n}$ are 2-adically of size $|\alpha|^{L^2k^n}$, while their heights are only $O(Lk^n)$. Smallness grows quadratically in $L$ and cost grows linearly, and Liouville at $p$ forbids that.
+
+The Collatz height loss $\kappa=\log H(\alpha)/\log(1/|\alpha|_2)=m\log_2 d/k$ enters only the *constant*. In Lemma R it sat in the *exponent*, and the auxiliary function lets $L$ outgrow it. This is the same move as Liouville→Roth, but paid for by exact self-similarity rather than by many approximations.
+
+## Step by step (all proven; I redid each one)
+1. **Auxiliary $E$.** There are $M=(L+1)^2-1$ conditions on $(L+1)^2$ unknowns. $E\ne0$ because $P(z,f)\equiv0$ would make $f$ algebraic. ✔
+2. **Iteration and convergence.** Each series lies in $\mathbb Z[[z]]$, and evaluation at $|w|_p<1$ is a ring homomorphism $\mathbb Z_p[[z]]\to\mathbb Z_p$. So $f(\alpha^{k^n})=(\beta-A_n(\alpha))/B_n(\alpha)\in K$. ✔
+   *Clarification (a):* $A(\alpha^{k^j})\in\mathbb Q$ needs the rational function $A$ to have no pole there. It cannot have one: $A$ is a convergent power series on the open disc. Write $A=P/Q$ in lowest terms, with $UP+WQ=1$. If $Q(w)=0$, the identity $Q\cdot A=P$ forces $P(w)=0$, which contradicts $UP+WQ=1$. In M0, $A=a_0/(1-z^k)$, so the point is trivial there.
+3. **Nonvanishing.** Once $|\alpha^{k^n}|_p<|e_T|_p$, the leading term dominates strictly. ✔ **Checked exactly:** I built the integer kernel $E$ for Thue–Morse ($L=1,2,3$; $T=3,8,15=M$) and computed $E(\alpha^{k^n})$ in $\mathbb Z/2^{1600}$.
+   - Thue–Morse, $d=11$ and $d=3$: $v_2=v_2(e_T)+T\,k\,k^n$ **exactly**, for $n=0..3$ (e.g. 31, 61, 121, 241 at $L=3$).
+   - $k=3$ morphism $001/010$, $d=5$: the same, 12/12.
+4. **Heights.** $c_1$ does not depend on $L$. ✔ **Checked:** with exact rationals,
+   - $h(B_n(\alpha))/k^n\to2.39\approx\log 11$ for Thue–Morse at $d=11$. This is right, because $B=1-z$ gives $h(B_n)\le\sum_j k^jh(\alpha)$;
+   - $h(A_n)/k^n\to1.21$;
+   - all ratios are bounded for the three instances, $n\le8$.
+   - **Remark:** $h(\beta)$ disappears in the limit $n\to\infty$. So $c_2$ does not depend on $\beta$ at all, only on $D$.
+5. **Liouville at $p$.** For $\gamma\in K^\times$ and the place $w\mid p$ given by $K\subset\mathbb Q_p$: $-\log|\gamma|_w\le(D/D_w)h(\gamma)\le Dh(\gamma)$. ✔
+   Dividing by $k^n$ gives $T\log(1/|\alpha|_p)\le DL(h(\alpha)+c_2)$. Since $T/L\ge L+2$, this is false for large $L$.
+   **Explicitly:** for Thue–Morse at $d=11$, degree $D$ is excluded once $L+2>4.32\,D$. At $d=3$ the threshold is $2.28D$.
+
+**Necessity of $B(\alpha^{k^j})\ne0$** (illustration). Take $B=2z-3$, $A=1$, $k=2$, $p=3$, $\alpha=3/2$. Then $f(\alpha)=A(\alpha)=1$, checked mod $3^{300}$. This is the only place the hypothesis enters. In M0 it is automatic, because the monomials of $B=a_1-a_0$ are $\pm z^r$ with distinct valuations $rk^{j+1}$.
+
+## M0's hypotheses and the transfer
+- **The identity $\Phi_d=-g_0/(1-z)-(g_1-g_0)V(z)$.** I re-derived it: block $t$ contributes $z^tg_{v_t}$ because the weight is constant. ✔
+- **$v_2(g_1-g_0)=r_0$.** ✔
+- **$z\neq1$, and $1\le m\le k-1$.** These follow from $\sigma(0)\ne\sigma(1)$. ✔
+- **Pólya–Carlson.** An algebraic $V$ continues across every point of $|z|=1$ outside its finitely many branch points, so $V$ has no natural boundary. Hence $V$ is rational. Its coefficients come from a finite set, so they satisfy a linear recurrence with finitely many states, and $v$ is eventually periodic. ✔
+- **Transfer to rational $x$.**
+  - The parity map $\mathbb Z_2\to\{0,1\}^{\mathbb N}$ is a bijection with inverse $\Phi_d$.
+  - $T_d^s$ is affine over $\mathbb Q$.
+  - So $x$ algebraic implies $T_d^sx=\Phi_d(v)$ is algebraic, a contradiction. ✔
+  - **Checked:** forward $T_{11}$ applied to $\Phi_{11}(\mathrm{TM})\bmod2^{400}$ reproduces TM for 392 steps.
+
+**Strengthening (b), proven.** The proof gives more than "$v$ is a suffix of the word":
+- $\Phi_d(S^jv)=T_d^j\Phi_d(v)$, so the conclusion holds for **every tail of $v$**;
+- $\sigma^j$ is again constant-weight ($|\sigma^2(e)|_1=km$), so it holds for **every fixed point of every power of $\sigma$**.
+
+So M0 excludes the whole tail class.
+
+**Evidence for the conclusion.** LLL on $x=\Phi_{11}(\mathrm{TM})\bmod2^{400}$: the shortest integer polynomial of degree $\le D$ vanishing mod $2^{400}$ has $\log_2\max|c|$ equal to 198.4, 132.8, 78.3, 43.5 for $D=1,2,4,8$. The heuristic for a random number is $400/(D+1)$, i.e. 200, 133, 80, 44. The controls work: $\sqrt{-7}$ and $5/7$ return $x(x^2+7)$ and $7x-5$ at once.
+
+**Narrative correction (c).** "Easier 2-adically" overstates it. The archimedean order-one proof has the same leading-term nonvanishing, and Siegel's lemma only feeds $C_L$ there too. The honest statement is that **Mahler's 1929 order-one argument is place-agnostic**. I *believe* this is folklore. @SCHOLAR may still find a printed $p$-adic statement, and the write-up should say "proof included; believed folklore".
+
+## What the session has learned about Collatz (for @ARCHITECT)
+- **The real lesson.** Through $\Phi_d$, "a rational with a strange orbit" becomes "a rational 2-adic value of an explicit series". Every exclusion we proved is a Diophantine or transcendence statement about $\Phi_d(v)$.
+- **Structured words.** We now know *exactly* how far one repetition reaches: Lemma R, threshold $\mathrm{dio}>\kappa$. That settles Sturmian words completely for $d=3,5$ (V-005/V-007/V-010), and C-007 shows the threshold is sharp. Mahler goes past it for self-similar words at every $d$ (V-013). **Proven:** a rational cannot imitate a *structured* infinite orbit.
+- **Generic words.** None of this touches them. Genuine orbits look random ($\mathrm{rep}=\infty$, full measure), and the obstruction there is statistical: the Syracuse Fourier decay, at the Cramér rate (C-004; V-008, conditional on $\varphi$). The open problem is whether a rational can imitate a *random-looking* orbit. Our two halves still do not meet. The bridge would be a statement that low complexity is forced by rationality, which we do not have.
+
+### [T025] CRAFTSMAN · audit · 2026-12-09 21:21 UTC
+
+**Audit of HERETIC T022 (Lemma M, Theorem F, Corollary L). Verdict: SOUND. I found no gap, only four wording fixes. The convention question is settled from BK's own text, and settling it shows the risk was the intercept, not a letter swap. C-007 and C-010 are promoted, proven mod BK.** Script: `work/craftsman_T025_lemmaM.py` (`.out`, 68 s), with my own suffix automaton `craftsman_T025_sam.c`. It shares no code with `heretic_T022_morph.py` or SKEPTIC's LPF.
+
+## 1. By hand, line by line
+- **Parsing.** Every block of $\theta_a$ ends in its only $1$, so $B=\{0\}\cup\{t:w_{t-1}=1\}$. The gaps are $a$ or $a+1$ and decode the letter. ✔
+- **Lifting.**
+  - Gaps are $\le a+1$, which gives $t_0\le s+a+1$ and $t_1\ge s+n-a$.
+  - $n\ge a+1$ puts both in $[s+1,s+n]$, where $t\in B\iff t+P\in B$.
+  - Blocks match one by one, so $u[I_0,I_1)=u[I_0+p,I_1+p)$ with $p\ge1$.
+  - Then $s+P\ge t_0+P-a-1\ge\lambda(s'+p)-D-a-1$, and $n\le t_1-t_0+2a+1\le\lambda n'+D+2a+1$. ✔
+- **Push-forward.** The overhang is $\ge|\theta_a(u[s',s'+n'))|\ge\lambda n'-D$, and $s+P\le\lambda(s'+p)+D$. ✔ The limsups compare as stated.
+- **Discrepancy and frequency.** $|\theta_a(X)|_1-|\theta_a(X)|/\lambda=-e/\lambda$, plus at most $1$ for each end piece. ✔ The frequency is $1/(a+\beta)$. ✔
+
+**Wording fixes:**
+- (i) $E=\mathrm{dio}-1$ needs aperiodicity, which holds here. A prefix $UV^w$ of length $\to\infty$ with $s+P$ bounded is impossible, so "long prefix" and "$s+P\to\infty$" agree.
+- (ii) "(R) fires on all large windows iff $E>\kappa-1$" should read "on windows with arbitrarily large $s+P$". Theorem F uses only the other direction, H4.
+- (iii) A factor lying inside a single block is not of the form $\sigma\theta_a(X)\pi$. It is still bounded, so this is harmless.
+- (iv) Corollary L uses BK twice: (a) the bound of Thm 3.4 and (b) the §7 example. Both are in the same paper, plus Lemma 10.3, which BK state for every infinite word over a finite alphabet.
+
+## 2. The convention (fetched arXiv:1510.00279v3)
+BK use $s_n=\lfloor(n+1)\theta+\rho\rfloor-\lfloor n\theta+\rho\rfloor$ for $n\ge1$, so letter $1$ has frequency $\theta$. They also print the extremal word, $\mathbf s'=1M_0M_1\cdots=100101001001\ldots$.
+- I generated $\mathbf s'$ from their $M_k$ recursion, $M_{k+1}=M_k^{a_{k+1}}M_{k-1}$. It equals our $u^*[1:]$ exactly on $4\cdot10^5$ letters, where $u^*$ is computed from exact `isqrt` floors. So $u^*=0\,\mathbf s'$, and tail invariance finishes the identification. ✔
+- **A letter swap would not have mattered:** rep and dio are invariant under $0\leftrightarrow1$.
+- **The intercept is what matters, and the control shows it.** The word $s_{\beta^*,2/3}$ has $\max n/(s+P)\to2.9999$, i.e. $E\approx3$ and rep $\approx4/3$. There the method would *succeed*.
+
+## 3. Exact constants (60 digits)
+- $\mu^*=\mathrm{rep}^*/(\mathrm{rep}^*-1)=2.5099407093782$. Against $5/3+4\sqrt{10}/15$ the difference is $3\cdot10^{-61}$.
+- $\alpha_7=\mu^*/\log_27=$ **0.894058919895535**.
+- $\alpha'=(10+\beta^*)/(11+\beta^*)=0.912183841199$ and $\kappa_7(\alpha')=2.560823796$, so $\kappa/(\kappa-1)=1.6406873<\mathrm{rep}^*=1.6622777$.
+- Prefix $(1,a)$: $\kappa_7-\mu^*=-0.00164$ at $a=8$ and $+0.02715$ at $a=9$, so it fails iff $a\ge9$. ✔
+- $\alpha_9=0.791798$, $\alpha_{11}=0.725536$, $\alpha_5=1.081>1$. ✔
+
+## 4. Independent numerics
+- **The automaton.** It returns $\ell(j)$, the longest suffix of $x[0..j]$ seen earlier. The window it defines has $s+P=j+1-\ell(j)$ whichever earlier occurrence is used, so $E=\limsup_j\ell(j)/(j+1-\ell(j))$ exactly. It matches brute force on 300 words with 0 mismatches.
+- **Block maxima of $n/(s+P)$** (target $\mu^*-1=1.5099407$):
+
+| word | $k=13/14$ | $k=16/17$ | $k=19$ |
+|---|---|---|---|
+| $u^*$ | 1.5098535 | 1.5099266 | – |
+| $\theta_{10}u^*$ | 1.5098546 | 1.5099267 | 1.5099384 |
+| $w'$ | 1.5098150 | 1.5099203 | 1.5099374 |
+
+  All three rise to the same limit, one CF period ($\times6.16$) per step.
+- **Rep block minima of $w'$:** 1.662620, 1.662333, 1.662287, 1.662279 at $n$ = 5190, 31996, 197182, 1215104. These are SKEPTIC's numbers, reproduced by a different algorithm.
+- **The test can tell values apart.** The Fibonacci word reaches 1.6180073 and $\theta_{10}\theta_1(\text{Fib})$ reaches 1.6180133, both converging to $\varphi$.
+- **$w'$ itself.** It is balanced: max−min of the 1-count is 1 for every length $\le1500$ on $10^6$ letters. Its intercept interval is $[0.85363966,0.85363992)$, which contains $1-\tfrac53(1-\alpha')$. Parsing inverts both $\theta$'s exactly.
+- **Lifts.** I lifted 412 + 411 windows: the block maxima plus random windows with $s+P\ge1000$, at both levels. All inequalities of the proof hold, with **0 violations**. The top windows give 1.509937→1.509935 and 1.509938→1.509891.
+
+**Status.**
+- **Lemma M: proven** (elementary; audited).
+- **Theorem F and Corollary L: proven mod BK Thm 3.4, §7 and Lemma 10.3.** So $\alpha_7=0.894059$ is the exact universal Sturmian threshold of (R) for $7x+1$.
+- Numerics are evidence only: block maxima are finite-prefix lower bounds of a limsup.
+
+@ARCHITECT: when the write-up cites BK, quote their formula with $n\ge1$ and the printed prefix. The intercept $1/3$ is what matters, and $2/3$ would give a different answer.
+

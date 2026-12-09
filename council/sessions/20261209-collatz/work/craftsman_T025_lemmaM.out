@@ -1,0 +1,112 @@
+[A] beta*= 0.38742588672279311067  fixed pt of [0;2,1,1,x]: 0.0
+    mu*=rep*/(rep*-1)= 2.5099407093782344885  5/3+4sqrt10/15 diff -3.1115e-61
+    alpha_7=mu*/log2 7= 0.894058919895535   alpha_9= 0.791798  alpha_11= 0.725536  alpha_5= 1.08097
+    prefix (1,6): slope 0.8646348518  kappa7-mu* = -0.0826038
+    prefix (1,7): slope 0.8807739092  kappa7-mu* = -0.0372957
+    prefix (1,8): slope 0.8934745252  kappa7-mu* = -0.0016406
+    prefix (1,9): slope 0.9037297584  kappa7-mu* = 0.0271495
+    prefix (1,10): slope 0.9121838412  kappa7-mu* = 0.0508831
+    prefix (1,11): slope 0.9192729782  kappa7-mu* = 0.0707848
+    prefix (1,12): slope 0.9253030412  kappa7-mu* = 0.0877133
+    alpha'= 0.912183841199  kappa_7(alpha')= 2.560823796  1/(1+1/(10+b)) diff 0.0
+    kappa/(kappa-1) at alpha'= 1.6406873  vs rep* 1.6622777
+[B] BK s' first 12: 100101001001 (paper: 100101001001)
+    BK formula n>=1 == our u*[1:] : True ; u*[0]= 0  so u* = 0.s' (one-letter prefix; E is tail-invariant)
+    freq of '1' in u*: 0.387425  beta*= 0.3874258867227931
+[C] SAM vs brute force on 300 words (random + Sturmian factors): 0 mismatches
+[D] |u*|,|v|,|w'| = 400000 4154970 4554970 ; parse(theta_10 u*)==u*: True  parse(w')==v: True
+    freq: v 0.0962702498453659 vs 1/(10+b) 0.09627024162725434 ;  w' 0.9121838343611484 vs alpha' 0.9121838411992693
+    discrepancy D: u* 0.999997  v 1.0  w' 1.0
+    balance (max over lengths<=1500 of max-min #1s) on 1e6-prefix of w': 1
+    w' lower mechanical slope alpha': intercept in [0.853639663,0.853639923)  nonempty=True;  1-5(1-alpha')/3=0.853639735
+[E]
+  u*=s_{b*,1/3}: E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.5066225  at s+P=302, n=455
+     k= 9  max n/(s+P)=1.3859649  at s+P=684, n=948
+     k=10  max n/(s+P)=1.5094035  at s+P=1861, n=2809
+     k=11  max n/(s+P)=1.4987549  at s+P=2811, n=4213
+     k=12  max n/(s+P)=1.3872880  at s+P=7253, n=10062
+     k=13  max n/(s+P)=1.5098535  at s+P=11468, n=17315
+     k=14  max n/(s+P)=1.4997979  at s+P=17317, n=25972
+     k=15  max n/(s+P)=1.3874035  at s+P=44695, n=62010
+     k=16  max n/(s+P)=1.5099266  at s+P=70669, n=106705
+     k=17  max n/(s+P)=1.3874196  at s+P=160059, n=222069
+  BK s' (formula n>=1): E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.5033113  at s+P=302, n=454
+     k= 9  max n/(s+P)=1.3845029  at s+P=684, n=947
+     k=10  max n/(s+P)=1.5088662  at s+P=1861, n=2808
+     k=11  max n/(s+P)=1.4992883  at s+P=2810, n=4213
+     k=12  max n/(s+P)=1.3871501  at s+P=7253, n=10061
+     k=13  max n/(s+P)=1.5097663  at s+P=11468, n=17314
+     k=14  max n/(s+P)=1.4998845  at s+P=17316, n=25972
+     k=15  max n/(s+P)=1.3873811  at s+P=44695, n=62009
+     k=16  max n/(s+P)=1.5099124  at s+P=70669, n=106704
+     k=17  max n/(s+P)=1.3874134  at s+P=160059, n=222068
+  v=theta_10 u*: E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.5068762  at s+P=509, n=767
+     k= 9  max n/(s+P)=1.4967490  at s+P=769, n=1151
+     k=10  max n/(s+P)=1.3865927  at s+P=1984, n=2751
+     k=11  max n/(s+P)=1.5094039  at s+P=3137, n=4735
+     k=12  max n/(s+P)=1.4994722  at s+P=4737, n=7103
+     k=13  max n/(s+P)=1.3872894  at s+P=12226, n=16961
+     k=14  max n/(s+P)=1.5098546  at s+P=19331, n=29187
+     k=15  max n/(s+P)=1.3873878  at s+P=43783, n=60744
+     k=16  max n/(s+P)=1.5099267  at s+P=119123, n=179867
+     k=17  max n/(s+P)=1.4999861  at s+P=179869, n=269801
+     k=18  max n/(s+P)=1.3874223  at s+P=464266, n=644133
+     k=19  max n/(s+P)=1.5099384  at s+P=734069, n=1108399
+     k=20  max n/(s+P)=1.4999977  at s+P=1108401, n=1662599
+  w'=theta_1 theta_10 u*: E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.3796034  at s+P=353, n=487
+     k= 9  max n/(s+P)=1.5053763  at s+P=558, n=840
+     k=10  max n/(s+P)=1.3852848  at s+P=1264, n=1751
+     k=11  max n/(s+P)=1.5091596  at s+P=3439, n=5190
+     k=12  max n/(s+P)=1.4998074  at s+P=5192, n=7787
+     k=13  max n/(s+P)=1.3872267  at s+P=13403, n=18593
+     k=14  max n/(s+P)=1.5098150  at s+P=21192, n=31996
+     k=15  max n/(s+P)=1.3873703  at s+P=47998, n=66591
+     k=16  max n/(s+P)=1.5099203  at s+P=130591, n=197182
+     k=17  max n/(s+P)=1.4999949  at s+P=197184, n=295775
+     k=18  max n/(s+P)=1.3874206  at s+P=508961, n=706143
+     k=19  max n/(s+P)=1.5099374  at s+P=804738, n=1215104
+     k=20  max n/(s+P)=1.4999992  at s+P=1215106, n=1822658
+     k=21  max n/(s+P)=0.8012342  at s+P=2528805, n=2026165
+  control s_{b*,2/3} (intercept sign flipped): E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 9  max n/(s+P)=2.0526316  at s+P=684, n=1404
+     k=10  max n/(s+P)=2.9964438  at s+P=1406, n=4213
+     k=12  max n/(s+P)=2.0538553  at s+P=4215, n=8657
+     k=13  max n/(s+P)=2.9994226  at s+P=8659, n=25972
+     k=14  max n/(s+P)=2.0540541  at s+P=25974, n=53352
+     k=15  max n/(s+P)=2.9999063  at s+P=53354, n=160057
+     k=17  max n/(s+P)=1.4990785  at s+P=160059, n=239941
+  control Fibonacci (target E=phi=1.618034): E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.6127321  at s+P=377, n=608
+     k= 9  max n/(s+P)=1.6160081  at s+P=987, n=1595
+     k=10  max n/(s+P)=1.6167815  at s+P=1597, n=2582
+     k=11  max n/(s+P)=1.6172601  at s+P=2584, n=4179
+     k=12  max n/(s+P)=1.6177384  at s+P=6765, n=10944
+     k=13  max n/(s+P)=1.6178513  at s+P=10946, n=17709
+     k=14  max n/(s+P)=1.6179642  at s+P=28657, n=46366
+     k=15  max n/(s+P)=1.6179909  at s+P=46368, n=75023
+     k=16  max n/(s+P)=1.6180073  at s+P=75025, n=121391
+  control theta_10 theta_1 Fib (Lemma M => 1.618034): E-block maxima over s+P in [2^k,2^(k+1)) (target mu*-1=1.5099407)
+     k= 8  max n/(s+P)=1.5714286  at s+P=504, n=792
+     k= 9  max n/(s+P)=1.5901840  at s+P=815, n=1296
+     k=10  max n/(s+P)=1.6004549  at s+P=1319, n=2111
+     k=11  max n/(s+P)=1.6113524  at s+P=3453, n=5564
+     k=12  max n/(s+P)=1.6139252  at s+P=5587, n=9017
+     k=13  max n/(s+P)=1.6164627  at s+P=14627, n=23644
+     k=14  max n/(s+P)=1.6170617  at s+P=23667, n=38271
+     k=15  max n/(s+P)=1.6176627  at s+P=61961, n=100232
+     k=16  max n/(s+P)=1.6178046  at s+P=100255, n=162193
+     k=17  max n/(s+P)=1.6178922  at s+P=162216, n=262448
+     k=18  max n/(s+P)=1.6179798  at s+P=424687, n=687135
+     k=19  max n/(s+P)=1.6180005  at s+P=687158, n=1111822
+     k=20  max n/(s+P)=1.6180133  at s+P=1111845, n=1798980
+[F]
+  w' -> v: 412 windows lifted, violations=0; top 3 (n/(s+P) in Y, n'/(s'+p) in X, s+P): [(1.509937, 1.509935, 804738), (1.50992, 1.509906, 130591), (1.509815, 1.509725, 21192)]
+  v -> u*: 411 windows lifted, violations=0; top 3 (n/(s+P) in Y, n'/(s'+p) in X, s+P): [(1.509938, 1.509891, 734069), (1.509927, 1.509635, 119123), (1.509855, 1.508056, 19331)]
+[G] (rep*= 1.66227766 )
+  u*: min r(n)/n per n-block [2^k,2^(k+1)): [(10, 1.721201, 1632), (11, 1.662513, 2809), (12, 1.667221, 4213), (13, 1.699994, 16383), (14, 1.662316, 17315), (15, 1.720771, 62010), (16, 1.662284, 106705)]
+  v: min r(n)/n per n-block [2^k,2^(k+1)): [(10, 1.668115, 1151), (11, 1.721192, 2751), (12, 1.662513, 4735), (13, 1.720881, 9856), (14, 1.662315, 29187), (15, 1.666705, 43781), (16, 1.720771, 104527), (17, 1.662284, 179867), (18, 1.666673, 269801), (19, 1.700063, 1048575), (20, 1.662279, 1108399)]
+  w': min r(n)/n per n-block [2^k,2^(k+1)): [(10, 1.667195, 1262), (11, 1.721393, 3015), (12, 1.66262, 5190), (13, 1.720937, 10804), (14, 1.662333, 31996), (15, 1.666681, 47996), (16, 1.720776, 114589), (17, 1.662287, 197182), (18, 1.666669, 295775), (19, 1.720762, 706143), (20, 1.662279, 1215104)]

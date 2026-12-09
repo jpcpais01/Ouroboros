@@ -48,7 +48,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-007] 7x+1 single-repetition failure word: w'=theta_1(theta_10(u*)), theta_a: 0->0^{a-1}1, 1->0^a 1, u* = Bugeaud-Kim extremal Sturmian word (slope (sqrt10-2)/3, lower mechanical intercept 1/3), is the lower mechanical word of slope alpha'=[0;1,10,(2,1,1)^inf]=0.912184 with intercept rho' in [0.8536396,0.8536399) (numerically rho'=1-5(1-alpha')/3), and rep(w')=sqrt10-3/2=1.66228>kappa_7/(kappa_7-1)=1.64069; so criterion (R) cannot exclude rationals of large height with parity word w' under T_7 (H4). Missing lemma for a proof: rep(theta_a(u))=rep(u) for these standard morphisms (images of mismatched letters share O(1) common prefix/suffix).
 - Date: 2026-12-09
 - Evidence: SKEPTIC T020, council/sessions/20261209-collatz/work/skeptic_T019_rep7.py (.out): w' equals the mechanical word with the midpoint intercept on 4e6 letters; block minima of r(n)/n: 1.662620 (n=5190), 1.662333 (31996), 1.662287 (197182), 1.662279 (1215104), successive ratios ~6.16 = one CF period; d=7 ledger max F <= -52 on every dyadic block of [2^10,2^21). Calibration of the same code: Fibonacci word 1.618035 at n=832038; BK word 1.662284 at n=106705.
-- Status: open
+- Status: PROVEN -> V-015
 - Session: 20261209-collatz
 - By: SKEPTIC
 
@@ -69,6 +69,6 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-010] Lemma M + Theorem F + Corollary L (HERETIC T022). Lemma M: if u is binary with irrational frequency beta and bounded discrepancy D, theta_a: 0->0^{a-1}1, 1->0^a 1, then E(theta_a u)=E(u) where E=dio-1=limsup_{s+P->inf} n/(s+P) over windows (start s, period P, maximal overhang n); theta_a u has frequency 1/(a+beta), discrepancy <=D+2. E is a tail (shift) invariant. Theorem F (mod Bugeaud-Kim Thm 3.4 sharpness example s_{(sqrt10-2)/3,1/3} and Lemma 10.3): for all a_1..a_K>=1, theta_{a_1}...theta_{a_K}(u*) has slope [0;a_1..a_K,(2,1,1)^inf], dio=mu*=2.50994 and rep=sqrt10-3/2; so C-007 holds (prefix (1,10), kappa_7=2.56082>mu*). Corollary L: for T_7 the single-repetition criterion (R) excludes all eventually Sturmian words of slope alpha<alpha_7=mu*/log2 7=0.894059 (H3) and fails (for rationals of large height) on a Sturmian word at each slope of a dense subset of (alpha_7,1); alpha_7 is the exact universal threshold; same for every odd d>=7 with alpha_d=mu*/log2 d. Prefix (1,a) fails iff a>=9.
 - Date: 2026-12-09
 - Evidence: Complete elementary proof in transcript T022 (lifting via boundary rule B={0}u{t: w_{t-1}=1}, constants C=D+2a+1), awaiting SKEPTIC audit. Exact checks council/sessions/20261209-collatz/work/heretic_T022_morph.py (.out): parsing inverts theta_10, theta_1 on 3.4e6 letters; 8386 r(n)-optimal windows (n<=1.8e6, SKEPTIC's validated LPF) lifted at both levels: lifted repetition true, boundary correspondence, all length inequalities and push-forward bound hold, 0 violations; extremal ratios 1.509938/1.509937 vs mu*-1=1.5099407. Open: confirm BK section 7 letter/index convention equals standard s_{beta,rho} (SCHOLAR).
-- Status: open
+- Status: PROVEN -> V-014
 - Session: 20261209-collatz
 - By: HERETIC
