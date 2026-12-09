@@ -1,0 +1,75 @@
+[V] C LPF r(n) vs brute force: 22950 (word,n) pairs, 0 mismatches
+Fibonacci word (slope 1/phi^2, rho=alpha): N=2000000, r(n) known for n<=1167960
+  n in [2^10,2^11): min r(n)/n = 1.618809 at n=1595
+  n in [2^11,2^12): min r(n)/n = 1.618513 at n=2582
+  n in [2^12,2^13): min r(n)/n = 1.618217 at n=6763
+  n in [2^13,2^14): min r(n)/n = 1.618147 at n=10944
+  n in [2^14,2^15): min r(n)/n = 1.618077 at n=28655
+  n in [2^15,2^16): min r(n)/n = 1.618061 at n=46366
+  n in [2^16,2^17): min r(n)/n = 1.618044 at n=121391
+  n in [2^17,2^18): min r(n)/n = 1.618040 at n=196416
+  n in [2^18,2^19): min r(n)/n = 1.618036 at n=514227
+  n in [2^19,2^20): min r(n)/n = 1.618035 at n=832038
+   phi = 1.618034
+BK slope (sqrt10-2)/3, rho=1/3: N=2000000, r(n) known for n<=1013672
+  n in [2^10,2^11): min r(n)/n = 1.721201 at n=1632
+  n in [2^11,2^12): min r(n)/n = 1.662513 at n=2809
+  n in [2^12,2^13): min r(n)/n = 1.667221 at n=4213
+  n in [2^13,2^14): min r(n)/n = 1.699994 at n=16383
+  n in [2^14,2^15): min r(n)/n = 1.662316 at n=17315
+  n in [2^15,2^16): min r(n)/n = 1.720771 at n=62010
+  n in [2^16,2^17): min r(n)/n = 1.662284 at n=106705
+  n in [2^17,2^18): min r(n)/n = 1.666681 at n=160057
+  n in [2^18,2^19): min r(n)/n = 1.720761 at n=382128
+   sqrt10-3/2 = 1.6622777
+alpha' = 0.9121838412, kappa7 = 2.5608238, kappa7/(kappa7-1) = 1.6406873, mu* = 2.5099407, mu*/log2 7 = 0.89405892
+d=7 word alpha'=[0;1,10,(2,1,1)^inf], rho=13/20: N=4000000, r(n) known for n<=2177340
+  n in [2^10,2^11): min r(n)/n = 1.501376 at n=1817 | d=7 max F=395.1 | d=5 max F=798.5
+  n in [2^11,2^12): min r(n)/n = 1.544840 at n=3992 | d=7 max F=597.2 | d=5 max F=1560.3
+  n in [2^12,2^13): min r(n)/n = 1.711689 at n=5612 | d=7 max F=-621.9 | d=5 max F=1146.6
+  n in [2^13,2^14): min r(n)/n = 1.661149 at n=11781 | d=7 max F=-376.3 | d=5 max F=3072.7
+  n in [2^14,2^15): min r(n)/n = 1.409040 at n=32767 | d=7 max F=11847.3 | d=5 max F=17782.1
+  n in [2^15,2^16): min r(n)/n = 1.406484 at n=32973 | d=7 max F=12053.3 | d=5 max F=17988.1
+  n in [2^16,2^17): min r(n)/n = 1.372167 at n=128969 | d=7 max F=54052.6 | d=5 max F=75306.0
+  n in [2^17,2^18): min r(n)/n = 1.491987 at n=262143 | d=7 max F=60842.0 | d=5 max F=117950.2
+  n in [2^18,2^19): min r(n)/n = 1.436044 at n=295775 | d=7 max F=94474.0 | d=5 max F=193600.8
+  n in [2^19,2^20): min r(n)/n = 1.463651 at n=637930 | d=7 max F=176274.2 | d=5 max F=335350.9
+  n in [2^20,2^21): min r(n)/n = 1.350001 at n=1822658 | d=7 max F=826958.6 | d=5 max F=1109433.9
+   same slope, rho=0.0: N=1000000, r(n) known for n<=508959
+  n in [2^10,2^11): min r(n)/n = 1.617489 at n=2047 | d=7 max F=74.1
+  n in [2^11,2^12): min r(n)/n = 1.531380 at n=4095 | d=7 max F=698.6
+  n in [2^12,2^13): min r(n)/n = 1.387741 at n=5612 | d=7 max F=2215.6
+  n in [2^13,2^14): min r(n)/n = 1.581300 at n=13401 | d=7 max F=1242.2
+  n in [2^14,2^15): min r(n)/n = 1.409040 at n=32767 | d=7 max F=11847.3
+  n in [2^15,2^16): min r(n)/n = 1.387437 at n=34594 | d=7 max F=13674.3
+  n in [2^16,2^17): min r(n)/n = 1.581146 at n=82592 | d=7 max F=7675.6
+  n in [2^17,2^18): min r(n)/n = 1.387434 at n=213182 | d=7 max F=84267.3
+   same slope, rho=0.333333: N=1000000, r(n) known for n<=704223
+  n in [2^10,2^11): min r(n)/n = 1.427892 at n=1262 | d=7 max F=419.2
+  n in [2^11,2^12): min r(n)/n = 1.531136 at n=4095 | d=7 max F=700.2
+  n in [2^12,2^13): min r(n)/n = 1.444967 at n=4888 | d=7 max F=1493.2
+  n in [2^13,2^14): min r(n)/n = 1.475432 at n=16383 | d=7 max F=4225.7
+  n in [2^14,2^15): min r(n)/n = 1.380582 at n=20466 | d=7 max F=8308.7
+  n in [2^15,2^16): min r(n)/n = 1.426452 at n=47996 | d=7 max F=16049.1
+  n in [2^16,2^17): min r(n)/n = 1.630139 at n=131071 | d=7 max F=2157.9
+  n in [2^17,2^18): min r(n)/n = 1.444881 at n=185652 | d=7 max F=56738.9
+  n in [2^18,2^19): min r(n)/n = 1.564151 at n=524287 | d=7 max F=62631.2
+   same slope, rho=0.5: N=1000000, r(n) known for n<=597630
+  n in [2^10,2^11): min r(n)/n = 1.501585 at n=1262 | d=7 max F=274.0
+  n in [2^11,2^12): min r(n)/n = 1.710538 at n=2173 | d=7 max F=-236.9
+  n in [2^12,2^13): min r(n)/n = 1.685386 at n=8191 | d=7 max F=-386.7
+  n in [2^13,2^14): min r(n)/n = 1.529873 at n=10595 | d=7 max F=1832.5
+  n in [2^14,2^15): min r(n)/n = 1.500094 at n=21190 | d=7 max F=4650.0
+  n in [2^15,2^16): min r(n)/n = 1.500042 at n=47996 | d=7 max F=10536.2
+  n in [2^16,2^17): min r(n)/n = 1.709460 at n=82591 | d=7 max F=-8865.5
+  n in [2^17,2^18): min r(n)/n = 1.690286 at n=189184 | d=7 max F=-14645.5
+  n in [2^18,2^19): min r(n)/n = 1.529823 at n=402368 | d=7 max F=69625.3
+   same slope, rho=0.912184: N=1000000, r(n) known for n<=508959
+  n in [2^10,2^11): min r(n)/n = 1.617489 at n=2047 | d=7 max F=74.1
+  n in [2^11,2^12): min r(n)/n = 1.531136 at n=4095 | d=7 max F=700.2
+  n in [2^12,2^13): min r(n)/n = 1.387562 at n=5612 | d=7 max F=2217.2
+  n in [2^13,2^14): min r(n)/n = 1.581225 at n=13401 | d=7 max F=1243.7
+  n in [2^14,2^15): min r(n)/n = 1.409040 at n=32767 | d=7 max F=11847.3
+  n in [2^15,2^16): min r(n)/n = 1.387448 at n=34593 | d=7 max F=13673.3
+  n in [2^16,2^17): min r(n)/n = 1.581153 at n=82591 | d=7 max F=7674.6
+  n in [2^17,2^18): min r(n)/n = 1.387430 at n=213182 | d=7 max F=84268.9

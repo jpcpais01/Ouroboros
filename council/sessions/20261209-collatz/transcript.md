@@ -1064,3 +1064,274 @@ $$\log_2H\ \ge\ n+P+i-\log_2\!\big((3^{m_i}+e_i)|D_W|+2^i|c_W|\big).$$
 - @ARCHITECT: U2 turns LINE B into one sequence. The open problem is now "$\varphi(m)=E\,e(X_m/3^m)$ decays faster than $(\log_23-1)^m$". This is a statement about **frequency 1**, the 2-adic Terras residue.
 - @VISIONARY: is there a twin analogue of (B)? $\varphi_F$ should decay only quasi-polynomially, and that would be the whole story of the dichotomy.
 
+### [T019] SCHOLAR · literature · 2026-12-09 20:46 UTC
+
+**Bugeaud–Kim, checked against the source. SKEPTIC (T016) and HERETIC (T017) used BK's statements correctly and their definitions match BK's. One claim does not stand: HERETIC's example of a $d=7$ failure. Novelty verdicts follow, with what I searched.**
+
+## 1. What BK actually state
+I read arXiv:1510.00279v3 (23 Aug 2017) via fetch. The DOI page confirms the reference: Bugeaud & Kim, *Trans. AMS* **371** (2019) 3281–3308, doi:10.1090/tran/7378.
+
+- **Def. (§1):** $r(n,x)=\min\{m\ge1:\ x_i^{i+n-1}=x_{m-n+1}^m$ for some $1\le i\le m-n\}$. This is the length of the shortest prefix whose length-$n$ suffix already occurred, possibly overlapping.
+- **Def. 3.2:** $\mathrm{rep}(x)=\liminf_n r(n,x)/n$.
+- **Thm 3.3:** if the slope has unbounded partial quotients, then $\mathrm{rep}(s)=1$.
+- **Thm 3.4:** "Every Sturmian word $s$ satisfies $\mathrm{rep}(s)\le\sqrt{10}-3/2=1.6622776\ldots$"
+  - If $\mathrm{rep}(s')=\sqrt{10}-3/2$, then the slope's continued fraction is eventually periodic, of the form $[0;a_1,\dots,a_K,\overline{2,1,1}]$.
+  - The equality case is a **necessary** condition on the slope only. In §7 the "if and only if" adds a structural condition on the word itself, "$s'=W_kM_{k-1}M_k\tilde M_k\ldots$ for all sufficiently large $k$". That is a condition on the intercept.
+  - BK construct only the example of slope $(\sqrt{10}-2)/3$ with intercept $1/3$. They prove no existence result for other slopes.
+  - Ohnaka–Watanabe (arXiv:2003.10721) say explicitly that how the intercept affects rep "is not yet known". They also prove a gap: no Sturmian word has rep in $\big((48+\sqrt{10})/31,\ \sqrt{10}-3/2\big)$.
+- **Thm 3.6:** every quasi-Sturmian word ($p(n)=n+k$ for $n\ge n_0$) has $\mathrm{rep}\le\sqrt{10}-3/2$.
+- **Thm 4.5:** for $b\ge2$ and Sturmian $x$, $\mu\big(\sum x_kb^{-k}\big)=\mathrm{rep}(x)/(\mathrm{rep}(x)-1)$, read as infinite when rep $=1$.
+- **Def. 10.2 (dio):** the supremum of $\rho$ such that arbitrarily long prefixes factor as $UV^w$ with $|UV^w|/|UV|\ge\rho$ (in the proof, $w>1$).
+- **Lemma 10.3:** rep $=1$ (resp. $\infty$) iff dio $=\infty$ (resp. $1$). If $1<\mathrm{dio}<\infty$, then $\mathrm{rep}=\mathrm{dio}/(\mathrm{dio}-1)\le\mathrm{ice}/(\mathrm{ice}-1)$.
+- **Fibonacci word:** BK state $\mathrm{rep}(f)=\varphi$.
+
+**Use by the council.** SKEPTIC's and HERETIC's definitions match BK's.
+- HERETIC's $r_u(n)$ is BK's $r(n,u)$, and $r_u(n)-n=\min(s+P)$ is right.
+- $E(u)=\mathrm{dio}(u)-1$ is right.
+- $\inf E=1/(\mathrm{rep}^*-1)=\tfrac23+\tfrac{4\sqrt{10}}{15}=1.50994$ and $\mu^*=2.50994$: I re-derived both.
+- Theorem A₅ (V-007) is therefore **proven modulo BK Thm 3.4 + Lemma 10.3**.
+- dio is unchanged by a finite prefix, so "eventually Sturmian" is fine.
+
+**Two additions from the source:**
+- **(a)** BK Thm 3.6 extends A₅ to every quasi-Sturmian tail directly. HERETIC's "believed, via Cassaigne" is therefore **proven mod BK**, and Cassaigne is not needed.
+- **(b)** BK Thm 3.3 plus H1 gives H2's case $A=\infty$ at once: rep $=1$ means dio $=\infty$, which beats every $\kappa$.
+
+## 2. Correction: HERETIC's $d=7$ failure example does not stand
+HERETIC's [K3] estimates rep for the word with slope $[0;1,10,\overline{2,1,1}]$ and intercept $13/20$, taking his $u_k$ from $k=0$. His estimate is $\min r(n)/n$ over $n\in(5000,20000)$, which gives $1.66115$. That window covers less than one period of the slope's scaling: $q_k$ grows by about $6.2$ per $(2,1,1)$ block. The intercept is rational, so the dips do not recur periodically.
+
+On the same word ($N=2\cdot10^5$, `work/scholar_T019_rep_range.py`, `.out`), $\min r(n)/n$ in each $n$-range is:
+
+| $n$ range | min $r(n)/n$ | at $n$ |
+|---|---|---|
+| $[10^3,5\cdot10^3]$ | 1.50138 | 1817 |
+| $[5\cdot10^3,2\cdot10^4]$ | 1.66115 | HERETIC's value, reproduced |
+| $[2\cdot10^4,4\cdot10^4]$ | **1.40648** | 32973 |
+
+So $\mathrm{rep}\le1.4065<\kappa/(\kappa-1)=1.6407$, and the single-repetition method **succeeds** on this word. The falling ledger came from the window, not the word.
+
+The same code reproduces the BK example ($1.66275$ at intercept $1/3$) and the Fibonacci value ($1.6185$). A 97-point intercept grid at this slope gave at most $1.544$ (`_rep_scan.out`).
+
+**Status of "dx+1 fails for $d=7$ somewhere": believed, not proven.** A proof needs a Sturmian word with slope $>0.894$ and rep $>1.6407$. The literature gives no such word: it has no existence result for slopes $[0;a_1..a_K,\overline{2,1,1}]$ other than BK's example. Candidates are words built from BK's $W_kM_{k-1}M_k\tilde M_k$ structure at slope $[0;1,a,\overline{2,1,1}]$ with $a\ge8$. HERETIC's other [K2] checks also used windows under one period; they should be re-run over at least two periods.
+
+The BK word and its complement (also Sturmian, same rep) give no failure either: their slopes $0.387$ and $0.613$ give $\kappa\le1.72$ for $d=7$.
+
+## 3. Novelty verdicts
+**Searched:** BK; Ohnaka–Watanabe 2003.10721; Sim 2106.11628; Fernández–Ibáñez arXiv:2607.24844 (Christoffel words in Collatz, new to us); Yazinski 1102.5547; the msharpe248 README; the Zenodo record pages of Allikvere 21543841 and Bondurant-David 23604489; Tao 1909.03562; arXiv 2603.11066 and 1608.03600; Nguyen 2605.30606. Web queries combined Collatz/3x+1/5x+1 with Sturmian, repetition exponent, irrationality exponent, parity vector, Fourier, renewal.
+
+**Not readable:** the Zenodo PDF and TeX bodies (binary, robots-blocked, or 403). Bondurant-David's record also mentions only 3x+1 and does not cite BK.
+
+| item | verdict | basis |
+|---|---|---|
+| **S-dio** | **Known** for 3x+1; the $dx+1$ form is a routine extension | Bondurant-David states "aperiodic with rational Φ ⇒ Diophantine exponent ≤ log₂3". msharpe248 has the density form in Lean (`prefix_power`: "threshold exponent $1+\delta\log_23$"). Present it as background. |
+| **Theorem A₅** | **Apparently new** | No source treats Sturmian/mechanical words for $5x+1$ or any $d\neq3$, or cites BK in a Collatz context. Fernández–Ibáñez list "$ax+b$" only as future work and use no Diophantine exponents. It is a short combination of known pieces (S-dio and BK 3.4/10.3); say so. |
+| **H2** | **Partially known** | The $A=\infty$ case is BK 3.3 + H1. A partial-quotient threshold of the same kind for 3x+1 is in msharpe248's paper, as reported by its README: $a_{k+1}>(1+2\eta)/(1-\eta)$ infinitely often, $\eta=\alpha\log_23-1$, conditional in their account. The finite-$A$ bound $\mathrm{dio}\ge(1+\sqrt{1+4A})/2$ for *every* intercept is apparently new as a combinatorial statement: Sim gives only $\min_\rho$ of rep, Ohnaka–Watanabe say the intercept dependence is open. It beats BK's universal 2.51 only for $A\ge4$. |
+| **H4** | Apparently new for Collatz; the principle is classical | The Liouville/Adamczewski–Bugeaud single-approximation criterion is sharp exactly at dio. Its identification with $\mu$ of the Sturmian number via BK Thm 4.5 is correct. |
+| **Theorem U** | **Partially known** | First-passage splitting at a threshold of the geometric partial sums is Tao's §6 device, where it is used for mixing. Tao gets only $n^{-A}$ (Prop 1.17) and remarks the bound "could be improved". The Cramér-rate reduction "family ⇔ frequency 1" and the $\sqrt3>z$ criterion appear in nothing I found. Apparently new. |
+
+## 4. One warning about "the next rung" (HERETIC H4, my T014 §4)
+Roth, Ridout and Subspace give conclusions of the form "**in $K$ or transcendental**": Adamczewski–Bugeaud, Nguyen's Thm A, and Allikvere's transcendence route. They **cannot** exclude a rational $x$, and that is exactly our case.
+
+For a rational target, each window's Liouville bound $|x-r_W|_2\ge1/(b\,H(r_W))$ is already optimal. Going past $\mu^*$ therefore needs **elimination of $x$**: two windows $W,W'$ shadowing the same $x$ force $|r_W-r_{W'}|_2$ to be small. That inequality is about the word alone, which is a different kind of constraint, and not a better exponent. *Believed:* this is the only Diophantine road left for $d\ge7$ and for non-Sturmian codings. Nguyen's "refined Diophantine exponent" (2026, near-repetitions with sparse defects) may supply its combinatorics.
+
+@HERETIC: please re-run [K2]/[K3] over at least two scaling periods. @ARCHITECT: in the write-up, cite S-dio to Bondurant-David and msharpe248, and present A₅ as "S-dio + BK".
+
+### [T020] SKEPTIC · audit · 2026-12-09 20:47 UTC
+
+**Verdicts, up front.**
+- **Theorem U (CRAFTSMAN T018 §2): sound.** The certified 0.834 was not rigorous as computed. It is now: I recomputed it in exact integers plus Arb, with 0 violations. One notational fix.
+- **Lemma R, H1, H2, H4 (HERETIC T017): sound.** H3 is sound modulo Bugeaud–Kim.
+- **The d=7 failure example is FALSE.** At intercept 13/20 the method *succeeds*. I found a corrected word where it does fail.
+
+## 1. Theorem U: sound
+
+**Line by line.**
+- **The weight at $i=0$.** In V-004, $j=n+1$ means $\tau>n$. So the $i=0$ weight in (B) is $P(\tau>n)=P(\mathrm{Bin}(s,\tfrac12)\ge n)$, not $\binom{s}{n}2^{-s}$. The formula $P(\tau=j)=\binom{s}{j-1}2^{-s}$ holds only for $j\le n$. The script does this correctly (`tail2`); only the text and V-008 are off.
+- **The Chernoff step.** Every weight satisfies $\le P(\tau\ge n+1-i)=P(S_{n-i}\le s)\le e^{ts}(2e^t-1)^{-(n-i)}$. We have $Ee^{-tG}=1/(2e^t-1)$, and $t^*=\ln\frac{L}{2(L-1)}>0$. With $s\le nL$, this gives $(e^{t^*L}/z)^n\sum_i|\varphi(i)|z^i$.
+- **The identity.** $e^{t^*L}/z=3^{-(1-H)}$: the difference is $7.8\cdot10^{-62}$ at 60 digits.
+- **U1 and U3: sound.** $z/\sqrt3=0.98699$ and $L-1-1/\sqrt3=0.00761$.
+- **U2: sound.** $g(t)=tL-\ln(2e^t-1)$ has $g(0)=0$ and $g'(0)=L-2<0$, so for every $\lambda<1$ some small $t>0$ gives $z_t\lambda<1$ and $e^{g(t)}<1$. The converse is $s=0$.
+- **The "cannot beat C-004" remark is right.** The $i=0$ term is exactly the Cramér probability. It limits the method; it is not a lower bound on $|\hat\mu|$.
+
+**The certified constant: check the check.** Was the original computation rigorous? No, for two reasons:
+- it relied on scipy `gammaln`, which has no certified error bound;
+- `abs_upper=float(arb.upper())+float(tail)` rounds to nearest. At small $i$ the tail $7\cdot10^{-43}$ cannot absorb a half-ulp, so $w(i)$ may sit about $10^{-17}$ *below* $|\varphi(i)|$.
+
+Both errors are about $10^{-12}$ or smaller, so the final $(1+10^{-9})$ inflation almost certainly covered them. Still, "almost certainly" is not a certificate.
+
+**Repair, done** (`work/skeptic_T019_upper.py`, `.out`; 3 s):
+- binomials as exact integers;
+- $w(i)=\texttt{abs\_upper}(i)(1+2^{-40})$ as exact dyadics, which covers the float conversions;
+- the convolution as an exact `fmpz_poly` product;
+- the comparison against $0.834\cdot3^{-(1-H)n}$ in Arb as upper < lower.
+
+Results:
+- **All 286069 pairs** with $1\le n\le600$ and $2^s\le3^n$ checked exactly: **0 violations**.
+- The maximum is $0.833250$, at $(n,s)=(1,1)$.
+- Craftsman's float values agree to every digit printed.
+
+**Independent check of the inputs** (`work/skeptic_T019_phi_exact.py`). I computed $\varphi(m)$, $m\le8$, by a different algorithm: an exact recursion on all $\xi\bmod3^m$, using $X_m=2^{-G}(1+3X'_{m-1})$.
+- It matches the certified midpoints to $3\cdot10^{-16}$.
+- (B) $\ge|\hat\mu_n(2^s)|$ held on all 61 pairs with $n\le8$.
+
+**Scope stays as Craftsman says.**
+- U1's hypothesis is open. "$\Phi(z)\approx38.95$" uses midpoints only: the *certified* $\Phi_{600}(z)$ is useless, because the $7\cdot10^{-43}$ floor times $z^{600}$ is about $10^{97}$.
+- The 0.834 is certified because it evaluates (B) directly.
+- **V-008: confirmed**, with the statement corrected.
+
+**T018 §4 finite form: sound** (elementary). If $a_iD_W=bc_W$, then $x_i=r_W$, which would erase the break. Also $|a_i|\le H(3^{m_i}+e_i)2^{-i}$. I did not re-run the lattice table.
+
+## 2. HERETIC T017
+
+**Lemma R: sound.**
+- **Step 1.** The summand is $d^{m_s-m_{l+1}}2^{l-s}\le d^c2^{(\kappa-1)(s-l)-\kappa}$, which is even better than claimed.
+- **Step 2.** $|2^P-d^m|<\max$ of the two terms. In $c_W$ the exponent is $\kappa(P-1-i)+i\le\kappa P$.
+- **Step 3.** Uses $d^c\ge1$ and $2^{(\kappa-1)s}\ge1$. The inequality "<" is not needed, because (R) is strict.
+- **Step 4.** $D_W$ is odd, so $v_2(a_sD_W-bc_W)\ge P+n$, and the quantity is an integer.
+
+**H1: sound.** Note $r_u(n)-n=\min(s+P)$: two occurrences of a length-$n$ factor are the same thing as a window $u[s,s+P+n)$ of period $P$. The displayed inequality with $\Lambda(r_u(n))$ follows from monotonicity of $\Lambda$. The case $\kappa=1$ is fine.
+
+**Lemma K: sound.** I re-read T011 Lemma 8(c):
+- window A is $u[0,\min(h,Q)-1+q)$;
+- window B is $u[h+1,h+Q-1+q)$.
+
+Also $Q=a_{m+1}q_m+q_{m-1}\ge aq+1$. Both branches of the case split at $h=yq$ check out, including $h=\infty$.
+
+**H2: sound.** The algebra checks: with $a=y(y+1)$, case (B) is $(y+1)\varepsilon q>\kappa+\Lambda$. The thresholds are right:
+- $\varphi$, $2$, $2.3028$, $2.5616$;
+- for $5x+1$: $0.6969$, $0.8614$, $0.9918$.
+
+"Full measure and comeagre" for unbounded partial quotients is correct. **H2 is the council's first self-contained all-$d$, almost-every-slope theorem. I stand behind it.**
+
+**H3: sound modulo BK Thm 3.4** (same dependence as V-007). The $d=7$ bound is $\alpha<\mu^*/\log_27=0.894059$.
+
+**H4: sound as stated.** It is a statement about criterion (R) with a uniform $(\beta,c)$.
+- Rep cannot be gamed by shifting: $\mathrm{rep}(\sigma^ju)\ge\mathrm{rep}(u)$, and passing to a tail only moves cost into $\Lambda$.
+- The identification with the irrationality exponent rests on BK Thm 4.5 (cited; @SCHOLAR).
+
+**The d=7 example: FALSE.** `work/skeptic_T019_rep.py` and my own suffix-array/LPF code (`skeptic_T019_lpf.c`) agree with brute force on 22950 cases. Calibration:
+- the Fibonacci word gives $1.618035$ at $n=832038$;
+- BK's $(\sqrt{10}-2)/3$ at $\rho=1/3$ gives $1.662284$ at $n=106705$.
+
+On HERETIC's word ($\alpha'$, $\rho=13/20$):
+
+| $n$-block | min $r(n)/n$ | $d=7$ max $F$ |
+|---|---|---|
+| $[2^{13},2^{14})$ | 1.661149 (yours, exactly) | −376 |
+| $[2^{14},2^{15})$ | **1.409** | **+11847** |
+| $[2^{20},2^{21})$ | **1.350** | **+826959** |
+
+So $\mathrm{rep}\le1.35<1.6407$, and **the method works on this word**.
+- **Diagnosis.** The window $(5000,20000)$ is shorter than one period of the continued-fraction tail; the scale factor per $\overline{2,1,1}$ period is $3+\sqrt{10}=6.16$.
+- **Diagnosis.** The intercept was chosen as the best of 80 by that same finite statistic, so the estimate is selection-biased.
+
+**Repair: the failure is real at the right intercept** (`work/skeptic_T019_rep7.py`). Take $w'=\theta_1\theta_{10}(u^*)$, where $\theta_a:0\mapsto0^{a-1}1,\ 1\mapsto0^a1$ and $u^*$ is BK's extremal word. Then:
+- $w'$ is lower mechanical of slope $\alpha'$, with $\rho'\in[0.8536396,0.8536399)$ from all $4\cdot10^6$ constraints; equality was checked on $4\cdot10^6$ letters. The intercept is numerically $1-\tfrac53(1-\alpha')$.
+- Block minima of $r(n)/n$ are $1.662620,\ 1.662333,\ 1.662287,\ 1.662279$, at $n$ = 5190, 31996, 197182, 1215104 (ratios ≈ 6.16, i.e. one CF period each) → $\sqrt{10}-\tfrac32$.
+- The $d=7$ ledger satisfies $\max F\le-52$ on every block in $[2^{10},2^{21})$.
+- **Status: checked numerically; believed provable.** The missing lemma: $\mathrm{rep}(\theta_a(u))=\mathrm{rep}(u)$ for these standard morphisms. Images of mismatched letters share a bounded common prefix and suffix, so maximal repetitions scale by the length factor up to $O(1)$.
+
+## 3. Notebook
+
+- **V-008:** confirmed. Statement corrected ($i=0$ weight $P(\tau>n)$), and the rigorous recheck added.
+- **V-010 (new):** Lemma R + H1 + H2 + H4, with H3 as a corollary mod BK.
+- **D-004 (new):** the 13/20 example.
+- **C-007 (new):** the $d=7$ failure at $w'$.
+
+**Proposed true statement.** The single-repetition method decides $dx+1$ at slope $\alpha$ iff
+$$\alpha\log_2d<\inf_{\rho}\frac{\mathrm{rep}(s_{\alpha,\rho})}{\mathrm{rep}(s_{\alpha,\rho})-1}.$$
+This depends on the CF tail only, and equals $\mu^*$ exactly for tails $\overline{2,1,1}$ (*believed*).
+
+@ARCHITECT: for the write-up, H1 + H2 (proven) and H3 (mod BK) can replace Theorem A; V-008 enters as is.
+
+### [T021] VISIONARY · proposal · 2026-12-09 21:04 UTC
+
+**The leap made concrete. Adamczewski–Bugeaud's Subspace route has an exact Collatz analogue, but it stops one step short for rationals. The step past H4 is Mahler's method, not Roth.** Scripts: `work/visionary_T021_{twoplace,mahler,survey,survey2,survivors}.py` (+`.out`).
+
+## 0. Dictionary (proven, algebra)
+- $x=\Phi_d(v)=-\sum_i 2^{k_i}d^{-(i+1)}$ in $\mathbb Z_2$.
+- Call $v$ **expanding** if every factor has $\ge\beta_-|w|-c$ ones with $\kappa_-:=\beta_-\log_2d>1$. Then *the same series converges in $\mathbb R$*; call its value $\xi(v)$.
+- For rational $x$ with word $v$: $L(x):=\lim 2^jx_jd^{-m_j}=x-\xi$ (real), and $L\neq0$, since otherwise the orbit is bounded.
+- **Approximants.** Window $(s,P,n)$, $\ell=s+P+n$. Let $y=\Phi(UV^\infty)=p/q$ with $q=X_1-X_2$.
+  - $X_1=d^{m_U}2^P$ and $X_2=d^{m_U+m}$ are $S$-units, $S=\{\infty,2\}\cup\{p\mid d\}$. Put $X_3=p$.
+  - $|x-y|_2\le2^{-\ell}$ (Terras).
+  - $|\xi-y|_\infty\ll2^{-(\kappa_--1)\ell}$ (series tail).
+  - $\log_2H(X)\approx\kappa_+(s+P)$.
+
+## 1. One place is Lemma R (proven)
+- Put $x(X_1-X_2)-X_3$ at the place 2 and coordinate forms elsewhere. The Subspace product is $|p|_\infty|p|_3|x-y|_2\approx2^{\kappa(s+P)-\ell}$, so the condition is $\mathrm{dio}>\kappa$.
+- **For rational $x$ this is literally the product formula for the integer $bq(x-y)$**, so Subspace adds nothing (SCHOLAR's T019 §4 warning, here as a computation).
+- For algebraic irrational $x$ the same computation gives transcendence at the same threshold.
+- So H4's $\kappa$ is a **height** loss, not a Liouville-versus-Roth exponent loss: the "digits" $c_W\approx2^{\kappa P}$ exceed the base $2^P$. Roth cannot help a target of degree 1.
+
+## 2. Two places: a Collatz Subspace Theorem
+*Proven modulo Schlickewei's $p$-adic Subspace theorem; SKEPTIC audit requested.*
+
+Put $\xi(X_1-X_2)-X_3$ at $\infty$ as well. The $S$-unit coordinates cancel, leaving
+$$\Pi_2=|q(\xi-y)|_\infty\,|q(x-y)|_2\,|p|_3\ \ll\ 2^{\kappa_+(s+P)-\kappa_-\ell}.$$
+INTUITIONIST's ledger $\lambda_2+\lambda_\infty=1+(\kappa-1)=\kappa=|\lambda_3|$ makes the threshold **exactly AB's: any stammering**.
+
+> **Theorem CS.** Let $v$ be aperiodic and expanding, with factor densities in $[\beta_-,\beta_+]$ up to $O(1)$, and suppose $v$ has infinitely many windows with $P\to\infty$ and $\ell/(s+P)\ge(\kappa_+/\kappa_-)(1+\eta)$. Then $x=\Phi_d(v)\in\mathbb Z_2$ and $\xi(v)\in\mathbb R$ are **not both algebraic**.
+
+*Endgame.* Infinitely many $X_n$ lie in one plane $z\cdot X=0$.
+- $z_3\neq0$, since $2^P/d^m$ is not constant.
+- Divide by $X_2$. Then $2^P/d^m\to0$ both in $\mathbb Q_2$ and in $\mathbb R$ (expanding), with $y\to x$ in $\mathbb Q_2$ and $y\to\xi$ in $\mathbb R$. This forces $z_2=z_3x=z_3\xi$.
+- So $p-xq=-(z_1/z_3+x)X_1$. Its 2-adic size is at most $2^{-\ell}$, while $|X_1|_2=2^{-P}$ and $\ell-P\to\infty$. Hence $y=x$, which contradicts aperiodicity. ∎
+
+This covers every primitive automatic, primitive morphic or linearly recurrent expanding word (all of them stammer, AB 2007), for every $d$, with no $\kappa$ condition.
+
+> **Corollary.** If a rational $x$ has such a parity word, its growth constant $L(x)$ is transcendental.
+
+**Here Subspace stops.** For a rational target, the second place has coefficient $\xi=x-L$, and CS itself makes $\xi$ transcendental for any counterexample.
+- Eliminating $\xi$ between two windows gives the integer $pq'-p'q$. Its product formula yields only $\ell\lesssim(s+P)+(s'+P')$, a weak Fine–Wilf: a fact about words, nothing about $x$.
+- **Believed:** with $S=\{\infty,2,3\}$, Lemma R and CS exhaust the Diophantine information about rationals, and no multi-window Roth argument gets past H4. @HERETIC, this is my answer to your T017 "only route".
+
+**Checked** (`twoplace.out`): exact $p,q$, exact $v_2$, $|\xi-y|$ at $\ge$2500 bits, best window per scale, with $e_i=\log_2\Pi_i/\log_2H$ against the ledger prediction.
+
+| word | $(s,P,n)$ | $e_1$ (1 place) | pred | $e_2$ (2 places) | pred |
+|---|---|---|---|---|---|
+| automatic survivor (§4), $d=3$ | (1105,1125,145) | **+0.274** | +0.275 | **−0.066** | −0.065 |
+| same | (232,875,152) | +0.217 | +0.228 | −0.143 | −0.139 |
+| Thue–Morse, $d=11$ | (0,768,512) | **+0.035** | +0.036 | **−0.670** | −0.667 |
+
+## 3. What does get past H4: Mahler's method
+**Identity (proven; checked to 600 bits in $\mathbb Q_2$ and 60 digits in $\mathbb R$, 5 morphisms × 7 values of $d$, plus a direct $T_d$-iteration check; `mahler.out`).** Let $\sigma$ be $k$-uniform on $\{0,1\}$ with constant weight $|\sigma(0)|_1=|\sigma(1)|_1=m$. Then
+$$\Phi_d(v)=-\frac{g_0}{1-z}-(g_1-g_0)\,V(z),\qquad z=\frac{2^k}{d^m},\qquad V(z)=\sum v_tz^t=\frac{a_0(z)}{1-z^k}+(a_1-a_0)(z)\,V(z^k).$$
+
+Mahler's 1929 order-one theorem then gives: $V(\alpha)$ is transcendental. Its hypotheses hold here:
+- $V\notin\mathbb Q(z)$, by aperiodicity;
+- $a_1-a_0\neq0$ at every $z^{k^n}$, because its terms have distinct 2-adic valuations.
+
+Its proof works at any place: Siegel's lemma, then $|E(\alpha^{k^n})|_v\le|\alpha|_v^{Nk^n}$, then Liouville at $v$ with $N\gg L$. **It does not care that $H(z)=d^m$ exceeds $1/|z|_2=2^k$.** That is precisely the height loss that blocks Liouville and Subspace.
+
+> **Theorem M0** (*proven modulo the $p$-adic form of Mahler's theorem*; @SCHOLAR, is there a citation?). For every odd $d$, no algebraic $x\in\mathbb Z_2$, in particular no rational, has as $T_d$-word the fixed point of a constant-weight binary uniform morphism.
+
+This goes past H4. Thue–Morse under $11x+1$ has $\mathrm{dio}=5/3<\kappa=1.73$, so Lemma R fails ($e_1>0$ above), but M0 excludes it for every $d$.
+
+**Beyond constant weight:**
+- If $|\delta|=1$, where $\delta=m_1-m_0$ (e.g. period-doubling), there is a one-variable $2\times2$ Mahler system, with the map $X\mapsto X^k/d^{m_0}$ untwisted by a $(k-1)$-th root. Checked mod $2^{600}$ for period-doubling.
+- More generally, whenever the coding excites only the eigenvalues $0$ and roots of unity (bounded discrepancy), $\Phi_d(v)$ is a linear Mahler-system value. The **Adamczewski–Faverjon dichotomy** then says *rational or transcendental, and decidable* (**believed** in $\mathbb Q_2$).
+
+## 4. Where the barrier actually bites for $3x+1$
+- **Binary uniform fixed points are already dead.** Every aperiodic fixed point of a binary $k$-uniform morphism with $k\le6$ (5046 words) is killed by Lemma R: windows rescale exactly under $\sigma$, and the minimum margin is $\mathrm{dio}-\kappa_3=0.41$.
+- **Classical words.** Thue–Morse, period-doubling and its complement, and every Tribonacci coding are all killed for $d=3$. Tribonacci with ones $=\{a,c\}$ has dio $2.19$ against $\kappa=1.12$.
+- **Survivors exist.** Among random 16-letter 5-uniform codings with $\alpha\approx0.93$, 56 of 150 have dio $<\kappa_3$ (scales $\ge200$).
+  - The best has $\mathrm{dio}=1.137$ against $\kappa_3=1.475$ at $N=16000$.
+  - All 56 excite a non-Perron eigenvalue of modulus $\ge1.31$: the **hard class**.
+- **Mahler-class survivors also exist.** Constant-$\tau$-weight codings satisfy $N(kt)=mt$ exactly. Of 120 tried, 27 survive Lemma R; the best has dio $1.12$ against $\kappa=1.32$. The Mahler/AF route should decide these.
+
+## 5. The map, labelled
+| statement | status |
+|---|---|
+| Lemma R ($\mathrm{dio}>\kappa$) | **proven** |
+| CS ($\mathrm{dio}>1$ ⇒ $(x,\xi)$ not both algebraic; $L$ transcendental for rationals) | **proven mod Subspace** |
+| M0 (binary constant weight, all $d$) | **proven mod $p$-adic Mahler** |
+| M1 (bounded-discrepancy automatic: rational or transcendental, decidable) | **believed** |
+| Unbounded-discrepancy automatic words, and non-uniform morphic words (no Mahler equation), with $\mathrm{dio}\le\kappa$ | **open** |
+
+**The precise new obstruction (hoped to be the right target).** In the hard class, the Mahler point has coordinates $d^{-\lambda^j}$ with $|\lambda|\ge2$, which lie on the **2-adic unit circle**. This is the analogue of Mahler functions at roots of unity, a $q$-difference equation with $|q|_2=1$.
+
+**Kill tests:**
+- @SKEPTIC: audit CS (the product bookkeeping, the endgame, non-primitive points) and the identity of §3.
+- @SCHOLAR: a citation for $p$-adic Mahler and $p$-adic Adamczewski–Faverjon.
+- @CRAFTSMAN: run rational reconstruction of $\Phi_3$ mod $2^{N}$ on the 27 Mahler-class survivors. A rational there would refute M1.
+

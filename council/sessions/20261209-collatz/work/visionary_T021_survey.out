@@ -1,0 +1,50 @@
+binary k-uniform fixed points, k=2..5, aperiodic, distinct: 1160   (prefix N=1500)
+ d | total | killed by Lemma R (dio_N>kappa) | survivors | of which |delta|<=1 (Mahler class) | |delta|>=2 (residual)
+ 3 |  1160 |  1160 |     0 |     0 |     0
+ 5 |  1160 |  1151 |     9 |     0 |     9
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('001', '111', 0, 2, 1.0, 2.0, 2.3219)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('010', '111', 0, 2, 1.0, 2.0, 2.3219)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0010', '1111', 0, 3, 1.0, 2.0, 2.3219)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0100', '1111', 0, 3, 1.0, 1.9922, 2.3219)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('00100', '11111', 0, 4, 1.0, 2.0, 2.3219)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('00101', '11111', 0, 3, 1.0, 2.1802, 2.3219)
+ 7 |  1160 |  1125 |    35 |    16 |    19
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('001', '111', 0, 2, 1.0, 2.0, 2.8074)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('010', '111', 0, 2, 1.0, 2.0, 2.8074)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0010', '1111', 0, 3, 1.0, 2.0, 2.8074)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0100', '1111', 0, 3, 1.0, 1.9922, 2.8074)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('00100', '11111', 0, 4, 1.0, 2.0, 2.8074)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('00101', '10111', 1, 2, 0.6667, 1.8169, 1.8716)
+ 9 |  1160 |  1059 |   101 |    60 |    41
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('001', '111', 0, 2, 1.0, 2.0, 3.1699)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('010', '111', 0, 2, 1.0, 2.0, 3.1699)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0001', '1111', 0, 3, 1.0, 3.0, 3.1699)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0010', '1111', 0, 3, 1.0, 2.0, 3.1699)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0011', '1111', 0, 2, 1.0, 2.9854, 3.1699)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0100', '1111', 0, 3, 1.0, 1.9922, 3.1699)
+11 |  1160 |   978 |   182 |   121 |    61
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('001', '111', 0, 2, 1.0, 2.0, 3.4594)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('010', '111', 0, 2, 1.0, 2.0, 3.4594)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0001', '1111', 0, 3, 1.0, 3.0, 3.4594)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0010', '1011', 1, 2, 0.5, 1.6667, 1.7297)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0010', '1111', 0, 3, 1.0, 2.0, 3.4594)
+      residual example sigma(0),sigma(1),start,delta,alpha,dio_N,kappa: ('0011', '1111', 0, 2, 1.0, 2.9854, 3.4594)
+
+3x+1: words with alpha > log_3 2 = 0.6309: 274; min over them of dio_N - kappa_3 = 0.4073
+   sigma=(0100,1111) start=0 delta=3 alpha=1.0000 kappa3=1.5850 dio_N=1.9922 window(s,P,n)=(256, 1, 255)
+   sigma=(01000,11111) start=0 delta=4 alpha=1.0000 kappa3=1.5850 dio_N=1.9968 window(s,P,n)=(625, 1, 624)
+   sigma=(001,111) start=0 delta=2 alpha=1.0000 kappa3=1.5850 dio_N=2.0000 window(s,P,n)=(0, 1, 1)
+   sigma=(010,111) start=0 delta=2 alpha=1.0000 kappa3=1.5850 dio_N=2.0000 window(s,P,n)=(0, 2, 2)
+   sigma=(0010,1111) start=0 delta=3 alpha=1.0000 kappa3=1.5850 dio_N=2.0000 window(s,P,n)=(0, 1, 1)
+
+classical words (dio_N over all windows; for non-uniform morphic words only windows with s+P>=20 are used):
+  Thue-Morse                   alpha=0.5000 disc(64,256,1024)=[1.0, 1.0, 1.0] dio_N=1.6667 at (s,P,n)=(0, 3, 2)  Lemma R fires for d in [3, 5, 7, 9]; fails for d in [11, 13, 17]
+  Thue-Morse complement        alpha=0.5000 disc(64,256,1024)=[1.0, 1.0, 1.0] dio_N=1.6667 at (s,P,n)=(0, 3, 2)  Lemma R fires for d in [3, 5, 7, 9]; fails for d in [11, 13, 17]
+  period-doubling              alpha=0.3333 disc(64,256,1024)=[0.67, 0.67, 0.33] dio_N=1.9980 at (s,P,n)=(0, 512, 511)  Lemma R fires for d in [3, 5, 7, 9, 11, 13, 17]; fails for d in []
+  period-doubling complement   alpha=0.6667 disc(64,256,1024)=[0.67, 0.67, 0.33] dio_N=1.9980 at (s,P,n)=(0, 512, 511)  Lemma R fires for d in [3, 5, 7]; fails for d in [9, 11, 13, 17]
+  Tribonacci ones=ab           alpha=0.8393 disc(64,256,1024)=[0.72, 1.13, 0.52] dio_N=2.2045 at (s,P,n)=(0, 44, 53)  Lemma R fires for d in [3, 5]; fails for d in [7, 9, 11, 13, 17]
+  Tribonacci ones=ac           alpha=0.7047 disc(64,256,1024)=[1.1, 0.61, 0.58] dio_N=2.1885 at (s,P,n)=(0, 504, 599)  Lemma R fires for d in [3, 5, 7]; fails for d in [9, 11, 13, 17]
+  Tribonacci ones=bc           alpha=0.4560 disc(64,256,1024)=[0.82, 0.74, 1.06] dio_N=2.2222 at (s,P,n)=(0, 81, 99)  Lemma R fires for d in [3, 5, 7, 9, 11, 13, 17]; fails for d in []
+  Tribonacci ones=a            alpha=0.5440 disc(64,256,1024)=[0.82, 0.74, 1.06] dio_N=2.2222 at (s,P,n)=(0, 81, 99)  Lemma R fires for d in [3, 5, 7, 9, 11, 13]; fails for d in [17]
+  Tribonacci ones=b            alpha=0.2953 disc(64,256,1024)=[1.1, 0.61, 0.58] dio_N=2.1885 at (s,P,n)=(0, 504, 599)  Lemma R fires for d in [3, 5, 7, 9, 11, 13, 17]; fails for d in []
+  Tribonacci ones=c            alpha=0.1607 disc(64,256,1024)=[0.72, 1.13, 0.52] dio_N=2.2045 at (s,P,n)=(0, 44, 53)  Lemma R fires for d in [3, 5, 7, 9, 11, 13, 17]; fails for d in []

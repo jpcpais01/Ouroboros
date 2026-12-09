@@ -1,0 +1,42 @@
+NB = 600 bits of 2-adic precision
+(A,B,C) constant-weight morphisms (delta=0): x = -g0/(1-z) - (g1-g0) V(z), z=2^k/d^m
+  Thue-Morse             d=  3 z=         4/3 parity-check-mismatch=None identity=True MahlerFE=True
+  Thue-Morse             d=  5 z=         4/5 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-1.5034353971405145294 mahler=-1.5034353971405145294 |diff|=9.33e-61 (tail~2.29e-388)
+  Thue-Morse             d=  7 z=         4/7 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.5182065042899323316 mahler=-0.5182065042899323316 |diff|=3.89e-61 (tail~7.04e-973)
+  Thue-Morse             d=  9 z=         4/9 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.3237648831629725676 mahler=-0.3237648831629725676 |diff|=1.56e-61 (tail~1.86e-1409)
+  Thue-Morse             d= 11 z=        4/11 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.2389400264470640433 mahler=-0.2389400264470640433 |diff|=9.72e-62 (tail~4.67e-1758)
+  Thue-Morse             d= 13 z=        4/13 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.19055497466171966229 mahler=-0.19055497466171966229 |diff|=9.72e-62 (tail~2.93e-2048)
+  Thue-Morse             d=101 z=       4/101 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.02021088447980675362 mahler=-0.02021088447980675362 |diff|=0.0 (tail~9.0e-5610)
+  k=3,m=2: 011/101       d=  3 z=         8/9 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-8.0463830614528492784 mahler=-8.0463830614528492784 |diff|=1.99e-59 (tail~2.45e-205)
+  k=3,m=2: 011/101       d=  5 z=        8/25 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.73158012107201387208 mahler=-0.73158012107201387208 |diff|=4.67e-61 (tail~3.98e-1980)
+  k=3,m=2: 011/101       d=  7 z=        8/49 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.41125177218847704549 mahler=-0.41125177218847704549 |diff|=1.17e-61 (tail~3.76e-3149)
+  k=3,m=2: 011/101       d=  9 z=        8/81 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.28920388557952126106 mahler=-0.28920388557952126106 |diff|=0.0 (tail~2.63e-4022)
+  k=3,m=2: 011/101       d= 11 z=       8/121 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.2236541913469814146 mahler=-0.2236541913469814146 |diff|=1.94e-62 (tail~1.65e-4719)
+  k=3,m=2: 011/101       d= 13 z=       8/169 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.1825135253269964548 mahler=-0.1825135253269964548 |diff|=3.89e-62 (tail~6.5e-5300)
+  k=3,m=2: 011/101       d=101 z=     8/10201 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.020202177188192494355 mahler=-0.020202177188192494355 |diff|=4.86e-63 (tail~6.15e-12423)
+  k=3,m=2: 011/110       d=  3 z=         8/9 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-6.6220473196929989842 mahler=-6.6220473196929989842 |diff|=8.71e-60 (tail~2.45e-205)
+  k=3,m=2: 011/110       d=  5 z=        8/25 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.69273606878194427993 mahler=-0.69273606878194427993 |diff|=7.78e-62 (tail~3.98e-1980)
+  k=3,m=2: 011/110       d=  7 z=        8/49 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.40320706432933602448 mahler=-0.40320706432933602448 |diff|=3.89e-62 (tail~3.76e-3149)
+  k=3,m=2: 011/110       d=  9 z=        8/81 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.28648867811384554843 mahler=-0.28648867811384554843 |diff|=1.94e-61 (tail~2.63e-4022)
+  k=3,m=2: 011/110       d= 11 z=       8/121 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.22248240008740571858 mahler=-0.22248240008740571858 |diff|=7.78e-62 (tail~1.65e-4719)
+  k=3,m=2: 011/110       d= 13 z=       8/169 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.18192511941230906395 mahler=-0.18192511941230906395 |diff|=9.72e-62 (tail~6.5e-5300)
+  k=3,m=2: 011/110       d=101 z=     8/10201 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.02020202331065720595 mahler=-0.02020202331065720595 |diff|=2.43e-63 (tail~6.15e-12423)
+  k=4,m=3: 0111/1101     d=  3 z=       16/27 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-2.6739083397763356952 mahler=-2.6739083397763356952 |diff|=1.56e-60 (tail~1.06e-909)
+  k=4,m=3: 0111/1101     d=  5 z=      16/125 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.67449664462771421954 mahler=-0.67449664462771421954 |diff|=2.33e-61 (tail~6.92e-3572)
+  k=4,m=3: 0111/1101     d=  7 z=      16/343 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.40079885354311161641 mahler=-0.40079885354311161641 |diff|=2.72e-61 (tail~2.01e-5325)
+  k=4,m=3: 0111/1101     d=  9 z=      16/729 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.28587259537819112098 mahler=-0.28587259537819112098 |diff|=1.56e-61 (tail~3.71e-6635)
+  k=4,m=3: 0111/1101     d= 11 z=     16/1331 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.22226691386765285908 mahler=-0.22226691386765285908 |diff|=0.0 (tail~5.86e-7681)
+  k=4,m=3: 0111/1101     d= 13 z=     16/2197 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.18183396683027676016 mahler=-0.18183396683027676016 |diff|=3.89e-62 (tail~1.44e-8551)
+  k=4,m=3: 0111/1101     d=101 z=  16/1030301 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.02020202026353005017 mahler=-0.02020202026353005017 |diff|=2.43e-63 (tail~4.2e-19236)
+  k=5,m=4: 10111/11101   d=  3 z=       32/81 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-1.5128545101014760421 mahler=-1.5128545101014760421 |diff|=1.71e-60 (tail~4.57e-1614)
+  k=5,m=4: 10111/11101   d=  5 z=      32/625 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.35583290760161763242 mahler=-0.35583290760161763242 |diff|=1.94e-61 (tail~1.2e-5163)
+  k=5,m=4: 10111/11101   d=  7 z=     32/2401 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.2047278574580212154 mahler=-0.2047278574580212154 |diff|=7.78e-62 (tail~1.07e-7501)
+  k=5,m=4: 10111/11101   d=  9 z=     32/6561 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.14443253528262905853 mahler=-0.14443253528262905853 |diff|=3.89e-62 (tail~5.25e-9248)
+  k=5,m=4: 10111/11101   d= 11 z=    32/14641 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.11178040954066461262 mahler=-0.11178040954066461262 |diff|=2.92e-62 (tail~2.07e-10642)
+  k=5,m=4: 10111/11101   d= 13 z=    32/28561 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.091240492150019550753 mahler=-0.091240492150019550753 |diff|=9.72e-63 (tail~3.21e-11803)
+  k=5,m=4: 10111/11101   d=101 z=32/104060401 parity-check-mismatch=None identity=True MahlerFE=True  REAL: direct=-0.010101088532561325052 mahler=-0.010101088532561325052 |diff|=3.65e-63 (tail~2.87e-26049)
+(D) period-doubling (delta=-1 -> sigma^2 has delta=+1): one-variable 2x2 Mahler system, X=16/d
+  d=3 {'identity_ok': True, 'system_fe_ok': True, 'parity_mismatch': None}
+  d=5 {'identity_ok': True, 'system_fe_ok': True, 'parity_mismatch': None}
+  d=7 {'identity_ok': True, 'system_fe_ok': True, 'parity_mismatch': None}
+  d=9 {'identity_ok': True, 'system_fe_ok': True, 'parity_mismatch': None}

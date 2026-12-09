@@ -1,0 +1,4 @@
+BK example [0;(2,1,1)] rho=1/3: slope~0.387426  min_(200<=n<=N/3) r(n)/n = 1.662749  (N=12000, 3801 n-values)
+Heretic d=7 [0;1,10,(2,1,1)] rho=13/20: slope~0.912184  min_(200<=n<=N/3) r(n)/n = 1.501652  (N=12000, 3801 n-values)
+Fibonacci-slope [0;(1)] rho=0: slope~0.618034  min_(200<=n<=N/3) r(n)/n = 1.618513  (N=12000, 3801 n-values)
+sqrt(10)-3/2 = 1.6622776601683795 ; d=7 needs rep > 1.6406873103156616

@@ -16,3 +16,12 @@
 - My Theorem S (proved, checked work/scholar_T013_complexity.py): n > (log2 3 −1) p(n) + log2(b(|x|+2)) ⇒ eventually periodic. Gives Theorem A by pigeonhole (margin 2−log2 3). Threshold p(n) < 1.7095 n = Craftsman's z. Likely implicit in Allikvere/Bondurant-David (Dio language); present as clean form, not priority.
 - C-004 rate = log2 3 · g_RRW(0), min M_RRW = 0.9659066 = 2^{-(1-H(θ))} (Kontorovich–Lagarias 0910.1944 §4.2). Korobov: nontrivial for T ≥ exp(C N^{2/3}) at q=3^N (Korobov 1972, Thm 33 of book; Vandehey 1606.07911; Bourgain 2008).
 - Idea to pursue: multi-window Liouville (two shadow congruences, eliminate x) to push threshold beyond 2n (codings of rotations, Thue–Morse) without Subspace.
+
+## After T019 (literature: BK confirmation + novelty)
+- BK (Trans AMS 371 (2019) 3281-3308, doi 10.1090/tran/7378) read via fetch: r(n,x), rep=liminf r/n (Def 3.2), Thm 3.3 (unbounded PQ => rep=1), Thm 3.4 (rep <= sqrt10-3/2; equality => slope [0;a1..aK,(2,1,1)]; §7 iff ADDS word-structure condition s'=W_k M_{k-1} M_k M~_k..., only example slope (sqrt10-2)/3 intercept 1/3), Thm 3.6 quasi-Sturmian same bound, Thm 4.5 mu = rep/(rep-1), Lemma 10.3 rep = dio/(dio-1). Skeptic T016/Heretic T017 usage correct.
+- Ohnaka-Watanabe 2003.10721: gap ((48+sqrt10)/31, rmax); intercept dependence of rep "not yet known". Sim 2106.11628: min over intercepts of rep = liminf [1;1+a_k,a_{k-1},...,a_1] for bounded PQ.
+- REFUTED Heretic [K3]: d=7 word slope [0;1,10,(2,1,1)] intercept 13/20 has min r(n)/n = 1.40648 at n=32973 (window (5000,20000) missed dips). work/scholar_T019_rep_range.py/.out. d=7 failure = believed only.
+- Novelty: S-dio KNOWN (Bondurant-David; msharpe248 Lean prefix_power with 1+delta log2 3). A_5 apparently new (= S-dio + BK). H2 partially (A=inf is BK 3.3; msharpe PQ threshold for 3x+1). H4 apparently new for Collatz. Theorem U partially (Tao §6 first-passage device; Tao remarks Prop 1.17 could be improved).
+- New refs: Fernández–Ibáñez arXiv 2607.24844 (Christoffel words extremal for Collatz cycles; no Diophantine exponents); Nguyen arXiv 2605.30606 refined Diophantine exponent (Rdio, near-repetitions).
+- Key point made: Subspace/Roth give "in K or transcendental" — useless for excluding rational x. Beyond mu* need elimination of x between windows (|r_W - r_W'|_2 small).
+- Still unread: Zenodo PDF/TeX bodies (binary/403/robots).

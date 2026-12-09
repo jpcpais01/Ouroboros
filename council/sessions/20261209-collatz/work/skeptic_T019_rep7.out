@@ -1,0 +1,14 @@
+len=4000000, density=0.912184000, alpha'=0.9121838412, kappa7=2.560824, kappa7/(kappa7-1)=1.640687
+mechanical (lower) intercept of w' (all 4000000 constraints): rho' in [0.85363956183417, 0.853639922907482), width 3.61e-7
+  n in [2^10,2^11): min r(n)/n = 1.667195 at n=1262 | d=7 max F = -52.2
+  n in [2^11,2^12): min r(n)/n = 1.721393 at n=3015 | d=7 max F = -379.8
+  n in [2^12,2^13): min r(n)/n = 1.662620 at n=5190 | d=7 max F = -177.7
+  n in [2^13,2^14): min r(n)/n = 1.720937 at n=10804 | d=7 max F = -1353.3
+  n in [2^14,2^15): min r(n)/n = 1.662333 at n=31996 | d=7 max F = -1081.0
+  n in [2^15,2^16): min r(n)/n = 1.666681 at n=47996 | d=7 max F = -1947.2
+  n in [2^16,2^17): min r(n)/n = 1.720776 at n=114589 | d=7 max F = -8325.4
+  n in [2^17,2^18): min r(n)/n = 1.662287 at n=197182 | d=7 max F = -6647.5
+  n in [2^18,2^19): min r(n)/n = 1.666669 at n=295775 | d=7 max F = -11994.5
+  n in [2^19,2^20): min r(n)/n = 1.720762 at n=706143 | d=7 max F = -88255.4
+  n in [2^20,2^21): min r(n)/n = 1.662279 at n=1215104 | d=7 max F = -40950.2
+mechanical word with rho=midpoint equals w' on 4e6 letters: True

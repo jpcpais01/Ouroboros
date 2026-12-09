@@ -1,0 +1,9 @@
+
+Part B (Mahler class: constant tau-weight, N(kt)=m t, bounded discrepancy): tried 120; survivors of Lemma R for 3x+1 (dio_v < kappa_3-0.02, s+P>=200, N=8000): 27
+   margins dio_v-kappa_3 (min, median): -0.199 0.08
+   A=12 k=6 m=5 alpha=0.8333 kappa3=1.3208 dio_v=1.1215 at (141, 180, 39)  z=2^6/3^5=0.2634
+   A=16 k=6 m=5 alpha=0.8333 kappa3=1.3208 dio_v=1.1568 at (179, 108, 45)  z=2^6/3^5=0.2634
+   A=12 k=6 m=5 alpha=0.8333 kappa3=1.3208 dio_v=1.1589 at (154, 60, 34)  z=2^6/3^5=0.2634
+   A=16 k=6 m=5 alpha=0.8333 kappa3=1.3208 dio_v=1.1594 at (111, 96, 33)  z=2^6/3^5=0.2634
+   A=16 k=5 m=4 alpha=0.8000 kappa3=1.2680 dio_v=1.1165 at (149, 100, 29)  z=2^5/3^4=0.3951
+   A=12 k=6 m=5 alpha=0.8333 kappa3=1.3208 dio_v=1.1721 at (0, 1296, 223)  z=2^6/3^5=0.2634

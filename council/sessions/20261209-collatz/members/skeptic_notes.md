@@ -45,3 +45,17 @@
 - Confirm BK Thm 3.4 statement + intercept convention (my numerics matched at rho=1/3-alpha in floor((k+1)a+rho) convention).
 - Open: inf dio over codings of rotations (2-interval) vs log2 3 = 1.585 — would extend Theorem A to rotation codings with elementary proof. Bondurant-David claims Dio >= phi there.
 - d=7 failure at noble tails (C-I3 rest) still unverified.
+
+## T020 (audit; scripts named skeptic_T019_* because SCHOLAR's T019 landed in parallel)
+- Theorem U (CRAFTSMAN T018): SOUND. Nit: i=0 weight is P(tau>n)=P(Bin(s,1/2)>=n), not C(s,n)2^-s (script right, text wrong) -> V-008 statement corrected.
+  Certified 0.834 originally NOT rigorous (scipy gammaln; float(arb.upper()) round-to-nearest). Rigorous recheck work/skeptic_T019_upper.py: exact ints + fmpz_poly + Arb, 286069 pairs, 0 viol, max 0.833250 at (1,1).
+  phi(m) m<=8 independent exact recursion (skeptic_T019_phi_exact.py) agrees 3e-16. Phi(z)~38.95 midpoint-only (certified Phi diverges: 7e-43*z^600).
+- HERETIC T017: Lemma R, H1, Lemma K, H2, H4 SOUND; H3 mod BK -> V-010. d=7 example (rho=13/20) FALSE -> D-004 (SCHOLAR T019 found it in parallel).
+  Repair: w'=theta_1 theta_10(u*) (BK word), intercept ~0.85364 (=1-5(1-alpha')/3 numerically), rep->1.662279 at n=1.2e6, d=7 F<=-52 -> C-007. Missing lemma: rep invariant under theta_a.
+- Tool: work/skeptic_T019_lpf.c = suffix array + LPF -> r(n) for 4e6-letter words in seconds (validated vs brute). Reuse.
+- Proposed: method decides dx+1 at slope alpha iff alpha log2 d < inf_rho rep/(rep-1) (sup over intercepts); believed tail-only.
+
+## Next / doubts
+- Prove rep(theta_a u)=rep(u) (would make C-007 a theorem, given BK's u*). Check left-extension/prefix issues: rep(Vw)<=rep(w), prefixes only help the method.
+- SCHOLAR T019: "next rung" must be elimination of x between two windows (|r_W - r_W'|_2 small), not Roth. Watch for anyone claiming a Roth-type Collatz theorem excludes rationals.
+- Write-up: H2 is self-contained; H3/A_5 mod BK; V-008 enters as is with scope (U1 hypothesis open).

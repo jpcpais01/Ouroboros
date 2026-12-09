@@ -1,0 +1,4 @@
+(1) k=6 binary uniform fixed points: 3886 distinct aperiodic; killed by Lemma R for 3x+1: 3886; min margin dio_N-kappa_3 over alpha>theta: 0.4150 at ('001000', '111111', 0, 5, 1.0, 2.0, (0, 1, 1))
+(2) random automatic words tau(sigma^inf(0)), A in {3,4}, k in {2,3,4}, alpha>theta+0.01: 1500 words
+    rigorously killed (dio_lift > kappa_3+0.02): 1476;  numerically killed (dio_v > kappa_3+0.02): 1500;  numerical survivors: 0
+    margin distribution dio_v - kappa_3 (quantiles 0,.05,.25,.5): [np.float64(0.025), np.float64(0.255), np.float64(0.453), np.float64(0.704)]

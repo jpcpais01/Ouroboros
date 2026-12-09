@@ -23,3 +23,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Bugeaud-Kim (Trans AMS 2019, arXiv:1510.00279) Thm 3.4 + Lemma 10.3: inf dio = 5/3+4sqrt10/15 = 2.50994, attained at slope [0;2,1,1 periodic]=(sqrt10-2)/3, intercept 1/3; equality only for slopes ending in period 2,1,1 (not noble). Checked with INTUITIONIST's own best_margin on that word (council/sessions/20261209-collatz/work/skeptic_T016_game_bk.py .out): kappa=2.50 B_N=0.4,3.0,3.0,18.5 (works); kappa=2.52 flat -0.6 (fails) for N=600..4800. Survives: golden slope value (rho=0: r(n)/n -> 1.61842, dio ~ phi^2) per slope. Also: 'sup F=inf => periodic' needs F >= log2(b(9|x|+3s+P)), repaired by E(u)>kappa-1 or the exact form S'.
 - Session: 20261209-collatz
 - By: SKEPTIC
+
+### [D-004] HERETIC T017 [K3]: the Sturmian word of slope alpha'=[0;1,10,(2,1,1)^inf]=0.912184, intercept 13/20 (lower mechanical, from k=0) has rep>kappa_7/(kappa_7-1)=1.6407, so the single-repetition method fails for 7x+1 on it (ledger block maxima falling).
+- Date: 2026-12-09
+- Kind: the CLAIM is false
+- Why: rep was estimated as min r(n)/n over n in (5000,20000), less than one scaling period (factor 3+sqrt10=6.16 per (2,1,1) block), and the intercept was selected as the best of 80 by that same finite statistic. Over longer ranges: min r(n)/n=1.4090 on [2^14,2^15), 1.3500 at n=1822658; d=7 ledger max F=+11847 on [2^14,2^15), +826959 on [2^20,2^21): the method SUCCEEDS on this word. Found independently and in parallel by SCHOLAR T019 (council/sessions/20261209-collatz/work/scholar_T019_rep_range.py) and SKEPTIC T020 (council/sessions/20261209-collatz/work/skeptic_T019_rep.py + skeptic_T019_lpf.c, suffix array/LPF validated vs brute force on 22950 cases, N=4e6). Lesson: estimate rep over >= 2 scaling periods of the CF tail and never select intercepts on a finite-window statistic. A corrected candidate word is C-007.
+- Session: 20261209-collatz
+- By: SKEPTIC

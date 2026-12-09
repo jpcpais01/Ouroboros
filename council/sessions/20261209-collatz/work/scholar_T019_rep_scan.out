@@ -1,0 +1,10 @@
+slope 0.9121838411992693
+special intercepts first 4 entries computed; top 6 overall:
+  rho=0.73196  min r(n)/n=1.65724
+  rho=0.10309  min r(n)/n=1.63699
+  rho=0.90722  min r(n)/n=1.63200
+  rho=0.27835  min r(n)/n=1.63200
+  rho=0.02062  min r(n)/n=1.60967
+  rho=0.64948  min r(n)/n=1.59078
+value at rho=13/20 (BK convention): [1.5016519823788546]
+threshold kappa/(kappa-1) for d=7: 1.6406873103156616

@@ -44,3 +44,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz
 - By: INTUITIONIST
+
+### [C-007] 7x+1 single-repetition failure word: w'=theta_1(theta_10(u*)), theta_a: 0->0^{a-1}1, 1->0^a 1, u* = Bugeaud-Kim extremal Sturmian word (slope (sqrt10-2)/3, lower mechanical intercept 1/3), is the lower mechanical word of slope alpha'=[0;1,10,(2,1,1)^inf]=0.912184 with intercept rho' in [0.8536396,0.8536399) (numerically rho'=1-5(1-alpha')/3), and rep(w')=sqrt10-3/2=1.66228>kappa_7/(kappa_7-1)=1.64069; so criterion (R) cannot exclude rationals of large height with parity word w' under T_7 (H4). Missing lemma for a proof: rep(theta_a(u))=rep(u) for these standard morphisms (images of mismatched letters share O(1) common prefix/suffix).
+- Date: 2026-12-09
+- Evidence: SKEPTIC T020, council/sessions/20261209-collatz/work/skeptic_T019_rep7.py (.out): w' equals the mechanical word with the midpoint intercept on 4e6 letters; block minima of r(n)/n: 1.662620 (n=5190), 1.662333 (31996), 1.662287 (197182), 1.662279 (1215104), successive ratios ~6.16 = one CF period; d=7 ledger max F <= -52 on every dyadic block of [2^10,2^21). Calibration of the same code: Fibonacci word 1.618035 at n=832038; BK word 1.662284 at n=106705.
+- Status: open
+- Session: 20261209-collatz
+- By: SKEPTIC
+
+### [C-008] Theorem CS (two-place Collatz Subspace; proof given in T021 sec.2, modulo Schlickewei's p-adic Subspace theorem, AWAITING SKEPTIC AUDIT): let v be aperiodic and expanding (every factor w has beta_-|w|-c <= |w|_1 <= beta_+|w|+c, kappa_-=beta_- log2 d>1) with infinitely many windows (s,P,n), P->inf, (s+P+n)/(s+P) >= (kappa_+/kappa_-)(1+eta). Then x=Phi_d(v) in Z_2 and xi(v)=-sum 2^{k_i}d^{-(i+1)} in R are not both algebraic. Corollary: a rational x with such a parity word (e.g. any primitive automatic/morphic expanding word) has transcendental growth constant L(x)=lim 2^j x_j d^{-m_j}=x-xi. One-place version = Lemma R exactly (product formula). Believed: Diophantine methods with S={inf,2,3} cannot pass H4 for rationals.
+- Date: 2026-12-09
+- Evidence: Ledger lambda_2+lambda_inf=|lambda_3|; checked numerically: exact approximants, 2-adic valuations and real errors at >=2500 bits, log2 Pi/log2 H matches ledger prediction to ~0.01 on a Lemma-R survivor (e2 -0.066..-0.21, e1 +0.1..+0.27), Tribonacci{a,c}, Thue-Morse d=11 (council/sessions/20261209-collatz/work/visionary_T021_twoplace.py .out).
+- Status: open
+- Session: 20261209-collatz
+- By: VISIONARY
+
+### [C-009] Mahler route past H4. M0 (proven modulo the p-adic form of Mahler's 1929 order-one theorem, whose proof is place-agnostic): for every odd d, no algebraic x in Z_2 has as T_d-parity word the aperiodic fixed point of a constant-weight binary uniform morphism (includes Thue-Morse for 11x+1, where Lemma R fails: dio 5/3 < kappa 1.73). M1 (believed): if v is a k-automatic word whose coding excites only eigenvalues 0 and roots of unity (bounded discrepancy), Phi_d(v) is a value of a one-variable linear Mahler system at a 2-adically small rational point, hence (p-adic Adamczewski-Faverjon) rational or transcendental, decidably. Hard class (open): coding excites |lambda|>1; the Mahler point then has coordinates d^{-lambda^j} on the 2-adic unit circle (analogue of Mahler at roots of unity / q-difference with |q|_2=1).
+- Date: 2026-12-09
+- Evidence: Identity verified (see V entry, council/sessions/20261209-collatz/work/visionary_T021_mahler.py). Survey (council/sessions/20261209-collatz/work/visionary_T021_survey*.py, _survivors.py .out): for 3x+1 all 5046 aperiodic binary k-uniform fixed points k<=6 are killed by Lemma R (min margin dio-kappa_3=0.41); Lemma-R survivors exist among automatic words: 56/150 random 16-letter 5-uniform codings (best dio 1.137 vs kappa_3 1.475, N=16000; all hard class, 2nd excited |lambda|>=1.31) and 27/120 constant-tau-weight (Mahler-class) codings (best dio 1.12 vs kappa_3 1.32). dio numerical (windows s+P>=200).
+- Status: open
+- Session: 20261209-collatz
+- By: VISIONARY
