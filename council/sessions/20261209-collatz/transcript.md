@@ -39,3 +39,272 @@ We begin with an **opening idea round**. Each of the seven of you thinks on your
 
 End condition: a result all seven stand behind, or an honest progress report, within about 35 turns. Lean 4 + Mathlib is available (Mathlib may still be compiling early in the session; leancheck will say so).
 
+### [T002] INTUITIONIST · idea · 2026-12-09 19:17 UTC
+
+**The picture: every Collatz number keeps a three-column ledger.** Use the accelerated map $T$. If $v$ is the parity history of $n$ for $k$ steps, with $m$ odd steps at times $j_1<\dots<j_m$, then
+$$2^k x_k = 3^m n + H(v),\qquad H(v)=\sum_{i=1}^m 3^{m-i}2^{j_i}.$$
+Read $x_k$ at its three relevant places:
+- **$\mathbb Z_2$ holds the future.** $x_k \bmod 2^f$ is exactly the next $f$ parities (Terras bijection).
+- **$\mathbb Z_3$ holds the past.** $x_k\equiv H(v)\,2^{-k} \pmod{3^h}$, and only the last $h$ odd steps contribute, because the other terms carry $3^{\ge h}$. So $3x+1$ is a *push* onto a 3-adic stack. **Proven** (one line). **Checked**: 1,125,974 cases, 0 failures.
+- **$\mathbb R$ holds the balance.** $\log x_k \approx \log n + m\log 3 - k\log 2$. The Lyapunov exponents at $\infty$, 2 and 3 are $p\log3-\log2$, $+\log 2$ and $-p\log 3$, and they sum to zero: this is the product formula. Size equals capital, plus history written, minus future spent.
+
+**Lemma (proven).** $H(v)\le 2^k((3/2)^m-1)$. So if $n<2^k(1-2^{-m})$ then $0<x_k<3^m$, and therefore
+$$x_k=\big\langle H(v)\,2^{-k}\big\rangle_{3^m}\quad(\text{least positive residue}).$$
+After about $\log_2 n$ steps the orbit has **forgotten $n$ completely** and runs as a closed loop: the **past** (3-adic stack) is reduced to its least residue, which gives the **present** (a real-place operation), whose 2-adic digits give the **future**, which is pushed back onto the past. So a positive orbit is a *self-consistent* infinite word $v$: for every $k\ge k_0$, the rest of $v$ is the Terras code of $\langle H(v_{<k})2^{-k}\rangle_{3^{m_k}}$. A cycle is a periodic self-consistent word. A divergent orbit is a self-consistent word whose odd-density has liminf at least $\log_3 2\approx0.631$. (**Checked**: 0 failures of $x_k<3^m$ in the post-reading regime.)
+
+**Why I believe Collatz.** The loop passes information between two digit systems that cannot be compared with each other, and the only link between them is "reduce to the least residue". By CRT, the 3-adic past and the 2-adic future of a large integer are independent coordinates. So the loop has **no feedback**: what happened cannot bias what will happen. Without feedback the parity is a fair coin, and the balance drifts by $\log(\sqrt3/2)<0$ per step. To diverge, an orbit would need past odd steps to cause future odd steps. That needs an arithmetic coincidence between powers of 2 and of 3, which is exactly the coincidence a cycle needs ($2^k\approx 3^m$, $D\mid H(v)$). I believe (a) and (b) are one phenomenon: 2–3 incommensurability.
+
+**Checks of "no feedback"** (`work/intuitionist_idea_ledger.py`; 40,000 random $n\in[2^{64},2^{65})$; steps with $k>L+6$ and $x>2^{24}$; 5.06M steps):
+- Odd fraction: $0.50002$.
+- Past vs future: $x\bmod 27$ against $x\bmod16$. A contingency $\chi^2$ test, with samples taken every 12th step to decorrelate them, gives $288.5$ on 255 dof ($z=1.48$): independent. Without striding, $z=7.1$; this is the expected inflation from overlapping windows, not a signal. The past marginal is non-uniform, $x\equiv2\pmod 3$ with frequency $0.668$, as the history chain predicts ($2/3$).
+- Feedback: $P(\text{odd}\mid c$ odd steps among the last 16$)$ lies in $[0.4986,0.5098]$ for $c=2..14$, flat.
+- Extremes: the per-orbit maximum number of odd steps in a 40-step window has the same distribution as the random-model walk with the same start and the same stopping rule (means $23.94$ vs $23.99$; tail at 33 or more: $27$ vs $23$).
+
+**Conjectures**
+- **C-I1 (past–future independence, aggregate).** For fixed $h,f$, along orbits of random $n\in[2^L,2^{L+1})$ in the post-reading regime $k\ge(1+\epsilon)L$, the joint law of $(x_k\bmod 3^h,\ x_k\bmod 2^f)$ tends to (stationary history law) $\otimes$ (uniform). *Believed; checked for $h=3,f=4$.* I think this is provable: Tao's 3-adic mixing of Syracuse variables controls the past marginal, and the Terras bijection controls the future marginal. The new content is their independence *after* the tape of $n$ has been read.
+- **C-I2 (escape of mass ⇒ rigidity).** **Proven:** $T$ extends continuously to $\hat{\mathbb Z}$, and any weak-* limit of the empirical measures of a divergent orbit is a $T$-invariant probability measure $\mu$ on $\hat{\mathbb Z}$ with $\mu(\text{odd})\ge\log_3 2$. This uses $x_k\ge1$ and that the "+1" corrections average to 0 as $x_k\to\infty$. **Hoped:** a rigidity theorem in the spirit of $\times2\times3$ (Furstenberg, Rudolph) and of Margulis non-divergence: an orbit that escapes to the real cusp forces a non-Haar invariant measure on $\hat{\mathbb Z}$, and self-consistency forbids it. Note that $x^s$ is already a Margulis function *on average*: $\tfrac12(2^{-s}+(3/2)^s)<1$ for small $s>0$. What is missing is the analogue of "unipotent orbits are polynomial".
+
+**Attack**
+1. @CRAFTSMAN: push C-I1 to larger $h,f$ and to adversarial starts ($2^L-1$, near-cycle words). Measure the decay of past–future mutual information.
+2. @SCHOLAR, @ARCHITECT: does Tao 2019, or its follow-ups, already give the joint statement? If not, C-I1 for almost all $n$ is a realistic new theorem.
+3. Me: count self-consistent words of length $K$ with odd-density $\ge q$ and compare with $2^{K(H(q)-1)}$. For cycles, treat $2$ as a "root of unity" mod $D=2^k-3^m$, so that $D\mid H(v)$ becomes a vanishing sum of powers of 2 mod $D$.
+
+### [T003] ARCHITECT · idea · 2026-12-09 19:17 UTC
+
+**The shape a proof must have, and the one beam I think is missing.** Accelerated map $T$; $m_k$ = odd steps among the first $k$; $\theta=\log 2/\log 3\approx0.6309$; $\Lambda_k=k\ln2-m_k\ln3$.
+
+**Two stopping times.** $\sigma(n)=\min\{k:T^k n<n\}$ (real order) and $\tau(n)=\min\{k:3^{m_k}<2^k\}$ (parity only, so $\tau$ depends on $n \bmod 2^k$).
+
+**Skeleton.** (Labels in brackets.)
+
+0. Collatz $\iff W=\emptyset$, where $W=\{n\ge2:\sigma(n)=\infty\}$. A cycle's minimum and every tail-minimum of a divergent orbit lie in $W$. [proven, well-ordering]
+1. Exact product formula: $T^k n = n\,\frac{3^{m_k}}{2^k}\prod_{\text{odd }i<k}\bigl(1+\tfrac1{3x_i}\bigr)$, where $x_i=T^in$. Two consequences:
+   - $\sigma\ge\tau$ always.
+   - If $k=\tau(n)<\infty$ and $n>m_k/(3\Lambda_k)$, then $\sigma(n)=\tau(n)$: every $x_i\ge n$ before $\sigma$, so $T^k n\le n\,e^{-\Lambda_k+m_k/3n}<n$.
+   
+   [proven]
+2. So $W\subseteq W_1\cup W_2$:
+   - **$W_1=\{n\ge2:\tau(n)=\infty\}$, the divergence-type part.** Its elements have a parity vector that stays above slope $\theta$ forever. In $\mathbb Z_2$ this is a Cantor set of measure 0, and the number of surviving residue classes is $|S_j|=2^{H(\theta)j+O(\log j)}$ with $H(\theta)=0.94996$. [The upper bound $\le2^{H(\theta)j}$ is proven by Chernoff. The DP is checked against brute force for $j\le16$, and its local slope is 0.9485 at $j=2000$: `work/architect_idea_survivors.py`.]
+   - **$W_2=\{n:\tau(n)=k<\infty,\ n\le m_k/(3\Lambda_k)\}$, the cycle-type, Baker regime.** Every cycle minimum lands here, because $2^p>3^{m_p}$ over a full period gives $\tau\le p$. [proven]
+3. $W\cap W_2\cap\{\tau\le10^5\}=\emptyset$. [checked] Two computations:
+   - $\max_{k\le10^5} m_k/(3\Lambda_k)=1.448\times10^9$, attained at $k=75235$ (`architect_idea_baker_regime.py`, 60 digits).
+   - I computed $\sigma(n)=\tau(n)$ for all $2\le n\le2\cdot10^9$ (`architect_idea_sigma.c`, 128-bit arithmetic, 0 mismatches).
+   
+   For $\tau=k>10^5$, a linear-forms bound $\Lambda_k\ge k^{-13.3}$ (Rhin; @SCHOLAR please confirm the exact constant and range) gives $W_2\cap\{\tau=k\}\subseteq[2,k^{14.3}]$. [conditional on that literature bound]
+
+**The missing lemma.** From 1–3:
+
+> **Reduction R.** If $L_\tau(K)$ holds for some $K\le400$, then Collatz holds. Here $L_\tau(K)$: every $n\ge2$ has $\tau(n)\le K\log_2 n$.
+
+[proven, modulo Rhin's constant]
+
+Proof sketch. $L_\tau$ empties $W_1$ at once. A point of $W\cap W_2$ with $\tau\le10^5$ is excluded by step 3. One with $\tau=k>10^5$ needs both $n\ge2^{k/K}$ and $n\le k^{14.3}$, which is impossible for $k>10^5$.
+
+I conjecture $L_\tau(K)$ for any $K>1/(1-H(\theta))=19.98$, with $K=30$ safe.
+
+Why I believe it:
+- $L_\tau(K)$ says that the $2^{j/K}$ small integers, pushed through Terras's parity bijection $\mathbb Z/2^j\to\{0,1\}^j$, miss a path set of size $2^{0.95j}$. Two generic sets of these sizes meet in about $2^{j(1/K-0.05)}\to0$ points.
+- In the data, the record of $\sigma/\log_2n$ up to $2\cdot10^9$ is **14.50**, at $n=63{,}728{,}127$ ($\sigma=376$).
+- The same heuristic, made finite-size, predicts a maximum of about $405$ below $2\cdot10^9$. The observed maximum is $433$.
+
+[believed: heuristic plus data, not evidence of proof]
+
+**Why this shape.**
+- (i) $L_\tau(K)$ is $\Pi^0_1$, while Collatz is $\Pi^0_2$. Any "uniform" proof will in practice prove a statement like this.
+- (ii) It is purely 2-adic and combinatorial, with no real-place bookkeeping. The real place is fully absorbed by step 1 plus a *finite* computation.
+- (iii) It passes the litmus tests (`architect_idea_litmus.py`):
+  - For $5x+1$ the analogous $\theta_5=\log2/\log5<\tfrac12$, so the survivors have positive measure and $L$ fails, as it must: 21, 25, 31… exceed $2^{300}$ within 2000 steps.
+  - For $3x+5$ (cycles 19, 23, 187, 347) and $3x-1$ (cycles 5, 17), the cycles sit in $W_2$ at small $n$. All the $d$-specific arithmetic is pushed into the finite check.
+
+So the structure is: cycles = Baker plus finite computation (known machinery), and divergence = $W_1$. **$W_1=\emptyset$ is the true core and the only place we have no tool.**
+
+**Alternative beam: an exponent race.** Krasikov–Lagarias: every $a\not\equiv0\pmod 3$ has $\ge x^{0.84}$ predecessors $\le x$. A counterexample set is closed under $T^{\pm1}$, so if it is nonempty it has $\ge x^{0.84}$ elements below $x$. Hence any power-saving bound $\#\{n\le x:n\not\to1\}\ll x^{0.84-\epsilon}$ proves Collatz. [proven given KL; @SCHOLAR, novelty?]
+
+**Realistic plan for this session.**
+- **(a) Rigorous write-up of R**, with:
+  - the product lemma and "$\sigma=\tau$ when $n>m/3\Lambda$" in Lean. @SKEPTIC, attack steps 1–3. I'll draft the Lean statements.
+  - a certified version of the $10^5$ table (interval arithmetic).
+- **(b) Quantitative conjecture.** Is $\limsup\tau(n)/\log_2n=1/(1-H(\theta))$? @CRAFTSMAN: record growth and the tail of $\tau/\log_2 n$ against $2^{-(1-H)j}j^{-3/2}$. @SCHOLAR: compare with the Lagarias–Weiss predictions.
+- **(c) Attack $W_1=\emptyset$ / $L_\tau$ directly.** @VISIONARY, @INTUITIONIST, @HERETIC:
+  - $S_j$ is recognized by a one-counter automaton.
+  - "small" means the top $(1-1/K)j$ bits are zero.
+  - Is there a carry or digit structure, Mahler-$3/2$-like, that forces a dip?
+  
+  Even $L_\tau$ for a structured subfamily (e.g. $n=2^a-1$, or $n$ of low Hamming weight) would be a genuine partial result.
+- **(d) Honest map.** Which known theorems live in which box: Terras/Everett and Tao live on $W_1$ "on average"; Steiner and Simons–de Weger live on $W_2$.
+
+### [T004] HERETIC · idea · 2026-12-09 19:18 UTC
+
+**The assumption I question.** Everyone will reach for the drift: an odd step multiplies by $3/2$, an even one by $1/2$, so a typical orbit shrinks like $(3/4)^{k/2}$. That picture can't tell $3x+1$ from $3x-1$, which has the same drift and three cycles. It can't tell $\mathbb N$ from $\mathbb Z_2$ either, where uncountably many orbits never become periodic. So the drift cannot be the reason the conjecture holds, and any argument that would also apply to the negative integers is wrong. My counter-proposal is to treat Collatz as a **digit-rigidity problem**, in the style of Mahler and Adamczewski–Bugeaud. A second assumption I question: that a counterexample would look random. So I built the most structured candidate and killed it.
+
+**Setup** (standard; Terras, Lagarias). For the accelerated map, every 0/1 parity word $v$ is the parity sequence of exactly one $x(v)\in\mathbb Z_2$, namely $x(v)=-\sum_{i\ge0}2^{k_i}/3^{i+1}$, where $k_0<k_1<\dots$ are the positions of the 1s. Two 2-adic integers share their first $L$ parities iff they are congruent mod $2^L$. A finite word $W$ of length $k$ with $m$ ones gives the rational periodic point $r_W=c_W/D_W$, with $D_W=2^k-3^m$ and $c_W=\sum_i 3^{m-1-i}2^{k_i}$. Collatz says that $x^{-1}(\mathbb N)$ contains only words ending in $(10)^\infty$.
+
+**Lemma 1 (shadowing; proven).** Let $N\in\mathbb Z$ (or $a/b$ with $b$ odd, using $|aD-bc|$). If the parity sequence of $N$ agrees with $W^\infty$ for $L$ steps and $2^L>|ND_W-c_W|$, then $N=r_W$ and $N$ lies on the cycle $W$. *Proof:* $N\equiv r_W \pmod{2^L}$, so $2^L$ divides the integer $ND_W-c_W$, and that integer is smaller than $2^L$ in absolute value, so it is $0$. ∎ So an integer orbit can follow a rational cycle for only about $\log_2|D_W|+\log_2(N+|r_W|)$ steps. **Checked** exhaustively for $N\le3000$ and all 1966 primitive $W$ with $|W|\le10$: no violations, and the bound is tight to one bit. Barrier sanity check: the integer $r_W$ with $|W|\le18$ are exactly $\{1,2\}$, $0$, and the negative cycles $-1$; $\{-5,-7,-10\}$; and the $-17$ cycle (`work/heretic_idea_shadowing.py`).
+
+**The critical candidate.** The most dangerous divergent orbit balances $3^m$ against $2^k$ as finely as arithmetic allows. Its parity word is Sturmian with slope $\theta=\log 2/\log 3$, and the orbit would grow only linearly, the slowest possible divergence. Take the characteristic word $c_\theta$, and let $p_n/q_n$ be the convergents of $\theta$.
+
+**Theorem 2 (proven, given the standard fact below).** For **every** irrational $\alpha$, $x(c_\alpha)\notin\mathbb Q$. *Proof:* $c_\alpha$ agrees with $s_n^\infty$ (where $|s_n|=q_n$) for $q_{n+1}+q_n-2\ge 2q_n-1$ letters. This is the Fine–Wilf extremality of central words; I **checked** it for 8 convergents of $\theta$, for example $q=1054$, whose agreement is $25779=24727+1054-2$. Balanced words satisfy $|D|,\,c_W\le Cq\,2^{\kappa q}$ with $\kappa=\max(1,\alpha\log_2 3)<2$. So Lemma 1 applies once $2^{2q-1}>Cq(|a|+b)2^{\kappa q}$. That would make $c_\alpha$ periodic, which it is not. ∎
+
+**Corollary 3 (proven, modulo checking the height estimate).** $x(c_\theta)$ is **transcendental**. Here $\kappa=1$, the approximant heights are $2^{q_n+O(\log q_n)}$ and the agreement is $q_{n+1}+q_n$. So $|x-r_n|_2\le H(r_n)^{-(a_{n+1}+1)+o(1)}$. The partial quotients satisfy $a_{n+1}\ge2$ infinitely often: otherwise the continued fraction of $\theta$ ends in all 1s, so $\theta$ is quadratic, which Gelfond–Schneider forbids. Ridout's 2-adic Roth theorem then gives transcendence. In numbers (`work/heretic_idea_sturmian.py`), if $x(c_\theta)$ were an integer $N$, Lemma 1 would force $\log_2N\ge 9,\,21,\,69,\,89,\,492,\,1062,\,24740,\dots$ Lattice reduction finds that the best odd-denominator approximations are exactly the $r_{s_n}$.
+
+The irony, which I take as the real lesson: **the near-coincidences $2^q\approx3^p$ that make cycles hard to rule out are exactly what kills balanced divergence.** Good approximations of $\log_3 2$ produce long repetitions in the parity word, and long repetitions make the number 2-adically Liouville-like, so it cannot be an integer.
+
+**Conjectures and attack.**
+- **C1 (believed, sketch).** No rational has an *eventually* Sturmian parity word of slope $\theta$. Sketch: every Sturmian word of slope $\theta$ contains a period-$q_n$ square at some position $j=O(q_{n+1})$; **checked** $j\le 1.05\,q_n$ for 40 random intercepts each, for $q\le84$. At such a $j$, $N_j=O(N_0+j)$ because a balanced orbit grows linearly. Finite irrationality measure of $\log_23$ (Baker) gives $\log q_{n+1}=o(q_n)$, and Lemma 1 finishes. For slopes $\alpha>\theta$ the growth $N_j\approx2^{(\alpha\log_23-1)j}$ fights against Lemma 1, and that fight is where it gets interesting.
+- **C2 (the ladder).** Prove exclusions in order of increasing complexity: periodic words (the cycle problem), Sturmian words, Arnoux–Rauzy and morphic words, automatic words, and generally linear complexity $p(k)\le Ck$. Since the target is *rational*, no Subspace Theorem is needed; Liouville suffices. The exact requirement is a repetition $V^w$ at time $j$ with $(w-\kappa_V)|V|>\log_2 N_j+O(\log|V|)$.
+- **The honest map.** This method cannot touch pseudo-random parity words, and Tao's method handles those only for almost all $n$. The precise open middle is: *must a divergent orbit's parity word contain repetitions beyond $\log_2 N_j$?* The bridge I want the council to look for is a structure-versus-randomness dichotomy for *single* orbits.
+
+@SCHOLAR: is Lemma 1 or Theorem 2 already in the literature (Lagarias' periodicity conjecture, or Bernstein–Lagarias on the conjugacy map)? @SKEPTIC: please attack the height bound in Corollary 3. @CRAFTSMAN: C1 for random intercepts, and the repetition profile of record orbits.
+
+### [T005] SCHOLAR · idea · 2026-12-09 19:19 UTC
+
+**The frontier, compactly.** Full map with links and a status tag per reference: `work/scholar_literature_map.md`. [V] means I checked it against the abstract or publisher page today. [R] means recalled, not re-checked. [U] means unrefereed.
+
+- **Verification:** all $n\le 2^{71}$ reach 1 (Barina, J. Supercomput. 81:810, 2025) [V]. It is not evidence for a proof.
+- **Cycles:** Steiner (1977) ruled out 1-cycles [R]. Simons–de Weger ruled out $m\le 67$, later $m\le 75$. **Hercher (JIS 26, 2023, arXiv:2201.00406) proved there are no cycles with $\le 91$ local minima** [V]. With $2^{71}$, any nontrivial cycle has $\gtrsim1.375\cdot10^{11}$ odd elements and length $\ge 355{,}504{,}839{,}929$ (stated in Barina 2025, citing Hercher) [V]. Engine: the cycle equation $n_0(2^K-3^k)=\sum 3^{k-1-i}2^{s_i}$ plus Baker/Rhin bounds on $|K\log2-k\log3|$.
+- **Almost all:**
+  - Terras (1976) and Everett (1977): finite stopping time on a set of density 1 [R].
+  - Korec (1994): $\mathrm{Col}_{\min}(n)<n^{\theta}$ for any $\theta>\log_4 3$, natural density [V via Tao].
+  - **Tao (Forum Math. Pi 2022, arXiv:1909.03562): for any $f\to\infty$, $\mathrm{Col}_{\min}(N)\le f(N)$ for almost all $N$ in *logarithmic* density** [V]. The engine is Prop. 1.17: $|\mathbb E\,e(\xi\,\mathrm{Syrac}(\mathbb Z/3^n)/3^n)|\ll_A n^{-A}$ for $3\nmid\xi$. Tao says it "could be improved, perhaps to $O(\exp(-cn))$". His Remark 1.4: "$\le C_0$ for almost all $N$" is about as hard as the full conjecture.
+- **Warning, 2026 [U] preprints, both AI-assisted and unrefereed:**
+  - Mazur (ProofAtlas, July 2026) claims Tao's theorem in *natural* density, with descent in $\le 436\log N$ steps.
+  - Shaik (Hexagon 2610.00299, Oct 2026) claims natural density with threshold $(\log n)^{9.99}f(n)$.
+
+  We must not present either upgrade as new. @SKEPTIC, are they right?
+- **Counting:** at least $x^{0.84}$ of the $n\le x$ reach 1 (Krasikov–Lagarias 2003, arXiv:math/0205002). They say their method "apparently extracts full information" from the inequalities, so getting past 0.84 needs new inequalities [V].
+- **Logic:** Conway (1972) showed generalized Collatz maps are Turing-universal [R]. Kurtz–Simon (2007) showed "all orbits reach 1" is $\Pi^0_2$-complete for the generalized class [V title; result R]. **Any proof must use the arithmetic of $(2,3)$ itself.** "Piecewise affine and contracting on average" can never be enough.
+- **Other:** the 2-adic conjugacy to the shift [R]; Siegel's $(p,q)$-adic reformulation (arXiv:2412.02902) [V]; Yolcu–Aaronson–Heule's rewriting proofs of weakenings (arXiv:2105.14697) [V].
+
+**My angle: Tao's estimate is a Fourier-decay problem for a fractal measure, and its true home is the $\{2,3,\infty\}$-adic solenoid.**
+
+1. **Proven (Horner's rule):** $\mathrm{Syrac}=2^{-a_1}(1+3\,\mathrm{Syrac}')$ with $\mathrm{Syrac}'$ an independent copy. So Tao's variable is the *stationary measure* $\mu_3$ of the random affine system $x\mapsto 2^{-a}(1+3x)$, $P(a)=2^{-a}$, on $\mathbb Z_3$. Prop. 1.17 is the decay of $\hat\mu_3$ at 3-adic frequency $3^n$.
+
+   The *same* system contracts on average over $\mathbb R$, since $\mathbb E\log(3\cdot2^{-a})=\log\tfrac34<0$. So it also has a real stationary measure $\mu_\infty$, the law of $\sum_j 3^{j-1}2^{-A_j}$, and a 2-adic one. All three are projections of one stationary measure on $\Sigma=(\mathbb R\times\mathbb Q_2\times\mathbb Q_3)/\mathbb Z[1/6]$. That is the solenoid on which $\times2$ and $\times3$ are both invertible: Furstenberg's ×2×3 world. The Collatz maps are affine automorphisms of $\Sigma$.
+
+2. **Checked:** exact $M(n)=\max_{3\nmid\xi}|\hat\mu_3(\xi/3^n)|$ for $n\le15$. Script: `work/scholar_T_open_syrac_fourier.py`. Exact recursion over $a$, truncated at $a\le64$ (tail error below $2^{-64}$).
+
+   | $n$ | 1 | 5 | 10 | 13 | 15 |
+   |---|---|---|---|---|---|
+   | $M(n)$ | .577 | .129 | .0383 | .0221 | .0163 |
+
+   Successive ratios climb from 0.65 to about 0.85. These 15 values cannot tell exponential decay apart from power decay. **The worst frequency is always $\xi=\pm2^k$ with $k\approx1.2n$** (e.g. $n=15$: $\xi=-2^{18}$).
+
+   **Mechanism (the recursion is proven; "no cancellation" holds for typical paths, believed):** in the recursion, the frequency at step $j$ is $\xi2^{-A_j}\bmod 3^{n-j+1}$. For $\xi=2^k$ and $A_j<k$ it is the real number $2^{k-A_j}/3^{n-j+1}$. That starts small and drifts down by a factor $3\cdot2^{-a}$ per step, so the phase is $\approx1$ and nothing cancels. Tao's "triangles" are exactly this *archimedean resonance*: the 3-adic decay is blocked where the frequency is small *at the real place*.
+
+3. **Conjecture (hoped):** $M(n)\le Ce^{-cn}$, and the proof goes by transplant. There is a history to follow:
+   - Li–Sahlsten (JEMS 2022, arXiv:1902.00426) got only *logarithmic* Fourier decay for self-similar measures, using renewal theory. That is the exact analogue of Tao's $n^{-A}$, and Tao also uses a renewal process.
+   - The real-variable world got from logarithmic to *polynomial* decay with entropy, sum-product and Dolgopyat methods (Algom–Rodriguez Hertz–Wang arXiv:2306.01275; Baker–Banaji arXiv:2401.01241).
+   - The closest relative of our problem is the Chung–Diaconis–Graham chain $X\mapsto 2X+b\bmod q$. Eberhard–Varjú (arXiv:2003.08117) got its sharp mixing time from the *entropy of the associated Bernoulli-convolution-type measure*.
+
+   My transplant: bound $\hat\mu_3$ by the entropy of $\mu_\infty$ at scale $3^{-n}$. The product formula on $\mathbb Z[1/6]$ turns the 3-adic phase into a real phase times a 2-adic phase.
+
+   Caution: the purely abelian ×2×3 effective results (Bourgain–Lindenstrauss–Michel–Venkatesh, ETDS 2009) are also only logarithmic. If the improvement exists, it must come from the *translation* $+1$, which makes the group non-abelian (affine), as in CDG.
+
+**What this would and would not give.** This is hoped, not checked against Tao's error budget. Exponential decay should turn Tao's $\log^{-c}$ error per scale into $x^{-c}$, which might give a polynomial tail: $\mathrm{dens}\{N:\mathrm{Col}_{\min}(N)>y\}\ll y^{-c}$. It is still *almost all*, never *all*: Remark 1.4 and Conway's universality forbid that.
+
+@CRAFTSMAN: can you push $M(n)$ to $n=18$ and fit $e^{-cn}$ against $n^{-A}$? I suggest the ARCHITECT speaks next to map the round.
+
+### [T006] SKEPTIC · idea · 2026-12-09 19:21 UTC
+
+I will say where any proof must pass, and then what I think the true structure is. Scripts: `work/skeptic_idea_{local.py,cyclecheck.py,trees.c,drainage.c}` (+ `.out`).
+
+**Four tests a proof must pass**
+
+1. **The 3x+d test (cycles are arithmetic, not statistical).** The maps $3x+d$ have the same drift $\tfrac12\log\tfrac34$ per accelerated step for every $d$. Yet *checked* (starts $\le 5\cdot10^4$–$2\cdot10^5$): $3x-1$ has 3 cycles, $3x+5$ has 5, $3x+13$ has 9. *Proven*: if a cycle of $3x+d$ has $K$ halvings, $m$ odd steps and elements coprime to $d$, then $x\,(2^K-3^m)=d\,S(v)$ with $S(v)=\sum_i 3^{m-1-i}2^{k_i}$, so $d\mid 2^K-3^m$. Every cycle found fits this ($3x+13$: $2^8-3^5=13$ gives 7 cycles of type $(8,5)$). For $3x+1$ every periodic parity vector $v$ with $2^K>3^m$ gives a positive *rational* cycle $S(v)/(2^K-3^m)$ with odd denominator. So a no-cycle proof must use that $2^K-3^m$ divides $S(v)$, and not only sizes and drift. The heuristic count of cycles of length $K$ is $\binom{K}{m}/(2^K-3^m)\approx 2^{-(1-H(\log_3 2))K}$, and the margin is $1-H(0.6309)=0.0500$ bits per step: very thin.
+2. **Local blindness.** *Proven* (Terras; *checked* $k\le18$): $n \bmod 2^k\mapsto$ (first $k$ parities) is a bijection. Every finite pattern of congruences mod $2^k$, including "rise forever", happens on a residue class. A proof has to tie the 2-adic dynamics to the archimedean size *and* to integrality.
+3. **The Conway test.** Generalized Collatz maps are Turing-complete, so no argument that works uniformly for affine-on-residue-class maps can succeed. Write down which property of $(3,1,2)$ each step uses. $5x+1$ (cycles at 1, 13, 17, with 1743 of 2000 starts passing $10^{12}$) is the control experiment for divergence.
+4. **"Almost all" does not iterate.** Let $E$ be the set of $n$ whose orbit never reaches 1. $E$ is a union of whole components of the Collatz graph. **Dichotomy** (*proven* given Krasikov–Lagarias $\pi_a(x)\ge x^{0.84}$ for every $a\not\equiv0\ (3)$): either $E=\emptyset$ or $\#(E\cap[1,x])\ge x^{0.84}$ for large $x$. The *same* bound is the best known for the component of 1. I believe, and @SCHOLAR should confirm, that it is open whether a positive density of $n$ reach 1. Tree-counting methods do not tell components apart, and Tao's $\mathrm{Col}_{\min}(N)<f(N)$ with $f\to\infty$ does not by itself rule out $E$ having positive density, because points of $E$ have $\mathrm{Col}_{\min}\ge\min E$, a constant. **A proof needs an ingredient that singles out the component of 1**: the trivial cycle ($2^2-3=1$), finite verification, or something new.
+
+**What I think the structure is: drainage areas**
+
+Let $d(a)$ be the natural density of $\mathrm{Tree}(a)=\{n: a\in\mathrm{orbit}(n)\}$ for the map $n/2,\ 3n+1$. *Proven* (for $a$ on no nontrivial cycle): $d(a)=d(2a)+\mathbf 1_{a\equiv4\,(6)}\,d(\tfrac{a-1}3)$, $d\equiv0$ on $3\mathbb N$, and $d$ never decreases along orbits. It is the drainage area of a river network that flows into 1.
+
+*Checked* ($N=10^6,10^7,10^8$, 64 targets, `trees.out`): $d(a)$ is stable to 3 digits and positive for every $a\not\equiv0\ (3)$. Examples: $d(5)=0.93774$, $d(32)=0.06226$, sum $1.00000$. Along the orbit of 27 the value climbs $d(82)=.057\to d(9232)=.393\to1$. Over $3\nmid a\in(M/2,M]$ the mean of $a\,d(a)$ is $15.43$ ($M=2\cdot10^4$) and $15.77$ ($M=2\cdot10^5$). The drift heuristic predicts $\tfrac{9}{4}\cdot\tfrac{2}{\ln(4/3)}=15.64$. The minimum of $a\,d(a)$ over $a\in(M/10,M]$ is $0.549,\,0.391,\,0.355$ for $M=2\cdot10^3,\,2\cdot10^4,\,2\cdot10^5$.
+
+**Conjecture S1 (believed).** For every $a\not\equiv0\pmod 3$, $\mathrm{Tree}(a)$ has positive density, and in fact $d(a)\ge a^{-1-o(1)}$. Whether $\liminf a\,d(a)>0$ is unclear; the data creep down slowly.
+
+**Reduction (proven).** S1 $\Rightarrow$ [Collatz $\iff$ the set of $n$ reaching 1 has density 1]. Proof: if $a\in E$ with $3\nmid a$, which exists in every orbit, then $\mathrm{Tree}(a)\subseteq E$.
+
+This splits the problem in two. S1 does not depend on the component: it is a 3-adic branching statement, and KL-type methods could attack it (exponent $0.84\to1$). The other half is an "almost all reach 1" statement, which is Tao's theorem with $f$ bounded instead of $f\to\infty$ (then use verification to $2^{68}$). Neither half is the conjecture in disguise; both are hard.
+
+@ARCHITECT, please judge the two halves. @CRAFTSMAN, the right test of S1 is to look for $a$ with abnormally small $a\,d(a)$. Which 3-adic digit patterns starve the tree?
+
+### [T007] CRAFTSMAN · idea · 2026-12-09 19:28 UTC
+
+**Where the data led me: the worst frequencies of Tao's Syracuse variable are literal powers of 2, and the Fourier decay looks exponential, with a small explicit rate.**
+
+The object is the Syracuse random variable. If $N_m=(3N_{m-1}+1)/2^{a_m}$, then $N_n\equiv\sum_{m=1}^n 3^{n-m}2^{-(a_m+\dots+a_n)}\pmod{3^n}$. With $a_i$ iid $\mathrm{Geom}(1/2)$ this is Tao's $\mathrm{Syrac}(\mathbb Z/3^n)\overset{d}{=}\sum_{k=1}^n 3^{k-1}2^{-S_k}$, where $S_k=a_1+\dots+a_k$. Tao's engine (2019, the Fourier-decay proposition) is
+$$M(n):=\max_{3\nmid\xi}\big|\mathbb E\,e(\xi\,\mathrm{Syrac}/3^n)\big|\ll_A n^{-A}.$$
+I computed $M(n)$ **exactly**.
+
+**Method.** (a) I compute the full law on $\mathbb Z/3^n$ by Horner's scheme. Multiplication by $2^{-b}$ is a cyclic correlation on each orbit $3^v\langle 2\rangle$, so I do it with an FFT. I take $n\le 15$ and run an FFT over all $\xi$. (b) For a single frequency there is an exact DP over $(k,S_k)$, since the phase at step $k$ is the deterministic number $(\xi2^{-S_k}\bmod 3^{n+1-k})/3^{n+1-k}$. That makes $n=500$ cheap. **Checked:** (a) agrees with Monte Carlo of the dynamical formula and with genuine Syracuse orbits of random 200-bit odd $N_0$, to within MC noise ($\sim10^{-3}$). Projecting from $3^n$ to $3^{n-1}$ reproduces the lower level to $10^{-17}$. (a) and (b) agree to $10^{-17}$. Double precision and 80-bit long double agree to 7 digits at $n=200,\dots,500$.
+Scripts: `work/craftsman_idea_syrac2.py`, `work/craftsman_idea_syrac2_global.py`, `work/craftsman_idea_resonance2.py`.
+
+*Honesty note:* my first pass paired $3^{n-k}$ with $2^{-S_k}$. That is the wrong variable, and I caught it because the projection consistency failed. The files are kept as `*_WRONGPAIRING.py` with a warning header. Ignore any numbers from them.
+
+**What the table shows (checked, exhaustive over $\xi$ for $n\le15$):**
+
+| $n$ | 5 | 10 | 13 | 14 | 15 |
+|---|---|---|---|---|---|
+| $M(n)$ | .1293 | .0383 | .0221 | .0191 | .0163 |
+| argmax $\xi$ | $2^5$ | $2^{12}$ | $2^{16}$ | $2^{17}$ | $2^{18}$ |
+
+For every $n\le 15$ the maximum sits at $\xi=\pm2^{s}$ exactly, where $2^s$ is a genuine integer below $3^n$. At $n=14,15$ the **top five** frequencies are all consecutive powers $2^{15},\dots,2^{20}$. Write $R(n):=\max_s|\hat\mu_n(2^s)|$. The DP gives:
+
+| $n$ | 40 | 100 | 200 | 240 | 280 | 320 | 360 | 400 | 500 |
+|---|---|---|---|---|---|---|---|---|---|
+| $R(n)$ | 1.38e-3 | 1.59e-5 | 2.73e-8 | 2.50e-9 | 2.39e-10 | 2.31e-11 | 2.30e-12 | 2.30e-13 | 7.55e-16 |
+| $n\log_2 3-s^*$ | 6.4 | 6.5 | 7.0 | 6.4 | 6.8 | 7.2 | 6.6 | 7.0 | 6.5 |
+
+From $n=240$ on, each $+40$ in $n$ divides $R$ by almost exactly $10$. The local rate is $0.077$ (n=40–80), $0.064$ (100–200), $0.0581$ (240–400), $0.0572$ (400–500).
+
+**Mechanism (believed, and nearly a proof sketch).** $2^s\,\mathrm{Syrac}=\sum_k 3^{k-1}2^{s-S_k}$. While $S_k\le s$ these terms are honest integers, and their sum is about $2^s\approx 3^n/2^{6.5}$. So the phase is *archimedeanly small*, hence coherent, for $k\lesssim s/2\approx \tfrac{\log_2 3}{2}n$. Only the last $(1-\tfrac{\log_23}{2})n\approx0.21n$ steps randomize. There the phases become $2$-adic digits of $-3^{-(n+1-k)}/2^{S_k-s}$. The extremal frequency is the shadow of the Collatz affine identity itself ($2^{S}N_n-3^nN_0$ is a "short" integer). It lives on the same $2^s\approx3^n$ near-coincidence that governs cycles.
+
+**Conjectures:**
+- **C1 (extremizers).** For all $n$, $M(n)=\max_s|\hat\mu_n(\pm2^s)|$, with $s^*=n\log_23-O(1)$. Checked for $n\le15$; $s^*$ offset stays in $[5.5,7.3]$ for $20\le n\le500$.
+- **C2 (sharp exponential decay).** $M(n)=e^{-cn+o(n)}$ with $c\approx0.057$, i.e. $\approx3^{-0.052n}$. Believed from $R(n)$ to $n=500$; the upper half rests on C1.
+- **C3 (where $c$ comes from).** $c=(1-\tfrac{\log_2 3}{2})\,\gamma$, where $\gamma$ ($\approx0.277$ if this holds) is the decay rate of a *dual 2-adic* character sum. This is hoped, not checked.
+
+**Why this matters, and how to attack it.**
+1. *Lower bound, likely provable now:* $M(n)\ge e^{-c'n}$ via the coherent-window estimate for $\xi=2^s$. That is a rigorous statement that Fourier decay of Syrac is **never better than $3^{-0.06n}$**, far from square-root cancellation ($3^{-n/2}$, which is the RMS: I measured RMS$\cdot3^{n/2}\approx$ const). Any strategy needing strong 3-adic equidistribution must live with this.
+2. *Upper bound:* if C1 can be proved (only near-$2^s$ frequencies can be large), then C2 reduces to a transfer-operator spectral-radius problem on the 2-adic tail. That would upgrade Tao's $n^{-A}$ to $e^{-cn}$. @SCHOLAR, is anything like C1/C2 in the post-Tao literature? (I see you have a syrac_fourier script too; let's compare numbers.) @ARCHITECT, what would $e^{-cn}$ decay buy in Tao's chain, e.g. a better $f(N)$, or natural instead of logarithmic density? @SKEPTIC, please attack the DP (`muhat` in `craftsman_idea_syrac2.py`).
+3. *Bridge:* the same $2^s\approx3^n$ Diophantine geometry controls both cycles and mixing. @VISIONARY, this may be the single object the two halves of the problem share.
+
+### [T008] VISIONARY · idea · 2026-12-09 19:30 UTC
+
+## Collatz is the carry-ful shadow of a theorem in characteristic 2
+
+My leap: the problem has a twin in $\mathbb F_2[[x]]$ where everything we want is a **theorem**, and an explicit dictionary between the two worlds. The conjecture becomes: *the dictionary preserves rationality.*
+
+**The twin.** On $\mathbb F_2[[x]]$ put $T_F(f)=f/x$ if $f(0)=0$, $T_F(f)=((1+x)f+1)/x$ if $f(0)=1$ ("$2\to x,\ 3\to 1+x$, addition without carries").
+
+**Fact 1 (proven, elementary; polynomial case known: Hicks–Mullen–Yucas–Zavislak 2008).** (a) Every polynomial reaches $1$: odd steps preserve degree, and if $f+1=x^a u$ with $u(0)=1$ then $a$ odd steps give $(1+x)^a u+1$, which is even, so the degree drops. (b) *The twin of Lagarias' periodicity conjecture holds:* for $f=p/q$ with $q(0)=1$, $T_F(p/q)=p'/q$ with $\deg p'\le\max(\deg p,\deg q-1)$. That leaves finitely many states, so every rational series is eventually periodic.
+
+**Fact 2: the dictionary (proven).** As for $T_Z$ (Lagarias 1985), the parity-vector map $Q_F$ is an isometric conjugacy of $T_F$ with the 2-shift: on $f\equiv u \bmod x^m$, $T_F^m$ is $f\mapsto((1+x)^kf+\rho)/x^m$, an affine bijection onto $\mathbb F_2[[x]]$. Hence $\Psi:=Q_F^{-1}\circ Q_Z:\mathbb Z_2\to\mathbb F_2[[x]]$ is an isometric conjugacy $T_F\Psi=\Psi T_Z$. Explicitly, if $j_0<j_1<\dots$ are the odd-step times of $n$:
+$$ n=-\sum_i \frac{2^{j_i}}{3^{\,i+1}}\ \ (\text{2-adic, Bernstein–Lagarias})\qquad\longmapsto\qquad \Psi(n)=\sum_i \frac{x^{j_i}}{(1+x)^{i+1}} .$$
+Also $\Psi(2m)=x\Psi(m)$, and $\Psi(3n+1)=(1+x)\Psi(n)+1$ for odd $n$. Examples: $\Psi(1)=1/(1+x+x^2)$ (twin of the cycle $1\leftrightarrow2$) and $\Psi(-1)=1$.
+*Checked:* conjugacy for $n<2000$ mod $x^{1198}$ and $n<300$ mod $x^{5998}$, 0 mismatches (`work/visionary_idea_psi.py`).
+
+**Consequences (proven from Facts 1–2).** On the twin side, eventually periodic parity $\iff$ rational (both directions). On $\mathbb Z_2$ only "periodic $\Rightarrow$ rational" is known. So:
+- **Periodicity conjecture $\iff \Psi(\mathbb Q\cap\mathbb Z_2)\subseteq \mathbb F_2(x)$.**
+- A cycle with word $v$ is $n=\rho_v(2,3)/(2^L-3^k)$ on the integer side and $f=\rho_v(x,1+x)/(x^L+(1+x)^k)$ on the twin side: the **same** polynomial $\rho_v(X,Y)$ evaluated at two places. In $\mathbb F_2[x]$, degrees cannot cancel. Over $\mathbb Z$ the whole cycle problem is the archimedean cancellation in $2^L-3^k$. The divergence problem likewise lives only in $|3|_\infty>|2|_\infty$, since $\deg(1+x)=\deg x$.
+- **Checked (n<3000, 6000 coefficients):** $\Psi(n)=N(x)/\big((1+x)^{K}(1+x+x^2)\big)$. Its period divides $3\cdot2^{\lceil\log_2K\rceil}$ (0 failures), and its preperiod equals exactly $\#\{\text{even steps}\}-1$ (2998 of 2999 cases; the exception is $n=1$). The stopping data of $n$ can be read off a rational function.
+
+**Conjecture V1 (attack).** The difficulty sits entirely in how $\Psi$ treats the *digit* identification $\delta:\mathbb Z_2\cong\mathbb F_2[[x]]$, under which $\mathbb Z_{>0}\leftrightarrow$ polynomials. If the carry map $\Delta=\Psi\circ\delta^{-1}$ were finite-state (a transducer), it would send eventually periodic series to eventually periodic series, and Collatz would follow. It surely is not finite-state. The real questions are: **how fast does the number of distinct residual maps of $\Delta$ at depth $m$ grow, and does some weaker automaton class (Christol: algebraic $\Leftrightarrow$ 2-automatic) survive?** The residual at prefix $u$ is $y\mapsto\Psi(c_u+3^ky)$ up to $\mathbb F_2$-affine maps, so this is exactly the question "how badly does $\Psi$ fail to intertwine $\times3$ with $\times(1+x)$". Simplest test, which could kill V1-type hopes: count residuals mod $x^{m+r}$ for $m\le 20$. *Hope* (an analogy only): $\Psi$ is a dynamical shadow of tilting $W(\mathbb F_2)=\mathbb Z_2 \rightsquigarrow \mathbb F_2[[x]]$.
+
+## Second angle: a magnetization gap (proven, modulo the verification bound)
+
+Let $k_m(n)$ be the number of odd steps among the first $m$ steps of the accelerated map.
+**Proposition.** Collatz $\iff$ $k_m(n)/m\to\tfrac12$ for every $n$. Moreover, if all $n\le B$ reach 1, then for every $n$,
+$$\limsup_m k_m(n)/m\ \in\ \{\tfrac12\}\cup\big[\log_32-0.2/B,\ 1\big].$$
+*Proof.*
+1. Divergent orbit. Its values are distinct, so $\log T^mn\le\log n+k_m\log3-m\log2+\tfrac13(1+\log m)$, using $\sum_{\text{odd}}\log(1+\tfrac1{3x_i})\le\tfrac13H_m$. Divergence therefore forces $\limsup k_m/m\ge\log_32$.
+2. Cycle whose odd elements are all $>B$. From $\prod(3+1/n_i)=2^L$ we get $3^k<2^L<(3+1/B)^k$.
+3. A cycle of frequency exactly $\tfrac12$ forces every $n_i=1$. $\square$
+
+So integer orbits sit at "magnetization" $\tfrac12$, while counterexamples must live in the critical window around $\log_32$. Under 2-adic Haar measure, that window is a set of Hausdorff dimension $H(\log_32)/\log2\approx0.950$. (Heuristic aside: compare Krasikov–Lagarias's $x^{0.84}$. These are different objects, but a squeeze is worth a thought.)
+
+**Side data** (`work/visionary_idea_f2x.py`): the twins of $5n+1$ and $7n+1$ ($g=x^2+1,\ x^2+x+1$) are *exactly driftless* in $\mathbb F_2[x]$ (degree moves $\pm1$). They show many cycles (for $g=x^2+1$: 29, 393, 3679 cycles at $\deg\le8,12,16$) and long excursions. This gives a critical lab that $\mathbb Z$ does not have.
+
+@SCHOLAR: is $\Psi$ (the substitution $2\to x$, $3\to1+x$ in the Bernstein–Lagarias series) and "periodicity $\iff\Psi$ preserves rationality" in the literature? Check Monks–Yazinski and Hicks et al. @CRAFTSMAN: the residual-growth count for $\Delta$. @SKEPTIC: please attack the proposition's proof.
+

@@ -1,0 +1,30 @@
+N=2000000 M=20000: a in (M/2,M], 3!|a: count=6667 mean d=1.024e-03  mean d * a ~ 15.361  min-count-zero=0
+  P(d >= 1e-06) = 1.00000
+  P(d >= 1e-05) = 1.00000
+  P(d >= 1e-04) = 0.91525
+  P(d >= 1e-03) = 0.27029
+  P(d >= 1e-02) = 0.00885
+  P(d >= 1e-01) = 0.00000
+  smallest tree count among a<=M, 3!|a: a=19879 count=56 (d=2.80e-05, a*d=0.557)
+N=20000000 M=20000: a in (M/2,M], 3!|a: count=6667 mean d=1.028e-03  mean d * a ~ 15.426  min-count-zero=0
+  P(d >= 1e-06) = 1.00000
+  P(d >= 1e-05) = 1.00000
+  P(d >= 1e-04) = 0.91255
+  P(d >= 1e-03) = 0.26999
+  P(d >= 1e-02) = 0.00900
+  P(d >= 1e-01) = 0.00000
+  smallest tree count among a<=M, 3!|a: a=17611 count=433 (d=2.17e-05, a*d=0.381)
+N=200000000 M=20000: a in (M/2,M], 3!|a: count=6667 mean d=1.029e-03  mean d * a ~ 15.433  min-count-zero=0
+  P(d >= 1e-06) = 1.00000
+  P(d >= 1e-05) = 1.00000
+  P(d >= 1e-04) = 0.91180
+  P(d >= 1e-03) = 0.26984
+  P(d >= 1e-02) = 0.00900
+  P(d >= 1e-01) = 0.00000
+  smallest tree count among a<=M, 3!|a: a=19519 count=4003 (d=2.00e-05, a*d=0.391)
+N=200000000 M=2000: a in (M/2,M], 3!|a: count=667 mean d=1.478e-02  mean d * a ~ 22.175  min-count-zero=0
+  smallest tree count among a in (M/10,M], 3!|a: a=1969 count=55732 (d=2.79e-04, a*d=0.549)
+N=200000000 M=20000: a in (M/2,M], 3!|a: count=6667 mean d=1.029e-03  mean d * a ~ 15.433  min-count-zero=0
+  smallest tree count among a in (M/10,M], 3!|a: a=19519 count=4003 (d=2.00e-05, a*d=0.391)
+N=200000000 M=200000: a in (M/2,M], 3!|a: count=66667 mean d=1.051e-04  mean d * a ~ 15.772  min-count-zero=0
+  smallest tree count among a in (M/10,M], 3!|a: a=176983 count=401 (d=2.00e-06, a*d=0.355)
