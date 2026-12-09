@@ -1,0 +1,30 @@
+n=1000: R_1=4.0326e-28  5:0.332 7:0.338 11:0.584 13:0.257 17:0.247 19:0.036 23:0.222 25:0.193 29:0.108 31:0.195 37:0.245 41:0.034 43:0.099 47:0.131 49:0.102 53:0.043 85:0.073 127:0.066 129:0.104 255:0.077 257:0.053 511:0.025 1025:0.035 4097:0.020
+n=1200: R_1=5.3912e-33  5:0.368 7:0.358 11:0.616 13:0.243 17:0.246 19:0.041 23:0.222 25:0.206 29:0.111 31:0.230 37:0.239 41:0.018 43:0.105 47:0.125 49:0.082 53:0.044 85:0.066 127:0.064 129:0.111 255:0.069 257:0.054 511:0.030 1025:0.033 4097:0.021
+n=1400: R_1=7.4114e-38  5:0.405 7:0.376 11:0.638 13:0.241 17:0.245 19:0.047 23:0.224 25:0.214 29:0.114 31:0.263 37:0.234 41:0.009 43:0.112 47:0.121 49:0.072 53:0.046 85:0.059 127:0.060 129:0.118 255:0.062 257:0.056 511:0.034 1025:0.032 4097:0.021
+
+local rate per u (fit log R_u = a - b log n - c n over the n grid) and offset of argmax (bits):
+u=    1  c_fit=0.05521 beta=0.99  last-interval rate=0.05597  ratio first/last=1.000/1.000  offsets=[7.0, 7.0, 6.9]
+u=    5  c_fit=0.05500 beta=0.65  last-interval rate=0.05550  ratio first/last=0.332/0.405  offsets=[6.6, 6.6, 6.6]
+u=    7  c_fit=0.05519 beta=0.69  last-interval rate=0.05573  ratio first/last=0.338/0.376  offsets=[7.2, 7.1, 7.1]
+u=   11  c_fit=0.05548 beta=0.40  last-interval rate=0.05579  ratio first/last=0.584/0.638  offsets=[6.5, 6.5, 6.5]
+u=   13  c_fit=0.05405 beta=2.57  last-interval rate=0.05603  ratio first/last=0.257/0.241  offsets=[7.3, 7.3, 7.2]
+u=   17  c_fit=0.05527 beta=0.94  last-interval rate=0.05600  ratio first/last=0.247/0.245  offsets=[6.9, 6.9, 6.9]
+u=   19  c_fit=0.05450 beta=1.10  last-interval rate=0.05534  ratio first/last=0.036/0.047  offsets=[6.7, 6.7, 6.7]
+u=   23  c_fit=0.05504 beta=1.16  last-interval rate=0.05594  ratio first/last=0.222/0.224  offsets=[6.4, 6.4, 6.4]
+u=   25  c_fit=0.05565 beta=0.16  last-interval rate=0.05577  ratio first/last=0.193/0.214  offsets=[6.3, 6.3, 6.3]
+u=   29  c_fit=0.05527 beta=0.78  last-interval rate=0.05587  ratio first/last=0.108/0.114  offsets=[7.1, 7.1, 7.1]
+u=   31  c_fit=0.05536 beta=-0.07  last-interval rate=0.05530  ratio first/last=0.195/0.263  offsets=[7.0, 7.0, 7.0]
+u=   37  c_fit=0.05507 beta=1.30  last-interval rate=0.05607  ratio first/last=0.245/0.234  offsets=[6.8, 6.7, 6.7]
+u=   41  c_fit=0.06055 beta=-1.34  last-interval rate=0.05951  ratio first/last=0.034/0.009  offsets=[6.6, 6.6, 6.6]
+u=   43  c_fit=0.05502 beta=0.83  last-interval rate=0.05566  ratio first/last=0.099/0.112  offsets=[6.5, 6.5, 6.5]
+u=   47  c_fit=0.05502 beta=1.45  last-interval rate=0.05613  ratio first/last=0.131/0.121  offsets=[6.4, 6.4, 6.4]
+u=   49  c_fit=0.05381 beta=3.69  last-interval rate=0.05665  ratio first/last=0.102/0.072  offsets=[6.3, 6.3, 6.3]
+u=   53  c_fit=0.05490 beta=1.19  last-interval rate=0.05583  ratio first/last=0.043/0.046  offsets=[7.2, 7.2, 7.2]
+u=   85  c_fit=0.05583 beta=0.92  last-interval rate=0.05653  ratio first/last=0.073/0.059  offsets=[6.6, 6.5, 6.5]
+u=  127  c_fit=0.05619 beta=0.13  last-interval rate=0.05629  ratio first/last=0.066/0.060  offsets=[7.0, 7.0, 7.0]
+u=  129  c_fit=0.05502 beta=0.83  last-interval rate=0.05566  ratio first/last=0.104/0.118  offsets=[7.0, 6.9, 6.9]
+u=  255  c_fit=0.05583 beta=0.92  last-interval rate=0.05653  ratio first/last=0.077/0.062  offsets=[7.0, 7.0, 7.0]
+u=  257  c_fit=0.05472 beta=1.39  last-interval rate=0.05579  ratio first/last=0.053/0.056  offsets=[7.0, 6.9, 6.9]
+u=  511  c_fit=0.05545 beta=-0.18  last-interval rate=0.05531  ratio first/last=0.025/0.034  offsets=[7.0, 7.0, 7.0]
+u= 1025  c_fit=0.05482 beta=1.76  last-interval rate=0.05617  ratio first/last=0.035/0.032  offsets=[7.0, 7.0, 6.9]
+u= 4097  c_fit=0.05532 beta=0.69  last-interval rate=0.05585  ratio first/last=0.020/0.021  offsets=[7.0, 7.0, 6.9]

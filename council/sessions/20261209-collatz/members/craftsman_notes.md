@@ -33,3 +33,22 @@
 - NEXT ideas: (1) explain the slow drift of R/p (prefactor: is R ~ n^{-1.3}?); (2) prove the upper half for s <= n log2 3 conditional on phi decay;
   (3) why does phi beat generic sqrt cancellation? (frequency 1 = 2-adic Terras residue at stopping time T_m; phi(m) ~ E e(x mod 2^{T_m}/2^{T_m}));
   (4) answer Visionary's residual-count request (LINE C) if still open.
+
+## T018 (scripts named craftsman_T016_*; turn landed as T018 after SKEPTIC T016, HERETIC T017)
+- Kill test PASSED for Z: R(n) certified every n<=1000 (V-009; Arb 400+n/2 bits, band [Lo_k,Up_k] from craftsman_T016_scan.py,
+  tail 7.25e-43). Free fit n>=100: c=0.054987 vs C-004 0.054979 (4 digits), beta=1.045; local beta rises 0.96->1.2;
+  R/p drifts 0.87->1.89 (n 100..1000) => C-004's "R ~ survival p" clause is wrong at polynomial level (prefactor n^-1..n^-1.5).
+  No resonance at 81/243/729 or 2^j. Quasi-poly fit rms 3.13 vs 0.022. Twin 8.6e-20 vs Z 4.0e-28 at n~1000.
+- Fast float scanner craftsman_T016_scan.py: n=1000 in ~2s (vectorized over s-window, lfilter). Certifier craftsman_T016_certify.py.
+- THEOREM U (V-008, proof T018 §2, awaiting Skeptic): P(tau=j)=C(s,j-1)/2^s; |mu^_n(2^s)|<=sum_i P(tau=n+1-i)|phi(i)|
+  <= Phi_n(z) 3^{-(1-H)n} for s<=n log2 3, z=1/(L-1)=1.7095 (Chernoff at 2e^t-1=z). U2: family exp-decays iff phi does.
+  U3: sqrt cancellation at xi=1 suffices since z<sqrt3 (L>1+1/sqrt3). Certified: R_<=(n)<=0.834*3^{-(1-H)n}, n<=600.
+- phi(i) to 600 (craftsman_T016_phi_600.json): fit |phi|~C i^-4.5 e^{-0.546 i}; envelope rate drifts 0.57->0.54 (critical 0.536!) WATCH.
+  Phi(z) midpoint partial sums -> 38.95. Values <7e-43 uncertified but band-insensitive to 16 digits (i<=320).
+- Cancellation: sum|A phi|/|sum| = 3.6,4.8,6.9,8.0 (n=50..400); no-overshoot term negligible. Lower bound needs this.
+- C-006: rate universal (24 u, [0.0553,0.0582]); constant NOT constant: u=17 flat .245, u=11 .17->.68 saturating,
+  u=41 beat (min .0087 at n=1400). c(u,n)<1 throughout to n=2000.
+- Theorem S sharpness: refined single-repeat bound (= SKEPTIC S') exact to 1 bit vs lattice H_min for Sturmian at record N;
+  crude constants lose 45-220 bits (kappa). TM/Chacon/Tribo generic 2^{N/2}. Sturmian theta has Liouville shadows.
+- NEXT: (1) push phi to i~1000 (needs bigger band? check rate drift below 0.536?); (2) explain prefactor beta and the
+  u=41 beat (complex renewal eigenvalue?); (3) twin analogue of (B); (4) super-critical s: no handle yet.

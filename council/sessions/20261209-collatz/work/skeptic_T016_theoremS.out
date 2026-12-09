@@ -1,0 +1,2 @@
+{'win': 1458072, 'A_bad': 0, 'B_fire': 2128, 'B_bad': 0, 'C_bad': 0, 'C_n': 4317230, 'E_fire': 7009, 'E_bad': 0}
+(D) largest  F - log2(b max(|x|,1))  among windows where the certificate is FALSE: 3.47 case (a,b,s,P,n,m,F)= (186, 91, 17, 19, 10, 12, 9.98)

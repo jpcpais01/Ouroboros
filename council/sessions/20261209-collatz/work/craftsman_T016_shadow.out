@@ -1,0 +1,45 @@
+sturm_theta    N=  100  log2Hmin=    60.8  crude=   51.3  refined=   59.8 (1, 19, 63)  N/2=50
+sturm_theta    N=  200  log2Hmin=    89.3  crude=   51.3  refined=   78.8 (66, 19, 82)  N/2=100
+sturm_theta    N=  400  log2Hmin=    89.3  crude=   51.3  refined=   78.8 (66, 19, 82)  N/2=200
+sturm_theta    N=  800  log2Hmin=   478.7  crude=  433.3  refined=  477.7 (1, 84, 483)  N/2=400
+sturm_theta    N= 1200  log2Hmin=   492.8  crude=  433.3  refined=  477.7 (1, 84, 483)  N/2=600
+sturm_1/phi    N=  100  log2Hmin=    50.4  crude=   34.1  refined=   49.4 (0, 34, 54)  N/2=50
+sturm_1/phi    N=  200  log2Hmin=    93.5  crude=   54.2  refined=   82.8 (1, 55, 87)  N/2=100
+sturm_1/phi    N=  400  log2Hmin=   227.2  crude=  146.2  refined=  226.1 (1, 144, 231)  N/2=200
+sturm_1/phi    N=  800  log2Hmin=   382.0  crude=  239.7  refined=  370.0 (0, 233, 376)  N/2=400
+sturm_1/phi    N= 1200  log2Hmin=   604.0  crude=  386.9  refined=  603.0 (1, 377, 608)  N/2=600
+sturm_1/phi^2  N=  100  log2Hmin=    52.7  crude=   32.5  refined=   51.6 (1, 34, 53)  N/2=50
+sturm_1/phi^2  N=  200  log2Hmin=    89.8  crude=   55.8  refined=   85.9 (0, 55, 88)  N/2=100
+sturm_1/phi^2  N=  400  log2Hmin=   231.0  crude=  147.8  refined=  229.9 (0, 144, 232)  N/2=200
+sturm_1/phi^2  N=  800  log2Hmin=   377.3  crude=  238.1  refined=  373.6 (1, 233, 375)  N/2=400
+sturm_1/phi^2  N= 1200  log2Hmin=   608.0  crude=  388.5  refined=  606.9 (0, 377, 609)  N/2=600
+sturm_bigPQ    N=  100  log2Hmin=    80.7  crude=   78.8  refined=   79.4 (0, 2, 80)  N/2=50
+sturm_bigPQ    N=  200  log2Hmin=    84.8  crude=   78.8  refined=   80.4 (82, 2, 81)  N/2=100
+sturm_bigPQ    N=  400  log2Hmin=    84.8  crude=   78.8  refined=   80.4 (82, 2, 81)  N/2=200
+sturm_bigPQ    N=  800  log2Hmin=    84.8  crude=   78.8  refined=   80.4 (82, 2, 81)  N/2=400
+sturm_bigPQ    N= 1200  log2Hmin=    84.8  crude=   78.8  refined=   80.4 (82, 2, 81)  N/2=600
+thue_morse     N=  100  log2Hmin=    54.5  crude=    3.9  refined=   29.7 (0, 48, 32)  N/2=50
+thue_morse     N=  200  log2Hmin=   101.9  crude=    7.8  refined=   61.7 (0, 96, 64)  N/2=100
+thue_morse     N=  400  log2Hmin=   199.7  crude=   15.7  refined=  125.7 (0, 192, 128)  N/2=200
+thue_morse     N=  800  log2Hmin=   399.8  crude=   31.4  refined=  253.7 (0, 384, 256)  N/2=400
+thue_morse     N= 1200  log2Hmin=   598.4  crude=   31.4  refined=  253.7 (0, 384, 256)  N/2=600
+chacon         N=  100  log2Hmin=    50.2  crude=   16.6  refined=   38.5 (0, 40, 40)  N/2=50
+chacon         N=  200  log2Hmin=    99.4  crude=   32.6  refined=   77.9 (0, 81, 80)  N/2=100
+chacon         N=  400  log2Hmin=   199.6  crude=   50.2  refined=  119.5 (0, 121, 121)  N/2=200
+chacon         N=  800  log2Hmin=   399.4  crude=  151.1  refined=  362.5 (0, 364, 364)  N/2=400
+chacon         N= 1200  log2Hmin=   599.4  crude=  151.1  refined=  362.5 (0, 364, 364)  N/2=600
+tribo->bin     N=  100  log2Hmin=    50.1  crude=   25.3  refined=   42.7 (0, 44, 51)  N/2=50
+tribo->bin     N=  200  log2Hmin=    99.8  crude=   47.6  refined=   82.5 (0, 81, 95)  N/2=100
+tribo->bin     N=  400  log2Hmin=   199.7  crude=   89.8  refined=  156.4 (0, 149, 177)  N/2=200
+tribo->bin     N=  800  log2Hmin=   398.2  crude=  164.7  refined=  289.9 (0, 274, 325)  N/2=400
+tribo->bin     N= 1200  log2Hmin=   600.6  crude=  304.2  refined=  537.2 (0, 504, 599)  N/2=600
+random         N=  100  log2Hmin=     0.0  crude=    0.0  refined=    0.0 None  N/2=50
+random         N=  200  log2Hmin=     0.0  crude=    0.0  refined=    0.0 None  N/2=100
+random         N=  400  log2Hmin=     0.0  crude=    0.0  refined=    0.0 None  N/2=200
+random         N=  800  log2Hmin=     0.0  crude=    0.0  refined=    0.0 None  N/2=400
+random         N= 1200  log2Hmin=     0.0  crude=    0.0  refined=    0.0 None  N/2=600
+random         N=  100  log2Hmin=    49.3  crude=   -5.5  refined=   12.2 (35, 44, 15)  N/2=50
+random         N=  200  log2Hmin=    99.3  crude=   -5.5  refined=   12.2 (35, 44, 15)  N/2=100
+random         N=  400  log2Hmin=   200.6  crude=   -5.5  refined=   14.7 (111, 234, 16)  N/2=200
+random         N=  800  log2Hmin=   400.0  crude=   -5.5  refined=   14.7 (111, 234, 16)  N/2=400
+random         N= 1200  log2Hmin=   598.7  crude=   -5.5  refined=   14.7 (111, 234, 16)  N/2=600

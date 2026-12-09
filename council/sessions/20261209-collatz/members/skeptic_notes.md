@@ -33,3 +33,15 @@
 - SCHOLAR novelty of Theorem A still open (Liouville-type; maybe folklore). Don't let it be oversold: measure-zero family, says nothing generic.
 - CRAFTSMAN C2'/C-004 lower half needs |phi(m)| <= C(log2 3 -1)^m for all m — thin margin 0.571 vs 0.536; watch for "checked m<=250" being promoted.
 - HERETIC's "next rungs" (bounded discrepancy, Arnoux-Rauzy, morphic): check that "bounded discrepancy" words actually contain the long repetitions needed; not automatic.
+
+## T016 (audit) — what I did
+- Theorem S (SCHOLAR T014): SOUND every step. Lean VERIFIED work/skeptic_T016_thmS.lean (step1 pigeonhole, step2 c_W bound, step3 orbit bound by induction, step4 log bookkeeping). Checks work/skeptic_T016_theoremS.py (.out) 0 violations.
+  Not new as a method (Ferenczi-Mauduit / Adamczewski-Bugeaud; = Bondurant-David lemma dio<=log2 3). My forms: S-dio (|UV^w| <= log2 d |UV| + Lambda), S' intrinsic (2^n >= b(|x_i|+1)(d/2)^m). -> V-006.
+- C-005 FALSE globally: Bugeaud-Kim Trans AMS 2019 (arXiv:1510.00279) Thm 3.4 rep<=sqrt10-3/2, inf dio=2.50994 at slope [0;2,1,1 per], rho=1/3. INTUITIONIST's own game flat at kappa=2.52. -> D-003. Golden per-slope phi^2 survives.
+- NEW: Theorem A_5 (5x+1, all slopes) = S-dio(d=5) + BK Thm 3.4 -> V-007 (cited BK; ask SCHOLAR to confirm statement).
+- T015 score identity: gap (needs F >= log2(b(9|x|+3s+P))); repaired via E>kappa-1 or S'. Observation point: exact N_{s+B}=3^{m_B}N_s/2^B, moving forward costs m_B log2 3 bits.
+
+## Next / doubts
+- Confirm BK Thm 3.4 statement + intercept convention (my numerics matched at rho=1/3-alpha in floor((k+1)a+rho) convention).
+- Open: inf dio over codings of rotations (2-interval) vs log2 3 = 1.585 — would extend Theorem A to rotation codings with elementary proof. Bondurant-David claims Dio >= phi there.
+- d=7 failure at noble tails (C-I3 rest) still unverified.

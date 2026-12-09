@@ -1,0 +1,14 @@
+File: /home/claude/Ouroboros/council/sessions/20261209-collatz/work/skeptic_T016_thmS.lean  (6.2s)
+AXIOMS: 'step1' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'step2' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'step3' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'step4' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+
+STATEMENTS in this file (check they say what was meant):
+    11: theorem step1 {α : Type*} [DecidableEq α] (v : ℕ → α) (n p : ℕ) (S : Finset (Fin n → α)) (hS : S.card ≤ p) (hmem : ∀ k ≤ p, (fun t : Fin n => v (k + t)) ∈ S) : ∃ i i', i < i' ∧ i' ≤ p ∧ ∀ k, i ≤ k → k < i + n → v k = v (k + (i' - i))
+    32: theorem geo32 (m : ℕ) : (∑ l ∈ Finset.range m, 3^(m-1-l) * 2^l) + 2^m = 3^m
+    46: theorem step2 (P m : ℕ) (hmP : m ≤ P) (k : ℕ → ℕ) (hk : ∀ l < m, k l ≤ P - m + l) : (∑ l ∈ Finset.range m, 3^(m-1-l) * 2^(k l)) + 2^P ≤ 2^(P-m) * 3^m
+    63: theorem step3 (y : ℕ → ℝ) (hy : ∀ j, 2 * y (j+1) = y j ∨ 2 * y (j+1) = 3 * y j + 1) (j : ℕ) : |y j| ≤ (3/2:ℝ)^j * (|y 0| + 1) - 1
+    80: theorem step4 (b X : ℝ) (hb : 1 ≤ b) (hX : 0 ≤ X) (i P n : ℕ) (h : (n:ℝ) > (Real.logb 2 3 - 1) * ((i:ℝ) + P) + Real.logb 2 (b * (X + 2))) : b * 3^P * (3/2:ℝ)^i * (X + 2) < 2^(n+P)
+
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.

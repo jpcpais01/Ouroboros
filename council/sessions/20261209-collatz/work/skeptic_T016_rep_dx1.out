@@ -1,0 +1,30 @@
+BK word        alpha=0.38743 rho=0.94591: min_(400<=n<=2600) r(n)/n = 1.66228
+golden,rho=0   alpha=0.38197 rho=0.00000: min_(400<=n<=2600) r(n)/n = 1.61842
+theta,rho=0    alpha=0.63093 rho=0.00000: min_(400<=n<=2600) r(n)/n = 1.17598
+random 0       alpha=0.23796 rho=0.54423: min_(400<=n<=2600) r(n)/n = 1.47680
+random 1       alpha=0.36996 rho=0.60392: min_(400<=n<=2600) r(n)/n = 1.17154
+random 2       alpha=0.62572 rho=0.06553: min_(400<=n<=2600) r(n)/n = 1.20038
+random 3       alpha=0.01317 rho=0.83747: min_(400<=n<=2600) r(n)/n = 1.34359
+random 4       alpha=0.25935 rho=0.23433: min_(400<=n<=2600) r(n)/n = 1.38447
+random 5       alpha=0.99564 rho=0.47026: min_(400<=n<=2600) r(n)/n = 1.40636
+random 6       alpha=0.83646 rho=0.47635: min_(400<=n<=2600) r(n)/n = 1.14548
+random 7       alpha=0.63907 rho=0.15062: min_(400<=n<=2600) r(n)/n = 1.52878
+random 8       alpha=0.63486 rho=0.86805: min_(400<=n<=2600) r(n)/n = 1.52851
+random 9       alpha=0.52318 rho=0.74125: min_(400<=n<=2600) r(n)/n = 1.10423
+random 10      alpha=0.67141 rho=0.06403: min_(400<=n<=2600) r(n)/n = 1.32423
+random 11      alpha=0.75823 rho=0.59110: min_(400<=n<=2600) r(n)/n = 1.12692
+random 12      alpha=0.30127 rho=0.03101: min_(400<=n<=2600) r(n)/n = 1.46912
+random 13      alpha=0.86553 rho=0.47275: min_(400<=n<=2600) r(n)/n = 1.40941
+random 14      alpha=0.71882 rho=0.87881: min_(400<=n<=2600) r(n)/n = 1.34260
+random 15      alpha=0.71413 rho=0.92110: min_(400<=n<=2600) r(n)/n = 1.01716
+random 16      alpha=0.39496 rho=0.80091: min_(400<=n<=2600) r(n)/n = 1.11996
+random 17      alpha=0.44462 rho=0.93559: min_(400<=n<=2600) r(n)/n = 1.58730
+random 18      alpha=0.87887 rho=0.09745: min_(400<=n<=2600) r(n)/n = 1.41346
+random 19      alpha=0.13597 rho=0.21699: min_(400<=n<=2600) r(n)/n = 1.39885
+random 20      alpha=0.96548 rho=0.43616: min_(400<=n<=2600) r(n)/n = 1.04907
+random 21      alpha=0.62665 rho=0.30103: min_(400<=n<=2600) r(n)/n = 1.40665
+random 22      alpha=0.50724 rho=0.38587: min_(400<=n<=2600) r(n)/n = 1.02654
+random 23      alpha=0.35091 rho=0.58507: min_(400<=n<=2600) r(n)/n = 1.39625
+random 24      alpha=0.58425 rho=0.90420: min_(400<=n<=2600) r(n)/n = 1.59400
+max over cases of min r(n)/n: 1.66228  Bugeaud-Kim bound sqrt10-3/2 = 1.6622776601683795
+5x+1 Theorem S: criterion fired 82 times, wrong 0

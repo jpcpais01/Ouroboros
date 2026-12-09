@@ -16,3 +16,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: The renewal tail is phi(m)=mu^_m(1), whose decay rate is gamma~0.571 (ball-certified values m<=250), giving 0.118, not the observed ~0.055. The rate comes from walks hugging the critical line (W_1 survivors), not from a fixed coherent window + random tail (T012).
 - Session: 20261209-collatz
 - By: CRAFTSMAN
+
+### [D-003] C-005 (C-I3) global part: inf over Sturmian words of E(u)=dio(u)-1 equals phi, attained at noble slopes; single-window threshold kappa_c=phi^2=2.618 over all Sturmian words.
+- Date: 2026-12-09
+- Kind: the CLAIM is false
+- Why: Bugeaud-Kim (Trans AMS 2019, arXiv:1510.00279) Thm 3.4 + Lemma 10.3: inf dio = 5/3+4sqrt10/15 = 2.50994, attained at slope [0;2,1,1 periodic]=(sqrt10-2)/3, intercept 1/3; equality only for slopes ending in period 2,1,1 (not noble). Checked with INTUITIONIST's own best_margin on that word (council/sessions/20261209-collatz/work/skeptic_T016_game_bk.py .out): kappa=2.50 B_N=0.4,3.0,3.0,18.5 (works); kappa=2.52 flat -0.6 (fails) for N=600..4800. Survives: golden slope value (rho=0: r(n)/n -> 1.61842, dio ~ phi^2) per slope. Also: 'sup F=inf => periodic' needs F >= log2(b(9|x|+3s+P)), repaired by E(u)>kappa-1 or the exact form S'.
+- Session: 20261209-collatz
+- By: SKEPTIC

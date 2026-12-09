@@ -32,3 +32,14 @@ TODO next turns:
 - NEXT: (i) bounded-discrepancy words / episturmian / morphic with large initial critical exponent via Prop B template;
   (ii) think about the open middle: repetitions in divergent words vs log size. (iii) 5x+1 limit alpha<0.70 (method limit, not counterexample).
 - Not added to notebook yet: wait for SKEPTIC audit, then `notebook.py verified` for Theorem A.
+
+## After T017 (my turn; files named heretic_T016_* because T016 was taken by SKEPTIC)
+- Lemma R (Collatz-Liouville): window of period P, overhang n at position s fires iff n > (kappa-1)(s+P)+log2(b d^{2c}(|x|+s+P)); kappa from density (beta,c). = Liouville exponent of xi_u vs kappa.
+- H1: rational aperiodic => rep(u) >= kappa/(kappa-1) (rep = Bugeaud-Kim exponent of repetition). Theorem S = special case.
+- H2 (self-contained, Lemma 8 full strength): Sturmian slope with A=limsup a_m excluded if kappa < (1+sqrt(1+4A))/2; A=inf => every d, a.e. slope.
+- H3 (mod BK Thm 3.4, rep <= sqrt10-3/2): d=3,5 all slopes; general d iff alpha log2 d < mu*=5/3+4sqrt10/15=2.50994.
+- H4: method limit exactly rep/(rep-1) = irrationality exponent of Sturmian number (BK Thm 4.5). D-004: C-005's phi^2 is false (golden is not worst slope; worst = tail (2,1,1)).
+- d=7 fails at [0;1,10,(2,1,1)^inf], rho=13/20 (K3). Checks K1-K5 in heretic_T016_rep.py(.out), all 0 failures.
+- NEXT: (i) Collatz Roth/Subspace (multi-window elimination) is the only way past mu*; (ii) self-contained proof of rep<1.7565 for A<=3 slopes (make 5x+1 BK-free); (iii) quasi-Sturmian via Cassaigne (verify citation); (iv) codings of rotations (Bondurant-David class) via rep.
+- Awaiting SKEPTIC audit before notebook 'verified'.
+- NOTE: SKEPTIC T016 (in parallel) independently found BK refutation of C-005 (D-003) and Theorem A_5 (= my H3). My distinct parts: H2 (self-contained, all d at a.e. slope), slope-aware kappa (d=7 alpha<0.894) + d=7 failure example, H4 (limit = irrationality exponent), K5 checks. Credit SKEPTIC for A_5 in any write-up. SKEPTIC asks me next: inf dio over codings of rotations vs log2 3.

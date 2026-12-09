@@ -1,0 +1,40 @@
+n range 1..1000, R(1000) = 4.032640e-28, any edge hits: see logs
+
+(a) local rate (window +-50)   [C-004: c_inf = 0.05498;  quasi-poly twin would fall ~ 2a ln n/(n ln2^2)]
+  n= 100  r=0.06940   r - c_inf = +0.01442
+  n= 200  r=0.06070   r - c_inf = +0.00572
+  n= 300  r=0.05817   r - c_inf = +0.00319
+  n= 400  r=0.05751   r - c_inf = +0.00253
+  n= 500  r=0.05694   r - c_inf = +0.00196
+  n= 600  r=0.05682   r - c_inf = +0.00184
+  n= 700  r=0.05649   r - c_inf = +0.00151
+  n= 800  r=0.05648   r - c_inf = +0.00150
+  n= 900  r=0.05623   r - c_inf = +0.00125
+  n= 950  r=0.05623   r - c_inf = +0.00125
+
+(b) fit n>=100: ln R = -0.846 - 1.045 ln n - 0.054987 n   rms resid 0.0217
+    beta=3/2 fixed: c = 0.053996
+    quasi-poly fit:  ln R = 42.247 - 2.0813 (ln n)^2      rms resid 3.1328
+    trained on 100..500 -> predict ln R(1000): exp-fit -62.679, quasi-poly fit -45.588, actual -63.078
+
+(c) resonance test: residual of local quadratic fit of ln R on [n0-40,n0+40] excluding n0 +-2
+  n0=  81: resid at n0-1,n0,n0+1 = [np.float64(-0.0001), np.float64(0.0045), np.float64(-0.004)]  (spread sd 0.0066); jump ln R(n0)-ln R(n0-1) = -0.0676
+  n0= 243: resid at n0-1,n0,n0+1 = [np.float64(0.0019), np.float64(-0.0027), np.float64(0.0028)]  (spread sd 0.0024); jump ln R(n0)-ln R(n0-1) = -0.0638
+  n0= 729: resid at n0-1,n0,n0+1 = [np.float64(0.0022), np.float64(-0.0004), np.float64(0.0002)]  (spread sd 0.0024); jump ln R(n0)-ln R(n0-1) = -0.0592
+  n0= 128: resid at n0-1,n0,n0+1 = [np.float64(-0.001), np.float64(0.0008), np.float64(0.0023)]  (spread sd 0.0034); jump ln R(n0)-ln R(n0-1) = -0.0637
+  n0= 256: resid at n0-1,n0,n0+1 = [np.float64(-0.0033), np.float64(0.0027), np.float64(-0.0023)]  (spread sd 0.0024); jump ln R(n0)-ln R(n0-1) = -0.0529
+  n0= 512: resid at n0-1,n0,n0+1 = [np.float64(0.0017), np.float64(0.0008), np.float64(-0.0011)]  (spread sd 0.0024); jump ln R(n0)-ln R(n0-1) = -0.0578
+  all one-step increments ln R(n+1)-ln R(n): min -0.4238 max -0.0487 (argmax n=927), mean -0.06259
+  corr(increment, frac(n log2 3)) = 0.119
+
+(d) R(n)/p(round(n log2 3))   and   R(n) n^{3/2} 3^{(1-H)n}
+  n=  100  R/p = 0.8714    R n^1.5 e^(c n) = 3.8915   p j^1.5 3^((1-H)n)= 4.4656
+  n=  200  R/p = 0.9996    R n^1.5 e^(c n) = 4.5999   p j^1.5 3^((1-H)n)= 4.6015
+  n=  300  R/p = 1.1014    R n^1.5 e^(c n) = 5.6176   p j^1.5 3^((1-H)n)= 5.1003
+  n=  400  R/p = 1.3397    R n^1.5 e^(c n) = 6.5486   p j^1.5 3^((1-H)n)= 4.8880
+  n=  500  R/p = 1.3909    R n^1.5 e^(c n) = 7.3318   p j^1.5 3^((1-H)n)= 5.2713
+  n=  600  R/p = 1.5974    R n^1.5 e^(c n) = 7.9832   p j^1.5 3^((1-H)n)= 4.9975
+  n=  700  R/p = 1.5900    R n^1.5 e^(c n) = 8.5107   p j^1.5 3^((1-H)n)= 5.3527
+  n=  800  R/p = 1.7689    R n^1.5 e^(c n) = 8.9540   p j^1.5 3^((1-H)n)= 5.0619
+  n=  900  R/p = 1.7234    R n^1.5 e^(c n) = 9.3044   p j^1.5 3^((1-H)n)= 5.3989
+  n= 1000  R/p = 1.8870    R n^1.5 e^(c n) = 9.6133   p j^1.5 3^((1-H)n)= 5.0944
