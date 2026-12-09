@@ -17,3 +17,16 @@
 - After the opening round: write a MAP turn (Established / Claimed / Open gaps / Live directions / Dead ends) placing everyone's ideas into the W1/W2 boxes.
 - Draft Lean statements: product identity over ℚ; sigma<=tau lemma. Certify the 1e5 table with interval arithmetic (mpmath iv).
 - Watch for: someone claiming "almost all" => "all"; the Baker step's constant.
+
+## T009 (map) — what I decided
+- Overlaps: Scholar=Craftsman Fourier (identical M(n) n<=15; Scholar's k~1.2n is small-n artifact, s*=n log2 3 - 6.5). Heretic x(v) = Visionary Psi preimage; Thm 2 = periodicity conj for char. Sturmian words. Critical line m/k=theta found by 4 members; mechanical words of slope theta = boundary of W_1. KL race: mine = Skeptic's dichotomy.
+- Tensions: twin can't see sign (3x-1 and 3x+1 same T_F in F_2); finite-state Delta gives periodicity not Collatz. Craftsman rate tiny. Almost-all doesn't iterate. Judged Skeptic's halves + my R: parked.
+- LINE A (main bet): Heretic C1 -> theorem "no rational a/b (b odd) has eventually Sturmian parity word of slope <= theta". My proof sketch: distinct x_i => sum 1/|x_i| <= 2b H_j => |x_j| <= C|x_0| j^{2b/3}; s_n^2 occurs within O(q_{n+2}) (Morse–Hedlund); conjugate-Christoffel W has |D|,c << q 2^q; Lemma 1 with L=2q_n; log q_{n+2}=O(log q_n). Slopes < theta trivial by size. Owners: Heretic proof, Skeptic audit, Scholar novelty (Ferenczi–Mauduit 1997, Adamczewski–Bugeaud, Bernstein–Lagarias 1996), ME: Lean for Lemma 1 (shadowing: 2^L | (N D - c), |ND-c|<2^L => ND=c).
+  - Check in audit: does s_n^2 really occur as a factor for every n (s_n s_{n+1} contains s_n^2; is s_n s_{n+1} a factor?). Positions of squares for arbitrary intercept. Christoffel conjugate may have p_n±1 ones (constant 3 in D).
+  - Next rungs: bounded-discrepancy slope-theta words (binary words can avoid long squares — may fail!), slopes theta<alpha<theta+delta bounded type.
+- LINE B: Craftsman interval-certify R(n) n<=500 (rigorous M(n)>=e^{-0.06n}); factorization hat mu_n(2^s)=coherent x hat mu_{n'}(2^{-t}), n'~0.21n. Intuitionist C-I1. Scholar post-Tao lit.
+- LINE C: Visionary+Craftsman residual count for Delta, m<=20, for 3x+1 AND 3x-1; kill-or-keep.
+- Told Craftsman: e^{-cn} doesn't fix log vs natural density (believed: comes from Tao's log-uniform sampling) — Scholar to confirm.
+- Recommended next speaker: HERETIC (write Line A proof), then SKEPTIC audit.
+## To do
+- Draft Lean: shadowing Lemma 1 (Int version), product identity. Start writeup skeleton around Line A theorem.
