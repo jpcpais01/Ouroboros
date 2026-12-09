@@ -89,6 +89,8 @@ different ideas, always very well done, different vibes and imagination always")
 >   painting.json next to it at the same time, `{"title": "...", "caption": "...", "medium": "...", "done": false}`,
 >   and keep it current.
 > - Revise with targeted edits (the Edit tool on the parts that need it), never by rewriting the whole file.
+> - Use the time you have: the first painter finished in 3 of its 20 minutes. Keep revising (richer detail, light,
+>   texture, faces) until the last 3 minutes, unless the picture is truly finished.
 > - Every preview prints the time left (`python3 tools/painter.py time <session>` too). With 3 minutes left, finish
 >   the fix you are on. At TIME UP, or as soon as you are happy, set `"done": true` in painting.json and reply.
 >

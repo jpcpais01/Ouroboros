@@ -159,3 +159,17 @@ Started 2026-12-09 17:00 UTC · mode: rediscovery
 ...text, with $\LaTeX$ mathematics, @ADDRESSES, tool verdicts and file paths...
 ```
 The header line is machine-readable (`transcript.py` parses it); everything else is free Markdown.
+
+## 8. Lessons from the first session (Collatz, 2026-12-09)
+
+- **Turns cost.** Without agent continuation, every turn is a fresh Opus agent that re-reads its prompt, notes and the
+  new turns: about 100k to 280k tokens a turn. A 34-turn session with parallel rounds ran about 3.5 hours.
+- **Parallel works.** The opening idea round (seven at once) gave seven different angles; later rounds of two or three
+  parallel breakouts (a proof, an audit, a computation) kept the session moving. Keep parallel members on separate
+  questions, and have nobody edit the write-up while others review it.
+- **Audits catch real errors.** The Skeptic and second readers caught a false failure example, a non-rigorous
+  "certified" bound, missing hypotheses and citations; budget an audit turn after every claimed proof.
+- **Novelty needs the Scholar early and late.** Results thought new turned out to be in 2026 preprints; ask the
+  Scholar for a novelty check right after each new theorem, not only at the end.
+- **Stand-behind round in two steps.** Five members review in parallel and list exact changes; the Architect applies
+  them; the Skeptic goes last and may apply small precision fixes.
