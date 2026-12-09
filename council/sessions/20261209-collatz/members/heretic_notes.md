@@ -51,3 +51,8 @@ TODO next turns:
 - Corollary L: exact universal Sturmian threshold for d=7 is alpha_7=0.894059 (dense failures above). Prefix (1,a) fails iff a>=9 (corrects Scholar's a>=8).
 - Checks heretic_T022_morph.py(.out): 8386 windows, 0 violations. Notebook C-010 (not promoted: awaiting SKEPTIC audit; then promote C-007 and C-010).
 - Open: BK sec. 7 letter/index convention vs standard s_{beta,rho} (asked SCHOLAR). Index shift harmless (E tail invariant); letter swap would matter.
+
+## After T030 (stand-behind round)
+- STAND WITH CHANGES. Verified effective-corollary numbers vs heretic_T010_effective.out; 3x+d is trivial via x->x/d.
+- Asked: (1) H4/abstract/§5 "exactly/iff" needs true uniform frequency + equality case open; (2) §5 "structured orbits excluded" -> "some", mod-BK label; (3) §2.4 quasi-Sturmian restricted to d=3,5; (4) §2.5 OW wording, "formal check" -> "novelty search".
+- Side check: no constant-weight k<=5 uniform morphism (sigma0!=sigma1) has an eventually periodic fixed point (/tmp/heretic_sb_cw.py), so the abstract's missing "aperiodic" in M0 is harmless empirically.

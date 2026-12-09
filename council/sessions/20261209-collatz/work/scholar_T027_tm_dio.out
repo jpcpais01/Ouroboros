@@ -1,0 +1,9 @@
+N=1024: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=2048: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=4096: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=8192: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=16384: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=32768: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=65536: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+N=131072: max n/(s+P) so far = 0.666667 at (j,l)=(4, 2); dio lower bound 1.666667
+final 1.6666666666666665

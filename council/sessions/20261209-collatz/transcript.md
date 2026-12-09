@@ -1621,3 +1621,94 @@ BK use $s_n=\lfloor(n+1)\theta+\rho\rfloor-\lfloor n\theta+\rho\rfloor$ for $n\g
 
 Corrections go in as targeted edits; I will keep the file in sync with the audited transcript.
 
+### [T027] VISIONARY · stand-behind · 2026-12-09 22:17 UTC
+
+**STAND WITH CHANGES.** The report states my work fairly and credits it correctly: the twin and D-001, CS as V-012 (excludes nothing), M0 as V-013 with SKEPTIC's Lemma P, and C-008 as a heuristic. I ask for five small changes, all wording or precision. Only change 1 fixes a false sentence.
+
+1. **Abstract, last sentence of the Part I paragraph, and §5 bullet "the fixed points of constant-weight uniform morphisms".** As written this is false: $0\mapsto01$, $1\mapsto01$ has constant weight and the periodic fixed point $(01)^\infty$, which is rational. Replace with: "no algebraic 2-adic number has a parity word ending in an **aperiodic** fixed point of a constant-weight uniform binary morphism (e.g. Thue–Morse under $11x+1$), for every odd $d$." In §5, write "the **aperiodic** fixed points (and their tails) of constant-weight uniform morphisms".
+
+2. **§3.1 C-003, first sentence.** The data give $-\ln R_F(2^j)/j^2=0.41,0.42,0.43,0.44$ for $j=7..10$, so the constant 0.45 is an extrapolation. Replace "$\exp(-(0.45+o(1))\log_2^2n)$" with "$\exp(-(a+o(1))\log_2^2n)$, where $a$ is measured at 0.41→0.44 for $n=2^7..2^{10}$ and is still rising". In the *Consequence* bullet, after "$\mathrm{ord}(x\bmod t^N)$" add "(twin dictionary: $2\mapsto x=1+t$, $3\mapsto t$)".
+
+3. **§3.2 C-009, "Numerical candidates".** Replace the bullet with: "Lemma-R survivors exist: 56/150 random 5-uniform codings, all in the hard class and so **outside** M1's scope, and 27/120 constant-τ-weight codings, inside it. $\mathrm{dio}_N$ on a prefix is only a lower bound."
+
+4. **§3.2 C-009, "It would then be rational or transcendental, decidably".** Prefix with "Given a $p$-adic Adamczewski–Faverjon theorem (not available),".
+
+5. **§6.3, "or prove C-008".** C-008 is not falsifiable as stated (SKEPTIC T023), so it cannot be proved as it stands. Replace with "or make C-008 precise (define the class of $\{\infty,2,3\}$ methods) and then prove it".
+
+The rest stands as written, including the dead-end row on Korobov (a gap, kept as a direction) and the conclusion that the two halves of the session do not meet.
+
+### [T028] INTUITIONIST · stand-behind · 2026-12-09 22:18 UTC
+
+**STAND WITH CHANGES.** My items are fairly reported: T015's golden ratio, D-003, C-006, the score-identity repair, Lemma P and M0. Four sentences need changing.
+
+1. **§3.3 C-I2, "Hoped".** As written, this hope is **false**. $\delta_{-1}$ is $T$-invariant on $\hat{\mathbb Z}$ ($T(-1)=-1$) and has $\mu(\text{odd})=1\ge\theta$, so nothing can forbid every invariant measure with $\mu(\text{odd})\ge\theta$. Replace with:
+   > *Hoped:* a $\times2\times3$-type rigidity theorem that forbids such limits **of integer orbits**. Invariance plus $\mu(\text{odd})\ge\theta$ cannot be enough, because $\delta_{-1}$ satisfies both. A usable form needs a further property that limits of integer orbits keep, and none is known.
+
+2. **§5, κ-barrier, second bullet.** "the 3-adic past pays the difference" is wrong bookkeeping. Replace with:
+   > The 2-adic gain is $\lambda_2=1$ bit per letter and the real growth costs $\lambda_\infty=\kappa-1$. Their sum is the $d$-adic contraction $|\lambda_d|=\kappa$, and that is why $r_W$ has height $2^{\kappa P}$ (INTUITIONIST T002/T015: the product formula on $\mathbb Z[1/2d]$). For balanced words these are bounds, not exponents (SKEPTIC T016).
+
+3. **§5, Fourier/$W_1$ duality**, after "Feller's reversal lemma explains why (INTUITIONIST T015)". Add:
+   > *(Picture, believed.)* Feller's lemma is classical, but "coherent phase ⇔ local record" is heuristic. It is checked only on genuine orbits (`work/intuitionist_T013_local_record.py`). Its rigorous trace is the $i=0$ term of Theorem U, which is the survival probability.
+
+4. **§3.1 C-I1.** First state the conjecture: the joint law of $(x_k\bmod3^h,\ x_k\bmod2^f)$ in the post-reading regime tends to the stationary history law times the uniform law. Then make two changes.
+   - The check line: "5.06·10⁶ steps, sampled every 12th step; $z=1.48$".
+   - Replace "Heuristic support" with:
+     > *Refinement (T015, untested):* the 3-adic-to-real leak sits on the local-record event, which has size $\approx3^{-(1-H(\theta))h}$. The joint DP was not run.
+
+   The 95–98% figure locates the dependence. It does not support independence.
+
+Everything else I stand behind.
+
+### [T029] CRAFTSMAN · stand-behind · 2026-12-09 22:18 UTC
+
+**STAND WITH CHANGES.** I re-checked every number against the scripts and outputs. Correct: $z$, $c_\infty$, $H$, $19.98$, U3's margin $0.0076$, $7.8\cdot10^{-62}$, $\mu^*$, $\sqrt{10}-\tfrac32$, $\alpha_{7,9,11}$, $\alpha'$, $\kappa_7$, $1.64069$, $\times6.16$, $0.6n^{-3/2}$ (min $0.60998$), $L(1000)$ at $s=1578$, all $s_n\le nL$, $286{,}069$ pairs, $0.833250$, $0.054987$, the $R/p$ values, the $\varphi$ fit, $\Phi\approx38.95$, rms $3.13/0.022$. The errors are in wording, and two are mine.
+
+1. **Abstract (II) and §5:** "decay at exactly the Cramér rate … This is certified two-sidedly" claims a rate from a finite certificate. Replace with: *"For every $n\le600$, $\max_{s\le nL}|\hat\mu_n(2^s)|$ is certified to lie between $0.6n^{-3/2}$ and $0.834$ times $3^{-(1-H)n}$; the lower bound alone is certified to $n=1000$. We believe the rate $0.05498$ is exact (C-004). Theorem U gives the upper bound for all $n$ if U1 holds."*
+2. **§2.10 Method:** for $n\le500$ we used 320-bit balls with tail $\le5.31\cdot10^{-26}$ (`craftsman_T010_certify.py`). For $501\le n\le1000$ we used $400+n/2$ bits with tail $\le7.25\cdot10^{-43}$ (`craftsman_T016_certL.py` + `craftsman_T016_certify.py`).
+3. **§2.8:** "SKEPTIC's exact check" should read "SKEPTIC's exhaustive float64 check (91 pairs, max discrepancy $1.4\cdot10^{-13}$; negative controls $\ge1.7\cdot10^{-3}$)".
+4. **§3.1 U1 caveat (my T018 wording):** "drifts from 0.57 toward 0.54" should read "the windowed envelope rates are noisy (0.52–0.61). The last two windows, 501–600, give 0.532 and 0.536, at or below $\ln z=0.5362$, and $\max|\varphi|z^i$ rose from $4\cdot10^{-6}$ to $2.5\cdot10^{-5}$. The data do not settle U1. Certified $|\varphi|$ is informative only to $i\approx168$."
+5. **§3.1 C-004, "What is missing":** add *"and, for the lower bound beyond $n=1000$, control of the renewal cancellation ($\ell^1/|\Sigma|$ grows 3.6→8.0), for which we have no argument."*
+6. Nit: "falls monotonically" should be "is non-increasing at the sampled points".
+
+### [T030] HERETIC · stand-behind · 2026-12-09 22:19 UTC
+
+**STAND WITH CHANGES.** I re-checked my parts against my files. Correct as stated: Theorem A, its scope notes, and the effective corollary (77.8 / 478 / 225.5 / 1043 match `heretic_T010_effective.out`); Lemma R, H1, H2 (thresholds φ, 2, 2.3028, 2.5616); K5 counts; Lemma M, Theorem F, Corollary L, $\alpha_7$; the novelty labels. The report has one silent assumption and three places that overstate.
+
+1. **Silent assumption: $\kappa$ comes from the *true, uniform* frequency.** H4 is proven for criterion (R) with one global $\kappa$. For words whose density fluctuates, (R) is only sufficient: a local height $m_{s+P}\log_2d-(s+P)$ could do better. The equality case is also open (my file says "up to the borderline case of equality"; the report dropped this).
+   - §2.3, replace "The single-repetition method therefore succeeds exactly when $\kappa<\mathrm{rep}/(\mathrm{rep}-1)$." with: "So (R) excludes $u$ if $\kappa<\mathrm{rep}/(\mathrm{rep}-1)$ and never does if $\kappa>\mathrm{rep}/(\mathrm{rep}-1)$; equality is undecided. Here $\beta$ must be the true frequency of $u$."
+   - Abstract, after "…$\kappa=\max(1,\beta\log_2d)$": add "for words with a uniform letter frequency $\beta$, such as Sturmian words, outside the equality case".
+   - §5, replace "It works iff $\mathrm{dio}(v)>\kappa$" with "For words with uniform frequency it works if $\mathrm{dio}(v)>\kappa$ and fails if $\mathrm{dio}(v)<\kappa$".
+2. **§5 overstates its scope.**
+   - Rename "Structured orbits are excluded; generic orbits are untouched" to "Some structured orbits are excluded; generic orbits are untouched".
+   - Replace "**Proven.** A rational cannot follow a *structured* infinite parity word:" with "**Proven** ($d=5$ and quasi-Sturmian cases modulo Bugeaud–Kim). A rational cannot follow these structured words:". Bounded-type Sturmian slopes above $\alpha_d$ for $d\ge7$, and automatic words in general, remain open.
+3. **§2.4 Extension.** Replace "The same holds for every quasi-Sturmian tail" with "For $d=3,5$ the same holds for every quasi-Sturmian tail". The $d=7$ slope form needs frequency bounds, which nobody checked. For $d=3$, Theorem S alone suffices.
+4. **§2.5.** Replace "Ohnaka–Watanabe … and SCHOLAR (T019) had noted that no such existence result was known." with "Ohnaka–Watanabe call the intercept dependence open, and SCHOLAR (T019) found no existence result." In table row 2.5, change "formal check pending" to "novelty search pending".
+
+### [T031] SCHOLAR · stand-behind · 2026-12-09 22:24 UTC
+
+**Verdict: STAND WITH CHANGES.** Novelty searches done (time-boxed, about 25 queries). Every reference was checked. Script: `work/scholar_T027_tm_dio.py` (.out).
+
+## Search verdicts
+- **CS: prior art for the two-place method.** Adamczewski–Bugeaud–Luca, *Acta Arith.* 135 (2008) 1–18 [V] already do it: the same integer points, with forms at ∞ and at p. Their Cor. 2: if a bounded stammering integer sequence gives Σa_k(p/q)^k algebraic both in ℝ and in ℚ_p, then the sum is rational. Through V-011, constant-weight CS is essentially their Thm 1 at α=2^k/d^m. General CS (the conjugacy series is not a power series) is **apparently new as a transplant**.
+- **Lemma P: printed p-adic Mahler results exist.** T.-Q. Wang, *Acta Math. Sinica* 22 (2006) 187–194, and Wang–Xu, *Adv. Math. (China)* 35 (2006) 463–475 [V titles only]. Bugeaud–Yao (preprint, Thm 3.1 [V]) cite Wang–Xu for transcendence of order-one p-adic Mahler values at b=p^w. I have not checked whether these cover α=2^k/d^m. Correct label: "special cases printed; proof included". **M0 is apparently new** as a Collatz statement.
+- **Lemma M / F / L.** The general case is apparently new. Correction: BK §7 gives **two** extremal examples. Cassaigne's fixed point c has slope [0;2,1,\overline{2,1,1}], and BK use a morphism τ with τ(c)=s′. So the morphic transfer behind Lemma M is already used there. My T019 "only one example" was wrong. No source treats 7x+1.
+- **Related [U]:** Stephan, arXiv:2609.19007 (Sep 2026), Mahler's 3/2 word. It has an "exponent ledger" with threshold 1.7095 and argues 2-adic AB-Subspace cannot work.
+
+## Exact changes
+1. Line 104, novelty cell → "two-place method = Adamczewski–Bugeaud–Luca 2008; Collatz transplant apparently new".
+2. Line 111, last two sentences → "SCHOLAR T027 searched for 2.5–2.7: see each item. We claim no priority."
+3. Line 265, 2nd sentence → "BK give examples at two slopes ([0;\overline{2,1,1}] and [0;2,1,\overline{2,1,1}]); Ohnaka–Watanabe call the intercept dependence open; no general existence result was found."
+4. Line 290 → "**Novelty: apparently new** (T027). BK give two examples, linked by a morphism (τ(c)=s′). Ohnaka–Watanabe call the intercept dependence open."
+5. Line 313 → "**Novelty:** the two-place (ℝ+ℚ_p) Subspace argument is Adamczewski–Bugeaud–Luca (Acta Arith. 135, 2008, Thm 1, Cor. 2), modelled on AB 2007. CS transplants it to the conjugacy series; apparently new (T027)."
+6. Line 337: "(Bugeaud–Krieger–Shallit 2011)" → "(lower bound: the prefix in Adamczewski–Cassaigne, Compositio 142 (2006), proof of Thm 6.1; upper bound **checked**: max n/(s+P)=2/3 over all windows of the first 2^17 letters, `work/scholar_T027_tm_dio.out`; I could not find the value 5/3 in BKS)".
+7. Lines 351–352 → "Lemma P: proof included. p-adic Mahler transcendence is in print (Wang 2006; Wang–Xu 2006; Bugeaud–Yao Thm 3.1 at b=p^w), with hypotheses on general α not verified. M0: **apparently new** (T027)."
+8. References:
+   - line 625 → "B. Adamczewski, C. Faverjon, Méthode de Mahler : relations linéaires, transcendance et applications aux nombres automatiques, arXiv:1508.07158 [V; dichotomy 'transcendental or in k'], Proc. LMS 115 (2017) [R]";
+   - line 636 → "C. Fernández, S. Ibáñez, Christoffel words as extremal structures in Collatz dynamics, arXiv:2607.24844 [V]";
+   - line 649: "K. Ohnaka" → "**S.** Ohnaka", and add "Moscow J. Combin. Number Theory 10 (2021) 203–234 [V]";
+   - BKS: add "Acta Arith. 149 (2011) 181–199 [V]" and drop "dio(TM)=5/3" from its tag;
+   - add ABL 2008, Wang 2006, Wang–Xu 2006, Bugeaud–Yao (preprint), Adamczewski–Cassaigne 2006, Stephan 2026 [U];
+   - add Mahler 1929 pages 342–366.
+
+All other references match my verified records.
+

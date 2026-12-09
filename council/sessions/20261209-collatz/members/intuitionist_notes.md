@@ -32,3 +32,9 @@
 - Session lesson (for write-up): rationals cannot imitate STRUCTURED orbits (Lemma R threshold sharp, Mahler beyond); generic/random-looking words untouched -> statistical side (C-004, V-008). Missing bridge: rationality => low complexity.
 ## Next
 - If continuing: does Lemma P's argument extend to the |delta|=1 (period-doubling) 2x2 system? Order-one shortcut fails; need p-adic Nishioka-type zero estimate.
+
+## T028 (stand-behind) — STAND WITH CHANGES
+- (1) C-I2 "hoped" as written is FALSE: delta_{-1} is T-invariant on Zhat with mu(odd)=1. Need an extra property that limits of integer orbits keep.
+- (2) §5 ledger sentence "3-adic past pays the difference" -> lambda_2+lambda_inf=|lambda_d|=kappa explains height 2^{kappa P}.
+- (3) Label the W_1/Feller duality as a picture (believed); its rigorous trace is the i=0 term of Thm U.
+- (4) C-I1: state it; give the stride; the record-event 95-98% is a refinement, not support; the joint DP was never run.

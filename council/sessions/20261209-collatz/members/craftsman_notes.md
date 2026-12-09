@@ -63,3 +63,9 @@
   s+P independent of which earlier occurrence). ~1 min for 4.5e6 letters incl. Python. Reusable for any dio/rep question.
 - NEXT: VISIONARY T021 asked me: rational reconstruction of Phi_3 mod 2^N on the 27 Mahler-class survivors (refute M1?).
   Still open from T018: phi to i~1000, prefactor beta, u=41 beat.
+
+## T029 (stand-behind on writeup.md) — STAND WITH CHANGES
+- All numbers verified (mpmath + JSON/outs). Requested 5 fixes + 1 nit: abstract/§5 overclaims "exact rate certified";
+  §2.10 method conflates T010 (320 bits, tail 5.31e-26, n<=500) with T016 (400+n/2, 7.25e-43); §2.8 Skeptic check is float64 not exact;
+  U1 caveat: windows 501-600 envelope rates 0.532/0.536 <= ln z (my T018 "drift" wording was too rosy); C-004 lower bound for all n unaddressed.
+- OPEN: phi beyond 600 is now the key test of U1 (last windows at/below critical).

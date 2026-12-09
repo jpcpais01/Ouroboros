@@ -25,3 +25,11 @@
 - New refs: Fernández–Ibáñez arXiv 2607.24844 (Christoffel words extremal for Collatz cycles; no Diophantine exponents); Nguyen arXiv 2605.30606 refined Diophantine exponent (Rdio, near-repetitions).
 - Key point made: Subspace/Roth give "in K or transcendental" — useless for excluding rational x. Beyond mu* need elimination of x between windows (|r_W - r_W'|_2 small).
 - Still unread: Zenodo PDF/TeX bodies (binary/403/robots).
+
+## Stand-behind round (my turn appended as T031; text says "T027" by mistake = T031)
+- Verdict STAND WITH CHANGES. CS two-place prior art: Adamczewski–Bugeaud–Luca Acta Arith 135 (2008) 1-18 (Thm 1, Cor 2: real+p-adic stammering series both algebraic => rational). Also AB "Real and p-adic expansions involving symmetric patterns" (venue unverified).
+- p-adic Mahler in print: T.-Q. Wang Acta Math Sinica 22 (2006) 187-194; Wang–Xu Adv Math (China) 35 (2006) 463-475; Bugeaud–Yao preprint Thm 3.1 (b=p^w). Hypotheses for general alpha NOT read.
+- BK §7 has TWO extremal examples (s' slope [0;(2,1,1)] int 1/3; Cassaigne c slope [0;2,(1,2,1)], tau(c)=s'). My T019 "only one example" was wrong.
+- dio(TM)=5/3 not found in BKS (Acta Arith 149 (2011) 181-199); lower bound from Adamczewski–Cassaigne Compositio 142 (2006) Thm 6.1 proof; my scan: max n/(s+P)=2/3 over all windows up to 2^17 (work/scholar_T027_tm_dio.out).
+- Ohnaka is Suzue (S.), Moscow J Comb Number Th 10 (2021) 203-234. Fernández–Ibáñez title verified. Stephan arXiv 2609.19007 (3/2 word, ledger 1.7095) [U].
+- arxiv.org direct curl blocked by proxy (403); WebFetch works.

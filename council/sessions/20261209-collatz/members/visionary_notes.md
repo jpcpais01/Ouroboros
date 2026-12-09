@@ -39,3 +39,6 @@
 - Try: prove M1 for constant-tau-weight codings (vector Mahler, need 'rational value => functional relation => periodic').
 - Think about the hard class: is there a 2-adic analytic change of variables making d^{-lambda^j} contract when lambda even (exponential, not doubly exp. — insufficient for Mahler as is)?
 - Possible: CRAFTSMAN rational reconstruction test on Mahler-class survivors.
+
+## T027 (stand-behind) — STAND WITH CHANGES
+- Asked: Abstract/§5 M0 needs "aperiodic" (0->01,1->01 counterexample); C-003 constant a measured .41->.44 not 0.45, define t=1+x; C-009 survivors 56/150 are hard class (outside M1), 27/120 inside; C-009 decidability conditional on p-adic AF; §6.3 "prove C-008" -> "make precise, then prove".
