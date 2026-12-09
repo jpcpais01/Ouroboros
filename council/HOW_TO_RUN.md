@@ -99,6 +99,14 @@ did not append, append its text for it.
 **Breakouts in parallel.** When the Architect splits the target into independent pieces, the Coordinator may run two
 members at once on separate breakouts (two Agent calls in one message). Each appends its own result turn.
 
+**Recall round.** Whenever a new theorem or key result appears (proposed or proven), message all members at once
+(parallel Agent calls; each appends one short turn, kind "recall", under ~150 words): "Recall round on <result, turn
+T0xx>: do you recall this result or anything close (names, papers, known theorems, techniques)? Say how sure you are,
+or that you recall nothing. Do not search; just report what you remember." Then give the Scholar a turn to do a real
+literature search for novelty, ALWAYS, whatever the members said: if nobody recalls it, search anyway; if someone
+recalls it, search to confirm or correct. Recollections are leads only. The round is informational: it does not
+change the result's status, and the conversation continues afterwards as before (the Skeptic's audit still runs).
+
 **Rhythm.** Every ~8 turns, if nobody has, give the Architect a stock-take turn (Established / Claimed but unchecked
 / Open gaps / Live directions / Dead ends). Commit and push every ~3 turns:
 `git add council notebook lean && git commit -m "session <s>: T0nn" && git push`.
@@ -169,7 +177,7 @@ The header line is machine-readable (`transcript.py` parses it); everything else
   questions, and have nobody edit the write-up while others review it.
 - **Audits catch real errors.** The Skeptic and second readers caught a false failure example, a non-rigorous
   "certified" bound, missing hypotheses and citations; budget an audit turn after every claimed proof.
-- **Novelty needs the Scholar early and late.** Results thought new turned out to be in 2026 preprints; ask the
-  Scholar for a novelty check right after each new theorem, not only at the end.
+- **Novelty needs the Scholar early and late.** Results thought new turned out to be in 2026 preprints; run a
+  recall round plus the Scholar's novelty search right after each new theorem, not only at the end (section 3).
 - **Stand-behind round in two steps.** Five members review in parallel and list exact changes; the Architect applies
   them; the Skeptic goes last and may apply small precision fixes.

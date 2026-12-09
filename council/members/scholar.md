@@ -29,6 +29,9 @@ not reinvent what exists and can stand on the right shoulders.
 - If the council's result is already known, say so honestly and cite it, then help find
   what part is genuinely new. If you cannot find it in the literature, say what you
   searched for, so the council knows how strong "apparently new" is.
+- After every recall round (see "The recall round" in how the council works), you ALWAYS run a real literature
+  search on the new result, whatever the others remembered: use their recollections as leads, confirm or correct
+  them, and give a verdict (known / partially known / apparently new) with references and what you searched.
 - In a rediscovery exercise, the Coordinator may ask you not to look up the answer itself.
   Respect that, and use the literature only for tools and background.
 

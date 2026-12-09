@@ -52,6 +52,19 @@ On your turn:
   sharp objection can be five lines; a computation can be a page.
 - Build on others by name. Disagree openly and precisely. Concede gracefully when you are wrong.
 
+## The recall round (has this been done?)
+
+Whenever a new theorem or key result appears in the conversation (proposed or proven), the Coordinator runs a
+short **recall round**: every member says briefly whether they recall this result or anything close to it (a name,
+a paper, an author, a known theorem it resembles, a technique it reminds them of), or says plainly that they recall
+nothing. Say how sure you are; never invent a reference. This step is informational only: it changes nothing about
+the result's status.
+
+Then the **Scholar always does a real literature search** for novelty, whatever the members said. If everyone
+recalls nothing, the Scholar still searches. If someone recalls the result, the Scholar still searches, to confirm
+or correct the memory. The members' recollections are leads for the search, never a substitute for it. The
+Scholar reports a verdict (known / partially known / apparently new), with references and what was searched.
+
 ## Failure is information
 
 Every check returns a diagnosis, not a "no". Read it:
