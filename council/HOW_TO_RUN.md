@@ -1,0 +1,143 @@
+# HOW TO RUN A SESSION OF OUROBOROS
+
+This is the exact procedure the Coordinator (the Claude Code session that runs the council) follows. Everything
+runs inside Claude Code on the user's plan: the five members are Claude Code subagents. No API key, no external
+model, no image generator.
+
+## 0. Environment (once per machine or container)
+
+```bash
+pip install --break-system-packages sympy mpmath numpy scipy zstandard   # Python tools
+source tools/env.sh                                                       # puts Lean on PATH, defines aliases
+python3 tools/leancheck.py lean/Ouroboros/Basic.lean                      # should say VERIFIED
+```
+Lean 4 (via elan) and Mathlib:
+- Install elan: `curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y --default-toolchain none`.
+- The toolchain is pinned in `lean/lean-toolchain`. If elan cannot download it (it fetches from
+  `releases.lean-lang.org`), download `lean-<ver>-linux.tar.zst` from the GitHub release of `leanprover/lean4` and
+  unpack it to `~/.elan/toolchains/leanprover--lean4---v<ver>` (see `tools/install_lean.sh`).
+- Mathlib: `cd lean && lake exe cache get` downloads the prebuilt cache (needs the hosts `mathlib4.lean-cache.cloud`
+  or `lakecache.blob.core.windows.net`). If those are blocked, `lake build` compiles Mathlib from source
+  (several hours on 4 cores, done once; the build is incremental, so it can be resumed).
+
+## 1. Open the session
+
+1. Choose a short session name: `YYYYMMDD-topic` (e.g. `20261209-basel`).
+2. Write the problem: the target (a theorem to prove, a connection to find, a known result to rediscover), what is
+   allowed and forbidden (in a rediscovery test: the Scholar must not look up the answer itself), and what counts
+   as done.
+3. `python3 tools/transcript.py new <session> --problem problem.md --mode rediscovery|research|target`
+4. Read `notebook/*.md` and add a one-paragraph Coordinator opening turn (T001): the problem, relevant notebook
+   entries by id, the end condition, and an invitation to begin:
+   `python3 tools/transcript.py append <session> COORDINATOR --kind opening --file opening.md`
+5. Commit and push (`git add council notebook && git commit -m "session <s>: opened" && git push`).
+
+## 2. Spawn the five members (once)
+
+For each member `m` in visionary, craftsman, skeptic, scholar, architect:
+- Build its prompt: `python3 tools/build_prompt.py m <session> --out /tmp/<session>-m.md`
+  (THE CREED first, then the personality, then how the council works with the tool list, then the session context).
+- Spawn it with the Agent tool: `subagent_type: general-purpose`, model **opus**, effort **high**, with a clear
+  `name` (e.g. `skeptic`) so it can be messaged again, and the prompt: the full contents of that file, followed by
+  "Read the problem, the notebook and the transcript. Do not take a turn yet: reply READY with one line on your
+  first instinct about the problem."
+- Record each agent's id or name in `council/sessions/<session>/state.json` under `"agents"`.
+
+**Keep messaging the SAME agents** (continue them, do not respawn), so each keeps its own memory of the discussion.
+How you continue an agent depends on the Claude Code build:
+- If the build has a way to message a running or finished agent (for example a `SendMessage` tool that takes the
+  agent's name or id), use it for every turn.
+- If it does not (every Agent call starts fresh), run each turn as a fresh agent with the member's full prompt plus
+  the turn message below, and rely on the member's private notes file
+  (`members/<m>_notes.md`) as its memory between turns: the prompt tells it to read the notes first and update them
+  last. This costs more tokens per turn but loses nothing, and it is also how a lost member is recovered.
+If a member is lost (an error, a usage limit), respawn it with its prompt and the line "You are re-joining a session
+in progress: read the whole transcript and your notes first."
+
+## 3. Each turn: choose who speaks
+
+Run `python3 tools/transcript.py status <session>`, read the last turn, and choose ONE speaker:
+1. Whoever was **addressed directly** (`@NAME`, listed under "Open addresses") and has not answered.
+2. Whoever has a **result to report** (a breakout in progress, a computation they promised).
+3. Whoever is **best placed for this moment**:
+   - a bold claim was just made → the Skeptic (or the Craftsman, to test it);
+   - an idea needs explicit mathematics → the Craftsman;
+   - "has this been done / what is this called?" → the Scholar;
+   - the council is circling or many threads are open → the Architect for a stock-take;
+   - stuck, or every direction refuted → the Visionary, to change the frame.
+4. Whoever has been **quiet longest** (more than 6 turns), so all five voices stay in the room.
+Do not steer the mathematics. The Coordinator's only words in the transcript are the opening, rare procedural notes
+(time budget, a reminder of the end condition), and the closing.
+
+Then message the chosen member:
+> "Your turn, <session>. New since your last turn: T<a>–T<b> (read them with
+> `python3 tools/transcript.py since <session> <a-1>`). <Optional: one line on why you, e.g. "@CRAFTSMAN was asked
+> for the series coefficients at T014.">"
+
+The member does the work, appends its turn itself with `transcript.py append`, updates its notes, and replies in a
+line or two. Check that the turn landed (`transcript.py tail <session> -n 1`); if the member replied with text but
+did not append, append its text for it.
+
+**Breakouts in parallel.** When the Architect splits the target into independent pieces, the Coordinator may run two
+members at once on separate breakouts (two Agent calls in one message). Each appends its own result turn.
+
+**Rhythm.** Every ~8 turns, if nobody has, give the Architect a stock-take turn (Established / Claimed but unchecked
+/ Open gaps / Live directions / Dead ends). Commit and push every ~3 turns:
+`git add council notebook lean && git commit -m "session <s>: T0nn" && git push`.
+
+## 4. Closing the session
+
+The session ends when either:
+- **A result**: someone proposes that the council has it. Run a **stand-behind round**: ask each of the five,
+  in turn, "Do you stand behind this result as stated? If not, say exactly what is missing." The Skeptic goes last.
+  If anyone objects, the discussion continues on that point.
+- **An honest stop**: a turn budget is reached (default 60 turns, set in the opening), progress has stalled for ~10
+  turns, or the user asks. The council then writes a progress report.
+
+Then:
+1. Give the Architect the turn to write `council/sessions/<s>/writeup.md` (paper-style result, or progress report),
+   then the Skeptic one turn to check the write-up claims no more than is proven.
+2. If the area is covered by Mathlib, the key result should already be formalized under `work/` (or `lean/Ouroboros/`
+   for results worth keeping); the write-up states precisely what Lean verified and what rests on proof plus
+   computation.
+3. The notebook is updated (verified / conjectures / dead_ends) with ids cited in the write-up.
+4. Set `"status": "closed"` in `state.json`, append a short COORDINATOR closing turn, commit and push.
+
+## 5. The painter (after the session)
+
+Follow `council/painter.md`: `python3 tools/painter.py brief <s>`, launch the painter in the background with that
+direction, the write-up and the last part of the transcript, then `python3 tools/painter.py wait <s>` files the SVG
+(git) and the JPEG (shared project folder). Commit and push the SVG and post the painting to the user with its title
+and caption.
+
+## 6. Resuming after an interruption
+
+The repo is the memory. To resume a session:
+1. `git pull`, then `python3 tools/transcript.py list` and `status <session>`.
+2. Respawn the five members (step 2) with the extra line "You are re-joining a session in progress: read the whole
+   transcript and your notes first." Update `state.json` with the new agent ids.
+3. Continue at step 3 with whoever the status suggests.
+Nothing in a session lives only in an agent's head: turns are in the transcript, private thoughts in the notes files,
+code and Lean files in `work/`, checked facts in the notebook.
+
+## 7. The transcript format
+
+```
+# OUROBOROS · Session `20261209-basel`
+
+Started 2026-12-09 17:00 UTC · mode: rediscovery
+
+## The problem
+...
+
+## The conversation
+
+### [T001] COORDINATOR · opening · 2026-12-09 17:00 UTC
+
+...
+
+### [T002] VISIONARY · proposal · 2026-12-09 17:04 UTC
+
+...text, with $\LaTeX$ mathematics, @ADDRESSES, tool verdicts and file paths...
+```
+The header line is machine-readable (`transcript.py` parses it); everything else is free Markdown.
