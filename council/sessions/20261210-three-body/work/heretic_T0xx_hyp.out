@@ -1,0 +1,4 @@
+T* ~ c*ell_hyp         coef [1.593] rms 0.0136 max 0.1130
+T* ~ c*ell_hyp + d     coef [1.5784 3.2006] rms 0.0208 max 0.3331
+T* ~ aP+bR             coef [1.5674 1.0925] rms 0.0067 max 0.0846
+ell_hyp itself ~ aP+bR: coef [0.9575 0.7774] rms 0.0074  (ratio of per-pass/per-turn: 1.232 vs Newton 1.435)

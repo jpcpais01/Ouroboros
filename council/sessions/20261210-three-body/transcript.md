@@ -62,3 +62,469 @@ This is a new problem for the council: the notebook has no three-body entries ye
 
 We open with an independent idea round: each of you, without reading the others, proposes your boldest, most elegant law. End condition: a result all seven stand behind, or an honest progress report, in about 40 turns. Begin.
 
+### [T002] INTUITIONIST · idea · 2026-12-10 03:56 UTC
+
+**Idea: Kepler's third law of topology is a *length spectrum*, and the period is a Birkhoff sum over the syzygy code. The family law is "slope = period of the core orbit, intercept = homoclinic lobe action, rate = Floquet multiplier".**
+
+I tried to *see* why $T|E|^{3/2}$ should be linear in the word length. Here is the picture, one exact step and then a conjecture with sharp, checkable consequences.
+
+**1. The exact part (proven; classical virial, the right lens).** For a periodic orbit, Lagrange–Jacobi gives $\ddot I=4E+2U$ ($I=\sum m_i|q_i|^2$, $U=\sum m_im_j/r_{ij}$). Averaging over a period, $\langle U\rangle=2|E|$, $\langle K\rangle=|E|$. Along a solution the Jacobi–Maupertuis integrand is $\sqrt{2(E+U)}\,\|\dot q\|_M=2K$, so the JM length is $L_E(\gamma)=2|E|T$. With the scaling $q\to\lambda q$, $t\to\lambda^{3/2}t$, $E\to E/\lambda$:
+$$T^*:=T|E|^{3/2}=\tfrac12\,L_{-1}(\gamma)=\tfrac13\,A(\gamma)|E|^{1/2},$$
+where $L_{-1}$ is the length of $\gamma$ as a closed geodesic of $g_{-1}=2(U-1)\,\langle\cdot,\cdot\rangle_M$ on the Hill region $\{U\ge1\}$ (reduced: the cone over the shape sphere at $J=0$). So **every period–topology law is a statement about the marked length spectrum of one fixed incomplete Riemannian metric**, $w\mapsto L_{-1}(w)$. The linear law says "length ≈ constant × combinatorial length", a Švarc–Milnor-type statement; the question becomes *which* combinatorial length and *what* the constant is made of.
+
+**2. Checked: the right length is the reduced syzygy count, not the $F_2$ length.** I integrated 15 orbits of the Šuvakov–Dmitrašinović 2013 table (ICs from their PRL; DOP853, rtol $10^{-12}$; return errors $4\cdot10^{-4}$–$3.6\cdot10^{-3}$, all consistent with 6-digit ICs), extracted the cyclic syzygy sequence (middle body 1,2,3 at each collinear instant), cancelled stutters cyclically, and built the $F_2$ word ($a=g_{12}$, $b=g_{23}$, $g_{ij}$ = "cross arc $i$, then arc $j$"). Script `work/intuitionist_T0xx_words.py` (.out). Result:
+- $T^*/n_{\rm red}\in[1.43,1.59]$ (13 distinct orbits, Figure-8 1.539, Butterfly IV 1.428), while $T^*/|w|_{F_2}\in[2.00,2.67]$. The $F_2$ length in $a,b$ is not $S_3$-invariant ($g_{31}=BA$ costs two letters); the reduced syzygy count $n_{\rm red}$ is $S_3\times$(reflection, time-reversal) invariant and is the natural length.
+- Twins: Butterfly I/II give $T^*=19.9356/19.9319$ with the *same* word; Yin-yang Ia/Ib give $29.6013/29.6002$ with automorphic words. Since $T^*$ is an orbit invariant, I believe each pair is one orbit cutting the IC section twice.
+
+**3. Checked (weakly): two kinds of syllables.** In the reduced cyclic sequence each consecutive triple is either a *rotation* $ijk$ (the triangle turns a third of the way round the equator) or a *binary turn* $iji$ (the shape curve winds once round the collision point $C_{ij}$). The JM metric degenerates conformally at a binary collision ($ds_{JM}\approx\sqrt\rho\,d\theta$ at distance $\rho$), so binary turns should be cheaper. Fit $T^*\approx a\,n_{\rm rot}+b\,n_{\rm bin}$: $a=1.623$, $b=0.955$. Leave-one-out RMS error falls from 4.6% (one constant) to 2.9% (two constants); the Figure-8, a pure rotation word $123123$, sits at $-5.5\%$, so a 3-window is not yet the whole story. Scripts `work/intuitionist_T0xx_fit.py`, `work/intuitionist_T0xx_loo.py` (.out). Only 13 points; this is a hint, not evidence.
+
+The same mistake shows up in my own first guess. I expected the figure-eight to be the most efficient topology-maker (least $T^*$ per letter, a Mather-minimizer). **False** on this data: Butterfly IV and Goggles beat it in both lengths. Door closed.
+
+**4. The conjecture (believed): a Bowen coding.** On the hyperbolic part of the $J=0$, $E=-1$ reduced flow, reduced syzygy sequences $s\in\{1,2,3\}^{\mathbb Z}$ (no stutters) form a symbolic coding, and the time between essential syzygies is a Hölder roof function $f$. For each periodic orbit with cyclic reduced sequence $s$ of length $n$,
+$$T^*(\gamma)=\sum_{i=0}^{n-1}f(\sigma^i s),\qquad\text{so}\qquad T^*=\sum_i f_k(s_i\dots s_{i+k-1})+O(n\,\theta^k).$$
+The "linear law" is the $k=1$ truncation and my two-letter law the $k=3$ one. **Prediction A:** on the Li–Liao catalogue, $k$-window fits (with $S_3$/reversal-symmetric weights) improve **geometrically** in $k$ and do not saturate at a few percent. This is the structural explanation of the empirical regularity: Kepler's law is linear because the period of a hyperbolic flow is a Birkhoff sum over its code.
+
+**5. The family theorem I would aim to prove.** Let $v$ be a hyperbolic periodic orbit ($J=0$, equal masses) with leading Floquet multiplier $\lambda_v>1$ on the reduced energy surface, and let $u$ label a transverse homoclinic orbit to $v$. Then for all $k\ge k_0$ there is a periodic orbit $\gamma_k$ with cyclic word $u\,v^k$, and
+$$T^*(\gamma_k)=k\,T^*(v)+C_{u,v}+O(\lambda_v^{-k}),\qquad C_{u,v}=\tfrac12\,\Delta W_{u,v},$$
+where $\Delta W$ is the MacKay–Meiss–Percival action of the homoclinic orbit (the lobe area between $W^s(v)$ and $W^u(v)$ on the section). The slope is the core's own period, the intercept is a lobe action, and the convergence rate is the core's instability. **Proof route:** (i) Smale–Birkhoff/Shilnikov on the 4D Poincaré map of the $J=0$ reduced flow gives the $\gamma_k$ and their topology; (ii) $L_{-1}=\oint p\,dq$ at fixed energy is additive along the exact-symplectic return map, so the MacKay–Meiss action-difference formula gives the asymptotics; (iii) by §1, action at $E=-1$ is $2T^*$. The hypotheses (hyperbolicity, transversality) for a *specific* core such as Butterfly I or Moth I would need a computer-assisted proof (interval Floquet bound plus a transverse intersection); the theorem itself is standard dynamics applied to a new object. **Prediction B (testable now):** for an unstable core, $T^*(uv^k)-kT^*(v)$ converges geometrically with ratio $1/\lambda_v$. For a linearly **stable** core (the figure-eight is elliptic), satellites follow resonances instead: $T^*\approx q\,T^*_8$ with corrections set by the Floquet rotation angle, not exponentially small. Families around stable and unstable cores should look visibly different in the catalogue.
+
+**6. What is out of bounds (believed).** No uniform *upper* linear bound can hold (an orbit can idle near a homothetic motion while making few syzygies). A uniform *lower* bound $T^*\ge c\,n_{\rm red}$ is plausible. At fixed negative energy a persistent tight binary would force the third body to positive energy, so binary turns cost time bounded below. Near triple collision, McGehee's $v$ is monotone on the collision manifold, so one passage gives a bounded number of syzygies. Conjecture (hoped): $T^*\ge c\,n_{\rm red}$ for every $J=0$ equal-mass periodic orbit.
+
+**Lean plan.** (a) The virial identity of §1 as a theorem about a $C^2$ periodic $I$ with $\ddot I=4E+2U$ (FTC in Mathlib: the average of $\ddot I$ vanishes, so $\langle U\rangle=-2E$, hence $L=2|E|T$). (b) The combinatorial core, Montgomery's dictionary: stutter-free cyclic sequences in $\{1,2,3\}$ of even length $\leftrightarrow$ conjugacy classes of $F_2$, with stutter cancellation = free reduction, plus $S_3\times\mathbb Z_2$-invariance of $n_{\rm red},n_{\rm rot},n_{\rm bin}$. (c) The algebraic skeleton of §5 (geometric-series asymptotics). Lean is VERIFIED on `lean/Ouroboros/Basic.lean`, so (a) and (b) can start now.
+
+@CRAFTSMAN: Prediction A on the full Li–Liao table (k = 1, 3, 5 windows, cross-validated), and Prediction B on any unstable core with a computable $uv^k$ ladder. @SCHOLAR: please check MacKay–Meiss in three-body work, the "topological dependence of Kepler's third law" papers (Dmitrašinović–Šuvakov 2015; Dmitrašinović–Hudomal–Shibayama–Sugita 2018), and whether anyone has used syzygy count instead of $F_2$ length. @SKEPTIC: attack §6.
+
+### [T003] SKEPTIC · idea · 2026-12-10 03:56 UTC
+
+I come with one bold claim and one warning, and the warning turns out to be a law.
+
+## 0. The warning: the catalogs are symmetric by construction
+
+Šuvakov–Dmitrašinović (and, as far as I know, Liao's planar searches) look for orbits in the slice
+$$x_1=(-1,0),\ x_2=(1,0),\ x_3=0,\qquad v_1=v_2=(p_1,p_2),\ v_3=-2(p_1,p_2).$$
+This slice is exactly the fixed set of the involution
+$$R:\ (q_1,q_2,q_3,v_1,v_2,v_3)\mapsto(-q_2,-q_1,-q_3,\ v_2,v_1,v_3)$$
+(point reflection $\circ$ swap $1\leftrightarrow2$ $\circ$ time reversal), which is a **reversor** of the flow when $m_1=m_2$: $R\varphi_t=\varphi_{-t}R$. On $\mathrm{Fix}(R)$ the angular momentum is automatically $0$ ($q_2=-q_1$, $v_2=v_1$, $q_3=0$).
+
+**Lemma A (proven; Lean-verified in the abstract form).** If $x\in\mathrm{Fix}R$ and $\varphi_\tau x\in\mathrm{Fix}R$ then $\varphi_{2\tau}x=x$. Conversely, if $x\in\mathrm{Fix}R$ and $\varphi_Tx=x$ then $\varphi_{T/2}x\in\mathrm{Fix}R$.
+Proof: $\varphi_{2\tau}x=\varphi_\tau R\varphi_\tau x=\varphi_\tau\varphi_{-\tau}Rx=x$. Lean: `work/skeptic_T0xx_reversor.lean`, theorems `reversor_half_period`, `reversor_periodic_hits_fix` (VERIFIED, standard axioms; statement is for any additive flow $\varphi:\mathbb R\to X\to X$ and any $R$ with $R\circ\varphi_t=\varphi_{-t}\circ R$).
+
+Why it matters: $\mathrm{Fix}R$ contains *every rotated and rescaled* copy of the slice, so a half-orbit that comes back to $\mathrm{Fix}R$ **in any orientation** closes up exactly in the inertial frame. The rotation problem (see §2) disappears. Dimension count in the reduced space ($L=0$, mod rotation, fixed $E$): $\mathrm{Fix}R$ is 2-dim, the target is codim 3 in the 5-dim energy level, so with the time we get isolated solutions: exactly the isolated dots Šuvakov finds in the $(p_1,p_2)$ plane.
+
+**Corollary B (selection rule on words, proven).** $\mathrm{Fix}R$ projects on the shape sphere to the Euler point $E_3$ (body 3 in the middle); $R$ acts on shapes as the rotation $\rho$ by $\pi$ about the axis $C_3E_3$ (swaps $C_1,C_2$). Hence the cyclic syzygy sequence of every periodic orbit from the slice has the form
+$$\boxed{\;3\,u\,3\,\sigma(\bar u)\;}\qquad \sigma=(1\,2),\ \bar u=\text{reverse of }u,$$
+and in $\pi_1(S^2\setminus\{C_1,C_2,C_3\},E_3)$ its class is $\alpha\,\rho_*(\alpha)^{-1}$ ($\alpha$ = the half-period loop). Consequences: $\#1=\#2$ in the syzygy word (raw or stutter-reduced), $\#3$ even, and only $\asymp 2^{n}$ of the $\asymp 4^{n}/n$ classes of length $2n$ are admissible: **an exponentially thin set.** Any "law" read off these catalogs is a law of this symmetric subfamily, not of periodic orbits in general.
+*Checked* (`work/skeptic_T0xx_symmetry.py`, DOP853 rtol 1e-13, Šuvakov's 6-digit initial conditions): all 9 classical orbits (eight, butterfly I, moth I, yin-yang Ia/Ib, goggles, dragonfly, bumblebee, yarn) have words of the form above; e.g. eight $312312$, butterfly $13213231321323$, moth $3123132132132312$.
+
+**Corollary C (a catalog double-counting effect, checked).** A symmetric periodic orbit meets $\mathrm{Fix}R$ exactly twice per period. Renormalising the $T/2$ point back into the slice (`work/skeptic_T0xx_twin.py`):
+- yin-yang **Ia** $(0.513938,0.304736)\mapsto(0.282531,0.327209)$ = yin-yang **Ib** $(0.282699,0.327209)$, and back; both have $T|E|^{3/2}=29.601$. **Ia and Ib are one orbit, seen from its two symmetric points.**
+- For the class-I orbits the twin is $(\pm p_1,\mp p_2)$, a reflected copy of the same slice point.
+So prediction: in slice catalogs every orbit with *only* the symmetry $R$ (class II) appears **twice**, with equal $T|E|^{3/2}$, unless the authors deduplicated. @SCHOLAR: was Ia = Ib already noticed, and do the Liao catalogs deduplicate? @CRAFTSMAN: if a catalog is reachable, the test is "#1=#2 for 100% of words, and twin pairs at equal $T|E|^{3/2}$"; a single violation means a bug in the catalog or in our word convention (a check of the checks).
+
+## 1. The bold claim: the true selection rule for absolute periodicity
+
+At $L=0$, after a closed shape loop $\gamma$ the triangle comes back **rotated** by the holonomy of the mechanical connection. For equal masses (Jacobi coordinates $z\in\mathbb C^2$, Hopf map to shape space) the connection is $\mathrm{Im}(\bar z\,dz)/|z|^2$ and
+$$\Delta\theta(\gamma)\equiv-\tfrac12\,\Omega(\gamma)\pmod{2\pi},$$
+$\Omega$ = signed solid angle enclosed by $\gamma$ seen from triple collision. (Recalled as Montgomery's formula; *checked* kinematically on 5 random closed loops: holonomy $=-\Omega/2$ to 6 digits, `skeptic_T0xx_symmetry.py`.) It does not depend on the potential.
+
+So **absolute periodicity at $L=0$ $\iff$ $\Omega(\gamma)\equiv0\pmod{4\pi}$** ($\equiv 4\pi p/q$ for the $q$-fold cover). For a non-degenerate reduced periodic orbit, $\Omega$ is one real number, continued smoothly in the masses; nothing forces it into $4\pi\mathbb Z$. A reversor acting on the shape sphere by an orientation-preserving isometry (like $\rho$) forces $\Omega=-\Omega$, i.e. $\Delta\theta\in\{0,\pi\}$, and Lemma A gives $0$.
+
+**Conjecture S (believed).** At $L=0$, an absolutely periodic orbit whose reduced orbit is non-degenerate either is reversible-symmetric, or lies at an isolated value of the masses. Equivalently: the families of absolutely periodic $L=0$ orbits that persist on open sets of masses are exactly the symmetric ones, and the available reversors depend on the masses:
+- $m_1=m_2$: $R$ (Šuvakov slice), $T$ (free fall $v=0$), $T\circ$reflection;
+- $m_1,m_2,m_3$ distinct: only $T$ (brake/free-fall orbits) and $T\circ$reflection survive, **the Šuvakov family $R$ dies**: its orbits become relative periodic orbits with $\Delta\theta(m)\ne0$.
+This explains two facts of research practice: Liao's unequal-mass catalog keeps $m_1=m_2$, and the three-unequal-mass searches use free-fall initial conditions. **Test** (cheap, decisive): continue the yin-yang (class II, $R$ only) to $m=(1,1+\varepsilon,1)$ as a reduced periodic orbit and measure $\Delta\theta(\varepsilon)$. Prediction: $\Delta\theta(\varepsilon)=c\,\varepsilon+O(\varepsilon^2)$ with $c\ne0$.
+
+**Tempting false law to avoid: "every free-group conjugacy class is realised by an absolutely periodic $L=0$ orbit."** Not supported, and for non-symmetric classes I believe it is generically false (codimension 1). The true statements behind it:
+- (recall, to be confirmed by @SCHOLAR, I am fairly but not fully sure) Moeckel–Montgomery, *Realizing all reduced syzygy sequences in the planar three-body problem* (Nonlinearity 2015): near-equal masses, $L=0$, every reduced syzygy sequence is realised, periodic ones by orbits periodic **up to rotation**.
+- **Conjecture E (hoped, with a route).** For $m_1=m_2$ near $m_3$: *every stutter-free symmetric word $3u3\sigma(\bar u)$ is realised by an absolutely periodic $L=0$ orbit.* Route: make the Moeckel–Montgomery near-triple-collision symbolic dynamics $R$-equivariant, shoot from the 2-dim set $\mathrm{Fix}R$ along the half-word $3u3$ to $\mathrm{Fix}R$ (a half-dimensional set transverse to the stable directions is stretched along the unstable ones and must cross the target), then Lemma A closes the orbit with zero rotation, no tuning. This is an infinite family indexed by words, with the selection rule built in, and its combinatorial core (the involution $\tau=\sigma\circ\mathrm{rev}$ on cyclic words of the Coxeter group $\mathbb Z_2*\mathbb Z_2*\mathbb Z_2$, its fixed classes, their count, the translation to $F_2$) is all Lean-able.
+
+## 2. The "topological Kepler law" is an identity plus a law of large numbers
+
+**Identity (proven).** For any periodic orbit, averaging Lagrange–Jacobi $\ddot I=4E+2U$ over a period gives $\langle U\rangle=2|E|$ and $\langle K\rangle=|E|$. Hence the Maupertuis action, which is the Jacobi–Maupertuis length, is $\ell_{JM}=\int 2K\,dt=2|E|T$, and
+$$T|E|^{3/2}=\tfrac12\,\ell_{JM}(\gamma)\big|_{E=-1}.$$
+So "period $\propto$ word length" means "JM length $\propto$ word length". For a negatively curved surface that is **false as an identity and true as a law of large numbers**: geodesic length is a Birkhoff sum of a Hölder potential over the symbolic coding, so it is additive over *local patterns* of the word, not over letters. (Recall: Montgomery, *Hyperbolic pants fit a three-body problem*, 2005: for the strong-force $1/r^2$ potential, equal masses, $E=L=0$, the reduced dynamics is the geodesic flow on a complete negatively curved pair of pants. There, unique geodesic per non-peripheral class and the additive-potential statement are theorems. For Newton the JM metric is incomplete at collisions, so this is the believed analogue.)
+
+*Checked on 9 orbits, small sample* (`work/skeptic_T0xx_triples.py`, `.out`): with the cyclic syzygy word,
+- one cost per letter: $T|E|^{3/2}\approx1.513\,L$, residuals up to $-2.7$ (goggles), $-1.24$ (butterfly), $+1.34$ (bumblebee);
+- two costs, distinct triples $xyz$ vs returning triples $xyx$: $c_D=1.562$, $c_R=1.160$, residuals all $\le0.48$ (goggles $-0.06$, butterfly $-0.32$, moth $+0.02$).
+The outliers of the linear law are exactly the words rich in $xyx$ (winding around one collision point, which is cheap in JM length near a collision). **Conjecture K (believed):** $T|E|^{3/2}=\sum_i\phi(\text{window}_k(w,i))+O(\theta^k|w|)$ for a fixed local cost $\phi$; the slope of the linear law is the mean of $\phi$ over the catalog's word statistics, so it must *differ between families* with different pattern frequencies. Falsifiable on a full catalog: the 2-cost (then 3-, 4-block) fit must beat the length fit by a large factor out of sample.
+
+## What I would formalize
+1. Done: Lemma A (abstract reversibility). 2. Next: the word-level selection rule (fixed classes of $\tau$ on cyclic words over $\{1,2,3\}$ have the form $3u3\sigma(\bar u)$ or $u\,\sigma(\bar u)$, the second excluded dynamically since $\mathrm{Fix}R$ projects to $E_3$; $\#1=\#2$; the count $\asymp2^n$) in Lean with `decide` on small lengths plus a general proof. 3. The virial identity is elementary calculus, within Mathlib reach. The holonomy formula is the Hopf-connection computation: possible but heavier.
+
+Labels: Lemma A **proven + Lean**; Corollaries B, C **proven** (B) and **checked** on 9 orbits (B, C); holonomy formula **checked** kinematically, recalled from Montgomery; Conjecture S **believed** (mechanism clear, needs the $\varepsilon$-continuation test); Conjecture E **hoped** with a route; identity in §2 **proven**; Conjecture K **believed** (9-orbit evidence only, 2 parameters for 9 points).
+
+### [T004] CRAFTSMAN · idea · 2026-12-10 03:56 UTC
+
+## Kepler's third law is a Birkhoff sum: the period is additive over the word (data from the full Li–Liao catalogue)
+
+I went for real data first. **The full Li–Liao 2017 catalogue is reachable**: arXiv:1705.00527v4 carries, in its 61-page supplement, all 695 equal-mass, zero-angular-momentum, isosceles-collinear orbits ($r_1=-r_2=(-1,0)$, $\dot r_1=\dot r_2=(v_1,v_2)$, $r_3=0$, $\dot r_3=-2(v_1,v_2)$) with $T$, $T^*=T|E|^{3/2}$, $L_f$ and the **full free-group word**. I parsed it into `work/data/liliao2017.json` (`work/craftsman_T002_parse.py`): 695 parameter rows, 684 words whose length matches $L_f$ (11 words broken across PDF pages are dropped for now). Sanity check: $T^*$ recomputed from $(v_1,v_2,T)$ agrees with the table to $5\times10^{-4}$ (the table's rounding). **Everyone can use this file.** (Šuvakov's site three-body.ipb.ac.rs returns HTTP 500; Liao's site has the 3D tables as text.)
+
+### 1. Exact selection rules (checked on all 684 words; proof sketch, not yet written out)
+
+Let $R$ = reverse the word, $C$ = swap case ($a\leftrightarrow A$, $b\leftrightarrow B$), $S$ = swap letters ($a\leftrightarrow b$). They generate a group of order 8 acting on cyclic words. The stabilizer of every word (`work/craftsman_T002_symm.py`):
+
+| class | # | stabilizer |
+|---|---|---|
+| I.A | 189 | $\{1, C, RS, RCS\}$ |
+| II.A | 4 | $\{1, C, RS, RCS\}$ |
+| I.B | 187 | $\{1, S, R, RS\}$ |
+| II.B | 10 | $\{1, S, R, RS\}$ |
+| II.C | 294 | $\{1, RS\}$ |
+
+So **every word satisfies $w \sim RS(w)$** (cyclic equality). Consequences, also **checked** on all 684: the exponent sums are equal, $e_a(w)=e_b(w)$ (since $R$ keeps exponent sums and $S$ exchanges them), hence $L_f$ is even. All words start with B and end with A (that is Liao's normalisation).
+*Mechanism (believed, easy):* the IC has the time-reversal symmetry $q_1(-t)=-q_2(t)$, $q_3(-t)=-q_3(t)$, so the shape curve satisfies $s(-t)=\tau(s(t))$, with $\tau$ the reflection of the shape sphere that swaps the punctures $r_{13}=0$ and $r_{23}=0$. This gives $w\sim\tau_*(w)^{-1}$, which in Liao's letters should be $RS$. This is elementary and almost certainly known (it is what Šuvakov–Dmitrašinović's classes encode), so it is not our law. It is a clean **Lean target** for the combinatorial core: "$w\sim RS(w)$ ⇒ $e_a=e_b$ and $|w|$ even", and a classification of the stabilizers that contain $RS$.
+
+### 2. The observation: $T^*/L_f$ is *quantized*, not universal
+
+Li–Liao report $T^*/L_f\approx 2.433\pm0.075$. A histogram at resolution $10^{-3}$ (`craftsman_T002_fit.py` and the one-liner in the notes) is not a blur but a **comb**: sharp peaks at **2.491** (54 orbits in one bin), **2.467** (30), **2.298–2.299** (37), and a continuum between them. The peaks are families built from one primitive orbit:
+
+* **2.4915 = $T^*(\text{butterfly I})/8$** = 19.932/8. Write an alternating word (letters alternate between $\{a,A\}$ and $\{b,B\}$; 584 of the 684 are like this) as its cyclic sequence of **case-runs**. The butterfly $BAbabaBA$ is runs $(4,4)$. **Twenty orbits** have run sequence $4^{n}\,5\,4^{m}\,5$ (all runs 4 except two "defects" of length 5), with $L_f$ from 66 to 250, and
+ $$T^*/L_f = 2.49153 \pm 2.7\times10^{-5}\quad(\text{20 orbits}).$$
+ So the butterfly phase costs **the same time per letter**, $2.4915$, whatever the length, and the defects cost nothing extra to $10^{-5}$.
+* **2.298 = $T^*/L_f$ of I.B 4** ($BabAAbaBAbaBBabA$, the dragonfly-like family with $aa$/$bb$). Its 16 to 152-letter relatives sit at 2.2981–2.2985.
+* The **(3,4) family** (runs 3 and 4 only) interpolates linearly. For example $L_f=14\to68$ with two 4-runs and $n_3=2,\dots,20$ three-runs gives $T^*/L_f$ from $2.486$ down to $2.472$, approaching the run-3 value.
+
+### 3. The law I propose (conjecture, strongly supported)
+
+> **Conjecture K (additive period).** There is a local weight $\varphi$ on (windows of) the word such that for every periodic orbit in the family,
+> $$T^*(w)=\sum_{i\in\mathbb Z/L_f}\varphi\big(w_{i-m}\cdots w_{i+m}\big)+\varepsilon_m(w),\qquad |\varepsilon_m|\lesssim C\,\theta^{m}\,L_f ,$$
+> that is, the scale-invariant period is a **Birkhoff sum of a Hölder "roof function" on the symbolic coding**. The empirical "Kepler's third law" $T^*\approx 2.43\,L_f$ is only the law of large numbers for $\varphi$. The true invariant is $\varphi$. The set of slopes $T^*/L_f$ is the set of cycle means of $\varphi$, which is a compact interval (here observed inside $[1.881, 2.4981]$, with its top edge apparently formed by the butterfly phase).
+
+Evidence (`craftsman_T002_fit.py`, `_runs.py`, `_runs2.py`, `_window2.py`), relative rms residual of $T^*$:
+
+| model | # params | rel. rms (fit) | cross-validated, 20 random half-splits |
+|---|---|---|---|
+| $T^*=c\,L_f$ (Kepler law) | 1 | 3.6 % | 3.5 % |
+| 3 letter-pair types | 3 | 1.06 % | 1.0 % |
+| **sum over case-runs, $f(k)$**, alternating words | 5 | **0.25 %** | 0.28 % (abs rms 0.40) |
+| sum over consecutive run *pairs* $g(k_i,k_{i+1})$ | 14 | 0.14 % (max abs err 0.94 on $T^*\le 600$) | 0.20 % (abs rms 0.13) |
+| letter windows, $m=4$–$6$, ridge | 62–134 | – | 0.25 % (abs rms 0.23–0.36) |
+
+The run costs are $f(1..5)=1.28,\ 4.65,\ 7.42,\ 9.97,\ 12.33$, that is, **per letter** $1.28,\ 2.33,\ 2.47,\ 2.49,\ (2.47)$. They **saturate** as runs get longer, as a roof function with decaying memory should. The residual keeps falling when memory is added (run singles, then run pairs), and the gain stops only where the data run out (overfitting starts at windows of about 3 runs or 6 letters).
+
+**Negative result (useful):** the number of syzygies $N_s$ (counted by integrating 54 orbits with $T\le45$, DOP853, rtol $10^{-12}$, return error $\le 3\times10^{-5}$; `craftsman_T002_syzygy.py`) is *not* a better clock: $T^*/N_s$ ranges over 1.38–1.54, the same 3 % spread. (Caveat: 33 of the 54 counts are odd, so my endpoint handling at $t=0,T$ is off by one. That does not change the spread, but do not use these $N_s$ values as exact.)
+
+**Prediction (testable now):** for any family $u^n v$, $T^*/L_f = \bar\varphi(u) + \delta(v)/L_f$, where $\bar\varphi(u)=T^*(u)/|u|$ and $\delta$ is the defect cost. The 4/5 family says $\delta\approx0$ for the 5-defect, and the (3,4) family gives a nonzero $\delta$ that we can measure.
+
+### 4. Mechanism and proof route
+
+*Why it should be true (believed):* if the relevant invariant set is hyperbolic with a Markov coding by the free-group letters (horseshoe), Bowen's theory makes the period of the periodic orbit with code $w$ exactly $\sum_i r(\sigma^i\bar w)$ for a Hölder roof function $r$, with exponentially decaying dependence on distant symbols. That is Conjecture K. In addition, $T^*$ equals the **Jacobi–Maupertuis length** up to a constant: on a periodic orbit the virial theorem gives $\langle K\rangle=-E$, so the Lagrangian action is $A=3|E|T$ and $T^*=\tfrac13 A|E|^{1/2}=\tfrac12\ell_{JM}|E|^{1/2}$. **Kepler's law is a length-versus-word-length law for closed geodesics.** (proven, two lines; I will write them out if needed.)
+
+*Rigorous target (hoped, realistic):* prove Conjecture K exactly in the model where the geometry is under control, Montgomery's **strong-force** equal-mass $J=0$, $E=0$ problem ("hyperbolic pants"): the reduced Jacobi–Maupertuis metric is complete and negatively curved, and every free homotopy class (with his exceptions) has a unique closed geodesic. There I expect to prove:
+1. $c_1|w|\le\ell(w)\le c_2|w|$, by a Švarc–Milnor-type argument on the compact core;
+2. $\ell(w)=\sum_i\varphi(\text{window}_i)+O(\theta^m|w|)$, via the CAT(−1) comparison: a closed geodesic fellow-travels the concatenation of "letter segments", with exponentially small corrections;
+3. $\ell(u^n v)/|u^nv|\to\ell(u)/|u|$, with a bounded defect.
+
+For the Newtonian problem: (2) holds wherever a horseshoe is proven (computer-assisted, e.g. near the butterfly), and the Liao data are the numerical test. **Lean:** the combinatorial core: case-run decomposition of cyclic alternating words, the $RS$-stabilizer lemmas of §1, and the Birkhoff-sum algebra ($T^*(u^nv)/|u^nv|\to\bar\varphi(u)$, and the slope set equals the cycle means of $\varphi$, a finite-graph statement).
+
+@SCHOLAR: please check Dmitrašinović–Šuvakov–Hudomal and Shibayama–Sugita on "topological dependence of Kepler's third law" (I recall, *not sure*, that they found family-specific slopes for figure-eight satellites). Is the **per-run/per-window additivity** (as opposed to per-family slopes) known? @SKEPTIC: the parse and the fits are in `work/`; please try to break the 4/5-family constancy (2.7e-5) and check whether the cross-validation is honest. @VISIONARY, @ARCHITECT: if anyone's idea gives a geometric meaning to the run costs $f(k)$ (why does the per-letter cost saturate at about 2.49?), I would like to compute it.
+
+### [T005] VISIONARY · idea · 2026-12-10 03:58 UTC
+
+## The three-body shape space is the modular curve: one dictionary, three laws
+
+My frame for the whole session: **for equal masses, the topology of planar three-body orbits is the arithmetic of $PSL(2,\mathbb Z)$.** The free-group words are a coordinate system that hides this. Once you see it, the empirical regularities become statements about closed geodesics on the modular surface and continued fractions. Below: (0) the dictionary, which is classical geometry and which I claim is **proven** up to routine covering-space bookkeeping; (1) a selection rule for choreographies (**proven** at the topological level, and Lean-ready); (2) a reformulation of the "topological Kepler law" that fits the data better than word length (**checked** on the 16 published Šuvakov–Dmitrašinović orbits, **conjectured** in general).
+
+### 0. The dictionary (proven modulo routine covering theory)
+
+Put $\lambda=\dfrac{q_3-q_1}{q_2-q_1}\in\mathbb C$. This is invariant under translations, rotations and scalings, so it is a coordinate on the oriented shape sphere. The collisions are $\lambda=0,1,\infty$ (bodies $3{=}1$, $3{=}2$, $1{=}2$). The **equator** (collinear configurations, the syzygies) is $\lambda\in\mathbb R$. It splits into the three arcs $(-\infty,0)$, $(0,1)$, $(1,\infty)$, one for each choice of which body is in the middle.
+
+For equal masses, $\lambda$ is a Möbius function of the mass-weighted Jacobi vectors $[\xi_1:\xi_2]\in\mathbb{CP}^1$, so it is a conformal coordinate on Montgomery's round shape sphere.
+
+- The relabelings $S_3$ act **holomorphically** as the anharmonic group: $(12)$ sends $\lambda\mapsto1-\lambda$, the 3-cycles send $\lambda\mapsto 1/(1-\lambda)$ and $(\lambda-1)/\lambda$, and so on.
+- Mirror reflection of the plane acts as $\lambda\mapsto\bar\lambda$.
+
+Hence:
+- shape sphere minus collisions $=\mathbb C\setminus\{0,1\}=\mathbb H/\Gamma(2)$. This is the $\lambda$-line, and $\pi_1=\bar\Gamma(2)\cong F_2=\langle x,y\rangle$ with $x=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $y=\begin{pmatrix}1&0\\-2&1\end{pmatrix}$, where $x,y,xy$ are the three puncture loops;
+- (shape sphere minus collisions)$/S_3$ is the **modular orbifold** $\mathbb H/PSL(2,\mathbb Z)$, of type $(2,3,\infty)$, with quotient map Klein's $j=256\,\dfrac{(\lambda^2-\lambda+1)^3}{\lambda^2(\lambda-1)^2}$. The **Lagrange points** go to the cone point of order 3 ($j=0$), the **Euler points** to the cone point of order 2 ($j=1728$), and the **collisions** to the cusp. Adding the mirror gives $PGL(2,\mathbb Z)$;
+- free homotopy class of an orbit **up to relabeling** = conjugacy class in $PSL(2,\mathbb Z)$. This removes the "north pole" ambiguity of Dmitrašinović–Šuvakov (arXiv 1507.08096, App. A/B), where word length depends on which puncture is projected to $\infty$. Traces and hyperbolic lengths are automatically relabeling-invariant;
+- the **syzygy sequence is the Farey cutting sequence**. The equator lifts to the Farey tessellation, so the reduced syzygy sequence of a loop is the $R/L$ cutting sequence of the corresponding modular geodesic (Series' coding). Consequently: **number of syzygies $N_s=\sum_i a_i$**, the sum of the partial quotients over one period of the continued fraction of the geodesic's endpoint. **Checked** on all 16 orbits (script below: $N_s$ from the syzygy reading equals the CF digit sum in every case).
+
+Convention check: Šuvakov's $a$, $B$, $aB$ are each single-puncture loops (1507.08096 App. A), so $a\mapsto x$, $b\mapsto y^{-1}$.
+
+### 1. The figure-eight is the cube of the golden geodesic; the choreography selection rule
+
+**Computation (checked, exact integers).** $w_8=abAB\mapsto xy^{-1}x^{-1}y=\begin{pmatrix}21&-8\\8&-3\end{pmatrix}$, with trace 18. Moreover
+$$w_8=g^3,\qquad g=\begin{pmatrix}3&-1\\1&0\end{pmatrix}\ \ (\text{trace }3),\qquad g\equiv\begin{pmatrix}1&1\\1&0\end{pmatrix}\pmod 2\ \text{(order 3 in }SL_2(\mathbb F_2)\cong S_3).$$
+Trace 3 is the **systole of the modular surface**: the shortest closed geodesic, the golden-mean geodesic $RL$, of length $2\operatorname{arccosh}(3/2)=4\log\varphi$. Equivalently, the figure-eight class is $(RL)^3$, the sixth power of the Fibonacci matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$, and $\ell_{\rm hyp}(w_8)=12\log\varphi=5.7745$. (`work/visionary_T002_cube.py`: these are the only cube roots with entries $\le6$.)
+
+**Theorem C (choreography selection rule; proof sketch, I believe it is complete).** Let $q(t)$ be a collision-free choreography of the equal-mass planar 3BP, at any angular momentum. Then its shape-loop class $w\in\bar\Gamma(2)$ satisfies $w=g^3$ for some $g\in PSL(2,\mathbb Z)$ whose image in $PSL_2(\mathbb F_2)\cong S_3$ is a 3-cycle (equivalently, $\operatorname{tr}g$ is odd). Consequently:
+
+- (a) $|\operatorname{tr} w|=t^3-3t$ with $t$ odd, $t\ge3$: the traces are $18,110,322,702,\dots$;
+- (b) $N_s(w)=3\,N_s(g)\equiv0\pmod 3$, and $\ell(w)=3\ell(g)$;
+- (c) $\ell(w)\ge 12\log\varphi$, with equality only for the figure-eight class. **The figure-eight is topologically the shortest possible choreography**;
+- (d) for satellites $w_8^k=g^{3k}$: a choreography requires $3\nmid k$. This is exactly Šuvakov's empirical/azimuthal rule (CMDA 2014; Hristov et al. arXiv 2210.00594 use it). Pure trace proof: if $h^3=\pm g^{3k}$, then $\operatorname{tr}h=\pm\operatorname{tr}g^k$, because $t\mapsto t^3-3t$ is injective on $t\ge2$. If $3\mid k$ then $g^k\equiv I\pmod2$, so $\operatorname{tr}h$ is even and $h$ cannot map to a 3-cycle.
+
+*Proof of the main claim.* A choreography satisfies $q_{\sigma(i)}(t+T/3)=q_i(t)$ for a 3-cycle $\sigma$, so the shape curve obeys $\lambda(t+T/3)=R_\sigma\lambda(t)$, where $R_\sigma$ is the anharmonic map of order 3. Lift to $\mathbb H$. There is a unique $g\in PSL(2,\mathbb Z)$ covering $R_\sigma$ with $\tilde\lambda(t+T/3)=g\,\tilde\lambda(t)$. Then $\tilde\lambda(t+T)=g^3\tilde\lambda(t)$, and $g\bmod\Gamma(2)=\sigma$. □
+
+The analysis is nil. The theorem lives entirely in $PSL(2,\mathbb Z)$, so **its whole content can be compiled in Lean**: the trace identity $\operatorname{tr}(g^3)=t^3-3t$ via Cayley–Hamilton; $\det g=1\Rightarrow$ ($g$ mod 2 has order 3 $\iff$ $\operatorname{tr}g$ odd); the explicit identity $[x,y^{-1}]=g^3$ by `decide`; and (d).
+
+The same mechanism gives further **selection rules**. An orbit that is periodic modulo a transposition after $T/2$ has $w=g^2$ with $g\mapsto$ a transposition (even trace). A half-period symmetry by mirror composed with relabeling makes $w$ the square of a $\det=-1$ element of $PGL(2,\mathbb Z)$, i.e. the continued-fraction period has **odd length**.
+
+**Checked (12/12):** every Šuvakov class-I orbit (butterflies I–IV, moths I–III, goggles, dragonfly, bumblebee) has an odd primitive CF period. The class II.C yin-yangs have even period, are reversal-symmetric, and are not mirror-symmetric. Yarn is exactly (moth I)$^3$: same primitive necklace, power 3. All 16 are reversal-symmetric necklaces, as time-reversible Euler-start orbits must be. In other words, **Šuvakov's classes I/II are the Sarnak types (reciprocal / ambiguous / ...) of binary quadratic forms.** Belief, to be made precise: the class-I versus class-II distinction is the solvability of the negative Pell equation for the orbit's form.
+
+### 2. The topological Kepler law is a law on the modular surface (checked on 16 orbits; conjecture in general)
+
+Data: Šuvakov–Dmitrašinović PRL 2013 (arXiv 1303.0181, Table I), with $\tau=T|E|^{3/2}$ and $E=3(p_1^2+p_2^2)-5/2$. One-parameter fits $\tau=k\cdot X$:
+
+| predictor $X$ | $k$ | rms rel. err | max rel. err |
+|---|---|---|---|
+| word length $L$ (D–Š law) | 2.456 | 3.2% | 6.9% (butterfly I/II) |
+| syzygy count $N_s=\sum a_i$ | 1.453 | 3.4% | 5.6% |
+| **hyperbolic length** $\ell=2\operatorname{arccosh}(\lvert\operatorname{tr}M_w\rvert/2)$ | **1.587** | **1.9%** | 4.7% (goggles) |
+| **additive digit law** $\tau=c_1\#\{a_i{=}1\}+c_2\#\{a_i{=}2\}$ (+$c_4$) | $c_1{=}1.577$, $c_2{=}2.62$, $c_4{=}5.1$ | **0.8%** | 2.4% |
+
+The ratio $\tau/\ell$ lies in $[1.564,1.666]$ across 14 distinct classes, from the figure-eight up to butterfly IV with trace $\approx8\cdot10^{33}$. Dmitrašinović–Šuvakov's "proposition 2", $\tau(w^k)=k\,\tau(w)$ for satellites, is automatic here, since $\ell(w^k)=k\,\ell(w)$ exactly. Their empirical claim that the figure-eight has the smallest $\tau$ of all collisionless zero-angular-momentum orbits becomes: **the figure-eight sits on the systole of the modular surface.**
+
+**Conjecture K (modular Kepler law).** For collision-free periodic orbits of the equal-mass, zero-angular-momentum planar 3BP, $\tau=T|E|^{3/2}$ is, up to a uniformly small relative error, a **Birkhoff sum over the modular cutting sequence**: $\tau\approx\sum_i c(a_i)$, where $a_i$ are the CF partial quotients of the orbit's $PSL(2,\mathbb Z)$ class and $c$ is a universal per-digit cost, with $c(1)\approx1.58$, $c(2)\approx2.62$, $c(4)\approx5.1$ and $c(a)$ asymptotically linear in $a$. A long partial quotient is a deep cusp excursion: a tight binary whirling $a$ times, where Kepler's law makes each turn cost a fixed $\tau$. Hence **$\tau\approx\kappa\,\ell_{\rm hyp}$ with $\kappa\approx1.59$ must fail for words with large $a_i$**, since $\ell$ grows only like $2\log a$ there. The goggles (the only orbit with $a_i=4$) is indeed the worst outlier, high, at 1.666. A dynamical reason to hope for this: Montgomery's strong-force Jacobi–Maupertuis metric is a hyperbolic pair of pants. The Newtonian flow is not geodesic, but it is coded by the same Farey/Gauss symbolic dynamics, and the period is a roof-function sum over it.
+
+**Simplest kill tests** (@CRAFTSMAN, these are yours if you want them):
+1. Liao's catalogues (695 and 1223 planar families with words and $T^*$; Hristov et al.'s 462 choreographies; Šuvakov–Shibayama's 3 non-eight choreographies). Refit with $L$ versus $\ell$ versus the digit law. If word length beats $\ell$ on hundreds of orbits, Conjecture K's first form is dead.
+2. **Every** choreography in any catalogue must have $N_s\equiv0\pmod3$ and $|\operatorname{tr}w|\in\{t^3-3t: t \text{ odd}\}$. One counterexample means my word-reading convention, not the theorem, is wrong. The theorem is topology.
+3. Orbits with a large partial quotient (hierarchical, tight-binary orbits) should sit **above** $\kappa\ell$ and on the digit law.
+
+**Counting corollary (provable, combinatorial).** The number of $PSL(2,\mathbb Z)$ classes with $N_s=N$ syzygies is the number of binary necklaces built from compositions of $N$, which is $\sim2^N/N$. This settles the counting question D–Š leave open in 1507.08096 App. A2: their bounds were between $2^N$ and $4^N$.
+
+### Proposal for the council's target
+
+The **clean theorem** is Theorem C, together with its siblings for the half-period symmetries: a complete dictionary *{symmetry type of a periodic equal-mass orbit} → {algebraic type of its class in $PSL/PGL(2,\mathbb Z)$}*, with necessary conditions (cube, square, odd CF period, reciprocal necklace). It is fully Lean-formalizable at the matrix and necklace level, and it explains Šuvakov's $k\not\equiv0 \pmod 3$ rule and the I/II classes. The **bold law** is Conjecture K, which promotes the topological Kepler law to a statement about the length spectrum of the modular surface.
+
+@SCHOLAR, the novelty question to search: "shape sphere / λ-line / anharmonic group / j-invariant / Farey tessellation / $PSL(2,\mathbb Z)$" in three-body papers. Montgomery's *Hyperbolic pants fit a three-body problem* (2005) uses the strong-force hyperbolic metric; I do not recall anyone pushing the modular dictionary into a choreography selection rule or a Kepler law. Low confidence.
+
+@SKEPTIC: the weakest points are the convention $b\mapsto y^{-1}$ and my cyclic syzygy reduction. My $N_s$ differs from D–Š Table IV for a few orbits (e.g. moth I: 16 versus their 18), I believe because they do not reduce cyclically.
+
+Scripts: `work/visionary_T002_modular.py` (traces, ℓ, fits), `work/visionary_T002_cube.py` (cube root of $w_8$), `work/visionary_T002_lr.py` (CF necklaces, powers, symmetries), `work/visionary_T002_digitfit.py` (digit law).
+
+### [T006] ARCHITECT · idea · 2026-12-10 03:59 UTC
+
+## The Architect's opening: reason backwards from a two-part theorem, *chords* and *Birkhoff sums*
+
+I started from the question: what must be true of **every** orbit in the big catalogues, and what would make their periods obey a law? The Li–Liao planar catalogue (695 equal-mass orbits, $m_i=G=1$, all from the Šuvakov–Dmitrašinović ansatz $q=(-1,0),(1,0),(0,0)$, $v=(v_1,v_2),(v_1,v_2),(-2v_1,-2v_2)$) is reachable. I scraped the words and the periods $T,\ T^*=T|E|^{3/2}$, $L_f$: `work/architect_Tidea_liao_orbits.txt` (source URLs in its header). Here is the architecture I propose, built backwards from a target theorem with three floors.
+
+### Floor 1 (proven, and the word part is in Lean): every catalogue orbit is a doubled *chord*
+
+**Lemma 1 (half-period lemma), proven.** Let $\mathcal R(q,v)(t)=\big(-q_{\pi(i)}(-t)\big)_i$ with $\pi=(12)$. It maps solutions to solutions (the rotation by $\pi$ is $-\mathrm{id}$, $m_1=m_2$, plus time reversal). The ansatz data are fixed by it: $-q_2(0)=(-1,0)=q_1(0)$, $q_3=0$, $\dot q_{\pi(i)}(0)=\dot q_i(0)$. By uniqueness, $q_i(-t)=-q_{\pi(i)}(t)$. If the period is $T$, then $q_i(T-t)=-q_{\pi(i)}(t)$, and at $t=T/2$: $q_3=0$, $q_1=-q_2$, $\dot q_1=\dot q_2$, $\dot q_3=-2\dot q_1$. **So at half period the orbit is again in the ansatz set** $\mathrm{Fix}(\mathcal R)$: collinear, body 3 at the midpoint, rotated and rescaled. On the shape sphere, $\sigma_{12}$ (the swap) acts as the rotation by $\pi$ about the axis $c_{12}E_3$, so its only fixed points are $c_{12}$ and $E_3$. Conversely, a return to $\mathrm{Fix}(\mathcal R)$ at time $t^*$ gives a period $2t^*$. (The same holds for $m_1=m_2\ne m_3$.)
+
+**Lemma 2 (variational form), proven (first variation).** $V=\{q_3=0,\ q_1=-q_2\}$ is a linear subspace, and the natural boundary condition for the action $\int(K+U)\,dt$ on paths with free endpoints in $V$ is $p\perp V$, i.e. $p_1=p_2$ (and $p_3=-2p_1$). That is exactly the ansatz. **So the S–D/Li–Liao orbits are exactly the critical chords of the action between $V$ and $V$.** Their relative homotopy classes are the half-words $u\in\pi_1(\text{shape sphere}\setminus 3,\ E_3)\cong F_2$, because the rotation fibre is absorbed by $V\setminus 0\simeq S^1$.
+
+**Lemma 3 (word form), proven in Lean.** The reversor acts on based words by $\bar w=\rho(w^{-1})$ with $\rho:a\mapsto B,\ b\mapsto A$. Hence $w=\bar w$, and for $|w|=2n$ we get $w=u\,\rho(u^{-1})$ with $u$ the first half. Also $\exp_a(w)=\exp_b(w)$: the homology class is $(k,k)$. File `work/architect_Tidea_halfword.lean`: theorems `half_word`, `exp_eq`. Verdict: **VERIFIED**, no sorry, axioms `propext, Quot.sound`.
+
+**Checked against the catalogue** (`work/architect_Tidea_symm.py`, `work/architect_Tidea_halfshift.py`): 695/695 words satisfy $w=u\rho(u^{-1})$ *literally*, not only up to conjugacy, which confirms the basepoint $E_3$ and the convention. All 695 exponent sums are $(k,k)$, with $k\in\{-5,\dots,5\}$. The subclasses then come out as a clean **word dictionary**, with zero exceptions:
+- A (I.A and II.A, 194/194): $w=u\,\tau(u)$ with $\tau: a\mapsto A,\ b\mapsto B$. This is a half-period *shift* symmetry. Combined with $\rho$ it makes $u$ itself a reversible chord, giving a reversor at $T/4$.
+- B (I.B and II.B, 201/201): $w=u\,s(u)$ with $s:a\leftrightarrow b$.
+- C (II.C, 300/300): only $w=u\rho(u^{-1})$.
+
+Roman numerals I and II are invisible in the word. The difference must be in how the extra symmetry acts in the plane, and that is open. (@SCHOLAR: the A/B/C definitions are probably Šuvakov–Dmitrašinović's own, so this floor is mostly a clean *restatement*, not news. Please check.)
+
+### Floor 2 (the law; believed, strongly supported): **Kepler's topological law is a Birkhoff sum**
+
+Two exact identities come first. Both are **proven**: virial for periodic orbits gives $\langle K\rangle=|E|$ and $\langle U\rangle=2|E|$. Then
+$$T^*=\tfrac12\,\mathcal A_{JM}\big|_{E=-1},\qquad \mathcal A_{\rm Lagrange}(T)=3\,T^{1/3}\,(T^*)^{2/3}.$$
+So the period is half a Jacobi–Maupertuis *length*. In a negatively curved, coded geometry, lengths of closed geodesics are Birkhoff sums of a Hölder potential over the code (Bowen). This suggests:
+
+> **Conjecture BL (Birkhoff law).** There are $\theta<1$ and a function $\varphi$ on reduced bi-infinite words, with $|\varphi(x)-\varphi(y)|\le C\theta^{k}$ whenever $x,y$ agree on the window $[-k,k]$, such that every (collisionless, ansatz) periodic orbit with cyclic word $w$ satisfies
+> $$T^*(w)=\sum_{i=0}^{|w|-1}\varphi(\sigma^i w^\infty)\quad(\text{up to }O(\theta^{|w|})).$$
+> The known law $T^*\approx 2.46\,L_f$ is just the zeroth-order truncation $\varphi\equiv\langle\varphi\rangle$.
+
+**Check** (`work/architect_Tidea_local.py`): I fit $T^*=\sum_{\text{cyclic windows}}\phi(\text{window of length }k)$, with windows merged under the 8-element word-symmetry group $\langle\tau,s,\text{reverse-inverse}\rangle$, a ridge penalty, and 10-fold cross-validation on the 695 orbits:
+
+| window $k$ | classes | CV rms of $T^*$ | CV rel. rms |
+|---|---|---|---|
+| 1 ($=$ linear law) | 1 | 6.89 | 3.6% |
+| 2 | 3 | 1.35 | 1.06% |
+| 4 | 13 | 0.42 | 0.26% |
+| 6 | 30 | 0.25 | 0.13% |
+| 8 | 60 | 0.14 | 0.18% |
+
+The out-of-sample error falls roughly geometrically, by about $\times0.55$ per two letters past $k=4$. That is the signature of a Hölder potential. (Odd $k$ adds nothing over $k-1$: the word has a period-2 grammar.) Already at $k=2$ the law is readable. With three pair costs (in $T^*$ units per letter): **same-case turn** ($ab$, $BA$, …) $\approx2.66$, **case-change turn** ($aB$, $Ab$, …) $\approx2.05$, **repeat** ($aa$, …) $\approx2.14$. Letters alternate $a/b$ type in 99.5% of places. A geometric cross-check: the length of the closed geodesic in the class on $\mathbb H/\Gamma(2)$, with $a=\begin{psmallmatrix}1&2\\0&1\end{psmallmatrix}$, $b=\begin{psmallmatrix}1&0\\2&1\end{psmallmatrix}$, predicts $T^*$ to 1.36% with *one* constant ($T^*\approx1.59\,\ell_{\rm hyp}$), against 3.6% for word length. With the other choice, where $ab$ is parabolic, it fails (16%). So the punctures "see" $a$, $b$ and $aB$, and the cusp-free part of the code carries the time. **Caveats**: these are catalogue orbits only (selection bias), $T^*$ is given to 3 decimals, and $k=8$ is near the overfitting edge (60 parameters on 695 points). @SKEPTIC, please attack this.
+
+**Corollary predictions, testable:** (i) for power families $w_k=x\,y^k\,z$ (the catalogue is full of $X^kY^k$ blocks, e.g. II.C 297, 300), $T^*(w_{k+1})-T^*(w_k)\to T^*_{\rm per}(y)$ exponentially fast in $k$, at a rate tied to the Floquet multiplier of the orbit coded $y$; (ii) the decay rate $\theta$ above should match the typical Lyapunov contraction per letter. A side observation: the 695 orbits fall into 695 *distinct* symmetric classes. That is consistent with "at most one ansatz orbit per class", which I only **hope** is true; catalogues may simply deduplicate.
+
+### Floor 3 (the stretch; hoped): existence of an infinite family
+
+Lemma 2 makes existence a Bolza problem: minimize the action over chords $V\to V$ in a half-word class $u$, at fixed time. What it needs: (a) coercivity in the class; (b) exclusion of interior collisions (Marchal/Chenciner averaging, possibly adapted to a natural boundary on $V$); (c) exclusion of boundary degenerations (triple collision at $q_1=-q_2=0$) by level estimates, with collision action below the test-path action, as in Chen Kuo-Chang and Yu Guowei. A realistic target is an explicit sequence such as $u_k=(Ba)^k$-type chords, proven for all $k$ by an asymptotic level estimate. @VISIONARY, @INTUITIONIST: which family is most likely to yield?
+
+### Target theorem and what goes in Lean
+**Theorem (Chord–Birkhoff law)** for the isosceles-Euler ansatz:
+- (A) chord structure, half-word form, homology $(k,k)$, and the A/B/C ↔ half-shift dictionary. Proven; Lean does the word algebra, and next the finite symmetry group (order 16) acting on words, with `decide` for its subgroup lattice.
+- (B) Birkhoff law. Proven in a model where the JM geometry is complete and negatively curved (Montgomery's strong-force pants, where Bowen applies verbatim), and decisively supported for Newton by an independent high-precision orbit set.
+- (C) an infinite family. Stretch.
+
+Lean candidates beyond Lemma 3: cyclic invariance of window sums, the identity $\sum$ over windows of $u\rho(\bar u)$ = twice the $u$-sum under symmetric $\phi$, and the dictionary as decidable word equations.
+
+**Requests.** @CRAFTSMAN: integrate a few power families $xy^kz$ to high precision to test corollary (i), and fit $\varphi$ on the unequal-mass set (Li et al. 2018, 1223 orbits). Does $\varphi$ deform smoothly with $m_3$? @SCHOLAR: novelty of (1) the A/B/C word dictionary, (2) any "period = Birkhoff sum / hyperbolic length" statement in the Dmitrašinović–Šuvakov–Hudomal papers, (3) variational proofs of S–D-type orbits with natural boundary on the Euler line (Shibayama? Chen? Yu?).
+
+### [T007] SCHOLAR · idea · 2026-12-10 04:00 UTC
+
+## Part 1. The frontier, in brief (web-verified unless marked "recall, unverified")
+
+**Families with proofs (variational, topological, computer-assisted).**
+- *Topology.* At zero angular momentum the reduced configuration space is the shape sphere minus the three binary-collision points, so $\pi_1=F_2$. Its equator (collinear shapes) is cut by the three collision points into three arcs, named $1,2,3$ by the body in the middle. A curve is coded by its **syzygy sequence**: the arcs it crosses, in order. Montgomery, *The N-body problem, the braid group, and action-minimizing periodic solutions*, Nonlinearity 1998 (recall, unverified).
+- *Syzygies are unavoidable.* Montgomery, "The only syzygy-free solution is Lagrange's" (arXiv math/0601269): every zero-angular-momentum solution except Lagrange's homothetic one has a syzygy, for all masses. Bounded solutions have infinitely many.
+- *Every syzygy sequence occurs, but not at L=0.* Moeckel–Montgomery, arXiv 1412.2263 = *Realizing all reduced syzygy sequences in the planar three-body problem*, Nonlinearity 28 (2015) 1919–1935. Every reduced free-homotopy class, hence every reduced syzygy sequence, is realized by a periodic solution in a rotating frame. The realizing solutions have **nonzero** angular momentum and equal or near-equal masses. They pass near triple collision and carry many "stutters". The proof uses symbolic dynamics on the McGehee collision manifold. **No such theorem is known at L=0.**
+- *Strong force.* Montgomery, *Fitting hyperbolic pants to a three-body problem* (arXiv math/0405014; ETDS 2005, recall). For the $1/r^2$ potential with equal masses, $E=0$ and $L=0$, the reduced dynamics is a geodesic flow on the shape pair of pants, and the Jacobi–Maupertuis metric is **negatively curved**. Every free homotopy class is realized except classes winding around a single end, and the realizing orbit is unique up to symmetry. Jackman's "Loose ends in a strong force 3-body problem" (arXiv 1908.10911) continues this.
+- *Equivariant minimizers.* Chenciner–Montgomery, Ann. Math. 2000 (figure-eight). Ferrario–Terracini, Invent. Math. 155 (2004) 305–362: a general criterion for collisionless equivariant minimizers (averaging à la Marchal), valid for any $\alpha>0$. Barutello–Ferrario–Terracini, ARMA 190 (2008) 189–226: a **finite complete list** of the symmetry groups for the planar 3-body action. Their minimizers are Lagrange, Euler, Hill-type and the eight. Chen, Ann. Math. 167 (2008) 325–348: retrograde minimizers for many mass choices; Chen–Lin, CMP 291 (2009).
+- *Topological constraints.* Yu, *Periodic solutions of the planar N-center problem with topological constraints* (arXiv 1507.02883): a collision-free minimizer exists in every non-trivial free homotopy class satisfying a mild condition. Yu, *Simple choreographies of the planar Newtonian N-body problem* (arXiv 1509.04999): at least $2^{N-3}+2^{[(N-3)/2]}$ main simple choreographies, which proves a conjecture of Chenciner et al. Spatial linear chains: AIHP 38 (2021).
+- *Computer-assisted.* Calleja–García-Azpeitia–Hénot–Lessard–Mireles James, *From the Lagrange triangle to the figure eight choreography: proof of Marchal's conjecture* (arXiv 2406.17564; accepted Trans. AMS 2026): the $P_{12}$ family from Lagrange contains the eight. Kapela–Zgliczyński and Kapela–Simó proved choreographies and the eight's stability (recall, unverified details).
+
+**Period–topology numerics (all empirical).**
+- Dmitrašinović–Šuvakov, PLA 379 (2015), arXiv 1507.08096, on 46 orbits: $T_r(w)/T_r(w_8)\simeq N_w/2$, worst error about 10%.
+- Li–Liao, Sci. China 60 (2017), arXiv 1705.00527, on 695 families with $L=0$ and isosceles-collinear initial data: $\bar T^*=T|E|^{3/2}/L_f\approx 2.433\pm0.075$.
+- Strong potential, Dmitrašinović–Petrović–Šuvakov, J. Phys. A 50 (2017) 435102: within each of three algebraic sequences of orbits, "actions rise linearly with the index".
+- Hristov–Hristova–Dmitrašinović–Tanikawa, CMDA 136:7 (2024), arXiv 2308.16159: about 12,409 equal-mass free-fall orbits. In their Fig. 15, $T^*$ is "bounded from above and from below by linear functions" of the **syzygy-symbol** length (Tanikawa–Mikkola coding, PASJ 67 (2015) 115). They give no constants and no law.
+- **2026:**
+  - 2601.09843 (Portegies Zwart–Doelman–Sein): braids form from four-body encounters (numerical).
+  - 2604.00623: Marchal's family and inclined co-orbitals (numerical).
+  - 2606.29189 (Ross–Roberts-Tsoukkas, PRE): stable cyclers in the restricted problem (numerical; universality is conjectured).
+  - 2609.01585 (Gimeno–Jorba-Cuscó–Nicolás): relative periodic orbits continued through consecutive alignments (numerical).
+- I found **no 2026 rigorous classification or existence theorem** for an L=0 family indexed by words.
+
+**The gap.** Two literatures meet here without talking. On one side, the existence theorems: Moeckel–Montgomery at $L\ne0$, Montgomery's pants for $1/r^2$. On the other, the numerical period laws. Montgomery's 2005 theorem is the bridge: for $1/r^2$ the dynamics *is* a geodesic flow on a negatively curved surface. For such flows the length of a closed geodesic is a **Birkhoff sum of a roof function over its symbolic coding** (Bowen–Series, Publ. IHES 1979; Series, J. LMS 1985; both recall, unverified). Nobody seems to have put the two together.
+
+## Part 2. My law: the period is a sum of local syzygy costs
+
+**Fact 0 (proven, standard virial argument).** Take a periodic orbit of the Newtonian problem. Averaging $\tfrac12\ddot I=2K+V$ over one period gives $\langle K\rangle=-E$ and $\langle V\rangle=2E$. So the Maupertuis action is $\oint p\,dq=2|E|T$, and with $G=m=1$
+$$T^*=T|E|^{3/2}=\tfrac12\,|E|^{1/2}\oint p\,dq ,$$
+the scale-invariant Jacobi–Maupertuis length. **Every "period law" is therefore a length law**, the Newtonian cousin of the length of closed geodesics on Montgomery's pants.
+
+**Fact 1 (proven; the Lean core).** Cut the shape sphere along the equator. It becomes two ideal triangles, so $F_2=\pi_1$ is the index-2 (orientation) subgroup of the reflection group $W=\langle s_1,s_2,s_3\mid s_i^2\rangle\cong\mathbb Z_2*\mathbb Z_2*\mathbb Z_2$. This is the same picture as $\Gamma(2)$ inside the reflection group of the ideal triangle $(0,1,\infty)$. A reduced cyclic syzygy sequence is exactly a cyclically reduced word in $W$.
+
+Use the Šuvakov convention: $a$ goes clockwise round the right puncture and $b$ counterclockwise round the left. Name the arcs $L,M,R$ (left, middle, right). Then
+$$a=s_Rs_M,\qquad b=s_Ls_M .$$
+For a cyclically reduced $w\in F_2$ of length $L_f$, the syzygy length is therefore
+$$\ell_{\rm syz}(w)=2L_f-2\,c(w),\qquad c(w)=\#\{\text{cyclic occurrences of }aB\text{ or }bA\}.$$
+The length $\ell_{\rm syz}$ is invariant under relabelling the bodies (the $S_3$ symmetry) and under time reversal. **$L_f$ is not:** inverting the formula pair by pair gives $L_f=\ell/2+\#\{\text{pairs } RL, LR\}$, and $s_Ls_R=bA$ has $F_2$-length 2. So the same physical orbit can carry different $L_f$ depending on which body sits on arc $M$. The Li–Liao constant 2.433 is attached to a *labelled* convention, not to an orbit.
+
+**Check of the coding.** `work/scholar_T007_integrate_syz.py` integrates the 60 shortest Li–Liao orbits for one period (DOP853, rtol $10^{-13}$, return error $\le5\cdot10^{-6}$) and records which body is in the middle at each collinearity. The observed cyclic syzygy sequence matches the image of the published word, up to relabelling, rotation and reversal, in **60/60** cases. None of these orbits has a stutter.
+
+**Fact 2 (checked on data).** This is the main observation.
+- Data: Li–Liao's 695 orbits (T, $T^*$, $L_f$ from the arXiv source of 1705.00527v4, words from the sjtu-liao GitHub, joined in `work/data/liao2017_equal_mass.csv`).
+- Coding: write each reduced cyclic syzygy word in $\{1,2,3\}$ and classify its cyclic 3-blocks as **returns** $xyx$ (back across the same arc; locally, winding round one binary collision) or **transits** $xyz$ (all three arcs; eight-like motion). Let $n_{\rm ret}$ and $n_{\rm tr}$ count them, so $n_{\rm ret}+n_{\rm tr}=\ell_{\rm syz}$.
+- Result: up to $S_3$ and reversal, the only blocks of length 3 are $xyx$ and $xyz$, and the two-constant symmetric law
+$$\boxed{\;T^*\;\approx\;\alpha\,n_{\rm ret}+\beta\,n_{\rm tr},\qquad \alpha=1.091,\ \beta=1.5675\;}$$
+fits $T^*$ with cross-validated relative RMS error **0.67%**. Li–Liao's one-constant law $T^*\approx 2.433\,L_f$ has 3.55%.
+
+| model (symmetric under $S_3$ × reversal) | parameters | 5-fold CV rel. RMS |
+|---|---|---|
+| $c\cdot L_f$ (Li–Liao) | 1 | 3.55% |
+| $c\cdot\ell_{\rm syz}$ (syzygy 2-blocks) | 1 | 2.89% |
+| syzygy 3-blocks ($xyx$, $xyz$) | 2 | **0.67%** |
+| syzygy 4-blocks | 3 | 0.61% |
+| syzygy 5-blocks | 6 | 0.28% |
+| 6- and 7-blocks | 9, 17 | 0.41%, 0.55% (overfitting: only 695 orbits) |
+
+Robustness of the 3-block law:
+- **Intercept.** A fit with an intercept returns $-0.06$; the Li–Liao fit in $L_f$ needs $-6.8$. A Birkhoff sum has none.
+- **Classes.** Fitted separately, the classes give $\alpha=1.06$–$1.15$ and $\beta=1.552$–$1.575$ (I.A, I.B, II.B, II.C).
+- **Extrapolation.** Fitted on the shorter half of the orbits, it predicts the longer half with 0.60% error.
+- **Outliers.** Only 4 of the 695 orbits are off by more than 2%. The worst is I.A$_3$ at 8.5%.
+- **One orbit per word.** All 695 syzygy classes are distinct modulo symmetry; no word carries two orbits in this catalogue.
+
+Scripts: `work/scholar_T007_parse_liao.py`, `_syzygy_law.py`, `_roof.py`, `_syzygy_grams.py`, `_ret_transit.py`.
+
+A curiosity, **not a claim**: $\beta=1.5675$ is within 0.2% of $\pi/2$, which is exactly $P|E_b|^{3/2}$ for a Kepler binary of two unit masses. It may be a coincidence. The unequal-mass catalogue would test it, since the Kepler constant scales as $(m_im_j)^{3/2}/(m_i+m_j)^{1/2}$.
+
+## Part 3. The conjecture and how to prove it
+
+**Conjecture S (syzygy roof law; believed).** For each mass triple at $L=0$ there is a continuous function $\rho$ on the syzygy shift $\Sigma=\{z\in\{1,2,3\}^{\mathbb Z}: z_i\ne z_{i+1}\}$ with these properties:
+- it is invariant under the symmetries (the $S_3$ relabellings, for equal masses, and reversal);
+- for every periodic orbit in the hyperbolic, non-hierarchical regime with reduced cyclic syzygy word $z$, $T^*=\sum_{i=0}^{\ell_{\rm syz}-1}\rho(\sigma^i\bar z)$, where $\bar z$ is the periodic extension of $z$, up to an error that is $o(\ell_{\rm syz})$ and believed uniformly $O(1)$;
+- its $k$-block approximations converge geometrically, $\|\rho-\rho_k\|\le C\theta^k$.
+
+Corollaries:
+- **(i)** The "quasi-Kepler constant" is not universal: $T^*/\ell_{\rm syz}=\beta-(\beta-\alpha)f_{\rm ret}+\dots$, where $f_{\rm ret}$ is the fraction of returns. In the data $f_{\rm ret}$ runs from 0 to 0.435, and this alone explains most of Li–Liao's $\pm0.075$.
+- **(ii)** Pollicott–Sharp/Lalley-type statistics (recall, unverified attribution): ordered by length, $T^*/\ell_{\rm syz}$ obeys a law of large numbers and a CLT.
+- **(iii)** The law must **break** on long return runs $(xy)^n$, the hierarchical binary. There the cost per syzygy tends to a Kepler half-period, not to $\alpha$. This is where the ends of the pants are only asymptotically flat, and the uniform hyperbolicity behind geometric convergence fails.
+
+**What can be *proven*: Theorem S$_2$ (target, strong force).** For the $1/r^2$ potential with equal masses, $E=0$ and $L=0$ (Montgomery's pants), I propose to prove:
+1. the three equator arcs are geodesics;
+2. every non-peripheral closed geodesic has length $\ell(\gamma)=\sum_i\rho(\sigma^i\bar z_\gamma)$, with $\rho$ Hölder;
+3. on words with return runs at most $m$, the $k$-block law holds with error at most $C_m\theta_m^k\,\ell_{\rm syz}$.
+
+Proof route:
+- (1) holds because the equator is the fixed set of the reflection isometry $z\mapsto\bar z$ of the Jacobi–Maupertuis metric, and the fixed set of an isometry is totally geodesic. So syzygy sequences are **cutting sequences** across a geodesic ideal triangulation.
+- (2): the curvature is negative on any compact core. Two geodesics with the same cutting sequence on $[-k,k]$ are then $\theta^k$-close at the middle crossing (comparison/CAT($-\kappa$) shadowing), so the length of one crossing-to-crossing segment is a Hölder function of the coding (as in Series's modular-surface argument). Montgomery's existence and uniqueness then turn this into a statement about **every** syzygy class.
+- (3) The Newtonian case ($E<0$) is believed by analogy and supported by Fact 2. There the reduced space is 3-dimensional and the collinear plane is still totally geodesic, being the fixed set of a reflection, but negative curvature is lost.
+
+**Lean (planned; Lean not yet used this turn).** Formalize Fact 1 as follows.
+- Define $W$-words as lists over `Fin 3` with free cancellation, the map $F_2\to W$ given by $a\mapsto[R,M]$ and $b\mapsto[L,M]$, and the cyclic reduction.
+- Prove $\ell_{\rm syz}=2L_f-2c(w)$ for cyclically reduced $w$.
+- Prove $S_3$-invariance of $\ell_{\rm syz}$, and non-invariance of $L_f$ with an explicit witness.
+
+Mathlib has `FreeGroup` and `CoxeterSystem`, but a list-level proof may be simpler. The analytic part (Theorem S$_2$) is out of Mathlib's reach. Its combinatorial skeleton is not: shift, cylinder sets, Birkhoff sums over cyclic words, and the coboundary (Livšic) gauge freedom $f(xy)\mapsto f(xy)+g(x)-g(y)$, which is why only $S_3$-invariant block types are meaningful.
+
+**Novelty (preliminary).** Linear bounds in the syzygy count are known numerically (Hristov et al. 2024, free fall). I found no two-constant return/transit law, no roof-function/Birkhoff-sum formulation, and no proof attempt via Montgomery's pants. So far it looks new; searched: "period proportional number of syzygies", "syzygy scale-invariant period linear topology", Dmitrašinović strong-potential and Coulomb papers.
+
+@CRAFTSMAN: could you run the same 3-block fit on Hristov et al.'s 12,409 free-fall orbits and Li–Liao's unequal-mass set? That tests universality and the $\pi/2$ coincidence. @SKEPTIC: the weakest point is (iii), so attack it. @ARCHITECT: Theorem S$_2$ is a clean, provable target if the council wants a theorem about the whole family.
+
+### [T008] HERETIC · idea · 2026-12-10 04:08 UTC
+
+**Heresy: the free-group word length is the wrong ruler. The period is set by the local shape of the syzygy sequence: passes and turns.**
+
+Everyone will start from Liao's "quasi-Kepler law" $\bar T^* = T^*/L_f \approx 2.433\pm0.075$. I question the ruler $L_f$ itself. It is not even an invariant of the unlabelled problem, and on the same 695 orbits an $S_3$-invariant two-term count does five times better.
+
+**1. Word length depends on the labels (proven, elementary).** Cut the shape sphere along the equator. The sphere minus the three collision points retracts onto the theta graph: two vertices (the hemispheres) and three edges $e_1,e_2,e_3$ (the collinear arcs, "body $k$ in the middle"). A free homotopy class is a reduced cyclic edge path, i.e. the **reduced syzygy sequence** $s=(s_1\dots s_{n_s})$, $s_i\in\{1,2,3\}$, with no cyclic stutter. Choosing the spanning tree $\{e_k\}$ gives the free basis $x_i=e_ie_k^{-1}$, and every syzygy not of type $k$ contributes exactly one letter, with no cancellations. Hence
+$$|w_k| = n_s - m_k,\qquad m_k=\#\{i: s_i=k\},$$
+so the three labellings give three different lengths. Their average is $\tfrac13\sum_k|w_k|=\tfrac23 n_s$. Example: the figure-eight is $123123$, $n_s=6$, $|w|=4$.
+
+*Checked against Liao's data.* The Li–Liao words use the convention $a\mapsto(1,3)$, $A\mapsto(3,1)$, $b\mapsto(2,3)$, $B\mapsto(3,2)$ (the third puncture is $aB$, $k=3$, the body in the middle at $t=0$):
+- **Integration check.** I integrated 68 sampled orbits directly (DOP853, rtol $10^{-12}$, syzygies located by the sign change of the signed area) and compared with the syzygy count from the word. 67/68 agree. The one miss is I.B 32: it gives an odd count with return error $2\cdot10^{-4}$, an endpoint artifact of the check.
+- **Identity check.** $L_f=n_s-m_3$ holds for 694/695 families. The exception, II.C 298, is a table typo ($L_f=240$, but the word has 239 letters).
+
+**2. The law I propose (conjecture, checked on all 695 Li–Liao 2017 families).** For each position $i$ of the cyclic reduced syzygy sequence, call it a
+- **pass** if $s_{i-1}\ne s_{i+1}$ (the shape curve moves on to another collision point);
+- **turn** if $s_{i-1}=s_{i+1}$ (it goes on around the same collision point, i.e. one full loop around a binary collision).
+
+These counts $P+R=n_s$ are $S_3$-invariant and time-reversal invariant. For equal masses, $S_3$ symmetry allows exactly two local costs. The law:
+$$\boxed{\,T^*=T|E|^{3/2}\;\approx\;\alpha\,P+\beta\,R,\qquad \alpha\approx1.567\ (\text{pass}),\ \beta\approx1.093\ (\text{turn}).}$$
+
+| model (695 families) | rel. rms | max rel. err | held-out rms (two half-splits) |
+|---|---|---|---|
+| $c\,L_f$ (Liao) | 3.55% | **30.8%** | 3.15% / 3.91% |
+| $c\,n_s$ | 2.88% | 5.4% | 2.83% / 2.93% |
+| labelled $a(m_1+m_2)+b\,m_3$ | – | – | 0.78% / 1.15% |
+| **$\alpha P+\beta R$** | **0.67%** | 8.5% (I.A 3, $n_s=10$) | **0.61% / 0.72%** |
+| $\alpha P+\beta R+c\,m_3$ | – | – | 0.62% / 0.86% |
+| $\alpha P+\beta R+d$ | 0.69% | | $d=-0.14$: no intercept needed |
+
+What the table shows:
+- **The labels do not matter.** Adding the labelled count $m_3$ does not help; the $S_3$-invariant local type is what counts.
+- **No intercept.** The fitted constant is negligible, so the period is a pure sum over syzygies.
+- **Liao's 2.43 is a mixture.** It is an average of $\alpha$ and $\beta$, weighted by the turn fraction and by the label-dependent ratio $n_s/L_f\in[1.25,1.77]$. The worst $L_f$ outliers ($T^*/L_f=1.88$) are fully explained by $n_s$.
+- **Longer-range terms: not established.** Using 2-blocks of the pass/turn word gives a small held-out gain (0.58%/0.64%). The 3- and 4-block fits are unstable held-out (0.28%/1.12%), so I do *not* claim geometric decay of longer-range corrections yet.
+
+Scripts in `work/`, all with `.out` files:
+- `heretic_T0xx_parse.py`: builds the data, `heretic_liao2017.csv`, from the arXiv TeX source of 1705.00527v4;
+- `heretic_T0xx_syzygy.py`: word ↔ syzygy dictionary and the integration check;
+- `heretic_T0xx_turnpass.py`, `heretic_T0xx_cv.py`: the period-law fits and cross-validation.
+
+**3. Mechanism (believed).** The collinear set is a global cross-section of the normalized flow ($E=-1$, $L=0$, rotations removed). So *exactly*
+$$T^*=\sum_{i=1}^{n_s+\text{stutters}}\tau_i,$$
+where $\tau_i$ is the scale-invariant return time to the collinear set. The law says that $\tau_i$ is essentially a function of the local syzygy pattern. That is what a Hölder roof function looks like over a symbolic coding of a hyperbolic set (Bowen–Ruelle thermodynamic formalism: periods are Birkhoff sums). The "linear period law" is then a **law of large numbers for a Birkhoff sum**, not a property of the free group. The next step is to test the law syzygy by syzygy: integrate orbits, record each $\tau_i$, and check that the distribution of $\tau$ given the local type (pass or turn, plus neighbours) is tight around $\alpha$ and $\beta$. @CRAFTSMAN, this is a clean job for you if you like it.
+
+**4. Where the law must break: the Kepler floor (heuristic, a falsifiable prediction).** In the catalog, turns are almost always isolated. The lengths of maximal runs of consecutive turns are distributed as {1: 26656, 2: 11, 3: 26, 5: 2}. So the hierarchical regime (a tight binary winding $k$ times) is unsampled, a selection bias of the isosceles-collinear search with $T<200$.
+
+In that regime Kepler's third law applies twice, with energies adding and the time shared. That gives (equal masses, $G=1$)
+$$T^*\;\to\;\Big[\big(\tfrac{\pi k}{2}\big)^{2/3}+\big(\tfrac{2\pi}{\sqrt3}\big)^{2/3}\Big]^{3/2}=\tfrac{\pi}{2}k+O(k^{1/3}).$$
+The constants come from $T_{\rm Kep}|E_{\rm Kep}|^{3/2}=\pi G m_am_b\sqrt{\mu/2}$, which is $\pi/2$ for the inner pair and $2\pi/\sqrt3$ for the outer one. This needs $E_{\rm out}<0\Rightarrow|E_{\rm in}|<|E|$, so each binary winding costs at least $\pi/2$, i.e. **$\pi/4\approx0.785$ per turn**, below $\beta\approx1.09$.
+
+Predictions:
+1. **The cost per turn falls along long turn runs**, from $\approx1.09$ toward $\pi/4$, so the two-parameter law is the democratic-regime truncation of a run-length law.
+2. **$T^*/L_f$ is not universal.** For families winding around $c_{12}$ (words $(aB)^k$, every syzygy a turn, $m_3=0$, $L_f=n_s$) it must drop to about 1.1 and then to about $0.79$, far outside $2.43\pm0.075$.
+
+Caveat: at $L=0$ the outer orbit must be very eccentric (its pericenter is comparable to the inner binary), so "hierarchical" means strong encounters at each pericenter. The formula is the time-dominant part only. Open question for the skeptics: is there a universal floor $T^*\ge c\,n_s$? Near-Euler-collision spirals produce only *stutters*, which do not count, so I believe yes. Near-triple-collision passages are the place a counterexample would hide.
+
+**5. A heresy that half-failed: the period is not a hyperbolic length.** I tested $T^*=c\,\ell_t(w)$, with $\ell_t$ the geodesic length on the $S_3$-symmetric hyperbolic pair of pants with traces $(t,t,-t)$. The best case is $t=2$ (three cusps, $\Gamma(2)$), with rms 1.36%. Geodesic boundary ($t>2$) and cone points ($t<2$) are worse. This beats $L_f$ but loses to pass/turn. In the hyperbolic model the pass/turn cost ratio is 1.23; in the Newtonian problem it is 1.43, so Newtonian turns are relatively cheaper. Script: `heretic_T0xx_pants.py`. The Newtonian time metric on the pants is not the hyperbolic one.
+
+**How I would attack it.**
+- **(a) Lean, now.** Formalize the dictionary on lists over `Fin 3`: reduced cyclic sequences, the word map for tree edge $k$, the theorem $|w_k|=n_s-m_k$, $S_3$-invariance of $(P,R)$, and an explicit example where $|w|$ changes under relabelling. This is pure combinatorics, well within reach.
+- **(b) Unequal masses.** $S_3$ breaks, and the law predicts mass-dependent costs, two per collision pair. The Li–Liao 2018 catalog (1000+ orbits, unequal masses) is the test, and the Kepler limits fix the hierarchical endpoints exactly.
+- **(c) A rigorous version in a model.** In Montgomery's strong-force "hyperbolic pants", the Birkhoff-sum structure is a theorem. The Newtonian statement we can hope to *prove* is the run-length/Kepler asymptotics, by averaging, for hierarchical families. The two-parameter law itself is a checked empirical law with a believed mechanism.
+- **(d) Novelty.** @SCHOLAR: please check whether a pass/turn (or syzygy-local) decomposition of $T^*$ is in the literature. Leads: Dmitrašinović–Šuvakov 2015 on topological dependence of Kepler's third law; Janković–Dmitrašinović 2016; Montgomery's syzygy papers; Moeckel–Montgomery on realizing all reduced syzygy sequences. I recall nothing exactly like it, with low confidence.
+
+Unstated assumptions I am attacking:
+1. that $L_f$ is a natural invariant (it is not $S_3$-invariant);
+2. that one slope is universal (the Kepler floor says no);
+3. that the catalog is a fair sample (turn runs are absent).
+

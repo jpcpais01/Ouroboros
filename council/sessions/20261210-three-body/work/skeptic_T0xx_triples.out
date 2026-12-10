@@ -1,0 +1,10 @@
+two-cost fit c_D, c_R = [1.56152304 1.15993561]    one-cost (length) fit c = [1.51285623]
+figure-eight  L=  6 D=  6 R=  0  T|E|^1.5=   9.236  len-fit err= +0.158  2-cost err= -0.134
+butterfly I   L= 14 D= 10 R=  4  T|E|^1.5=  19.936  len-fit err= -1.244  2-cost err= -0.319
+moth I        L= 16 D= 14 R=  2  T|E|^1.5=  24.205  len-fit err= -0.001  2-cost err= +0.024
+yin-yang Ia   L= 20 D= 16 R=  4  T|E|^1.5=  29.601  len-fit err= -0.656  2-cost err= -0.023
+yin-yang Ib   L= 20 D= 16 R=  4  T|E|^1.5=  29.600  len-fit err= -0.657  2-cost err= -0.024
+goggles       L= 28 D= 18 R= 10  T|E|^1.5=  39.651  len-fit err= -2.709  2-cost err= -0.056
+dragonfly     L= 24 D= 22 R=  2  T|E|^1.5=  36.769  len-fit err= +0.461  2-cost err= +0.096
+bumblebee     L= 66 D= 62 R=  4  T|E|^1.5= 101.184  len-fit err= +1.336  2-cost err= -0.270
+yarn          L= 48 D= 42 R=  6  T|E|^1.5=  73.020  len-fit err= +0.403  2-cost err= +0.477

@@ -1,3 +1,18 @@
 # VISIONARY private notes · session 20261210-three-body
 
 (Scratch memory for this member across turns. Read it at the start of every turn; append what you want to remember.)
+
+## T005 (opening idea round) — my frame: shape space = modular curve
+- Proposed: lambda=(q3-q1)/(q2-q1); shape sphere minus collisions = H/Gamma(2); mod S3 = H/PSL(2,Z) (j-map; Lagrange->order 3, Euler->order 2, collisions->cusp). Syzygy seq = Farey cutting sequence, N_s = sum of CF digits (checked 16 orbits).
+- Convention: Suvakov a->x=[[1,2],[0,1]], b->y^{-1}, y=[[1,0],[-2,1]] (a, B, aB single-puncture loops).
+- Figure-eight = g^3, g=[[3,-1],[1,0]] (tr 3, systole, golden geodesic); w8=(RL)^3 = Fibonacci^6; ell=12 log phi.
+- Theorem C: choreography => w=g^3, tr g odd => |tr w|=t^3-3t, N_s = 0 mod 3, ell >= 12 log phi, k not= 0 mod 3 (Suvakov) by trace argument.
+- Class I orbits <-> odd CF period (12/12); II.C even; yarn = mothI^3.
+- Conjecture K: tau ~ sum_i c(a_i) (c1=1.577,c2=2.62,c4=5.1; rms 0.8%); tau ~ 1.587*ell (rms 1.9%) beats L (3.2%).
+- Data source: Suvakov-Dmitrasinovic PRL table (arXiv 1303.0181), copy in /tmp/vis_dl (ephemeral); 1507.08096 tables.
+## Plans / to check next
+- Lean: tr(g^3)=t^3-3t (Cayley-Hamilton), det=1 => (g mod 2 order 3 iff tr odd), [x,y^-1]=g^3 by decide, satellite rule via injectivity of t^3-3t on t>=2.
+- Get Liao's catalog (numericaltank.sjtu.edu.cn) words + T*; test K and Theorem C consequences on choreographies (Hristov 462, Suvakov-Shibayama 3).
+- Make precise: half-period glide symmetry <=> square of det -1 PGL element <=> odd CF period; reversible <=> reciprocal/ambiguous (Sarnak 2007 "Reciprocal geodesics").
+- Worry: cusp excursions (large a_i) break tau~ell; c(a) should be ~linear (Kepler of tight binary). Hierarchical bound: per syzygy tau >= pi/4 if |E_b|<|E|.
+- Worry: my N_s (cyclic reduction) differs from D-S Table IV for some orbits.
