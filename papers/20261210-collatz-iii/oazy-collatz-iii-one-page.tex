@@ -1,0 +1,179 @@
+% One-page paper, Ouroboros council session 20261210-collatz-iii. Build: pdflatex oazy-collatz-iii-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+\newtheoremstyle{tightrm}{3pt}{3pt}{}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tightrm}
+\newtheorem*{genrm}{}
+\newenvironment{rmk}[1]{\begin{genrm}[#1]}{\end{genrm}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dlog}{d_{\log}}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,mathematics \& computation}{Report 2026-3\quad 10 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+Every backward tree of the $3x+1$ map thins out,\\
+and robust density inputs stop exactly there}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261210-collatz-iii}}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} A backward tree of the $3x+1$ map whose smallest member is $m$ has logarithmic density at most
+$(\log m)^{-c}$, modulo Tao (Theorem~M), and the same holds along every backward ray (Theorem~R). The input is an unconditional
+no-atom bound for Tao's first-passage law (Lemma~A). So for each $\varepsilon>0$ the $\varepsilon$-fat trees sit on finitely many orbits.
+We then show this is as far as such inputs go: a Lean-checked \emph{surgery fake}, which changes the map at $O(\log Y)$ points below
+$Y$, satisfies every robust input we own and still has a divergent orbit. One exponent, Lagarias's $\eta=0.05004$, sets every rate.
+This narrows the problem; it does not prove Collatz.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{Setting}
+$T(n)=n/2$ ($n$ even), $(3n+1)/2$ ($n$ odd); $B(z)=\{n:\exists k,\ T^kn=z\}$ is the backward tree of $z$ and $m(z)=\min B(z)$.
+$\mathrm{Pass}_x(N)$ is the first orbit value $\le x$, and $\nu^\alpha_x$ its law when $N$ is $1/N$-distributed on odd numbers in
+$[x^\alpha,x^{\alpha^2}]$ (Tao's setting). Session~2 reduced ``no divergent orbit'' to one missing beam, \textbf{G1}: an upper bound on
+the density of a single tree, given Mazur's claim (P) that every tree with $3\nmid z$ has positive lower density (an unrefereed
+2026 preprint, used only as an explicit hypothesis). The exponent throughout is
+\[
+  \eta=1-H\big(1/\log_23\big)=0.050044,
+\]
+$H$ the binary entropy: the exponent of Lagarias's 1985 stopping-time tail.
+
+\section{Main results}
+\begin{thm}{Lemma A (no atoms at the first passage)}
+For fixed $\alpha\in(1,1.08]$ and $x\ge x_0(\alpha)$, unconditionally,
+$\sup_p\nu^\alpha_x(p)\le K_\alpha\,x^{-c_0(\alpha)}$, with $c_0(1^+)=\eta/(1+\eta)=0.0477$.
+\end{thm}
+\noindent\emph{Idea.} Split at $\theta\log_3x$ steps. Short paths ending at $p$ carry mass $\ll x^{-1+\theta\log_32}$; a long passage
+forces a small valuation sum, which is a union of at most $2^{A_0}$ residue classes, and Chernoff for $\mathrm{Geom}(\tfrac12)$ bounds it.
+The truth is about $\log x/x$; all the loss is in the bit count.
+
+\begin{thm}{Theorems M and R (every tree thins out)}
+For every $z$, \ $\overline d_{\log}B(z)\le\sup_p\nu_{m(z)-1}(p)+C\log^{-c}m(z)\ll(\log m(z))^{-c}$, modulo Tao. Along every
+injective backward ray $x_0\leftarrow x_1\leftarrow\cdots$, \ $\overline d_{\log}B(x_i)\to0$. Modulo Mazur's natural-density form of Tao's
+comparison, both hold for natural density with the same rate.
+\end{thm}
+\noindent\emph{Proof.} Every member of $B(z)$ is $\ge m(z)$; with $x=m(z)-1$, every odd member first enters $[1,x]$ at the same
+point $p$ (the \emph{barrier inclusion}), unless it lies in $\mathrm{above}(x)$, which is $\ll\log^{-c}x$ by Tao. A block-to-density transfer
+and Lemma~A finish it. \qed
+
+\noindent\textbf{Confinement.} For every $\varepsilon>0$ there is $M$ such that every point with $d\,B(z)\ge\varepsilon$ lies on the orbit of
+some $m\le M$; a divergent class $G$ has $d(G)\ll(\log\min G)^{-c}$. This is qualitative: with explicit constants the bound at
+$\min G\ge2^{71}$ still exceeds $1$.
+
+\begin{thm}{The surgery fake (Lean)}
+Let $\mathrm{fake}=T$ except $1\mapsto3$ and $3^k\mapsto3^{k+1}$. Then the orbit of $1$ diverges, and every $n$ that reaches $1$
+under $T$, other than the numbers $2^i3^j$, reaches every $3^{k+1}$ under the fake. Its divergent class has positive lower
+density modulo (P) (checked: $0.9999969$ of $n<2^{26}$).
+\end{thm}
+\noindent The fake and $T$ agree up to the first value $\le x$ for all $N\notin\{2^i3^j\}$, so it inherits Tao's theorems, Lemma~A,
+Theorems~M and R, (P), drift and residue equidistribution. Hence:
+
+\begin{thm}{No-go}
+No argument that uses only these robust inputs, plus finitely many finite orbit computations, proves that $3x+1$ has no divergent
+orbit, nor, given (P), G1. Robust inputs bound a divergent class only through its minimum, $d(G)\le F(\min G)$, and no robust $F$
+vanishes at any height.
+\end{thm}
+
+\section{The one live route, and one exponent}
+\begin{itemize}
+\item \textbf{PFI$^\star$.} The \emph{gate mass} $GM_K(X)$ counts all visits, from $n<X$, to points of $[X,\tfrac32X]$ that stay $\ge X$ for $K$ steps.
+We prove (Lean core + paper): PFI$^\star$ ($GM_K(X)\to0$ along some $X_j\to\infty$) plus (P) implies no divergent orbit. Data:
+$GM=0.119,\,0.099,\,0.085$ at $X=2^{18},2^{20},2^{24}$, about 25 times below every fat fake that obeys $2f(v)\le3v+1$. Four further fakes
+(SLOW, COMB, HURDLER in Lean; ZIGZAG on paper) show each ingredient of this implication is needed.
+\item \textbf{One number.} A renewal identity, $\Phi_j(2^ru)=\mathbb E[e(uc_r/3^j)\,\Phi_{j-K_r}(u)]$, exposes the 2-adic horizon
+inside the 3-adic Fourier transform of Tao's Syracuse variable, and Theorem~U reduces the upper half of the Fourier law EF to a
+``generic escape'' condition. The same $\eta$ appears everywhere:
+\end{itemize}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\hline
+object & where $\eta$ appears & status\\
+\hline
+stopping time $\ge k$ & density $\le2^{-\eta k}$ & known (Lagarias)\\
+Lemma A & $c_0(1^+)=\eta/(1+\eta)$ & proven\\
+exit gates (Lemma G) & $2^{-\eta K}$ & proven\\
+free-range sinks & $X^{1-\eta}$ & proven\\
+Fourier sup $|\Phi_j|$ & $3^{-\eta j}/j$ (const.\ $.30$--$.33$) & checked to $j{=}1000$\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Status and novelty}
+Lemma~A is unconditional (paper, audited). M, R and confinement are proven modulo Tao (natural density modulo Mazur's Thm~3.1); their
+implications are in Lean with the analytic input as an explicit hypothesis. The surgery fake, the four gate fakes and the gate lemma are
+in Lean (25 Collatz files in all). \emph{Apparently new}: Lemma~A, Theorems~M and R (Sultanow notes no single-tree upper bound is
+proven), the exit gates and PFI$^\star$, the four-fake table, the renewal identity and Theorem~U. \emph{Partly known}: surgery that plants
+divergence (Vasilyev 2026, Thm~6.2) and the informal no-go (egbenedict, I-008); ours adds the Lean fakes and the explicit robustness
+list. \emph{Known}: $\eta$ itself (Lagarias 1985), $d=\dlog$ for invariant sets (Leen; Petojević--Tamura; Sultanow), and EF as a
+conjecture. Nothing here has been refereed, and it does not prove Collatz.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members proposed, proved and audited each result over 39 turns;
+full record in \texttt{council/sessions/20261210-collatz-iii/} (\texttt{writeup.md}, \texttt{transcript.md}, \texttt{work/}).
+\emph{Lean~4 + Mathlib} (v4.36.0): \texttt{lean/Ouroboros/Collatz/}, no \texttt{sorry}, standard axioms only; (P) and Tao enter as
+explicit hypotheses. \emph{Paper proofs} (Lemma~A, M, R, Lemma~G, PFI$^\star$, Theorem~U, the renewal coupling) audited line by line by the
+Skeptic. \emph{Computation}: exact gate masses to $X=2^{24}$; Fourier sups by a banded exact recursion, cross-checked by full DP for
+$j\le18$, a 40-digit rerun to $j=300$ and the Skeptic's independent code at $j=18,200,300,1000$. \emph{Not checked}: Mazur's proof of (P).}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+T.~Tao, Forum Math.\ Pi 10 (2022), arXiv:1909.03562.
+J.\,C.~Lagarias, Amer.\ Math.\ Monthly 92 (1985).
+D.~Barina, J.\ Supercomput.\ 81 (2025) 810.
+Mazur, ProofAtlas (2026 preprint), and v2 Thm~3.1.
+Vasilyev, arXiv:2611.20344.
+Pratiher, arXiv:1608.03600v8.
+A.~Kontorovich, J.\,C.~Lagarias, arXiv:0910.1944.
+egbenedict/collatz-research, \texttt{ideas/log.md} I-007, I-008.\par
+}
+
+\end{document}

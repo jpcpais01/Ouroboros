@@ -1,0 +1,192 @@
+% One-page paper: Theorem M0 (Ouroboros council, session 20261209-collatz)
+% Build: pdflatex m0.tex  (TeX Live; packages: newtx, inter, tikz, geometry, microtype)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{}
+\theoremstyle{tight}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\thetheorem}{M0}
+\renewcommand{\thelemma}{P}
+\renewcommand{\theproposition}{1}
+\newtheoremstyle{tightrm}{3pt}{3pt}{}{}{\bfseries}{.}{0.4em}{}
+\theoremstyle{tightrm}
+\newtheorem*{example}{Example}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\dio}{dio}
+\DeclareMathOperator{\rep}{rep}
+
+\begin{document}
+
+\twocolumn[{%
+% ---------- Header band: logo left, "Oazy AI Research" beside it ----------
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}Ouroboros\,\textperiodcentered\,mathematics \& computation\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}Report 2026-1\quad 9 December 2026};\end{tikzpicture}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+No rational number has a Thue--Morse parity word under $dx+1$:\\
+a 2-adic Mahler exclusion past the repetition wall}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261209-collatz}}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} For every odd $d\ge3$ and every constant-weight $k$-uniform binary morphism with an aperiodic fixed
+point $v$, the 2-adic number $\Phi_d(v)$ whose $dx+1$ parity word is $v$ is transcendental (Theorem~M0), so no rational
+number has such a parity word, even eventually. The proof runs Mahler's order-one method at the place $2$ (Lemma~P),
+where the archimedean size of the point $2^k/d^m$ never enters. Thue--Morse under $11x+1$, beyond the reach of the
+Liouville/repetition method, is the model case. This excludes a measure-zero family of words; it does not prove Collatz.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{Setting: parity words and the repetition wall}
+For odd $d\ge3$ let $T_d(x)=x/2$ if $x$ is even and $(dx+1)/2$ if $x$ is odd, on the 2-adic integers $\Z_2$
+($T_3$ is the Collatz map). The \emph{parity word} of $x$ is $v(x)=(T_d^jx\bmod 2)_{j\ge0}\in\{0,1\}^{\mathbb N}$.
+The map $x\mapsto v(x)$ is a bijection $\Z_2\to\{0,1\}^{\mathbb N}$ (Lagarias 1985; Bernstein--Lagarias 1996) with inverse
+\[
+  \Phi_d(v)=-\sum_{i\ge0}2^{k_i}d^{-(i+1)},\qquad k_0<k_1<\cdots\ \text{the positions of the ones.}
+\]
+Periodic words come from rationals; Lagarias' open periodicity conjecture ($d=3$) says the converse. We ask which
+\emph{structured} aperiodic words can be parity words of rationals.
+
+\emph{The wall.} If the word of $x=a/b$ contains a long repetition $V^w$, then $x$ (after a shift) is 2-adically close to $r_V$,
+and once the agreement $2^{|V^w|}$ beats the height $|a(2^{|V|}-d^m)-b\,c_V|\approx2^{\kappa|V|}$ the two must be equal.
+Here $\kappa=\max(1,\beta\log_2 d)$ is the \emph{height loss} and $\beta$ the frequency of ones. This Liouville-type
+argument shows an aperiodic rational word has Diophantine exponent $\dio(v)\le\log_2d$, and that a single
+repetition excludes a word $u$ exactly when $\kappa<\rep(u)/(\rep(u)-1)$, and never when $\kappa$ is larger (session results
+S, R, H4). For $3x+1$ it excludes every Sturmian word, but it fails on words with few long repetitions. The Thue--Morse word $t=0110\,1001\,1001\,0110\cdots$ under $11x+1$ has $\kappa_{11}=\tfrac12\log_2 11=1.7297>5/3=\dio(t)$,
+so no repetition argument certifies it.
+
+\section{Main result}
+Let $\sigma$ be a $k$-uniform morphism of $\{0,1\}$ of \emph{constant weight} $m=|\sigma(0)|_1=|\sigma(1)|_1$, with fixed
+point $v=\sigma(v)$, and put $a_e(z)=\sum_{r<k}\sigma(e)_r z^r$.
+
+\begin{proposition}[Mahler identity]
+With $z=2^k/d^m$ and $V(z)=\sum_t v_tz^t$, there are rationals $g_0,g_1$ with
+\[
+  \Phi_d(v)=-\frac{g_0}{1-z}-(g_1-g_0)\,V(z),\quad
+  V(z)=\frac{a_0(z)}{1-z^k}+(a_1-a_0)(z)\,V(z^k).
+\]
+\end{proposition}
+\noindent Split $t=kq+r$: the number of ones before $t$ is $mq+(\text{ones of }\sigma(v_q)\text{ before }r)$, and constant weight makes the
+sum factor. So $\Phi_d(v)$ is the value of an \emph{order-one Mahler function} at a point with $|z|_2=2^{-k}<1$.
+
+\begin{lemma}[$p$-adic order-one Mahler]
+Let $f\in\Z[[z]]$ be transcendental over $\Q(z)$, $f=A+B\,f(z^k)$ with $A\in\Z[[z]]\cap\Q(z)$, $B\in\Z[z]$, and
+$\alpha\in\Q$ with $0<|\alpha|_p<1$ and $B(\alpha^{k^j})\ne0$ for all $j$. Then $f(\alpha)\in\Q_p$ is transcendental.
+\end{lemma}
+\noindent\emph{Proof sketch.} If $\beta=f(\alpha)$ were algebraic, take $E=\sum_{i,j\le L}a_{ij}z^if^j\in\Z[[z]]$, not
+zero, vanishing to order $T\ge L^2$. Iterating the functional equation puts every $E(\alpha^{k^n})$ in $\Q(\beta)$ with
+height $O(Lk^n)$, while the ultrametric inequality gives exactly $|E(\alpha^{k^n})|_p=|e_T|_p|\alpha|_p^{Tk^n}\ne0$, with
+no zero estimate or Siegel lemma needed. Liouville's inequality at $p$ then fails for large $L$. \qed
+
+\begin{theorem}
+For every odd $d\ge3$ and every constant-weight $k$-uniform binary morphism $\sigma$ with an aperiodic fixed point $v$,
+$\Phi_d(v)$ is transcendental. Hence no algebraic $x\in\Z_2$, in particular no rational, has a $T_d$-parity word
+with a tail equal to $v$ or to a fixed point of any power $\sigma^j$.
+\end{theorem}
+\noindent\emph{Proof.} Apply Lemma~P with $p=2$, $\alpha=z$, $f=V$, $A=a_0/(1-z^k)$, $B=a_1-a_0\neq0$.
+If $r_0$ is the first index where $\sigma(0)$ and $\sigma(1)$ differ, then $v_2(B(z^{k^j}))=r_0k^{j+1}$ and $v_2(g_1-g_0)=r_0$, so
+neither vanishes. $V$ has $0/1$ coefficients, so by P\'olya--Carlson it is rational or has the unit circle as natural
+boundary; rational would force $v$ eventually periodic. So $V(z)$, hence $\Phi_d(v)$, is transcendental. Tails are
+covered because $\Phi_d(S^jv)=T_d^j\Phi_d(v)$ and $T_d$ preserves algebraicity. \qed
+
+\begin{example}
+Thue--Morse ($0\mapsto01$, $1\mapsto10$; $k=2$, $m=1$, $z=4/d$) is excluded for every odd $d$. Under $11x+1$
+this is the first exclusion past the repetition wall above, granted $\dio(t)\le5/3$ (see the status note).
+\end{example}
+\noindent\emph{Why it works.} The height loss $d^m>2^k$, fatal in the exponent of the repetition method, enters Lemma~P
+only through the constant $h(\alpha)$.
+
+\section{Other results of the session}
+\begin{itemize}
+\item \textbf{Theorem A$_5$} (modulo Bugeaud--Kim, Trans.\ AMS 2019, Thm~3.4). No rational in $\Z_2$ has an eventually
+Sturmian parity word under $5x+1$, at any slope or intercept: rational words have $\dio\le\log_25=2.3219$, Sturmian words
+have $\dio\ge\mu^*=\tfrac53+\tfrac{4\sqrt{10}}{15}=2.5099$.
+\item \textbf{Exact $7x+1$ threshold} (same dependence, plus BK \S7 and Lemma~10.3). The repetition method excludes every
+eventually Sturmian $T_7$-word of slope $\alpha<\alpha_7=\mu^*/\log_27=0.894059$, and provably fails on a Sturmian word at a dense
+set of slopes in $(\alpha_7,1)$. This is a limit of the method, not a counterexample.
+\item \textbf{Theorem U} (Tao's Fourier side). For Tao's Syracuse variable and $0\le s\le n\log_23$,
+$|\hat\mu_n(2^s)|\le\big(\sum_{i\le n}|\hat\mu_i(1)|\,\zeta^{i}\big)\,3^{-(1-H(\theta))n}$, $\zeta=1/(\log_23-1)$, $\theta=\log_32$.
+So the whole sub-critical resonant family decays exponentially iff the single sequence $\hat\mu_i(1)$ does, and
+square-root cancellation there suffices ($\zeta<\sqrt3$). Tao proved $O(n^{-A})$ and asked for $O(e^{-cn})$.
+\item \textbf{Certified bounds.} For $n\le1000$, $\max_s|\hat\mu_n(2^s)|\ge0.6\,n^{-3/2}\,3^{-(1-H(\theta))n}$, and for
+$n\le600$, $\max_{s\le n\log_23}|\hat\mu_n(2^s)|\le0.834\cdot3^{-(1-H(\theta))n}$: the Cramér rate $0.05498$, which we believe exact.
+\end{itemize}
+
+\section{Status and novelty}
+M0 and Lemma~P have complete written proofs; A$_5$ and the $7x+1$ threshold are proven modulo cited theorems.
+M0, A$_5$, the $7x+1$ threshold and Theorem~U's reduction are \emph{apparently new}, judged by a time-boxed literature search
+(about 25 queries; some 2026 preprints could not be read in full). Nothing here has been refereed and we claim no priority.
+Special cases of Lemma~P are in print (T.-Q.~Wang, Acta Math.\ Sinica 2006; Wang--Xu, Adv.\ Math.\ China 2006); we did not
+check whether they cover $\alpha=2^k/d^m$. The $3x+1$ Sturmian exclusion is known (Allikvere; Bondurant-David, 2026 preprints).
+The lower bound $\dio(t)\ge5/3$ is from Adamczewski--Cassaigne (Compositio 2006); the upper bound $\dio(t)\le5/3$, needed only for
+``past the wall'', was \emph{checked} on the first $2^{17}$ letters, not proven. M0 itself does not depend on it.\footnote[2]{\scriptsize
+\textbf{How this was checked.} Seven AI council members proposed, proved and audited each result; full record in the
+repository (\texttt{council/sessions/20261209-collatz/}: \texttt{writeup.md}, \texttt{transcript.md}, \texttt{work/};
+\texttt{notebook/verified.md} V-011, V-013).
+\emph{Proofs:} Lemma~P and M0 were written by the Skeptic and redone line by line by a second reader (the Intuitionist),
+who found no gap; the $7x+1$ threshold was audited line by line by the Craftsman, Theorem~U by the Skeptic; A$_5$ is the Skeptic's short proof from cited theorems.
+\emph{Exact computation:} the Mahler identity was checked mod $2^{600}$ for 5 morphisms $\times$ 7 values of $d$, and
+by an independent code path for 360 (morphism,\,$d$) pairs mod $2^{400}$ and 216 real-place cases to $10^{-40}$; the
+2-adic valuations in Lemma~P were verified exactly; LLL finds no algebraic relation of degree $\le8$ for $\Phi_{11}(t)\bmod2^{400}$.
+\emph{Ball arithmetic:} the Fourier lower bounds use Arb interval arithmetic (320 to $400+n/2$ bits) with exact rational tail
+bounds; the upper bound uses exact integer and dyadic arithmetic over all 286{,}069 pairs $(n,s)$.
+\emph{Lean~4 + Mathlib} (v4.36.0; no \texttt{sorry}, standard axioms only): the arithmetic steps of the shadowing lemma and of
+the Liouville inequality (Theorem~S, $d=3$) behind the repetition wall in \S1 are machine-checked. \textbf{Not} checked in Lean:
+the assembly of Theorem~S, the Mahler identity, Lemma~P, Theorem~M0, A$_5$, the $7x+1$ threshold and Theorem~U. These rest on
+written proofs, independent audits and the computations above.}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+J.\,C.~Lagarias, Amer.\ Math.\ Monthly 92 (1985).
+D.\,J.~Bernstein, J.\,C.~Lagarias, Canad.\ J.\ Math.\ 48 (1996).
+T.~Tao, Forum Math.\ Pi 10 (2022).
+Y.~Bugeaud, D.\,H.~Kim, Trans.\ AMS 371 (2019).
+B.~Adamczewski, J.~Cassaigne, Compositio Math.\ 142 (2006).
+K.~Mahler, Math.\ Ann.\ 101 (1929).
+T.-Q.~Wang, Acta Math.\ Sinica 22 (2006).
+T.-Q.~Wang, G.-S.~Xu, Adv.\ Math.\ (China) 35 (2006).\par
+}
+
+\end{document}

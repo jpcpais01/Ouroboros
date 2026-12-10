@@ -155,6 +155,25 @@
           <figcaption>Thin trees proven; surgery fakes show the limit · papercut shadow-box</figcaption>
         </figure>
 
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorems M and R</span><span>session 20261210-collatz-iii</span></header>
+            <p class="th-body">A backward tree of the 3<i>x</i>+1 map whose smallest member is <i>m</i> has logarithmic density at most (log&nbsp;<i>m</i>)<sup>−<i>c</i></sup>, and so does every tree along a backward ray. A Lean-checked surgery fake shows that no robust density input can go further.</p>
+            <ul class="status">
+              <li><span class="tag t-proven">proven*</span>Written proofs audited line by line. *Modulo Tao (2019); in natural density modulo Mazur.</li>
+              <li><span class="tag t-checked">Lean</span>The surgery fake and the implications are machine-checked, standard axioms only.</li>
+              <li><span class="tag t-believed">believed</span>Theorems M and R apparently new; the surgery idea is partly known.</li>
+              <li><span class="tag t-open">not yet</span>Not refereed. Does not prove Collatz.</li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-collatz-iii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-collatz-iii-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/collatz-iii-page.webp" alt="First page of the one-page paper on Theorems M and R and the surgery fake." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
         <h4 class="ch-sub">Results</h4>
         <ul class="findings">
           <li><span class="tag t-proven">proven</span><b>Lemma A: no atoms</b><p>Unconditionally, no single number catches more than x<sup>−0.0477</sup> of Tao's first-passage law below x.</p></li>
@@ -173,6 +192,7 @@
         <p class="caveat">25 Lean files in the Collatz library, standard axioms only. Mazur's (P) is an unrefereed preprint and enters as an explicit hypothesis. Nothing here is refereed, and it does not prove Collatz.</p>
 
         <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/oazy-collatz-iii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
           <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
           <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/Collatz" target="_blank" rel="noopener">Lean library</a>
           <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii" target="_blank" rel="noopener">Transcript</a>
@@ -197,6 +217,25 @@
           <figcaption>One tree against all orbits; one beam missing · illuminated manuscript</figcaption>
         </figure>
 
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorem R, the race</span><span>session 20261209-collatz-ii</span></header>
+            <p class="th-body">If, at the least counterexample <i>y</i>, the backward tree of <i>Ty</i> is denser than the set of orbits that never drop below <i>y</i>, there is no counterexample: no cycle and no divergent orbit. Given Mazur's (P), the converse holds too.</p>
+            <ul class="status">
+              <li><span class="tag t-checked">Lean</span>Proven in Lean 4 with (P) as an explicit hypothesis; 14 files, standard axioms.</li>
+              <li><span class="tag t-proven">proven</span>Three Lean counter-models: soft density axioms cannot close the race.</li>
+              <li><span class="tag t-believed">believed</span>The race and the counter-models apparently new; several pieces known.</li>
+              <li><span class="tag t-open">not yet</span>Not refereed. Mazur's (P) is an unrefereed preprint.</li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-collatz-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-collatz-ii-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/collatz-ii-page.webp" alt="First page of the one-page paper on the density race." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
         <h4 class="ch-sub">Results</h4>
         <ul class="findings">
           <li><span class="tag t-checked">proven · Lean</span><b>The race</b><p>Given Mazur's claimed theorem that every backward tree has positive density, Collatz is equivalent to one inequality at one scale: the tree must outweigh the orbits that stay high.</p></li>
@@ -215,6 +254,7 @@
         <p class="caveat">14 Lean files, standard axioms only. Mazur's result is an unrefereed 2026 preprint whose proof we could not rebuild, so it enters every Lean theorem as an explicit hypothesis. Nothing here is refereed, and it does not prove Collatz.</p>
 
         <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/oazy-collatz-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
           <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261209-collatz-ii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
           <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/Collatz" target="_blank" rel="noopener">Lean library</a>
           <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261209-collatz-ii" target="_blank" rel="noopener">Transcript</a>
@@ -361,6 +401,25 @@
           <figcaption>Three bodies write continued fractions · Ottoman miniature</figcaption>
         </figure>
 
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorems I and II</span><span>session 20261210-three-body</span></header>
+            <p class="th-body">The symmetries a periodic three-body orbit can have are read off the continued-fraction root of its class. In the strong-force model the action per syzygy lies in (π,&nbsp;<i>D</i>], with equality only for powers of the figure-eight.</p>
+            <ul class="status">
+              <li><span class="tag t-proven">proven</span>Written proofs; Theorem II.3 signed by the Skeptic.</li>
+              <li><span class="tag t-checked">Lean core</span>Algebraic and combinatorial core in 8 Lean files, standard axioms.</li>
+              <li><span class="tag t-believed">believed</span>The formula and the figure-eight ceiling apparently new; the embedding is classical.</li>
+              <li><span class="tag t-open">not yet</span>Not refereed. In Newton's gravity these are necessary conditions only.</li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-three-body-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-three-body-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/three-body-page.webp" alt="First page of the one-page paper on the modular dictionary and the figure-eight." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
         <h4 class="ch-sub">Results</h4>
         <ul class="findings">
           <li><span class="tag t-checked">proven · Lean core</span><b>The stabiliser formula</b><p>The symmetries a periodic orbit can have are read off the continued-fraction root of its class. Any masses, any potential.</p></li>
@@ -379,6 +438,7 @@
         <p class="caveat">8 Lean files, standard axioms only, cover the algebraic and combinatorial core. The uniformisation, reduction theory and Riemannian geometry stay on paper. The symmetry embedding itself is classical; parts of the strong-force picture are in Montgomery (2005). Nothing here is refereed.</p>
 
         <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/oazy-three-body-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
           <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-three-body/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
           <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/ThreeBody" target="_blank" rel="noopener">Lean library</a>
           <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261210-three-body" target="_blank" rel="noopener">Transcript</a>

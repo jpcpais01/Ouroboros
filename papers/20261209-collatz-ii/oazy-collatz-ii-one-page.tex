@@ -1,0 +1,170 @@
+% One-page paper, Ouroboros council session 20261209-collatz-ii. Build: pdflatex oazy-collatz-ii-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+\newtheoremstyle{tightrm}{3pt}{3pt}{}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tightrm}
+\newtheorem*{genrm}{}
+\newenvironment{rmk}[1]{\begin{genrm}[#1]}{\end{genrm}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dlog}{d_{\log}}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,mathematics \& computation}{Report 2026-2\quad 10 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+One tree against all orbits: a Lean-checked density race\\
+for the $3x+1$ problem, and the one beam that is missing}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261209-collatz-ii}}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} Collatz is a race between two densities: one backward tree $B(a)$, which a 2026 preprint of Mazur claims
+always has positive lower density, against the set of integers whose orbit never drops below $y$, which Tao (2019) showed is
+logarithmically thin. We prove in Lean~4 that, at the scale of the least counterexample, the tree must win: if it does, there is no
+counterexample of either kind, cycle or divergent orbit (Theorem~R). Given Mazur's claim, uniform decay of tree densities is
+\emph{equivalent} to ``no divergent orbit and no fat backward ray'' (Theorem~N). Three Lean counter-models show that none of the soft
+density axioms we tested can supply that decay. Every route ends at one statement, G1: an upper bound on the density of a
+\emph{single} tree. This is a map of the problem; it does not prove Collatz.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{Setting}
+Let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. The \emph{backward tree} of $a$ is $B(a)=\{m:\exists k,\ T^km=a\}$,
+and $\mathrm{above}(y)=\{N:\ T^kN\ge y\ \forall k\}$ is the set of orbits that never drop below $y$. We write $d,\ \underline d,\ \overline d$
+for natural density and $\dlog$ for logarithmic density. Two external inputs frame everything:
+\begin{itemize}
+\item \textbf{Tao (2019):} $\overline d_{\log}(\mathrm{above}\,y)\to0$ as $y\to\infty$ (almost all orbits attain almost bounded values).
+\item \textbf{(P), Mazur (2026 preprint):} $\underline d\,B(a)>0$ for every $a\ge1$ with $3\nmid a$. Its Lean statement says exactly
+this; we could not rebuild the proof, and it is unrefereed. In our Lean files (P) is never imported: it is an explicit hypothesis.
+\end{itemize}
+A point $a$ is \emph{$\varepsilon$-fat} if $\underline d\,B(a)\ge\varepsilon$; a \emph{fat ray} is an injective backward path
+$x_0\leftarrow x_1\leftarrow\cdots$ of $\varepsilon$-fat points.
+
+\section{Main results}
+The key observation is elementary. If $y$ is the least positive integer that never reaches $1$, then $y$ is odd,
+$y\ge3$, and every orbit through $Ty$ stays $\ge y$: $\;B(Ty)\subseteq\mathrm{above}(y)$.
+
+\begin{thm}{Theorem R (the race)}
+Let $\delta_{\rm lo}\le\delta_{\rm hi}$ be set functions on $\N$ with $\delta_{\rm hi}$ monotone, and let every $1\le n<V$ reach $1$.
+If for every odd $y\ge\max(V,3)$
+\[
+  \delta_{\rm hi}\big(\mathrm{above}(y)\big)\;<\;\delta_{\rm lo}\big(B(Ty)\big),
+\]
+then every $n\ge1$ reaches $1$. Given (P), the converse also holds.
+\end{thm}
+\noindent So both halves of the conjecture, cycles and divergence, are \emph{one comparison at one scale}: Tao's side
+(orbits that stay high) must lose to Mazur's side (one tree at $Ty\approx\tfrac32y$). It should be run in logarithmic density, which is
+what Tao controls; (P) passes to $\underline d_{\log}\ge\underline d$. Barina's verification lets one take $V=2^{71}$.
+
+\begin{thm}{Theorem N (trees shrink $\Leftrightarrow$ nothing escapes)}
+Assume (P). Then $\underline d\,B(a)\to0$ as $a\to\infty$ if and only if every orbit is finite and, for every $\varepsilon>0$,
+there is no $\varepsilon$-fat ray.
+\end{thm}
+\noindent The direction ``$\Leftarrow$'' needs no (P): it is König's lemma applied to an antichain of fat points, which has at most
+$1/\varepsilon$ elements because orbit-incomparable points have disjoint trees. Decay is needed only on sparse windows
+$[Y,2Y)$, since forward and backward steps are at most $\times2$ (\emph{gates}); second-moment (collision, Pareto) bounds on those
+windows are equivalent, exactly computable forms.
+
+\begin{thm}{Theorem S (soft density axioms are too weak)}
+Each of the following admits a set function $\delta$ with a $\tfrac12$-fat ray: (i) monotone, superadditive and positive on every
+tree; (ii) in addition finitely additive, null on points and covariant under both branches,
+$\delta(2S)=\tfrac12\delta(S)$, $\delta(\tfrac{3S_{\rm odd}+1}{2})=\tfrac23\delta(S_{\rm odd})$; (iii) the same, built from natural density
+in Lean, with $\delta\ge\tfrac12\underline d$ and (P) as the only hypothesis.
+\end{thm}
+\noindent Every property preserved by \emph{conditioning on a tree} is too weak, by one construction. Translation invariance is too
+weak too, conditionally on a believed ``synchronous windows'' statement; translation invariance together with both covariances is open.
+By contrast the $3$-adic model has no atoms: every stationary family on $\Z/3^k$ has $\max\mu_k\le(2/3)^k$ (Lean). The chain
+$a,2a,4a,\dots$ closes up in $\Z_3$ and runs to infinity in $\N$; that is where the proof breaks.
+
+\section{The missing beam, and other results}
+\textbf{G1.} \emph{An upper bound on $\overline d\,B(x)$, uniform along rays or on a sequence of windows, precise to the mass of a single
+tree.} Uniform N, the gates, the collision bounds and the race at the least counterexample are each G1 in disguise. Tao's Remark~1.16
+names the same obstruction from the mixing side: natural density needs fine-scale mixing of the entire affine map.
+\begin{itemize}
+\item \textbf{Cycles} (Lean + search). Every rational cycle of type $(K,m)$ has a point with $|z|\le X^*(K,m)\approx m/3|K\ln2-m\ln3|$,
+whatever the denominator. With an exhaustive search ($1.57\cdot10^{10}$ starts) this checks $\min|x|\le17b$ for every rational cycle
+of length $K\le3161$.
+\item \textbf{The $L^2$ borderline.} Tao's Syracuse measure on $\Z_3$ is absolutely continuous (modulo Tao), and unconditionally has
+no density in $L^2$.
+\item \textbf{The number 2} (believed). $F(q)=3^{q-1}/(2^q-1)$ has roots $q=1,2$; the root $2$ appears as the height exponent, the $L^2$
+borderline and the Pareto index of tree densities ($t^2\#\{w>t\}/Y$ flat at $1.1$--$1.2$).
+\end{itemize}
+
+\section{Status and novelty}
+The race, Theorem~N, the gates, Theorem~S, the $X^*$ bound and the $3$-adic no-atom bound are proven in Lean; everything that
+uses (P) is an implication with (P) as hypothesis. Several pieces are known or partly known: Collatz $\Leftrightarrow$ density of the
+bad set is $0$, given (P), is Mazur's Cor.~1.2; (P)+(N) $\Rightarrow$ no divergence is the mechanism of Sultanow's Cor.~6(b); the
+register and pipe identities go back to Terras, Everett and Lagarias. \emph{Apparently new}, after four literature rounds: the race as a
+formal statement, the fat-point/ray formulation for Collatz, the counter-models, the gate lemmas, $g\notin L^2$ at the critical exponent,
+and the Lean library. Nothing here has been refereed, and the 2026 preprints we rely on are unrefereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members proposed, proved and audited each result over
+42 turns; full record in the repository (\texttt{council/sessions/20261209-collatz-ii/}: \texttt{writeup.md}, \texttt{transcript.md},
+\texttt{work/}). \emph{Lean~4 + Mathlib} (v4.36.0): 14 files in \texttt{lean/Ouroboros/Collatz/}, no \texttt{sorry}; the 32 key theorems
+use only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; every statement re-read by a second member.
+\emph{Paper proofs} (absolute continuity, $g\notin L^q$ for $q\ge2$, the spine lemma) were audited line by line by the Skeptic.
+\emph{Cycle search}: one C program; the Skeptic rebuilt the plan independently (same 281 denominator--sign pairs) and re-ran five cases in
+Python with identical cycle lists. \emph{Not checked}: Mazur's proof of (P), and Sultanow's Thm~3 and Prop.~7(a).}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+T.~Tao, Forum Math.\ Pi 10 (2022), arXiv:1909.03562.
+J.\,C.~Lagarias, Amer.\ Math.\ Monthly 92 (1985).
+D.~Barina, J.\ Supercomput.\ 81 (2025) 810.
+Mazur, ``Positive lower density of Collatz predecessors'', ProofAtlas (2026 preprint).
+Sultanow, Preprints.org 202610.2552 (2026).
+A.~Kontorovich, J.\,C.~Lagarias, arXiv:0910.1944.
+Y.~Guivarc'h (1990); Q.~Liu (2000).\par
+}
+
+\end{document}
