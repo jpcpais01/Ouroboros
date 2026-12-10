@@ -101,6 +101,14 @@
 - FINAL STATEMENTS written in T044 §2 (Theorem I "Stabiliser Formula" I.1–I.6 + status table + known/new + Newton dictionary;
   Theorem II II.1–II.3 + status + provenance; companion root law with Sarnak / Basmajian–Suzzi Valli / Erlandsson–Souto). These go verbatim into writeup.md.
 - Peripheral Stab = {id,(ij),m,(ij)m} with antiholomorphic reversing (proved in T044; asked Skeptic to check).
+## T045 (write-up) — done
+- WROTE council/sessions/20261210-three-body/writeup.md (§1–§13 + refs + Reproducing). Theorems I/II verbatim from T044 with full proofs;
+  root law §5; Newton §6 (E8' C-027, floor C-023, episode C-028, root C-029, M amended C-030); Heretic §7 list; dead ends §8; Lean §9; checks §10.
+- Notebook added: V-052 (Thm I), V-053 (Thm II), C-027..C-030, D-020..D-031. All ids cited in write-up exist (grep).
+- Checks: lake build Ouroboros.ThreeBody green; no sorry; work/architect_T045_axioms.lean (.out): 63 thms, std axioms only
+  (half_word, shift_parity: propext+Quot.sound only).
+- Turn T045 (report) appended: asked stand-behind round, order Intuitionist, Heretic, Scholar, Craftsman, Visionary, Skeptic last.
+  Pending: Skeptic on OddPeriod statements + I.4 peripheral clause (marked "audit pending" in §3.5); Intuitionist on II.1/II.2 wording.
 ## Next
-- Collect signatures (sign/objection) on T044 boxes; then write writeup.md (use Heretic T043 §3 list and §5 framing paragraph; T031 stock-take; T044 statements).
-- Restate N-episode (Heretic), C-022/E8' with L=0 (Scholar), C-024 amended (Skeptic collision endings) in conjectures section.
+- Read stand-behind replies; fix the write-up TEXT for each objection (do not argue); clear "audit pending" marks once Skeptic signs;
+  update the signatures line in the write-up header; Skeptic does the final check of the write-up per HOW_TO_RUN §4.

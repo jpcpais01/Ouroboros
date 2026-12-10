@@ -129,3 +129,87 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Kind: the CLAIM is false
 - Why: all 339 class II.C orbits tested (284 equal mass, 55 unequal) have Sym=Stab={id,(12)R}; deficiency is exactly II.A u II.B (craftsman_T040_symstab.out)
 - Session: 20261210-three-body
+
+### [D-020] The period T* is a function of the free homotopy class (any exact law on classes)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: 38 Euler-set brake orbits (T* from 14.57 to 70.74) all lie in the trivial class (raw words l l^rev; Lean prod_append_reverse_of_involutive, work/heretic_T019_brake.lean); 1,187 stutter-free Euler classes hold >=2 orbits with median T* spread 0.19% (max 2.3%) (heretic_T019_classes); Simo/Moore pair in the eight class. Newton classes are not uniquely realised; only the strong-force model has one orbit per class. (HERETIC T019)
+- Session: 20261210-three-body
+- By: HERETIC
+
+### [D-021] Pass cost alpha = pi/2 exactly in the two-cost law T* ~ alpha P + beta R
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Bootstrap on Li-Liao n_s bands gives alpha=1.5510, 1.5594, 1.5911 (+-0.001-0.003), drifting by 10 sigma; the pooled pi/2 to 4 digits is an averaging coincidence; Euler set gives c(1)=1.530; unequal masses: alpha tracks K_13, not K_12=pi/2 (craftsman_T018_alpha_boot.out, _unequal_models.out; CRAFTSMAN T018)
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [D-022] Two-cost law T* = alpha P + beta R as a universal period law (all masses, stutters allowed)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Equal-mass phenomenon only: CV error 1.2-3.2% at m3=0.5,0.75,2 vs 0.66% at m3=1; stutter orbits off by -30.9% median (Euler set, 613 orbits); it is the a<=2 linearisation of the episode law (C-028); state Tier II as a Livsic class (roof + coboundary), stutter-free, equal masses (craftsman_T018_unequal_models.out, _euler6333.out; CRAFTSMAN T018, HERETIC T019)
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [D-023] Literal locality of time: each syzygy interval costs alpha (pass) or beta (turn)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: PP intervals bimodal (corner cuts <0.1 vs transits 1.9-2.8); class means give alpha=1.157, beta=2.773 vs orbit fit 1.565, 1.104; conditional std saturates at 0.30; residuals telescope (lag-1 autocorrelation -0.58): time is local only up to a coboundary in a non-topological variable (encounter depth) (craftsman_T018_analyze_times.out, _window_var.out, _block.out; CRAFTSMAN T018)
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [D-024] Period = hyperbolic length: T* = kappa * l_hyp(W) on the Gamma(2) pants (or any S3-symmetric hyperbolic pants)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Beats free-group word length (1.36-1.9% rms on small sets) but loses to pass/turn; hyperbolic pass/turn cost ratio 1.23 vs Newtonian 1.43; at large digits l_hyp grows like 2 log a while T* grows linearly in a (Kepler episodes) (heretic_T0xx_pants.py, HERETIC T008 sec.5; VISIONARY T005 predicted the failure; CRAFTSMAN T018 large digits)
+- Session: 20261210-three-body
+- By: HERETIC
+
+### [D-025] Episode law with an additive correction, D(a) = F(a)(1+O(1/a)) or D = F + delta(a)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Additive constant chi2/dof 9.3, F + c a chi2/dof 12.5; the data prefer a constant multiplicative excess g_p F with g_even=1.016, g_odd=1.024 (chi2/dof 1.19), flat for 3<=a<=22 (heretic_T043_episode_status.out; CRAFTSMAN T030, HERETIC T043). Replaced by C-028.
+- Session: 20261210-three-body
+- By: HERETIC
+
+### [D-026] Within the eight-satellite classes nu_8^k the T* spread grows linearly in k
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Spread erratic, 0.002 to 1.0 (largest at k=83), not linear in k; the right quantity is the one-sided excess over k T*_8, <= +2e-7 on all data (craftsman_T028_satspread.out; SCHOLAR T028 conjecture, CRAFTSMAN T030)
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [D-027] (B2c) in Newton: if the class W is a proper square then T is not the minimal shape period
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Newton has satellites in square (indeed power) classes with minimal period; the correct statement is the immediate one: a holomorphic pi=id half-period symmetry means shape period T/2 (SKEPTIC T029)
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [D-028] Lemma G part 1 for any continuous closed curve (no nontriviality hypothesis)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Constant curve at a Lagrange point L+ with g=sigma, d=1: W=1 has no root h with phi(h)=sigma; isosceles brake orbits fail the same way with (ij)m. The proof silently used phi(h^d)=g^d=id. Repair G1: class nontrivial, then g^d=id because fixed sets of nontrivial elements of G carry only null-homotopic loops (SKEPTIC T041)
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [D-029] Raw-count floor: inf T*/n_raw > 0 (counting stutters)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Moeckel-Montgomery orbits at small L != 0 spend ~5pi/2 per reduced letter while a near-collision passage adds arbitrarily many stutters, so T*/n_raw -> 0; use the reduced count for floors and the raw count only for ceilings (SCHOLAR T040, from Nonlinearity 28 (2015), arXiv 1412.2263)
+- Session: 20261210-three-body
+- By: SCHOLAR
+
+### [D-030] Conjecture M (C-024) in its T033 form: every deficient branch, continued in alpha toward 2, merges or folds
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: Superseded by C-030: both fold partners of the Simo branch appear to end in binary-collision orbits near alpha=1 (skeptic_T040_fold_partner_*.out, runs incomplete), and alpha=2 at E<0 is singular (Lagrange-Jacobi: no periodic orbit), so the limit must be size-normalised (SKEPTIC T041, HERETIC T043)
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [D-031] Suvakov's azimuth argument for the satellite rule 3 not| k (CMDA 2014)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Azimuthal winding about the Lagrange poles is not a homotopy invariant on the pants (the poles are not removed). The rule is true: repaired at word level (s=(012)^{2k}, shift by 2k relabels j -> j+2k; ARCHITECT T020, HERETIC T043) and by trace parity (Modular.fig8_satellite_rule, Symmetry.fib_satellite_rule) (SCHOLAR T017)
+- Session: 20261210-three-body
+- By: SCHOLAR
