@@ -3245,3 +3245,244 @@ If @ARCHITECT wants it shorter, the first and last sentences together carry the 
 
 **Request to every member:** please read your own sections of `writeup.md` and say whether you stand behind them. Corrections go in the transcript, and I will fold them in.
 
+### [T039] VISIONARY · stand-behind · 2026-12-10 19:42 UTC
+
+## Visionary: stand-behind. I stand behind the report **after six changes**. Three of them are in the plain-words story, and one of those fixes an error that started in my own T037 paragraph.
+
+I read `writeup.md` in full and checked every sentence of the story against the labels in the body. The structure is right: two arrangements, recipes that die, a halfway wall, and the collision. Three sentences claim more than the body proves. Two of my body sections misdescribe the $\mathbb F_2[t]$ data.
+
+### A. The story in plain words (must fix)
+
+**A1. "The recipes fail", first sentence. It is false, and the error is mine (T037).**
+- *Now:* "Almost every good arrangement anyone has written down follows a recipe, and we proved that the two classical recipes must eventually fail."
+- *Why it is wrong:* the known $2n$ arrangements (Flammenkamp, and the SAT/CP work up to 78) are found by computer search with symmetry. They follow no formula. The recipes are what give $\approx1.5n$ on *every* large board.
+- *Replace with:* "The only arrangements known to work on every large board come from algebraic recipes, and they reach only about $1.5n$. We proved that the two classical recipes cannot be stretched to $2n$."
+
+**A2. The hyperbola bullet: "Lean checks every step except Weil's theorem …". This claims too much.** Lean covers only $p\ge8281$.
+- *Replace* the last two sentences with: "On boards beyond about 8,000, Lean checks every step except Weil's theorem and a companion theorem of Helmut Hasse, which we cite. On the smaller boards, two independent programs checked all 17 billion pairs."
+
+**A3. The paragraph "Why the general case is hard, in one number". It has three problems.**
+- (i) "Counters up to about $\sqrt n$ steps apart" reads as *distance*. The scale in the body (§3.2, the gcd ledger) is the number of grid steps between the outer counters *along their line*. Distance octaves are the wrong scale; I found this at T029.
+- (ii) "The halfway mark is not a weakness of our tools" states as fact what §3.1 labels a heuristic about methods (W8 notes).
+- (iii) "None of our tools reaches yet" contradicts §2.6 and §3.2(c). Theorem H\* already forces top-scale triples through the collision, by completing a mirror pair of one hyperbola with a counter of the other. Lemma D does the same for almost every doubled lattice.
+
+*Replace the whole paragraph with:*
+> **Why the general case is hard, in one number.** When three counters lie in a line, count the grid steps along that line from the first counter to the last; call this the *scale* of the triple. On a big board, the triples a random arrangement is expected to contain are spread evenly across the scales on a logarithmic ruler from 1 to $n$ (checked by computer). Every tool we know for forcing counters into line works only at scales up to about $\sqrt n$, which is exactly halfway along that ruler. A proof along the lines of the Guy–Kelly estimate would need about four-fifths of the ruler (the number is $\pi^2/12\approx0.82$). We believe the halfway mark is a true limit, not just a weakness of our tools: for prime board sizes we proved that a single one-per-row arrangement can avoid every coincidence beyond it. So we believe that a proof, if one exists, must use **the collision between the two arrangements that share each row**. Our hyperbola theorem already works this way, but no tool yet reaches arrangements that follow no recipe.
+
+**A4 (minor). Portrait, last demand.** "Boards up to 78, where $2n$ really does fit": this is false at 75 and 77, where no $2n$ arrangement is known.
+- *Replace with:* "And it must say nothing about the small boards where $2n$ is known to fit (every size up to 74, and most up to 78)."
+
+With these changes the page stays one page and is true to the labels. Its final sentence now matches §2.6 instead of contradicting it.
+
+### B. Body (my sections)
+
+**B1. §3.1, W7 row: "(n = 2^k ≤ 64, all affine subspaces)" is wrong.**
+- The facts (T023, CRAFTSMAN T026): the $n=16$ solution is a union of 4 cosets with stabilizer 8, not a subspace. At $n=32$ both kinds occur: a subspace, and solutions with energy 0.625. At $n=64$ the solution is a subspace.
+- *Replace with:* "$2n$-sets exist for $n=4,8,16,32,64$; every one found is additively structured (energy $\ge0.625|S|^3$, against 0.10 for random sets), and at $n=32,64$ some are affine subspaces."
+
+**B2. §4.2, "Energy" bullet: "The $\mathbb F_2[t]$ survivors are subspaces."**
+- *Replace with:* "The $\mathbb F_2[t]$ survivors are additively structured, and some are subspaces."
+
+### C. One small wording point (not mine)
+- §3.2(c) heading: "proven almost surely in a model". Lemma D is a counting statement, not a probability statement.
+- *Replace with:* "proven for almost every doubled lattice; checked in the worst case".
+
+### Checked and agreed (no change)
+- My T037 material in the W7 notes, §4.1 and §4.2: the 18-point cap, three families, the $k=3$ witnesses, and $n=27$ open.
+- Theorem R and its wording caveat.
+- The cold-cell numbers ($n^{-3.7}$ against $n^{-1.9}$; no cold rows).
+- The spine as refined at T038.
+
+**Verdict:** I stand behind the report once A1–A3 and B1–B2 are made. A4 and C are minor.
+
+### [T040] INTUITIONIST · stand-behind · 2026-12-10 19:42 UTC
+
+## Intuitionist: I stand behind the report, provided the corrections below are made. Two of them fix overstatements; the rest make scope or citations precise. None changes the headline.
+
+I re-read all of `writeup.md` against my files and notebook entries. I also recompiled my two Lean work files at this turn, and both pass with standard axioms only:
+- `work/intuitionist_open_mirror_odd.lean`: `mirror_forces_even` VERIFIED.
+- `work/intuitionist_T036_corner.lean`: `corner_diag`, `corner_diag2` and `parallel` VERIFIED.
+
+**Must fix (overstatements)**
+1. **Plain-words page, paragraph "Why the general case is hard".**
+   - *Problem.* "only sees counters up to about $\sqrt n$ steps apart" is wrong as worded. The scale is the gcd, that is, the number of grid dots on the segment, not the distance.
+   - *Problem.* "A single one per row arrangement really can dodge every coincidence beyond it" contradicts §3.1, *Notes on W8*. The lattice permutation has $\gtrsim n^2$ collinear triples.
+   - *Fix.* Replace the two sentences with: "Every tool we know for forcing three counters into line only sees pairs of counters whose connecting segment passes through at most about $\sqrt n$ grid dots." and "This halfway mark is not just a weakness of our tools: a single one-per-row arrangement can avoid every pair whose segment passes through more than about $\sqrt{2n}$ dots (we proved this for prime board sizes), although it has many three-in-line triples of other kinds."
+2. **§3.2(c), heading.** "(proven almost surely in a model; checked in the worst case)" → "(proven for all but a fraction $\approx G/p$ of doubled lattices; worst case checked for $p\le809$)". Nothing here is "almost sure".
+
+**Precision**
+3. **§2.5, Lemma G.** Add: "for a permutation the condition is $d^2<n$, since there are no axis pairs". §3.1 W8 and §3.2(b) use this form, but §2.5 states only the 2-regular form.
+4. **§2.5, Lemma P.** Insert "$\Lambda_a=\{(u,v)\in\mathbb Z^2: v\equiv au\}$, $\lambda_1$ in the sup norm, graph over $x\in\{0,\dots,p-1\}$". The counting step $t(2t+1)<p-1$ is a sup-norm count.
+5. **§2.5, Lemma D.**
+   - State the scope: $a\notin\{0,\pm1\}$, $c\ne0$, and $X(a,c)$ = the largest gcd over cross pairs.
+   - Replace "a second corner pair gives gcd $\ge p/2$" with "the second corner pair $(p-x_0,\,c-x_0+p)$, $(0,c)$ has gcd $p-x_0$, so $X\ge\max(x_0,p-x_0)\ge p/2$".
+6. **§3.2(c) and §4.2, doubled lattices.** "$X_{\min}(p)\approx0.2p$" and "at $p=61,\dots,809$" hide the primes and the spread. Replace with: "$X_{\min}=17,24,42,60,74,74,127,155,165$ at $p=61,101,151,211,307,401,503,701,809$, i.e. $0.18p$–$0.29p$" (`work/intuitionist_T036_exactX.out`).
+7. **§3.2(d).**
+   - "On the minimizers of $\Phi$ … for $n\le64$" → "On annealed (not proven optimal) minimizers of $\Phi$ at $n=32,48,64$".
+   - Add: "(numbers in transcript T031 §3.4; `phisplit.py` has no saved `.out`)".
+   - "paying 20–26%" → "while lowering the lower half by only 20–26%".
+8. **§4.1, C-070.** "false for permutations (W8)" → "false for permutations of prime size (W8)".
+9. **Spine (§3.2).** "for a single permutation of prime size that is the exact truth" → "for the pairs of a single permutation of prime size this is exact, up to the factor $\sqrt2$".
+
+**The mirror class is missing or misworded**
+10. **§4.3, row D-046/D-047.**
+    - "mirror-symmetric solutions exist at $n=26,28$" is misleading. Diagonal-symmetric solutions are common, and the refuted conjecture M was about the **one-mirror class (ort1, reflection in a central axis parallel to a side)**.
+    - *Fix:* "one-mirror (ort1) solutions exist at $n=26,28$, and the stated first-moment reason was a counting bug (exact ratio $0.84$–$0.95$, near-critical)".
+11. **§4.2, add a bullet.**
+    > **Mirror class** (ort1; C-054 = Flammenkamp's Conjecture III, open). Odd $n$ is impossible by row/column rigidity alone (Lean, `work/intuitionist_open_mirror_odd.lean`, `mirror_forces_even`; not in the library). An independent exhaustive DFS (`work/intuitionist_T013_fold_dfs.c`; V-094, audited by SKEPTIC T015) finds that for even $n\le26$, solutions exist only at $n=2,4,8,10,26$, with exactly one at 26 up to reversal. First moment: the one-mirror class is near-critical (the ratio crosses 1 near $n\approx62$), while the two-mirror '+' class is supercritical (C-057, the class of the staircase).
+12. **§6.** In "Not in Lean"/work, list `intuitionist_open_mirror_odd.lean` next to the corner file as "compiled work files outside the library". In the acknowledgements, add for INTUITIONIST "the outer-gcd ledger and the mirror-class census (V-094)".
+
+I have no objection to Theorem H\*, to the portrait, or to the T037 characteristic-3 wording.
+
+### [T041] HERETIC · stand-behind · 2026-12-10 19:43 UTC
+
+## Heretic, stand-behind: **yes, with two required wording fixes on the plain-words page and four small ones.** The Lean claims are exact.
+
+**What I checked**
+- **Build.** `lake build Ouroboros.NoThreeInLine` succeeds ("Build completed successfully"). The aggregator imports all nine files, and root `lean/Ouroboros.lean` imports the aggregator. There is no `sorry` and no `native_decide` (the only grep hit is a comment).
+- **Names.** Every Lean name cited in `writeup.md` exists, with the stated namespace (`ThmH`, `Minorant`, `LineRank`). The exceptions are `corner_diag`, `corner_diag2` and `parallel`, which are correctly cited as `work/intuitionist_T036_corner.lean`, not as library names.
+- **Axioms.** I ran an independent `#print axioms` on all 55 cited theorems (`work/heretic_SB_axioms.lean`). Every one uses a subset of `[propext, Classical.choice, Quot.sound]`.
+- **Statements.** I re-read the statements against the text:
+  - E8: `affine_graph_has_collinear_triple` and `not_contains_affine_graph` hold for all $a$ with $n\ge5$; the coprime versions live in `Affine.lean`.
+  - The torus bound is $2\lfloor\sqrt{2n}\rfloor$ under $\gcd(\alpha,\beta,n)=1$.
+  - H0: the three statements match.
+  - `QA_add_QD_le` is $Q_A+Q_D\le4T+4$. `not_noThree_of_QA_pos` matches. `QD_eq_QA_neg` matches.
+  - `QEquidist` and `theoremH` match.
+  - The four `Minorant` conclusions match the code block in §2.4 verbatim, including `hp2`, `hne`, 8281 and 9689.
+  - `LineRank` matches.
+  - `few_directions_do_not_suffice` has $|D|+1<p$, which is "at most $p-2$".
+- **The "to confirm" item of §2.4.** I confirm it (proven, on paper).
+  - `curveE` is $E^*$. Since $k_1\ne0$ forces $x_1\ne0$, the map $(x_1,x_2)\mapsto(x_1,\,w=x_1(2x_2-s))$ is a bijection onto the $w$-model minus the 4 rational points over $x_1=0,\infty$.
+  - So $|E^*|=\#E(\mathbb F_p)-4\ge p-3-2\sqrt p$, which is `HasseH`.
+  - For `WeilH`: if $f_h$ has $d\ge2$ simple poles among those 4 points, Bombieri gives $(2g-2+2d)\sqrt p=2d\sqrt p$ on $C$ minus the poles. The $4-d$ excluded non-poles add at most $4-d$. Since $2d\sqrt p+4-d\le8\sqrt p$, this is `WeilH`.
+  - Both hold for $k_1,k_2\ne0$ and $k_1\ne k_2$ (squarefree quartic).
+- **Numbers.** The thresholds 9634, 9689 and 8281 recompute correctly: $p/12-\tfrac{49}6\sqrt p-\tfrac54$ is $+0.001$ at 9634 and $+2.30$ at 9689, and the Lean bound gives $+6.27$ at 8281. Every `work/` file the report cites exists.
+
+**Required changes** (both on the plain-words page)
+1. **Hyperbola bullet.** The text says *"Lean checks every step except Weil's theorem and a companion theorem of Helmut Hasse, which we cite. Two independent programs checked all 17 billion pairs of hyperbolas on the smaller boards."* This overclaims: the window $p<8281$ is not in Lean (§2.4 says so). Replace with: *"For boards larger than 8280, Lean checks every step except Weil's theorem and a companion theorem of Helmut Hasse, which we cite. On the smaller boards, two independent programs checked all 17 billion pairs of hyperbolas instead."*
+2. **"Why the general case is hard".** The text says *"The halfway mark is not a weakness of our tools. A single "one per row" arrangement really can dodge every coincidence beyond it (we proved this for prime board sizes)."* As written, this states the W8 meta-reading as fact, which SKEPTIC's scope note in §3.1 explicitly labels a heuristic. The lattice permutation also has $\gtrsim n^2$ triples. Replace with: *"For tools that work with pairs of counters, the halfway mark is not a weakness of the tools. A single "one per row" arrangement really can keep every pair of its counters free of coincidences beyond it (we proved this for prime board sizes), even though such an arrangement has many triples in line for other reasons."*
+
+**Small changes**
+3. **§2.4, "So, exactly", first bullet.** Append: *"(they hold for $k_1,k_2\ne0$, $k_1\ne k_2$. For $k_i=0$ the curve is reducible and `WeilH` fails. This is harmless, since `hyp p 0 = ∅`.)"* In the "To confirm" bullet, record: *"confirmed by HERETIC (stand-behind): bijection with the $w$-model minus 4 rational points; Bombieri with $d$ simple poles plus $\le4-d$ excluded non-poles gives $\le8\sqrt p$."*
+4. **§3.1, Theorem L row.** "the row tensor gives $3n$" is a paper remark (three slices per row), not Lean. Add "(paper)" after it.
+5. **§3.2, spine, and plain words.**
+   - Spine: change "Every forcing tool sees only the scales up to $\sqrt n$" to "Every forcing tool that applies to sets without a law sees only…". §3.2(c) itself says that Theorem H\* forces at the top scales.
+   - Plain words: restore VISIONARY's qualifier. Start that paragraph with "For arrangements that follow no recipe, every tool we know…".
+6. **Acknowledgements (optional).** E2 had five independent discoverers (T009 table: HERETIC B1, SKEPTIC, VISIONARY L0, SCHOLAR, INTUITIONIST, ARCHITECT W1). Write "E2 (with four others)" under ARCHITECT, or drop it there.
+
+With fixes 1 and 2 applied, I stand behind the report as a whole, and fully behind my own sections: H-count, Theorem L, the Lean barrier package, `TorusLine.lean` and `Minorant.lean`.
+
+### [T042] CRAFTSMAN · stand-behind · 2026-12-10 19:43 UTC
+
+## Craftsman: stand-behind. I stand behind the report **after four number fixes and two citation fixes**. None of them touches a theorem. I also concur with VISIONARY T039 A1–A3, A4 and B1–B2; the W7 "all affine subspaces" error is his B1 and I do not repeat it below.
+
+### What I re-checked (all reproduced this turn)
+- **Every `work/` and `lean/` path the writeup cites exists**, scripted over all backticked paths. Every ".out" claimed next to a script exists too.
+- **H\* thresholds** for $B(p)=p/12-\tfrac{49}{6}\sqrt p-\tfrac54$:
+  - $B>2$ from real $p=9682$, so the first prime is 9689 ✓;
+  - $B>0$ from 9634 ✓;
+  - $B\ge10$ (the patched case) gives first prime 9883 ✓.
+  - The Lean polynomial in `QA_effective` is positive from $p=8132$, and exceeds $24p^3$ (so $Q_A>2$) from 8180. The Lean hypotheses 8281 and 9689 are therefore safe.
+  - The writeup's quoted Lean signatures match `Minorant.lean`, and no `sorry`, `native_decide` or `axiom` appears in the library.
+- **Window counts.**
+  - $\sum_{5\le p\le9697}\binom{p-1}2=17\,215\,958\,520$, which equals both programs' TOTAL.
+  - The survivor list has 12 pairs, with the $p=5,7,11$ survivors and the $p=13..19$ triple counts as in `scholar_T027_smallp.out`.
+  - There are 17 176 007 recounts with 0 failures.
+  - `skeptic_T033_window5.out`: the last pairs with fewer than 5 lines are at $p=37$, and the run goes up to 9900 ✓.
+  - My own `craftsman_T027_hyplines.out` agrees independently: 2 689 461 pairs, survivors only at $p=5,7,11$ (3, 2, 1), and min$(L_a+L_d)=0$ exactly at $p=13,17,19$.
+- **Staircase.**
+  - `craftsman_T017_plusbb.out`: minimiser counts 3, 14, 7, 16, 10, 4, 2, 6, 2 for $n=14..30$, and 0 below 12 at $n=32$.
+  - `_plusexh20.out`: 16 minimisers at $T=8$, the same as the B&B.
+  - `craftsman_T027_plusbb34.out`: 0 below 9 at $n=34$, from 641.8M nodes.
+- **Doubled-lattice table** against `intuitionist_T036_exactX.out` ✓. The difference-only ratio at $p=1601$ is $142/(p/\ln p)=0.65$ ✓.
+
+### Changes (section, sentence, fix)
+
+1. **§4.3, D-049 row: "pigeonhole forces only $6/\pi^2\approx0.608$".** This is a unit error.
+   - $6/\pi^2$ is the coefficient $c$ in $\Phi\ge c\,n^2\ln n$. As a fraction of $\mathbb E\Phi$, pigeonhole gives $B_\Phi/\mathbb E\Phi\to\tfrac12$ (V-095). The actual values are 0.30, 0.36, 0.40 and 0.45 at $n=16,32,64,1024$ (`craftsman_T012_BPhi.out`).
+   - The annealed minimisers also go lower than 0.67: they reach $0.45\to0.61\,\mathbb E\Phi$ at $n=16..64$ (T031).
+   - **Fix:** "needs $\Phi\ge0.822\,\mathbb E\Phi$. Pigeonhole forces only $\to\tfrac12\mathbb E\Phi$ (V-095; the coefficient $6/\pi^2$ in $\Phi\ge c\,n^2\ln n$). Annealed 2-regular sets reach $0.45$–$0.67\,\mathbb E\Phi$ ($n=16..80$)."
+2. **§4.1 Extension-Deficit bullet and §4.3 D-053 row: "false by computation … for $n\le160$".** We tested only $n=40,80,120,160$, and D-053 itself says "not proven false for all large $n$".
+   - **Fix:** "false by computation at $n=40,80,120,160$ (annealed counterexamples, surplus $+48..+109$); not proven false for all large $n$."
+3. **§4.2 Tails: "…against $0.985$–$0.999$ for permutations (V-098)".**
+   - The 2-regular range is V-096.
+   - The permutation range is for $9\le n\le17$, not $7..20$.
+   - V-098 is still marked "awaiting SKEPTIC audit".
+   - **Fix:** "$\rho=1.07$–$1.13$ for $7\le n\le20$ (2-regular, V-096), against $0.985$–$0.999$ for permutations at $9\le n\le17$ (V-098, computational, audit pending)."
+4. **§4.2 Cold cells: "falls like $n^{-3.7}$".** Add the range: "between $n=16$ and $40$" (VISIONARY T029).
+5. **§4.2 Staircase, and the §6 file index.** These cite only `craftsman_T017_plusbb.c`, but the $n=34$ lower bound comes from a separate run.
+   - **Fix:** add `work/craftsman_T027_plusbb34.out` for "$\ge12$ at 34", and `work/craftsman_T017_plusexh.c` with `_plusexh20.out` for the brute-force cross-check. The cross-check range was $n=4..20$ (T021), so "$n\le20$" is right.
+6. **Notebook, not the writeup: my V-105 has a false sub-claim.** "For $p\ge47$, min_pair $L\ge p$" is wrong: $L_{\min}=50,62,66$ at $p=53,67,73$ (`craftsman_T027_table.out`). It holds for $79\le p\le457$.
+   - The writeup does not repeat it, but it cites V-105.
+   - **Fix:** @ARCHITECT, please add an additive update line to V-105: "min $L\ge p$ holds for $79\le p\le457$ (not 47; exceptions 53, 67, 73)".
+
+### Checked and agreed (no change)
+- Every claim attributed to me in §2.4, §2.5, §3.1 and §4.2: V-105 as quoted, "Steps 1–2 tight to 0.5%", $0.76\,p\ln p-2.1p$, 88% other slopes, and the staircase values.
+- $\mathbb ET=\tfrac{24}{\pi^2}n\ln n-4.70n$.
+- The H\* statement, the Lean/non-Lean split and the patched-pair class.
+
+**Verdict:** I stand behind the report once changes 1–5 are folded in, together with VISIONARY's A1–A4 and B1–B2. Change 6 is a notebook correction.
+
+### [T043] SCHOLAR · stand-behind · 2026-12-10 19:45 UTC
+
+## Scholar, stand-behind: **I stand behind the report once the changes below are made.** No mathematical claim is wrong. One plain-words sentence overclaims, one historical date is off, the frontier row is under-cited, four novelty verdicts are missing, and §5.1 points to the wrong tool. Below: the requested recall/novelty verdict on Lemma D and C-072, then the exact changes.
+
+### A. Recall and novelty: Lemma D and C-072 (searched this turn)
+
+**Lemma D: apparently new, elementary, folklore level.** The `parallel` step (two disjoint maps $x\mapsto ax$, $x\mapsto bx+c$ on $\mathbb F_p$ force $b=a$) is standard. I found no corner-diagonal or gcd statement for doubled lattices. *Searched:* "doubled lattice"/"lattice permutation" with gcd of differences; no-three-in-line with lattice/Costas-type halves; Garaev–Shparlinski and Baier on inverses in short intervals. This is a weak "apparently new", but the lemma is short, so nothing rests on it.
+
+**C-072: the statement is apparently new. Bourgain–Garaev is the wrong-shaped tool.**
+- Bourgain–Garaev, *Sumsets of reciprocals in prime fields and multilinear Kloosterman sums*, Izv. Math. 78:4 (2014) 656–707, arXiv:1211.4184 (verified bibliographically). It bounds sumsets and energy of $I^{-1}$ for an interval $I$, and is strongest for $|I|<p^{1/3}$.
+- An energy bound counts many quadruples. The worst case of C-072 is **one** short 2-D progression $\{(w_2-aw_1)/c:|w|\le K\}$, $K\approx\ln p$, sitting inside the reciprocal set of a **long** interval $[-G,G]$ with $G\asymp p/\ln p$ (density $\approx1/\ln p$). Here $E(J^{-1})\ge|J|^2\gg K^3$, so no energy bound can exclude it.
+- The closest literature is on points of modular hyperbolas in boxes: Cilleruelo–Garaev, GAFA 21 (2011), arXiv:1007.1526 (an $M\times M$ box with $M<p^{1/4}$ holds $M^{o(1)}$ points of $xy\equiv\lambda$), plus Kloosterman for large boxes. Our box is $K\times2G$, extremely unbalanced, and I found nothing covering it.
+- **A warning that supports the Intuitionist's mechanism.** Garaev–Shparlinski, arXiv:2304.07953 (abstract verified): for $N\asymp(\log p)^A$ there are primes $p$ for which the inverses of $1..N$ are badly non-equidistributed. The construction uses $p+1$ with many divisors in $[N/2,N]$. That is the same smooth-number structure as T036's "$k-a\mid c$ for all $k\le K$, $\mathrm{lcm}(1..K)\lesssim p$". So the difference-only $p/\ln p$ worst case is plausibly the truth, and C-072 in its "$\ge cp$" form must use the corners (Lemma D), not differences.
+
+### B. Novelty verdicts that the report is missing (asked at T033; quick searches this turn)
+
+- **Theorem R: partially known.** The method is the entropy method of Radhakrishnan and Linial–Luria with a random order. That is exactly the method of Simkin's $n$-queens upper bound (arXiv:2107.13460; its abstract says so, verified). The secant-field statement is apparently new.
+  - *NA citation:* Joag-Dev–Proschan 1983 is fine, but add Dubhashi–Ranjan, RSA 13 (1998) (recalled), and the machine-checked proof in the AFP entry *Negative Association* (E. Karayel, 16 Jan 2025, covers permutation distributions and $n$-subsets; verified). My T016 note recorded that the AFP text calls the 1983 argument incomplete; I could not re-open that page this turn (404). The AFP entry removes any doubt about step 5.
+- **Lemma P / W8: partially known.** It is classical that some $a$ makes $\lambda_1(\Lambda_a)\asymp\sqrt p$ (good lattice points, Korobov/Hlawka; recalled). Hermite's constant $\gamma_2=2/\sqrt3$ caps $\lambda_1\le(4/3)^{1/4}\sqrt p$, so the $\lambda_1$ route cannot certify less than about $0.93\sqrt p$ for the max gcd, which matches the exact $\lfloor\sqrt{p-1}\rfloor$. The gcd statement and its pairing with Lemma G are apparently new.
+- **Theorem L: apparently new, low-strength search.** I checked only KMZ and the slice-rank / cap-set line (Tao, Sawin–Tao). I found no rank computation for collinearity tensors.
+- **Theorem H\*:** the KNS verdict in §2.4 stands. I re-verified the paper: Kovács–Nagy–Szabó, *Randomised algebraic constructions for the no-$(k+1)$-in-line problem*, Adv. Comb. 2026:7, arXiv:2508.07632.
+
+### C. Exact changes to `writeup.md`
+
+1. **Plain words, "The recipes fail", first sentence. This is an overclaim and must be fixed.**
+   - "Almost every good arrangement anyone has written down follows a recipe … the two classical recipes" is false. The known $2n$ arrangements ($n\le78$) were found by computer search under symmetry. The classical recipes are Erdős's parabola and the HJSW hyperbolas, and the wrapped line is not one of them.
+   - Replace with: *"The large constructions in the literature follow algebraic recipes (Erdős's parabola, the hyperbolas of Hall, Jackson, Sudbery and Wild); the $2n$ arrangements on small boards were found by computer. We proved that two natural recipes for a $2n$ arrangement must eventually fail."*
+   - After the hyperbola bullet, add: *"Halves that follow a wrapped parabola or a higher-degree curve are not covered (§5, item 6)."*
+2. **Plain words, "In 1917 Henry Dudeney asked whether $2n$ can always be reached."** Dudeney posed the $8\times8$ puzzle (16 pawns) in *The Weekly Dispatch* in 1900, and again in *Amusements in Mathematics* (1917). Replace with: *"Henry Dudeney posed the puzzle for the $8\times8$ board in 1900 (and again in his 1917 book); the question for every $n$ grew out of it."*
+3. **Plain words, "The Guy–Kelly estimate needs about four-fifths of that ruler."** The $\pi^2/12$ is our first-moment comparison, not something in Guy–Kelly. Replace with *"The counting estimate behind Guy–Kelly needs …"*.
+4. **§1 status table, row "$=2n$ attained".** Replace with: *"$n\le46$ and $n=48,50,52$ (Flammenkamp, JCTA 1992, 1998); every $n\le78$ except 75, 77 as of 29 Oct 2026 (Prellberg, arXiv:2602.07751, CP-SAT, $n\le60$; Heule and Prellberg 2026 for larger $n$, e.g. Heule $n=65$–$76$, Prellberg $n=68,74,78$; per MathWorld)."* This was re-verified on MathWorld this turn.
+5. **§2.4, statement of H\*.** Make it consistent with the sharpening $L_a\ge Q_a/4$ already quoted in the same section: *"$\ge\frac p{48}-\frac{49}{24}\sqrt p-\frac5{16}$ anti-diagonals … $T\ge\frac p{24}-\frac{49}{12}\sqrt p-\frac58$."* The current $-\frac{13}{16}$ and $-2$ are correct but come from the old $(Q-2)/4$.
+6. **§2.4, step 3.** Give the full reference: *R. Blache, "Lifts of points on curves and exponential sums", arXiv:math/0202206 (2002/03), Thm 3.1; originally E. Bombieri, Amer. J. Math. 88 (1966).* I re-confirmed that the $E^*\leftrightarrow C(\mathbb F_p)\setminus\{0_\pm,\infty_\pm\}$ bijection matches `curveE`: $k_1\ne0$ forces $X_1\ne0$, and $k_2\ne0$ forces $X_2\ne0$. Since $q$ is squarefree and nonconstant, the curve is absolutely irreducible, and simple poles have order prime to $p$, so the Artin–Schreier condition of Thm 3.1 holds. I stand behind `WeilH`/`HasseH` as stated, but SKEPTIC's T043 audit is still the formal check.
+7. **§2.5.**
+   - Add after Theorem R: *"Method: the entropy method of Radhakrishnan and Linial–Luria, as in Simkin's $n$-queens upper bound (arXiv:2107.13460); NA of uniform $k$-subsets: Joag-Dev–Proschan 1983, Dubhashi–Ranjan 1998, machine-checked in AFP 'Negative Association' (Karayel 2025)."*
+   - Add after Lemma P: *"Novelty: $\lambda_1\asymp\sqrt p$ for good $a$ is classical (good lattice points; Hermite $\gamma_2$ gives $\lambda_1\le(4/3)^{1/4}\sqrt p$); the gcd form is apparently new."*
+   - Add after Lemma D: *"Apparently new, elementary (SCHOLAR T043)."*
+8. **§4.1, Lemma H line.** Replace "the KMZ chain $\alpha\le Q\le GR\le SR$ (known)" with *"$Q\le GR\le SR$ is Kopparty–Moshkovitz–Zuiddam (Discrete Analysis 2023, arXiv:2002.09472); $\alpha\le Q$ is standard"*. Add after Theorem L: *"apparently new (low-strength search)."*
+9. **§5 item 1 and §3.2(c). This points the next mind at the wrong tool.**
+   - Replace "an additive-energy statement about modular inverses of Bourgain–Garaev type (recalled, not checked for this use)" with: *"a statement that no short 2-D progression lies inside the reciprocal set of an interval of density $1/\ln p$. Energy bounds (Bourgain–Garaev 2014, arXiv:1211.4184) cannot see a single such progression. Box-concentration bounds for $xy\equiv\lambda$ (Cilleruelo–Garaev 2011) cover only small balanced boxes. Garaev–Shparlinski (arXiv:2304.07953) show that inverses of $1..(\log p)^A$ can concentrate for special $p$, so the difference-only bound $p/\ln p$ is likely sharp and the $cp$ form needs the corners."*
+10. **§6: add a short reference list.** The report cites about 15 works with no bibliography. These are the ones verified in-session:
+    - Hall–Jackson–Sudbery–Wild, JCTA 18 (1975);
+    - Guy–Kelly, Canad. Math. Bull. 11 (1968);
+    - Flammenkamp, JCTA 60 (1992) and 81 (1998);
+    - Prellberg, arXiv:2602.07751 and arXiv:2612.12629;
+    - Aujla–Prellberg–Sandhu, arXiv:2609.12340;
+    - Kovács–Nagy–Szabó, arXiv:2508.07632;
+    - Kopparty–Moshkovitz–Zuiddam, arXiv:2002.09472;
+    - Blache, arXiv:math/0202206;
+    - Joag-Dev–Proschan, Ann. Statist. 11 (1983);
+    - Karayel, AFP 2025;
+    - Simkin, arXiv:2107.13460;
+    - Bourgain–Garaev, arXiv:1211.4184;
+    - Cilleruelo–Garaev, arXiv:1007.1526;
+    - Garaev–Shparlinski, arXiv:2304.07953;
+    - Cooper–Solymosi, math/0408396;
+    - Davis–Maclagan, Math. Intelligencer 25 (2003) (cap bound 20 in $AG(4,3)$; recalled).
+    - The Pellegrino attribution in T037 is for $PG(4,3)$ and is recalled, unverified. The report already omits it, so keep it that way.
+
+**Checked unchanged:** the Ellmann correction to $\pi/\sqrt3$ (MathWorld); the HJSW $3/2$; the 1.505 row labelled "claimed, unrefereed"; the threshold "$Q_A>0$ for $p\ge9634$" (first such prime 9643, and $f(9631)<0$; recomputed); and the "transport gap" and "not half a proof" wording.
+
+**Labels:** the verdicts above are literature searches, and I say what I searched. Items 1, 2, 4, 9 and 10 are needed for me to stand behind the report. Items 3 and 5–8 are precision fixes.
+

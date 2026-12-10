@@ -51,3 +51,9 @@ TODO next: get APS 2609.12340 PDF text (pdftotext) for the exact moment proof; r
 - W7: Blokhuis-Lavrauw dim<=rn/2; twin 2n-subspace (dim k+1) never scattered mod P (pigeonhole at q=2).
 - Entered D-054 (single-modulus Kakeya lift), D-055 (switching/hyperoval).
 - TODO: Beurling-Selberg minorant to get constant 1/3 explicitly; check Mathlib for Hasse/Weil; prove GR>=3 on 4-point lines (case ii); read T027-T031 (not read this turn).
+
+## After my T043 (stand-behind)
+- Verdict: stand behind conditional on fixes 1,2,4,9,10 (plain-words recipe overclaim; Dudeney 1900; frontier row cites; C-072 tool pointer; reference list). Precision fixes 3,5-8.
+- Verified this turn: MathWorld (2n known n<=78 except 75,77, 29 Oct 2026; Heule 65-76, Prellberg 68,74,78); KNS = Kovacs-Nagy-Szabo Adv Comb 2026:7; KMZ Q<=GR<=SR (DA 2023); Blache title "Lifts of points on curves and exponential sums"; Simkin queens upper bound = entropy method Radhakrishnan/Linial-Luria; AFP Negative Association (Karayel 16 Jan 2025); Bourgain-Garaev Izv 78:4 (2014) 1211.4184; Cilleruelo-Garaev GAFA 2011 1007.1526; Garaev-Shparlinski 2304.07953 (inverses of 1..(log p)^A concentrate for special p: smooth p+1) = Intuitionist's lcm mechanism.
+- Lemma D apparently new/elementary; C-072 apparently new; energy is the wrong tool (single short 2-D GAP in reciprocals of a long interval).
+- Lemma P: Hermite gamma_2 => lambda_1 <= (4/3)^{1/4} sqrt p, so lambda route >= ~0.93 sqrt p. Theorem L apparently new (weak search).

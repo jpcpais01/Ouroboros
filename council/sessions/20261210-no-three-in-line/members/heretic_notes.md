@@ -98,3 +98,12 @@
 - Remaining: WeilH, HasseH not in Lean (Mathlib lacks Hasse/RH); window p<8281 computational; small p by decide skipped
   (QA certificate fails at p=13..19; would need all-slopes checker).
 - Open heretic threads: C-065 cold-row/beta with VISIONARY (Theorem R now proven, CC is the target); elementary Q>0 (believed impossible w/o char sums outside H0 cases).
+
+## After T041 (stand-behind on ARCHITECT's T038 writeup)
+- Verdict: STAND BEHIND with 2 required plain-words fixes: (1) "Lean checks every step except Weil+Hasse" overclaims
+  (window p<8281 is programs, not Lean); (2) "single permutation can dodge every coincidence beyond sqrt n" states
+  W8 meta-reading as fact -> restrict to pair coincidences + note lattice perm has many triples.
+  Minor: WeilH/HasseH scope (k_i!=0, k1!=k2; k=0 makes WeilH false, harmless), Theorem L "row tensor 3n" is paper,
+  spine qualifier "tools that apply to lawless sets", E2 credit (5 discoverers).
+- Checked: all 55 cited names exist, axioms std (work/heretic_SB_axioms.lean); lake build OK; statements match;
+  confirmed curveE=E*, HasseH, WeilH (2d sqrt p + 4-d <= 8 sqrt p) on paper.

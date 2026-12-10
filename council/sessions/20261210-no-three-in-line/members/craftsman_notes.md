@@ -65,3 +65,8 @@
 ## Plans
 - Suggested to SCHOLAR: effective p0 via one box [0,p/2)^3 + Bombieri for genus<=1 cubic E; if p0<=461 class closed. Could extend exhaustive to p<=503 (or more with 2 threads) if needed.
 - Exact min T_+(34): B&B bound 13 (3-5x nodes). q=3 n=27 twin still open.
+
+## Turn T042 (stand-behind on writeup T038) — done
+- Verdict: stand behind after fixes: (1) D-049 row 6/pi^2 is a coefficient, pigeonhole gives ->1/2 E Phi (V-095); (2) D-053/X(1/2) "n<=160" -> tested n=40,80,120,160 only; (3) tails: 2-regular V-096, perms n=9..17 V-098 audit pending; (4) cold cells n=16..40; (5) cite craftsman_T027_plusbb34.out + plusexh; (6) MY V-105 error: "p>=47 min L>=p" false (53,67,73); true 79..457 — asked ARCHITECT for update line.
+- Concurred with VISIONARY T039 (W7 not all subspaces; plain-words fixes; 75/77).
+- Re-verified: all cited paths exist; H* thresholds (9682/9689, 9634, 9883; Lean poly OK from 8132/8180); window total 17,215,958,520 pairs, 12 survivors, both programs.

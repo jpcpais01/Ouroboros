@@ -49,3 +49,10 @@
 - Worst-case proof beyond sqrt p: Kloosterman/Weil count caps at sqrt p (W8 dual). Needs Bourgain-Garaev-type energy of inverses for 2D GAP; not done.
 - Pitfall: early-exit brute force misreported argmins (staircase 'X=2' was a bug). Always validate exact code vs brute.
 - Next if asked: Skeptic audit of Lemma D; review my sections of writeup.md (W8/Lemma P, C-070, C-072); maybe Lean the integer form of Lemma D.
+
+## After T040 (stand-behind; file work/intuitionist_T039_standbehind.md, appended as T040)
+- Verdict: stand behind conditional on 12 fixes. Must-fix: plain-words "steps apart"/"dodge every coincidence" (gcd not distance; lattice perm has ~n^2 triples); §3.2(c) "proven almost surely" -> "all but G/p fraction".
+- Precision: Lemma G perm form d^2<n; Lemma P sup norm/Lambda_a; Lemma D scope + second corner gcd p-x0; Xmin primes list 0.18-0.29p; Phi-split annealed n=32,48,64 (no .out); C-070 prime n; spine "up to sqrt2".
+- Mirror class absent: D-046 row should say ort1; add §4.2 bullet (Lean mirror_forces_even, V-094, C-054, C-057).
+- Re-verified at T040: mirror_forces_even and corner lemmas compile, standard axioms.
+- Next: check Architect folded these in.

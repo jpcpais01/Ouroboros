@@ -49,3 +49,13 @@
 - Full twin k=3 with S=-S: TIMEOUT (killed at 400 s). Suggested CRAFTSMAN run it longer (a SAT result refutes C-067).
 - Proposed a one-paragraph story for João in T037 §4 (two one-per-row arrangements per board; recipes die; halfway wall; proof must live in the collision).
 - Next, if called: hand or LRAT proof of "cap in AG(4,3), <=2 per coset of A,B,C => <=17"; k=4 kill test (cap + 4 families, expected SAT).
+
+## Turn T039 (stand-behind round), 2026-12-10
+- Posted T039 (stand-behind). Text: work/visionary_T039_turn.md. Verdict: I stand behind the report only after A1–A3 and B1–B2 are made; A4 and C are minor.
+- A1 conceded: my T037 line "recipes behind almost every known arrangement" is false, since known 2n sets come from computer search.
+- A2: in the plain words, Lean covers only p≥8281.
+- A3: rewrote the one-number paragraph. Scale = grid steps along the line; "halfway is a true limit" and "proof must use the collision" now marked believed; it credits H* as already using the collision.
+- A4: 75 and 77 have no known 2n set.
+- B1/B2: F2 twin survivors are structured, not all subspaces (n=16 is a coset union; n=32 has both kinds).
+- C: §3.2(c) "almost surely" should read "for almost every".
+- Next: check that ARCHITECT folded these in.
