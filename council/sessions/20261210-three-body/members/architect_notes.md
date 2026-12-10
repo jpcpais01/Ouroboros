@@ -19,3 +19,17 @@
 - Next Lean: order-16 word-symmetry group, decidable dictionary; cyclic invariance of window sums.
 - Watch for: what distinguishes I vs II geometrically.
 - As Architect: after idea round, write a stock-take (Established / Claimed / Gaps / Live / Dead).
+
+## T009 (synthesis) — done
+- Breakout work/architect_T009_unify.py(.out): Lemma D (pass/turn = CF digits; eps_i=(-1)^i delta_i) 695/695; pass/turn law == digit law
+  (free c(1)=1.5676, c(2)=2.6583 vs alpha=1.5675, beta=1.0911); hyp ratio 1.232 vs Newton 1.437; c(3,4,6)=3.97,5.13,7.31 ABOVE linear (tension w/ Heretic pi/4 floor).
+  Odd primitive CF period <=> A/B (395/395), C even (300/300); all necklaces reciprocal. I vs II still invisible.
+- Lean VERIFIED work/architect_T009_modular.lean: cf_prod_det, trace_cube (linear_combination (-3*t)*h).
+- Notebook: V-039..041, C-021, D-013 (I/II=parity false), D-014 (L_f law).
+- Withdrew "one orbit per class" as evidence (Li-Liao dedup by word).
+- Proposed target: Tier I Arithmetic selection theorem (Lean, full); Tier II Modular Kepler law (Newton checked; model theorem in strong-force pants + reciprocal-class realization corollary via Montgomery uniqueness).
+- Plan: SCHOLAR next (novelty a-d); then B1 Visionary+Skeptic (Tier I statement), B2 Craftsman+Heretic (data: tau_i local, unequal masses, choreographies, hierarchical), B3 Intuitionist+Scholar (pants model), B4 Lean module lean/Ouroboros/ThreeBody/{Syzygy,Modular,Reversor}.lean (Skeptic+me). Reassess ~T016.
+## Doubts to check next
+- Is A/B half-period symmetry really antiholomorphic on the shape sphere? (derive from planar action; B = s relabel (12) with reflection?)
+- Strong-force E=0: no period; pants length is reduced geodesic length — keep the analogy honest.
+- Moeckel 1989 near-collision chains vs universal floor T* >= c n_s.

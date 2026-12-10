@@ -84,3 +84,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Date: 2026-12-10
 - Kind: abandoned (not refuted)
 - Why: It is an identity: the conservation law log2 Z = (log2 X - j) + m log2 3 defines the 3-adic deficit as m log2 3, so needed depth = m identically. The content of C-017 is the conservation law and Tao Remark 1.16 (natural density needs fine-scale mixing of the entire affine map), not the ratio. (SCHOLAR T033)
+
+### [D-013] Class I vs II of Suvakov-Dmitrasinovic = parity of the primitive CF period (Sarnak type / negative Pell)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: II.A (4) and II.B (10) orbits have odd primitive period like class I; the true split is A,B (odd, 395/395) vs C (even, 300/300). work/architect_T009_unify.out
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [D-014] T*=c*L_f (free-group word length) as a law of orbits
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: L_f depends on the labelling: |w_k|=n_s-m_k (Heretic T008, Scholar T007); max error 30.8% on 695 orbits vs 8.5% for the S3-invariant pass/turn law
+- Session: 20261210-three-body
+- By: ARCHITECT

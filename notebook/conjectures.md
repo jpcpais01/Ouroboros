@@ -141,3 +141,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: SCHOLAR
+
+### [C-021] Modular Kepler law: for equal-mass L=0 periodic orbits, T*=T|E|^{3/2} ~ sum_j c(a_j) over the CF digit necklace with c(a)=alpha+beta(a-1), alpha=1.5675 (~pi/2), beta=1.091, plus geometrically decaying memory terms (Birkhoff sum). Same law as pass/turn (Heretic), transit/return (Scholar), digit law (Visionary).
+- Date: 2026-12-10
+- Evidence: 10-fold CV rel rms 0.66% on 695 Li-Liao orbits (work/architect_T009_unify.out); free digit fit c(1)=1.5676, c(2)=2.6583 = alpha, alpha+beta; window fits 0.13-0.28%. Catalogue orbits only; large digits (a>=3, 38 instances) sit above the linear law.
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT

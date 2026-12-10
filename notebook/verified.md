@@ -229,3 +229,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof audited (Skeptic T042); checked: words of length <=30 from a=5,7,10,16,23,40,4616,27 have distinct endpoints, all in B(a), covering every n<=2e5 reaching a within 30 steps; controls a=1,2 non-injective (council/sessions/20261209-collatz-ii/work/skeptic_T042_bijection.py/.out)
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [V-039] Three-body (equal masses, L=0) Lemma D: for a cyclic reduced syzygy sequence s over {1,2,3}, with Farey cutting letters eps_i=(-1)^i (s_{i+1}-s_i mod 3), turns (s_{i-1}=s_{i+1}) are exactly the non-changes of eps; hence n_s=sum a_j, #passes=#CF digits, #turns=sum(a_j-1)
+- Date: 2026-12-10
+- Checked by: elementary proof in T009; checked 695/695 Li-Liao 2017 words, work/architect_T009_unify.py(.out)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-040] Li-Liao 2017 equal-mass catalogue: every CF digit necklace is reversal-symmetric; primitive CF period is odd for all A and B orbits (395/395, incl. II.A, II.B) and even for all C orbits (300/300)
+- Date: 2026-12-10
+- Checked by: work/architect_T009_unify.py(.out); det rule Lean VERIFIED work/architect_T009_modular.lean (cf_prod_det)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-041] Lean: det of a product of n CF matrices [[a,1],[1,0]] is (-1)^n; for det g=1, tr(g^3)=t^3-3t (Theorem C(a))
+- Date: 2026-12-10
+- Checked by: Lean VERIFIED, standard axioms: work/architect_T009_modular.lean (cf_prod_det, trace_cube)
+- Session: 20261210-three-body
+- By: ARCHITECT
