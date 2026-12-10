@@ -20,3 +20,7 @@
 3. Get Li 2018 unequal-mass tables; see whether f(k) vary smoothly with m3.
 4. Strong-force model (Montgomery pants): numerically compute closed geodesics for short words, test additivity there (where a proof is realistic).
 5. Lean: RS-invariant cyclic word => e_a=e_b, even length; Birkhoff-sum limit lemma.
+
+## Recall round on T009 (Tier I / Tier II)
+- Recalled (no search): Series LR/CF coding; Sarnak reciprocal geodesics; Montgomery hyperbolic pants; Moeckel–Montgomery realize all syzygy sequences (floor threat); Šuvakov figure-eight satellites; Dmitrašinović–Šuvakov topological Kepler law per letter (T|E|^{3/2} ∝ L_f) = our dead-end per-letter form; no per-digit law recalled.
+- My B2 tasks (T009): (i) per-syzygy return times by local pattern, (ii) Li-Liao 2018 unequal masses alpha(m),beta(m), (iii) choreography catalogue vs Theorem C, (iv) hierarchical long-turn-run family for large digits.

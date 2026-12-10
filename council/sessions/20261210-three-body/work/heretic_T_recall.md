@@ -1,0 +1,5 @@
+Recall (memory only, no search).
+
+**(1) Tier I.** Pieces I recall with fair confidence: shape sphere minus collisions as the thrice-punctured sphere $H/\Gamma(2)$ underlies Montgomery's "Hyperbolic pants fit a three-body problem" (2005) and his syzygy/braid papers; Moeckel–Montgomery (~2015) realize all reduced syzygy sequences (small $L$). CF coding of modular geodesics: Artin, Series ("The modular surface and continued fractions"); reciprocal classes: Sarnak, "Reciprocal geodesics". Šuvakov (2014, figure-eight satellites) states the $3\nmid k$ choreography rule empirically. I recall **no** paper packaging the symmetry dictionary (odd period ⇔ A/B, $w=g^3$, tr odd) as a theorem. ~60% sure parts exist scattered.
+
+**(2) Tier II.** I recall Dmitrašinović–Šuvakov, "topological dependence of Kepler's third law" ($T|E|^{3/2}\propto$ word length, ~2015) and a later numerical test with Hudomal/Shibayama/Sugita; Li–Liao note $T^*\approx$ linear in $L_f$. A pass/turn (digit-cost) split: recall nothing. ~70% sure on the word-length law; would be the main novelty threat.

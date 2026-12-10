@@ -1,0 +1,5 @@
+**Recall (no search; confidence in brackets).**
+
+(1) Tier I. The ingredients are classical. The three-punctured sphere is $\mathbb H/\Gamma(2)$, and $S_3=PSL(2,\mathbb Z)/\Gamma(2)$ acts through the anharmonic group / $\lambda$-function [sure]. Cutting sequences and continued fractions on the modular surface are Series (1985) and Artin coding [sure]. Reciprocal classes are Sarnak, "Reciprocal geodesics" [fairly sure]. For the three-body side: Montgomery, "Hyperbolic pants fit a three-body problem" (strong force) [sure]; Moeckel–Montgomery (2015) on realizing reduced syzygy sequences [sure]. I believe Šuvakov had a satellite rule, no choreography when $3\mid k$ [~60%]. I do not recall the full $S_3$-quotient-as-modular-orbifold dictionary for orbit symmetries in one place.
+
+(2) Tier II. I recall Dmitrašinović–Šuvakov, "topological dependence of Kepler's third law" (around 2015), which found $T|E|^{3/2}$ roughly linear in word length [~70%]. I recall no pass/turn or per-digit split. That split looks new, but the Scholar must check that paper first.

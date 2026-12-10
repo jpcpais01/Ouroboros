@@ -22,3 +22,7 @@ Plans:
 4. Find/construct orbits with long turn runs (hierarchical) to test the Kepler floor / breakdown of two-parameter law.
 5. Question to keep: universal lower bound T* >= c * n_s ? (near-triple-collision passages could break it; Euler spirals give only stutters).
 Unstated assumptions to test: that word length is the right ruler (it is not S3-invariant); that the catalog is unbiased (isosceles i.c., T<200).
+
+## Recall round on T009 (Tier I / Tier II)
+Said: Tier I pieces scattered (Montgomery pants 2005, Moeckel-Montgomery syzygy realization, Series/Artin CF coding, Sarnak reciprocal geodesics, Suvakov 3∤k empirically); no packaged theorem recalled. Tier II: Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" (T* ∝ word length) is the main novelty threat; pass/turn split not recalled.
+Next for me (B2 with Craftsman): per-syzygy tau_i by local pattern; hierarchical family with long turn runs (large-digit tension: my pi/4 Kepler floor vs data c(4)-c(3)=1.16).

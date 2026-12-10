@@ -16,3 +16,7 @@
 - Lean next: tau = sigma o rev fixed cyclic words; count; edge-type exclusion.
 - Watch others for: "every word realized" claims (absolute vs relative periodicity!), linear-law-as-identity claims, catalog bias, Moeckel-Montgomery already covering their result.
 - Script naming: I used skeptic_T0xx_* (turn number unknown when written; it is T003).
+
+## Recall round on T009 (Tier I / Tier II)
+- Said: Tier I ingredients classical (Gamma(2), Series CF, Sarnak reciprocal, Montgomery pants, Moeckel-Montgomery 2015). Tier II: Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" (~2015, ~70% sure) is the closest prior; pass/turn split not recalled. Watch Scholar's search on that paper.
+- B1 (attack Tier I statement) and B4 (Lean module) are my next assignments per T009 plan. Also owe: Moeckel 1989 floor question.

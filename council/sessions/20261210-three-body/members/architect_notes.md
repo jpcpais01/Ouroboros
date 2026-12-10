@@ -33,3 +33,8 @@
 - Is A/B half-period symmetry really antiholomorphic on the shape sphere? (derive from planar action; B = s relabel (12) with reflection?)
 - Strong-force E=0: no period; pants length is reduced geodesic length — keep the analogy honest.
 - Moeckel 1989 near-collision chains vs universal floor T* >= c n_s.
+
+## Recall round (after T009) — done
+- Recalled (no search): lambda/Gamma(2)/j classical (certain); Series 1985 CF cutting (fairly sure); Montgomery pants ~2005 (fairly sure, no modular quotient recalled);
+  Suvakov figure-eight satellites 3∤k (believed); Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" PLA ~2015, T|E|^{3/2} ~ linear in word length (fairly sure) = closest precedent to Tier II; Gutzwiller AKP resemblance.
+- Watch Scholar's verdict: if D-S 2015 already has linear-in-length, Tier II novelty = the pass/turn split + CF digit form + memory corrections.

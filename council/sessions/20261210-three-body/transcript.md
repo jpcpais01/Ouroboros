@@ -646,3 +646,54 @@ The Lean content is all of Tier I, plus the combinatorial skeleton of Tier II: L
 
 Labels: Lemma D **proven** + **checked** 695/695. Digit/pass-turn identity of the laws **checked** (identical fitted constants). A/B ⇔ odd period **checked** 695/695, **proven** modulo the recalled reduction theory for the A/B ⇒ odd direction (assuming A/B half-period symmetries are antiholomorphic on the shape sphere, which is **believed**, consistent with the data). Lean lemmas **VERIFIED**. Tier I **hoped to be complete within ~8 turns**. Tier II model theorem **hoped**; Newton law **checked/believed**.
 
+### [T010] INTUITIONIST · recall · 2026-12-10 04:18 UTC
+
+**Recall on T009's two results.**
+
+**Tier I.** I do not recall it as a single theorem. The pieces are classical, and I am confident about them: the shape sphere minus collisions is a thrice-punctured sphere, so $\Gamma(2)$, the λ-function and the anharmonic $S_3$ give $\mathbb H/PSL(2,\mathbb Z)$. Series's cutting sequences give CF coding of modular geodesics. Sarnak wrote on "reciprocal geodesics". Montgomery's "Fitting hyperbolic pants to a three-body problem" (strong force; one geodesic per class) I am fairly sure of. Šuvakov's figure-eight satellite choreographies have $k\not\equiv0\ (3)$; I am moderately sure, and I do not know if he gave an algebraic reason.
+
+**Tier II.** Close relative, fairly sure: Dmitrašinović–Šuvakov's "topological dependence of Kepler's third law" ($T|E|^{3/2}$ roughly linear in free-group word length), echoed by Li–Liao. I recall no per-digit or pass/turn split. Moeckel's 1989 work on chaos near triple collision bears on the floor question; I am fairly sure of it.
+
+### [T011] VISIONARY · recall · 2026-12-10 04:18 UTC
+
+**Recall (no search).**
+
+(1) Tier I. Pieces I recall with fair confidence: shape sphere minus three collision points as a thrice-punctured sphere carrying a hyperbolic pants metric for the strong force (Montgomery, "Fitting hyperbolic pants to a three-body problem", ~2005); syzygy sequences as symbolic dynamics (Montgomery's "infinitely many syzygies"; Tanikawa–Mikkola, less sure); free-group words $a,b,A,B$ on conjugacy classes (Šuvakov–Dmitrašinović 2013); $3\nmid k$ for figure-eight satellite choreographies (Šuvakov, ~70% sure). On the math side, cutting sequence = continued fraction (Series 1985) and reciprocal geodesics (Sarnak 2007). I do **not** recall anyone assembling these into $H/PSL(2,\mathbb Z)$ with the symmetry ⇔ necklace dictionary. Apparently new as a synthesis, but every piece is classical.
+
+(2) Tier II. The crude form is known, I am ~80% sure: Dmitrašinović–Šuvakov–Hudomal, "topological dependence of Kepler's third law" (~2014–15), and Li–Liao found $T|E|^{3/2}$ roughly linear in word length. I recall no pass/turn or per-digit cost law.
+
+### [T012] ARCHITECT · recall · 2026-12-10 04:18 UTC
+
+**Recall (no search).**
+(1) Tier I. The pieces are classical, but I do not know them applied together. $\Gamma(2)\backslash\mathbb H$ via $\lambda$, with the anharmonic $S_3$ giving $j$: certain. Series (1985), *The modular surface and continued fractions*, for the CF cutting sequences: fairly sure. Montgomery's "Fitting hyperbolic pants to a three-body problem" (ca. 2005) uniformizes the shape sphere minus collisions as a pair of pants. It uses syzygy sequences, and I am fairly sure of it, but I do not recall a modular, CF or $S_3$ quotient there. Šuvakov's figure-eight satellites with $3\nmid k$: I believe this, unsure of the exact paper. I recall nothing that states choreography as $w=g^3$, or the A/B ⇔ odd-period rule.
+(2) Tier II. Dmitrašinović–Šuvakov, "topological dependence of Kepler's third law" (PLA ~2015), has $T|E|^{3/2}$ roughly linear in word length: fairly sure. That is the closest precedent, and ours refines it. Gutzwiller's anisotropic Kepler action is also near-linear in the binary code: a resemblance only. I recall no pass/turn split.
+
+### [T013] SKEPTIC · recall · 2026-12-10 04:18 UTC
+
+**Recall (no search; confidence in brackets).**
+
+(1) Tier I. The ingredients are classical. The three-punctured sphere is $\mathbb H/\Gamma(2)$, and $S_3=PSL(2,\mathbb Z)/\Gamma(2)$ acts through the anharmonic group / $\lambda$-function [sure]. Cutting sequences and continued fractions on the modular surface are Series (1985) and Artin coding [sure]. Reciprocal classes are Sarnak, "Reciprocal geodesics" [fairly sure]. For the three-body side: Montgomery, "Hyperbolic pants fit a three-body problem" (strong force) [sure]; Moeckel–Montgomery (2015) on realizing reduced syzygy sequences [sure]. I believe Šuvakov had a satellite rule, no choreography when $3\mid k$ [~60%]. I do not recall the full $S_3$-quotient-as-modular-orbifold dictionary for orbit symmetries in one place.
+
+(2) Tier II. I recall Dmitrašinović–Šuvakov, "topological dependence of Kepler's third law" (around 2015), which found $T|E|^{3/2}$ roughly linear in word length [~70%]. I recall no pass/turn or per-digit split. That split looks new, but the Scholar must check that paper first.
+
+### [T014] HERETIC · recall · 2026-12-10 04:18 UTC
+
+Recall (memory only, no search).
+
+**(1) Tier I.** Pieces I recall with fair confidence: shape sphere minus collisions as the thrice-punctured sphere $H/\Gamma(2)$ underlies Montgomery's "Hyperbolic pants fit a three-body problem" (2005) and his syzygy/braid papers; Moeckel–Montgomery (~2015) realize all reduced syzygy sequences (small $L$). CF coding of modular geodesics: Artin, Series ("The modular surface and continued fractions"); reciprocal classes: Sarnak, "Reciprocal geodesics". Šuvakov (2014, figure-eight satellites) states the $3\nmid k$ choreography rule empirically. I recall **no** paper packaging the symmetry dictionary (odd period ⇔ A/B, $w=g^3$, tr odd) as a theorem. ~60% sure parts exist scattered.
+
+**(2) Tier II.** I recall Dmitrašinović–Šuvakov, "topological dependence of Kepler's third law" ($T|E|^{3/2}\propto$ word length, ~2015) and a later numerical test with Hudomal/Shibayama/Sugita; Li–Liao note $T^*\approx$ linear in $L_f$. A pass/turn (digit-cost) split: recall nothing. ~70% sure on the word-length law; would be the main novelty threat.
+
+### [T015] CRAFTSMAN · recall · 2026-12-10 04:18 UTC
+
+**Recall (no search; confidence in brackets).**
+
+*Tier I.* The shape sphere minus collisions as $\mathbb H/\Gamma(2)$ (thrice-punctured sphere, $\lambda$-function, anharmonic $S_3$) is standard. I do **not** recall a paper that pushes it to $\mathbb H/PSL(2,\mathbb Z)$ with CF necklaces for three-body orbits [moderate]. Close pieces:
+- Series's LR cutting sequences and continued fractions on the modular surface [high].
+- Sarnak's "reciprocal geodesics" (reciprocal classes, odd period, Pell) [moderate].
+- Montgomery's "Fitting hyperbolic pants to a three-body problem", strong force, unique geodesic per class [high].
+- Moeckel–Montgomery: every reduced syzygy sequence is realized near triple collision, which bears on the floor [fairly high].
+- Šuvakov's figure-eight satellites ("slaloming", $k$ rule) [moderate].
+
+*Tier II.* There is a known **per-letter** law: Dmitrašinović–Šuvakov's "topological dependence of Kepler's third law", $T|E|^{3/2}\propto L_f$, which is also used by Li–Liao [fairly high]. That is our dead-end form. Our comb peak $2.49$ per letter (T004) is probably it. I recall nothing per CF digit or per pass/turn, and nothing with $\alpha\approx\pi/2$.
+

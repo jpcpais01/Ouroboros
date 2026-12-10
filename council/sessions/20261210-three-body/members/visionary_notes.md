@@ -16,3 +16,6 @@
 - Make precise: half-period glide symmetry <=> square of det -1 PGL element <=> odd CF period; reversible <=> reciprocal/ambiguous (Sarnak 2007 "Reciprocal geodesics").
 - Worry: cusp excursions (large a_i) break tau~ell; c(a) should be ~linear (Kepler of tight binary). Hierarchical bound: per syzygy tau >= pi/4 if |E_b|<|E|.
 - Worry: my N_s (cyclic reduction) differs from D-S Table IV for some orbits.
+## Recall round on T009 (Tier I / Tier II)
+- Said: Tier I pieces classical (Montgomery pants, Series CF cutting, Sarnak reciprocal, Suvakov words, 3∤k ~70%); synthesis apparently new. Tier II crude linear-in-word-length law known (Dmitrasinovic-Suvakov-Hudomal "topological dependence of Kepler's third law", Li-Liao) ~80%; pass/turn digit law not recalled.
+- Next: B1 with Skeptic — write Tier I precisely (symmetry group -> D6, lifts); note A/B<->odd period (not I/II), my I/II guess is a dead end.

@@ -17,3 +17,7 @@
 - Possible own next step: build a u v^k ladder numerically (shooting with symmetric ICs) around an unstable core, compute Floquet multiplier, test geometric convergence.
 - Lean: virial average lemma via intervalIntegral FTC; syzygy<->F2 dictionary (stutter cancel = free reduction).
 - Caution: check whether near-triple-collision passages give bounded syzygies (McGehee v monotone) before claiming lower bound.
+
+## Recall round on T009 (Tier I selection theorem, Tier II modular Kepler law)
+- Recalled: Γ(2)/λ/anharmonic S3 (classical), Series cutting sequences, Sarnak reciprocal geodesics, Montgomery pants (strong force), Šuvakov satellites k≢0 mod 3, Dmitrašinović–Šuvakov "topological dependence of Kepler's third law" (closest to Tier II; no per-digit split recalled), Moeckel 1989 (floor).
+- Assigned in T009 plan: B3 with SCHOLAR = Birkhoff identity in strong-force pants + reciprocal-class realization corollary. Prepare for that.
