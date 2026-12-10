@@ -265,3 +265,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: numerical integration + direct choreography test by the Craftsman (T018): work/craftsman_T018_choreo*.py(.out), craftsman_T018_ss2016.py(.out); exact integer traces
 - Session: 20261210-three-body
 - By: CRAFTSMAN
+
+### [V-045] Three-body stabiliser formula (ARCHITECT T031, Corollary S): for an admissible class c with matrix W in PGamma(2), Stab(c) in (S3 x mirror) x time-reversal equals {(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); with alpha the primitive period of the CF necklace and h_alpha the CF product, H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, W=h_alpha^e, n_s=e*sum(alpha), reversors iff alpha reversal-symmetric, reversing P are involutions. Figure-eight: alpha=(1), h=Fibonacci F, phi(F)=sigma*m of order 6, W_8=F^6 (tr 18=L_6). All 15 rows of the B5 table occur; new rows <m> alone n_s=18 alpha=(1,3,5), <sigma>+(ij) n_s=18 (1,1,2,2), <sigma> alone n_s=24 (1,1,2,4), <sigma m> alone n_s=42 (1,2,4).
+- Date: 2026-12-10
+- Checked by: Paper proof (deck lemma G, modulo lambda-uniformization T1 and classical reduction theory), not yet audited; combinatorial check against the Intuitionist's stabiliser on all 2795 primitive admissible classes n_s<=14 (0 mismatches) and on the built sequences of every row: work/architect_T031_stabformula.py/.out, architect_T031_rows.py/.out
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-046] Strong-force model, equal masses: a class has a holomorphic reversor ((ij),-1) in Stab (Euler slice) iff it is reciprocal (phi_R: reversed CF necklace matched by an L/R-swapping rotation), and a mirror-type reversor (m or (ij)m) iff it is phi_A-invariant. With Sym=Stab (T021 B) the Euler-ansatz orbits of the model are exactly the reciprocal geodesics, each met twice per period.
+- Date: 2026-12-10
+- Checked by: combinatorial check 2795/2795 primitive classes n_s<=14 (work/architect_T031_reciprocal_slice.py/.out); paper: deck lemma G + T021 B3; Newton inclusion 6295/6295 (Skeptic T029)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-047] Newton, Sym is a proper subgroup of Stab: 14 equal-mass Li-Liao class II.A/II.B orbits and 39 of 41 unequal-mass (Li-Jing-Liao 2018) class II.A/II.B orbits have no half-period symmetry in O(2) x S3 although their free-homotopy class has one (closures 1e-8..1e-6, best symmetry residual 1e-3..4); class I controls have it to 1e-9..1e-11.
+- Date: 2026-12-10
+- Checked by: numerical integration DOP853, Craftsman T030: work/craftsman_T028_equal_classII.py/.out, craftsman_T028_unequal_missing.out
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [V-048] Simo's figure-eight (Hristov sat #2) has Sym = Z2xZ2 = {e, ((12),-1), (m,T/2), ((12)m,-1,T/2)}, index 3 in Stab(eight) (order 12), so the eight class holds Moore's eight + 3 congruent Simo eights. Moore's eight Floquet: e^{+-0.0168 pi i}, e^{+-0.596 pi i} (elliptic); Simo: 1.0959/0.9125, e^{+-0.595 pi i}. In U=sum r^-alpha, Moore's soft angle vanishes at alpha*~0.9966 where the Simo branch crosses Moore's transcritically (Z3 normal form): dT*/T* changes sign, ~4(alpha-alpha*)^3 (log-log slope 3.1); Simo branch exists for alpha in (0.8156,1.0272) by natural continuation (folds). Moore's eight continued to alpha->2 has hyperbolic multiplier -> 5.74e4 = model eight's Jacobi multiplier.
+- Date: 2026-12-10
+- Checked by: Numerics: work/intuitionist_T033_eights.py/.out (half-period reversor shooting, DOP853 1e-12, symmetry test on shape curve over all 24 elements, 12x12 monodromy), _alpha2.py + _simo_up/_simo_down.out, _floq_alpha.out, _moore_alpha.py/.out, _model_floquet.py/.out (INTUITIONIST T033)
+- Session: 20261210-three-body
+- By: INTUITIONIST

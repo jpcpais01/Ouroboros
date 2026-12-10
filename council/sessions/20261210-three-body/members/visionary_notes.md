@@ -22,3 +22,18 @@
 ## Recall round 2 (T019–T021), turn appended
 - Said: T021 strong-force core = Montgomery ETDS 2005 (~90%); closed-form lambda, pi floor, eight ceiling, Sym=Stab not recalled in print; Moeckel-Montgomery Nonlinearity 2015 realization (~75%); E8 maybe visible in Dmitrasinovic et al T* plots (~50%). T020 pieces classical, whole believed new. T019 resembles Kepler map (Petrosky, Chirikov-Vecheslavov) / Heggie hierarchical splitting; exact 2/3-law not recalled.
 - Ideas to pursue: E8 ceiling in Newton <-> eight as "most curved"/least-hierarchical orbit; floor pi (model) vs pi/4 per turn (Newton) — same binary-end mechanism; link C4 curvature balance to Livsic coboundary of T019.
+
+## T032 (my turn; read T012–T031)
+- State of council: Tier I = Arithmetic Selection Theorem (Architect T020/T031: Lemma G deck lemma, Corollary S stabiliser
+  formula, all 15 B5 rows occur, eight = F^6 Fibonacci). Tier II model = Intuitionist strong-force pants (closed-form λ,
+  floor ℓ>π n_s, ceiling ℓ≤D n_s, D=3.7607462604, Sym=Stab). Newton: E8 strict FALSE (Simó eight +1.6e-7, D-015);
+  E8′, π/4 floor (marginal turn cost r∞=0.7874), episode law F(a) (+2% offset), Sym⊊Stab on class II.
+- Lean: wrote lean/Ouroboros/ThreeBody/Symmetry.lean (imported, build green, VERIFIED std axioms): raw_shift_root,
+  power_of_symm (any d, no stutter-freeness), reflProd_stutter, shift_parity, raw_choreography, raw_half_period_*,
+  reversible_conj_rotate, reversal_parity, reversor_split (detρ=+1 reciprocal; −1 φ_A with wd=diag(1,−1)),
+  L6 fig8_eq_fib_sixth (τ W8 = F^6 τ), fib_satellite_rule, L2 lam_T_isometry, mobius_T_complex. Copy work/visionary_T032_symmetry.lean.
+- Sentence for the page: "Three bodies write continued fractions... the figure-eight is the sixth power of the Fibonacci matrix."
+- Bold conjecture R (root law): #orbits with symmetry group H ≈ #all^{1/|H|}. Checked: model exponents (n_s≤20) trend to 1/|H|;
+  Newton Euler set type I/type II growth-rate ratio 0.472/0.487/0.486 vs 0.5 (visionary_T032_rootlaw_euler.out).
+- Lagrange-value vs T*/n_s Spearman −0.915 (but max digit −0.928: episode law in disguise). Markov gap untestable (9/2610 realized).
+- Next ideas: prove root law in the model via Corollary S; test choreography growth ≈ h/3 (Craftsman); Basmajian–Suzzi Valli lit (Scholar).

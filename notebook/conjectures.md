@@ -148,3 +148,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [C-022] E8' (Newton, equal masses, L=0): every stutter-free periodic orbit outside the figure-eight classes nu_8^k has T*/n_s < T*_8/6 (T*_8/6=1.5396135); inside nu_8^k, |T*/(k T*_8)-1| <= 2e-7 (both signs occur); raw-count form T* <= (T*_8/6)(1+2e-7) n_raw for all orbits.
+- Date: 2026-12-10
+- Evidence: Skeptic T029 proposal; Craftsman T030: 7,700 orbits in five catalogues (Euler set 5643, Li-Liao 571, 164 choreographies, 821 satellites + 462 trivial choreographies, 236 free-fall self-dual); gap ~1e-3 outside eight classes, not shrinking n_s 34->312; model theorem (T021 C3) as motivation
+- Status: open
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [C-023] Newton floor (equal masses, L=0): inf T*/n_s = pi/4, not attained, approached only through ever-longer binary episodes with F(a)/a - pi/4 ~ a^{-2/3}.
+- Date: 2026-12-10
+- Evidence: Craftsman T030: marginal cost of one more turn Delta T*/Delta n_s on Euler pairs matches F'(a+1) to 0.6% for a=4..21; free fit r_inf=0.7874+-0.0020 (pi/4=0.7854); believed Kepler bound |E_b|<|E|; possible threat: Moeckel-Montgomery near-collision realizations
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [C-024] Mechanism M (Newton, equal masses): every periodic orbit x with Sym(x) strictly smaller than Stab(class) (including every E8 violator) lies on a branch in the force exponent alpha that, continued toward alpha=2, merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector or ends in a fold; none reaches alpha=2 (strong-force model: one orbit per class). Z3 breaking gives transcritical triples with action gap ~mu^3; mirror-type Z2 breaking (class II.A/II.B) gives pitchfork pairs with gap ~mu^2.
+- Date: 2026-12-10
+- Evidence: Simo's eight: Z3 transcritical from Moore's at alpha*~0.9966, cubic law, folds at 0.8156/1.0272 (T033). Model: K<=0 => unique hyperbolic geodesic per class (B1), no multiplier +1. Class II prediction untested.
+- Status: open
+- Session: 20261210-three-body
+- By: INTUITIONIST

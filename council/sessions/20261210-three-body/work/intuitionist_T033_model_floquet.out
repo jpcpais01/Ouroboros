@@ -1,0 +1,4 @@
+after length D: zeta = 2.9999999531 -1.979e-08 i
+after 6D: zeta = 1.111e-04 -4.701e-05 i (closure), velocity 0.225048 +0.531683
+Jacobi monodromy over one period (length 6D): [28686.9862658  55256.95646785 14893.01982126 28686.97817584]  det 0.9994311952619602
+model eight Floquet multipliers: [5.73739644e+04+0.j 1.74195993e-05+0.j]   log Lambda / ell_8 = 0.4856015774195249

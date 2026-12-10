@@ -105,3 +105,21 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Counterexample: Hristov et al. satellite #2 (k=1, unstable, non-choreographic; also in the Hristov-Hristova Euler set), class (123)^2, stutter-free n_raw=n_s=6, closure 7.5e-12 (Craftsman T018 integration), choreography residual 0.12: T*=9.23768275085126 > T*_8=9.23768125072455 (+1.62e-7 rel). Also sats 607/608 (8^37, +1.35e-7) and 9 trivial choreographies k=121..142 (<=+8.7e-9). The T021 check defined the eight's value as the MAX over n_s=6 orbits (circular) plus a 1e-7 tolerance. Lesson: Newton classes are not uniquely realized (the eight class has >=2 orbits), so model equality cases do not transplant. Surviving form: orbits with >=1 turn stay below by >=9.7e-4 (Euler set). Script work/skeptic_T028_E8_counterexample.py
 - Session: 20261210-three-body
 - By: SKEPTIC
+
+### [D-016] Sym = Stab for Newtonian orbits (transplanting T021 Theorem B)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: class II.A/II.B orbits: the class has a mirror half-period symmetry the orbit lacks (53 orbits, Craftsman T030); Newtonian classes can carry several congruent orbits, same root as the E8 failure
+- Session: 20261210-three-body
+
+### [D-017] reversible => reciprocal for every reversor (T017)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: only holomorphic reversors (det rho=+1) force phi_R; mirror-type reversors give phi_A classes, 7354 random examples not reciprocal (Skeptic T029); deck lemma G: det P = det rho
+- Session: 20261210-three-body
+
+### [D-018] T2 step 3 of T020 (reduced sequence carries an automorphism with d m' = 0 mod n)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: stutter cancellation has no canonical survivors; fails for proper powers (eight, pi=3-cycle, m'=1). Repaired at raw level + twisted cyclic reduction (Skeptic T029) and, for the algebraic part, by the deck lemma (Architect T031)
+- Session: 20261210-three-body

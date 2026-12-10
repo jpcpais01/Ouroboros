@@ -60,3 +60,22 @@
   Moeckel–Montgomery "Realizing all reduced syzygy sequences" Nonlinearity ~2015 (fairly sure) -> relevant to Tier I (D) "only necessary" and to Newton realization;
   Pell -1 <=> odd period (certain) = classical form of N4; Jacobi energy split hierarchical (sure). No recall of closed-form lambda, pi-floor, eight ceiling, E8, F(a).
 - Next synthesis: integrate T021 (B5 as strong-force Tier I wording; C2+C3 model half of Tier II; E8 conjecture -> notebook), Heretic F(a), Scholar verdicts.
+
+## T031 (synthesis) — done
+- Read T025–T030 (recall T025–T027; Scholar T028 E8 false via Simo eight, novelty verdicts; Skeptic T029 audit: T2 gap repaired raw-level + twisted reduction,
+  C' det rho: reciprocal phi_R vs phi_A, floor needs 3-cycle isometry line, ceiling ok, D=3.7607462604 confirmed; Craftsman T030: E8' holds ~1e-3 gap,
+  raw-count E8, pi/4 floor fit 0.7874+-0.002, II.C185=248 confirmed, B2a unequal 739/739, Euler (C) 6295/6295, Newton Sym ⊊ Stab on class II (53 orbits), episode law +2% offset).
+- MY IDEA: Lemma G (deck lemma): G = S3 x <m> = PGL(2,Z)/PGamma(2), phi=(mod2, det). Shift => h^d=W, phi(h)=g; reversor => PWP^-1=W^-1, det P=det rho. No stutters.
+  Corollary S: Stab(c) = {(phi(P),eps): PWP^-1=W^eps}; H0=<phi(h_alpha)> (alpha = primitive CF period), e=ord, n_s=e*sum(alpha), reversors iff alpha palindromic necklace; reversing P involution (arithmetic B5).
+  Eight: alpha=(1), F Fibonacci, phi(F)=sigma m, W8=F^6. Satellites F^{6k}: 3∤k one line.
+  Checked 2795/2795 (architect_T031_stabformula), all 15 B5 rows occur (architect_T031_rows: <m> alone 18, <sigma>+(ij) 18, <sigma> alone 24, <sigma m> alone 42).
+  Euler slice = reciprocal (phi_R) classes, mirror reversor = phi_A: 2795/2795 (architect_T031_reciprocal_slice). Note: necklace r=rev(d): odd rotation keeps letters (phi_A), even swaps (phi_R).
+- Notebook: V-045 (Cor S), V-046 (slice=reciprocal), V-047 (Newton Sym⊊Stab), C-022 (E8'), C-023 (pi/4 floor), D-016 (Sym=Stab Newton), D-017 (reversible=>reciprocal), D-018 (T2 step 3 gap).
+- Headlines proposed: Theorem I (Arithmetic Selection, all masses: Sym ↪ Stab = arithmetic; shifts=roots, reversors=reciprocity, B5 arithmetic, corollaries, only necessary)
+  Theorem II (model: Sym=Stab with CF-root formula & 15 rows; Euler slice 2-to-1 = reciprocal; pi n_s < l <= D n_s eq iff eight powers). Conjectures N-E8', N-floor pi/4, N-episode, N-II (class II = Sym⊊Stab).
+- Lean assignments: L1 reversible_conj rotate (Visionary), L2 3-cycle isometry (Visionary), L3 Pants.lean move (Intuitionist), L4 twisted reduction parity (Skeptic),
+  L5 MINE: eps anti-periodic eps_{i+n/2}=-eps_i => run necklace invariant under rotation by odd p => odd primitive period (B2a w/o reduction theory), L6 Fibonacci facts (Visionary/Skeptic), L7 optional B5 decide.
+- Plan: Skeptic audits Lemma G/Cor S next; Scholar novelty (Cor S, Sarnak, Fibonacci, class II SD2013); Craftsman: Sym(x) vs Cor S on catalogues; Heretic attack; then me: L5 Lean + writeup.md; final sign-off.
+## Doubts
+- Centraliser of hyperbolic W in PGL(2,Z) is infinite cyclic (no reflection has an irrational-endpoint mirror) — I argued this; Skeptic should confirm.
+- Identification of mod-2 image with label perm pi is a fixed iso S3 = GL(2,F2); writeup must fix it via mu_pi (Letters.lean).

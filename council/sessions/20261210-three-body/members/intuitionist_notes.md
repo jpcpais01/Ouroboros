@@ -41,3 +41,14 @@
 
 ## Recall round 2 (T019–T021)
 - Recalled: Montgomery 2005 pants (curvature<0 except Lagrange, uniqueness), Chenciner–Montgomery 2000, Series 1985, Moeckel–Montgomery reduced syzygy realization, negative Pell/odd period, Sarnak reciprocal, Dmitrasinovic–Suvakov Kepler law. Nothing recalled for: closed-form lambda, pi floor, D ceiling/E8, Euler-slice 2-to-1, n_s≡0 mod 6, F^{2/3} law.
+
+## T029-T032 read (audit): E8 FALSE (D-015, Simo's eight +1.6e-7); Sym=Stab false in Newton (D-016, class II); Skeptic floor needs 3-cycle line; Craftsman floor pi/4 (C-023), E8' (C-022). Architect T031: stabiliser formula via PGL(2,Z) (phi(F)=sigma m), all 15 B5 rows occur.
+
+## T033 (proof) — what I did
+- Full proof of model floor/ceiling: Lemma 1 (tau isometry, terms of lam permute), Lemma 2 (strip density), Lemma 3 (segment > pi, all arc pairs via tau^k), sharpness, Lemma P (no peripheral geodesic FROM THE FLOOR + B1 minimality + end circles -> 2pi j), ceiling with Skeptic's l_8=6D and turn-junction -> peripheral contradiction; allpass => (abc)^{2k}.
+- Lean: lean/Ouroboros/ThreeBody/Pants.lean (imported in ThreeBody.lean, lake build green): T021 core + lamC_tau, tau_im, tau_tau_tau, tau_euler, tau_arc*, strip_density(_gt_one), length_ge_dy, strip_path_length_ge_pi, allpass_six. Work: intuitionist_T033_new/part2.lean.
+- Mechanism (V-048, C-024): Simo's eight Sym=Z2^2 index 3 (3 copies); Moore elliptic, soft pair 3 deg from +1; Z3 transcritical at alpha*~0.9966, dT*/T* ~ 4(alpha-alpha*)^3; Simo branch folds at 0.8156, 1.0272; Moore -> model multiplier 5.74e4 at alpha=2. Kepler JM curvature |E|k/(2(k-|E|r)^3)>0 vs flat cylinder for 1/r^2 at E=0.
+- Flagged: C-022 "|.|<=2e-7" should be one-sided "<= +2e-7".
+## Next ideas
+- Class-II orbit alpha-continuation (Z2 pitchfork prediction, gap ~mu^2). Pseudo-arclength through Simo folds.
+- Rigorous upper bound on D (explicit path) if write-up wants an enclosure.
