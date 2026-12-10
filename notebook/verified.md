@@ -432,3 +432,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean re-run (tools/leancheck.py --axioms); C code heretic_T027_fakes.c recompiled and rerun at L=20; own scripts council/sessions/20261210-collatz-iii/work/skeptic_T032_band.py/.out, skeptic_T032_bandu.py/.out; Craftsman sinks3 vs sinks3_K28 outputs compared
 - Session: 20261210-collatz-iii
 - By: SKEPTIC
+
+### [V-072] Parseval link: Pratiher's L2 constant c_k=3^k sum_x pi_k(x)^2 (arXiv:1608.03600v8, pi_k = law of Syrac(Z/3^k), his Prop 4.2b) satisfies c_k - 1 = sum_{m<=k} S_m, S_m = sum_{units mod 3^m}|Phi_m|^2 (since Phi_k(3^i u)=Phi_{k-i}(u)). Hence C-038 (S_m=O(1)) <=> c_k=O(k), the 'linear growth' answer to Pratiher's open Q2.
+- Date: 2026-12-10
+- Checked by: one-line Parseval proof; his tabulated increments c_k-c_{k-1} (k<=12) equal S_m from work/intuitionist_T027_l2.out to all 4 printed digits; S_1=2/3 by hand (Scholar T037)
+- Session: 20261210-collatz-iii
+- By: SCHOLAR

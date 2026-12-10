@@ -34,3 +34,11 @@
 - Notebook: C-036 (EF lit record), C-037 (surgery/P-T/stopping lit record).
 - Own idea posted: BRW second-moment transplant -> pair-correlation factorisation for c<1/(2eta).
 - TODO: verify Lagarias 1985 Thm D text; open WakauraH repo; P-T bibliography [17]; Vasilyev §6 proofs; "Global Occupation Conjecture" preprint (ResearchGate unreachable).
+
+## T037 (stand-behind; file work/scholar_T033_turn.md — text says "T033" for the search round, the real turn id is T037)
+- Stand behind: YES with changes (novelty table, citations, Tao numbering v7 (1.19)/(1.20), App. A wording).
+- New finds: egbenedict I-008 (2026-11-22) = informal surgery/perturbation no-go (M'=T off sparse divergent path; kill tests 3x-1, 5x+1) -> robustness no-go downgraded to partially known (informal). egbenedict I-014 = pairing majorant mu=0.95225 + white-point conjecture (cousin of D-017, different reduction than Thm U).
+- Pratiher arXiv:1608.03600v8 (20 Nov 2026): c_k=3^k sum pi_k^2, c_k~0.47k+1.2 (k<=12), Q2 open; Parseval c_k-1=sum_{m<=k}S_m, checked to 4 digits -> V-072. C-038 = linear-growth answer to his Q2.
+- Toguchi syrac-extremal-fourier (2026-05-18): numerics n<=21, k*(n) slope 4/3 (his index convention), reflection identity; no theorems.
+- Verdicts: Thm U + two-rate apparently new (1 round); lift (corrected) apparently new; PFI*/four fakes/generic exit-gate apparently new; exit gates 2 rounds. Notebook C-042 (lit record), C-043 (L2-dimension-1 hope).
+- TODO: still Lagarias 1985 Thm D text; Global Occupation Conjecture preprint; WakauraH repo; unidentified "Equidistribution of Syracuse random variables and density of Collatz preimages" (tagteam feed item, redirect) -- possibly relevant to S_m/EF.

@@ -43,3 +43,13 @@
 - Try to prove |phi(m)| <= C rho^m (rho<0.585) or at least the lower bound sup >= 3^{-(eta+o(1))j}.
 - Read Tao's proof of 1.11 to see exactly where the Fourier bound enters & whether edge-free version is natural (log density over all N).
 - Watch Scholar answer on known exponential decay.
+
+## T034 stand-behind (read T027-T032 + writeup.md)
+- YES conditional on Skeptic T032 fixes + my 12 changes: (1) §0 X must be in Z_3 (real series also converges -> different Phi) — my own T026 imprecision;
+  (2) §5.2 endpoint event wording; (3) numerics + Skeptic 8e-18 check; (4) why exponent survives (1.71*0.567<1), withdraw coherent-lower-bound claim;
+  (5) §5.3 cross-check (my MC j=40 0.00138 == craftsman 1.383e-3), 5x+1 band-only; (6) Tao suggests exp(-cn), rate eta is WakauraH/egbenedict;
+  (7) abstract "caps"/j^{-1+o(1)} overstated; (8) Prop 1.11 robust via §4.1 table, not "about X alone"; (9) Prop Z equivalence label;
+  (10) §4.2 attribution: cycle surgery = Heretic T022, not Visionary T016; (11) entrance–trace (Lean) missing from writeup; (12) credits FE/F.
+- V-064 still says "Terras stopping time > r": needs endpoint fix.
+## Next
+- Lower half of EF = spectral problem for window operator L (Craftsman T028 ask, unanswered by me). Intuitionist's window 2nd-moment over r idea.

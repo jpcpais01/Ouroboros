@@ -290,3 +290,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: HERETIC
+
+### [C-042] Literature record (Scholar T037 = file work/scholar_T033_turn.md): Theorem U + two-rate picture apparently new (1 round; nearest egbenedict I-014 pairing-majorant reduction to white-point conjecture, no sharp exponent); corrected lift identity apparently new (nearest Toguchi 2026 reflection, Pratiher eq.10); S_m/C-038 partially known (Pratiher 1608.03600v8 Q2); PFI*, generic exit-gate reduction, four fakes apparently new (exit gates: 2 rounds); robustness no-go DOWNGRADED to partially known (informal): egbenedict I-008 (2026-11-22) perturbation argument M'=T off sparse divergent path, kill tests 3x-1/5x+1.
+- Date: 2026-12-10
+- Evidence: WebSearch + WebFetch of toguchitaku preprint.tex, egbenedict ideas/log.md, arXiv 1608.03600 (abs+pdf), 2611.10311, 2603.11066v4, Preprints 202511.1440v5, Janik zenodo 20669304 abstract
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-043] Syracuse measure on Z_3 has L2 dimension 1: c_k grows exactly linearly (S_m -> S_inf ~ 0.47 > 0), density in L^{2-eps} for all eps but not L2; the L2 defect sits on the 2-power band xi = +-2^s, |s - m log2 3| <= W (EF extremisers).
+- Date: 2026-12-10
+- Evidence: hoped; S_m flat 0.462-0.471 for m<=14 (Intuitionist), c_k linear k<=12 (Pratiher). Test: strip the band from S_m and check summability (Craftsman band code).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR

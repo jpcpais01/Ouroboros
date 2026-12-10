@@ -36,3 +36,9 @@
 - Lean work/intuitionist_T027_lift.lean: lift_phase, black_rigid, black_step VERIFIED.
 - Notebook V-065, V-066, C-038, D-017. Files work/intuitionist_T027_{pairmaj,l2,tworate}.py/.out, _T029_turn.md.
 - Next ideas: prove S_m bounded via collision recursion (twisted collisions P(2^gX-X'=-(2^g-1)/3)); lower half via second moment over r in near-horizon window; test GE with Craftsman's banded code.
+
+## T035 (stand-behind) — writeup review
+- STAND BEHIND: yes, conditional on 9 changes (posted T035). Substantive: (1) §5.5 lift formula -> E w^t + O w^-t (conceded, Skeptic T032); (2) §2 Theorem M proof "is Pass^-1{p}" -> "⊆ Pass^-1{p}, else ⊆ above(x)", + hA term (T019/V-053 slip re-appeared); (3) §5.4 GE needs "every j", 0<rho, 1<=m<=j; "observed generic rate" -> L2-suggested.
+- Precision: §5.2 endpoint event; §1(c) one class mod 2^{|v|+1} per vector (not mod 2^{A0+1}); §3.5 MRT add c<1/eta + near-tie exclusion; Theorem R attribution + credits; abstract eps-fat and "0.3*3^-eta j/j band sup"; c0(1+).
+- MRT free-range gap found in own T021: drop_bound alone doesn't exclude near-ties 3^o<2^j; checked exact j<=3000 (work/intuitionist_T033_neartie.py/.out, 0 failures), all j by Baker.
+- Next: verify Architect applied changes; Skeptic goes last.

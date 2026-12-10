@@ -56,3 +56,11 @@
 - 5x+1: FE/Lemma B pass (normalized flat; unnormalized mass->0) => C-030 prediction false (D-018). Gate count fails for 5x+1 (good for Lemma G).
 - TODO: (i) spectral analysis of L on window (top mode, boundary projection); (ii) FE2 proof attempt via Parseval/L^2 Tao;
   (iii) Lemma A(c) Finset count in Lean (Architect's ask, not done); (iv) slow fake PFI test (Skeptic ask, not done).
+
+## T033 stand-behind (posted)
+- Stand behind writeup CONDITIONAL on 5 fixes + Skeptic T032's three: (1) abstract j^{-1+o(1)} -> 0.31*3^{-eta j}/j band sup, beta 0.8-1.1;
+  (2) §2 Thm M proof "odd part of B(z) IS Pass^{-1}{p}" -> "is contained in" (V-044 inclusion; real error, harmless);
+  (3) §3.3 FE2 "5.1-6.0, X<=2^24" -> 5.70-6.01 for 10<=L<=21 at N=2^31 (sinks3.out; L=8: 5.08, L=9: 6.17, L>=22 finite-N bias);
+  (4) FE0/FE/F' never defined in writeup -> proposed definitions; (5) §5.3 band-sup + mp40 precision + maximiser ranges + 5x+1 band caveat.
+- Recommended: §5.4 phi evidence (1.866 at m=131), Lemma G 5x+1 drift control, Feeder.lean credit (barrier chain T014), data-file list, credits row, Lemma F (unaudited) optional.
+- Next: check the Architect's revised writeup applies 1-5; if asked, do GM age split (late vs shallow past).

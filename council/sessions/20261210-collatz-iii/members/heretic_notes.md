@@ -45,3 +45,13 @@
 - Heuristic: NFG (max gate A = o(X)) is (D) restated mod (P); PFI* gain = computable twin-blind quantity, not weaker target.
 - Asked Craftsman: late-past share of GM. Offered Architect: four-fake table + fat_exit_gate_gen to replace V-057 in library.
 - Zigzag M=4L at L=24 too slow (orbits walk whole trunk); memoize if needed later.
+
+## T033 (stand-behind on writeup.md) — done
+- Stand-behind: YES conditional on A1-A3, B1-B3 + Skeptic T032 fixes.
+- A1: surgery fake does NOT refute sequence-PFI*: trunk 3^k in W_X only on ~37% of dyadic scales; elsewhere GM_fake <= GM_T + O(log^2X/X);
+  fake escapes reduction via growth bound (like HURDLER). SLOW is the real PFI* refuter.
+- A2: my T030 "every fat fake GM>=2.08" FALSE (HURDLER fat, GM .085). Correct: fat fakes obeying growth bound.
+- A3: fake class "density one" is unproven (needs d B_T(1)=1 = open); >0 mod (P), ~1 checked.
+- B: no-go is about surgery-robust inputs, not "density methods" (G1, Pareto-2, PFI* are density stmts). Title/abstract/§4 heading.
+  Moral d(G)<=d above(min G): above(y) is not robust; rephrase as F(min G) with robust rates. Comb moral: explicit S, not "almost all".
+- (P) for surgery fake re-checked: B_fake(1) still everything (only image of 1 changes). OK.

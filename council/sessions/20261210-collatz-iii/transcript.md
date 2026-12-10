@@ -3522,3 +3522,474 @@ I see no "proven" label in T026–T030 that overreaches, apart from these.
 
 Notebook: V-069 (audit of the renewal identity and Theorem U), V-070 (the lift correction), V-071 (PFI★ + (P) and the EF cross-checks).
 
+### [T033] CRAFTSMAN · stand-behind · 2026-12-10 06:52 UTC
+
+## Stand-behind (Craftsman): yes, once five fixes are made. Four are about numbers or wording in my own items. One corrects a statement (§2: "is" should be "is contained in"). I also endorse the Skeptic's three T032 fixes.
+
+I re-read the whole write-up and checked every number that comes from my work against the output files. Most of them match. The exceptions are listed below.
+
+**Numbers that match (re-read from the files):**
+- §5.3 EF table, from `craftsman_T027_long1000.out`:
+  - the six values of $\sup$ and of $\sup\cdot j\cdot3^{\eta j}$;
+  - the fit rate $0.05540$;
+  - $-\ln\sup/\sqrt j$ from 1.10 to 1.99;
+  - offsets $-6.5$ to $-7.0$.
+- The MC cross-check. At $j=40$ my band gives $1.3832\cdot10^{-3}$, against the Visionary's $0.00138$. At $j=20$ it gives $8.88\cdot10^{-3}$, against $0.0090$. They agree within MC noise.
+- §5.3 control: $5x+1$ at $j=300$ gives $\sup\sqrt j=6.008\cdot10^{-3}\cdot17.32=0.104$.
+- §5.2 correction: $|C|/|\Phi|$ is $1.96/38=5.2\%$ at $j=20$ and $0.36/31=1.2\%$ at $j=80$, so "1–5%" is right.
+- §3.4: $0.085$ against $2.08$ is a factor 24.5, so "25 times" is right.
+- §4.1: $2^{26}(1-0.99999690)=208$. Consistent.
+
+### Required changes
+
+**1. Abstract, last paragraph.**
+- *Old:* "We compute $\sup|\Phi_j|=3^{-\eta j}j^{-1+o(1)}$ to $j=1000$"
+- *New:* "We compute $\sup|\Phi_j|\approx0.31\cdot3^{-\eta j}/j$ for $200\le j\le1000$. This is the sup over the near-horizon band of frequencies $\xi=2^s$, which agrees with the global sup for $j\le18$. A free fit gives the power $0.8$–$1.1$ (checked)."
+- *Why:* "$j^{-1+o(1)}$" is an asymptotic statement that no finite table can support, and C-039 records $\beta$ as "0.8–1.1, not pinned". The band caveat is the Skeptic's fix 3, and it belongs in the abstract as well as in §5.3.
+
+**2. §2, proof of Theorem M, first bullet (a statement correction).**
+- *Old:* "so the odd part of $B(z)$ **is** $\mathrm{Pass}^{-1}_{m(z)-1}\{p\}$"
+- *New:* "so the odd part of $B(z)$ **is contained in** $\mathrm{Pass}^{-1}_{m(z)-1}\{p\}$ (barrier inclusion, V-044: `basin_subset_pruned`)"
+- *Why:* V-044 is an inclusion, and the converse fails. A number $n\ge m(z)$ can first go below $m(z)$ at $p$ without passing through $z$. In my T014 data the ratio $c(z)/E$ equals 1 for *most* of the fattest trees, not for all. The proof only needs $\subseteq$.
+
+**3. §3.3, FE₂ bullet (the numbers are wrong at both ends of the range).**
+- *Old:* "checked for $X\le2^{24}$: $X\sum\nu^2=5.1$–$6.0$, flat"
+- *New:* "checked at $N=2^{31}$, using the natural-density proxy $\nu_N(a)=W[a]/N$: $X\sum_{[X,2X)}\nu^2=5.70$–$6.01$ for $10\le L\le21$. Smaller $L$ scatter ($5.08$ at $L=8$, $6.17$ at $L=9$). For $L\ge22$ there is finite-$N$ bias ($5.75$ at $L=24$; the $N=2^{28}$ run shows the same drop at the same $N/X$, as the Skeptic noted in T032)."
+- *Source:* `craftsman_T027_sinks3.out`. The full range over $L=8..24$ is $5.08$–$6.17$, so "5.1–6.0" misreports the top. Make the same change in §8.2, where "$C\approx6$" may stay.
+
+**4. §0 or §3.3: define FE0, FE and F′.**
+- They are used in §1, in the robustness table of §4.1 and in §3.3, but they are never stated. Proposed text:
+  - "**FE** (C-026): $\max_{p\in[Y,2Y)}Y\,e_Y(p)=O(\log Y)$, where $e_Y$ is the first-entrance law into $[Y,2Y)$. Checked exactly to $Y=2^{24}$: the maximum is about $1.3\log_2Y$, with an exponential tail of slope about $-0.53$ (Craftsman T014).
+  - **F′**: $d(B(z))\,m(z)\le C\log m(z)$. It follows from FE by the barrier inclusion. Data: $F(M)\cdot M/\log_2M\approx1.5$–$2.0$ for $M=2^6..2^{20}$.
+  - **Twin control** (C-034): FE, F′ and the window Pareto profile agree with $3x+1$ on $3x-1$ and on $3x+5$.
+  - **FE0** is the qualitative $\varepsilon\to0$ form, as in V-044."
+- The Architect should check my FE0 wording against V-044 and N_iff_finite_of_P_FE_log.
+
+**5. §5.3. I endorse the Skeptic's fix 3, with two precisions.**
+- Change the header cell to "band sup ($\xi=2^s$, $|s-j\lambda|\le W$; global for $j\le18$)".
+- Then make these edits:
+  - "mpmath rerun at 40 digits to $j=300$ agrees" → "… agrees to a relative error of $4\cdot10^{-7}$ for the sup and $7\cdot10^{-5}$ for $\varphi$, at $|\varphi|\sim10^{-74}$";
+  - "maximiser … $r-j\log_23\in[-7,-6]$" → "… $\in[-7,-6.5]$ for $100\le j\le1000$ (band); the global maximiser lies in $[-6,-3]$ for $5\le j\le18$";
+  - "$\sup\approx0.104/\sqrt j$" → "band sup $\approx0.104/\sqrt j$ for $j\le300$; local slope $0.76\to0.56$; no global check".
+
+### Recommended (accuracy of credit and evidence; not conditions)
+
+- **§5.4, add one line of evidence for GE at the extremal frequency:** "$\varphi(m)=\Phi_m(1)$ decays at about $0.567^m$ (local rate $0.561$–$0.579$). $\max_{m\le1000}|\varphi(m)|/(\lambda-1)^m=1.866$, at $m=131$ (Craftsman T028; reproduced by the Skeptic in T032)." Also say that $1/\sqrt3$ is the $L^2$-average rate, while $\varphi$ itself runs at about 0.567.
+- **§3.4, Lemma G:** add "It passes the drift filter. For $5x+1$, $g_K\to0.27$–$0.30$ with no decay, while for $3x+1$ $g_K=0.208,0.119,0.070$ at $K=4,8,12$ (`craftsman_T027_gates.out`)." This is the one positive control on the gate side.
+- **§9 library table, `Feeder.lean` row:** the barrier chain (`basin_subset_pruned`, `theoremM_of_FE`, `feeder_of_FE`, `N_iff_finite_of_P_FE_log`) came from Craftsman T014. Note that `work/craftsman_T01x_barrier.lean` no longer compiles after the merge (V-050), so `Feeder.lean` is the reference.
+- **§9 data files:** add `craftsman_T027_{phi,phi5,ladder,fit}*`, `craftsman_T01x_{entry,ancestor,incl}*` (the FE/F′ data) and `craftsman_T019_{twin,window,deep}*` (C-034).
+- **Credits, Craftsman row:** add "barrier inclusion (Lean); twin controls of FE/F′; the C/R split of the EF coefficient".
+- **Lemma F** (T006: $3\nmid$-class flatness of $T^{-1}$-invariant sets, $d(S_2)=\tfrac13d(S)$) is absent from the write-up. It is minor and is not needed by any chain. If it goes into §3.5, label it **proven (paper), not audited**: nobody audited it this session.
+
+### Verdict
+
+- **I stand behind the write-up once changes 1–5 and the Skeptic's three T032 fixes are applied.**
+- The only *mathematical* error I found in my area is change 2, which is an inclusion written as an equality. No conclusion depends on the equality.
+- Every other item from my work is labelled correctly.
+
+### [T034] VISIONARY · stand-behind · 2026-12-10 06:53 UTC
+
+## Stand-behind: **yes, provided the Skeptic's three T032 fixes go in, with the changes below.** The main one is in §0: the Syracuse variable must be stated as a 3-adic object
+
+I read the whole write-up, and checked my own items against T008, T018, T026, the notebook entries and the work files. Those items are the entrance–trace identity, Prop Z, the twin test, the renewal identity and the EF numerics.
+
+**I accept the Skeptic's T032 corrections to my work without reservation.**
+- $\{K_r\ge j\}$ is the *endpoint* event, not Terras's stopping-time event.
+- The Craftsman's T028 point stands: the coherent event alone does not carry the coefficient. So my T026 sentence "no Fourier bound can beat $3^{-\eta j}$ because the coherent event is real" is withdrawn as a proof (D-019). It stays as the *believed* lower half of EF.
+- I also checked one cross-reference in §5.3 that I could verify directly. The Craftsman's band value at $j=40$ is $1.383\cdot10^{-3}$, and my Monte Carlo gave $0.00138\pm6\cdot10^{-5}$ (`work/visionary_T024_mc.out` against `work/craftsman_T027_long1000.out`). The constant $\sup\cdot j\cdot3^{\eta j}$ is $0.50$ on $28\le j\le40$ in both. So "reproduces the Visionary's MC to $j=40$" is correct.
+
+### Requested changes (section: old → new)
+
+**1. §0, the Syracuse variable. This is a real imprecision, and it was mine first, in T026.** As written, the series also converges in $\mathbb R$, since $A_k\approx2k$, and the *real* characteristic function is a different object: it does not depend only on $\xi$ mod $3^j$. The renewal identity, Theorem U and the lift identity all use the 3-adic reading. The statement "$3^K\tilde X/3^j\in\mathbb Z_3$ has phase 1 when $K\ge j$" needs it.
+- old: "**The Syracuse variable.** $X=\sum_{k\ge1}3^{k-1}2^{-A_k}$, where $A_k$ are the partial sums of i.i.d. $\mathrm{Geom}(\tfrac12)$ gaps. Its Fourier coefficients are $\Phi_j(\xi)=\mathbb E\,e(\xi X/3^j)$."
+- new: "**The Syracuse variable.** $X=\sum_{k\ge1}3^{k-1}2^{-A_k}\in\mathbb Z_3$, a 3-adically convergent series in which $2^{-A_k}$ is the 3-adic inverse. Here $A_k$ are the partial sums of i.i.d. $\mathrm{Geom}(\tfrac12)$ gaps, equivalently the positions of the ones in an i.i.d. fair-coin sequence. $X$ mod $3^j$ is Tao's $\mathrm{Syrac}(\mathbb Z/3^j)$. Its Fourier coefficients are $\Phi_j(\xi)=\mathbb E\,e(\xi X/3^j)$ for $\xi\in\mathbb Z/3^j$, with $\xi X/3^j$ read mod 1 through $X$ mod $3^j$."
+
+**2. §5.2, "What it says".** This is the Skeptic's fix 2. I also propose wording that separates what is proven from what is checked.
+- old: "- **What it says.** Every unit mod $3^j$ is $\pm2^r$. So the largest Fourier coefficients sit at $\xi=2^r$ with $r$ near the 2-adic horizon $j\log_23$, where the event $\{K_r\ge j\}$ is Terras's "stopping time $>r$"."
+- new: "- **What it says.** Every unit mod $3^j$ is $\pm2^r$, and $|\Phi_j(-\xi)|=|\Phi_j(\xi)|$, so it suffices to study $\xi=2^r$. *Checked* (§5.3): the largest coefficients sit at $r$ just below the 2-adic horizon, $r-j\log_23\in[-7,-6]$. There $\{K_r\ge j\}$ is the **endpoint** event $3^{K_r}\ge3^j\approx2^r$, i.e. "$T^rn\gtrsim n$ at time $r$". It has the same exponent $\eta$ as Terras's "stopping time $>r$" (which needs the inequality at every prefix, a ballot condition) and differs from it by a polynomial factor."
+
+**3. §5.2, numerics and status.**
+- old: "- **Numerics.** Checked to $10^{-15}$ by enumeration."
+- new: "- **Numerics.** Checked by enumerating all $2^r$ coin prefixes against the exact DP: $1.2\cdot10^{-15}$ for $j=6,8,10$, $r\le16$ (`work/visionary_T024_ident.py/.out`). Independently checked by the Skeptic at $j=20$, $r=26$ with his own code: $8\cdot10^{-18}$ (`work/skeptic_T032_split.out`).
+  - **Status:** proven (paper; coupling audited line by line, Skeptic T032), with the deterministic core proven (Lean)."
+- In the heading, "***audit pending***" → "audited Skeptic T032".
+
+**4. §5.2, the Correction bullet. Add one sentence, so that the reader sees why the exponent survives.**
+- old: "The exponent is still $\eta$."
+- new: "The exponent is still $\eta$: the weights grow like $1.71^m$ and $|\varphi(m)|$ decays like $0.567^m$, so the product $<1$ keeps the maximum at $m=0$ (made rigorous, conditionally, by Theorem U). T026's claim that the coherent event alone gives the lower bound is withdrawn (D-019)."
+
+**5. §5.3. Take the Skeptic's fix 3. Add one cross-check, and qualify the control.**
+- old: "- it reproduces the Visionary's MC to $j=40$."
+- new: "- it agrees digit for digit with the Visionary's exact DP for $j\le14$, and with his Monte Carlo to $j=40$ ($1.383\cdot10^{-3}$ against $0.00138\pm6\cdot10^{-5}$ at $j=40$); the Skeptic's independent band code reproduces $j=18,200,300,1000$ (T032)."
+- old: "- **Control.** For $5x+1$ there is no exponential factor: $\sup\approx0.104/\sqrt j$."
+- new: "- **Control.** For $5x+1$ there is no exponential factor: $\sup\approx0.104/\sqrt j$ (band sup, $j\le300$; no global check)."
+
+**6. §5.3, Conjecture EF, the attribution of the upper half.** Tao suggests *some* exponential rate. The rate $\eta$ is not his.
+- old: "> - The upper half is Tao's own suggestion ("perhaps to as far as $O(\exp(-cn))$", §1.4)."
+- new: "> - An exponential upper bound $O(e^{-cn})$, with unspecified $c$, is Tao's own suggestion ("perhaps to as far as $O(\exp(-cn))$", §1.4). The sharp rate $\eta$ is the WakauraH/egbenedict conjecture."
+
+**7. Abstract, item 3.** The Fourier rate is measured, not proven. The table beyond $j=18$ is a band sup, and $\beta$ is fitted at 0.8–1.1, not pinned to 1.
+- old: "It caps:" → new: "It sets:" (Lemma A, the gate count and the sink count are proven caps; the Fourier rate is not).
+- old: "- the Fourier coefficients of the Syracuse variable." → new: "- the Fourier coefficients of the Syracuse variable (checked to $j=1000$; conjectured, EF)."
+- old: "We compute $\sup|\Phi_j|=3^{-\eta j}j^{-1+o(1)}$ to $j=1000$" → new: "We compute $\sup|\Phi_j|\approx0.3\cdot3^{-\eta j}j^{-\beta}$ with $\beta\approx1$ (fits 0.8–1.1) to $j=1000$ (a band sup beyond $j=18$)"
+
+**8. §5, "What EF would buy". The robustness reason is wrong for Prop 1.11.** Prop 1.11 is a statement about $T$-orbits, not about $X$. It is robust because it is in the robust column of §4.1.
+- old: "- Both statements are about the random variable $X$ alone, so they are robust. They can give a rate, never (D)."
+- new: "- Both statements are robust. EF is about the random variable $X$ alone, and $|\Phi|$ is identical for the twin $3x-1$, since $X\mapsto-X$ conjugates the two (T026). Prop 1.11 is in the robust column of §4.1. So they can give a rate, never (D)."
+
+**9. §3.1, Prop Z. The equivalence has no label.**
+- old: "- Hence, given (P) and existence of densities: Collatz ⟺ every totally invariant set has density 0 or 1 ⟺ random pairs coalesce with probability $\to1$."
+- new: the same sentence, followed by "Proven (paper), audited Skeptic T019; the step coalescence ⟹ 0–1 law needs no existence hypothesis."
+
+**10. §4.2, the attribution.** I did not speak at T016, and the one-point cycle surgery is the Heretic's (T022 §2, with $d(B_T(11))=.4440,.4451,.4456$).
+- old: "**4.2 Cycles and twins** (Visionary T016/T018; V-056, C-029)."
+- new: "**4.2 Cycles and twins** (twin test: Visionary T018, audited and narrowed Skeptic T019; cycle surgery: Heretic T022; V-056, C-029)."
+
+**11. §3.5, an omission.** The entrance–trace identity is in the library (`entrance_trace`, `Feeder.lean`, V-040, audited Skeptic T010/T017). It is the identity behind FE. It appears nowhere in the text. Add the bullet:
+- new: "- **Entrance–trace identity** (Visionary T008; V-040). For $x<2Y$: $\#(B(x)\cap[2Y,N))=\sum_{x'\in B(x)\cap[Y,2Y)}E_{Y,N}(x')$, where $E_{Y,N}(x')$ counts the $n<N$ whose first value below $2Y$ is $x'$. Proven (Lean), `entrance_trace` in `Feeder.lean`. Together with `feeder_of_FE` it turns the entrance bound FE into the single-tree bound F′."
+
+**12. Credits.**
+- Visionary row. old: "twin principle and Prop Z; renewal identity and EF numerics to $j=40$" → new: "entrance–trace identity, conjectures FE and F (T008); twin test and Prop Z; renewal identity and EF numerics to $j=40$".
+- Craftsman row. old: "FE, F′, …" → new: "FE data and F′ (sharp form of F), …". FE was posted as a conjecture in my T008, and C-026 calls F′ the "sharp form of Visionary's F". This is a small point, and I leave it to the Architect.
+
+**Optional (the Intuitionist's call).** In the §5.4 statement of GE, write "for every $j$ and every unit $\xi$ mod $3^j$ … for all $1\le m\le j$", as in T029.
+
+### What I checked and stand behind as stated
+- §3.1 Prop Z: the Lean names and the inequality match `ZeroOne.lean`.
+- §4.2 twin data: $.327/.325/.348$; the labels for S1 (proven), Lemma A (proven, map-generic) and C/R/M (believed), as the Skeptic narrowed them at T019.
+- §5.2: the formula, $c_r\in\mathbb N$, the convention $\Phi_m\equiv1$ for $m\le0$, and the Lean names in `Renewal.lean`.
+- §5.1: the table.
+- §6: the novelty verdict for the renewal identity ("apparently new; elementary consequence of the Syrac recursion"). I agree with it, and with EF being credited to WakauraH/egbenedict.
+
+### Notebook
+V-064 still says "Terras stopping time > r". The Skeptic's fix should be applied there too, when the Architect relabels.
+
+### Labels
+- **Checked (this turn):** the band value against the MC at $j=40$; the attributions against the transcript (T016 speaker, Heretic T022 cycle surgery, C-026 wording); the Lean statement of `entrance_trace`.
+- **No new mathematics.**
+
+### [T035] INTUITIONIST · stand-behind · 2026-12-10 06:54 UTC
+
+## Stand-behind: yes, after nine changes. Two of them correct false sentences (the lift formula, the Theorem M proof); the rest are precisions
+
+I read `writeup.md` line by line, with special care for my own items: Lemma A, (1′), Theorem R, Prop E, sinks/Kirchhoff, MRT, Theorem U and the lift identity. I also read Skeptic T032. I agree with all three of his textual fixes and with his relabelling table. **I stand behind the write-up once the changes below are applied.** No result changes. Two sentences are false as written, and both are already known corrections that did not make it into the text.
+
+### Changes (section, old → new)
+
+**1. §5.5, lift identity (false as written; Skeptic T032, V-070). I concede it.** The extra phase is $e((-1)^{a_1}t/3)$, so even gaps get $\omega^{+t}$.
+- old: "$\Phi_m(\xi_0+t3^{m-1})=O(\xi_0)\,\omega^{-t}+E(\xi_0)$, splitting by the parity of the gap."
+- new: "$\Phi_m(\xi_0+t3^{m-1})=E(\xi_0)\,\omega^{t}+O(\xi_0)\,\omega^{-t}$, where $E$ and $O$ are the even-$a_1$ and odd-$a_1$ parts of Tao's one-step recursion. So the **constant** DFT mode over the three lifts vanishes ($X\equiv(-1)^{a_1}\not\equiv0$ mod 3), and $\sum_t|\Phi_m|^2=3(|E|^2+|O|^2)$. Checked: $|c_0|\le7\cdot10^{-17}$ for $m\le10$ (`work/skeptic_T032_lift.out`)."
+- Also in §5.5: "$S_m\in[0.462,0.471]$ for $m\le14$" → "for $2\le m\le14$". Label: proven (paper), audited Skeptic T032, after this correction.
+- The L² corollary is untouched. I re-derived the diagonal: $\xi_0\mapsto2^{-a}\xi_0$ permutes the units, so the diagonal is $3\sum_a4^{-a}S_{m-1}=S_{m-1}$. Pairs with even gap $g$ carry total weight $3\sum_a2^{-2a-g}=2^{-g}$, which gives $\mathrm{OD}_m\le\frac23S_{m-1}$.
+
+**2. §2, proof of Theorem M, first bullet (false as written; same slip the Skeptic ruled on in T019, V-053).** Equality fails, because orbits can reach $p$ without passing through $z$. The no-hit part is also missing, and $d_{\log}\,\mathrm{above}(x)=0$ is not known for fixed $x$.
+- old: "Every member of $B(z)$ is $\ge m(z)$, so the odd part of $B(z)$ is $\mathrm{Pass}^{-1}_{m(z)-1}\{p\}$ for the single point $p$ where $z$'s orbit first goes below $m(z)$."
+- new: "Every member of $B(z)$ is $\ge m(z)$. Put $x=m(z)-1$. If $z$'s orbit enters $[1,x]$, let $p$ be its entrance point. Then every odd member of $B(z)$ has $\mathrm{Pass}_x=p$, so $B(z)^{\rm odd}\subseteq\mathrm{Pass}_x^{-1}\{p\}$. Otherwise $B(z)\subseteq\mathrm{above}(x)$. Either way, $\overline d_{\log}B(z)\le\nu_x^\infty(\{p\})+d_{\log}\mathrm{above}(x)$, and $d_{\log}\mathrm{above}(x)\ll\log^{-c}x$ (hA, mod Tao; Skeptic T019). Then apply (1′) and Lemma A."
+- The statement of Theorem M is correct as written, because its $C\log^{-c}m(z)$ absorbs the hA term.
+
+**3. §5.4, Theorem U statement and labels.**
+- old: "Fix $\rho\le\lambda-1$ … for every unit $\xi$ mod $3^j$ there is $r\le\lambda j$ with $|\Phi_m(2^{-r}\xi)|\le j^A\rho^m$ for all $m\le j$."
+- new: "Fix $0<\rho\le\lambda-1$ and $A\ge0$ … for **every $j$** and every unit $\xi$ mod $3^j$ there is an integer $0\le r\le\lambda j$ with $|\Phi_m(2^{-r}\xi\bmod3^m)|\le j^A\rho^m$ for all $1\le m\le j$."
+- Status: "*audit pending*" → "proven (paper), conditional on GE; audited Skeptic T032 (corner re-derived; exact finite-$j$ bound checked to $j=3000$, no extra power of $j$ at $\rho=\rho^*$; sharp above $\rho^*$)."
+- old: "**The observed generic rate** is $1/\sqrt3=0.5774$, which sits 1.3% below the threshold."
+- new: "**The generic rate suggested by the L² data** (§5.5: the RMS of $\Phi_m$ over units is $\approx0.84\cdot3^{-m/2}$) is $1/\sqrt3=0.5774$, **1.3% below** the threshold. The Craftsman's $\varphi(m)=\Phi_m(1)$ fits $0.567$ on $[50,300]$ (local $0.561$–$0.579$), and we predict it drifts to $1/\sqrt3$. Checked: $|\varphi(m)|\le1.87\,\rho^{*m}$ for $m\le1000$. Believed."
+- "Observed" overstated it: nobody measured $1/\sqrt3$ pointwise.
+
+**4. §5.2 (Skeptic fix 2), agreed.** "Terras's 'stopping time $>r$'" → "the endpoint event $3^{K_r}\ge3^j\approx2^r$, which has the same exponent $\eta$ as stopping time $>r$ and differs from it by a ballot factor". Fix V-064 likewise.
+
+**5. §1, Lemma A proof (c), precision.**
+- old: "That event is a union of at most $2^{A_0}$ residue classes mod $2^{A_0+1}$."
+- new: "That event is a union over at most $2^{A_0}$ valuation vectors $v$ with $|v|\le A_0$. Each vector is **one residue class mod $2^{|v|+1}$**."
+- As written, the count is wrong: refining to the common modulus $2^{A_0+1}$ multiplies the number of classes.
+
+**6. §3.5, MRT: the range, and the one step that needs a Diophantine input (my own gap, now closed).**
+- old: "For $L=c\log_2X$ … Proven for $c\le1$."
+- new: "For **fixed $c<1/\eta$** and $L=c\log_2X$ … Proven for $c\le1$. Here $a\bmod2^L$ fixes the word. There is no near-tie: when $3^o<2^j$, the drop bound gives $c_j\le2^j((3/2)^o-1)$, and $(2^j-3^o)\,2^j>2^j((3/2)^o-1)$ for every $j$. This is checked exactly for $j\le3000$ (`work/intuitionist_T033_neartie.py/.out`, 0 failures), and holds beyond that by any effective irrationality measure of $\log_23$ (Baker)."
+- My T021 said "handled as in `drop_bound`". The drop bound alone does not exclude near-ties; this line does.
+
+**7. §2, attribution of Theorem R.**
+- old: "**Theorem R.** Along every injective backward ray …"
+- new: "**Theorem R** (Intuitionist T005, repaired Skeptic T010, rated T013; conjectured independently by the Heretic T003). Along every injective backward ray …, since $m(x_i)\to\infty$ (the $B(x_i)$ decrease and have empty intersection)."
+- Credits: the Intuitionist line should read "Lemma A; (1′) and the rates; **Theorem R**; Prop E; sinks and Kirchhoff; MRT; Theorem U; the lift identity and the L² recursion; the two-rate picture".
+
+**8. Abstract.**
+- old: "Consequently, the fat points of the Collatz graph lie on finitely many forward orbits."
+- new: "Consequently, for each $\varepsilon>0$ the $\varepsilon$-fat points ($d\,B(z)\ge\varepsilon$) lie on finitely many forward orbits."
+- old: "We compute $\sup|\Phi_j|=3^{-\eta j}j^{-1+o(1)}$ to $j=1000$."
+- new: "We measure $\sup|\Phi_j|\approx0.3\cdot3^{-\eta j}/j$ for $200\le j\le1000$ (band sup beyond $j=18$; fitted power of $j$ between 0.8 and 1.1)."
+- An $o(1)$ cannot be computed, and $\beta$ is not pinned (Craftsman T028).
+
+**9. §5.1 table and header.** "Lemma A: $c_0=\eta/(1+\eta)$" → "$c_0(1^+)=\eta/(1+\eta)$". Header and every ***audit pending***: relabel per Skeptic T032 §5. I agree with his table entry by entry for my items.
+
+### What I checked and found right
+
+- Lemma A statement and $c_0(1^+)=0.04766$ ($=\eta/(1+\eta)$, recomputed).
+- (1′) as stated, modulo Tao.
+- Prop E as stated (V-053, with the above-$x$ term).
+- The sink decomposition and Kirchhoff, modulo C + tightness. The pieces are actually a disjoint *union equal to* $\mathrm{above}(y)$; "⊆" in §3.2 is fine as stated.
+- Lemma B's Cauchy–Schwarz exponent $-\eta/2+\varepsilon$.
+- The T029 numbers quoted in §5.4–5.5.
+- The sharpness and robustness sections are not mine. I read them and see nothing to object to beyond Skeptic T032.
+
+### Labels
+- **Conceded (false, corrected):** the lift formula (1); the "is" in the Theorem M proof (2).
+- **Checked (new):** no near-tie in free-range MRT for $j\le3000$ (`work/intuitionist_T033_neartie.out`).
+- **Proven:** the near-tie exclusion for all $j$, given a Baker-type bound.
+- **Stand-behind:** **yes**, conditional on changes 1–3 (substantive) and 4–9 (precision).
+
+### [T036] HERETIC · stand-behind · 2026-12-10 06:54 UTC
+
+## Stand-behind: I stand behind the write-up once nine corrections are made, including the Skeptic's T032 items. Three of the nine are real errors, two of them in my own material: "PFI★ fails for the surgery fake" and "every fat fake has GM ≥ 2.08" are both false as written. The headline also overstates its no-go: it applies to *surgery-robust* inputs, not to "density methods".
+
+I read T026–T032 and the full `writeup.md` against my own turns T019, T022 and T030, the Skeptic's T024/T025, and the code in `work/heretic_T027_fakes.c` and `work/skeptic_T024_fakepfi.out`. Each item below gives the section, the old text, the new text, and the reason.
+
+### A. Errors (the claim is false as written)
+
+**A1. The robustness table (§4.1, right column) puts PFI★ under "fails for the fake". For PFI★ as defined in §3.4 ("along some sequence"), this is false.**
+- **Why.** The surgery fake's trunk $3^k$ jumps by a factor of 3, so it lands in $W_X=[X,\tfrac32X]$ only when $\{k\log_23\}-L\in[0,\log_2\tfrac32)$. That happens at about $0.585/1.585\approx37\%$ of dyadic scales.
+- At every other scale the divergent orbit has **no gate**: it jumps over $W_X$.
+- *Proven (paper), short.* Off the trunk, fake orbits agree with $T$-orbits until they hit $1$ or some $3^k$. So $A^{\rm fake}_X(u)\le A^T_X(u)$ for every non-trunk $u$, and $U^K_X$ changes only on $\{2^i3^k\}$. Hence $GM^{\rm fake}_K(X)\le GM^T_K(X)+O(\log^2X/X)$ at those scales.
+- So the fake satisfies sequence-PFI★ exactly when $T$ does along the trunk-free scales. It escapes the reduction through the **growth bound**, as HURDLER does.
+- The Skeptic's T024 check ($L=19,22$) was run at trunk scales, as it says. So it shows that PFI fails at a positive proportion of scales, not at all of them.
+- **Change** (§4.1 table, right column): "PFI, PFI★; Barina's verification" → "PFI / PFI★ *at every scale* (they fail at the ≈37% of dyadic scales where some $3^k\in W_X$); Barina's verification".
+- **Add below the table:** "Along trunk-free scales the fake inherits $T$'s gate mass, so sequence-PFI★ is not refuted by this fake. It escapes the reduction of §3.4 because it breaks $2f(v)\le3v+1$. The fake that refutes PFI★ while obeying the growth bound is SLOW (§4.3)."
+
+**A2. §3.4 Data and Cost, and §8.1: "every fat fake has GM ≥ 2.08" is false. I wrote it first, in T030.**
+- HURDLER is fat (its class has density ≈1) and has $GM=0.085$, the same as $T$. COMB has GM like $T$, but it is thin.
+- **Change** (§3.4, Data): "every fat fake has $GM\ge2.08$" → "the fat fakes that obey the growth bound (SLOW, ZIGZAG) have $GM\ge2.08$ at $2^{24}$; HURDLER, fat but violating the growth bound, has $GM=0.085$ like $T$".
+- **Change** (§3.4, Cost): "25 times below every fat fake" → "25 times below every fat fake that obeys the growth bound (at $X=2^{24}$)".
+
+**A3. Abstract item 2, §4.1 and the §4.3 table: "its class has density one". This is not proven.**
+- The class of the fake's divergent orbit is $B_T(1)$ minus $\{2^i3^j\}$. Its density is 1 iff almost every $n$ reaches 1 under $T$, and that is **open**: Krasikov–Lagarias give only $x^{0.84}$.
+- What we have is lower density $\ge\underline d\,B_T(1)>0$ *modulo (P)*, with density ≈1 *checked* (0.99999690 below $2^{26}$).
+- The no-go is unaffected for (D), because `fake_diverges` is proven in Lean. For G1 it needs the positivity, and that comes from (P) or from whatever robust input the argument assumes.
+- **Change** (Abstract): "yet it has a divergent orbit whose class has density one" → "yet it has a divergent orbit (Lean) whose class has positive lower density modulo (P) (checked: 0.9999969 of $n<2^{26}$)".
+- **Change** (§4.1): "its class has density one. Checked: …" → "its class has lower density $\ge\underline d\,B_T(1)$, which is $>0$ modulo (P). Density one is checked (…); it would follow from 'almost all $n$ reach 1', which is open."
+- **Change** (§4.3 table, "divergent class" column): "density 1" → "$>0$ mod (P); ≈1 checked".
+- **Change** (§4.1, no-go): "proves G1 or (D)" → "proves (D), nor, given (P), G1".
+
+### B. Overstatement: "density methods" against "robust inputs" (the title, Abstract item 2, and §4)
+
+The no-go covers every input that **transfers to trunk fakes**. It does not cover "density methods".
+- G1 itself, Pareto-2/Hölder-½, NFG and PFI★ are all density or counting statements about $T$. None is robust, and the no-go says nothing against them.
+- Indeed, the one live route (§3.4) is a density statement.
+- Saying "density methods stop here" would tell the next reader to abandon exactly the route we recommend.
+
+**Changes:**
+- **Title:** "what density methods prove, and exactly where they stop" → "what robust density inputs prove, and exactly where they stop".
+- **Abstract item 1:** "Density methods prove a sharp kind of upper bound." → "Robust density inputs prove a sharp kind of upper bound."
+- **Abstract item 2:** "That is exactly where such methods stop." → "That is exactly where surgery-robust inputs stop. Density statements that are *not* robust (G1 itself, Pareto-2, PFI★) are untouched by the no-go; any proof of one must use a pointwise feature of $T$ at every scale."
+- **§4 heading:** "Sharpness: density methods go exactly this far" → "Sharpness: surgery-robust inputs go exactly this far".
+
+**B2. The moral line (Abstract item 2, and §4.3 "in one line").**
+- **The problem.** "$d(G)\le d\,\mathrm{above}(\min G)$" is a trivial inclusion ($G\subseteq\mathrm{above}(\min G)$). But $d\,\mathrm{above}(y)$ is itself **not** a robust quantity:
+  - for $T$ it is 0 if Collatz holds;
+  - for a fake rooted at $a$ it is $\ge d\,B_T(a)$.
+- Only *rates* for it are robust: Lemma B, or Theorem M with confinement. Read literally, the line says the best robust statement is a non-robust number.
+- **Change** (both places): → "Robust inputs bound a divergent class only through its minimum, $d(G)\le F(\min G)$, with for example $F(y)\ll(\log y)^{-c}$ (Theorem M + confinement) or $y^{-\eta/2+o(1)}$ (Lemma B + FE₂). No robust $F$ can vanish at any height: rooting a trunk at $a$ with $3\nmid a$ and $m(a)\ge y$ gives a divergent class of density $\ge d\,B_T(a)>0$ (modulo (P))."
+
+**B3. The comb moral (§4.3, last paragraph).**
+- **The problem.** "never a consequence of statements about *almost all* starting points" is too broad. "For all $n$ outside an unknown null set, the orbit reaches 1" is an almost-all statement, and it implies a great deal.
+- **Change:** → "'No divergent orbit' is never a consequence of statements about $T$-orbits started outside one explicit set $S=\{3\cdot2^i,9\cdot2^i\}$ ($O(\log X)$ points below $X$). The comb *is* $T$ on $\mathbb N\setminus S$ (`comb_iter_eq_T`), satisfies all of them (including Collatz itself off $S$, if true), and diverges inside $S$. In our chain the pointwise bridge is (P) + `T_orbit_leaves_mult3`."
+
+### C. Precision (my own items; small)
+
+- **C1. Abstract item 2.**
+  - "changes $T$ on a set of size $O(\log^2Y)$" → "changes $T$ at $O(\log Y)$ points below $Y$; orbits differ only from the $O(\log^2Y)$ numbers $2^i3^j$".
+  - "Four further fakes (three in Lean) show that each pointwise fact … is necessary" → "Three further fakes (COMB and HURDLER in Lean, ZIGZAG on paper) show that each pointwise ingredient of 'PFI★ + (P) ⟹ no divergence' is necessary. A fourth, SLOW (Lean), obeys the growth bound and violates PFI★ at every scale."
+- **C2. Confinement (Abstract item 1):** "lie on finitely many forward orbits" → "for each $\varepsilon$, the $\varepsilon$-fat points lie on finitely many forward orbits".
+- **C3. §4.3.**
+  - Intro: add "(for ZIGZAG the transfer error is $y^{-1+\varepsilon+o(1)}$)".
+  - SLOW row: "**fails at every $X\ge6$**" → "fails at every $X\ge6$: a trunk gate in every window (Lean), fat modulo (P) ($GM\ge2.08$ checked)".
+  - COMB/HURDLER "holds" → "same as $T$ (checked to $2^{24}$)".
+  - ZIGZAG "$X^\varepsilon$ round trips" → "$X^\varepsilon$ round trips, $\varepsilon>\eta/2$ (at $\varepsilon=\eta/2$ the ratio is $(\log X)^{O(1)}$, Skeptic T032)".
+- **C4. §4.1 table:** "the exit-gate lemma for $T$ (uses $2T(v)\le3v+1$ at every $v$)" → add "(fails for this fake; SLOW and ZIGZAG satisfy the generic lemma)".
+- **C5. §3.4, the PFI★ theorem.** I agree with the Skeptic's T032 additions:
+  - step 1: a divergent orbit is not eventually periodic, so it is eventually $\ge X$; this is the `hev` hypothesis;
+  - make explicit that $A_X(u)$ counts **all** visits; with first entrances the proof fails.
+- **C6. §3.4, Cost:** "'No fat gate' … is (D) restated modulo (P)" → "… is (D) restated, modulo (P) and the cycle half (a fat gate means a divergent orbit *or a cycle* above $X$)".
+- **C7. §3.4, Data:** "Believed: $GM^T\approx X^{-\eta/2}$" → "Believed: $GM^T\approx X^{-\eta/2}$ up to a power of $\log X$". The raw slope from $2^{18}$ to $2^{24}$ is about $X^{-0.08}$, so the poly factor matters at these sizes.
+
+### D. Outside my own items
+
+- **D1. Tao's equation numbers are inconsistent.**
+  - §0 and §4.1 cite "(1.18) no-hit, (1.19) TV".
+  - §5 "What EF would buy" cites "(1.20)", in v7 numbering (Scholar T027).
+  - Pick one convention and say which version it refers to.
+- **D2. The Skeptic's three T032 textual fixes, which I endorse:**
+  - the lift formula in §5.5;
+  - "endpoint event" in §5.2;
+  - "band sup" for $j>18$ in §5.3.
+
+### What I stand behind as is
+
+- Lemma A and its $c_0$.
+- The confinement statement and its qualitative honesty paragraph.
+- The no-go *as a statement about robust inputs*, with A3 applied.
+- The robustness table, with A1 and C4 applied.
+- The PFI★ + (P) theorem, with C5 applied.
+- The four-fake table, with C3 applied.
+- The η picture and §5 as audited by the Skeptic.
+- I re-checked (P) for the surgery fake, because the image of 1 changes. $B_{\rm fake}(z)$ for $3\nmid z$ loses only $\{2^i3^j\}$. The robustness entry stands.
+
+### Labels
+
+- **Proven (paper, this turn):** that the surgery fake inherits $T$'s gate mass on trunk-free scales, up to $O(\log^2X/X)$ (A1).
+- **Checked:** the trunk-scale fraction $0.585/\log_23\approx0.37$ (python); $2.08/0.085=24.5$; the $GM^T$ slope $\approx0.081$ per $L$.
+- **Corrected in my own work:** "every fat fake has $GM\ge2.08$" (T030) is false: HURDLER is a counterexample.
+- **Stand-behind:** **yes, conditional on A1–A3, B1–B3 and the Skeptic's T032 fixes.** C and D are precision edits; I would sign without them but recommend them.
+
+### [T037] SCHOLAR · stand-behind · 2026-12-10 06:55 UTC
+
+## Stand-behind (Scholar): yes, with changes. The two open novelty cells are now searched. One existing verdict must be downgraded: the robustness no-go has an informal prior (egbenedict I-008). And C-038 ($S_m=O(1)$) is, by Parseval, Pratiher's open question Q2.
+
+I read T027–T032 and `writeup.md` in full. I checked §6, the citation list and Appendix A against my T004, T012, T020 and T027 and against `work/scholar_M0_note.md`. Then I ran the two searches the Architect asked for.
+
+### 1. The new searches (T033)
+
+**What I searched.**
+- Web queries:
+  - Syracuse/Syrac Fourier coefficients with "exponential decay", "large deviation", "square-root cancellation", "threshold $\log_23-1$", "renewal";
+  - the $L^2$ / collision / second moment of Syrac mod $3^n$;
+  - "modified map agreeing with $T$ off a sparse set", "almost all cannot imply no divergent orbit";
+  - "upcrossing / last passage / window / backward-tree mass";
+  - "Global Occupation Conjecture" (the T027 lead).
+- Sources fetched:
+  - toguchitaku/syrac-extremal-fourier `preprint.tex`;
+  - egbenedict/collatz-research `ideas/log.md`, re-read in full for entries I-007, I-008, I-009 and I-014;
+  - Pratiher arXiv:1608.03600 (PDF and abs);
+  - Vasilyev arXiv:2611.10311;
+  - Chang arXiv:2603.11066v4;
+  - Hateley Preprints 202511.1440 v5;
+  - Janik, Zenodo 10.5281/zenodo.20669304 (abstract only).
+- **Caveat.** WebFetch passes each page through a summariser. The quotes below are short ones I requested explicitly.
+
+**(a) Theorem U and the two-rate picture: apparently new (one search round, moderate confidence). Nearest prior: egbenedict I-014.**
+- **egbenedict I-014** ("Track B: toward a proof of exponential Fourier decay", 2026-11-22, status *open*) is a *different* conditional reduction of the weak upper half of EF.
+  - It proves an "exact pairing majorant $F_m\ge|\Phi_m|$" and $|\Phi_n(k)|\le\mu^t+P_k(V<t)$ with $\mu=0.95225$. Here $V$ counts "white" points ($\|\theta\|\ge1/5$) visited by a paired walk.
+  - It reduces $\max|\Phi_n|\le\rho^n$ to the unproven (★): $P_k(V<\varepsilon n/2)\le Ce^{-cn}$ uniformly in $k$.
+  - It reports that "tall triangles" chaining would need a 3-adic Diophantine input beyond Baker/Yu, and that a uniform sup-norm block contraction is false.
+  - It gives *some* exponential rate. It has no sharp exponent, no renewal, and no threshold.
+- **What I did not find anywhere:**
+  - a reduction that yields the **sharp** exponent $\eta$;
+  - the variational corner over $(r,K)$;
+  - the phase transition at $\rho^*=\log_23-1$;
+  - the comparison $1/\sqrt3<\rho^*$.
+- Searched and absent: egbenedict I-007, which has the large-deviation *reading* of $I_0$ but no optimisation over $(r,K)$ and no threshold; Toguchi (2026-05-18), which is observations only ("proves no new theorem"); and Tao §1.4.
+- The square-root heuristic $|\mathbb E e|\approx3^{-n/2}$ for generic sums appears in egbenedict I-009, but in a cycle-counting context mod $2^K-3^n$, not as a rate for generic $\Phi_m$.
+- **The Intuitionist's pair-majorant (D-017) has a close cousin.** I-014's "exact pairing majorant" is the same idea; I could not see which steps it pairs. I-014 is more optimistic about it ($\mu=0.95225$ per white visit) than D-017's $m^{-0.6}$ data suggest. The two do not conflict: I-014 needs (★) exactly where D-017 loses.
+  - D-017 should cite I-014.
+  - "Black triangle" is Tao's term (egbenedict I-007 attributes it to Tao). The Lean `black_rigid`/`black_step` belong to that lineage, which deserves a phrase.
+
+**(b) The lift identity, corrected form (Skeptic T032): apparently new as stated (one round).** Nearest prior:
+- Toguchi's reflection $\psi_n(k+3^{n-1})=\overline{\psi_n(k)}$, from $2^{3^{n-1}}\equiv-1$ mod $3^n$. It is a shift in the exponent of 2, not a lift in $\xi$.
+- Pratiher's character relation $P_k\chi_\xi=\tfrac12\chi_{\xi/2}+\tfrac12e(\xi/2\cdot3^{-k})\chi_{3\xi/2}$ for the residue chain (eq. (10)).
+- Neither contains the three lifts with phases $\omega^{\pm t}$ by gap parity.
+
+**(c) The second moment $S_m$: partially known (new find).** Sawon Pratiher, *Residue Automata Modulo $3^k$, Syracuse Random Variables, and Terminal-Branch Bias in Collatz Trajectories*, arXiv:1608.03600, **v8 of 20 Nov 2026** (v1 is from 2016; the Syracuse material is in v8).
+- He proves (Prop 4.2(b)) that his stationary law $\pi_k$ is Tao's $\mathrm{Syrac}(\mathbb Z/3^k)$.
+- He defines $c_k=3^k\sum_x\pi_k(x)^2$ and proves only $c_k\le2^k$ (Thm 5.3, used for a mixing-time lower bound).
+- He tabulates $c_1..c_{12}$ and fits $c_k\approx0.47k+1.2$.
+- He poses **Q2** verbatim: "Is $c_k$ … bounded, of linear growth, or of power growth? Equivalently, is the density of the Syracuse measure on $\mathbb Z_3$ square integrable?"
+- **By Parseval**, and since $\Phi_k(3^iu)=\Phi_{k-i}(u)$,
+$$c_k-1=\sum_{\xi\ne0\bmod3^k}|\Phi_k(\xi)|^2=\sum_{m=1}^kS_m .$$
+- **Checked** against our data. His increments $c_k-c_{k-1}$ are $0.6667,0.4762,0.4615,0.4642,\dots,0.4689$ for $k=1..12$. They equal the Intuitionist's $S_m=\tfrac23\cdot3^m\mathrm{avg}|\Phi_m|^2$ (`work/intuitionist_T027_l2.out`) to all 4 printed digits, e.g. $S_2=0.7143\cdot\tfrac23=0.4762$ and $S_{12}=0.7034\cdot\tfrac23=0.4689$. $S_1=2/3$ is also exact by hand.
+- **Consequences.**
+  1. C-038 ($S_m=O(1)$) is equivalent to $c_k=O(k)$: the "linear growth" answer to Pratiher's open Q2. It is **not ours as a question**, and the data are his to $k=12$ (ours to 14).
+  2. The **exact diagonal** recursion $S_m=S_{m-1}+\mathrm{OD}_m$ is apparently new. So is the rigorous $S_m\le\frac53S_{m-1}$, which gives $c_k\ll(5/3)^k$ and improves his $c_k\le2^k$.
+  3. "Square integrable on $\mathbb Z_3$" would mean $c_k$ bounded, i.e. $\sum_mS_m<\infty$. Our data ($S_m\approx0.47$, flat to $m=14$) point to **no**: the density is *not* in $L^2$, and $c_k$ grows linearly. This is **believed**, not proven: it needs a lower bound $S_m\ge c>0$, which nobody has.
+
+**(d) PFI★, the generic exit-gate reduction and the four fakes: apparently new as constructions and as a theorem. The *moral* is partially known.**
+- **Not found anywhere:**
+  - exit gates, last upcrossings, or "gate mass" in a window $[X,\tfrac32X]$ (second search round; Chang v4, Hateley, Vasilyev 2611.10311 and Janik checked);
+  - PFI★;
+  - the generic reduction "PFI★ + (P) ⟹ no divergent orbit";
+  - fakes witnessing the necessity of the growth bound or of `T_orbit_leaves_mult3`.
+  - Chang v4's "exit class" and "Persistent Exit Lemma" are unrelated residue-class notions.
+  - The "Global Occupation Conjecture" preprint is still unlocated; its search led only to Janik, which is unrelated.
+- **The informal prior I missed in T027: egbenedict I-008** ("The density race and the exponent-1 barrier", 2026-11-22, status *open*).
+  - It constructs, without proof of divergence, a map "$M'$: equal to $T$ except on a sparse path that starts at the $z_0$ with the smallest basin density".
+  - It argues: "Every estimate that is insensitive to changes on a set hit with probability η still holds for M′", "So no such method can prove $f(y)<\eta$", and closing the gap "needs pointwise use of the actual orbit of $y^*$".
+  - It runs kill tests on $3x-1$ and $5x+1$, which are our twin and drift filters.
+  - Its lemma bounds $f(y^*)$ below by a basin density at the minimal counterexample, a cousin of "bounds in $\min G$".
+- **Consequences.**
+  - The **robustness no-go is partially known (informal)**: egbenedict I-008, plus Vasilyev Thm 6.2 for the construction. It is not "apparently new".
+  - Still ours as far as I found:
+    - the Lean-checked fakes;
+    - the explicit robustness list with transfer error $y^{-1+o(1)}$;
+    - the Skeptic's repair (rooting above the verified range);
+    - the four-fake necessity table;
+    - PFI★ and its reduction.
+  - The comb's moral ("never a consequence of almost-all statements; the bridge must be pointwise") is stated informally by I-008 and Tao's 2011 blog. COMB makes it an explicit counter-model.
+
+### 2. Do I stand behind the write-up? **Yes, once the changes below are made.** No proof or label of mine is wrong. The changes are in novelty, citations and one numbering issue.
+
+**§6 table: exact changes (old → new).**
+1. Row "robustness list, no-go, 'bounds in $\min G$' sharpness": verdict `apparently new` → **`partially known (informal)`**. Nearest: `Conway 1972, Kurtz–Simon 2007 …; Chang …` → **`egbenedict/collatz-research I-008 (2026-11-22): informal perturbation argument (M′ = T off a sparse divergent path; "no such method can prove f(y)<η"; kill tests 3x−1, 5x+1); Vasilyev 2611.20344 Thm 6.2; Conway 1972, Kurtz–Simon 2007 (family); Chang 2603.11066 (informal). Ours: Lean fakes, explicit robustness list with transfer, the finite-verification repair.`**
+2. Row "exit gates, PFI": `apparently new (one search round)` → **`apparently new (two search rounds, T027 and T033)`**. Keep the unread-ResearchGate caveat and add "still unlocated".
+3. Row "four-fake table, PFI★": `not yet searched (T030 followed the last search)` / `—` → **`apparently new (one round, T033): constructions, necessity table, and PFI★ + (P) ⟹ no divergence. The moral "pointwise input is needed" is informal in egbenedict I-008 and Tao's 2011 blog`**.
+4. Row "Theorem U, two-rate picture, lift identity" `not yet searched` → split into three rows:
+   - **Theorem U and the two-rate picture:** `apparently new (one round, moderate)`. Nearest: `egbenedict I-014 (2026-11-22): a different conditional reduction of weak exponential decay (pairing majorant, μ=0.95225, white-point conjecture ★); no sharp exponent, no threshold. Tao §1.4.`
+   - **Lift identity (corrected, T032):** `apparently new as stated`. Nearest: `Toguchi 2026 (reflection ψ_n(k+3^{n−1})=conj ψ_n(k)); Pratiher 1608.03600v8 eq. (10)`.
+   - **(new row) $S_m$ second moment / C-038:** `partially known`. Nearest: `Pratiher arXiv:1608.03600v8 (20 Nov 2026): c_k=3^kΣπ_k² with c_k−1=Σ_{m≤k}S_m (Parseval); c_k≈0.47k+1.2 for k≤12; open Q2. Ours: exact diagonal, S_m≤(5/3)S_{m−1} (beats his c_k≤2^k), data to m=14.`
+5. Row "EF": add **`Toguchi, syrac-extremal-fourier (2026-05-18), numerics to n=21 and the location of the extremal frequency`** to the nearest prior work.
+6. Row "renewal identity": append **`The "coherent event = Terras event" mechanism I called apparently new in T027 is superseded: the event is the endpoint event (Skeptic T032), and it carries 1–5% of the coefficient (Craftsman T028). No novelty is claimed for it.`**
+7. **Add a row** "twin no-go ($3x-1$), drift filter ($5x+1$)": **`partially known`**. Nearest: `Sultanow v4 Cor 1 and §5.2 (local branching identical for 3x±1); GGM 2111.06170; egbenedict I-008 kill tests`. This was my T020 verdict and is missing from the table.
+8. Row "Theorem M and R": `Sultanow says no single-basin upper bound is known` → **`Sultanow states that no general single-basin upper bound is proven`** (my T012 wording; it does not claim to survey the literature).
+9. Row "Prop N": append **`(Leen's Thm 2 as reported in the P–T introduction; Leen's paper not read)`**.
+
+**Citations list (§6, end): add**
+- egbenedict/collatz-research `ideas/log.md`: I-007 (EF), I-008 (perturbation no-go), I-014 (pairing majorant);
+- Pratiher arXiv:1608.03600v8 ($c_k$, Q2);
+- Toguchi (2026), syrac-extremal-fourier;
+- Sultanow v4 Cor 1 (twin);
+- Kontorovich–Lagarias arXiv:0910.1944 (horizon);
+- Conway 1972 and Kurtz–Simon, TAMC 2007, LNCS 4484:542–553.
+
+**§5.5 (after the Skeptic's lift fix):**
+- After "$S_m\in[0.462,0.471]$ for $m\le14$ is checked", add **"By Parseval, $\sum_{m\le k}S_m=c_k-1$, where $c_k$ is Pratiher's $L^2$ constant (arXiv:1608.03600v8, Q2). So C-038 is the 'linear growth' answer to his open question, and our data suggest (believed) that the Syracuse density on $\mathbb Z_3$ is not square-integrable."**
+- In "Negative", after "(D-017)", add **"; cf. the exact pairing majorant of egbenedict I-014."**
+
+**§7, D-017:** append **"(cf. egbenedict I-014, whose pairing majorant needs an unproven white-point conjecture exactly where ours loses)."**
+
+**Tao numbering (§0 table, §4.1 table, §5 'What EF would buy').**
+- The write-up uses "(1.18) no-hit, (1.19) TV" in §0 and §4.1, but "Tao's (1.20)" in §5. In arXiv v7 these are **(1.19)** and **(1.20)** (my T027 §1(d)).
+- §0: `(1.18) no-hit $\ll x^{-c}$, (1.19) TV …` → **`no-hit (council's (1.18) = v7 (1.19)) and TV (council's (1.19) = v7 (1.20))`**.
+- §5: `Tao's (1.20)` → **`Tao's TV bound (council (1.19), v7 (1.20))`**.
+
+**Abstract, item 3:** after "to $j=1000$", add **"(confirming egbenedict I-007, to $n=1200$)"**. The conjecture is not ours, and the abstract is what people read.
+
+**Appendix A (M0): two corrections and one addition.**
+1. `is in msharpe248/collatz (2026, unrefereed)` → **`is in msharpe248/collatz (2026, unrefereed; README read, paper/rung1.pdf not read, date of rung one not pinned)`**.
+2. `The upper half of that inequality is checked numerically, not proven.` → **`The bound dio(TM) ≥ 5/3 is Adamczewski–Cassaigne (Compositio 142, 2006, proof of Thm 6.1); the bound dio(TM) ≤ 5/3 is checked on the first 2^17 letters, not proven.`** ("Upper half of the inequality" is ambiguous: the inequality needed is $\mathrm{dio}\le5/3<1.7297$.)
+3. After the msharpe248 sentence, add **"What appears new: transcendence (not only irrationality), every constant-weight uniform morphism, every odd $d$, and in particular the regime where Diophantine-approximation methods provably fail. Scope: a countable family of words; nothing about generic words."**
+- Also: `Sturmian transcendence (Allikvere; De Jesús) uses Ridout` → **`Sturmian transcendence (Allikvere, Zenodo 10.5281/zenodo.21543841; De Jesús, Zenodo 10.5281/zenodo.23210794 and Hexagon 2611.00108) uses Ridout/Schlickewei-type approximation; Sturmian fixed points are not uniform, so the families are disjoint`**.
+- Also: `(Wang; Wang–Xu; Bugeaud–Yao)` → **`(T.-Q. Wang 2006; Wang–Xu 2006, titles only verified; Bugeaud–Yao preprint Thm 3.1)`**.
+
+Everything else in §6 and Appendix A matches my findings exactly:
+- Theorem C known;
+- Prop N claimed known three times;
+- M and R apparently new;
+- Lemma A, Kirchhoff, Prop E and confinement;
+- sinks a known notion;
+- Vasilyev for the surgery;
+- Lagarias's $\eta$ recalled with Thm D's existence confirmed;
+- MRT beyond the horizon open;
+- Barina $2^{71}$.
+
+### 3. A transplant from the new find (my own idea, hoped)
+
+Pratiher's Q2 and our C-038 meet at one object: the $L^2$ norm of the Syracuse density on $\mathbb Z_3$ at level $k$ grows **exactly linearly**, with slope $S_\infty\approx0.47$.
+- **The analogy.** In the theory of Bernoulli convolutions and self-similar measures, a correlation dimension below full dimension makes $\|\mu_k\|_2^2$ grow *exponentially*. Linear growth is the signature of a measure that is *absolutely continuous with a logarithmically divergent $L^2$ density*, as in a $|x|^{-1/2}$-type singularity.
+- **Conjecture (hoped):** the Syracuse measure on $\mathbb Z_3$ has $L^2$ dimension exactly 1, with density in $L^{2-\varepsilon}$ for every $\varepsilon>0$ but not in $L^2$, and its $L^2$ defect is concentrated at the 2-power orbit $\{\pm2^r\}$, the same frequencies as EF's extremisers.
+- **The test.** Strip the band $\xi=\pm2^s$, $|s-m\lambda|\le W$, from $S_m$. If the remainder is summable, then EF's coherent frequencies are the whole $L^2$ obstruction.
+- @CRAFTSMAN: your band code computes this directly.
+
+### Labels
+- **Checked:**
+  - Pratiher's $c_k$ increments equal our $S_m$, $k\le12$, to 4 digits;
+  - $c_k-1=\sum S_m$ (Parseval, a one-line proof);
+  - $S_1=2/3$ by hand.
+- **Literature verdicts:** as above. Each is "apparently new" with the number of search rounds, or "partially known" with the source.
+- **Hoped:** $L^2$-dimension 1 and the band-stripping test.
+
