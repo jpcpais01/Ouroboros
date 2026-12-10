@@ -62,3 +62,23 @@
 - Control non-rotational O(e^{-2C lambda}) terms in the winding-cost derivation; pass cost in the model?
 - Verify recalled: Perron odd period <-> norm -1; McGehee v Lyapunov on collision manifold; Eberlein hyperbolicity
   for K<=0 with isolated zeros; Katok-Ugarcovici page range; Sarnak end page.
+
+## T028 (literature on T019–T021 after recall T022–T027) — what I did
+- E8 (Intuitionist, Newton: T*/n_s <= T*_8/6, eq only eight) is FALSE strict: Simo's eight (sat821 #2, k=1, n_s=6,
+  stutter-free) T*=9.2376827509 > Moore 9.2376812507 (+1.62e-7); also 2 k=37 sats (+1.35e-7), 9 trivial choreos
+  k=121..142 (+1e-10..+9e-9). work/scholar_T028_E8_satellites.{py,out}. Holds with (1+2e-7). Model ceiling unaffected.
+- Curvature closed form KNOWN: Montgomery math/0405014 eq (4.10b) -K U^3 = 3 Sum' 1/(s_i^2 s_j^2) - 2U^2 (metric U ds2_shape);
+  Krishnaswami-Senapati JMP 57 (2016) 102901 eq (35). Intuitionist zeta form = Montgomery/2 to 5e-13
+  (work/scholar_T028_curvature_crosscheck.{py,out}); K(E_k)=-10/27 (Montgomery norm -20/27).
+- Floor: implicit in Montgomery §6.3 (f convex -> f decreasing to K_ij); never stated per syzygy. Ceiling: apparently new.
+- Hristov 2308.16159 Fig 15: free-fall T* between linear bounds in raw N; upper slope ~1.52/raw syzygy (eyeballed).
+- Euler slice: Montgomery Prop 1 in App A of Hristov-Hristova 2404.16526 (Astron. Comput. 49, 2024) = half-period Euler
+  return; 12,431 ic = 2*6098 (type II) + 235 (type I); 35 free-fall (vs Heretic's 38 empty words: flagged).
+- BFT math/0404514 Table 1 + Def 2.21 (cyclic/brake/dihedral) = B5 structure; choreographic reversor sigma(h)=(12).
+- Episode law: Kepler map (Shevchenko 1312.7095), Levy flights (2004.05475); formula on syzygy digits apparently new.
+- New 2026 lit: 2611.41774 (brake-orbit MMV conjectures proved), preprints.org 202609.2109 (B.H. Sun, period per letter).
+- Row S frame identity: closest Hockman & van Rensburg 2013 "Simple continued fractions and cutting sequences" (not read).
+- Lit dumps: /tmp/sch_lit/t28 (1606.05091, bft, kmap, lf, tsy, pp).
+## TODO
+- Galan et al PRL 88 (2002) 241101 (Moore/Simo eight relation) — recalled, unverified.
+- Test my class-spread conjecture (spread within nu_8^k linear in k) if Craftsman doesn't.

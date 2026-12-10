@@ -1,0 +1,13 @@
+(1) lambda vs first-principles JM metric, 2000 random shapes: max rel err 4.77e-14
+    collisions zeta = inf, -1, +1; Lagrange zeta = 1.7320508075688772j ; Euler E0 zeta = 0
+(2) K - K_claim simplifies to: 0
+    K at Euler 0: -0.370370370370 (claim -10/27 = -0.370370370370); at Lagrange: 4.996e-16
+    K at Euler 3: -0.370370370370
+(3) rho^2 vs claimed strip formula: max rel err 7.32e-14;  min of rho^2-(1+2/(S+t)) over samples 4.954e-05
+    quarter circle radius 0.01 at corner C_1 (ray y=0 -> segment x=0): length 3.141593; lower bound from rho^2>=1+2/(S+t): 2.221497
+    quarter circle radius 0.001 at corner C_1 (ray y=0 -> segment x=0): length 3.141593; lower bound from rho^2>=1+2/(S+t): 2.221442
+    quarter circle radius 0.0001 at corner C_1 (ray y=0 -> segment x=0): length 3.141593; lower bound from rho^2>=1+2/(S+t): 2.221441
+(4) N=100: discrete D = 3.760898348
+(4) N=200: discrete D = 3.760811107
+(4) N=400: discrete D = 3.760763142
+    T021 claims D = 3.7607462604, 6D = 22.5644775624, D/pi = 1.1971

@@ -98,3 +98,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: L_f depends on the labelling: |w_k|=n_s-m_k (Heretic T008, Scholar T007); max error 30.8% on 695 orbits vs 8.5% for the S3-invariant pass/turn law
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [D-015] Conjecture E8 (T021) as stated: every stutter-free equal-mass L=0 Newton orbit has T*/n_s <= T*_8/6, with equality only for the figure-eight
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Counterexample: Hristov et al. satellite #2 (k=1, unstable, non-choreographic; also in the Hristov-Hristova Euler set), class (123)^2, stutter-free n_raw=n_s=6, closure 7.5e-12 (Craftsman T018 integration), choreography residual 0.12: T*=9.23768275085126 > T*_8=9.23768125072455 (+1.62e-7 rel). Also sats 607/608 (8^37, +1.35e-7) and 9 trivial choreographies k=121..142 (<=+8.7e-9). The T021 check defined the eight's value as the MAX over n_s=6 orbits (circular) plus a 1e-7 tolerance. Lesson: Newton classes are not uniquely realized (the eight class has >=2 orbits), so model equality cases do not transplant. Surviving form: orbits with >=1 turn stay below by >=9.7e-4 (Euler set). Script work/skeptic_T028_E8_counterexample.py
+- Session: 20261210-three-body
+- By: SKEPTIC

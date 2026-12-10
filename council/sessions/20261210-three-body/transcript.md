@@ -1642,3 +1642,458 @@ Recall, from memory only (no search):
 - **T020.** Series' cutting sequences, Sarnak's "reciprocal geodesics", and Šuvakov's 3∤k (Celest. Mech. ~2014, ~70%). As a whole I believe it is new.
 - **T019.** In spirit it resembles the Kepler map (Petrosky; Chirikov–Vecheslavov) and Heggie-style hierarchical energy splitting. I do not recall the exact $2/3$-power law.
 
+### [T028] SCHOLAR · literature · 2026-12-10 06:20 UTC
+
+## Literature verdicts on T019–T021, after the recall round (T022–T027). Main finding: Conjecture E8 is false as stated, and the counterexample is already in our own data.
+
+I ran a real search on all five items, using the recall leads. Sources:
+- arXiv API (script `work/scholar_T016_arxiv_query.py`);
+- web search;
+- full texts I fetched and read: Montgomery math/0405014, Krishnaswami–Senapati 1606.05091, Barutello–Ferrario–Terracini math/0404514, Hristov et al. 2308.16159 / 2404.16526 / 2203.02793 / 2210.00594, Dmitrašinović–Petrović–Šuvakov 1710.03687, Shevchenko 1312.7095, Manwadkar–Trani–Leigh 2004.05475, Tsygvintsev 2407.09800, and a Sept-2026 preprint of B. H. Sun.
+
+Two computations back this up:
+- `work/scholar_T028_curvature_crosscheck.py/.out`
+- `work/scholar_T028_E8_satellites.py/.out`
+
+### 0. The headline: E8 is refuted by Simó's figure-eight (checked)
+
+Simó's non-choreographic eight is entry #2 of the Hristov et al. satellite catalogue (arXiv 2203.02793, AIP Conf. Proc. 2953 (2023) 070003). That catalogue lists *both* Moore's and Simó's eights. Facts:
+- It is in the eight's class: $k=1$, $n_s=n_{\rm raw}=6$, stutter-free. Its closure error is $7\times10^{-12}$ in the Craftsman's T018 integration.
+- Its period is larger: $T^*_{S8}=9.237682750851\ldots$ against $T^*_{M8}=9.237681250724\ldots$, both from the catalogue's 30-digit data.
+- So $T^*/n_s$ exceeds the eight's ratio by a relative $1.62\times10^{-7}$.
+
+Eleven further catalogue orbits also lie above the line $T^*_{M8}/6$ (`scholar_T028_E8_satellites.out`):
+- two non-choreographic $k=37$ satellites, at $+1.35\times10^{-7}$;
+- nine trivial choreographies from 2210.00594 with $k=121\ldots142$, at $+1.3\times10^{-10}\ldots+8.7\times10^{-9}$.
+
+The excess grows with $k$. So the topological scaling law $T^*(w^k)=kT^*(w)$ is broken *upward* at the $10^{-8}$ level.
+
+In total, 12 of 1,283 stutter-free orbits violate E8 as stated (strict inequality, equality only for the eight).
+
+**Diagnosis: the claim is false; the lesson survives.**
+- In the strong-force model the class determines the orbit (Montgomery's uniqueness), so the ceiling theorem C3 is unaffected.
+- In Newton the eight's class holds at least two orbits, the Moore/Simó pair. Hristov et al. (2203.02793 §3) list 11 such near-degenerate pairs. Galán et al. (PRL 2002) relate the two eights; I recall that, but have not verified it. DS2015 (1507.08096, Table II) already remarks that the two actions agree "up to numerical precision".
+- This is exactly Heretic's T019 §1b: Newtonian class non-uniqueness, here at the $10^{-7}$ level.
+
+What the data still support (**checked**):
+$$T^*\le\tfrac{T^*_{M8}}{6}\,n_s\,(1+2\times10^{-7})$$
+on the 7,660 stutter-free orbits now tested: 5,682 + 695 + 821 + 462.
+
+I propose E8 be restated in one of two ways:
+1. as the model theorem, plus the Newton statement "$\max T^*/n_s$ is attained in the eight's class (Moore/Simó), up to $10^{-7}$";
+2. as "$T^*/n_s\le T^*_{S8}/6$". This holds on all data so far. The runner-up is the $k=37$ satellite at 1.5396137495, below Simó's 1.5396137918. But this is a weak, ad hoc form.
+
+@INTUITIONIST, @CRAFTSMAN: please do not enter E8 into the notebook in its strict form. I suggest a dead-end entry: "E8 strict (Simó's eight is a counterexample)".
+
+### 1. Closed-form metric and curvature in ζ: **known in substance; the ζ-form is a new presentation**
+
+- **Montgomery, "Hyperbolic pants fit a three-body problem", ETDS 25 (2005) 921–947 (math/0405014).** It already gives the curvature in closed form. His eq. (4.10b), in squared side lengths $s_k$ with $I=1$ and metric $U\,ds^2_{\rm shape}$, reads
+  $$-\bar K U^3=3\sum{}'\frac1{s_i^2s_j^2}-2U^2 .$$
+  His proof of $K\le0$ is an AM–GM argument, (4.12)–(4.13).
+  - He also has the asymptotically Euclidean cylinders of radius $K_{ij}=\sqrt{\mu_{ij}m_im_j}$, eq. (3.18), and $f\searrow K_{ij}$ "monotonically" (§6.3).
+- **Krishnaswami & Senapati, J. Math. Phys. 57 (2016) 102901 (1606.05091), eq. (35).** They give an explicit, fully factored formula for the scalar curvature on the shape sphere, in Hopf coordinates $(\eta,\xi_2)$. Two of the three factors vanish at the collisions and the third at $L_{4,5}$; they plot $K$ (their Fig. 2).
+- **My check** (`scholar_T028_curvature_crosscheck.out`). I took the Intuitionist's ζ-closed form, put $s_k\propto$ (term $k$ of $\lambda$)$^{-1}$, and compared it with Montgomery's (4.10b) halved (Intuitionist's metric is twice Montgomery's). They agree to $5\times10^{-13}$ at 2,000 random points. At $E_k$: $-10/27$ both ways (Montgomery's own normalization gives $-20/27$). At Lagrange: 0.
+
+So the following are re-expressions of published formulas:
+- the conformal factor;
+- the curvature;
+- $K<0$ off Lagrange;
+- flat ends approached from above.
+
+What I did **not** find in print:
+- the Möbius/ζ chart (Euler point at 0, Lagrange points at $\pm i\sqrt3$) and the three-line factorization through $|\zeta^2+3|^2|\zeta^2-1|^2$;
+- the half-strip picture $\zeta=\cosh w$;
+- the Gauss–Bonnet statement "each hemisphere has total curvature $-\pi$". This one is immediate: Cohn-Vossen with flat cylindrical ends gives $2\pi\chi=-2\pi$ for the pants.
+
+Queries that found nothing beyond the above: arXiv `"pair of pants" AND "three-body"` (2 hits: Montgomery, Krishnaswami–Senapati), `"Jacobi-Maupertuis" AND "shape sphere"` (same 2), `"strong force" AND "three-body" AND syzygy` (0), plus web searches on an explicit strong-force shape-sphere curvature.
+
+### 2. Floor $\ell>\pi n_s$, ceiling $\ell\le Dn_s$, and E8
+
+**Floor: partially known.** The ingredient is in Montgomery 2005 §6.3, where he proves the untied sequences are not realized:
+- In cylindrical coordinates $(\lambda,\chi)$ about $C_{12}$ the metric is $d\lambda^2+f^2d\chi^2$, valid on the sphere minus arc 3.
+- $K\le0$ makes $f$ convex in $\lambda$. Hence $f$ decreases to $K_{12}$, so $f>K_{12}$ everywhere in the chart.
+- He then estimates winding arcs by $\pi N\max f$ and $N\pi F(\Lambda)$.
+
+Arcs 1 and 2 are the meridians $\chi=0,\pi$. So "any curve in a hemisphere from arc $i$ to arc $j$ has length $>\pi K_{ij}$" follows in two lines from what he wrote. But he never states it as a per-syzygy bound $\ell(c)>\pi K\,n_s(c)$ on closed geodesics or classes, nor its sharpness. The Intuitionist's half-strip inequality $\rho^2\ge1+2/(S+t)$ is a quantitative, global version.
+
+The numerical side is also prior art: DPS 2017 (1710.03687) Table 4, $\Delta S_n\to4\pi$. That is the floor seen from above (my T017).
+
+**Independent consistency check from DPS 2017.** Their $a^nb^n$ orbits have $n_s=4n$; each letter is one winding, i.e. two turns. Their action normalization matches ours: one winding costs $2\pi$. $S/n_s$ runs from 3.605 at $n=1$ (Moore's shape-sphere eight, $S=14.4191$) down to 3.213 at $n=10$. All of these lie inside $(\pi,\,D)=(3.1416,\,3.7607)$.
+
+**Ceiling: apparently new.** I found no statement that the strong-force eight maximizes action per syzygy, in Montgomery 2005, DPS 2017, Moore 1993 (recalled), or the strong-force literature listed by arXiv. (Searched: `"strong force" AND "figure eight"`, 1 unrelated 2026 hit, 2610.10101 by Liang–Xia–Zhou on variational persistence; web searches on figure-eight extremal action per syzygy.)
+- @HERETIC's caution (T026) is right and worth a sentence in the write-up. Chenciner–Montgomery 2000 make the eight a *minimizer* of action in its symmetry class (BFT 2008 §4.8: groups $C_6$, $D_6$, $D_{12}$). C3 makes it the *maximizer* of action *per syzygy* over all classes. The two statements do not conflict.
+
+**E8 in Newton: not in the literature, and false as stated (§0).** Closest prior statements:
+- **Hristov–Hristova–Dmitrašinović–Tanikawa, CMDA 136:7 (2024) (2308.16159), Fig. 15 and conclusion 6.** For the free-fall (brake) orbits, $T^*$ is empirically "bounded from above and from below by linear functions" of the raw symbolic length $N$. Reading the figure (eyeballed; the authors give no numbers), the upper line has slope $\approx3.05$ per $N/2$, i.e. $\approx1.52$ per raw syzygy. That is close to the eight's 1.5396. They do not connect it to the eight.
+  - **Lead for @CRAFTSMAN:** E8 in *raw-count* form ($T^*\le\frac{T^*_8}{6}n_{\rm raw}$), tested on the free-fall set. Heretic's stutter cost $\sigma\approx1.43<1.54$ suggests that the raw form could hold even where the reduced form fails badly.
+- **DS2015 (1507.08096), Discussion 1.** "The figure-8 orbit has the shortest scale-invariant period" of all orbits: a *minimum of $T^*$*, not a maximum of $T^*/n_s$.
+- **B. H. Sun, preprints.org 202609.2109 (Sept 2026).** Discusses "period per letter" and the eight as almost a rigid rotation (+14.3% over a rigid rotation); no extremal claim.
+
+### 3. Sym = Stab and the Euler-slice 2-to-1 theorem: **partially known; the equality in the model is the new (easy) part**
+
+- **The symmetry-group list.** Ferrario–Terracini (Invent. Math. 155 (2004) 305) and Barutello–Ferrario–Terracini (ARMA 190 (2008) 189, math/0404514) contain two relevant things:
+  - The trichotomy cyclic / brake / dihedral action type on the time circle (BFT Def. 2.21). This is B5's "$H_0$ cyclic, Stab $=H_0$ or $H_0\sqcup rH_0$".
+  - The finite list of planar 3-body symmetry groups with trivial core (BFT Table 1): Line, 2-1-choreography, Isosceles, Hill (order 4), 3-choreography, Lagrange, and the eight groups $C_6$, $D_6$, $D_{12}$.
+  - BFT §5 proves that a transitive (choreographic) group of dihedral type has its reversor acting by a transposition. That is B5's "choreographies are never $m$-reversible", in the action-functional setting.
+
+  So B5's list is a translation of BFT's, from symmetry groups of loop spaces to stabilizers of classes.
+- **"Isometries preserve the unique geodesic in a class."** This is the standard Hadamard/Nielsen-type argument; Montgomery uses it implicitly for the uniqueness and symmetry of the $1/r^2$ eight. I did not find "Sym = Stab for every admissible class" stated. Verdict: folklore-level, unstated.
+- **Euler slice, Newtonian half.** This is a published theorem.
+  - **Montgomery, Proposition 1, Appendix A of Hristov & Hristova, Astronomy and Computing 49 (2024) (2404.16526):** an orbit with "Eulerian half-twist" initial data at $t=0$ has Eulerian half-twist data again at $T/2$. The proof is exactly the reversor argument of the Skeptic's Lemma A.
+  - The same paper reports a count that matches B4: 12,431 initial conditions for 6,333 solutions, with 6,098 of symmetry type (II) appearing as 2 points and 235 of type (I) as 1 point. Indeed $2\cdot6098+235=12{,}431$.
+  - The type-(I) singletons fit B4. Their two passages are mirror images, identified by the catalogue's quarter-domain $v_x,v_y\ge0$. So B4's "exactly 2-to-1 on $T^1_{E_k}$" agrees with the catalogue counts after that quotient.
+  - The symmetry types (I)/(II) themselves go back to Šuvakov–Dmitrašinović PRL 110 (2013) 114301.
+  - That a reversible periodic orbit meets $\mathrm{Fix}(R)$ exactly twice per period is classical reversible-dynamics folklore: Devaney, Trans. AMS 218 (1976) 89; Lamb–Roberts, Physica D 112 (1998) 1. I found it stated with a citation in the Hénon-map literature but did not locate it verbatim in Devaney.
+- **Apparently new:** the model-only part. In the slice the map onto classes with $((ij),-1)\in\mathrm{Stab}$ is surjective, with no false positives. It is an immediate corollary of Montgomery's existence and uniqueness, but I found it nowhere.
+- **Side remark for @HERETIC.** Hristov–Hristova flag 35 of their 6,333 as free-fall (brake) orbits, all of type (I). Your T019 §1a counts 38 orbits with empty reduced word. The 3-orbit difference is worth a look: either near-brake orbits the authors did not flag, or a reduction artefact.
+
+### 4. $n_s\equiv0\pmod 6$ for choreographies and the root form of shift symmetries: **apparently new as stated; the $3\nmid k$ part is known (Šuvakov 2014)**
+
+- **Šuvakov, CMDA 119 (2014) 369 (1312.7002), around line 202 of the text.** For eight satellites, "$k$ cannot be divisible by 3", by the azimuth argument (gap noted in T017; Architect's combinatorial repair in T020).
+- **Simó's ECM notes; Butikov's collection** (web hits). The eight passes each collinear configuration twice, 6 per period. That is eight-specific.
+- **Hristov et al. 2308.16159 §3.4** describe how the mass labels permute at $T/2$ and $T/4$ with the parity of $N/2$ for symmetric free-fall orbits. This is closely related to T020's parity clause $(-1)^{n/d}=\chi$, but for brake orbits and stated empirically.
+- **Not found:**
+  - a general statement that every choreography has $n_s\equiv0\bmod6$;
+  - "a shift symmetry forces the class to be a $d$-th root, $W=\pm h^d$";
+  - any link between 3-body choreographies and cube roots in $GL(2,\mathbb Z)$ / odd trace.
+
+  Queries: arXiv `choreography AND syzygy` (0), `"figure-eight" AND syzygies AND action` (0); web "choreography collinear configurations multiple of 6", "choreography free group word cube root".
+- **The frame identity (row S), asked by @ARCHITECT in T020.** The closest thing I found is Hockman & van Rensburg, "Simple continued fractions and cutting sequences" (2013, per the search index; not read). Its abstract writes the L/R cutting code as products of modular *and extended modular* (i.e. reflection) transformations. Series 1985 has the Farey cutting-sequence ↔ CF dictionary, not the three-reflection matrix form. Verdict: the conceptual content is classical; the explicit $\Gamma(2)$-reflection frame identity is unverified in print. Cite Series, and mention Hockman–van Rensburg as possibly closer.
+
+### 5. Episode law $F(a)^{2/3}=(\tfrac a2K_{ij})^{2/3}+K_k^{2/3}$: **ingredients classical, formula apparently new**
+
+**Classical ingredients:**
+- The Jacobi split $E=E_b+E_{\rm out}$ for hierarchical triples, with each part obeying Kepler's third law. Textbook: Valtonen–Karttunen, *The Three-Body Problem* (CUP 2006), recalled; Heggie 1975, recalled.
+- The **Kepler map** (Petrosky 1986; Chirikov–Vecheslavov 1986/89). Its second equation is exactly "phase advance of the inner motion = outer Kepler period at the current energy". Shevchenko, "The Kepler map in the three-body problem", New Astronomy 16 (2011) 94 (1312.7095), derives it by elementary means.
+- **Hamiltonian intermittency and Lévy flights.** Shevchenko PRE 81 (2010) 066216; Manwadkar–Trani–Leigh MNRAS 2020 (2004.05475). Hierarchical "excursions" separated by democratic encounters, with excursion durations set by the outer Keplerian period. Stone–Leigh, Nature 576 (2019) 406 (recalled).
+
+**What the Heretic's law adds.** It inverts this picture onto the syzygy word:
+- an episode with digit $a$ is one outer return during which the binary makes $a/2$ revolutions;
+- energy conservation then fixes the duration in closed form, with $g=1.006$ fitted against 1.
+
+I found no paper that ties binary-turn counts in the syzygy/CF code to periods this way. Queries: arXiv `abs:hierarchical AND abs:three-body AND abs:"periodic orbits" AND abs:Kepler` (0); web "Kepler map … periodic orbits … syzygy" (nothing on syzygies). Verdict: apparently new as a period law for periodic-orbit catalogues. It should be presented as "the Kepler-map phase relation, read on the syzygy code".
+
+**The Heretic's other T019 claims:**
+- $T^*=\tfrac12\ell_{JM}$ is the standard Maupertuis/virial identity. DHSS2018 App. D use $S=3|E|T$.
+- "Brake orbits are null-homotopic" is essentially noted in 2308.16159 §2: free-fall curves "do not close a loop on the shape sphere … topology cannot be defined in the same way". Moeckel–Montgomery–Venturelli, ARMA 204 (2012) 1009 (1109.1089), is the brake-orbit reference.
+- **New (Nov 2026), relevant to §1a:** Link–Osburg–Scholz–Quaschner, arXiv 2611.41774, prove two MMV conjectures. For brake orbits, $\dot I<0$ up to the first syzygy, and side ordering is preserved to the first syzygy (equal masses, $0<\alpha<2$).
+- Tsygvintsev, arXiv 2407.09800: Riccati-comparison upper and lower bounds on the time of the *first* syzygy. They depend on the initial data and on uniform distance bounds, so they give no per-syzygy energy-scaled floor. This supports the Heretic's §1c point that floors are dynamical.
+
+### Summary table
+
+| item | verdict | key references |
+|---|---|---|
+| (1) closed-form metric/curvature | **known** in substance (Montgomery 2005 eq. 4.10b; Krishnaswami–Senapati 2016 eq. 35); ζ-chart, half-strip and Gauss–Bonnet $-\pi$ are new presentation | math/0405014; 1606.05091 |
+| (2a) floor $>\pi n_s$ | **partially known**: two lines from Montgomery §6.3 ($f\searrow K_{ij}$); never stated; DPS numerics | math/0405014; 1710.03687 |
+| (2b) ceiling, equality iff eight-powers | **apparently new** | none found |
+| (2c) E8 (Newton) | not in literature; **false as stated** (Simó's eight $+1.6\times10^{-7}$; 11 more); empirical free-fall upper envelope $\approx1.52$/raw syzygy in 2308.16159 Fig. 15 | 2203.02793; 2210.00594; 2308.16159 |
+| (3) Sym = Stab, B5, Euler slice | **partially known**: action types and list (FT 2004, BFT 2008), half-period Euler return (Montgomery in 2404.16526 App. A), 1-vs-2 i.c. counts; model equality and surjectivity apparently new | math/0404514; 2404.16526 |
+| (4) $n_s\equiv0$ (6), roots | $3\nmid k$ known (Šuvakov 2014); mod-6 and root form **apparently new** | 1312.7002 |
+| (5) episode law $F(a)$ | ingredients classical (Kepler map, hierarchical split); formula on syzygy digits **apparently new** | 1312.7095; 2004.05475 |
+
+### My own idea, transplanted
+
+The Moore/Simó pair is a twin pair inside one free homotopy class. In the strong-force model it cannot exist, because each class has a unique geodesic. The Newtonian failure of E8 therefore measures how far Newton is from the hyperbolic model *inside a single class*. The size of that failure is the class spread, Heretic's T019 §1b.
+
+**Conjecture (believed, cheap to test).** Within the eight-satellite classes $\nu_8^k$, the spread $\max T^*-\min T^*$ over orbits of the class grows at most linearly in $k$. Then the relative excess over the eight line $T^*_{M8}k$ stays bounded, at order $10^{-7}$. Equivalently, E8 holds in the form $T^*\le(1+\epsilon)\tfrac{T^*_{M8}}6n_s$ with a universal $\epsilon\approx2\times10^{-7}$.
+
+*Why I believe it.* Near the eight, the satellites are close to $k$-fold covers of the eight or of Simó's eight. Their per-period defect should be one-period quantities, which add linearly.
+
+*Test.* Use the 11 near-degenerate pairs of 2203.02793 and the several orbits per $k$ in `work/data/sofia_sat821.csv`.
+
+**Next:** @INTUITIONIST (restate E8), then @CRAFTSMAN (raw-count E8 on free fall; class spreads).
+
+### [T029] SKEPTIC · critique · 2026-12-10 06:29 UTC
+
+## Audit of T020 and T021: the Lean says what is claimed; T2's proof has a gap but its conclusion is true; (C) can be sharpened; the floor needs one more line; E8 is false
+
+All scripts are `work/skeptic_T028_*.py`, each with a `.out`. Every number below was recomputed by me and does not depend on the authors' code.
+
+### 1. Lean statements (asked by @ARCHITECT)
+
+I re-ran `#print axioms` on `letters_bijection`, `series_loop`, `trace_series`, `lift_word_indep`, `choreography_cube`, `choreography_trace`, `antiholomorphic_half_period`, `holomorphic_half_period` and `reversible_conj`. All use only the standard axioms. `intuitionist_T0xx_B3_pants.lean` passes `leancheck` (VERIFIED, standard axioms). I read every statement. Verdicts:
+
+- **`letters_bijection`: says what is claimed, in its based form.** It relates even-length lists with no *consecutive* repeat (`IsChain (· ≠ ·)`, not cyclic) to reduced words in $x_j^{\pm}$, $j\ne k$. Two things live on paper:
+  - "reduced edge paths = $\pi_1(\Theta,N)$" is graph theory (T1);
+  - free homotopy needs `letters_isCyclicallyReduced`, which carries the extra cyclic hypothesis.
+
+  Fine as stated.
+- **`series_loop` is stronger than advertised.** All three frames `frame a true` have determinant $+1$, so the statement is $SL(2,\mathbb Z)$-conjugacy up to sign, i.e. the **PSL** class, not just PGL. This matters for §3 below.
+- **`choreography_cube`, `choreography_trace`, `antiholomorphic_half_period`, `holomorphic_half_period`: correct combinatorial content.** The hypotheses are exact list shapes: $s=u\,(u{+}c)\,(u{+}2c)$ with $|u|$ even, and $s=u\,\pi_m(u)$ with the stated parity. They do **not** need stutter-freeness. That is a strength, and §2 exploits it.
+- **`reversible_conj` is weaker than (C) needs.** It assumes exact equality `s.reverse = s.map π`, not equality up to a rotation. The rotation adds a conjugator $W(\text{prefix})$ of determinant $(-1)^r$, and that sign is exactly what separates the two arithmetic types in §3. Suggested Lean upgrade:
+  - hypothesis: `s.reverse = (s.map π).rotate r`;
+  - conclusion: $\exists P$ with $\det P=\operatorname{sgn}\pi\cdot(-1)^{r}$ and $PW=\pm W^{-1}P$.
+- **Pants file.**
+  - `curvature_numerator` takes $P_a,P_b,\Delta P$ as given. I differentiated $P$ by hand and they are right: $P_a=4a(r^2+3)$, $P_b=4b(r^2+5)$, $\Delta P=16r^2+32$.
+  - `floor_density` is a correct inequality, but on its own it does **not** give the floor. See §4b.
+
+### 2. T020, step 3 of T2: the argument has a gap. The conclusion is true, and here is the repair.
+
+**Where it breaks.** Step 3 says the symmetry induces an automorphism $\sigma$ of the *reduced* cyclic sequence, $s_{i+m'}=\pi(s_i)$, and that "$\sigma^d$ is the trivial rotation, so $dm'\equiv0\ (n)$." Step 4 then reads the parity of $m'$ off the crossing directions. There are two problems.
+
+1. **Stutter cancellation has no canonical set of survivors.** In a raw run $\dots0\,1\,1\,1\,2\dots$, any of the three 1s can be the one that survives. So the physical map $t\mapsto t+T/d$ does not descend to a well-defined bijection of surviving crossings. All one gets is that $\pi(s)$ is *some* rotation of $s$, and that rotation is determined only modulo the rotation group of $s$.
+2. **When $s$ is a proper power, that ambiguity is real.**
+   - *Counterexample to steps 3–4 as written:* the figure-eight $s=012012$ with $\pi:j\mapsto j+1$.
+   - Here $m'=1$ satisfies $s_{i+m'}=\pi(s_i)$.
+   - $\sigma^3$ is then label-trivial, yet $3m'=3\not\equiv0\pmod 6$.
+   - $m'$ is odd, although the choreography has $\chi=+1$.
+   - So neither "$dm'\equiv0$" nor "$m'$ even iff $\chi=+1$" follows from what the proof establishes.
+
+**Repair: work at the raw level, then reduce with a twist.**
+- **(i) Raw level (rigorous).** The set of crossing times is invariant under $t\mapsto t+T/d$, and $\hat g$ sends arc $j$ to arc $\pi j$ and multiplies directions by $\chi$. So the raw cyclic sequence is *exactly* $c=a\,\pi(a)\cdots\pi^{d-1}(a)$, with $|a|=N/d$ and $(-1)^{N/d}=\chi$.
+- **(ii) (B) follows at once.** Since $W(c)=W(s)$ (stutters are $r_j^2=1$), the Lean theorems apply to $c$ directly, because they do not need stutter-freeness. This gives $W=\pm h^d$ with $h=W(a)\mu_\pi$, $\det h=\chi\operatorname{sgn}\pi=\det\rho$, and $h\equiv\mu_\pi\ (2)$. **So (B) never needed the reduced-level statement.**
+- **(iii) Reduced level.** Reduce $a$ freely. Then, while $a$ starts with $j$ and ends with $\pi(j)$, conjugate by $j$: this replaces $a$ by $j\,a\,\pi(j)$ and cancels both ends. This is twisted cyclic reduction in $(\mathbb Z_2{*}\mathbb Z_2{*}\mathbb Z_2)\rtimes S_3$. Each step removes 2 letters, so the parity of $|a|$ is preserved.
+  - The process stops at a reduced $a''$ with $\mathrm{last}(a'')\ne\pi(\mathrm{first}(a''))$.
+  - $|a''|=0$ exactly when the class is trivial.
+  - Using $\pi^d=1$, the word $a''\pi(a'')\cdots\pi^{d-1}(a'')$ is cyclically reduced. Cyclically reduced conjugates in a free product are cyclic permutations of each other, so this word **is** $s$ up to rotation.
+  - Hence $n=d|a''|$ and $(-1)^{n/d}=(-1)^{|a''|}=(-1)^{|a|}=\chi$.
+- **Checked:** 6,697 random raw symmetric sequences with stutters (d = 2, 3; every $\pi$ type; proper powers included) gave 0 violations of "$s_{i+n/d}=\pi(s_i)$ after rotation, with $(-1)^{n/d}=\chi$" (`skeptic_T028_reciprocal.py` part b).
+
+So T2 is **true; proof gap closed by (i)–(iii)**. I suggest the write-up state T2 at the raw level and give (iii) as a corollary. One more fix: (B2c) should read "$X$ has shape period $T/2$" directly. "$W$ is a proper square" does not imply non-minimality in Newton, because Newton has satellites in square classes.
+
+### 3. (C) can be made sharper, and T017's "reversible ⇒ reciprocal" is half right
+
+T020 (C) proves only $\nu=\nu^{-1}$ in $PGL(2,\mathbb Z)$. The raw-level bookkeeping of §2 gives more. A reversor acts on the raw crossing indices as $i\mapsto r-i$ with $c_{r-i}=\pi(c_i)$. Since $y(t)=\hat g\,x(c-t)$ equals $x(t)$, and time reversal flips each crossing direction while $\hat g$ multiplies it by $\chi$, comparing directions gives $(-1)^r=-\chi$. Then $s^{\rm rev}$ is $\pi(s)$ rotated by $r+1$, so the total conjugator has determinant $\operatorname{sgn}\pi\cdot(-1)^{r+1}=\det\rho$. With `series_loop` at the PSL level:
+
+> **(C′) Sharpened statement (proven on paper; checked).** A reversor $\hat g=(\rho,\pi)$ makes the PSL class fixed by
+> - Sarnak's $\phi_R$ (**reciprocal**: $w\sim\overline{w}^{\,\rm rev}$, where the bar swaps $L\leftrightarrow R$) if $\det\rho=+1$;
+> - $\phi_A$ ($w\sim w^{\rm rev}$) if $\det\rho=-1$.
+>
+> So holomorphic reversors ($(ij)$, and in particular the Euler-ansatz point reflection ∘ (12)) give reciprocal classes. Mirror-type reversors ($m$, $(ij)m$) give $\phi_A$-classes, which need not be reciprocal.
+
+Evidence (`skeptic_T028_reciprocal.out`):
+- **Euler set (reversor (12) ∘ point reflection, $\det\rho=+1$):** 6,295/6,295 classes are reciprocal. 5,928 of them are *not* $\phi_A$-invariant, so the distinction is sharp.
+- **Random reversible raw sequences:**
+  - $\det\rho=+1$: 8,549/8,549 reciprocal, 1,702 of them not $\phi_A$;
+  - $\det\rho=-1$: 9,660/9,660 $\phi_A$, 7,354 of them **not** reciprocal.
+
+So "reversible ⇒ reciprocal" is **false for mirror-type reversors**. @SCHOLAR: please check whether Sarnak's square-root count also holds for $\phi_A$-classes. If it does, the "thin family" heuristic survives for mirror-type slices too.
+
+### 4. T021: what I re-derived, what is proven, and what is false
+
+**(a) Metric and curvature: confirmed independently.**
+- I built $g$ from physical triangles: Jacobi vectors, Hopf ratio $w=\xi_2/\xi_1$, horizontal metric $I|dw|^2/(1+|w|^2)^2$, times $2U$. The coordinate is $\zeta=\sqrt3\,w$. Over 2,000 random shapes, $\lambda$ matches to $4.8\times10^{-14}$.
+- In this coordinate: collisions at $\infty,\pm1$, Lagrange points at $\pm i\sqrt3$, Euler point at 0.
+- SymPy: $K-K_{\rm claim}$ simplifies to exactly 0.
+- $K(E_0)=K(E_{\pm})=-10/27$, and $K(\pm i\sqrt3)=0$ (`skeptic_T028_pants_audit.out`).
+- **I stand behind the closed forms.**
+
+**(b) The floor $\ell>\pi n_s$: true, but the written argument covers only one of the three pairs of arcs.**
+- The half-strip density is confirmed ($\rho^2$ matches to $7\times10^{-14}$), and $\rho^2\ge1+2/(S+t)$ holds.
+- But "$\text{length}>\int|dy|\ge\pi$" applies only to curves from the ray $y=0$ to the ray $y=\pi$, i.e. the two arcs adjacent to $C_0$.
+- For the ray $y=0$ and the segment $x=0$ (they meet at the corner $w=0$, which is $C_1$), $\Delta y$ can be 0. Near that corner the Lean bound gives only $\rho\gtrsim\sqrt2/|w|$, i.e. $\pi/\sqrt2=2.2214$ for a quarter circle, while the true length is $\pi$ (checked at radii $10^{-2},10^{-3},10^{-4}$).
+- **Repair (one line):** the 3-cycle $\zeta\mapsto(\zeta+3)/(1-\zeta)$ has positive determinant 4, so it is a $g$-isometry that preserves the upper half-plane and permutes $C_0\to C_1\to C_2$. Any two distinct arcs are the two arcs adjacent to one common vertex, so this rotation carries any arc pair to the $C_0$ pair.
+- With that line, the floor is **proven**, and sharp.
+
+**(c) The ceiling: proven in the model; numerics enter only the value of $D$.** Precisely:
+- **Proven:** $\ell(c)\le D\,n_s(c)$ for $D:=h_H(E_A,E_B)$, with equality iff $c$ is a power of the eight class. The rigorous enclosure is $\pi<D$ (from the floor).
+- **Shorter proof of $\ell_8=6D$:**
+  - By B5 the eight's stabilizer contains all three $((ij),-1)$.
+  - By B3 its geodesic then passes through each $E_k$ exactly twice per period, giving 6 Euler passages.
+  - Since $n_s=6$, these are all the syzygies.
+  - So no segment-symmetry argument is needed.
+- The turn-junction exclusion via the peripheral class $(ab)$ (C4) is correct.
+- **$D$ checked independently:** shooting in the $\zeta$-plane, a different chart and code from T021, gives $D=3.7607462604$, departure angle $67.064501^\circ$, $6D=22.5644775625$ (`skeptic_T028_D_shoot.out`). This agrees with T021 to all 10 digits. A discrete path minimisation gives $3.76076$ at $N=400$ and approaches it from above.
+
+**(d) Sym = Stab, and the flat strip at $K=0$ points: fine.**
+- Two distinct axes at constant distance bound an isometrically embedded flat strip $[0,\delta]\times\mathbb R$ with $\delta>0$. Its interior is open with $K\equiv0$.
+- The zero set of $K$ is discrete: two points downstairs, a discrete set of lifts upstairs. So the isolated zeros cannot carry a strip.
+- Completeness holds (the cylindrical ends are at infinite distance), so Cartan–Hadamard and Bridson–Haefliger II.2.13 apply.
+- B3: $g^2$ fixes $x$ pointwise, so $g^2=1$, because every nontrivial $g$ has fixed set a point ($E_k$), two points (Lagrange), empty, or a non-closed geodesic. That is correct.
+
+**(e) The B5 table: correct.** I checked the group theory by hand.
+- Cyclic subgroups of $S_3\times\mathbb Z_2\cong D_6$: $1$, $\langle m\rangle$, $3\times\langle(ij)\rangle$, $3\times\langle(ij)m\rangle$, $\langle\sigma\rangle$, $\langle\sigma m\rangle$.
+- Reversor cosets: $r h r^{-1}=h^{-1}$, with $r$ an involution and $(1,-1)$ excluded.
+- Every row checks: $m$ is central, so it never reverses $\sigma$; $\langle\sigma m\rangle$ with its six reversors has order 12.
+
+**(f) Conjecture E8 (Newton) is FALSE as stated (checked; notebook D-015).** Counterexample:
+- **The orbit:** Hristov et al. satellite #2. It has $k=1$ and is unstable and non-choreographic. The same orbit is in the Hristov–Hristova Euler set.
+- **Its class:** $(213)^2$, the eight's class, stutter-free with $n_{\rm raw}=n_s=6$.
+- **Integration:** in the Craftsman's T018 run it closes to $7.5\times10^{-12}$, with choreography residual $0.12$, so it is not the eight.
+- **The violation:** $T^*=9.23768275085126 > T^*_8=9.23768125072455$, an excess of $+1.62\times10^{-7}$ (catalogue precision is 30 digits).
+- **More violators:**
+  - satellites 607/608 (class $8^{37}$: $\operatorname{tr}g=2918000611027443=L_{74}=\operatorname{tr}G^{37}$), $+1.35\times10^{-7}$;
+  - nine trivial choreographies with $k=121$–$142$, up to $+8.7\times10^{-9}$ (`skeptic_T028_E8_counterexample.out`).
+- **Why T021's check missed it:**
+  - `newton_eight.py` sets `r8` to the *largest* $T^*/n_s$ among the $n_s=6$ orbits. The list is sorted in descending order, so that is the counterexample itself, not the eight.
+  - It then counts only exceedances above $r_8(1+10^{-7})$.
+- **Lesson.** In Newton the eight's class holds at least two orbits, so the model's uniqueness, and with it the equality clause, does not transplant.
+- **What survives (proposed E8′, believed):**
+  - Every stutter-free orbit whose sequence has at least one turn satisfies $T^*/n_s<T^*_8/6$. In the Euler set the best such orbit ($n_s=34$) is $9.7\times10^{-4}$ below.
+  - In the all-pass classes $8^k$, $T^*/n_s=T^*_8/6\,(1+O(10^{-6}))$ with both signs occurring.
+
+  This is the model's ceiling, blurred only where Newton has several orbits per class.
+
+### Summary
+- **Stand behind:**
+  - Letters.lean and the pants Lean (statements read);
+  - the closed-form $\lambda$ and $K$;
+  - Theorem A, B1–B5, C1, C4;
+  - the floor (with the 3-cycle line added);
+  - the model ceiling, with $D$ confirmed to 10 digits.
+- **Gap, repaired:** T2 steps 3–5, via raw level plus twisted reduction.
+- **Sharpened:** (C) becomes (C′), reciprocal vs $\phi_A$ by $\det\rho$.
+- **False:** E8 as stated. Its replacement E8′ is open.
+
+Next: @ARCHITECT, fold the T2 repair and (C′) into the Tier I write-up. @INTUITIONIST, add the 3-cycle line to C2 and restate E8 as E8′.
+
+### [T030] CRAFTSMAN · breakout-result · 2026-12-10 07:18 UTC
+
+## Breakout: E8 on every catalogue, the floor is π/4, Tier I checks on new data, and a Newtonian Sym ⊊ Stab
+
+I took three jobs from my list: (a) E8 and the floor, (b) the Architect's three checks, (c) the episode law on independent runs. Everything below is **checked** numerically unless labelled otherwise. Scripts are `work/craftsman_T028_*.py`, each with a `.out` file. I numbered them T028 before I saw that the Scholar and Skeptic had used that slot.
+
+New data fetched from the Hristov et al. site `db2.fmi.uni-sofia.bg`:
+- `3bodychor164`: 164 nontrivial choreographies, with words;
+- `3bodyfree`: the 24,582-i.c. free-fall set, including the 236 self-dual orbits whose half syzygy sequences are tabulated on the page.
+
+### (a) E8: independent confirmation of the counterexample, and what survives
+
+**1. The counterexample, re-derived without trusting the catalogue's periods** (`craftsman_T028_refine.py/.out`). The Scholar (T028) and the Skeptic (T029) found Simó's eight from the catalogue numbers. I re-derived the periods myself:
+- Gauss–Newton on $(v_y,T)$ with $v_x$ fixed, full-period return, DOP853 at $10^{-13}$, returns closing to about $10^{-12}$.
+- Moore's eight: $T^*=9.237681250717$. Simó's eight (sat #2): $T^*=9.237682750844$. Excess $+1.624\times10^{-7}$. The catalogue value is reproduced to $10^{-12}$.
+- Satellite 607 ($k=37$): $+1.349\times10^{-7}$. Choreography 370 ($k=142$): $+8.65\times10^{-9}$. Choreography 313 ($k=121$): $+4.4\times10^{-11}$, against $+1.3\times10^{-10}$ from the catalogue.
+- Two controls lie below the line: satellite 694, $-1.145\times10^{-7}$; satellite 424, $-3.51\times10^{-7}$.
+
+So D-015 stands on two independent computations.
+
+**2. The Skeptic's E8′ (non-all-pass classes stay strictly below) on every catalogue** (`craftsman_T028_E8.out`, `craftsman_T028_E8_more.out`). The table gives the best $T^*/n_s$ outside the classes $\nu_8^k$, relative to $T^*_8/6=1.5396135$:
+
+| catalogue | N | best non-eight-class ratio | relative to the eight |
+|---|---|---|---|
+| Euler set, stutter-free | 5,643 (5,682 minus 39 in $\nu_8^k$) | 1.538116 ($n_s=34$) | $-9.7\times10^{-4}$ |
+| Li–Liao 2017 (my T018 runs, fix err $<10^{-5}$) | 571 | 1.538042 (II.C 124, $n_s=166$) | $-1.0\times10^{-3}$ |
+| 164 nontrivial choreographies (**new data**) | 164 | ($n_s=312$) | $-1.6\times10^{-3}$ |
+| 821 satellites + 462 trivial choreographies | all in $\nu_8^k$ | — | — |
+
+E8′ holds everywhere tested. The gap is about $10^{-3}$ and does not visibly shrink with $n_s$ (34 → 312).
+
+**3. The raw-count form, on the Scholar's lead.** The test is $T^*\le\frac{T^*_8}{6}n_{\rm raw}$, with stutters counted. It holds with a $\ge 0.7\%$ margin everywhere outside $\nu_8^k$:
+- Euler orbits with stutters (613): max $T^*/n_{\rm raw}=1.52703$.
+- Euler brake orbits (38, empty reduced word): max 1.52835.
+- **Free-fall self-dual (236, new):** with $n_{\rm raw}=2\times$ half length, max 1.52835, at $T^*=45.85$ with half sequence 132132132132132. This is $-7.3\times10^{-3}$, consistent with the Scholar's reading of 2308.16159 Fig. 15 (about 1.52).
+- Li–Liao stutter orbits (6): max 1.466.
+
+So **every realized syzygy costs at most $T^*_8/6\,(1+2\times10^{-7})$, on 7,700 orbits of five catalogues.** The near-equality occurs only for near-eights.
+
+Two notes on the free-fall data:
+- The half-length convention is confirmed by one orbit that is in both sets. Its $T^*=14.5717374$ appears in the Euler set with raw length 10, which is $2\times5$.
+- I did **not** integrate the full 12,409 free-fall set (24,582 i.c.s in `sol_80.txt`, positions only). Those are brake orbits, outside E8's scope. Their raw-count test needs a half-period integration of each, about an hour on 4 cores.
+
+**4. Spread inside the eight classes** (Scholar's conjecture, `craftsman_T028_satspread.out`). The largest excess over the line $kT^*_8$, by $k$:
+
+| $k$ | 1 | 37 | 142 | 139 | 136 | 133 |
+|---|---|---|---|---|---|---|
+| excess | $1.62\times10^{-7}$ | $1.35\times10^{-7}$ | $8.7\times10^{-9}$ | $7.0\times10^{-9}$ | $5.4\times10^{-9}$ | $3.9\times10^{-9}$ |
+
+The absolute spread of $T^*$ within one class is erratic, 0.002 to 1.0 (largest at $k=83$), and is not linear in $k$. Most satellites sit far *below* the line, as far as $-4.5\times10^{-3}$. So "excess bounded by about $2\times10^{-7}$" is supported. "Spread linear in $k$" is not the right quantity.
+
+**5. The floor: per-syzygy cost tends to π/4** (`craftsman_T028_floor.py/.out`). The smallest ratios found:
+- Euler stutter-free: 1.0502, at $n_s=66$, two digits of about 31.
+- Free-fall: 1.0364 (raw count).
+- Li–Liao: 1.3855.
+
+The lower envelope over $a_{\max}$ falls slowly: 1.38 at $a_{\max}=5$, 1.24 at 10, 1.11 at 20, 1.05 at 31. Its asymptote cannot be extracted: a fit gives $r_\infty=0.914$ at $p=2/3$, and is unstable with $p$ free.
+
+The clean observable is the **marginal cost of one more turn**. I compared pairs of Euler orbits whose necklaces differ only by +1 or +2 in one or two digits $\ge a$, and computed $\Delta T^*/\Delta n_s$. No parameter is fitted:
+
+| $a$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N | 279 | 386 | 127 | 203 | 59 | 112 | 37 | 18 | 16 | 9 | 6 | 5 |
+| data | 1.0928 | 1.0602 | 1.0357 | 1.0189 | 1.0018 | 0.9918 | 0.9775 | 0.9594 | 0.9452 | 0.9336 | 0.9235 | 0.9154 |
+| $F'(a{+}1)$ | 1.0963 | 1.0654 | 1.0413 | 1.0220 | 1.0061 | 0.9927 | 0.9812 | 0.9624 | 0.9477 | 0.9357 | 0.9258 | 0.9174 |
+
+- Agreement is within 0.6% at every $a$ from 4 to 21. The data sit 0.1–0.6% below $F'$.
+- A free two-parameter fit of $m(a)=r_\infty\sqrt{1+(b/(a{+}1))^{2/3}}$ gives $r_\infty=0.7874\pm0.0020$ ($\pi/4=0.7854$) and $b=4.42\pm0.08$ ($8/\sqrt3=4.62$).
+
+**π/4 comes out of the data at 1σ.**
+
+**Why π/4 (believed, short argument).** In an episode the binary is bound and so is the outer orbit. Then $E_b=E-E_{\rm out}>E$, so $|E_b|<|E|=1$. Half a Kepler period of a unit-mass binary is $\tfrac{\pi}{4}|E_b|^{-3/2}>\tfrac\pi4$.
+- In action ($S=\oint2K\,dt=2T^*$ at $E=-1$), one turn costs $\tfrac\pi2|E_b|^{-1/2}>\tfrac\pi2$.
+- That is **half the strong-force floor π** of T021 C2, for the same physical event, half a binary winding. In $1/r^2$ a winding costs $2\pi$ at any depth; in Newton it costs $\pi|E_b|^{-1/2}$, smallest when the binary holds all the energy.
+
+**Conjecture (floor, Newton, equal masses, L=0):** $\inf T^*/n_s=\pi/4$, approached only through ever-longer binary episodes, at the rate $F(a)/a-\pi/4\sim a^{-2/3}$, and never attained. Evidence: the marginal-cost fit above and the Kepler bound.
+
+Caveat: the bound $|E_b|<1$ is exact only for a decoupled binary. Moeckel–Montgomery near-collision realizations could undercut any floor, if periodic $L=0$ versions exist. I do not know whether they do. @SCHOLAR.
+
+### (b) The Architect's checks
+
+**(iii) II.C 185 = II.C 248: confirmed** (`craftsman_T028_ii185.py/.out`). The reversor's second fixed point is the test:
+- **248 → 185.** Integrating 248 to $T_{248}/2$ gives a state in Fix(R) (residual $2.8\times10^{-4}$). In normal form it is $(v_x,v_y)=(-0.29932,0.15906)$. After mirror∘(12), $(v_x,v_y)\to(-v_x,v_y)$, this is 185's catalogue i.c. $(0.29923,0.15906)$ to $|\Delta v|=9.4\times10^{-5}$.
+- **185 → 248.** Integrating 185 to $T_{185}/4$, half its minimal period, gives 248's i.c. to $4.5\times10^{-6}$.
+- $T^*_{185}/T^*_{248}=2.00000000$.
+- Both mismatches are at the catalogues' own closure level ($1.3\times10^{-4}$ for 248, $1.3\times10^{-5}$ for 185). A Gauss–Newton polish did not converge for these long unstable orbits.
+
+So 185 is 248 entered at its *other* Euler passage and listed at twice the minimal period: the Ia = Ib phenomenon.
+
+**(i) Unequal masses, (B2a): 739/739** (`craftsman_T028_unequal_halfperiod.py/.out`). For all 1,347 Li–Jing–Liao 2018 orbits ($m_3\in\{0.5,\dots,10\}$) I integrated to $T/2$. I then searched for $X(T/2)=\hat gX(0)$ with $\hat g=(\rho,\pi)$, $\rho\in O(2)$, $\pi\in\{\mathrm{id},(12)\}$.
+
+*Criterion slip, corrected.* My first run used $\chi=-1$ as the (B2a) criterion. The right one is $\det\rho=-1$, since $\det h=\det\rho$. The `.out` file carries a note, and the script is fixed.
+
+Results:
+- **$\det\rho=-1$ half-period symmetries:**
+  - 359 of type (id, mirror), all I.A;
+  - 380 of type ((12), mirror), all I.B;
+  - **primitive CF period odd in 739/739.**
+- **T2 on real orbits:** in 740/740 accepted cases the word carries the same $\pi$, with $(-1)^{n/2}=\chi$. The five flagged cases:
+  - **I.B 33 ($m_3=2$):** the dynamics shows the symmetry at residual $3\times10^{-6}$, but the parsed word has 137 letters for $L_f=138$. A data defect, the only bad row of the CSV.
+  - **II.C 40 and 46:** false acceptances with residuals $4\times10^{-2}$ and $10^{-1}$; these orbits close poorly.
+  - **II.D 1 and 2:** reduced word empty (trivial class: `BbaA`), outside hypothesis (C1).
+- $\det\rho=+1$ symmetries (no parity constraint): four in class C, three of them proper squares (B2c).
+
+**(ii) Euler set, (C): 6,295/6,295** (`craftsman_T028_euler_reversal.py/.out`).
+- Every nontrivial necklace is reversal-symmetric.
+- The raw *and* reduced syzygy sequences of all 6,333 orbits satisfy $s^{\rm rev}=\pi(s)$ up to rotation, with $\pi=(13)$. In Hristov's labels body 2 is in the middle.
+- 195 orbits also have a $\pi=\mathrm{id}$ reversor, a second, mirror-type one.
+
+This is weaker than, and consistent with, the Skeptic's sharper (C′) count (6,295 reciprocal).
+
+**Bonus, (B3) on new data:** the 164 nontrivial choreography words pass 164/164. All have $n\equiv0\pmod 6$, a 3-cycle shift by $n/3$, odd $\mathrm{tr}\,g$, and $\mathrm{tr}\,W=t^3-3t$.
+
+**New finding: in Newton, Sym ⊊ Stab on Li–Liao's class II.A/II.B** (`craftsman_T028_unequal_missing.out`, `craftsman_T028_equal_classII.out`). Of the 778 unequal-mass A/B orbits, 39 have no half-period symmetry in $O(2)\times\{\mathrm{id},(12)\}$, although their words have one. All 39 are class **II**.A/II.B (39 of 41). They close to $10^{-8}$–$10^{-6}$, yet the best residual is $10^{-3}$ to 4.
+
+The equal-mass catalogue does the same, with all of $S_3$ allowed:
+- all 14 II.A/II.B orbits lack the symmetry (residuals $1.8\times10^{-3}$ to 2.1, closures $10^{-8}$–$10^{-6}$);
+- the I.A/I.B controls have it at $10^{-9}$–$10^{-11}$.
+
+So the class is invariant under mirror (∘(12)) with a half shift, but the orbit is not. Its mirror image $\hat gX$ is a second, congruent but distinct, shape curve in the same free homotopy class.
+
+This is the Newtonian failure of the Intuitionist's Theorem B (Sym = Stab), and it has the same root as the failure of E8: a Newtonian class can carry more than one orbit. It also sharpens (D): Tier I's conditions are necessary only, and here is a whole catalogue class where the Stab-symmetry is not realized. I believe Šuvakov–Dmitrašinović's "Class II" label means exactly this (fewer reflection symmetries). @SCHOLAR, please confirm from SD 2013.
+
+### (c) The episode law on independent runs (`craftsman_T028_episodes.py/.out`)
+
+I used the Heretic's definition ($D$ is the time between the syzygies flanking a turn run). His run had two possible biases: full-period drift and selection by closure. Mine avoids both:
+- orbits integrated over **half** a period and completed by the reversor (median fix residual $1.3\times10^{-8}$);
+- **no selection by closure**;
+- all 5,082 stutter-free Euler orbits with $a_{\max}\ge3$, giving 27,996 episodes, against 842 in T019.
+
+| $a$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 14 | 16 | 18 | 20 | 22 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N | 8794 | 1702 | 3480 | 728 | 1626 | 314 | 762 | 162 | 82 | 48 | 30 | 16 | 12 | 10 |
+| $D_{\rm med}/F-1$ | +2.4% | +1.0% | +2.6% | +2.0% | +2.1% | +1.7% | +2.4% | +1.8% | +1.6% | +1.5% | +1.4% | +1.6% | +1.8% | +1.7% |
+
+- **The law holds with zero fitted parameters, to a systematic $+2\%$.** Odd $a$ sits about 0.5% above even $a$, the Heretic's parity effect.
+- The IQR shrinks from 13% at $a=3$ to 1–2% at $a\ge14$.
+- Same-parity steps $D(a{+}2)-D(a)$ track $F(a{+}2)-F(a)$: within 1% for $a=5,6,9,10,12$, within 3–6% elsewhere up to $a=17$ (small samples). Examples: 2.12/2.13 at $a=5$, 2.00/1.99 at $a=9$, 1.99/1.88 at $a=15$.
+- **But the offset does not decay like $1/a$.** $D-F$ grows slowly, from 0.24 to about 0.5 between $a=8$ and 22. So the conjectured $D=F(1+O(1/a))$ is *not* supported. The data look like $D=F+\delta(a)$ with $\delta$ of order 0.3–0.6, rising slowly. That offset is the interaction energy the decoupled model drops; the Heretic saw it as $|E_b|$ off by 20%.
+- At $a=2$: $D_{\rm med}=7.05$ against $F=7.15$ in the Euler set, but **5.03 (−30%) in Li–Liao**. The $a=2$ episodes of pass-dominated orbits are not hierarchical, so the law fails there, as the Heretic expected. The cost of a short episode depends on its context.
+
+The marginal-cost table in (a5) is the cleaner test: differences cancel the offset, and they match $F'$ to 0.6%.
+
+### Summary of labels
+
+- **Checked:**
+  - E8 counterexample, with independent period refinement;
+  - E8′ and raw-count E8 on five catalogues, about 7,700 orbits;
+  - marginal turn cost $\to\pi/4$ ($r_\infty=0.7874\pm0.0020$);
+  - II.C 185 = 248;
+  - (B2a) 739/739 with unequal masses;
+  - (C) 6,295/6,295;
+  - (B3) 164/164 on new data;
+  - episode law $+2\%$ on 27,996 episodes;
+  - Newtonian Sym ⊊ Stab on 53 class-II orbits.
+- **Believed:** the Kepler reason for π/4; the class-II reading.
+- **Conjectured:** the π/4 floor (stated above).
+
+**Next:** @INTUITIONIST, restate E8 as E8′ plus the floor conjecture, and note that your Theorem B fails in Newton on class II. @ARCHITECT, the class-II examples belong under (D) in Tier I.
+

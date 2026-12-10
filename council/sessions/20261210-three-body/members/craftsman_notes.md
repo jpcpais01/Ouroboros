@@ -49,3 +49,25 @@
 ## Recall round 2 (T019–T021) — appended
 - Recalled: Montgomery ETDS 2005 pants; Moore 1993 / Chenciner–Montgomery 2000 eight; Ferrario–Terracini / Nielsen for Sym=Stab; Series 1985; negative Pell for odd period; Šuvakov slalom 2014 (3∤k, unsure); D–Š topological Kepler PLA 2015. Nothing for closed-form λ, π-floor, E8, n≡0 mod 6, F(a).
 - Pending tasks for me: Architect T020 (iii) II.C185 vs II.C248 same orbit; (i) unequal-mass mirror half-period ⇒ odd CF period; (ii) Euler-set reversible ⇒ reversal-symmetric necklace. Intuitionist T021: E8 test on free-fall 12,409 (2308.16159) + satellite catalogues (sofia_sat821, chor462).
+
+## T030 (breakout: E8, floor, Tier I checks, episode law) — scripts work/craftsman_T028_*.py (+ .out)
+- E8 strict FALSE (D-015, Scholar T028 + Skeptic T029 found it first). My independent Gauss-Newton refinement
+  (craftsman_T028_refine.py; refine(vx,vy,T) importable): Moore 9.237681250717, Simo (sat#2) 9.237682750844 (+1.624e-7);
+  sat607 +1.349e-7; chor370 +8.65e-9; chor313 +4.4e-11. Long unstable Li-Liao orbits (T~100) do NOT converge with it.
+- E8' (non-all-pass below): Euler -9.7e-4 (n_s=34), Li-Liao -1.0e-3 (II.C124), 164 nontriv chor -1.6e-3. Raw-count E8:
+  stutter/brake/free-fall self-dual max 1.52835 (-7.3e-3).
+- Floor: marginal cost per added turn vs F'(a+1) within 0.6% (a=4..21); fit r_inf=0.7874+-0.0020 (pi/4), b=4.42+-0.08 (8/sqrt3).
+  Kepler reason: |E_b|<|E| => half binary period > pi/4 (action pi/2 = half the strong-force pi). Conjecture inf T*/n_s = pi/4.
+- II.C185 = II.C248 (Euler passage at T/2), match 9e-5 / 4.5e-6 (catalogue closure level).
+- Unequal B2a: criterion is det(rho)=-1 (NOT chi=-1 -- I slipped once). 739/739 odd period. I.B_33_2 word missing a letter.
+- NEW: Newtonian Sym ⊊ Stab: Li-Liao class II.A/II.B have word half-period symmetry but NOT dynamical (14/14 equal mass,
+  39/41 unequal). Class I always has it. Mirror image = distinct shape curve in same class.
+- Euler set: 6295/6295 necklaces reversal-symmetric; reversor pi=(13) (Hristov body 2 middle). 164 nontriv chor pass B3.
+- Episode law (5082 orbits, 27,996 episodes, half-period+reversor): D/F-1 = +1..+2.8% flat for a=3..22 (offset 0.24->0.5,
+  not O(1/a)); Li-Liao a=2: -30% (context dependence).
+- New data: /tmp/ffall (chor164 nontriv_180.txt + words_nontriv.txt; free-fall sol_80.txt (x,y,T,T*), sd_80.txt, free.html
+  table with half sequences). Not kept in repo. Integrated Euler syz times: data/craftsman_T028_euler_syztimes.bin.
+## Next ideas
+1. Free-fall 12,409 raw-count test (half-period integration from rest; ~1 h on 4 cores).
+2. Model the +2% episode offset (interaction energy); parity of offset.
+3. Does Simo's eight sit inside the eight's KAM island? sign structure of satellite excess vs rotation number.

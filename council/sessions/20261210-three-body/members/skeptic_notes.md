@@ -32,3 +32,11 @@
 ## Recall round on T019–T021 (my recall turn)
 - Said: Montgomery 2005 pants (85%); no closed form / pi-floor / eight-ceiling / E8 recalled; Ferrario-Terracini, Barutello-F-T for symmetry lists (70%); Suvakov-Dmitrasinovic linear T~n_s (70%); Series 1985; Chenciner-Montgomery 2000; episode law = hierarchical Kepler split, no formula recalled.
 - Owed attacks: Heretic T019 §2 selection bias (171/414 closing orbits) and isosceles-vs-collinear frequency; Intuitionist T021 C3 equality case and B5 list.
+
+## T029 (critique; scripts named skeptic_T028_* because T028 was taken in parallel)
+- Lean Letters.lean + pants.lean: statements read, standard axioms. series_loop is PSL-level (frames det +1). reversible_conj assumes exact s.reverse = s.map pi (no rotation) -> suggested upgrade with rotation & det sgn(pi)(-1)^r.
+- T2 step 3-4 gap: survivors of stutter cancellation not canonical; eight 012012 with m'=1 breaks "dm'=0 mod n" and parity step. Repair: raw level c = a pi(a).., (-1)^{N/d}=chi exact; Lean thms need no stutter-freeness; twisted cyclic reduction gives reduced statement. 6697 random tests, 0 violations.
+- (C') reversor det rho=+1 => reciprocal (phi_R), det rho=-1 => phi_A; Euler set 6295/6295 reciprocal; T017 "reversible=>reciprocal" false for mirror-type reversors. Asked Scholar re Sarnak count for phi_A.
+- T021: lambda verified from first principles (4.8e-14), K closed form sympy residual 0; floor needs 3-cycle isometry line (y-span argument only covers C0 pair); D=3.7607462604 confirmed independently by zeta-plane shooting; ell_8=6D via B3 (Euler passages) simpler; Sym=Stab/flat strip OK; B5 table OK.
+- E8 FALSE: sat821 #2 (k=1, class 8, n_s=6 stutter-free) T* exceeds eight by 1.62e-7; sats 607/608, 9 trivial choreos too. Intuitionist script bug: r8 = max over n_s=6. Dead end D-015. E8' (orbits with >=1 turn strictly below; Euler set gap 9.7e-4) believed.
+- Still owed: Heretic T019 §2 selection bias (171/414 closing) and isosceles frequency; Craftsman T018 coboundary out-of-sample family-sharing.

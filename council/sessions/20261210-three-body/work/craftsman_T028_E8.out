@@ -1,0 +1,88 @@
+eight: T*_8/6 = 1.5396135   pi/4 = 0.785398
+Euler set: unparsable 0
+
+== Hristov-Hristova Euler set (distinct T*): 6295 orbits, stutter-free 5682, with stutters 613
+  stutter-free, T*/n_s                 N= 5682 max=1.539614 min=1.050224 median=1.4505  #(> eight)=0
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  2132132
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  2132132
+      top: T*=  64.6620 n_raw=  42 n_s=  42 ratio=1.539572  2132132132132132132132132132132132132132
+      bottom: T*=  69.3148 n_raw=  66 n_s=  66 ratio=1.050224  2131313131313131313131313131313132131313
+      bottom: T*=  65.7440 n_raw=  62 n_s=  62 ratio=1.060387  2131313131313131313131313131313213131313
+  stutter orbits, T*/n_s(reduced)      N=  613 max=14.095071 min=1.269484 median=1.9984  #(> eight)=553
+      top: T*=  56.3803 n_raw=  38 n_s=   4 ratio=14.095071  212312231322313221321322131221312231232
+      top: T*=  55.4985 n_raw=  38 n_s=   4 ratio=13.874614  213223132122131221321322313223213122132
+      top: T*=  55.1770 n_raw=  38 n_s=   4 ratio=13.794238  213223132231231221321322312312213122132
+      bottom: T*=  71.0911 n_raw=  58 n_s=  56 ratio=1.269484  2213121212121212121212123123123123123232
+      bottom: T*=  69.1263 n_raw=  54 n_s=  52 ratio=1.329352  2213121212121212123123232312312121231232
+  stutter orbits, T*/n_raw(realized)   N=  613 max=1.527025 min=1.200271 median=1.4326  #(> eight)=0
+      top: T*=  61.0810 n_raw=  40 n_s=  20 ratio=1.527025  2132132112321123123123123123321233213213
+      top: T*=  61.0200 n_raw=  40 n_s=  28 ratio=1.525501  2132132121321123213123132123321323213213
+      top: T*=  54.8886 n_raw=  36 n_s=  24 ratio=1.524682  2131232112312312312312312312332123132
+      bottom: T*=  67.2152 n_raw=  56 n_s=  44 ratio=1.200271  2132213122121212121212121213213232323232
+      bottom: T*=  67.2216 n_raw=  56 n_s=  40 ratio=1.200387  2132231322121212121212121213213232323232
+  ALL, T*/n_raw(realized)              N= 6295 max=1.539614 min=1.050224 median=1.4495  #(> eight)=0
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  2132132
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  2132132
+      top: T*=  64.6620 n_raw=  42 n_s=  42 ratio=1.539572  2132132132132132132132132132132132132132
+      bottom: T*=  69.3148 n_raw=  66 n_s=  66 ratio=1.050224  2131313131313131313131313131313132131313
+      bottom: T*=  65.7440 n_raw=  62 n_s=  62 ratio=1.060387  2131313131313131313131313131313213131313
+
+== Li-Liao 2017 (my T018 integration, half period + reversor): 577 orbits, stutter-free 571, with stutters 6
+  stutter-free, T*/n_s                 N=  571 max=1.539667 min=1.385457 median=1.4884  #(> eight)=1
+      top: T*=   9.2380 n_raw=   6 n_s=   6 ratio=1.539667  I.A_1
+      top: T*= 255.3150 n_raw= 166 n_s= 166 ratio=1.538042  II.C_124
+      top: T*= 236.8390 n_raw= 154 n_s= 154 ratio=1.537916  II.C_239
+      bottom: T*=  63.7310 n_raw=  46 n_s=  46 ratio=1.385457  II.C_192
+      bottom: T*=  59.4550 n_raw=  42 n_s=  42 ratio=1.415595  I.A_7
+  stutter orbits, T*/n_s(reduced)      N=    6 max=1.479957 min=1.433160 median=1.4425  #(> eight)=0
+      top: T*= 310.7910 n_raw= 212 n_s= 210 ratio=1.479957  II.C_137
+      top: T*= 253.3310 n_raw= 176 n_s= 174 ratio=1.455925  II.C_119
+      top: T*= 323.4700 n_raw= 226 n_s= 224 ratio=1.444063  II.B_9
+      bottom: T*= 303.8300 n_raw= 214 n_s= 212 ratio=1.433160  I.B_92
+      bottom: T*= 358.5900 n_raw= 252 n_s= 250 ratio=1.434360  I.A_114
+  stutter orbits, T*/n_raw(realized)   N=    6 max=1.465995 min=1.419766 median=1.4286  #(> eight)=0
+      top: T*= 310.7910 n_raw= 212 n_s= 210 ratio=1.465995  II.C_137
+      top: T*= 253.3310 n_raw= 176 n_s= 174 ratio=1.439381  II.C_119
+      top: T*= 323.4700 n_raw= 226 n_s= 224 ratio=1.431283  II.B_9
+      bottom: T*= 303.8300 n_raw= 214 n_s= 212 ratio=1.419766  I.B_92
+      bottom: T*= 358.5900 n_raw= 252 n_s= 250 ratio=1.422976  I.A_114
+  ALL, T*/n_raw(realized)              N=  577 max=1.539667 min=1.385457 median=1.4878  #(> eight)=1
+      top: T*=   9.2380 n_raw=   6 n_s=   6 ratio=1.539667  I.A_1
+      top: T*= 255.3150 n_raw= 166 n_s= 166 ratio=1.538042  II.C_124
+      top: T*= 236.8390 n_raw= 154 n_s= 154 ratio=1.537916  II.C_239
+      bottom: T*=  63.7310 n_raw=  46 n_s=  46 ratio=1.385457  II.C_192
+      bottom: T*=  59.4550 n_raw=  42 n_s=  42 ratio=1.415595  I.A_7
+
+== Sofia figure-eight satellites 821: 821 orbits, stutter-free 821, with stutters 0
+  stutter-free, T*/n_s                 N=  821 max=1.539614 min=1.532656 median=1.5393  #(> eight)=0
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  sat2|k=1|ch=0
+      top: T*= 341.7943 n_raw= 222 n_s= 222 ratio=1.539614  sat608|k=37|ch=0
+      top: T*= 341.7943 n_raw= 222 n_s= 222 ratio=1.539614  sat607|k=37|ch=0
+      bottom: T*=  55.1756 n_raw=  36 n_s=  36 ratio=1.532656  sat15|k=6|ch=0
+      bottom: T*=  73.5824 n_raw=  48 n_s=  48 ratio=1.532966  sat32|k=8|ch=0
+  ALL, T*/n_raw(realized)              N=  821 max=1.539614 min=1.532656 median=1.5393  #(> eight)=0
+      top: T*=   9.2377 n_raw=   6 n_s=   6 ratio=1.539614  sat2|k=1|ch=0
+      top: T*= 341.7943 n_raw= 222 n_s= 222 ratio=1.539614  sat608|k=37|ch=0
+      top: T*= 341.7943 n_raw= 222 n_s= 222 ratio=1.539614  sat607|k=37|ch=0
+      bottom: T*=  55.1756 n_raw=  36 n_s=  36 ratio=1.532656  sat15|k=6|ch=0
+      bottom: T*=  73.5824 n_raw=  48 n_s=  48 ratio=1.532966  sat32|k=8|ch=0
+  satellites: T*/(k T*_8): max 1.000000, min 0.995481; #>1: 3
+
+== Sofia choreographies 462: 462 orbits, stutter-free 462, with stutters 0
+  stutter-free, T*/n_s                 N=  462 max=1.539614 min=1.533751 median=1.5395  #(> eight)=0
+      top: T*=1311.7507 n_raw= 852 n_s= 852 ratio=1.539614  chor370|k=142|ch=1
+      top: T*=1284.0377 n_raw= 834 n_s= 834 ratio=1.539614  chor366|k=139|ch=1
+      top: T*=1256.3247 n_raw= 816 n_s= 816 ratio=1.539614  chor337|k=136|ch=1
+      bottom: T*=  46.0125 n_raw=  30 n_s=  30 ratio=1.533751  chor2|k=5|ch=1
+      bottom: T*=  46.0157 n_raw=  30 n_s=  30 ratio=1.533857  chor3|k=5|ch=1
+  ALL, T*/n_raw(realized)              N=  462 max=1.539614 min=1.533751 median=1.5395  #(> eight)=0
+      top: T*=1311.7507 n_raw= 852 n_s= 852 ratio=1.539614  chor370|k=142|ch=1
+      top: T*=1284.0377 n_raw= 834 n_s= 834 ratio=1.539614  chor366|k=139|ch=1
+      top: T*=1256.3247 n_raw= 816 n_s= 816 ratio=1.539614  chor337|k=136|ch=1
+      bottom: T*=  46.0125 n_raw=  30 n_s=  30 ratio=1.533751  chor2|k=5|ch=1
+      bottom: T*=  46.0157 n_raw=  30 n_s=  30 ratio=1.533857  chor3|k=5|ch=1
+
+Euler set, stutter-free: eight-power classes 39 orbits, T*/n_s in [1.529964, 1.5396138]
+   best NON-eight-power class: T*/n_s = 1.538116 (T*=52.296, n_s=34), i.e. -9.73e-04 relative to the eight
+
+Euler-set brake orbits (reduced word empty): 38; T*/n_raw max 1.52835 min 1.31003

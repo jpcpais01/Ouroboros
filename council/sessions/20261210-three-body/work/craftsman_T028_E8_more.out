@@ -1,0 +1,12 @@
+nontrivial choreographies: 164; n_s mod 6 values: [0]
+  T*/n_s relative to the eight: max -1.6017e-03, min -2.4098e-01; #above eight: 0
+    top: n_s=312 T*=479.5900 rel=-1.6017e-03 word=bABabABabABabAAbaBAbaBAb
+    top: n_s=294 T*=451.8714 rel=-1.7122e-03 word=bABabABabABabAAbaBAbaBAb
+    top: n_s=294 T*=451.8678 rel=-1.7200e-03 word=bABabABabABabABaaBAbaBAb
+    bottom: n_s=150 T*=175.2903 rel=-2.4098e-01
+
+free-fall self-dual: 236 orbits; T*/n_raw (n_raw = 2 x half length): max 1.52835 (eight 1.53961), min 1.03641, median 1.3185
+   max at T*=45.8506 n_raw=30 half=132132132132132
+   min at T*=76.6940 n_raw=74 half=1313131313131313132313131313131313131
+
+Tier I (B3) on 164 nontrivial choreography words: 164/164 pass (n=0 mod 6, 3-cycle shift, tr g odd, tr W = t^3-3t)
