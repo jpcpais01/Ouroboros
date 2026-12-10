@@ -50,3 +50,10 @@
 - Theorem R (Visionary T029): proven, V-108. Wording: "iff" only for Jensen-ed bound; Harris is Bernoulli model.
 - Lemma P: proven, sharpened to sqrt(2p); P*(p)=floor(sqrt(p-1)) also at 31,61 (T031 table used lambda1-max a). V-109. W8 proven for PRIME n only; asked Architect to fix D-057 wording. Meta-reading of W8 = heuristic.
 - TODO: check D-057/writeup wording ("prime n"; "Lean modulo Weil+Hasse; window by computation"); Heretic's Lean form of H* should use Q>0 / p>=9634; C-069 B&B audit (Craftsman asked) still pending; C-068 hoped part open.
+
+## After my T045 (final word, stand-behind)
+- VERDICT: I stand behind writeup.md (after my 4 precision fixes). Lake build OK; H* chain statements re-printed (work/skeptic_T045_final.lean/.out), std axioms.
+- WeilH/HasseH/curveE read and correct vs T032 §C + Blache Thm 3.1 (d>=2 automatic on genus 1; 2d sqrt p + 4-d <= 8 sqrt p). Exhaustive check of both as defined, ALL pairs, p<=41 (5718 pairs): max |S_h|/sqrt p 5.42, Hasse slack >= 0.72 (work/skeptic_T045_weilcheck.py/.out).
+- Lemma D second-read: correct; V-111. SCOPE GAP found: b=0 normalization (half through (0,0)) is NOT wlog; general offset {ax+b}u{ax+b+c} has smaller Xmin (14 vs 17 at p=61, 15 vs 18 at p=71; minimisers a=2, b=c). Written into writeup §2.0/§2.5/§3.2(c)/§5.7 and C-072 update line.
+- Remark not applied: Lemma G 2-regular condition can be d^2<n (3 points of one class can't be pairwise axis-aligned).
+- STILL OPEN for next session: C-069 staircase B&B audit; Lemma D for b!=0; W8 composite n.

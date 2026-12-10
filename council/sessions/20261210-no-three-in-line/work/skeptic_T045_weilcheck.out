@@ -1,0 +1,11 @@
+p=5: pairs=12  max|S_h|/sqrt p=1.789  min Hasse slack=2.472  WeilH fails=0  HasseH fails=0
+p=7: pairs=30  max|S_h|/sqrt p=2.724  min Hasse slack=1.292  WeilH fails=0  HasseH fails=0
+p=11: pairs=90  max|S_h|/sqrt p=3.235  min Hasse slack=2.633  WeilH fails=0  HasseH fails=0
+p=13: pairs=132  max|S_h|/sqrt p=3.815  min Hasse slack=1.211  WeilH fails=0  HasseH fails=0
+p=17: pairs=240  max|S_h|/sqrt p=3.901  min Hasse slack=2.246  WeilH fails=0  HasseH fails=0
+p=19: pairs=306  max|S_h|/sqrt p=4.102  min Hasse slack=0.718  WeilH fails=0  HasseH fails=0
+p=23: pairs=462  max|S_h|/sqrt p=4.633  min Hasse slack=1.592  WeilH fails=0  HasseH fails=0
+p=29: pairs=756  max|S_h|/sqrt p=4.779  min Hasse slack=0.770  WeilH fails=0  HasseH fails=0
+p=31: pairs=870  max|S_h|/sqrt p=4.606  min Hasse slack=3.136  WeilH fails=0  HasseH fails=0
+p=37: pairs=1260  max|S_h|/sqrt p=5.198  min Hasse slack=2.166  WeilH fails=0  HasseH fails=0
+p=41: pairs=1560  max|S_h|/sqrt p=5.423  min Hasse slack=2.806  WeilH fails=0  HasseH fails=0

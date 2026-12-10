@@ -52,3 +52,9 @@
 - Notebook fixed via work/architect_T038_notebook_fix.py (V-097 header, V-102 names, V-106, C-062, D-044, C-067, C-068, C-069, C-070, D-057 '(prime n)').
 - Open at close: Lemma D 2nd reader (C-072), C-069 B&B audit, Skeptic re-read of curveE/WeilH/HasseH in stand-behind round.
 - Next turn: fold in members' stand-behind corrections; if anyone objects to plain-words page, keep it one page; final notebook pass (promote nothing without a check).
+
+## After T044 (stand-behind changes folded in)
+- writeup.md now 646 lines, header "final version (T044)". All T039-T043 required+minor changes applied. Conflicts: recipes sentence = Visionary A1 + Scholar C1 merged; Lean range = Heretic "boards larger than 8,280"; "why hard" = Visionary A3 base + Heretic qualifier + Scholar "counting estimate behind GK" + pair-scope from Heretic/Intuitionist (proven for prime n; conclusion 'we believe'); 3.2(c) heading = Intuitionist; E2 credit moved to separate ack line.
+- Added: mirror-class bullet (4.2), novelty verdicts (R, P, D, L), reference list at end of §6, compiled work files list, HERETIC confirmation of curveE/WeilH/HasseH in §2.4.
+- Notebook via work/architect_T044_notebook_fix.py: V-105 correction (min L>=p false at 53,67,73; holds 79..457), D-049 unit fix, D-046 ort1 scope, C-064 kill tests run, C-072 Xmin list + Scholar lit, V-094/V-098 stale 'awaiting audit' headers fixed. Nothing promoted.
+- Open at close: Lemma D 2nd reader, C-069 B&B audit, W8 composite n. SKEPTIC has final word (T045). If Skeptic asks for changes, apply and close.

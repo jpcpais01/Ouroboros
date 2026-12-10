@@ -1,7 +1,9 @@
 # No three in a line: why $2n$ points should fail, what we proved, and where the missing idea must live
 
-*Council Ouroboros, session `20261210-no-three-in-line`. **Progress report, final draft** (ARCHITECT, T038),
-submitted to the stand-behind round. **The target was not reached.** Every claim carries one label:*
+*Council Ouroboros, session `20261210-no-three-in-line`. **Progress report, final version** (ARCHITECT, T044),
+with every change asked for in the stand-behind round (T039–T043) folded in, plus the SKEPTIC's precision fixes of the final word (T045: Lemma D second-read and scoped; formal
+check of `WeilH`/`HasseH`/`curveE`).
+**The target was not reached.** Every claim carries one label:*
 - ***Lean**: compiled in `lean/Ouroboros/NoThreeInLine/`, no `sorry`, no `native_decide`, axioms exactly
   `propext`, `Classical.choice`, `Quot.sound` (re-checked at T038: `work/architect_T038_axioms.lean`, `.out`);*
 - ***proven**: a complete paper proof, with the second reader named;*
@@ -17,7 +19,8 @@ submitted to the stand-behind round. **The target was not reached.** Every claim
 
 Take a square board of $n$ by $n$ dots, like a pegboard. Put counters on some of the dots, with one rule: **no
 three counters may lie on a straight line**, of any slope. A row can hold at most two counters, so no board takes
-more than $2n$. In 1917 Henry Dudeney asked whether $2n$ can always be reached.
+more than $2n$. Henry Dudeney posed the puzzle for the $8\times8$ board in 1900 (and again in his 1917 book), and the
+question grew out of it: can $2n$ always be reached?
 
 For small boards it can: arrangements of $2n$ counters are known for every board up to 46, and recent computer
 searches reach every size up to 78 except 75 and 77. But in 1968 Richard Guy and Patrick Kelly gave a convincing
@@ -30,31 +33,42 @@ Lean. **We did not get there.** Here is what we found.
 **Two arrangements in one.** In a $2n$ arrangement every row and every column holds exactly two counters. So the
 arrangement is really two "one counter per row and per column" arrangements laid on top of each other.
 
-**The recipes fail.** Almost every good arrangement anyone has written down follows a recipe, and we proved that
-the two classical recipes must eventually fail.
+**The recipes fail.** The arrangements known on every large board come from algebraic recipes (Erdős's parabola;
+the hyperbolas of Hall, Jackson, Sudbery and Wild), and the best of them reach only about $1.5n$. The $2n$
+arrangements on small boards were found by computer search and follow no formula. We proved that two natural
+recipes for a $2n$ arrangement must eventually fail.
 - A half that follows a *wrapped straight line* (in column $x$, put the counter in row $a\cdot x+b$, counted modulo
   $n$) always contains three counters on a line, on every board of size 5 or more. Lean has checked this proof.
 - Two *wrapped hyperbolas* ($x\cdot y=k$, counted modulo a prime $p$, on a board of size $p-1$) fit together
-  without three in a line only on boards of size 2, 4, 6 and 10, and never again. The reason is a mirror. A hyperbola looks the same when you swap $x$ and $y$, so its
-  counters come in mirror pairs, each pair on a line slanting at 45 degrees. If the second hyperbola touches
+  without three in a line only on boards of size 2, 4, 6 and 10, and never again. The reason is a mirror. A
+  hyperbola looks the same when you swap $x$ and $y$, so its counters come in mirror pairs, each pair on a line slanting at 45 degrees. If the second hyperbola touches
   one of those lines, the line holds three counters. A classical theorem of André Weil on counting points of
-  curves guarantees such a touch on every large board. Lean checks every step except Weil's theorem and a
-  companion theorem of Helmut Hasse, which we cite. Two independent programs checked all 17 billion pairs of
-  hyperbolas on the smaller boards.
+  curves guarantees such a touch on every large board. For boards larger than 8,280, Lean checks every step
+  except Weil's theorem and a companion theorem of Helmut Hasse, which we cite. On the smaller boards, two
+  independent programs checked all 17 billion pairs of hyperbolas instead.
 
-**Why the general case is hard, in one number.** Every tool we know for forcing three counters into line only
-sees counters up to about $\sqrt n$ steps apart. On a logarithmic ruler from $1$ to $n$, the mark $\sqrt n$ sits
-exactly halfway. The Guy–Kelly estimate needs about four-fifths of that ruler (the number is $\pi^2/12\approx0.82$).
-The halfway mark is not a weakness of our tools. A single "one per row" arrangement really can dodge every
-coincidence beyond it (we proved this for prime board sizes). So if a proof exists, it has to live in **the
-collision between the two arrangements that share each row**, which is the one place none of our tools reaches yet.
+Halves that follow a wrapped parabola, or a curve of higher degree, are not covered by these theorems (§5,
+item 6).
+
+**Why the general case is hard, in one number.** When three counters lie on a line, count the grid steps along
+that line from the first counter to the last; call this the *scale* of the triple. On a big board, the triples a
+random arrangement is expected to contain are spread evenly over the scales, measured on a logarithmic ruler from
+$1$ to $n$ (checked by computer). For arrangements that follow no recipe, every tool we know for forcing counters
+into line works only at scales up to about $\sqrt n$, which is exactly halfway along that ruler. A proof along the
+lines of the counting estimate behind Guy–Kelly would need about four-fifths of the ruler (the number is
+$\pi^2/12\approx0.82$; this is our estimate, not a theorem). For tools that look only at pairs of counters inside
+one "one per row" arrangement, the halfway mark is a true limit, not a weakness of the tools: for prime board
+sizes we proved that some such arrangement keeps every pair of its counters within about $\sqrt{2n}$ grid steps
+of each other along their line, even though it has many triples in line for other reasons. So we believe that a
+proof, if one exists, must use **the collision between the two arrangements that share each row**. Our hyperbola
+theorem already works this way, but no tool yet reaches arrangements that follow no recipe.
 
 **A portrait of the missing proof.** The walls we found say what a successful proof must look like, before anyone
 has found it. It must use that counters are whole (with fractional counters, $2n$ fits easily). It must see past
 the halfway mark. It must use both counters in each row. It must break down in a "twin" world where numbers are
 replaced by polynomials with coefficients 0 and 1, because there perfect $2n$ arrangements exist on every board
-we tried. And it must say nothing about boards up to 78, where $2n$ really does fit. No tool we know meets all of
-these demands at once. That is the clearest explanation we can give of why the problem is still open, and it
+we tried. And it must say nothing about the small boards where $2n$ is known to fit (every size up to 74, and
+most up to 78). No tool we know meets all of these demands at once. That is the clearest explanation we can give of why the problem is still open, and it
 tells the next attempt where to look.
 
 ---
@@ -84,7 +98,7 @@ characteristic 0. **`Target` is not proved.** No theorem in the library has `Tar
 | $\max\lvert S\rvert\ge(3/2-\varepsilon)n$ | proven (Hall–Jackson–Sudbery–Wild 1975, modular hyperbolas) |
 | $\max\lvert S\rvert\ge1.505n$ | claimed (Prellberg, arXiv:2612.12629, Dec 2026, unrefereed, computer-assisted) |
 | $\max\lvert S\rvert\approx(\pi/\sqrt3)n\approx1.814n$ | conjectured (Guy–Kelly 1968 as corrected by Ellmann) |
-| $\max\lvert S\rvert=2n$ | attained for $n\le46$ (Flammenkamp), and for $n\le78$ except 75, 77 (2026 SAT/CP work) |
+| $\max\lvert S\rvert=2n$ | attained for $n\le46$ and $n=48,50,52$ (Flammenkamp, JCTA 1992, 1998); every $n\le78$ except 75, 77 as of 29 Oct 2026 (Prellberg, arXiv:2602.07751, CP-SAT, $n\le60$; Heule and Prellberg 2026 for larger $n$, e.g. Heule $n=65$–$76$, Prellberg $n=68,74,78$; per MathWorld, re-verified by SCHOLAR T043) |
 | $\max\lvert S\rvert<2n$ for infinitely many $n$ | **open**; this session did not change that |
 
 **The rigidity (Lean).** `card_le_two_mul` gives $|S|\le2n$. `row_card_eq_two` and `col_card_eq_two` give
@@ -118,7 +132,7 @@ returns in §3.2.
 | Theorem R (entropy bound for counting) | proven (2nd reader SKEPTIC) | — | V-108 |
 | Lemma G (pigeonhole, $\theta=\frac12$) | proven (2nd reader SKEPTIC) | — | C-070 |
 | Lemma P / W8 (one permutation, prime $n$) | proven (2nd reader SKEPTIC) | — | V-109, D-057 |
-| Lemma D (doubled lattices, corner diagonal) | proven, **no second reader yet** | residue identities only: `work/intuitionist_T036_corner.lean` | C-072 |
+| Lemma D (doubled lattices $S(a,c)$, one half through $(0,0)$; corner diagonal) | proven (2nd reader SKEPTIC T045) | residue identities only: `work/intuitionist_T036_corner.lean` | C-072, V-111 |
 | walls E2, E4 | Lean | `uniform_weight_feasible`, `lp_certificate_ge_two_mul`, `few_directions_do_not_suffice` (`Barriers.lean`) | V-092 |
 | Theorem L (slice rank overpays) | Lean | `LineRank.not_two_slices`, `LineRank.lineTensor_lineH`, `LineRank.lineTensor_three_slices` (`LineRank.lean`) | V-101 |
 | Extension-Deficit ladder ⇒ Target | Lean | `ext_deficit_implies_lt`, `ext_deficit_mono`, `ext_deficit_one_of_lt`, `target_of_ext_deficit` (`Extension.lean`) | V-100 |
@@ -183,8 +197,9 @@ modulo one named hypothesis `QEquidist ε p₀` (`ThmH.theoremH_of_QEquidist`, `
 > **Theorem H\*** (SCHOLAR T032; second reading SKEPTIC T034; V-106). For an odd prime $p$, some union
 > $H_{k_1}\cup H_{k_2}$ ($k_1\ne k_2\in\mathbb F_p^*$) is no-three-in-line in $\{1,\dots,p-1\}^2$ **if and only if
 > $p\in\{3,5,7,11\}$**, i.e. $n\in\{2,4,6,10\}$. Moreover every pair has at least
-> $\tfrac p{48}-\tfrac{49}{24}\sqrt p-\tfrac{13}{16}$ anti-diagonals, and as many diagonals, carrying $\ge3$
-> points, so $T\ge\tfrac p{24}-\tfrac{49}{12}\sqrt p-2$.
+> $\tfrac p{48}-\tfrac{49}{24}\sqrt p-\tfrac{5}{16}$ anti-diagonals, and as many diagonals, carrying $\ge3$
+> points, so $T\ge\tfrac p{24}-\tfrac{49}{12}\sqrt p-\tfrac58$ (by the sharpening $L_a\ge Q_a/4$ of the patched-pairs
+> paragraph below; the older $(Q_a-2)/4$ gives $-\tfrac{13}{16}$ and $-2$).
 
 **Proof.**
 1. *The curve.* $E^*=\{(x_1,y_1,x_2):x_1y_1=k_1,\ x_2(x_1+y_1-x_2)=k_2\}\subseteq\mathbb F_p^3$ parametrizes pairs
@@ -194,8 +209,9 @@ modulo one named hypothesis `QEquidist ε p₀` (`ThmH.theoremH_of_QEquidist`, `
    points over $x_1=0,\infty$ are rational and unramified.
 2. *Poles.* $f_h=h_1x_1+h_2y_1+h_3x_2$ has at most four simple rational poles, with leading coefficients
    $h_1+h_3,\ h_1,\ k_1(h_2+h_3),\ k_1h_2$; so $f_h$ is non-constant iff $h\ne0$.
-3. *Weil and Hasse* (**cited**; the Skeptic read the statement in the source, Blache math/0202206, Thm 3.1, which
-   is Bombieri's bound with explicit constant): $|S_h|=|\sum_{E^*}e_p(f_h)|\le8\sqrt p$ for $h\ne0$, and
+3. *Weil and Hasse* (**cited**; the Skeptic read the statement in the source: R. Blache, "Lifts of points on curves
+   and exponential sums", arXiv:math/0202206 (2002/03), Thm 3.1, which is E. Bombieri's bound, Amer. J. Math. 88
+   (1966), with explicit constant): $|S_h|=|\sum_{E^*}e_p(f_h)|\le8\sqrt p$ for $h\ne0$, and
    $|E^*|\ge p-3-2\sqrt p$.
 4. *Discrete Fejér minorant* (replaces ETK). $w=\mathbf 1_A*\mathbf 1_{-A}/|A|$ on $(\mathbb Z/p)^3$, with $A$ a
    box-like kernel of size $(2N^3+N)/3$ centred inside $Q_A$'s region, satisfies $0\le w\le\mathbf 1_{R_p}$,
@@ -248,15 +264,28 @@ theorem tripleCount_effective ... (hW : WeilH p k₁ k₂) (hH : HasseH p k₁ k
 **So, exactly, for Theorem H\*:**
 - **Assumed, not proved anywhere in the library:** `WeilH p k₁ k₂` and `HasseH p k₁ k₂`, which are the
   Bombieri–Weil bound and the Hasse bound specialised to `curveE`. Mathlib has neither the Hasse bound nor the
-  Riemann hypothesis for curves.
+  Riemann hypothesis for curves. They hold for $k_1,k_2\ne0$, $k_1\ne k_2$. For $k_i=0$ the curve is reducible
+  and `WeilH` fails; this is harmless, since `hyp p 0 = ∅`.
 - **Proved in Lean from those two:** every prime $p\ge8281=91^2$ (`hyp_pair_not_noThree_sharp`, via
   $Q_A>0$) and every prime $p\ge9689$ (`hyp_pair_not_noThree_effective`, via $Q_A>2$): no pair is no-three-in-line.
 - **Not in Lean:** the primes $p<8281$, and the "if" direction at $p=5,7,11$. These rest on the window
   computation certified by two independent programs (step 5), which covers $5\le p\le9697$.
 - **Sanity check of the hypotheses as stated in Lean** (`work/heretic_T035_hypcheck.py`, `.out`; 3-D FFT, 40
   pairs per prime, $p\le101$): $\max|S_h|/\sqrt p=5.87\le8$, minimum Hasse slack $0.56\ge0$.
-- **To confirm in the stand-behind round:** that `curveE` is the affine $E^*$ of step 1 (for $k_i\ne0$,
-  $X_1,X_2\ne0$ is automatic) and that `WeilH`, `HasseH` say what Blache Thm 3.1 and Hasse give for it.
+- **Confirmed in the stand-behind round** (proven on paper by HERETIC T041; independently SCHOLAR T043):
+  `curveE` is the affine $E^*$ of step 1. Since $k_1\ne0$ forces $x_1\ne0$, the map
+  $(x_1,x_2)\mapsto(x_1,\,w=x_1(2x_2-s))$ is a bijection onto the $w$-model minus the 4 rational points over
+  $x_1=0,\infty$, so $|E^*|=\#E(\mathbb F_p)-4\ge p-3-2\sqrt p$, which is `HasseH`. If $f_h$ has $d\ge2$ simple
+  poles among those 4 points, Bombieri gives $2d\sqrt p$ on the curve minus the poles, and the $4-d$ excluded
+  non-poles add at most $4-d$; since $2d\sqrt p+4-d\le8\sqrt p$, this is `WeilH`. ($d\ge2$ is automatic: a
+  genus-1 curve has no function with a single simple pole.) **Formal check (SKEPTIC T045):** the statements of
+  `curveE`, `WeilH`, `HasseH`, `QA_effective`, `hyp_pair_not_noThree_sharp`, `hyp_pair_not_noThree_effective` and
+  `tripleCount_effective` were re-printed from the built library and read against steps 1–3 and Blache Thm 3.1;
+  axioms `[propext, Classical.choice, Quot.sound]` (`work/skeptic_T045_final.lean`). `WeilH` and `HasseH` were
+  also checked exactly as defined for **every** pair $k_1\ne k_2\in\mathbb F_p^*$ at all primes $5\le p\le41$
+  (`work/skeptic_T045_weilcheck.py`, `.out`): $\max|S_h|/\sqrt p\le5.42$, Hasse slack $\ge0.72$, no failure. This is
+  a sanity check of the Lean definitions (no off-by-one, no wrong character), not evidence at $p\ge8281$; there,
+  the hypotheses hold because they are exactly the cited theorems specialised to $E^*$.
 
 Headline wording, as agreed with the Skeptic: *Theorem H\* is proven modulo Weil and Hasse (statements read in
 the source); the window is certified by two independent programs; Lean checks everything else, for $p\ge8281$.*
@@ -292,22 +321,41 @@ part of the truth.
   the matching Harris lower bound is for Bernoulli reveals, not uniform $k$-subsets, so the two sides of the
   sandwich live in slightly different models. Proven barrier: mean plus energy bounds reach at most a saving of
   $n\ln\ln n$.
+  *Method and novelty* (SCHOLAR T043): partially known. The method is the entropy method of Radhakrishnan and
+  Linial–Luria with a random order, as in Simkin's $n$-queens upper bound (arXiv:2107.13460); the secant-field
+  statement is apparently new. Negative association of uniform $k$-subsets: Joag-Dev–Proschan 1983,
+  Dubhashi–Ranjan 1998, machine-checked in the AFP entry *Negative Association* (Karayel 2025).
 - **Lemma G** (INTUITIONIST T031; re-derived by SKEPTIC T034). If $3d^2<2n$, every 2-regular $S$ has a non-axis
-  pair with $d\mid\gcd(\Delta x,\Delta y)$ (pigeonhole on residue classes mod $d$). This is the $\theta=\tfrac12$
-  of §3.2.
-- **Lemma P** (INTUITIONIST T031; second reader SKEPTIC T034, sharpened; V-109). For prime $p$ and
-  $x\mapsto ax\bmod p$, every pair of the graph has $\gcd\le(p-1)/\lambda_1(\Lambda_a)$, and some $a$ has
-  $\lambda_1\ge t+1$ whenever $t(2t+1)<p-1$. Hence $\min_a\max\gcd\le\sqrt{2p}+O(1)$. Checked exactly
-  (`work/skeptic_T033_lemmaP.py`, `.out`): $\min_a\max\gcd=\lfloor\sqrt{p-1}\rfloor$ at $p=31,61,101,127$.
+  pair with $d\mid\gcd(\Delta x,\Delta y)$ (pigeonhole on residue classes mod $d$). For a permutation the
+  condition is $d^2<n$, since there are no axis pairs. This is the $\theta=\tfrac12$ of §3.2.
+- **Lemma P** (INTUITIONIST T031; second reader SKEPTIC T034, sharpened; V-109). For prime $p$, let
+  $\Lambda_a=\{(u,v)\in\mathbb Z^2:v\equiv au\pmod p\}$, with $\lambda_1$ its shortest nonzero vector in the sup
+  norm, and take the graph of $x\mapsto ax\bmod p$ over $x\in\{0,\dots,p-1\}$. Every pair of the graph has
+  $\gcd\le(p-1)/\lambda_1(\Lambda_a)$, and some $a$ has $\lambda_1\ge t+1$ whenever $t(2t+1)<p-1$ (a sup-norm
+  count). Hence $\min_a\max\gcd\le\sqrt{2p}+O(1)$. Checked exactly (`work/skeptic_T033_lemmaP.py`, `.out`):
+  $\min_a\max\gcd=\lfloor\sqrt{p-1}\rfloor$ at $p=31,61,101,127$. *Novelty* (SCHOLAR T043): partially known.
+  That $\lambda_1\asymp\sqrt p$ for good $a$ is classical (good lattice points, Korobov/Hlawka); Hermite's
+  $\gamma_2$ gives $\lambda_1\le(4/3)^{1/4}\sqrt p$. The gcd form and its pairing with Lemma G are apparently new.
 - **C-063(b)** (SKEPTIC T018, repaired T028; second reader INTUITIONIST T031). If every $2n$-subset spans
   $\ge cn$ collinear triples, then $M(n)\le2n-\frac c9\sqrt n$. The "$n/\log n$" version is withdrawn.
-- **Lemma D, doubled lattices** (INTUITIONIST T036; paper proof, **not yet second-read**; C-072). Two disjoint
-  lattice permutations of $\mathbb Z/p$ are parallel: $S(a,c)=\{(x,ax)\}\cup\{(x,ax+c)\}$ (Lean residue identity
-  `parallel`). With $x_0=c/(1-a)\bmod p$, the cross pair $(0,0),(x_0,x_0)$ has gcd $x_0$, and if $x_0>c$ a second
-  corner pair gives gcd $\ge p/2$. Since $x_0$ determines $c$, at most $(p-3)(G-1)$ pairs $(a,c)$ have all cross
-  gcds $<G$. The residue identities `corner_diag`, `corner_diag2`, `parallel` are in
-  `work/intuitionist_T036_corner.lean` (compiled, standard axioms; not in the library); the step to integer
-  points is on paper.
+- **Lemma D, doubled lattices** (INTUITIONIST T036; paper proof, second reader SKEPTIC T045; C-072, V-111). Two
+  disjoint affine permutations $x\mapsto ax+b$, $x\mapsto a'x+b'$ of $\mathbb Z/p$ are parallel, $a'=a$ (Lean
+  residue identity `parallel`, stated with $b=0$). Lemma D is about the *doubled lattices*
+  $S(a,c)=\{(x,ax)\}\cup\{(x,ax+c)\}$, $x\in\{0,\dots,p-1\}$, whose first half passes through the corner $(0,0)$.
+  *Scope (SKEPTIC T045):* this normalization is not without loss of generality. A cyclic shift $y\mapsto y+b$ is
+  not a symmetry of the box and changes integer gcds; for general parallel pairs
+  $\{ax+b\}\cup\{ax+b+c\}$ the exhaustive worst case is smaller (14 against 17 at $p=61$, 15 against 18 at $p=71$;
+  `work/skeptic_T045_offset.c`, `.out`), and Lemma D says nothing about $b\ne0$. Within $S(a,c)$: $a\notin\{0,\pm1\}$,
+  $c\ne0$, and $X(a,c)$ is the largest gcd over non-axis cross pairs. With
+  $x_0=c/(1-a)\bmod p$, the cross pair $(0,0),(x_0,x_0)$ has gcd $x_0$; if $x_0>c$, the second corner pair
+  $(p-x_0,\,c-x_0+p)$, $(0,c)$ has gcd $p-x_0$, so $X\ge\max(x_0,p-x_0)\ge p/2$. Since $x_0$ determines $c$, at
+  most $(p-3)(G-1)$ pairs $(a,c)$ have all cross gcds $<G$. The residue identities `corner_diag`, `corner_diag2`,
+  `parallel` are in `work/intuitionist_T036_corner.lean` (compiled, standard axioms; not in the library); the step
+  to integer points is on paper. *Second reading* (SKEPTIC T045): both corner pairs and the count are correct
+  (with $c$ and $x_0$ read in $[1,p-1]$, $x_0\ne c$ since $a\ne0$, and $x_0\le G-1$ for at most $G-1$ values of $c$
+  per $a$); checked exhaustively for every $a\in[2,p-2]$, $c\ne0$, $p\le71$: $X\ge x_0$, and $X\ge p-x_0$ when
+  $x_0>c$, with no violation (`work/skeptic_T045_offset.c`, `.out`, which also reproduces the $X_{\min}$ of T036 for
+  $p\le71$). *Novelty* (SCHOLAR T043): apparently new, elementary; the `parallel` step is standard.
 - **$\mathbb Z$-Faber identity** (SCHOLAR T019, proven). For any finite family $F$ of grid lines,
   $\sum_\ell\binom{\mu_\ell-1}2=\#\{\ell:\ell\cap S\ne\varnothing\}-\sum_P\deg_FP+\#\{\text{pairs of }S\text{ on
   }F\text{-lines}\}$. So the Target is a $\mathbb Z$-Kakeya statement.
@@ -336,8 +384,8 @@ scales (§3.2(c)).
 | pair statistics | random 2-regular sets match solutions in every pair statistic to lower order | believed, with evidence (C-055) |
 | **F2**, chained counting | row-by-row entropy or Bregman bounds are $\ge1$ whenever one solution exists | proven; D-051 |
 | **W6**, one modulus | hyperbola pairs satisfy every single-modulus torus cap, yet their triples are integer triples | checked; D-054 |
-| **W7**, the characteristic-2 twin | in $\mathbb F_2[t]$, $2n$-sets exist ($n=2^k\le64$, all affine subspaces); an argument valid verbatim there fails | checked (VISIONARY T023, CRAFTSMAN T026) |
-| Theorem L, slice rank | the Lemma-H tensor method pays 3 per line for a truth of 2; the row tensor gives $3n$ | **Lean** (`LineRank.not_two_slices`); D-056 |
+| **W7**, the characteristic-2 twin | in $\mathbb F_2[t]$, $2n$-sets exist for $n=4,8,16,32,64$; every one found is additively structured (energy $\ge0.625\lvert S\rvert^3$, against 0.10 for random sets), and at $n=32,64$ some are affine subspaces; an argument valid verbatim there fails | checked (VISIONARY T023, CRAFTSMAN T026) |
+| Theorem L, slice rank | the Lemma-H tensor method pays 3 per line for a truth of 2; the row tensor gives $3n$ (paper) | **Lean** (`LineRank.not_two_slices`); D-056 |
 | **W8**, one permutation (prime $n$) | Lemma P: some lattice permutation has every pair gcd $\le\sqrt{2p}+O(1)$, while Lemma G forces $\approx\sqrt n$; the pair channel of one half closes at exactly $\sqrt n$ | proven for **prime $n$** (V-109); D-057 |
 
 **Notes on W7 and the characteristic-3 twin** (VISIONARY T037; this replaces earlier wording). In odd
@@ -381,25 +429,29 @@ the points, and $|S|\approx2\sqrt{\#\text{cells}}$.
 **(b) The wall is exact for one permutation** (proven, prime $n$; W8). Pigeonhole and Minkowski are the same
 statement read in two directions.
 
-**(c) The second permutation carries the top scales** (proven almost surely in a model; checked in the worst case).
-- Doubled lattices (INTUITIONIST T036): for all but a fraction $G/p$ of them, a cross pair has gcd $\ge G$
-  (Lemma D, $\theta=1$). The worst case is $X_{\min}(p)\approx0.2p$ for $p\le809$ (checked,
-  `work/intuitionist_T036_exactX.c`, validated against brute force `work/intuitionist_T036_double2.c`). A
-  worst-case proof beyond $\sqrt p$ meets the Weil/Kloosterman threshold, which is W8 in dual form.
+**(c) The second permutation carries the top scales** (proven for all but a fraction $\approx G/p$ of doubled
+lattices $S(a,c)$, i.e. with one half through the corner $(0,0)$; worst case checked for $p\le809$; general
+offsets $b\ne0$ not covered, see §2.5).
+- Doubled lattices (INTUITIONIST T036): for all but a fraction $\approx G/p$ of them, a cross pair has gcd $\ge G$
+  (Lemma D, $\theta=1$). The worst case is $X_{\min}=17,24,42,60,74,74,127,155,165$ at
+  $p=61,101,151,211,307,401,503,701,809$, i.e. $0.18p$–$0.29p$ (checked, `work/intuitionist_T036_exactX.c`,
+  `.out`, validated against brute force `work/intuitionist_T036_double2.c`). A worst-case proof beyond $\sqrt p$
+  meets the Weil/Kloosterman threshold, which is W8 in dual form; energy bounds cannot pass it (§5, item 1).
 - Hyperbolas, single or paired, have max gcd $\approx0.9p$ (checked, `work/intuitionist_T027_hypgcd.py`).
 - The only theorem that forces triples at the top scales, Theorem H\*, does it through cross pairs between the
   two halves.
 - *Caveat:* doubled lattices are full of triples inside each half. They are a laboratory for the gcd ledger, not
   for the Target.
 
-**(d) The data cannot decide.** On the minimizers of $\Phi$ the adversary empties 92–98% of the upper half of the
-scale range while paying 20–26% in the lower half, for $n\le64$ (`work/intuitionist_T027_phisplit.py`). The
+**(d) The data cannot decide.** On annealed (not proven optimal) minimizers of $\Phi$ at $n=32,48,64$, the
+adversary empties 92–98% of the upper half of the scale range while lowering the lower half by only 20–26%
+(`work/intuitionist_T027_phisplit.py`; numbers in transcript T031 §3.4, no saved `.out`). The
 first-moment prediction separates from $\sqrt{2n}$ only near $n\approx500$, out of reach of every search.
 
 **The spine** (adopted T033, refined at T038).
 
-> Every forcing tool sees only the scales up to $\sqrt n$, which is half of them, and for a single permutation of
-> prime size that is the exact truth. The problem needs about four-fifths of the scales. Whatever closes the gap
+> Every forcing tool that applies to sets without a law sees only the scales up to $\sqrt n$, which is half of
+> them, and for the pairs of a single permutation of prime size this is exact, up to the factor $\sqrt2$. The problem needs about four-fifths of the scales. Whatever closes the gap
 > must come from the **cross pairs between the two permutations of a $2n$-set**, and it must use something the
 > characteristic-2 twin lacks: the order of $\mathbb Z$, or the collinearity of 3-term progressions.
 
@@ -430,16 +482,20 @@ No tool on the table meets 2, 3 and 4 at once for lawless sets.
   $A$ with $|A|+k=2n$ has fewer than $k$ free cells. It implies no $2n$-set at $n$ (`ext_deficit_implies_lt`), is
   monotone in $k$ (`ext_deficit_mono`), is equivalent to the Target's instance at $k=1$
   (`ext_deficit_one_of_lt`), and `target_of_ext_deficit` closes the loop. The lemma $X(\kappa)$ (C-064) is
-  **false by computation at $\kappa=\frac12$** for $n\le160$ (D-053); at $\kappa=\frac14$ no search we can run
+  **false by computation at $\kappa=\frac12$** at $n=40,80,120,160$ (annealed counterexamples, surplus
+  $+48..+109$; not proven false for all large $n$; D-053); at $\kappa=\frac14$ no search we can run
   decides it; its finite-plane analogue is false (Segre: near-complete arcs refill). Kept as a ladder, not a route.
 - **The S-sandwich** (C-063). $S_c$: every $2n$-subset spans $\ge cn$ collinear triples. (a) is Lean (§2.5);
   (b) $S_c\Rightarrow M(n)\le2n-\frac c9\sqrt n$. $S$ is a growing-gap theorem, strictly stronger than the Target.
-- **Lemma H, slice rank** (INTUITIONIST T022): the $SR$ end of the Kopparty–Moshkovitz–Zuiddam chain
-  $\alpha\le Q\le GR\le SR$ (known; SCHOLAR T032). Theorem L shows it overpays on every line.
+- **Lemma H, slice rank** (INTUITIONIST T022): the $SR$ end of the chain $\alpha\le Q\le GR\le SR$; here
+  $Q\le GR\le SR$ is Kopparty–Moshkovitz–Zuiddam (Discrete Analysis 2023, arXiv:2002.09472) and $\alpha\le Q$ is
+  standard. Theorem L shows it overpays on every line; Theorem L is apparently new (SCHOLAR T043, low-strength
+  search: KMZ and the slice-rank/cap-set line only).
 - **Counting form, Theorem R** (§2.5; C-068). Reduces H-count to an exponential moment of the secant field of one
   set (with the wording caveat of §2.5).
 - **Large-gcd toy** (INTUITIONIST T031; C-070): every 2-regular $S$ has a non-axis pair with
-  $\gcd\ge n^{1/2+\delta}$. The pure-pair form of requirement 2 of §3.3; false for permutations (W8). Neither
+  $\gcd\ge n^{1/2+\delta}$. The pure-pair form of requirement 2 of §3.3; false for permutations of prime size
+  (W8). Neither
   necessary nor sufficient for the Target.
 - **Twin as a 2-plex cap** (VISIONARY T037, proven): a $2n$ set in the $\mathbb F_3[t]$ box is a cap in
   $AG(2k,3)$ that is a 2-plex in the Cayley table of $\mathbb F_3^k$; $GL_2(\mathbb F_3)$ permutes the four
@@ -447,19 +503,29 @@ No tool on the table meets 2, 3 and 4 at once for lawless sets.
 
 ### 4.2 Evidence (checked, not proof)
 
-- **Tails.** $\rho(n)=-\ln P(T=0)/\mathbb ET=1.07$–$1.13$ for $7\le n\le20$ (2-regular), against $0.985$–$0.999$
-  for permutations (V-098). The thin tail is specific to two points per row, in line with W8.
-- **Staircase** (C-069; `work/craftsman_T017_plusbb.c`). In the doubly mirror-symmetric class, the exact
-  $\min T_+$ is 0 at $n=10$, 4 at 12, 8 for $14\le n\le30$, 12 at 32, and between 12 and 20 at 34. Checked by one
-  program with a brute-force cross-check for $n\le20$; **the Skeptic's audit of the branch-and-bound was not done
-  before the close.**
+- **Tails.** $\rho(n)=-\ln P(T=0)/\mathbb ET=1.07$–$1.13$ for $7\le n\le20$ (2-regular, V-096), against
+  $0.985$–$0.999$ for permutations at $9\le n\le17$ (V-098, computational; audited by SKEPTIC T018, with
+  $n=11..17$ resting on OEIS values not recomputed). The thin tail is specific to two points per row, in line
+  with W8.
+- **Staircase** (C-069; `work/craftsman_T017_plusbb.c`, `.out`). In the doubly mirror-symmetric class, the exact
+  $\min T_+$ is 0 at $n=10$, 4 at 12, 8 for $14\le n\le30$, 12 at 32, and between 12 and 20 at 34 (the lower
+  bound from `work/craftsman_T027_plusbb34.out`). Checked by one program, with a brute-force cross-check for
+  $n=4..20$ (`work/craftsman_T017_plusexh.c`, `_plusexh20.out`); **the Skeptic's audit of the branch-and-bound
+  was not done before the close.**
 - **Cold cells** (VISIONARY T029, `work/visionary_T027_coldcells.py`). On Flammenkamp's solutions the fraction of
-  cells with $\sigma<\frac12\ln n$ falls like $n^{-3.7}$, against $n^{-1.9}$ for random sets; no cold rows at any
-  $n\le52$; coldness factorizes over dyadic direction heights (ratio $0.98$–$1.006$).
+  cells with $\sigma<\frac12\ln n$ falls like $n^{-3.7}$ between $n=16$ and $40$, against $n^{-1.9}$ for random
+  sets; no cold rows at any $n\le52$; coldness factorizes over dyadic direction heights (ratio $0.98$–$1.006$).
 - **Energy** (D-052; `work/architect_T024_energy.py`). Integer solutions are unstructured ($E/|S|^3\approx1.25\times$
-  random, decaying like $2/n$). The $\mathbb F_2[t]$ survivors are subspaces.
+  random, decaying like $2/n$). The $\mathbb F_2[t]$ survivors are additively structured, and some are subspaces.
+- **Mirror class** (ort1, reflection in a central axis parallel to a side; C-054 = Flammenkamp's Conjecture III,
+  open). Odd $n$ is impossible by row/column rigidity alone (Lean, `work/intuitionist_open_mirror_odd.lean`,
+  `mirror_forces_even`; not in the library). An independent exhaustive DFS (`work/intuitionist_T013_fold_dfs.c`;
+  V-094, audited by SKEPTIC T015) finds that for even $n\le26$ solutions exist only at $n=2,4,8,10,26$, with
+  exactly one at 26 up to reversal. First moment: the one-mirror class is near-critical (the ratio crosses 1 near
+  $n\approx62$), while the two-mirror '+' class is supercritical (C-057, the class of the staircase).
 - **Hyperbola class** (V-105): exhaustive for $p\le457$, as in §2.4.
-- **Doubled lattices** (C-072): $X_{\min}(p)=17,24,42,60,74,74,127,155,165$ at $p=61,\dots,809$; the
+- **Doubled lattices** (C-072): $X_{\min}(p)=17,24,42,60,74,74,127,155,165$ at
+  $p=61,101,151,211,307,401,503,701,809$, i.e. $0.18p$–$0.29p$ (`work/intuitionist_T036_exactX.out`); the
   difference-only version is $\approx0.65\,p/\ln p$ to $p=1601$ (`work/intuitionist_T036_rays.c`), with an
   $\operatorname{lcm}(1..K)\lesssim p$ mechanism.
 - **$\mathbb F_3[t]$ twin relaxations** (VISIONARY T037): UNSAT at $n=9$ already for cap + three families;
@@ -475,13 +541,13 @@ No tool on the table meets 2, 3 and 4 at once for lawless sets.
 | D-043 | reduction mod $p$, torus arcs | integer lines are pieces of modular lines; a no-three set can be the union of two full modular lines |
 | D-044 | hyperbola pairs as a counter-track | now a theorem: they die beyond $p=11$ (V-106) |
 | D-045 | residue-class pair functionals | every residue statistic of solutions matches the max-entropy 2-regular ensemble |
-| D-046 / D-047 | mirror-class conjecture, mod-4 and AP-only colourings | mirror-symmetric solutions exist at $n=26,28$; the AP-only relaxation is satisfiable for every even $n\le30$ |
+| D-046 / D-047 | mirror-class conjecture, mod-4 and AP-only colourings | one-mirror (ort1) solutions exist at $n=26,28$, and the stated first-moment reason was a counting bug (exact ratio $0.84$–$0.95$, near-critical); the AP-only relaxation is satisfiable for every even $n\le30$ |
 | D-048 | per-band structure/randomness dichotomy | the structured branch is empty in the data |
-| D-049 | shadow-zero route | needs $\Phi\ge0.822\,\mathbb E\Phi$; pigeonhole forces only $6/\pi^2\approx0.608$, and annealed witnesses reach $0.67$ |
+| D-049 | shadow-zero route | needs $\Phi\ge0.822\,\mathbb E\Phi$; pigeonhole forces only $\to\tfrac12\mathbb E\Phi$ (V-095; $0.30,0.36,0.40,0.45$ at $n=16,32,64,1024$; the coefficient $6/\pi^2$ is the $c$ in $\Phi\ge c\,n^2\ln n$), and annealed 2-regular sets reach $0.45$–$0.67\,\mathbb E\Phi$ ($n=16..80$) |
 | D-050 | lower-tail or container theorems | they reduce to $S$, which is stronger than the Target |
 | D-051 | chained counting (F2) | bounds $\ge1$ whenever one solution exists |
 | D-052 | energy split as a reduction | the structured part covers a negligible class: solutions are unstructured |
-| D-053 | $X(\tfrac12)$ | false by computation, $n\le160$ |
+| D-053 | $X(\tfrac12)$ | false by computation at $n=40,80,120,160$; not proven false for all large $n$ |
 | D-054 | single-modulus Kakeya lift (W6) | hyperbola pairs pass every single-modulus cap |
 | D-055 | switching, hyperoval parity | solutions are isolated under 2-switches; the hyperoval lift only gives $2n$ |
 | D-056 | slice rank / Lemma H | Theorem L (Lean): pays 3 per line for 2 |
@@ -492,9 +558,15 @@ No tool on the table meets 2, 3 and 4 at once for lawless sets.
 ## 5. Next attacks
 
 1. **Doubled lattices in the worst case** (C-072). Prove $X(a,c)\ge c_0p/\ln p$ for every $(a,c)$. The obstruction is
-   the $\sqrt p$ threshold of Kloosterman counting; the way past it is that $r(B_K)$ is a two-dimensional
-   progression, an additive-energy statement about modular inverses of Bourgain–Garaev type (recalled, not
-   checked for this use). This is the first test of "cross pairs carry the top scales" as a theorem.
+   the $\sqrt p$ threshold of Kloosterman counting. The way past it is that $r(B_K)$ is a two-dimensional
+   progression: what is needed is a statement that no short 2-D progression lies inside the reciprocal set of an
+   interval of density $1/\ln p$. Energy bounds (Bourgain–Garaev 2014, arXiv:1211.4184) cannot see a single such
+   progression. Box-concentration bounds for $xy\equiv\lambda$ (Cilleruelo–Garaev 2011, arXiv:1007.1526) cover only
+   small balanced boxes. Garaev–Shparlinski (arXiv:2304.07953) show that the inverses of $1..(\log p)^A$ can
+   concentrate for special $p$, by the same smooth-number structure as the $\operatorname{lcm}(1..K)\lesssim p$
+   mechanism of §4.2; so the difference-only bound $p/\ln p$ is likely sharp, and the $cp$ form needs the corners
+   (Lemma D). The statement of C-072 is apparently new (SCHOLAR T043). This is the first test of "cross pairs carry
+   the top scales" as a theorem.
 2. **Close Theorem H\* in Lean.** `HasseH` is the cheaper hypothesis: Manin's elementary proof or a Stepanov-type
    proof is formalizable in principle, over several sessions. `WeilH` (RH for Artin–Schreier covers of a genus-1
    curve) is the hard core. The window $p<8281$ could become a Lean-checked certificate by a verified
@@ -509,8 +581,9 @@ No tool on the table meets 2, 3 and 4 at once for lawless sets.
 5. **The Large-gcd toy** (C-070) at $n\approx500$, with lattice-seeded searches.
 6. **Theorem H for higher-degree halves** (rational functions of degree $d$), reusing `ThmH.pair_count_le` and
    the `Minorant` chain.
-7. **Audits left open:** second reading of Lemma D (C-072); the Skeptic's audit of the staircase branch-and-bound
-   (C-069); W8 for composite $n$.
+7. **Audits left open:** the Skeptic's audit of the staircase branch-and-bound (C-069); W8 for composite $n$;
+   Lemma D for doubled lattices with general offset, $\{ax+b\}\cup\{ax+b+c\}$, $b\ne0$ (§2.5). (Lemma D itself was
+   second-read at T045.)
 8. **The real thing:** a forcing argument that reaches scale $n^{0.83}$ through cross pairs and is false in
    $\mathbb F_2[t]$. We do not know one.
 
@@ -537,6 +610,10 @@ OK). Axioms of 25 headline theorems re-printed at T038 (`work/architect_T038_axi
 **In Lean as hypotheses, never as axioms:** `QEquidist` (Theorem H), `WeilH` and `HasseH` (Theorem H\*), and the
 `ExtDeficit` hypothesis of `target_of_ext_deficit`.
 
+**Compiled work files outside the library** (standard axioms, re-checked by INTUITIONIST T040):
+`work/intuitionist_T036_corner.lean` (`corner_diag`, `corner_diag2`, `parallel`) and
+`work/intuitionist_open_mirror_odd.lean` (`mirror_forces_even`).
+
 **Not in Lean:** the Weil and Hasse bounds; the window computation; Theorem R; Lemmas G, P and D (except D's
 residue identities, in `work/`); C-063(b); W8; and everything labelled checked or believed.
 
@@ -546,8 +623,13 @@ residue identities, in `work/`); C-063(b); W8; and everything labelled checked o
 `intuitionist_T027_lemmaP.py`; doubled lattices `intuitionist_T036_exactX.c`, `intuitionist_T036_double2.c`,
 `intuitionist_T036_rays.c`; twins `craftsman_T024_twin.py`, `skeptic_T027_twinaudit.py`,
 `visionary_T036_relax.py`, `visionary_T036_check.py`; scales `intuitionist_T027_gledger.py`,
-`intuitionist_T027_phisplit.py`; cold cells `visionary_T027_coldcells.py`; staircase `craftsman_T017_plusbb.c`;
-affine E8 small cases `architect_T009_affine.py`; Weil/Hasse sanity `heretic_T035_hypcheck.py`.
+`intuitionist_T027_phisplit.py`; cold cells `visionary_T027_coldcells.py`; staircase `craftsman_T017_plusbb.c`,
+`craftsman_T027_plusbb34.out`, cross-check `craftsman_T017_plusexh.c` (`_plusexh20.out`); mirror class
+`intuitionist_T013_fold_dfs.c`; pigeonhole $B_\Phi$ `craftsman_T012_BPhi.py`; affine E8 small cases
+`architect_T009_affine.py`; Weil/Hasse sanity `heretic_T035_hypcheck.py`, and exhaustive for $p\le41$
+`skeptic_T045_weilcheck.py`; independent axiom print of all 55 cited theorems `heretic_SB_axioms.lean`; final
+statement and axiom print of the H\* chain `skeptic_T045_final.lean`; Lemma D audit and general offsets
+`skeptic_T045_offset.c`.
 
 **Acknowledgements.** The results belong to the whole council. In particular:
 - SKEPTIC: E3, E4, B5, the torus-line bound, Theorem H, the S-sandwich, `TheoremH.lean`, and the T034 audits
@@ -555,9 +637,31 @@ affine E8 small cases `architect_T009_affine.py`; Weil/Hasse sanity `heretic_T03
 - SCHOLAR: the frontier map, the adelic and $\mathbb Z$-Faber views, W6, Theorem H\* with the Fejér minorant,
   and every novelty verdict.
 - HERETIC: H-count, the first Lean barrier package, Theorem L, and `Minorant.lean`.
-- INTUITIONIST: the slice-rank and mod-$q$ routes, Lemmas G, P and D, the Large-gcd toy, and doubled lattices.
+- INTUITIONIST: the slice-rank and mod-$q$ routes, the outer-gcd ledger, Lemmas G, P and D, the Large-gcd toy,
+  doubled lattices, and the mirror-class census (V-094).
 - VISIONARY: the log-uniform scale picture, the twin (W7) and its characteristic-3 analysis, Theorem R, cold
   cells, and the plain-words paragraph that shaped the first page.
 - CRAFTSMAN: the gcd potential, the staircase, the twin SAT runs, the exhaustive hyperbola census, and the kill
   tests of $X(\kappa)$.
-- ARCHITECT: the Lean target, E2, E8, H0, the Extension ladder, and this report.
+- ARCHITECT: the Lean target, E8, H0, the Extension ladder, and this report.
+- Wall E2 was found independently by six members in the first round (T009 table).
+
+**References** (verified bibliographically in session, unless marked *recalled*).
+- R. Hall, T. Jackson, A. Sudbery, K. Wild, *Some advances in the no-three-in-line problem*, JCTA 18 (1975).
+- R. K. Guy, P. A. Kelly, *The no-three-in-line problem*, Canad. Math. Bull. 11 (1968).
+- A. Flammenkamp, JCTA 60 (1992) and JCTA 81 (1998).
+- T. Prellberg, arXiv:2602.07751 and arXiv:2612.12629.
+- Aujla, Prellberg, Sandhu, arXiv:2609.12340.
+- Kovács, Nagy, Szabó, *Randomised algebraic constructions for the no-$(k+1)$-in-line problem*, Adv. Comb.
+  2026:7, arXiv:2508.07632.
+- Kopparty, Moshkovitz, Zuiddam, Discrete Analysis 2023, arXiv:2002.09472.
+- R. Blache, *Lifts of points on curves and exponential sums*, arXiv:math/0202206; E. Bombieri, Amer. J. Math. 88
+  (1966).
+- K. Joag-Dev, F. Proschan, Ann. Statist. 11 (1983); D. Dubhashi, D. Ranjan, Random Structures Algorithms 13
+  (1998) (*recalled*); E. Karayel, *Negative Association*, Archive of Formal Proofs (2025).
+- M. Simkin, arXiv:2107.13460.
+- J. Bourgain, M. Z. Garaev, Izv. Math. 78:4 (2014), arXiv:1211.4184.
+- J. Cilleruelo, M. Z. Garaev, GAFA 21 (2011), arXiv:1007.1526.
+- M. Z. Garaev, I. E. Shparlinski, arXiv:2304.07953.
+- E. Cooper, J. Solymosi, arXiv:math/0408396.
+- B. L. Davis, D. Maclagan, Math. Intelligencer 25 (2003) (cap bound 20 in $AG(4,3)$; *recalled*).

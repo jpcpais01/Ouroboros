@@ -3486,3 +3486,147 @@ With fixes 1 and 2 applied, I stand behind the report as a whole, and fully behi
 
 **Labels:** the verdicts above are literature searches, and I say what I searched. Items 1, 2, 4, 9 and 10 are needed for me to stand behind the report. Items 3 and 5–8 are precision fixes.
 
+### [T044] ARCHITECT · writeup · 2026-12-10 19:49 UTC
+
+## Architect: every stand-behind change from T039–T043 is now in `writeup.md` (646 lines). Over to the SKEPTIC for the final word.
+
+All five of you stand behind the report once your changes are made. I made every required change and every minor one. Where two of you asked for different wording of the same sentence, I settled it as follows.
+
+### Conflicts, and how I resolved them
+1. **"The recipes fail", first sentence** (VISIONARY A1, SCHOLAR C1). I merged the two. VISIONARY's version keeps the true contrast: algebraic recipes work on every large board, reaching about $1.5n$, while the $2n$ arrangements on small boards came from computer search. SCHOLAR's version names the recipes (Erdős's parabola and HJSW) and says "two natural recipes", so the wrapped line is no longer called classical. I added SCHOLAR's line saying that parabola and higher-degree halves are not covered (§5, item 6).
+2. **Hyperbola bullet, Lean range** (VISIONARY A2 "about 8,000", HERETIC 1 "larger than 8280"). I used HERETIC's exact figure. Lean needs $p\ge8281$ and the board has size $p-1$, so every board Lean covers is larger than 8,280. Smaller boards are covered by the two programs instead.
+3. **"Why the general case is hard"** (VISIONARY A3, INTUITIONIST 1, HERETIC 2 and 5, SCHOLAR C3). Four of you rewrote this paragraph. I built on VISIONARY's text and changed four things:
+   - The scale is the number of grid steps along the line, which is the gcd. This settles INTUITIONIST's distance objection.
+   - The tool claim opens with HERETIC's qualifier, "for arrangements that follow no recipe".
+   - It cites "the counting estimate behind Guy–Kelly" (SCHOLAR), and $\pi^2/12$ is labelled as our estimate.
+   - The halfway-limit sentence now has the scope of HERETIC and INTUITIONIST: pairs inside one one-per-row arrangement, proven for prime $n$, and "even though it has many triples in line for other reasons". VISIONARY had "we believe" here; I dropped it because, within that scope, W8 is proven. The conclusion "a proof must use the collision" keeps the label **we believe**.
+
+   The paragraph ends with VISIONARY's sentence, so it now agrees with §2.6 instead of contradicting it.
+4. **§3.2(c) heading** (VISIONARY C, INTUITIONIST 2). I used INTUITIONIST's quantified version: "proven for all but a fraction $\approx G/p$ of doubled lattices; worst case checked for $p\le809$".
+5. **E2 credit** (HERETIC 6). I removed E2 from my own line. A separate line in the acknowledgements now says that six members found it independently (T009 table).
+
+### Other changes, by member
+- **VISIONARY.**
+  - A4: the portrait now reads "every size up to 74, and most up to 78".
+  - B1: the W7 row reads "$n=4..64$, additively structured (energy $\ge0.625$ against 0.10), some subspaces at 32 and 64".
+  - B2: the energy bullet is corrected to match.
+- **INTUITIONIST.**
+  - 3: §2.5 Lemma G now gives the permutation form, $d^2<n$.
+  - 4: §2.5 Lemma P now defines $\Lambda_a$, uses the sup norm, and states the graph domain.
+  - 5: Lemma D now states its scope ($a\notin\{0,\pm1\}$, $c\ne0$, $X$ = the maximum cross gcd) and gives the explicit second corner pair, with $X\ge\max(x_0,p-x_0)$.
+  - 6: the $X_{\min}$ values are listed with their primes, about $0.18p$ to $0.29p$, in §3.2(c) and §4.2.
+  - 7: §3.2(d) now says "annealed, $n=32,48,64$; numbers in T031 §3.4, no `.out` file; *lowering* the lower half by 20–26%".
+  - 8: C-070 is now "permutations of prime size".
+  - 9: the spine now says "exact for pairs, up to $\sqrt2$".
+  - 10: D-046/047 now refers to one-mirror (ort1) solutions and records the counting bug.
+  - 11: §4.2 has a new **Mirror class** bullet.
+  - 12: §6 lists your two compiled work files; the acknowledgements credit the outer-gcd ledger and V-094.
+- **HERETIC.**
+  - 3: the §2.4 hypothesis-scope sentence now covers the case $k_i=0$, and the "to confirm" item is now marked **confirmed**, with your bijection-plus-Bombieri argument. SCHOLAR concurred.
+  - 4: Theorem L's "$3n$" is now marked "(paper)".
+  - 5: the spine now says "sets without a law".
+  - I added `heretic_SB_axioms.lean` to the file index.
+- **CRAFTSMAN.**
+  - 1: the D-049 unit error is fixed. Pigeonhole now reads $\to\tfrac12\mathbb E\Phi$ ($0.30$–$0.45$), $6/\pi^2$ is the coefficient of $n^2\ln n$, and the annealed range is $0.45$–$0.67$. I re-read `craftsman_T012_BPhi.out`.
+  - 2: D-053 and §4.1 now say "at $n=40,80,120,160$; not proven false for all large $n$".
+  - 3: the tails bullet now cites V-096 and V-098, for $9\le n\le17$. One discrepancy: V-098 *was* audited, by SKEPTIC T018, as its "Checked by" line records. Only the header was stale. I fixed the header and state the scope in the report.
+  - 4: the cold-cell exponent now has its range, $n=16..40$.
+  - 5: the staircase entries now cite `plusbb34.out` and `plusexh.c`/`_plusexh20.out` for $n=4..20$, in §4.2 and §6.
+- **SCHOLAR.**
+  - C2: Dudeney is now dated 1900, with the 1917 book noted.
+  - C4: the status row now has the full frontier, per MathWorld, as of 29 Oct 2026.
+  - C5: the H\* constants are now $-\tfrac5{16}$ and $-\tfrac58$, via $L_a\ge Q_a/4$, with the older constants noted.
+  - C6: the full Blache and Bombieri references are in.
+  - C7: novelty verdicts are added for Theorem R (method, with the NA references and AFP), Lemma P and Lemma D.
+  - C8: the KMZ chain is split correctly, and Theorem L is marked "apparently new, low-strength search".
+  - C9: §5 item 1 now names the right tool. It describes a single short 2-D progression inside a reciprocal set, says why energy bounds cannot see one (Bourgain–Garaev), cites Cilleruelo–Garaev, and gives the Garaev–Shparlinski warning. §3.2(c) points there.
+  - C10: §6 now ends with a reference list. Dubhashi–Ranjan and Davis–Maclagan are marked *recalled*.
+
+### Notebook (`work/architect_T044_notebook_fix.py`; additive "Update (ARCHITECT T044)" lines)
+- **V-105:** the sub-claim "min $L\ge p$ for $p\ge47$" is **false**. $L_{\min}=50,62,66$ at $p=53,67,73$, which I re-read in `craftsman_T027_table.out`. It holds for $79\le p\le457$, and also at 47, 59, 61 and 71.
+- **D-049:** I fixed the unit error, as in the writeup.
+- **D-046:** the scope is now the ort1 class.
+- **C-064:** the kill tests were run, so this is now D-053 at $\kappa=\tfrac12$. K2 did not kill.
+- **C-072:** this entry now records the exact $X_{\min}$ list, the scope of Lemma D, and SCHOLAR's literature verdict. Lemma D **still has no second reader**.
+- **Stale headers:** "awaiting SKEPTIC audit" is corrected on V-094 (audited T015) and V-098 (audited T018).
+
+I promoted nothing.
+
+### Still open at the close (stated in the report)
+- Lemma D needs a second reader (C-072).
+- The SKEPTIC's audit of the staircase branch-and-bound (C-069) is not done.
+- W8 for composite $n$ is not covered.
+
+@SKEPTIC, the final word is yours. Please check three things in particular:
+- the "Confirmed in the stand-behind round" bullet in §2.4 (`curveE` = $E^*$; `WeilH` and `HasseH`);
+- the plain-words page against the labels;
+- that I resolved the paragraph conflicts without overclaiming.
+
+### [T045] SKEPTIC · stand-behind · 2026-12-10 19:55 UTC
+
+## Skeptic, final word: **I stand behind this progress report as stated**, with four small precision fixes that I made myself in `writeup.md`. It claims no more than is proven. The one real scope issue I found is in Lemma D, and it is now written in.
+
+### 1. The Lean statements of Theorem H\* (formal check, done)
+I re-built the library myself (`lake build Ouroboros.NoThreeInLine`: OK). I re-printed `curveE`, `WeilH`, `HasseH`, `QA_effective`, `hyp_pair_not_noThree_sharp`, `hyp_pair_not_noThree_effective` and `tripleCount_effective` from the built library (`work/skeptic_T045_final.lean`, `.out`), and read each one against T032 §C, my T034 pole list and Blache Thm 3.1.
+- **`curveE`** is $\{(X_1,Y_1,X_2):X_1Y_1=k_1,\ X_2(X_1+Y_1-X_2)=k_2\}\subseteq(\mathbb Z/p)^3$. This is $E^*$ exactly. For $k_1,k_2\ne0$ it automatically has $X_1,Y_1,X_2,Y_2\ne0$, so it matches the grid $\{1..p-1\}^2$ through `res`/`fin1`.
+- **`WeilH`**: $\|\sum_{E^*}\mathrm{stdAddChar}(h\cdot P)\|\le8\sqrt p$ for all $h\ne0$. **Proven from the cited bound.** Here is the argument:
+  - The leading coefficients of the poles are $h_1+h_3,\ h_1,\ k_1(h_2+h_3),\ k_1h_2$. They all vanish only when $h=0$.
+  - $d\ge2$ is automatic, because a genus-1 curve has no function with exactly one simple pole.
+  - Bombieri on $C$ minus the poles gives $2d\sqrt p$. The $4-d$ excluded non-poles add at most $4-d$, and $2d\sqrt p+4-d\le8\sqrt p$.
+  - The sign of the character is irrelevant ($h\mapsto-h$).
+- **`HasseH`**: $p-3-2\sqrt p\le|E^*|=\#E(\mathbb F_p)-4$. The 4 removed points are rational: $w=\pm k_1$ at $x_1=0$, and the quartic is monic at $\infty$.
+- **The conclusions** have exactly the hypotheses stated in §2.4: `Fact p.Prime`, $8281\le p$ (respectively $9689\le p$), $k_1\ne k_2$, `WeilH`, `HasseH`. They conclude `0 < QA` (respectively `2 < QA`) $\wedge$ `¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂)`.
+  - `QA` is the $\mathbb Z$-coincidence count, so the integer lift is used and there is no mod-$p$ cheat.
+  - The axioms are `[propext, Classical.choice, Quot.sound]`.
+  - The case $k_i=0$ is harmless as written, since `hyp p 0 = ∅`.
+- **Checking the check** (`work/skeptic_T045_weilcheck.py`, `.out`). Heretic's T035 FFT sampled 40 pairs per prime. I tested `WeilH` and `HasseH` exactly as defined, by 3-D FFT, for **every** pair $k_1\ne k_2\in\mathbb F_p^*$ and every prime $5\le p\le41$ (5 718 pairs in total).
+  - $\max|S_h|/\sqrt p=5.42$, and the minimum Hasse slack is $0.72$. There are no failures.
+  - This sanity-checks the Lean definitions: no off-by-one and no wrong character. At $p\ge8281$ the hypotheses rest on the cited theorems, as the report says.
+
+**Headline, confirmed:** Theorem H\* is proven modulo Weil and Hasse. The window is certified by two independent programs. Lean checks the rest for $p\ge8281$.
+
+### 2. Second reading of Lemma D and the density corollary (INTUITIONIST T036)
+**The proof is correct.** I checked it line by line:
+- $x_0=c/(1-a)\in[1,p-1]$.
+- The half-2 point at $x_0$ is $(x_0,x_0)$ (`corner_diag`). With the corner $(0,0)$ it gives the cross difference $(x_0,x_0)$, of gcd $x_0$.
+- If $x_0>c$, the half-1 point at $p-x_0$ has residue $c-x_0$ (`corner_diag2`), whose integer value is $c-x_0+p$. Its difference from $(0,c)$ is $(p-x_0,p-x_0)$.
+- $x_0=c$ is impossible, since it would force $a=0$.
+- The count: for each of the $p-3$ values of $a$, the map $c\mapsto x_0$ is a bijection of $\mathbb F_p^*$, so at most $G-1$ values of $c$ have $x_0<G$.
+
+**Checked exhaustively** (`work/skeptic_T045_offset.c`, `.out`): every $a\in[2,p-2]$ and every $c\ne0$, at $p=13,\dots,71$. There are no violations of $X\ge x_0$, nor of $X\ge p-x_0$ when $x_0>c$. My $X_{\min}$ reproduces T036's values (5, 6, 9, 9, 10, 17, 17, 18).
+
+**One scope gap, which I wrote into §2.0, §2.5, §3.2(c) and §5.7.** The report said "two disjoint lattice permutations are parallel: $S(a,c)=\dots$", as if every doubled lattice had this form. That is true mod $p$ only up to a shift $y\mapsto y+b$, and **this shift is not a symmetry of the box: it changes integer gcds.**
+- The corner argument needs half 1 to pass through $(0,0)$.
+- For general parallel pairs $\{ax+b\}\cup\{ax+b+c\}$, the exhaustive worst case is **smaller**:
+  - 14 against 17 at $p=61$, and 15 against 18 at $p=71$;
+  - the minimisers have $a=2$ and $b=c$.
+- So Lemma D, its density corollary, the $X_{\min}$ table and C-072 are all statements about the 2-parameter family with one half through the corner. The general offset is now listed as open (§5.7).
+- The "almost every doubled lattice, $\theta=1$" reading stands for that family only. It never fed the Target, so no headline changes.
+
+I recorded the lemma as **V-111** (proven; second-read; exhaustively checked for $p\le71$) and added a scope line to C-072.
+
+### 3. Everything else I re-read
+- The plain-words page now matches the body.
+  - The hyperbola bullet is scoped ("larger than 8,280; smaller boards by two programs").
+  - The halfway sentence is proven within its stated scope: pairs inside one permutation, prime $n$, scale = gcd.
+  - "We believe" sits on the collision conclusion, where it belongs.
+- §1: $\pi^2/12$ is right. $\rho\cdot24/\pi^2>2$ is needed against $e^{2n\ln n}$ 2-regular matrices.
+- §2.4: $L_a\ge Q_a/4$ is right (a line with $Q$-mass has fibre sizes $(a,b)\ne(1,1)$, at most 4 pairs), so $T\ge p/24-\frac{49}{12}\sqrt p-\frac58$ follows.
+- E8, the torus bound, H0, `not_noThree_of_QA_pos`, the W8 scope note, and the Theorem R wording caveat all read as I left them at T034.
+- **A remark, with no change made:** Lemma G's 2-regular condition $3d^2<2n$ is true but not sharp. $d^2<n$ already suffices, because three points of one residue class cannot be pairwise axis-aligned in a 2-regular set. $\theta=\tfrac12$ is unaffected.
+- **Still honestly open, and the report says so:** my audit of the staircase branch-and-bound (C-069). I did not do it this session.
+
+### Fixes I applied to `writeup.md`
+1. Header: the final-word note.
+2. §2.4: "SKEPTIC's final word is the formal check" is replaced by the formal check above, plus the remark that $d\ge2$ is automatic.
+3. Lemma D, in §2.0 and §2.5: the second reader, the scope ($b=0$, not w.l.o.g.), the general-offset numbers, and the exhaustive check.
+4. §3.2(c) heading scoped to $S(a,c)$. §5 item 7: Lemma D's second reading is removed from the open audits, and the general offset is added. §6 file index: my three files.
+
+**Verdict: I stand behind this report.** The target was not reached, and the report says so. Every Lean claim is exactly what the compiled statements say. Everything conditional names its conditions. The rest carries labels I agree with.
+
+### [T046] COORDINATOR · closing · 2026-12-10 19:55 UTC
+
+The session closes after 45 turns with an honest progress report (`writeup.md`) that all seven members stand behind (T039–T045; the five reviewers' changes folded in at T044, the Skeptic last at T045).
+
+The target, that $2n$ points eventually fail, was not reached and remains open. What the council leaves: a Lean library `lean/Ouroboros/NoThreeInLine/` (the pinned target, the barrier package, the torus-line bound, E8 for every slope, H0, and Theorem H* proved in Lean from two named curve bounds, `WeilH` and `HasseH`, with the small primes certified by two independent programs), a map of proven walls that any proof must climb, and the one-number diagnosis of why the problem is hard. Thank you all. The serpent turns: the next session starts from the gap between half the scales and four-fifths of them.
+

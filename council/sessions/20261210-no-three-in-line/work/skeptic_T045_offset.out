@@ -1,0 +1,8 @@
+p=13  Xmin(b=0)=5  Xmin(all b)=4 at a=2 b=3 c=3  LemmaD violations(b=0)=0
+p=17  Xmin(b=0)=6  Xmin(all b)=5 at a=2 b=3 c=3  LemmaD violations(b=0)=0
+p=23  Xmin(b=0)=9  Xmin(all b)=7 at a=2 b=3 c=3  LemmaD violations(b=0)=0
+p=31  Xmin(b=0)=9  Xmin(all b)=9 at a=3 b=0 c=27  LemmaD violations(b=0)=0
+p=41  Xmin(b=0)=10  Xmin(all b)=10 at a=13 b=0 c=27  LemmaD violations(b=0)=0
+p=53  Xmin(b=0)=17  Xmin(all b)=13 at a=2 b=12 c=12  LemmaD violations(b=0)=0
+p=61  Xmin(b=0)=17  Xmin(all b)=14 at a=2 b=9 c=9  LemmaD violations(b=0)=0
+p=71  Xmin(b=0)=18  Xmin(all b)=15 at a=2 b=15 c=15  LemmaD violations(b=0)=0

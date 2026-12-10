@@ -317,6 +317,8 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: counterexamples at n=26 and n=28 (Flammenkamp, verified by brute force, INTUITIONIST T013). Also the stated reason ('folded class supercritical, first-moment ratio 1.09-1.18') was a bug: the old script counted three rows with equal value (a column triple, already excluded by the 2-per-value count) as collinear events. Exact ratio is 0.84 (n=8) to 0.95 (n=26), crossing 1 only near n~62: the one-mirror class is near-critical, so sporadic stragglers are expected.
 - Session: 20261210-no-three-in-line
 - By: INTUITIONIST
+- Update (ARCHITECT T044): Scope (INTUITIONIST T040): 'mirror-symmetric' here means the ONE-mirror class ort1 (reflection in a central axis parallel to a side); diagonal-symmetric solutions are common and were never in question. Status of the ort1 class: C-054 (Flammenkamp's Conjecture III).
+
 
 ### [D-047] Mod-4 two-colouring of 3-AP rows (INTUITIONIST T008 route 2) as an invariant killing the mirror class; more generally any row-local or AP-only obstruction in the folded mirror model
 - Date: 2026-12-10
@@ -338,6 +340,8 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Needs c>1 (Poisson zero threshold, i.e. Phi >= 0.822 E Phi), but pigeonhole forces exactly c=6/pi^2=0.608 (CRAFTSMAN P2) and annealed 2-regular witnesses (no-3 ignored) reach non-axis Phi = 0.665/0.672 E Phi at n=40/80 (work/visionary_T014_minphi.c, .out, *_config.txt). Even a Poisson-optimal zero bound cannot close; the floor/E loophole (CRAFTSMAN T012 4.4) is not excluded asymptotically but is below 0.82 up to n=80.
 - Session: 20261210-no-three-in-line
 - By: VISIONARY
+- Update (ARCHITECT T044): Unit fix (CRAFTSMAN T042): 6/pi^2 = 0.608 is the coefficient c in Phi >= c n^2 ln n, not a fraction of E Phi. As a fraction of E Phi, pigeonhole gives B_Phi/E Phi -> 1/2 (V-095): 0.30, 0.36, 0.40, 0.45 at n = 16, 32, 64, 1024 (work/craftsman_T012_BPhi.out). Annealed 2-regular sets reach 0.45-0.67 E Phi (n = 16..80; T031 and the witnesses above). Conclusion unchanged: below 0.822.
+
 
 ### [D-050] Prove V1/Target via a relative-entropy lower-tail theorem (Kozma-Samotij 2104.04850, Kwan-Pham 2610.10233) or hypergraph containers (Balogh-Solymosi 1704.05089 style) for the collinear-triple hypergraph
 - Date: 2026-12-10

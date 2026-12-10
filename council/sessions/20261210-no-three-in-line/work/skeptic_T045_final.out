@@ -1,0 +1,40 @@
+Minorant.curveE : (p : ℕ) → [NeZero p] → ZMod p → ZMod p → Finset (Minorant.G p)
+def Ouroboros.NoThree.Minorant.curveE : (p : ℕ) → [NeZero p] → ZMod p → ZMod p → Finset (Minorant.G p) :=
+fun p [NeZero p] k₁ k₂ => {P | P.1 * P.2.1 = k₁ ∧ P.2.2 * (P.1 + P.2.1 - P.2.2) = k₂}
+def Ouroboros.NoThree.Minorant.WeilH : (p : ℕ) → [NeZero p] → ZMod p → ZMod p → Prop :=
+fun p [NeZero p] k₁ k₂ =>
+  ∀ (h : ZMod p × ZMod p × ZMod p),
+    h ≠ 0 → ‖∑ P ∈ Minorant.curveE p k₁ k₂, ZMod.stdAddChar (h.1 * P.1 + h.2.1 * P.2.1 + h.2.2 * P.2.2)‖ ≤ 8 * √↑p
+def Ouroboros.NoThree.Minorant.HasseH : (p : ℕ) → [NeZero p] → ZMod p → ZMod p → Prop :=
+fun p [NeZero p] k₁ k₂ => ↑p - 3 - 2 * √↑p ≤ ↑(Minorant.curveE p k₁ k₂).card
+@Minorant.hyp_pair_not_noThree_sharp : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  8281 ≤ p →
+    ∀ {k₁ k₂ : ZMod p},
+      k₁ ≠ k₂ →
+        Minorant.WeilH p k₁ k₂ → Minorant.HasseH p k₁ k₂ → 0 < ThmH.QA p k₁ k₂ ∧ ¬NoThreeInLine (hyp p k₁ ∪ hyp p k₂)
+@Minorant.hyp_pair_not_noThree_effective : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  9689 ≤ p →
+    ∀ {k₁ k₂ : ZMod p},
+      k₁ ≠ k₂ →
+        Minorant.WeilH p k₁ k₂ → Minorant.HasseH p k₁ k₂ → 2 < ThmH.QA p k₁ k₂ ∧ ¬NoThreeInLine (hyp p k₁ ∪ hyp p k₂)
+@Minorant.QA_effective : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  p ≠ 2 →
+    ∀ {k₁ k₂ : ZMod p},
+      Minorant.WeilH p k₁ k₂ →
+        Minorant.HasseH p k₁ k₂ →
+          (↑p - 4) ^ 3 * (↑p - 3 + 6 * √↑p) - 96 * √↑p * ↑p ^ 3 ≤ 12 * ↑p ^ 3 * ↑(ThmH.QA p k₁ k₂)
+@Minorant.tripleCount_effective : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  p ≠ 2 →
+    ∀ {k₁ k₂ : ZMod p},
+      k₁ ≠ k₂ →
+        Minorant.WeilH p k₁ k₂ →
+          Minorant.HasseH p k₁ k₂ →
+            Minorant.WeilH p (-k₁) (-k₂) →
+              Minorant.HasseH p (-k₁) (-k₂) →
+                (↑p - 4) ^ 3 * (↑p - 3 + 6 * √↑p) - 96 * √↑p * ↑p ^ 3 ≤
+                  24 * ↑p ^ 3 * (↑(ThmH.tripleCount (hyp p k₁ ∪ hyp p k₂)) + 1)
+'Ouroboros.NoThree.Minorant.hyp_pair_not_noThree_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.NoThree.Minorant.hyp_pair_not_noThree_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.NoThree.Minorant.QA_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.NoThree.Minorant.tripleCount_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouroboros.NoThree.ThmH.not_noThree_of_QA_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
