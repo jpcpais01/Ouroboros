@@ -1,360 +1,416 @@
-/* Ouroboros hero: a glass serpent drawn in code.
-   The body follows a 3D lemniscate. Each depth layer of the body is painted on
-   black into an offscreen canvas and screened onto the page, so the body reads
-   as clear glass lit at its edges; a second offscreen mask adds a faint tint.
-   Equations float inside the glass. The serpent slides around its own loop
-   forever, head always swallowing its tail. */
+/* Ouroboros hero: a glass serpent rendered with WebGL.
+   A tube mesh follows a 3D figure-eight, the head swallows the tail, and the
+   whole body flows along its own path. Shading is done in a fragment shader:
+   fresnel glass, a studio reflection, a soft light running through the core. */
 (() => {
-  "use strict";
-  const cv = document.getElementById("serpent");
-  if (!cv) return;
-  const ctx = cv.getContext("2d");
-  const hero = cv.parentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("serpent");
+  if (!canvas) return;
+  const gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
+  const DERIV = gl && gl.getExtension("OES_standard_derivatives");
+  const hero = canvas.closest(".hero");
+  if (!gl) { hero && hero.classList.add("no-gl"); return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- path: a lemniscate in 3D, arc-length parametrised ---------- */
-  const YS = 1.38, ZS = 0.2;
-  const raw = (t) => {
-    const s = Math.sin(t), c = Math.cos(t), d = 1 + s * s;
-    return [c / d, (YS * s * c) / d, ZS * s];
-  };
-  const M = 6000, K = 2048;
-  const cum = new Float64Array(M + 1);
-  let prev = raw(0);
-  for (let i = 1; i <= M; i++) {
-    const p = raw((i / M) * Math.PI * 2);
-    cum[i] = cum[i - 1] + Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]);
-    prev = p;
+  /* ---------- path: arc-length sampled 3D lemniscate ---------- */
+  const YS = 1.3, ZS = 0.26, M = 4096;
+  const raw = (s) => { const d = 1 + Math.sin(s) ** 2; return [Math.cos(s) / d, (YS * Math.sin(s) * Math.cos(s)) / d, ZS * Math.sin(s)]; };
+  const dense = [], acc = [0];
+  for (let i = 0; i <= M; i++) dense.push(raw((i / M) * Math.PI * 2));
+  for (let i = 1; i <= M; i++) { const a = dense[i - 1], b = dense[i]; acc.push(acc[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])); }
+  const LEN = acc[M];
+  const P = new Float32Array(M * 3);           // evenly spaced in arc length
+  for (let i = 0, j = 0; i < M; i++) {
+    const L = (i / M) * LEN; while (acc[j + 1] < L) j++;
+    const f = (L - acc[j]) / (acc[j + 1] - acc[j]), a = dense[j], b = dense[j + 1];
+    for (let k = 0; k < 3; k++) P[i * 3 + k] = a[k] + (b[k] - a[k]) * f;
   }
-  const LEN = cum[M];
-  const PX = new Float64Array(K), PY = new Float64Array(K), PZ = new Float64Array(K);
-  for (let k = 0, j = 0; k < K; k++) {
-    const target = (k / K) * LEN;
-    while (cum[j + 1] < target) j++;
-    const f = (target - cum[j]) / (cum[j + 1] - cum[j] || 1);
-    const p = raw(((j + f) / M) * Math.PI * 2);
-    PX[k] = p[0]; PY[k] = p[1]; PZ[k] = p[2];
+  function at(u, o) {                           // u in path units (any real), linear interp
+    u = ((u % 1) + 1) % 1; const x = u * M, i = Math.floor(x) % M, j = (i + 1) % M, f = x - Math.floor(x);
+    for (let k = 0; k < 3; k++) o[k] = P[i * 3 + k] + (P[j * 3 + k] - P[i * 3 + k]) * f;
+    return o;
   }
-  const at = (u, out) => {
-    u = ((u % 1) + 1) % 1;
-    const x = u * K, i = Math.floor(x), f = x - i, j = (i + 1) % K;
-    out[0] = PX[i] + (PX[j] - PX[i]) * f;
-    out[1] = PY[i] + (PY[j] - PY[i]) * f;
-    out[2] = PZ[i] + (PZ[j] - PZ[i]) * f;
+
+  /* ---------- body profile ---------- */
+  const R = 0.052;                              // body radius, world units
+  const OV = (1.9 * R) / LEN;                   // tail tip sits this far inside the mouth
+  const SPAN = 1 + OV;
+  const NS = 560, NR = 40;                      // rings along, vertices around
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function profile(ub, out) {                   // out[0] = half-width (in-plane), out[1] = half-height (toward viewer)
+    const d = (ub * LEN) / R;                   // distance from the nose, in radii
+    let w, h;
+    if (d < 1.7) { const k = Math.sqrt(Math.max(0, 1 - (1 - d / 1.7) ** 2)); w = 1.12 * k; h = 0.74 * k; }
+    else { w = 1.12 + 0.12 * ss(1.7, 2.9, d) - 0.36 * ss(2.9, 5.2, d); h = 0.74 + 0.1 * ss(1.7, 2.9, d) + 0.1 * ss(2.9, 5.2, d); }
+    const body = ss(4.2, 8, d); w = w + (1 - w) * body; h = h + (1 - h) * body;
+    const tail = Math.pow(Math.max(0, (ub - 0.62) / (SPAN - 0.62)), 1.6);
+    const tf = 1 - 0.72 * tail; out[0] = w * tf * R; out[1] = h * tf * R;
     return out;
-  };
+  }
 
-  /* ---------- the serpent ---------- */
-  const R = 0.074;                 // body radius, model units
-  const GAP = -(0.8 * R) / LEN;    // negative: the tail tip slides under the snout, into the mouth
-  let N = 380;                     // discs along the body
-  const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-  const radiusAt = (v) => {
-    const d = (v * (1 - GAP) * LEN) / R;           // distance from the snout, in body radii
-    if (d < 0.5) return 0.16 + 0.5 * Math.sqrt(d / 0.5);
-    if (d < 1.8) return 0.66 + 0.64 * sm((d - 0.5) / 1.3);
-    if (d < 3.4) return 1.3 - 0.4 * sm((d - 1.8) / 1.6);
-    if (d < 4.6) return 0.9 + 0.1 * sm((d - 3.4) / 1.2);
-    if (v < 0.5) return 1;
-    const q = (v - 0.5) / 0.5;
-    return 1 - 0.8 * Math.pow(q, 1.25);
-  };
-  const glyphs = [
-    "e^{iπ} + 1 = 0", "∂∂ = 0", "δS = 0", "Δx Δp ≥ ħ/2", "H = −Σ p log p",
-    "S = k ln Ω", "ζ(s) = Σ n⁻ˢ", "∮ ω = ∫ dω", "3x + 1", "Φ(v) ∉ ℚ", "0110 1001 1001 0110",
-    "G = 8πT", "iħ ∂ψ = Ĥψ", "∫ e^{−x²} = √π",
-  ].map((s) => s.replace(/[{}^]/g, ""));
-  // lay the glyph strings head-to-tail along the body (in units of R)
-  const chars = [];
-  {
-    let pos = 6.5, gi = 0;
-    const bodyLen = (1 - GAP) * LEN / R;
-    while (pos < bodyLen * 0.86) {
-      const s = glyphs[gi++ % glyphs.length];
-      for (const ch of [...s].reverse()) { if (ch !== " ") chars.push({ ch, v: pos / bodyLen }); pos += ch === " " ? 0.42 : 0.8; }
-      pos += 1.5;
-      chars.push({ ch: "·", v: pos / bodyLen }); pos += 1.5;
+  /* ---------- buffers ---------- */
+  const NV = (NS + 1) * NR;
+  const pos = new Float32Array(NV * 3), nrm = new Float32Array(NV * 3), uv = new Float32Array(NV * 2);
+  for (let i = 0; i <= NS; i++) for (let j = 0; j < NR; j++) { const v = i * NR + j; uv[v * 2] = (i / NS) * SPAN; uv[v * 2 + 1] = j / NR; }
+  const idx = new Uint16Array(NS * NR * 6);
+  for (let i = 0, n = 0; i < NS; i++) for (let j = 0; j < NR; j++) {
+    const a = i * NR + j, b = i * NR + ((j + 1) % NR), c = a + NR, d = b + NR;
+    idx[n++] = a; idx[n++] = c; idx[n++] = b; idx[n++] = b; idx[n++] = c; idx[n++] = d;
+  }
+  const ub = new Array(NS + 1); for (let i = 0; i <= NS; i++) ub[i] = (i / NS) * SPAN;
+  // pre-built cos/sin
+  const CS = new Float32Array(NR), SN = new Float32Array(NR);
+  for (let j = 0; j < NR; j++) { CS[j] = Math.cos((j / NR) * Math.PI * 2); SN[j] = Math.sin((j / NR) * Math.PI * 2); }
+  const PROF = new Float32Array((NS + 1) * 2);
+  { const o = [0, 0]; for (let i = 0; i <= NS; i++) { profile(ub[i], o); PROF[i * 2] = o[0]; PROF[i * 2 + 1] = o[1]; } }
+
+  const c0 = [0, 0, 0], c1 = [0, 0, 0], c2 = [0, 0, 0];
+  function build(phase) {
+    const e = 0.5 / M;
+    for (let i = 0; i <= NS; i++) {
+      const u = phase - ub[i];
+      at(u, c0); at(u + e, c1); at(u - e, c2);
+      let tx = c1[0] - c2[0], ty = c1[1] - c2[1], tz = c1[2] - c2[2];
+      const tl = Math.hypot(tx, ty, tz); tx /= tl; ty /= tl; tz /= tl;
+      // binormal in plane: T x Z ; normal: B x T (roughly toward viewer)
+      let bx = ty, by = -tx, bz = 0; const bl = Math.hypot(bx, by) || 1; bx /= bl; by /= bl;
+      const nx = by * tz - bz * ty, ny = bz * tx - bx * tz, nz = bx * ty - by * tx;
+      const w = PROF[i * 2], h = PROF[i * 2 + 1];
+      for (let j = 0; j < NR; j++) {
+        const v = (i * NR + j) * 3, cw = CS[j] * w, sh = SN[j] * h;
+        pos[v] = c0[0] + bx * cw + nx * sh; pos[v + 1] = c0[1] + by * cw + ny * sh; pos[v + 2] = c0[2] + bz * cw + nz * sh;
+      }
+    }
+    // normals from the mesh itself, so the nose and taper shade correctly
+    for (let i = 0; i <= NS; i++) {
+      const ip = Math.max(0, i - 1), inx = Math.min(NS, i + 1);
+      for (let j = 0; j < NR; j++) {
+        const jp = (j + NR - 1) % NR, jn = (j + 1) % NR, v = (i * NR + j) * 3;
+        const A = (i * NR + jn) * 3, B = (i * NR + jp) * 3, C = (inx * NR + j) * 3, D = (ip * NR + j) * 3;
+        const ax = pos[A] - pos[B], ay = pos[A + 1] - pos[B + 1], az = pos[A + 2] - pos[B + 2];
+        const lx = pos[C] - pos[D], ly = pos[C + 1] - pos[D + 1], lz = pos[C + 2] - pos[D + 2];
+        let x = ay * lz - az * ly, y = az * lx - ax * lz, z = ax * ly - ay * lx;
+        const l = Math.hypot(x, y, z);
+        if (l < 1e-12) { const t = (Math.min(NS, i + 2) * NR + j) * 3; x = pos[v] - pos[t]; y = pos[v + 1] - pos[t + 1]; z = pos[v + 2] - pos[t + 2]; const m = Math.hypot(x, y, z) || 1; x /= m; y /= m; z /= m; }
+        else { x /= l; y /= l; z /= l; }
+        nrm[v] = x; nrm[v + 1] = y; nrm[v + 2] = z;
+      }
     }
   }
 
-  /* ---------- background sky of faint glyphs ---------- */
-  const sky = document.createElement("canvas");
-  const skyGlyphs = "∑∫∂∞πζℚℤ∮∇≅¬Σ§ε⊢λφψΩℵ∀∃".split("");
-  function paintSky(w, h, dpr) {
-    sky.width = w * dpr; sky.height = h * dpr;
-    const g = sky.getContext("2d");
-    g.scale(dpr, dpr);
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const n = Math.round((w * h) / 42000);
-    for (let i = 0; i < n; i++) {
-      const x = rnd() * w, y = rnd() * h, s = 10 + rnd() * 16;
-      g.font = `300 ${s}px Newsreader, Georgia, serif`;
-      g.fillStyle = `rgba(160, 230, 200, ${0.025 + rnd() * 0.045})`;
-      g.fillText(skyGlyphs[Math.floor(rnd() * skyGlyphs.length)], x, y);
+  /* ---------- shaders ---------- */
+  const VS = `
+    attribute vec3 aP; attribute vec3 aN; attribute vec2 aU;
+    uniform mat4 uMV; uniform mat4 uPr; uniform vec2 uOff;
+    varying vec3 vN; varying vec3 vP; varying vec2 vU;
+    void main(){
+      vec4 p = uMV * vec4(aP, 1.0);
+      vP = p.xyz; vN = mat3(uMV) * aN; vU = aU;
+      gl_Position = uPr * p; gl_Position.xy += uOff * gl_Position.w;
+    }`;
+  const FS = `
+    precision highp float;
+    varying vec3 vN; varying vec3 vP; varying vec2 vU;
+    uniform float uT, uMode, uPlane, uFade; uniform sampler2D uEq; uniform float uEqK;
+    void main(){
+      if (uMode < 1.5) { if (vP.z > uPlane) discard; }       // pass 1: the part behind the title
+      else            { if (vP.z <= uPlane) discard; }       // pass 2: the part in front
+      vec3 N = normalize(vN);
+      vec3 V = normalize(-vP);
+      if (dot(N, V) < 0.0) N = -N;
+      float ndv = clamp(dot(N, V), 0.0, 1.0);
+      float fr = pow(1.0 - ndv, 2.4);
+      vec3 Rf = reflect(-V, N);
+
+      vec3 deep = vec3(0.012, 0.055, 0.045);
+      vec3 jade = vec3(0.23, 0.94, 0.58);
+      vec3 mint = vec3(0.62, 1.0, 0.86);
+      vec3 teal = vec3(0.16, 0.62, 0.66);
+
+      // thin-film shift along the body and across the rim
+      float film = 0.5 + 0.5 * sin(6.2831 * (vU.x * 2.0 + ndv * 0.9) - uT * 0.35);
+      vec3 rim = mix(teal, jade, film);
+
+      // studio reflection: a soft top light and a long horizon line
+      float top  = smoothstep(0.25, 0.95, Rf.y);
+      float line = exp(-pow((Rf.y + 0.08) * 14.0, 2.0)) * smoothstep(-0.2, 0.6, Rf.z);
+      vec3 L1 = normalize(vec3(-0.45, 0.75, 0.55));
+      float s1 = pow(max(dot(Rf, L1), 0.0), 90.0);
+      vec3 L2 = normalize(vec3(0.75, -0.25, 0.6));
+      float s2 = pow(max(dot(Rf, L2), 0.0), 24.0);
+
+      // light that travels through the core of the body
+      float x = fract(vU.x * 1.0 - uT * 0.045);
+      float pulse = exp(-pow((x - 0.5) * 7.0, 2.0));
+      float core = pow(ndv, 5.0) * (0.06 + 0.42 * pulse);
+
+      vec3 col = deep * (1.0 - fr)
+               + rim * fr * 1.05
+               + jade * core
+               + mint * (s1 * 1.1 + line * 0.35 + top * 0.10 * fr)
+               + teal * s2 * 0.35;
+      // equations written inside the glass, on the band that faces the viewer
+      float band = (vU.y - 0.25) / 0.17 + 0.5;
+      float eq = 0.0, eqGlow = 0.0;
+      if (band > 0.0 && band < 1.0) {
+        vec2 tuv = vec2(-vU.x * uEqK - uT * 0.004, 1.0 - band);
+        eq = texture2D(uEq, tuv).a;
+        eqGlow = texture2D(uEq, tuv, 3.0).a;
+      }
+      float d = vU.x * ${(LEN / R).toFixed(3)};
+      float eqMask = smoothstep(7.0, 11.0, d) * (1.0 - smoothstep(0.72, 0.9, vU.x)) * (1.0 - fr);
+      col += (mint * eq * 0.95 + jade * eqGlow * 0.55) * eqMask;
+      float a = clamp(0.30 * (1.0 - fr) + fr * 0.9 + s1 + core * 0.5 + (eq * 0.7 + eqGlow * 0.3) * eqMask, 0.0, 1.0);
+      // fade the far tail tip so the swallow stays soft
+      a *= 1.0 - smoothstep(1.0, 1.0 + ${(OV).toFixed(6)}, vU.x) * 0.6;
+      gl_FragColor = vec4(col, a) * uFade;
+    }`;
+  const VT = `
+    attribute vec2 aQ; uniform vec4 uRect; varying vec2 vT;
+    void main(){ vT = vec2(aQ.x, 1.0 - aQ.y); gl_Position = vec4(uRect.xy + aQ * uRect.zw, 0.0, 1.0); }`;
+  const FT = `
+    precision mediump float; varying vec2 vT; uniform sampler2D uTex; uniform float uFade;
+    void main(){ gl_FragColor = texture2D(uTex, vT) * uFade; }`;
+
+  const VB = `attribute vec2 aQ; varying vec2 vQ; void main(){ vQ = aQ; gl_Position = vec4(aQ * 2.0 - 1.0, 0.0, 1.0); }`;
+  const FB = `${DERIV ? "#extension GL_OES_standard_derivatives : enable" : ""}
+    precision highp float;
+    varying vec2 vQ;
+    uniform vec2 uRes; uniform vec2 uC; uniform float uS, uT, uRot, uFade;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){
+      vec2 px = vQ * uRes;
+      vec2 z = (px - uC) / uS;                         // world units around the figure
+      if (uRot > 0.5) z = vec2(z.y, -z.x);
+      z.y /= ${YS.toFixed(3)};
+      // Cassini ovals |z^2 - a^2| = c; the level c = a^2 is the lemniscate itself
+      float a2 = 0.5;
+      vec2 w = vec2(z.x * z.x - z.y * z.y - a2, 2.0 * z.x * z.y);
+      float f = length(w) / a2;
+      float lv = log(f) * 3.2 - uT * 0.05;
+      float g = abs(fract(lv) - 0.5);
+      ${DERIV ? "float fw = fwidth(lv);" : "float fw = 0.02;"}
+      float line = smoothstep(0.5 - fw * 1.4, 0.5, g);
+      float r = length((px - uC) / uRes.y);
+      float near = exp(-r * r * 3.2);
+      float lines = line * near * smoothstep(0.25, 0.75, f) * (0.07 + 0.05 * smoothstep(1.4, 0.0, abs(log(f))));
+      // radial depth behind the serpent, then vignette
+      vec3 bg = mix(vec3(0.020, 0.047, 0.040), vec3(0.055, 0.17, 0.145), exp(-r * r * 4.0) * 0.85);
+      bg += vec3(0.20, 0.85, 0.55) * lines;
+      bg *= 1.0 - 0.55 * smoothstep(0.45, 1.25, length((vQ - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
+      bg += (hash(px + fract(uT)) - 0.5) / 255.0 * 2.0;    // dither, no banding
+      vec3 base = vec3(0.020, 0.047, 0.040);
+      gl_FragColor = vec4(mix(base, bg, uFade), 1.0);
+    }`;
+
+  function prog(vs, fs) {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
     }
+    gl.linkProgram(p); return p;
+  }
+  let pBody, pText, pBg;
+  try { pBody = prog(VS, FS); pText = prog(VT, FT); pBg = prog(VB, FB); } catch (e) { console.warn(e); hero && hero.classList.add("no-gl"); return; }
+  const loc = (p, n) => gl.getUniformLocation(p, n);
+  const U = { mv: loc(pBody, "uMV"), pr: loc(pBody, "uPr"), off: loc(pBody, "uOff"), t: loc(pBody, "uT"), mode: loc(pBody, "uMode"), plane: loc(pBody, "uPlane"), fade: loc(pBody, "uFade") };
+  U.eq = loc(pBody, "uEq"); U.eqk = loc(pBody, "uEqK");
+  const UB = { res: loc(pBg, "uRes"), c: loc(pBg, "uC"), s: loc(pBg, "uS"), t: loc(pBg, "uT"), rot: loc(pBg, "uRot"), fade: loc(pBg, "uFade") };
+  const aQb = gl.getAttribLocation(pBg, "aQ");
+  const UT = { rect: loc(pText, "uRect"), tex: loc(pText, "uTex"), fade: loc(pText, "uFade") };
+  const aP = gl.getAttribLocation(pBody, "aP"), aN = gl.getAttribLocation(pBody, "aN"), aU = gl.getAttribLocation(pBody, "aU"), aQ = gl.getAttribLocation(pText, "aQ");
+
+  const bP = gl.createBuffer(), bN = gl.createBuffer(), bU = gl.createBuffer(), bI = gl.createBuffer(), bQ = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bU); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bQ); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferData(gl.ARRAY_BUFFER, pos.byteLength, gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.bufferData(gl.ARRAY_BUFFER, nrm.byteLength, gl.DYNAMIC_DRAW);
+
+  /* ---------- title texture ---------- */
+  const tex = gl.createTexture(), tc = document.createElement("canvas"), tx = tc.getContext("2d");
+  let textW = 1, textH = 1;
+  function makeTitle(px) {
+    const size = Math.round(px), pad = Math.round(size * 0.25);
+    tx.font = `300 ${size}px Newsreader, Georgia, serif`;
+    const w = Math.ceil(tx.measureText("Ouroboros").width) + pad * 2, h = Math.ceil(size * 1.3) + pad;
+    tc.width = w; tc.height = h;
+    tx.font = `300 ${size}px Newsreader, Georgia, serif`;
+    tx.textAlign = "center"; tx.textBaseline = "middle";
+    const g = tx.createLinearGradient(0, h * 0.2, 0, h * 0.8);
+    g.addColorStop(0, "#fbf7ee"); g.addColorStop(1, "#d9d3c4");
+    tx.fillStyle = g; tx.fillText("Ouroboros", w / 2, h / 2 + size * 0.04);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    textW = w; textH = h;
   }
 
-  const glowC = document.createElement("canvas"), gctx = glowC.getContext("2d");
-  const maskC = document.createElement("canvas"), mctx = maskC.getContext("2d");
+  /* ---------- equations texture ---------- */
+  const EQ = [
+    "e^{i\u03c0} + 1 = 0", "\u03b6(s) = \u03a3 n^{\u2212s}", "T(n) = (3n + 1) / 2", "\u222e f(z) dz = 2\u03c0i \u03a3 Res",
+    "\u2207 \u00b7 E = \u03c1 / \u03b5\u2080", "a\u207f + b\u207f \u2260 c\u207f", "\u03c0\u00b2 / 6 = \u03a3 1/n\u00b2", "x\u00b2 + y\u00b2 = 1",
+    "\u0394x \u0394p \u2265 \u0127 / 2", "|z\u00b2 \u2212 1| = 1", "\u03c6 = (1 + \u221a5) / 2", "\u2200\u03b5 \u2203\u03b4", "\u221a2 \u2209 \u211a",
+    "\u222b e^{\u2212x\u00b2} dx = \u221a\u03c0", "p \u2192 q \u22a2 \u00acq \u2192 \u00acp", "\u2135\u2080 < 2^{\u2135\u2080}"
+  ];
+  const EQ_W = 4096, EQ_H = 128;
+  const eqTex = gl.createTexture();
+  function makeEquations() {
+    const c = document.createElement("canvas"); c.width = EQ_W; c.height = EQ_H;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.textBaseline = "middle";
+    x.font = `italic 300 ${EQ_H * 0.62}px Newsreader, Georgia, serif`;
+    const big = EQ_H * 0.62, small = EQ_H * 0.4;
+    const fontB = `italic 300 ${big}px Newsreader, Georgia, serif`, fontS = `italic 300 ${small}px Newsreader, Georgia, serif`;
+    // draw one equation, honouring ^{...} as a raised, smaller run; returns its width
+    function draw(t, x0, dry) {
+      let cx = x0; const parts = t.split(/(\^\{[^}]*\})/);
+      for (const part of parts) {
+        if (!part) continue;
+        const up = part.startsWith("^{"), txt = up ? part.slice(2, -1) : part;
+        x.font = up ? fontS : fontB;
+        if (!dry) x.fillText(txt, cx, EQ_H * (up ? 0.36 : 0.54));
+        cx += x.measureText(txt).width + (up ? big * 0.06 : 0);
+      }
+      return cx - x0;
+    }
+    let cx = 40, k = 0;
+    while (true) {
+      const t = EQ[k++ % EQ.length], w = draw(t, 0, true);
+      if (cx + w > EQ_W - 40) break;
+      draw(t, cx, false); cx += w + big * 1.6;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, eqTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  // band height on the body = 0.17 of the girth; keep glyphs at their true aspect
+  const EQ_K = LEN / (((0.17 * 2 * Math.PI * R) * EQ_W) / EQ_H);
 
   /* ---------- view ---------- */
-  let W = 0, H = 0, DPR = 1, scale = 1, cx = 0, cy = 0, titleSize = 100, mobile = false, roll = 0;
+  let W = 0, H = 0, DPR = 1, portrait = false, dist = 4, f = 1, cy = 0.43, titlePx = 100;
+  const FOV = 0.5;                                // radians, a long lens keeps it calm
   function resize() {
-    const r = hero.getBoundingClientRect();
-    W = r.width; H = r.height;
-    DPR = Math.min(1.75, devicePixelRatio || 1);
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    cv.style.width = W + "px"; cv.style.height = H + "px";
-    mobile = W < 700;
-    roll = W / H < 0.9 ? Math.PI / 2 : 0;      // stand the figure up on portrait screens
-    N = mobile ? 300 : 380;
-    scale = roll ? Math.min(H * 0.25, W * 0.6) : Math.min(W * 0.37, H * 0.56);
-    cx = W / 2; cy = H * (roll ? 0.37 : 0.43);
-    titleSize = Math.min(W * (roll ? 0.2 : 0.145), H * 0.2);
-    for (const c of [glowC, maskC]) { c.width = cv.width; c.height = cv.height; }
-    paintSky(W, H, DPR);
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    portrait = W / H < 0.9;
+    f = 1 / Math.tan(FOV / 2);
+    // pixels per world unit we want, then the camera distance that gives it
+    const ppu = portrait ? Math.min(H * 0.26, W * 0.58) : Math.min(W * 0.35, H * 0.55);
+    dist = (H / 2) * f / ppu;
+    cy = portrait ? 0.38 : 0.44;
+    titlePx = Math.min(W * (portrait ? 0.2 : 0.145), H * 0.2);
+    makeTitle(titlePx * DPR);
   }
 
-  const D = 3.4;
-  let phase = 0.62, yaw = 0, pitch = 0.6, tYaw = 0, tPitch = 0;
-  const p = [0, 0, 0];
-  const pts = [];
-  function project(x, y, z, cyw, syw, cp, sp, out) {
-    if (roll) { const t = x; x = -y; y = t; }
-    const y1 = y * cp - z * sp, z1 = y * sp + z * cp;
-    const x2 = x * cyw + z1 * syw, z2 = -x * syw + z1 * cyw;
-    const k = D / (D + z2);
-    out.x = cx + x2 * scale * k; out.y = cy + y1 * scale * k; out.z = z2; out.k = k;
-    return out;
+  const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+  const rx = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); };
+  const ry = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); };
+  const rz = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); };
+  const tr = (z) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, z, 1]);
+
+
+  let visible = true, t0 = 0, last = 0, clock = 0;
+  function frame(now) {
+    if (!t0) t0 = now;
+    const dt = Math.min(50, now - (last || now)); last = now;
+    if (!reduce) clock += dt;
+    const t = clock / 1000;
+    const fade = reduce ? 1 : Math.min(1, (now - t0) / 1400);
+
+    build(0.137 + t / 48);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nrm);
+
+    const yaw = 0.3 * Math.sin(t * 0.13);
+    const pitch = -0.36 + 0.05 * Math.sin(t * 0.09);
+    let M = mul(ry(yaw), portrait ? rz(Math.PI / 2) : rz(0));
+    M = mul(rx(pitch), M);
+    const MV = mul(tr(-dist), M);
+    const aspect = W / H, n = 0.1, fa = 50;
+    const PR = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, (2 * fa * n) / (n - fa), 0]);
+    const off = [0, 1 - 2 * cy];
+
+    gl.clearColor(0, 0, 0, 0); gl.clearDepth(1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    // background
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(pBg);
+    gl.uniform2f(UB.res, canvas.width, canvas.height);
+    gl.uniform2f(UB.c, canvas.width / 2, canvas.height * (1 - cy));
+    gl.uniform1f(UB.s, (canvas.height / 2) * f / dist); gl.uniform1f(UB.t, t);
+    gl.uniform1f(UB.rot, portrait ? 1 : 0); gl.uniform1f(UB.fade, Math.min(1, fade * 1.5));
+    gl.bindBuffer(gl.ARRAY_BUFFER, bQ); gl.enableVertexAttribArray(aQb); gl.vertexAttribPointer(aQb, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disableVertexAttribArray(aQb);
+    gl.enable(gl.BLEND);
+
+    // body program
+    gl.useProgram(pBody);
+    gl.uniformMatrix4fv(U.mv, false, MV); gl.uniformMatrix4fv(U.pr, false, PR);
+    gl.uniform2f(U.off, off[0], off[1]); gl.uniform1f(U.t, t);
+    gl.uniform1f(U.eqk, EQ_K); gl.uniform1i(U.eq, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, eqTex); gl.activeTexture(gl.TEXTURE0); gl.uniform1f(U.plane, -dist); gl.uniform1f(U.fade, fade);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bU); gl.enableVertexAttribArray(aU); gl.vertexAttribPointer(aU, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bI);
+
+    // depth pre-pass so only the nearest glass surface is shaded
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.colorMask(false, false, false, false); gl.depthMask(true);
+    gl.uniform1f(U.mode, 0); gl.uniform1f(U.plane, 1e3);        // keep everything for depth
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    gl.colorMask(true, true, true, true); gl.depthMask(false);
+    gl.uniform1f(U.plane, -dist);
+
+    gl.uniform1f(U.mode, 1);                                     // behind the title
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+
+    // title
+    gl.disable(gl.DEPTH_TEST);
+    for (const a of [aP, aN, aU]) gl.disableVertexAttribArray(a);
+    gl.useProgram(pText);
+    const tw = (textW / DPR) / W * 2, th = (textH / DPR) / H * 2;
+    gl.uniform4f(UT.rect, -tw / 2, (1 - 2 * cy) - th / 2, tw, th);
+    gl.uniform1f(UT.fade, fade); gl.uniform1i(UT.tex, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bQ); gl.enableVertexAttribArray(aQ); gl.vertexAttribPointer(aQ, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disableVertexAttribArray(aQ);
+
+    // in front of the title
+    gl.useProgram(pBody);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bU); gl.enableVertexAttribArray(aU); gl.vertexAttribPointer(aU, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.DEPTH_TEST);
+    gl.uniform1f(U.mode, 2);
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+
+    if (!reduce && visible) requestAnimationFrame(frame);
   }
 
-  // light from the upper left
-  const LX = -0.55, LY = -0.84;
-  let X = gctx, MASK = false;
-  const glass = (g, c, sL) => {
-    const e1 = Math.max(0, -sL), e0 = Math.max(0, sL);
-    g.addColorStop(0, `rgb(${110 + 100 * e0 | 0},${190 + 60 * e0 | 0},${170 + 70 * e0 | 0})`);
-    g.addColorStop(0.035, "#2a6f60");
-    g.addColorStop(0.11, "#0a2621");
-    g.addColorStop(c - 0.07, "#061c17");
-    g.addColorStop(c - 0.025, "#3c8f7b");
-    g.addColorStop(c, "#f2fffa");
-    g.addColorStop(c + 0.02, "#4da690");
-    g.addColorStop(c + 0.09, "#05150f");
-    g.addColorStop(0.7, "#04150f");
-    g.addColorStop(0.84, "#0b3029");
-    g.addColorStop(0.965, "#2a6f60");
-    g.addColorStop(1, `rgb(${90 + 90 * e1 | 0},${170 + 70 * e1 | 0},${150 + 70 * e1 | 0})`);
-  };
-  function segment(i, wide) {
-    const a = pts[i - 1], b = pts[i];
-    let dx = b.x - a.x, dy = b.y - a.y; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
-    const nx = -dy, ny = dx, r = R * scale * b.k * radiusAt(i / N);
-    if (MASK) X.strokeStyle = "#03110d";
-    else {
-      const sL = nx * LX + ny * LY, c = 0.4 + 0.12 * sL;
-      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      const g = X.createLinearGradient(mx - nx * r, my - ny * r, mx + nx * r, my + ny * r);
-      glass(g, c, sL);
-      X.strokeStyle = g;
-    }
-    X.lineWidth = r * 2 * wide;
-    X.beginPath();
-    X.moveTo(a.x - dx * 0.7, a.y - dy * 0.7);
-    X.lineTo(b.x + dx * 0.7, b.y + dy * 0.7);
-    X.stroke();
-  }
-  function strokeRun(run, wide = 1) { for (const i of run) segment(i, wide); }
+  new IntersectionObserver(([e]) => {
+    const was = visible; visible = e.isIntersecting;
+    if (visible && !was && !reduce) { last = 0; requestAnimationFrame(frame); }
+  }).observe(canvas);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduce || !visible) requestAnimationFrame(frame); }, 80); });
 
-  // head and neck: a smooth silhouette, filled with one glass gradient across the skull
-  function headShape(HM) {
-    const L = [], Rt = [];
-    for (let i = 0; i <= HM + 1; i++) {
-      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)];
-      let dx = b.x - a.x, dy = b.y - a.y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      const r = R * scale * pts[i].k * radiusAt(i / N);
-      L.push([pts[i].x - dy * r, pts[i].y + dx * r]); Rt.push([pts[i].x + dy * r, pts[i].y - dx * r]);
-    }
-    const q0 = pts[0], q1 = pts[2];
-    let fx = q0.x - q1.x, fy = q0.y - q1.y; const fl = Math.hypot(fx, fy) || 1; fx /= fl; fy /= fl;
-    const r0 = R * scale * q0.k * 0.9;
-    const path = new Path2D();
-    path.moveTo(L[0][0], L[0][1]);
-    for (let i = 1; i < L.length; i++) path.lineTo(L[i][0], L[i][1]);
-    for (let i = Rt.length - 1; i >= 0; i--) path.lineTo(Rt[i][0], Rt[i][1]);
-    path.bezierCurveTo(Rt[0][0] + fx * r0, Rt[0][1] + fy * r0, L[0][0] + fx * r0, L[0][1] + fy * r0, L[0][0], L[0][1]);
-    path.closePath();
-    return path;
-  }
-  function drawHeadBody(HM) {
-    const path = headShape(HM);
-    if (MASK) { X.fillStyle = "#03110d"; X.fill(path); return; }
-    X.save(); X.clip(path);
-    const ic = idxAt(1.7), qc = pts[ic], qa = pts[ic - 2], qb = pts[ic + 2];
-    let dx = qb.x - qa.x, dy = qb.y - qa.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
-    const nx = -dy, ny = dx, sL = nx * LX + ny * LY;
-    const rm = R * scale * qc.k * 1.32;
-    const g = X.createLinearGradient(qc.x - nx * rm, qc.y - ny * rm, qc.x + nx * rm, qc.y + ny * rm);
-    glass(g, 0.4 + 0.12 * sL, sL);
-    X.fillStyle = g; X.fill(path);
-    // fade into the body's own shading along the neck
-    const span = (1 - GAP) * LEN / R;
-    for (let i = idxAt(1.9); i <= HM + 1; i++) {
-      X.globalAlpha = sm(((i / N) * span - 1.9) / 1.9);
-      if (X.globalAlpha > 0.01) segment(i, 1.12);
-    }
-    X.globalAlpha = 1;
-    X.restore();
-  }
-
-  const idxAt = (d) => Math.max(1, Math.round((d * R) / ((1 - GAP) * LEN) * N));
-  function drawEyes() {
-    for (const side of [1, -1]) {
-      const i = idxAt(1.55), q = pts[i], a = pts[i - 1], b = pts[i + 1];
-      let dx = b.x - a.x, dy = b.y - a.y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      const nx = -dy * side, ny = dx * side, r = R * scale * q.k * radiusAt(i / N);
-      const lit = nx * LX + ny * LY > 0;
-      ctx.save(); ctx.translate(q.x + nx * r * 0.62, q.y + ny * r * 0.62); ctx.rotate(Math.atan2(dy, dx));
-      ctx.beginPath(); ctx.ellipse(0, 0, r * 0.19, r * 0.12, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(2,10,8,.85)"; ctx.fill();
-      ctx.shadowColor = "rgba(60,240,138,.9)"; ctx.shadowBlur = 10;
-      ctx.lineWidth = Math.max(0.7, r * 0.04); ctx.strokeStyle = lit ? "rgba(140,255,195,.9)" : "rgba(140,255,195,.45)"; ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.beginPath(); ctx.arc(-r * 0.05, -r * 0.03 * side, r * 0.04, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  function drawChar(c, i) {
-    const q = pts[i], a = pts[i - 1], b = pts[i + 1];
-    const ang = Math.atan2(a.y - b.y, a.x - b.x);
-    const fs = R * scale * q.k * 0.82;
-    const fade = Math.max(0.45, Math.min(1, 0.95 - q.z * 0.8));
-    ctx.save();
-    ctx.translate(q.x, q.y); ctx.rotate(ang);
-    ctx.font = `italic 400 ${fs}px Newsreader, Georgia, serif`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillStyle = `rgba(150,255,200,${0.82 * fade})`;
-    if (!mobile) { ctx.shadowColor = "rgba(60,240,138,.9)"; ctx.shadowBlur = 7 * q.k; }
-    ctx.fillText(c.ch, 0, 0);
-    ctx.restore();
-  }
-
-  function drawTitle() {
-    ctx.save();
-    ctx.font = `300 ${titleSize}px Newsreader, Georgia, serif`;
-    if ("letterSpacing" in ctx) ctx.letterSpacing = `${-titleSize * 0.02}px`;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const g = ctx.createLinearGradient(0, cy - titleSize / 2, 0, cy + titleSize / 2);
-    g.addColorStop(0, "#f6f1e5"); g.addColorStop(1, "#cbd8cf");
-    ctx.fillStyle = g;
-    ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 30;
-    ctx.fillText("Ouroboros", cx, cy + titleSize * 0.04);
-    ctx.restore();
-  }
-
-  const RUN = 10;
-  let born = performance.now();
-  function frame(dt) {
-    phase = (phase + dt / 36000) % 1;
-    yaw += (tYaw + Math.sin(performance.now() / 5600) * 0.24 - yaw) * 0.04;
-    pitch += (0.6 + tPitch - pitch) * 0.04;
-    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const fadeIn = reduced ? 1 : Math.min(1, (performance.now() - born) / 1600);
-
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.globalAlpha = fadeIn;
-    ctx.drawImage(sky, 0, 0);
-    ctx.globalAlpha = 1;
-
-    while (pts.length < N + 1) pts.push({ x: 0, y: 0, z: 0, k: 1 });
-    const span = 1 - GAP;
-    for (let i = 0; i <= N; i++) {
-      at(phase - (i / N) * span, p);
-      project(p[0], p[1], p[2], cyw, syw, cp, sp, pts[i]);
-    }
-    const runs = [], HM = idxAt(4.8);
-    for (let s = HM + 1; s <= N; s += RUN) {
-      const run = []; let z = 0;
-      for (let i = s; i < Math.min(N + 1, s + RUN); i++) { run.push(i); z += pts[i].z; }
-      runs.push({ run, z: z / run.length });
-    }
-    // runs where the body crosses from the far layer to the near one are drawn in both,
-    // and glass is composited with "lighten", so the duplicate leaves no seam
-    for (let k = 0; k < runs.length; k++) {
-      const far = runs[k].z > 0;
-      runs[k].both = (k > 0 && (runs[k - 1].z > 0) !== far) || (k + 1 < runs.length && (runs[k + 1].z > 0) !== far);
-    }
-    const h = pts[0];
-    const headItem = { head: true, z: h.z - R * 3.5 };
-    const charItems = [];
-    for (const c of chars) {
-      const i = Math.round(c.v * N);
-      if (i < 3 || i >= N - 2 || radiusAt(c.v) < 0.62) continue;
-      charItems.push({ c, i, z: pts[i].z });
-    }
-
-    const layer = (far) => {
-      const items = runs.filter((r) => (r.z > 0) === far || r.both);
-      const hasHead = (headItem.z > 0) === far;
-      if (hasHead) items.push(headItem);
-      items.sort((a, b) => b.z - a.z);
-      for (const [c2, mask] of [[gctx, false], [mctx, true]]) {
-        c2.setTransform(1, 0, 0, 1, 0, 0);
-        c2.clearRect(0, 0, glowC.width, glowC.height);
-        c2.setTransform(DPR, 0, 0, DPR, 0, 0);
-        c2.lineCap = "butt";
-        X = c2; MASK = mask;
-        for (const it of items) {
-          if (it.head) drawHeadBody(HM);
-          else if (!mask || (it.z > 0) === far) strokeRun(it.run);
-        }
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalAlpha = 0.42 * fadeIn; ctx.drawImage(maskC, 0, 0);        // faint tint behind the glass
-      ctx.globalAlpha = fadeIn; ctx.globalCompositeOperation = "lighten"; ctx.drawImage(glowC, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      for (const it of charItems) if ((it.z > 0) === far) drawChar(it.c, it.i);
-      if (hasHead) drawEyes();
-      ctx.globalAlpha = 1;
-    };
-    layer(true);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.globalAlpha = fadeIn;
-    drawTitle();
-    ctx.globalAlpha = 1;
-    layer(false);
-  }
-
-  /* ---------- interaction & loop ---------- */
-  hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    tYaw = ((e.clientX - r.left) / r.width - 0.5) * 0.7;
-    tPitch = ((e.clientY - r.top) / r.height - 0.5) * 0.35;
-  });
-  hero.addEventListener("pointerleave", () => { tYaw = 0; tPitch = 0; });
-
-  let visible = true, last = performance.now(), raf = 0;
-  const loop = (now) => {
-    const dt = Math.min(50, now - last); last = now;
-    if (visible) frame(dt);
-    raf = requestAnimationFrame(loop);
-  };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
-  addEventListener("resize", () => { resize(); if (reduced) frame(0); });
-  resize();
-  const start = () => {
-    paintSky(W, H, DPR);
-    if (reduced) { yaw = -0.12; frame(0); return; }
-    cancelAnimationFrame(raf); last = born = performance.now(); raf = requestAnimationFrame(loop);
-  };
-  frame(0);
-  (document.fonts && document.fonts.load ? Promise.all([
-    document.fonts.load("300 100px Newsreader"), document.fonts.load("italic 400 20px Newsreader"),
-  ]) : Promise.resolve()).then(start, start);
+  const start = () => { makeEquations(); resize(); requestAnimationFrame(frame); };
+  (document.fonts && document.fonts.load ? document.fonts.load("300 100px Newsreader").catch(() => {}) : Promise.resolve())
+    .then(() => document.fonts.ready).then(start, start);
 })();
