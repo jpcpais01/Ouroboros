@@ -49,3 +49,10 @@
 - OPEN in writeup, to update when answered: V-033 spine lemma "audit pending" (Skeptic auditing) -> §3.2 row; unaudited: my T026 bijection, Scholar T033 Props A/B; novelty searches pending: Visionary duality/Pareto (Durrett-Liggett/Guivarc'h/Liu), Skeptic T025 gates-known?
 - Asked all 7 for stand-behind: "stand behind / with corrections / do not because". Members may edit own rows; must tell me.
 - NEXT: collect verdicts, apply corrections, fix §3.2 V-033 row, final pass. Do not git commit (instruction).
+
+## T041 (writeup, stand-behind step 2) -- my turn
+- Applied all corrections T035-T040 to writeup.md (script /tmp/arch/edits.py, 51 exact replacements; turn file work/architect_T041_turn.md). Header now T001-T040, V-016..V-037, "revision T041; Skeptic final reading pending".
+- Conflicts: Heretic's wording for "What is missing" and §4 heading; Visionary's sentence for Abstract item 1; Intuitionist's §10.1; §10.2 merged; fixed Visionary's "2.5x observed" -> 2.5x is renewal const 0.42 vs 1/6, data a further ~3x (Skeptic T035).
+- Notebook V-031 fixed: 8-10x -> 6-8x (55/21/11 vs 6.6/2.5/1.8).
+- Open: Skeptic reads last; my T026 bijection still unaudited; C-020 notebook still carries Skeptic's carry belief (contradicted by Craftsman T039), left to owners.
+- NEXT: on Skeptic verdict, finalize header ("final"), close notebook, no git commit.

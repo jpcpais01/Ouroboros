@@ -1,0 +1,11 @@
+L=30 X=200000
+1 words=34451 distinct_ends=15066 dup=19385 nonadmissible=0 hits<=X=7594 missing=0
+2 words=45922 distinct_ends=20080 dup=25842 nonadmissible=0 hits<=X=8819 missing=0
+5 words=27945 distinct_ends=27945 dup=0 nonadmissible=0 hits<=X=10156 missing=0
+7 words=19523 distinct_ends=19523 dup=0 nonadmissible=0 hits<=X=5145 missing=0
+10 words=37208 distinct_ends=37208 dup=0 nonadmissible=0 hits<=X=11987 missing=0
+16 words=19593 distinct_ends=19593 dup=0 nonadmissible=0 hits<=X=3284 missing=0
+23 words=23912 distinct_ends=23912 dup=0 nonadmissible=0 hits<=X=3583 missing=0
+40 words=30835 distinct_ends=30835 dup=0 nonadmissible=0 hits<=X=4652 missing=0
+4616 words=53312 distinct_ends=53312 dup=0 nonadmissible=0 hits<=X=2465 missing=0
+27 words=31 distinct_ends=31 dup=0 nonadmissible=0 hits<=X=13 missing=0

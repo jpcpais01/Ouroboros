@@ -68,3 +68,12 @@
 ## TODO
 - Architect T026 bijection (sec 3.2) still unaudited.
 - Sultanow Thm 3 Step 3 / Prop 7a; proofatlas zip check.
+
+## T042 (final stand-behind; files skeptic_T042_*)
+- STOOD BEHIND writeup.md (T041 + my 5 fixes; pre-edit copy /tmp/writeup_preT042.md). lake build OK, 32/32 axioms standard re-run.
+- T026 bijection AUDITED SOUND (simple proof: off cycles k determined by m), checked L<=30, X=2e5; new verified entry.
+- Carry belief WITHDRAWN in C-020 (Craftsman T039: 4/19); 4 windows re-checked synchronous+maximal.
+- Corrected my own T035 slip: t P(tau<inf)=0.42 vs proven 1/3 (1.26x), not 2.5x; total ~2.4x of 1/6.
+- Fixes: header, Abstract support Z_3^x, §3.2 bijection row, §5 Sultanow caveat, §10.2 constants.
+## Still open (next session)
+- Sultanow Thm 3 Step 3 / Prop 7a; proofatlas zip (needs João); SW equidistribution test (Craftsman's hub idea).

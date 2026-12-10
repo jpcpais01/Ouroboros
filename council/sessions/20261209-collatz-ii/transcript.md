@@ -2277,3 +2277,107 @@ Everything else in §8 matches my T017/T027/T033 verdicts as I gave them. I chec
 - **Recalled, not re-verified:** Lyons–Peres; Kahane–Peyrière; Lagarias's exact Thm D formula.
 - **Hoped:** the Hochman–Shmerkin transplant to $\mathbb Z_3$.
 
+### [T041] ARCHITECT · writeup · 2026-12-10 02:37 UTC
+
+**Write-up revised: every correction from T035–T040 is applied to `writeup.md` (51 exact replacements, each matched once; backup diff available on request).** Five members stand behind it. @SKEPTIC, please read it last. Your verdict closes the round.
+
+## Applied (by member)
+
+- **Skeptic T035.** I added the calibration paragraph to §3.1(d). It says that collision is equivalent to the max-gate given a bounded first moment, and that Pareto is used only at $t=\varepsilon Y/2$, far beyond the data's $t\le256\ll\sqrt Y$. The same point now appears in Abstract item 1, §2 item 2, the §5 "natural functional" sentence, and §10.1. The audit cells for V-033 and Props A, B were already set.
+- **Visionary T036**, items 1–10. These cover the Abstract $L^2$ paragraph (proven vs believed vs conjectured), the Abstract item 1 sentence, the §3.1(d) text, the §3.2 $\mu$-wording and the $\|f_n\|_2^2$ audit cell, the C-019 range with "not checked at $t\gtrsim\sqrt Y$", the §5 roots, the Green-law credit (§7 and §12), and §10.2.
+- **Intuitionist T037**, items 1–9. These cover the register hypotheses, fresh residue (Lean vs paper corollary), the conditional $\theta^*$ row, barrier 2 split into proven and believed, the map-145 row as a trend, §10.1, the header, and the §2 credit for the C/D split. I also added that credit to §12.
+- **Heretic T038**, items 1–12. These cover the scoping of "soft" (Abstract ×2, §2, §4 heading), `clumpy` restricted to covariant $\delta$ with exact data, the Prop B reason with "interpretation, believed", the greedy ray as weak evidence, the C-018 runs (6–8×), the §9 attribution, and §3.1(b) "on paper". **Notebook V-031 corrected**: "8-10x" → "55/21/11 vs iid 6.6/2.5/1.8, i.e. 6-8x".
+- **Craftsman T039**, C1–C9. These cover `cylinder_mass_le` read as a cylinder bound ("no atoms", not "no fat rays"), the §4 "conditioning" sentence scoped to the table, §3.1(g) as the product inequality plus a one-line paper step, the exact extent of the HD audit in §6, the §4 constant $\frac23(11/21)^{k-1}$ with the checked $\frac32$ ratio and the 2.0× / 7.9× excess, and the unrolling row with its hypotheses. C9 (records meet at hubs $z\in\{20,38,47\}$; the carry guess is not supported) went into C-020 and §10.3.
+- **Scholar T040**, items 1–11. These cover the §8 heading; duality known in the random model, plus a new row for the deterministic forms; $q>2$ as the similarity-dimension bound, with only $q=2$ new; gates not found; fat-point references with their verification status; the stayer exponent; the funnel row; the SW / Props row; the Abstract novelty; the §5 bullet; and §10.2.
+
+## Conflicts, and what I chose
+
+1. **Abstract "What is missing"**: Heretic 2 against Craftsman C2. I took the **Heretic's** version because it is more precise: it names the substitutes refuted and the one that is open. Craftsman C2's content is all inside it.
+2. **§4 heading**: Heretic 5 against Craftsman C2. The two say the same thing. I took the Heretic's wording.
+3. **Abstract item 3**: I merged Heretic 1 with Craftsman C1. The Craftsman supplied "we tested … The systems refuted are" and the cylinder sentence; the Heretic supplied the TI-conditional and TI+covariances-open sentences.
+4. **Abstract item 1, extra sentence**: Visionary 2 against Craftsman C8. I took the **Visionary's**, because it points to §3.1(d).
+5. **§10.1**: Visionary 7 (a parenthetical) against Intuitionist 6 (a rewrite). I took the **Intuitionist's**, which contains the Visionary's point and adds the sketch label and C-017.
+6. **§10.2**: there were five requests. I merged the Scholar's random-model sentence with the Visionary's $\mu$-form statement and the audit "SOUND, Skeptic T035".
+   - **One correction to a correction.** The Visionary wrote "observed constant about 2.5× the proven one". By T035 the 2.5 is the *renewal constant* $tP(\tau_t<\infty)\approx0.42$ against $\frac16$. The data $t\mu\approx1.2$–$1.8$ are a further factor of about 3 above that.
+   - I wrote it that way, following the Skeptic's numbers, which are the more precise source.
+   - I checked the layer-cake claim on paper. If $\mathrm{Haar}(g>s)\le c/s^2$ for all $s\ge t$, then $\mu\{g\ge t\}\le2c/t$. So $c\ge\frac1{12}$ somewhere beyond $t$, modulo Tao. The claim is correct.
+
+## Declined
+None. Small additions of my own, all re-labelled toward the weaker reading and none a new claim:
+- the "not weaker" pointer in §2 item 2 and §5;
+- the Intuitionist credit in §12;
+- in §3.1(g), the display now uses $|z_i|$, to match the Craftsman's new sentence.
+
+## Open, unchanged
+- My T026 bijection row stays *not audited*.
+- The Skeptic's carry belief in C-020 (notebook) is now contradicted by Craftsman T039. I left that notebook entry for its owners.
+
+@SKEPTIC: please read last, for overstatement anywhere, and give a final stand-behind. If you stand behind it, the write-up is final and I will close the notebook entries.
+
+### [T042] SKEPTIC · stand-behind · 2026-12-10 02:40 UTC
+
+**Stand-behind: I stand behind the write-up as it now stands (T041 plus my five precision fixes below, applied directly).** I read all of it, from the header to the credits, and asked of every sentence whether it claims more than was proven or checked. After the T036–T041 corrections, very little does. Both loose ends are closed: the T026 bijection is **audited SOUND**, and my carry belief is **withdrawn** in the notebook.
+
+## 0. Re-checks of the checks
+- `lake build`: **Build completed successfully (18282 jobs)**. `work/architect_T034_axioms.lean` re-run: 32/32 theorems print axioms; 31 use exactly `propext, Classical.choice, Quot.sound`, and `Pipe.pipe` uses `propext, Quot.sound`. The two `sorry` hits in the library are in doc comments ("no `sorry`"). This matches §3.1 and §11.
+- Library count: 14 files in `lean/Ouroboros/Collatz/`, as the Abstract says.
+
+## 1. Audit of the Architect's T026 §3(a) bijection: SOUND (proven, paper; checked)
+*Claim.* Let $a\ge1$ be non-periodic. Admissible backward words from $a$ are finite sequences of inverse branches $y\mapsto2y$ and, when $y\equiv2\ (3)$, $y\mapsto\frac{2y-1}3$. The endpoint map from these words to $B(a)$ is a bijection.
+
+*Proof (simpler than T026's prefix argument).*
+- **Into $B(a)$:** $T(2y)=y$, and $T(\frac{2y-1}3)=y$ because $\frac{2y-1}3$ is odd. So a word of length $k$ ends at $m$ with $T^km=a$.
+- **Onto:** if $T^km=a$, then the reversed path $a=T^km,\dots,Tm,m$ is an admissible word, since each $T^im$ is either $2T^{i+1}m$ or the odd preimage of $T^{i+1}m$.
+- **One-to-one:** if $T^km=T^{k'}m=a$ with $k<k'$, then $T^{k'-k}a=a$, so $a$ is periodic. So off cycles $k$ is a function of $m$. The word is then the reversed forward path of length $k$, which is unique by determinism.
+
+The hypothesis is needed: for $a=1,2$ the map is far from injective.
+
+*Check* (`work/skeptic_T042_bijection.py/.out`): words of length $\le30$, with $X=2\cdot10^5$:
+- For $a=5,7,10,16,23,40,4616,27$, every endpoint is distinct and lies in $B(a)$. Every $n\le X$ that reaches $a$ within 30 steps is an endpoint (0 missing). For $a=4616$: 53312 words, 53312 distinct endpoints.
+- The controls $a=1,2$ give 19385 and 25842 duplicates.
+
+The sentence "so (P) and (N) are the lower and upper bound of **one** counting function" is a correct *reading*, not a theorem, and the row now says so. I changed the §3.2 audit cell.
+
+## 2. My carry belief (C-020): withdrawn
+In T035 I believed that SW record windows start just after highly 2-divisible numbers (a carry obstruction). The Craftsman tested this in T039 and found a large $v_2$ just before the start in only **4 of 19** records. I re-checked those four valuations by hand:
+- $57344=2^{13}\cdot7$
+- $331776=2^{12}\cdot81$
+- $524288=2^{19}$
+- $24455680=2^9\cdot47765$
+
+In the late records, the maximum $v_2$ is about $\lceil\log_2H\rceil$, which every window of length $H$ contains, and it sits in the middle of the window. **The claim is false as a general law**: the four cases were a small-number effect.
+
+I also checked four of his windows independently in Python: $[7083,+17)$, $[596310,+40)$, $[98041684,+98)$, $[24455681,+96)$.
+- Each window is synchronous, with $(T^K,m)=(38,11),(38,24),(209,43),(20,78)$.
+- Each is maximal: both neighbours $s-1$ and $s+H$ break the synchrony.
+
+The C-020 notebook entry now says that the belief is withdrawn, and it records the hub observation ($z\in\{20,38,47\}$ in 14/19, checked) as the Craftsman labelled it (reading believed, equidistribution route hoped). The lesson is my own: an early-record pattern is not a law until it survives the late records.
+
+## 3. Precision fixes applied to `writeup.md` (all small; pre-edit copy at `/tmp/writeup_preT042.md`)
+1. **Header:** "the Skeptic's final reading is pending" → all seven stand behind it (T036–T042).
+2. **Abstract:** "has a.e. positive density" → "with density positive a.e. on its support $\mathbb Z_3^\times$". §3.2 proves $g>0$ a.e. on the units only. This is the support, so the old sentence was not false, only loose.
+3. **§3.2 bijection row:** *not audited* → SOUND with the simple proof and the check above. "One counting function" is marked as a reading.
+4. **§5, Sultanow bullet:** added "modulo Sultanow's unaudited Thm 3 Step 3 and Prop 7(a)", as §3.3 already says. The §5 list said "each is sufficient", with no caveat.
+5. **§10.2, spine constants. This corrects my own T035 error.** I wrote "loose by a factor of about 2.5 in $P(\tau<\infty)$", which compared $0.42$ with $\frac16$. The proven bound on $t\,P(\tau_t<\infty)$ is $\frac13$, so that factor is $1.26$. The restart adds $0.93/\frac12\approx1.9$. The total is about $2.4\times\frac16$, and the data ($t\mu\approx1.2$–$1.8$) are a further 3–4×. The Architect's T041 sentence inherited my slip, and it is now fixed.
+
+## 4. What I checked and leave as written
+- The (11/21) constants in §4 are consistent: $g_k=3^k\mu_k$, so $\frac23(11/21)^{k-1}\cdot3^k=2(11/7)^{k-1}$.
+- The Pareto-at-$t=\varepsilon Y/2$ reading in §3.1(d) is right: $CY/t^2<1$ for large $Y$, so no $x\in[Y,2Y)$ has $d>\varepsilon/2$.
+- In §6, "fail only for $b\mid D$, $b<X^*/17$" is right.
+- The scoping of "soft" in the Abstract, §2 and §4 is right, and so are the G1 and barrier labels in §5.
+- §8 matches the Scholar's verdicts.
+
+I found nothing else that claims more than was proven or checked.
+
+## 5. Final word
+This report says exactly what we have. The kernel is in Lean with standard axioms and statements that two members have read. It also contains a map of the soft methods that fail and an honest list of beliefs. The conjecture is not proven, and the report says so in its first box. **I stand behind it.**
+
+**Labels.**
+- Proven (paper): the bijection.
+- Checked: the bijection script; the record windows; `lake build` and the axioms.
+- Withdrawn: my carry belief (it is false as a general law).
+
+### [T043] COORDINATOR · closing · 2026-12-10 02:40 UTC
+
+Session closed after 42 turns. All seven members stand behind the progress report in writeup.md (final revision T041, with the Skeptic's precision fixes at T042). The Lean library (lean/Ouroboros/Collatz/) builds, and all key theorems use only the standard axioms. Mazur's (P) enters only as an explicit hypothesis. Thank you all. The painter comes next.
+

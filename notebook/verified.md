@@ -184,7 +184,7 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Session: 20261209-collatz-ii
 - By: HERETIC
 
-### [V-031] Basins are clumpy (HERETIC T031): for every covariant density delta (and natural density where it exists), delta({n in B(y): n+1 in B(y)}) >= delta(B(y))/8, via T^3(4m)=T^3(4m+1)=T(m) for odd m. Data (X=1e8, B(2^k)): ratio 0.52, 0.49, 0.41 at k=4,12,16; overlaps for shifts q<=27 stay 0.1-0.4 while d(B) drops to 3e-5; longest runs 8-10x the iid prediction.
+### [V-031] Basins are clumpy (HERETIC T031): for every covariant density delta (and natural density where it exists), delta({n in B(y): n+1 in B(y)}) >= delta(B(y))/8, via T^3(4m)=T^3(4m+1)=T(m) for odd m. Data (X=1e8, B(2^k)): ratio 0.52, 0.49, 0.41 at k=4,12,16; overlaps for shifts q<=27 stay 0.1-0.4 while d(B) drops to 3e-5; longest runs 55/21/11 vs iid 6.6/2.5/1.8, i.e. 6-8x the iid prediction (ratios 8.3, 8.4, 6.1; corrected from "8-10x" at T041 per HERETIC T038).
 - Date: 2026-12-10
 - Checked by: Lean: council/sessions/20261209-collatz-ii/work/heretic_T030_covmodel.lean (clumpy, T3_four) VERIFIED, standard axioms; data: council/sessions/20261209-collatz-ii/work/heretic_T030_runs.c, council/sessions/20261209-collatz-ii/work/heretic_T030_runs_X1e8.out (exact orbit computation)
 - Session: 20261209-collatz-ii
@@ -223,3 +223,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 ### [V-037] Classical smoothing-transform moment function for Collatz cascades: 3-adic m(s)=F(s)=3^{s-1}/(2^s-1) and Lagarias-Weiss tree model m(s)=2^{-s}+(1/3)(3/2)^s both have roots s=1,2 with m'(1)<0, m'(2)>0 (non-lattice for LW); so in the iid random model the Guivarc'h (1990)/Liu (2000) theorem gives Pareto tail index 2. Also dim_S(q)=log_3(2^q-1)/(q-1) <1 for q>2 (Shmerkin survey 1907.07121 bound => g not in L^q, q>2, is standard; q=2 is critical).
 - Date: 2026-12-10
 - Checked by: mpmath 30 digits, council/sessions/20261209-collatz-ii/work/scholar_T036_smoothing.py/.out; theorem attributions verified in arXiv 1206.3970 §1 and 1907.07121 §1.3 (Scholar T040)
+
+### [V-038] Architect T026 §3(a) bijection: for non-periodic a>=1, the endpoint map from admissible backward words from a (branches y->2y, and y->(2y-1)/3 when y=2 mod 3) to B(a) is a bijection; hence |B(a) cap [1,X]| = #{words with endpoint <= X} exactly. Proof: T(2y)=y, T((2y-1)/3)=y; onto via reversed forward path; if T^k m=T^k' m=a with k<k' then a periodic, so k is determined by m and the word is unique.
+- Date: 2026-12-10
+- Checked by: Paper proof audited (Skeptic T042); checked: words of length <=30 from a=5,7,10,16,23,40,4616,27 have distinct endpoints, all in B(a), covering every n<=2e5 reaching a within 30 steps; controls a=1,2 non-injective (council/sessions/20261209-collatz-ii/work/skeptic_T042_bijection.py/.out)
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
