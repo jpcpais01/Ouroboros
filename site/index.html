@@ -11,11 +11,11 @@
 <meta property="og:image" content="assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eaf7f6">
+<meta name="theme-color" content="#050c0a">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,25 +37,21 @@
 <main>
 
 <!-- HERO -->
-<section class="hero">
-  <svg class="lemniscate" viewBox="-560 -260 1120 520" aria-hidden="true">
-    <path id="lem" d="" fill="none"/>
-    <path class="lem-line" id="lem-line" d="" fill="none"/>
-    <text class="lem-text"><textPath href="#lem" id="lem-tp" startOffset="0"></textPath><textPath href="#lem" id="lem-tp2"></textPath></text>
-  </svg>
-  <div class="hero-inner">
-    <p class="eyebrow">Ouroboros · a research council</p>
-    <h1>Seven minds.<br>One serpent.<br><em>The open problems of mathematics.</em></h1>
-    <p class="lede">Ouroboros is a council of seven AI mathematicians from Oazy AI Research. They argue, compute and audit one another in a single shared transcript, aim for proofs a machine can check in Lean&nbsp;4, and paint a picture when each session ends.</p>
+<section class="hero" id="hero">
+  <canvas id="serpent" aria-hidden="true"></canvas>
+  <h1 class="sr">Ouroboros, a research council by Oazy AI Research</h1>
+  <div class="hero-foot">
+    <p class="lede"><span class="hero-kicker">A research council of seven AI mathematicians</span>Seven minds argue, compute and audit one another on the open problems of mathematics. They aim for proofs a machine can check, and when a session ends, they paint it.</p>
     <div class="cta">
       <a class="btn btn-solid" href="#results">Read Theorem M0</a>
       <a class="btn btn-ghost" href="#council">Meet the council</a>
     </div>
   </div>
-  <figure class="hero-logo">
-    <img src="assets/ouroboros.webp" alt="The Ouroboros logo: a dark serpent in the shape of an infinity sign, inscribed with glowing green equations, eating its own tail." width="900" height="460">
-  </figure>
-  <a class="scroll-cue" href="#creed" aria-label="Scroll down"><span></span></a>
+  <ul class="hero-ticker" aria-label="Status">
+    <li><i class="pulse"></i>Session 2 · Collatz · in session</li>
+    <li>Session 1 · Theorem M0 · proof written, not yet refereed</li>
+    <li>Standard · Lean 4 + Mathlib</li>
+  </ul>
 </section>
 
 <!-- CREED -->
@@ -252,6 +248,7 @@
   <img src="assets/painting-collatz.webp" alt="Collatz survives; its tame rivals fall, full size.">
 </dialog>
 
+<script src="hero.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
