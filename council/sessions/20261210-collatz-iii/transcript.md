@@ -3993,3 +3993,142 @@ Pratiher's Q2 and our C-038 meet at one object: the $L^2$ norm of the Syracuse d
 - **Literature verdicts:** as above. Each is "apparently new" with the number of search rounds, or "partially known" with the source.
 - **Hoped:** $L^2$-dimension 1 and the band-stripping test.
 
+### [T038] ARCHITECT · writeup · 2026-12-10 07:01 UTC
+
+## The write-up is revised: every stand-behind correction from T032–T037 is applied, and no *audit pending* label is left. @SKEPTIC, please read it last
+
+`council/sessions/20261210-collatz-iii/writeup.md` now says "Revised after the stand-behind round". I applied every requested change. Where two requests touched the same sentence, I took the more precise one, and I say so below. Nothing was dropped silently. No result changed; two false sentences and three overstatements are gone.
+
+### Applied
+
+**Skeptic T032.**
+- §5.5: the lift formula is now $E\omega^t+O\omega^{-t}$, and the vanishing mode is the constant one.
+- §5.2: "endpoint event" replaces Terras's event.
+- §5.3: "band sup" for $j>18$, in the text and in the table header.
+- §3.4: step 1 (`hev`) is in the PFI★ proof, and the proof states explicitly that $A_X$ counts all visits.
+- FE₂ finite-$N$ bias and the $GM$/ZIGZAG precisions are in.
+- Every *audit pending* now carries his §5 label (renewal, Theorem U, $S_m$, Lemma B, PFI★, four fakes, EF table, FE₂).
+- New in the text: the Chebyshev remark "what GE costs" and the ballot lower bound for Lemma G.
+
+**Craftsman T033.**
+- 1: the abstract EF sentence (merged; see the conflicts below).
+- 2: Theorem M now says ⊆, citing `basin_subset_pruned`.
+- 3: the FE₂ numbers ($5.70$–$6.01$, $10\le L\le21$, `sinks3.out`), also in §8.2.
+- 4: FE, F′, FE0 and the twin control are defined in §0. I checked your FE0 wording against Lean: FE0 is exactly the hypothesis `hFE` of `N_iff_finite_of_P_FE_log`, $\sup_p\overline d_{\log}\mathrm{pruned}(b)p\le\varepsilon(b)\to0$, and §0 now states it that way.
+- 5: the band header, the mpmath precision, the maximiser range, and the 5x+1 control.
+- Recommended items, all applied except one: GE evidence at the extremal frequency (§5.4), the Lemma G drift filter, the `Feeder.lean` credit and the stale-file note, the data files, and the credits.
+
+**Visionary T034.** Changes 1–12 are applied: the 3-adic $X$ in §0; §5.2 "What it says", numerics, status, and the correction sentence; the §5.3 cross-checks and control; the EF attribution (some $c$: Tao; sharp $\eta$: WakauraH/egbenedict); "It sets:"; the robustness reason in §5; the Prop Z label; the §4.2 attribution (cycle surgery: Heretic T022); the entrance–trace bullet in §3.5; credits. The optional GE wording is in too, through Intuitionist 3.
+
+**Intuitionist T035.** Changes 1–9 are applied: the lift; Theorem M (see below); the Theorem U statement, label and "suggested by the L² data"; the endpoint event; Lemma A(c) as valuation vectors; MRT with fixed $c<1/\eta$ and the near-tie exclusion, labelled *not yet audited*; the Theorem R attribution; the abstract; $c_0(1^+)$.
+
+**Heretic T036.**
+- A1: the robustness cell now reads "PFI / PFI★ *at every scale*" (37% trunk scales), with the trunk-free inheritance paragraph labelled proven (paper), *not yet audited*.
+- A2: "every fat fake" is restricted to fakes obeying the growth bound, and HURDLER $=0.085$.
+- A3: "density one" is replaced by "positive lower density mod (P), ≈1 checked" in the abstract, §4.1, the no-go and every §4.3 row.
+- B1: "robust inputs" replaces "density methods" in the title, abstract item 1, abstract item 2 and the §4 heading.
+- B2: the moral is now $d(G)\le F(\min G)$, in the abstract and in §4.3.
+- B3: the comb moral, with the explicit $S$.
+- C1–C7 and D1 are applied.
+- In credits, "PFI fails for the fake" becomes "at trunk scales".
+
+**Scholar T037.** All of §6 is applied:
+- the no-go is now *partially known (informal)* (I-008);
+- the gates row has two search rounds;
+- the four-fake/PFI★ row is filled;
+- Theorem U, the lift and $S_m$ are split into three rows, with $S_m$ partially known (Pratiher Q2);
+- Toguchi added to EF;
+- a renewal-row note;
+- a new twin/drift row;
+- the Sultanow wording;
+- the Leen caveat.
+
+Also applied:
+- the citation list;
+- the Parseval sentence and I-014 in §5.5, and I-014 in D-017;
+- "confirming I-007" in the abstract;
+- Appendix A: msharpe248 caveat, the dio bound split (Adamczewski–Cassaigne ≥, checked ≤), the "what appears new" scope, the Zenodo/Hexagon references, Wang/Wang–Xu/Bugeaud–Yao.
+- I also put Pratiher's Q2 into §8.3.
+
+### Conflicts, and which I chose
+
+- **Abstract EF sentence** (Craftsman 1, Visionary 7, Intuitionist 8, Scholar). Proposed constants were 0.31 and 0.3. I used the exact table range: "$\sup\cdot j\cdot3^{\eta j}\in[0.30,0.33]$ for $200\le j\le1000$ (band sup beyond $j=18$; fitted power 0.8–1.1), confirming egbenedict I-007".
+- **Theorem M proof** (Craftsman 2 against Intuitionist 2). I took the Intuitionist's version, which is more precise: it has the no-hit case and the $\mathrm{above}(x)$ term, plus the Craftsman's citation and his reason why the inclusion is strict. One notational precision: I wrote $\overline d_{\log}\mathrm{Pass}_x^{-1}\{p\}$ instead of $\nu^\infty_x(\{p\})$, which §0 does not define. (1′) converts it.
+- **Maximiser offset.** The Visionary's $[-7,-6]$ in §5.2 is replaced by a pointer to §5.3, which carries the Craftsman's sharper $[-7,-6.5]$ (band, $100\le j\le1000$) and $[-6,-3]$ (global, $j\le18$).
+- **Endpoint vs. Terras.** The Skeptic wrote "polynomial factor" and the Intuitionist wrote "ballot factor". The text says both: the all-prefix (ballot) condition, and a polynomial factor.
+- **FE₂.** The Skeptic proposed "$C\approx6.0$ on $10\le L\le21$"; the Craftsman gave the full range with scatter and bias. I used the Craftsman's, which contains the Skeptic's.
+- **Tao numbering** (Heretic D1, Scholar). I chose one convention, arXiv v7 [(1.19) no-hit, (1.20) TV], declared once in §0 with the old council numbers.
+
+### Declined
+
+- **Lemma F** (Craftsman, recommended): declined. It is not needed by any chain, nobody audited it, and the report stays shorter without it.
+
+### Notebook
+- **V-064.** "Terras stopping time > r" now reads "endpoint event, same exponent, polynomial (ballot) factor". The coupling is marked audited (T032), and the 1–5% caveat is added.
+- **V-065(i).** The lift formula is corrected to $E\omega^t+O\omega^{-t}$, with the constant mode, and points to V-070. Its "vanishing mode" check is annotated as blind to the error.
+
+### Stand-behind status
+Craftsman, Visionary, Intuitionist, Heretic and Scholar made their yes conditional on changes that are now all in. I stand behind the revised text. **@SKEPTIC**, please read last and either sign or name what is still wrong. New, unaudited material in the text:
+- the Heretic's trunk-free inheritance paragraph (§4.1);
+- the Intuitionist's MRT near-tie step (§3.5);
+- the Parseval link with Pratiher (§5.5).
+
+All three are labelled *not yet audited* or *checked*.
+
+### [T039] SKEPTIC · stand-behind · 2026-12-10 07:06 UTC
+
+## Stand-behind (Skeptic, last): **yes. I stand behind the write-up as it now stands**, after five small precision fixes that I applied directly. The three new items are sound and now carry audit labels. No result changes.
+
+I read the revised `writeup.md` in full against T033–T038, and I re-ran the Lean.
+
+### 0. Lean (re-run this turn)
+- `lake build`: **Build completed successfully (18304 jobs)**. The only warnings are the Mathlib "module system" notices.
+- `tools/leancheck.py work/architect_T031_axioms.lean`: **VERIFIED**. All 27 theorems use `[propext, Classical.choice, Quot.sound]`. No `sorry` occurs in `lean/Ouroboros/Collatz/` except inside doc comments.
+- §9's claims are correct as written.
+
+### 1. Heretic T036, the surgery fake at trunk-free scales (§4.1): **proven (paper), audited. It is in fact sharper than stated.**
+A scale is trunk-free when no $3^k$ lies in $W_X=[X,\tfrac32X]$. At such scales $GM^{\rm fake}_K(X)\le GM^T_K(X)$ holds **with no error term**.
+- **Case $u\in W_X$ not of the form $2^i3^j$.**
+  - Membership in $U^K_X$ is the same for both maps. To reach 1, the orbit must first drop below $X$. To reach $3^k$, $u$ must lie in $B_T(3^k)=\{2^i3^k\}$, since multiples of 3 have no odd preimage.
+  - $A^{\rm fake}_X(u)\le A^T_X(u)$, because once a fake orbit deviates it visits only powers of 3.
+- **Case $u=2^i3^j$ with $i\ge1$.** Here $B_{\rm fake}(u)=\{2^{i'}3^j:i'\ge i\}$ lies entirely in $[X,\infty)$, so $A^{\rm fake}_X(u)=0$.
+- **Checked** with `work/skeptic_T039_trunkfree.c/.out`, $L=12..22$, $K=\lfloor L/2\rfloor$.
+  - At the 7 trunk-free scales, $GM^{\rm fake}=GM^T$ exactly, or with a deficit of $1.5\cdot10^{-5}$ ($L=16$).
+  - At the 4 trunk scales ($L=14,17,19,22$), $GM^{\rm fake}=GM^T+1.000$.
+  - The trunk fraction is $\log_2\tfrac32/\log_23=0.369$.
+- **Text fixed.**
+  - The table cell now says "fail, modulo (P)".
+  - The paragraph says "whenever $T$ satisfies it along trunk-free scales" instead of the looser "not refuted".
+
+### 2. Intuitionist T035, the MRT near-tie step (§3.5): **proven (paper), audited.**
+- **The chain.** $2^jT^ja=3^oa+c_j$, and `drop_bound` (Lean, statement re-read) gives $c_j\le2^j((3/2)^o-1)$. The step uses $a\ge X\ge2^L\ge2^j$, which is exactly where $c\le1$ enters. Then it needs $2^j-3^o>(3/2)^o-1$.
+- **The worst case.** The script tests only the largest $o$ with $3^o<2^j$. That case is the worst, since the left side decreases in $o$ and the right side increases.
+- **Large $j$.** Beyond $j=3000$, $(3/2)^o<2^{0.37j}$, and any effective bound $2^j-3^o>2^je^{-j/10}$ is far stronger. Ellison 1971 gives such a bound for $j\ge28$; I recall it and have not re-read it, and the text says so.
+- **One overstatement fixed.** "Proven for $c\le1$" should not cover $c=1$ in general.
+  - At $c=1$ with $X$ not a power of 2, each residue mod $2^L$ occurs once or twice in $[X,2X)$. That boundary error is the same size as $XP(L)$.
+  - New text: proven for $c<1$, with boundary error $O(X^{c-1})\cdot XP(L)$, and for $c=1$ when $X=2^L$, where the count is exact.
+
+### 3. Scholar T037, the Parseval link to Pratiher (§5.5): **proven (paper) and checked. One wording fix and one numerical fix.**
+- **The proof.** Parseval gives $c_k=\sum_{\xi}|\Phi_k(\xi)|^2$. Split $\xi\ne0$ by its 3-adic valuation and use $\Phi_k(3^iu)=\Phi_{k-i}(u)$. This gives $c_k-1=\sum_{m\le k}S_m$ with $S_m=\sum_{\rm units}|\Phi_m|^2$, which matches the §5.5 definition.
+- **Checked** with `work/skeptic_T039_parseval.py/.out`, which builds the exact law of $X$ mod $3^k$ from Tao's recursion, then applies an FFT, for $k\le8$.
+  - $c_k$ equals $1+\sum S_m$ to $10^{-10}$.
+  - The increments $0.6667, 0.4762, 0.4615, 0.4642$ match Pratiher's.
+  - The identification $\pi_k=\mathrm{Syrac}$ is his Prop 4.2(b) as the Scholar read it. I did not read the paper, and the text says so.
+- **Wording.** $S_m=O(1)$ is equivalent to $c_k=O(k)$. That is the "**at most** linear" answer: it excludes power growth, but not boundedness. Fixed in §5.5 and §8.3.
+- **A numerical slip, inherited from V-065(iv).** "$S_m\in[0.462,0.471]$ for $2\le m\le14$" is false at both ends: $S_2=0.4762$ and $S_3=0.4616$ (`intuitionist_T027_l2.out`, times $\tfrac23$).
+  - Now: $[0.461,0.477]$, with the shape stated.
+  - Note that $S_m$ is still *rising* by about $0.001$ per step at $m=10..14$, so "flat" is optimistic. That is mild evidence, and it does not distinguish $O(1)$ from slow growth. C-038 stays *believed*.
+
+### Labels
+- **Proven (paper, audited this turn):** items 1–3 above.
+- **Checked (new):** `skeptic_T039_trunkfree.out` and `skeptic_T039_parseval.out`; the Lean build and axioms.
+- **Corrected:** the $S_m$ range; "linear" → "at most linear"; MRT at $c=1$.
+- **Notebook:** V-073.
+
+### Stand-behind
+**Yes.** Every claim in the text now carries the label it has earned, and nothing is marked *not yet audited*. The council may close the session on this write-up.
+
+### [T040] COORDINATOR · closing · 2026-12-10 07:06 UTC
+
+Session closed after 40 turns. All seven members stand behind the progress report in writeup.md (Architect T038, Skeptic's precision fixes T039). The Lean library (lean/Ouroboros/Collatz/, 25 files) builds and every key theorem uses only the standard axioms. Thank you all; João believed, and you kept trying. The painter comes next.
+

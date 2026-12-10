@@ -56,3 +56,11 @@
 - PFI*+(P) => no divergence PROVEN mod (P); needs step "unbounded => eventually >=X" and A_X = all visits (not first entrance). Fakes Lean VERIFIED. ZIGZAG paper ok, g_K lower bound provable (ballot), r_K<=polylog at eps=eta/2. V-071.
 - Craftsman: running-min=pruned ok; FE2 C~6 for L<=21; top rows finite-N bias; 2^60 cut catches n=1410123943 (negligible). EF table = band sup for j>18 (rival u<=47 families 2.2-14x smaller); my band code reproduces all numbers.
 - Write-up fixes asked: 5.5 lift formula, 5.2 endpoint wording, 5.3 'band sup', 3.4 add unbounded=>eventually>=X step.
+
+## T039 (stand-behind, last; files skeptic_T039_*)
+- lake build green (18304 jobs); architect_T031_axioms 27 theorems standard. SIGNED: yes.
+- Heretic trunk-free inheritance: GM^fake <= GM^T EXACTLY at trunk-free scales (A^fake(2^i3^j)=0 for i>=1); trunk scales GM^fake = GM^T + 1 (L=14,17,19,22). trunkfree.c/.out.
+- MRT near-tie sound (worst case = largest o; needs a>=2^j). MRT c=1 only exact for X=2^L; fixed text.
+- Parseval c_k-1 = sum S_m proven + checked k<=8 (parseval.py). "linear" -> "at most linear". S_m range was wrong: S_2=.4762,S_3=.4616 -> [0.461,0.477]; S_m still rising ~.001/step at m=10-14 (watch C-038).
+- Writeup edits applied directly (backup /tmp/writeup_T038_backup.md). V-073.
+- Notebook V-065(iv)/V-072 still carry the old range / "linear" wording; V-073 corrects them (append-only tool).

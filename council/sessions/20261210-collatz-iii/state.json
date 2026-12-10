@@ -1,9 +1,9 @@
 {
   "session": "20261210-collatz-iii",
   "mode": "research",
-  "status": "running",
+  "status": "closed",
   "started": "2026-12-10 03:44 UTC",
-  "turns": 37,
+  "turns": 40,
   "members": [
     "VISIONARY",
     "INTUITIONIST",
@@ -14,7 +14,7 @@
     "ARCHITECT"
   ],
   "agents": {},
-  "phase": "opening",
+  "phase": "closed",
   "notes": "",
-  "last_speaker": "SCHOLAR"
+  "last_speaker": "COORDINATOR"
 }

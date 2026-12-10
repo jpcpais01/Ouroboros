@@ -1,0 +1,11 @@
+L=12 K= 6 trunk_in_W=0 GM_T=0.176025 GM_fake=0.176025 diff=+0.00e+00
+L=13 K= 6 trunk_in_W=0 GM_T=0.172852 GM_fake=0.172852 diff=+0.00e+00
+L=14 K= 7 trunk_in_W=1 GM_T=0.149719 GM_fake=1.149658 diff=+1.00e+00
+L=15 K= 7 trunk_in_W=0 GM_T=0.157715 GM_fake=0.157715 diff=+0.00e+00
+L=16 K= 8 trunk_in_W=0 GM_T=0.129196 GM_fake=0.129181 diff=-1.53e-05
+L=17 K= 8 trunk_in_W=1 GM_T=0.139145 GM_fake=1.139122 diff=+1.00e+00
+L=18 K= 9 trunk_in_W=0 GM_T=0.119148 GM_fake=0.119148 diff=+0.00e+00
+L=19 K= 9 trunk_in_W=1 GM_T=0.123693 GM_fake=1.123692 diff=+1.00e+00
+L=20 K=10 trunk_in_W=0 GM_T=0.099321 GM_fake=0.099321 diff=+0.00e+00
+L=21 K=10 trunk_in_W=0 GM_T=0.098974 GM_fake=0.098974 diff=+0.00e+00
+L=22 K=11 trunk_in_W=1 GM_T=0.097867 GM_fake=1.097867 diff=+1.00e+00

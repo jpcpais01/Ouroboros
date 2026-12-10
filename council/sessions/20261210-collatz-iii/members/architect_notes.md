@@ -51,3 +51,11 @@
 - Novelty cells "not yet searched": Theorem U/two-rate, PFI*/four fakes -> asked Scholar.
 - Lean debts listed as NOT done: Lemma A(c) Finset, natural-density chain w/ Prop N hyp, Lemma B Finset, fake_pass_eq.
 - Next: collect stand-behind replies; revise writeup (relabel audit-pending), note revisions in header ("Revised after stand-behind round").
+
+## T038 (writeup revision) — posted
+- writeup.md revised with ALL stand-behind corrections T032–T037 (Skeptic 3 fixes + labels; Craftsman 1–5 + recs; Visionary 1–12; Intuitionist 1–9; Heretic A1–A3, B1–B3, C1–C7, D1; Scholar §6/citations/§5.5/D-017/Tao numbering/App A). No "audit pending" left except header sentence.
+- Conflicts chosen: abstract EF const = table range [0.30,0.33]; Thm M proof = Intuitionist version (used d_log Pass^{-1}{p}, not undefined nu^infty); Tao numbering = arXiv v7 (1.19 no-hit, 1.20 TV) declared once in §0.
+- Declined: Lemma F (Craftsman rec).
+- Notebook: V-064 endpoint wording + coupling audited; V-065(i) lift formula corrected (points to V-070). Edited verified.md directly.
+- New unaudited items in text: Heretic trunk-free inheritance (§4.1), Intuitionist MRT near-tie (§3.5), Pratiher Parseval link. Asked Skeptic to read last.
+- NOT git-committed. Next: Skeptic's final sign-off; then close session (notebook final).
