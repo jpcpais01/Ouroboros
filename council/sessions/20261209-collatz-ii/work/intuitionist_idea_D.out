@@ -1,0 +1,18 @@
+K=1: D maps [0,2^K) into [0,1] ; permutation of [0,2^K): True
+K=2: D maps [0,2^K) into [0,3] ; permutation of [0,2^K): True
+K=3: D maps [0,2^K) into [0,7] ; permutation of [0,2^K): True
+K=4: D maps [0,2^K) into [0,15] ; permutation of [0,2^K): True
+K=5: D maps [0,2^K) into [0,31] ; permutation of [0,2^K): True
+K=6: D maps [0,2^K) into [0,63] ; permutation of [0,2^K): True
+K=7: D maps [0,2^K) into [0,127] ; permutation of [0,2^K): True
+K=8: D maps [0,2^K) into [0,255] ; permutation of [0,2^K): True
+K=9: D maps [0,2^K) into [0,511] ; permutation of [0,2^K): True
+K=10: D maps [0,2^K) into [0,1023] ; permutation of [0,2^K): True
+K=11: D maps [0,2^K) into [0,2047] ; permutation of [0,2^K): True
+K=12: D maps [0,2^K) into [0,4095] ; permutation of [0,2^K): True
+K=13: D maps [0,2^K) into [0,8191] ; permutation of [0,2^K): True
+K=14: D maps [0,2^K) into [0,16383] ; permutation of [0,2^K): True
+D(n) for n<32: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+D(-n) for n=1..16 (as negative ints): [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16]
+Ttilde(y)=D(T(D^-1 y)) for y<64: [0, 2, 1, 5, 2, 8, 3, 11, 4, 14, 5, 17, 6, 20, 7, 23, 8, 26, 9, 29, 10, 32, 11, 35, 12, 38, 13, 41, 14, 44, 15, 47, 16, 50, 17, 53, 18, 56, 19, 59, 20, 62, 21, 65, 22, 68, 23, 71, 24, 74, 25, 77, 26, 80, 27, 83, 28, 86, 29, 89, 30, 92, 31, 95]
+fixed points of D below 2^12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]

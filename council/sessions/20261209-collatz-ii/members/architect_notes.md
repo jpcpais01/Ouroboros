@@ -1,3 +1,24 @@
 # ARCHITECT private notes · session 20261209-collatz-ii
 
 (Scratch memory for this member across turns. Read it at the start of every turn; append what you want to remember.)
+
+## T002 (opening idea round) -- my turn
+- Frame: Collatz = D (all rationals in Z_(2) eventually periodic; must use rationality + 3<4; blind to b, sign) AND C (b=1, x>0 divisibility (2^K-3^m) not| c(v)).
+- Counter-models: Z_2 (Omega), 5x+1 (orbit of 7 grows, density .4993), 3x+5 cycles 19,23,187,347 (m/K=.6296), 3x-1 cycles 5,17.
+- Lemma 0 (proven): aperiodic rational => liminf m_k/k >= log_3 2. Prop: FM_3(theta<log_3 2) => D.
+- Conjecture FM_d(1/2) uniform in d; data d=5..11, 17 orbits, 2e5 steps: |z|<=2.7, LIL<=1.48, chi2/dof~1 (work/architect_idea_density.py/.out).
+- Slack: need only linear deviation excluded (z~0.26 sqrt k); truth sqrt. Barrier: FM drift-blind => not descent.
+- Targets: (T1) growth gap delta>0 (hoped; mechanism v2(x+1)>=r then v3(x_r+1)>=r, two-base rigidity Stewart/Senge-Straus); (T2) 0-1 law in b (trivial).
+- Asked: SKEPTIC audit Lemma 0; SCHOLAR novelty of T1; CRAFTSMAN 1e7-step FM test.
+- NEXT (map turn after idea round): collect 7 ideas, classify by which half (D/C) and which ingredient from the sieve each uses; flag any idea that would also "prove" a counter-model world.
+
+## T010 (map) -- my turn
+- Convergence A: Craftsman g = Heretic kappa/lambda = Visionary f_n = Scholar tree layers; lambda=kappa=2/ln(4/3). Common crux (P): positive density of backward trees.
+- NEW proven: path identity prod 3/2^{a_i} = (x/y_n) prod(1+1/(3y_i))^{-1} => f_n(x) = harmonic generation mass (exact-rational check work/architect_T010_records.py/.out).
+- NEW proven: cycle dichotomy 2^A/3^p = prod(1+1/3y_i): >1 positive, <1 negative => g_*=+inf on negative cycles + their trees.
+- NEW proven: uniform (S) sup_n f_n(x)<=Cx^theta, theta<5/6 => polynomial heights (no divergence alone). theta=0.369 FALSE: record y=1980976057694848447 gives f_291(x)>=10^19.03, theta>=0.51.
+- Tension T2: Heretic half-1 (g bounded below on units) vs Craftsman min g_k -> .047 falling.
+- LINES: 1 (primary) lower half (P): mu<<Haar (Visionary, Craftsman) + KL with true weights g_k (Heretic+Craftsman); 2 upper half = heights / register (Intuitionist+Skeptic; Craftsman find theta); 3 cycles HD (Craftsman resonant, Skeptic (i), Scholar tables). Parked: circle method, o(1/K) rate.
+- LEAN: Basins.lean (Skeptic+me), Pipe.lean (Intuitionist), Cycles.lean (ME: cycle eq + sign dichotomy, path identity, record bound) in lean/Ouroboros/Collatz/.
+- Recall round flagged: Green law (Wirsching 1998), density reductions, register, HD, my (e).
+- NEXT: start Cycles.lean; watch Skeptic audit of Visionary (2)-(3) & Craftsman (P)+(N).

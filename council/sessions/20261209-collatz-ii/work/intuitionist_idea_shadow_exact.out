@@ -1,0 +1,6 @@
+K=10: P(delta_9=1)=0.500000  joint(e,delta)={(0, 0): 0.264188, (0, 1): 0.235812, (1, 0): 0.235812, (1, 1): 0.264188}
+   last-5 delta block law x32: min 1.0000 max 1.0000 (32 patterns)
+K=14: P(delta_13=1)=0.500000  joint(e,delta)={(0, 0): 0.253449, (0, 1): 0.246551, (1, 0): 0.246551, (1, 1): 0.253449}
+   last-5 delta block law x32: min 1.0000 max 1.0000 (32 patterns)
+K=18: P(delta_17=1)=0.500000  joint(e,delta)={(0, 0): 0.250673, (0, 1): 0.249327, (1, 0): 0.249327, (1, 1): 0.250673}
+   last-5 delta block law x32: min 1.0000 max 1.0000 (32 patterns)

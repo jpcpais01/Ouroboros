@@ -99,6 +99,10 @@ did not append, append its text for it.
 **Breakouts in parallel.** When the Architect splits the target into independent pieces, the Coordinator may run two
 members at once on separate breakouts (two Agent calls in one message). Each appends its own result turn.
 
+**Lean first.** Standing instruction from João (2026-12-09): key results must aim to be fully formalized in Lean 4 +
+Mathlib (no `sorry`, standard axioms), building missing theory in Lean where Mathlib lacks it. After a result is
+audited on paper, give a member a Lean breakout to formalize it, and have the Skeptic read the Lean statement.
+
 **Recall round.** Whenever a new theorem or key result appears (proposed or proven), message all members at once
 (parallel Agent calls; each appends one short turn, kind "recall", under ~150 words): "Recall round on <result, turn
 T0xx>: do you recall this result or anything close (names, papers, known theorems, techniques)? Say how sure you are,

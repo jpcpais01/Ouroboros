@@ -1,0 +1,6 @@
+[1] positive n: e_k == F(w_k) for k>=L+1: 1521045 checks, 0 failures
+[1] negative n: e_k == 1-F(w_k) for k>=L+1: 1521045 checks, 0 failures
+[2] K=16: P(F=1 | ones-fraction ~ b), all words: {0.0: 0.4632, 0.25: 0.4893, 0.5: 0.4983, 0.75: 0.4985, 1.0: 0.4745}
+    integer-like words (R < 3^m/2^8): {0.5: (0.418, 165), 0.75: (0.634, 41)}
+[2] K=20: P(F=1 | ones-fraction ~ b), all words: {0.0: 0.4762, 0.25: 0.4983, 0.5: 0.4999, 0.75: 0.4986, 1.0: 0.5166}
+    integer-like words (R < 3^m/2^8): {0.25: (0.403, 506), 0.5: (0.512, 2858), 0.75: (0.502, 536)}

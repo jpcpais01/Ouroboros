@@ -1,0 +1,6 @@
+level n=15: corr=0.9513  median ratio xG/kappa / f_n = 0.9141  IQR 0.820-1.031
+level n=18: corr=0.9481  median ratio xG/kappa / f_n = 0.9346  IQR 0.872-1.021
+level n=21: corr=0.9480  median ratio xG/kappa / f_n = 0.9471  IQR 0.890-1.028
+level n=23: corr=0.9806  median ratio xG/kappa / f_n = 0.9569  IQR 0.901-1.019
+level n=25: corr=0.9700  median ratio xG/kappa / f_n = 0.9685  IQR 0.916-1.017
+avg of f_20..f_25: corr=0.9693 median ratio 0.9516 IQR 0.899-1.005

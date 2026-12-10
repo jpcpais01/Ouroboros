@@ -1,0 +1,12 @@
+d=3 pressure roots [1.0, 2.0]  tilted drift at t=1: (1/2)ln(4/d) = 0.14384103622589042
+d=5 pressure roots [0.650919, 1.0]  tilted drift at t=1: (1/2)ln(4/d) = -0.11157177565710485
+d=7 pressure roots [0.373501, 1.0]  tilted drift at t=1: (1/2)ln(4/d) = -0.2798078939677114
+depth 5 layer size 3 max 6 bits; q=5 TV=0.400 q=7 TV=0.714 q=11 TV=0.818 q=101 TV=0.970 q=103 TV=0.971 q=1009 TV=0.997
+depth 10 layer size 12 max 11 bits; q=5 TV=0.317 q=7 TV=0.202 q=11 TV=0.235 q=101 TV=0.881 q=103 TV=0.893 q=1009 TV=0.988
+depth 15 layer size 50 max 16 bits; q=5 TV=0.180 q=7 TV=0.114 q=11 TV=0.145 q=101 TV=0.584 q=103 TV=0.592 q=1009 TV=0.950
+depth 20 layer size 211 max 21 bits; q=5 TV=0.082 q=7 TV=0.074 q=11 TV=0.075 q=101 TV=0.237 q=103 TV=0.216 q=1009 TV=0.810
+depth 25 layer size 885 max 26 bits; q=5 TV=0.037 q=7 TV=0.025 q=11 TV=0.018 q=101 TV=0.118 q=103 TV=0.112 q=1009 TV=0.428
+depth 30 layer size 3765 max 31 bits; q=5 TV=0.019 q=7 TV=0.015 q=11 TV=0.009 q=101 TV=0.058 q=103 TV=0.048 q=1009 TV=0.207
+depth 35 layer size 15844 max 36 bits; q=5 TV=0.009 q=7 TV=0.012 q=11 TV=0.004 q=101 TV=0.027 q=103 TV=0.027 q=1009 TV=0.089
+depth 40 layer size 66763 max 41 bits; q=5 TV=0.004 q=7 TV=0.004 q=11 TV=0.005 q=101 TV=0.014 q=103 TV=0.014 q=1009 TV=0.046
+depth 45 layer size 281334 max 46 bits; q=5 TV=0.002 q=7 TV=0.001 q=11 TV=0.003 q=101 TV=0.006 q=103 TV=0.007 q=1009 TV=0.023

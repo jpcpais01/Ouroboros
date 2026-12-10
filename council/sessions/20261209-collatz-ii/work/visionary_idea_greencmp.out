@@ -1,0 +1,29 @@
+x in [300,1000] (3∤x): corr(x G/kappa, f15) = 0.7657; median ratio 0.9195; mean lhs 2.2798 mean f15 1.9638; ratio quartiles 0.827 1.015
+    x%2=0: mean xG/kappa 2.2783   mean f15 2.0208
+    x%2=1: mean xG/kappa 2.2813   mean f15 1.9065
+x in [1000,3000] (3∤x): corr(x G/kappa, f15) = 0.8937; median ratio 0.9207; mean lhs 1.7730 mean f15 1.4663; ratio quartiles 0.821 1.025
+    x%2=0: mean xG/kappa 1.6895   mean f15 1.4854
+    x%2=1: mean xG/kappa 1.8564   mean f15 1.4472
+x in [3000,10000] (3∤x): corr(x G/kappa, f15) = 0.8089; median ratio 0.9154; mean lhs 1.5120 mean f15 1.4683; ratio quartiles 0.820 1.045
+    x%2=0: mean xG/kappa 1.5712   mean f15 1.4904
+    x%2=1: mean xG/kappa 1.4527   mean f15 1.4462
+x in [10000,30000] (3∤x): corr(x G/kappa, f15) = 0.8039; median ratio 0.9148; mean lhs 1.4637 mean f15 1.4814; ratio quartiles 0.821 1.048
+    x%2=0: mean xG/kappa 1.4628   mean f15 1.4856
+    x%2=1: mean xG/kappa 1.4646   mean f15 1.4772
+x≡0 mod 3: mean x G(x)/kappa = 0.0002
+x≡1 mod 3: mean x G(x)/kappa = 0.9958
+x≡2 mod 3: mean x G(x)/kappa = 1.9977
+x=242: x G/kappa = 7.1293   f15(x) = 7.9799
+x=244: x G/kappa = 14.4383   f15(x) = 3.3000
+x=485: x G/kappa = 5.4477   f15(x) = 5.6898
+x=728: x G/kappa = 8.2235   f15(x) = 9.6476
+x=730: x G/kappa = 1.5127   f15(x) = 2.4361
+x=1457: x G/kappa = 7.5557   f15(x) = 6.0094
+x=2186: x G/kappa = 11.3825   f15(x) = 10.1657
+x=2188: x G/kappa = 0.9894   f15(x) = 1.0557
+x=4373: x G/kappa = 5.5972   f15(x) = 5.8157
+x=6560: x G/kappa = 8.4359   f15(x) = 8.2058
+x=6562: x G/kappa = 0.7449   f15(x) = 0.6817
+x=13121: x G/kappa = 48.3469   f15(x) = 30.2562
+x=19682: x G/kappa = 72.5665   f15(x) = 48.4575
+x=19684: x G/kappa = 0.5048   f15(x) = 0.5467

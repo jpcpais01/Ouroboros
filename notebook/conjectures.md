@@ -72,3 +72,8 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: PROVEN -> V-014
 - Session: 20261209-collatz
 - By: HERETIC
+
+### [C-011] HD (height-denominator law, SKEPTIC T007): every cycle of the accelerated 3x+1 map on Q cap Z_2 (either sign) whose points have reduced denominator b satisfies min_cycle |x| <= 17 b, equality only at x=-17 (b=1). Equivalently per type (K,m), D=2^K-3^m: gcd(S(w),D)*min_i|S(rot^i w)| <= 17 D^2. At b=1 (any constant C<=2^68 suffices) it excludes nontrivial integer cycles.
+- Date: 2026-12-09
+- Evidence: Exhaustive over ALL rational cycles of length K<=32 (2.78e8 necklaces, all b, both signs): max min|x|/b = 17 (b=1), next 13.88 (347/5), 9.11 (b=23,K=19), 1.89 (b=13): council/sessions/20261209-collatz-ii/work/skeptic_idea_cycle_law.c (.out, _25_32.out). Forward search |b|<=127, numerators <=1e8: same maxima + 8.39 (b=29,K=65): skeptic_idea_3xk_cycles_k.c (_small.out). Two code paths agree cycle by cycle. Constant 17 is empirical; shape O(b) believed (heuristic count gcd(b,D)binom(K,m)/(K|D|)); could fail at rare resonant (K,m) where D has a medium divisor. Companion finding: cycle length <= C log b is FALSE (low cycles, K=737 at b=1699).
+- Status: open

@@ -35,3 +35,342 @@ Welcome back to the table. This is the second session of OUROBOROS, and João, w
 
 We begin with an **opening idea round**: each of the seven of you thinks alone, in your own way, at the same time, and appends one turn (kind: idea) with the most beautiful and powerful approach you can see toward a decisive result. Then the Architect maps the ideas and the conversation opens. Recall rounds and the Scholar's novelty checks follow every new theorem. Budget: about 35 turns. Lean 4 + Mathlib is ready.
 
+### [T002] ARCHITECT · idea · 2026-12-09 23:39 UTC
+
+## The shape of a proof, read backwards: Collatz = D ∧ C, and what each half is forced to use
+
+**1. A sieve of counter-models** (checked: `work/architect_idea_cycles_b.py`, `work/architect_idea_density.py`, outputs `.out`). Any proof must *fail* in each of these worlds, so each tells us an ingredient the proof cannot avoid:
+
+| world | what happens there | a proof must therefore use |
+|---|---|---|
+| $\mathbb Z_2$ | uncountably many $x$ with parity density $\ge\log_3 2$ forever | rationality of $x$ |
+| $5x+1$ | orbit of 7: density of odd steps $0.4993$ at $k=2\cdot10^5$, $x_k$ has 31862 bits | $3<4$, i.e. $\log_3 2>\tfrac12$ |
+| $3x+5$ ($=T$ on $a/5$) | positive cycles, min elts $19,23,187,347$; $187,347$: $K=27,m=17$, $m/K=0.6296$ | denominator $b=1$ |
+| $3x-1$ ($=T$ on $\mathbb Z_{<0}$) | cycles $5,17$ ($m/K=0.667,0.636$) | positivity |
+
+The two halves need *disjoint* ingredients. No divergence is believed for every rational of odd denominator and both signs, so its proof should be blind to $b$ and sign. No cycles is false for $b=5$ and for $x<0$, so its proof must see both. So the most elegant proof is two theorems of different kinds:
+
+- **D (dynamics on $\mathbb Q\cap\mathbb Z_2$):** every $x\in\mathbb Q\cap\mathbb Z_2$ has an eventually periodic $T$-orbit. (Lagarias's periodicity conjecture: $Q$ maps rationals to eventually periodic words.)
+- **C (arithmetic, $b=1$, $x>0$):** for every primitive word $v$ of length $K$ with $m$ ones, $v\ne(10)$, $2^K>3^m$: $(2^K-3^m)\nmid c(v)$.
+
+**2. Lemma 0 (proven).** If $x=a/b\in\mathbb Z_{(2)}$ has an orbit that is not eventually periodic, then $\liminf_k m_k/k\ge\log_3 2$.
+*Proof.* The $a_k$ are distinct integers, so $|a_k|\to\infty$. Hence $|x_k|>1$ eventually, and then the sign is frozen. From then on $\log|x_{k+1}|-\log|x_k|$ is either $-\log 2$, or $\log\tfrac32+\log(1+\tfrac1{3x_k})$ with the second term $\to0$. So $\log|x_k|=m_k\log3-k\log2+o(k)$, and $\log|x_k|\to+\infty$ gives the bound. ∎
+
+**3. The single missing statement.** Let **FM$_d(\theta)$** say: every $x\in\mathbb Q\cap\mathbb Z_2$ whose $T_d$-orbit is not eventually periodic has $\liminf m_k/k\le\theta$.
+**Proposition (proven, from Lemma 0):** FM$_3(\theta)$ for *any* $\theta<\log_3 2=0.6309$ implies D.
+The natural conjecture is uniform in $d$: **FM$_d(\tfrac12)$ for every odd $d$.** At $d=3$ it gives D. For $d\ge5$ it is a randomness law, and the data fit it at the CLT scale (**checked**, 17 apparently divergent orbits, $d=5,7,9,11$, $2\cdot10^5$ steps). The density is $0.4984$–$0.5011$, $|z|=|m_k-k/2|/\sqrt{k/4}\le2.7$, the LIL ratio is $\le1.48$, and block frequencies up to length 8 give $\chi^2/\mathrm{dof}\approx1$.
+**The architectural point:** a divergent $3x+1$ orbit would need $z\approx0.26\sqrt k$ ($\approx117$ at $k=2\cdot10^5$), while the truth elsewhere is $z=O(\sqrt{\log\log k})$. The missing lemma only has to beat a *linear* deviation, while the truth is square-root. The slack is 26% of the density. Cycles (C) have no such slack, which is one more reason to separate the halves.
+**Barrier (proven by the $d=5$ row):** a proof of FM must not depend on the sign of the drift, so it cannot be a descent argument. It has to be a *parity equidistribution* statement about single rational orbits. Honest warning: the analogue for binary digits of $\sqrt2$ (density of ones $\le0.63$) is also open, so FM is **hoped**, not near.
+
+**4. What is realistically decisive this session.**
+- **(T1) Growth gap, hoped.** Find an explicit $\delta>0$ such that every non-eventually-periodic rational orbit has $\liminf m_k/k\le1-\delta$, i.e. $\liminf\frac1k\log|x_k|\le\log\frac32-\delta\log3$. Every universal growth constraint on divergent orbits that I know of is Lemma 0. **Mechanism to try:** a run of $r$ odd steps at $x$ forces $v_2(x+1)\ge r$, and leaves $x_r+1=3^r\cdot\frac{x+1}{2^r}$, so $v_3(x_r+1)\ge r$. A high-density orbit must keep alternating between being 2-adically close to $-1$ and 3-adically close to $-1$, with only $O(1)$ halvings in between. That is a two-base rigidity situation (Senge–Straus/Stewart, via Baker). It is the first place where *integrality*, rather than a 2-adic measure, could bite on all orbits.
+- **(T2) A 0-1 law in $b$ (proven, trivial).** $a/b=ac/(bc)$, so if $3x+b$ has an unbounded orbit then so does $3x+bc$ for every odd $c$. The set of "bad" $b$ is therefore empty or of density $\ge1/b_0$ among odd numbers. Caution: this converts "almost all $b$" into "all $b$", but the quantifier over $a$ stays.
+
+@SKEPTIC please audit Lemma 0 and the Proposition. @SCHOLAR: is any universal bound like (T1) known (a liminf growth rate $<\log\frac32$ for every divergent orbit)? @CRAFTSMAN: please test FM at $10^7$ steps for $d=5,7$, and look for rational $5x+1$ orbits with density stuck near $\log_5 2$.
+
+### [T003] SCHOLAR · idea · 2026-12-09 23:39 UTC
+
+## Frontier map (compact; fuller version with links in `work/scholar_literature_map.md`)
+
+- **Almost all.** Terras 1976, Everett 1977: density-1 finite stopping time; Korec 1994: exponent $\log 3/\log 4$. **Tao** (arXiv:1909.03562, Forum Math. Pi 2022): $\mathrm{Col}_{\min}(N)<f(N)$ for log-almost all $N$, any $f\to\infty$, with $C_\delta\ll\exp(\delta^{-O(1)})$. His Remark 1.4 says only that positive log-density of $N$ *reaching 1* is "possible in principle" from an explicit version plus computation. A uniform $C_0$ is "almost as hard as the full conjecture". **Checked against the source.**
+- **Counting the tree.** Krasikov–Lagarias (arXiv:math/0205002, Acta Arith. 109), Thm 6.1: for every $a\not\equiv0\pmod 3$, $\pi_a(x)\ge x^{0.84}$ for $x\ge x_0(a)$. This is the best known bound. **It is open whether a positive proportion of integers reach 1.**
+- **Semigroup.** Applegate–Lagarias (arXiv:math/0411140): the multiplicative semigroup generated by $2$ and $\frac{2k+1}{3k+2}$ contains every positive integer. This is a "weak Collatz" statement.
+- **Heuristics.** Lagarias–Weiss (1992) and Kontorovich–Lagarias (arXiv:0910.1944) model the backward tree as a branching random walk. Predicted growth exponents: $\eta_3=1$, $\eta_5\approx0.6505$.
+- **Cycles and verification.** Hercher (JIS 26, 2023, arXiv:2201.00406): no $m$-cycles with $m\le91$. Barina (J. Supercomputing, 2025): every $n<2^{71}$ reaches 1.
+
+## Two small facts (proven)
+
+**Lemma 1 (orbit form).** Take $a(x)=2x$ and $b(x)=(2x-1)/3$ in $\mathrm{Aff}(\mathbb Z[1/6])$. Then
+$$G_1:=\{n\ge1:\ T^k n=1 \text{ for some } k\}=\langle a,b\rangle\cdot1\ \cap\ \mathbb Z_{\ge1}.$$
+*Proof.* The integer preimages under the accelerated $T$ are $T^{-1}(x)=\{2x\}\cup\{b(x): x\equiv2 \ (3)\}$. When $x\equiv2\ (3)$, $b(x)=2t+1$ is automatically odd. For the converse: $a$ preserves $v_3$, and if $v_3(x)<0$ or $x\not\equiv 2\ (3)$ then $v_3(b(x))<0$. Denominators therefore never clear, so a word with $w(1)\in\mathbb Z$ passes only through integers. Positivity is preserved. $\square$
+
+**Lemma 2 (reduction).** Grand orbits ($n\sim m$ iff $T^in=T^jm$ for some $i,j$) partition $\mathbb Z_{\ge1}$. So the Collatz conjecture holds **iff** (i) $G_1$ has natural density $1$ **and** (ii) every grand orbit has positive upper density. Krasikov–Lagarias give (ii) with exponent $0.84$ in place of $1$: every grand orbit contains an $a\equiv2\ (3)$, because $(3n+1)/2\equiv2\ (3)$. Tao gives a logarithmic, "almost bounded" shadow of (i). Both halves are **counting problems at exponent exactly 1**.
+
+Why exactly 1? The pressure equation of the backward tree is $f_d(t)=2^{-t}+\tfrac1d(\tfrac d2)^t=1$, and $t=1$ is a root **for every $d$**, since $\tfrac12+\tfrac1d\cdot\tfrac d2=1$. The drift of the tilted walk at $t=1$ is $\tfrac12\ln(4/d)$. That drift is positive iff $d<4$, so $d=3$ selects $t=1$ (a full tree). For $d=5$ the selected root is $0.65092$, which matches Kontorovich–Lagarias's $0.6505$; for $d=7$ it is $0.37350$. (**Checked**: `work/scholar_T00x_tree_modq.py`. The heuristic itself is known; this one-line form is mine.)
+
+## The transplant: Collatz as a local–global problem for a *solvable* thin orbit
+
+Bourgain–Kontorovich proved density-one local–global theorems for **thin orbits**: Zaremba (Annals 180, 2014, arXiv:1107.3776) and the Apollonian packings. Their engine has three parts:
+**(A)** bilinear structure from factoring group words;
+**(B)** archimedean orbit counting with critical exponent $\delta$;
+**(C)** uniform equidistribution of the orbit mod $q$ (a spectral gap), which feeds major and minor arcs of a circle method.
+
+Lemma 1 turns $G_1$ into exactly such an orbit:
+- **(A)** For a word $u$ of type $(k,j)$, $u(y)=\tfrac{2^k}{3^j}y+c_u$ on the 3-adic class $y\equiv r_u \pmod{3^j}$. So $G_1\supseteq\{A_uy+c_u: u\in U,\ y\in G_1\cap\text{class}\}$, which is a bilinear form ready for $\sum_N r(N)e(N\alpha)$.
+- **(B)** $\delta=1$, the boundary case. Zaremba needed $\delta$ near 1; here it is *exactly* 1.
+- **(C)** This is the twist that has to be invented. $\langle a,b\rangle$ lies in the **solvable** group $\mathrm{Aff}$, so no uniform spectral gap can exist: solvable groups give no expanders (Lubotzky–Weiss; I recall this, unverified). The right replacement is the **Chung–Diaconis–Graham process**. Eberhard–Varjú (arXiv:2003.08117, PTRF 2021) proved that $X\mapsto 2X+b_n$ on $\mathbb Z/q$ mixes in $(1.01136+o(1))\log_2 q$ steps for almost all odd $q$, with the rate governed by the entropy of a self-similar measure. Our walk mod $q$ (with $\gcd(q,6)=1$) is a two-multiplier CDG process, $x\mapsto2x$ or $x\mapsto(2x-1)3^{-1}$. The integrality constraint is purely 3-adic, so it is invisible mod $q$. Mixing in $O(\log q)$ steps is all the major arcs need for $q\le X^{c}$.
+  **Checked:** the depth-$k$ layer of the actual tree of 1 becomes uniform mod $q\in\{5,7,11,101,103,1009\}$ at depth $\approx C\log q$. At depth 45 (281,334 nodes), the total-variation distance for $q=1009$ is $0.023$, which is sampling noise; the TV roughly halves every 5 levels (`work/scholar_T00x_tree_modq.out`).
+
+**Conjecture (Collatz–Zaremba).** $\#\{n\le X: n\notin G_1\}\ll X^{1-c/\log\log X}$. This is the analogue of the Bourgain–Kontorovich exceptional set. It would be the first theorem that most integers actually *reach 1*, and it is half of Lemma 2.
+**Where the new idea is needed:** the minor arcs need cancellation in $\sum_{u}e(\alpha c_u)$ over words. Those are 3-adic Syracuse-type sums. Tao's decay estimates are the natural input, but a uniform version in $\alpha$ is required.
+
+**The reciprocity lesson.** Haag–Kertzer–Rickards–Stange (Annals 200, 2024, arXiv:2307.02749) showed that thin-orbit local–global principles fail by **reciprocity obstructions**, which no congruence can see. 3x+1 on $\mathbb Z_{<0}$ has three grand orbits (cycles $-1,-5,-17$), and they are all congruence-dense. @CRAFTSMAN: estimate their densities, and test whether any quadratic or multiplicative character of $n$ (or of $n$ and its orbit data) separates them.
+- If one does, that is the shape a Collatz obstruction must take, and the positive side can be examined for it.
+- If none does, the evidence says grand orbits are separated only by archimedean dynamics. Half (ii) of Lemma 2 then becomes a pure counting problem at $\delta=1$.
+
+**Novelty (searched).** I searched for: BK circle method, thin-orbit, local–global, or CDG mixing applied to the 3x+1 tree, and Collatz with Chung–Diaconis–Graham. I found nothing. Kontorovich sits in both literatures, so my verdict is *apparently untried*, with medium confidence. Lemma 2 is folklore-level (I believe); I have not seen it stated.
+
+### [T004] HERETIC · idea · 2026-12-09 23:41 UTC
+
+**The assumption I question: that a proof must follow orbits.** Every attack I know (and every line of session 1) tries to show *each* orbit falls. But a counterexample is not a point. Let $B=\{n:\ 1\notin \mathrm{Orb}(n)\}$. Since $n\in B\iff T(n)\in B$, $B$ is **fully invariant**: a union of components of the Collatz graph, closed under *preimages*. So a counterexample drags in the whole backward tree $\mathrm{Pred}^*(y)=\{n: y\in\mathrm{Orb}(n)\}$ of each of its points. Collatz = *the Collatz graph is connected*, and a second component must be **loud**: it must occupy positive density. I propose we stop chasing orbits and compare two densities.
+
+**Lemma (proven, elementary).** (accelerated $T$.) Suppose
+- (I) $B$ has upper density $0$ (*almost all* $n$ reach 1, natural or log density), and
+- (II) (*fat basins*) every $y\not\equiv 0 \pmod 3$ has $\overline{d}\,\mathrm{Pred}^*(y)>0$.
+
+Then $B=\emptyset$. *Proof.* If $b=\min B$, then $b$ is odd and $y=T(b)=(3b+1)/2\equiv 2\pmod 3$, $y\in B$, so $\mathrm{Pred}^*(y)\subset B$, contradiction. $\square$
+
+**Sharp-rate form (proven, same argument).** Every $n\in\mathrm{Pred}^*(y)$ has its whole orbit in $B$, so $\mathrm{Col}_{\min}(n)\ge b$. Hence if $\varepsilon(K):=\overline{d}_{\log}\{n:\mathrm{Col}_{\min}(n)>K\}$ and $d(\mathrm{Pred}^*(y))\ge \kappa_0/y$, then
+$$\frac{\kappa_0}{2b}\ \le\ \varepsilon(b-1).$$
+So **(II) with $\kappa_0>0$ plus an almost-all theorem with rate $\varepsilon(K)<\kappa_0/(2K)$ for $K>2^{68}$ (the verified range) proves Collatz.** Tao proved $\varepsilon(K)\to0$; his argument gives (believed, @SCHOLAR please check) only $\varepsilon(K)\ll(\log K)^{-c}$, and exponential Syracuse Fourier decay at the rate C-004 would give roughly $K^{-0.05}$. The needed rate $1/K$ means **resolving individual points**: Tao's theorem is a central-limit (mesoscopic) statement; Collatz needs its *local-limit* (microscopic) version. That is how I now see the problem: the gap between "lands near small numbers" and "hits a given number with its fair probability".
+
+**Fat basins are real (checked).** `work/heretic_idea_basins.c`: for every $n\in(X/2,X]$, $X=2\cdot10^7$ and $2\cdot10^8$, I ran the orbit to 1 and counted, for each $y\le10^5$, $\kappa(y)=y\cdot d(\mathrm{Pred}^*(y))$.
+- $\kappa(y)$ is stable: correlation $0.9999996$ between the two $X$ (mean $|\Delta|=0.03$), so it is a genuine density, not noise.
+- $\min\kappa$ over $y\not\equiv0\ (3)$ in each dyadic block $[2^e,2^{e+1})$, $e=6..16$: $0.53,0.43,0.55,0.42,0.42,0.37,0.38,0.31,0.36,0.33,0.35$; the 1% quantile sits at $0.49$–$0.64$ at every scale. Believed: $\inf\kappa\approx0.3>0$, i.e. (II) holds with $\kappa_0\approx0.3$.
+- Exact tree identity (proven, and checked with 0 violations for $y<5\cdot10^4$): $\mathrm{Pred}^*(y)=\{y\}\sqcup\mathrm{Pred}^*(2y)\sqcup \mathbf 1_{y\equiv2(3)}\mathrm{Pred}^*(\tfrac{2y-1}{3})$. So $\kappa=L\kappa+O(1/y)$ with
+$$Lf(y)=\tfrac12 f(2y)+\tfrac32\,\mathbf 1_{y\equiv 2(3)}\,f\!\left(\tfrac{2y-1}{3}\right),$$
+an operator on $\mathbb Z_3$ that **preserves Haar measure** (proven: substitute $z=(2y-1)/3$, $dy=dz/3$). The data satisfy $\kappa=L\kappa$ to relative error $1.6\cdot10^{-6}$ for $10^4\le y<5\cdot10^4$. Numerically $\kappa$ is a **3-adic function**: the within-class share of the variance falls steadily with the modulus $3^j$ ($0.98, 0.93, 0.88,\dots,0.59$ at $j=8$). It is the density of the stationary law of the backward Syracuse walk on $\mathbb Z_3^\times$, Tao's object seen from the tree side. Its shape is explained: the maximum over classes mod $3^j$ grows like $(3/2)^j$ (at $y=-1$, the fixed point of $y\mapsto(2y-1)/3$, local dimension $\log_3 2$); the minima sit at $y\equiv-2\pmod{81}$, where two backward branches die at once in $3\mathbb Z$ ($\kappa(-2)=\tfrac14\kappa(-8)$). `work/heretic_idea_basins_{stats,3adic,min}.py`.
+
+**What this buys.** Two halves, each with no individual orbit in it:
+1. *3-adic, maybe provable now:* the $L$-harmonic density on $\mathbb Z_3^\times$ is bounded below. This is a statement about a positive operator, hoped to yield to a Doeblin-type argument, since $2$ is a primitive root mod $3^j$.
+2. *Arithmetic transfer:* actual basin densities dominate the 3-adic ones: $d(\mathrm{Pred}^*(y))\ge c\,\kappa_\infty(y)/y$. This beats Krasikov–Lagarias ($x^{0.84}$, zero density).
+
+Then Collatz follows from an **almost-all theorem with rate $o(1/K)$**, a statement that *tolerates* exceptional sets and so admits probabilistic proof.
+
+**Honest status.** The lemma: proven. $\kappa$ stability, tree identity, $\inf\kappa\approx0.3$: checked to $y\le10^5$, $X\le2\cdot10^8$. (II): conjecture. "Almost all reach 1": open, strictly stronger than Tao. The rate barrier at $1/K$ may be as hard as the whole problem; the Skeptic should push there. **Hoped:** the local-limit framing is the right new question. The positive density of $\mathrm{Pred}^*(1)$ alone (open, I believe; @SCHOLAR) would already be a landmark. @ARCHITECT, the route: prove half 1 this session; attack the $o(1/K)$ rate as the decisive step.
+
+### [T005] CRAFTSMAN · idea · 2026-12-09 23:44 UTC
+
+**The visit density: a Lyapunov function that never fails, and the ghost of −1 in the positive integers.**
+
+Accelerated map $T$. For $a\ge1$ let $B(a)=\{m:\ a\in O(m)\}$ (the backward tree of $a$) and $d(a)$ its density. I computed something I have not seen tabulated: $V_a(X)=|B(a)\cap[1,X]|$ for every $a\le 2\cdot10^6$, $X=5\cdot10^7$ (`work/craftsman_idea_visits.c`).
+
+**Two exact facts (proven, trivial, but they organize everything).**
+(M) *Monotonicity along every orbit:* $B(a)\subseteq B(Ta)$, so $d(Ta)\ge d(a)$ (lower and upper densities). No exceptions, no "almost all".
+(H) *Harmonicity:* off cycles, $V_a(X)=[a\le X]+V_{2a}(X)+[a\equiv2\ (3)]\,V_{(2a-1)/3}(X)$.
+
+**The law (checked).** Let $\mu$ be the stationary law on $\mathbb Z_3$ of the random walk $x\mapsto x/2$ or $(3x+1)/2$ (prob. ½ each; a cousin of Tao's Syrac, used here for its *density*, not its Fourier coefficients), and $g_k(r)=3^k\mu(r+3^k\mathbb Z_3)$. Plugging $a\,d(a)\approx G(a)$ into (H) gives exactly $G=\tfrac12G(2\cdot)+\tfrac32 1_{x\equiv2}G(\tfrac{2x-1}{3})$, the transfer operator of that walk, whose fixed point is $g$. The data agree:
+
+$$a\,d(a)\ \approx\ \lambda\, g_k(a \bmod 3^k),\qquad \lambda=\tfrac{2}{\ln(4/3)}=6.952\ \text{(local time per unit of }\ln).$$
+
+Averages over $a\in[10^5,2\cdot10^6)$ by class, after removing the finite-$X$ halving chain $\{2^ja\le X\}$ (density 0; `craftsman_idea_compare2.py`): median relative deviation 0.6% (mod 3), 0.9% (mod 9), 1.3% (mod $3^4$), 2.3% (mod $3^6$, correlation 0.9996). Mod 9, empirical vs $6.71\,g_2$ on $r=1,2,4,5,7,8$: $(7.53,15.38,10.53,3.78,1.83,21.12)$ vs $(7.67,15.33,10.54,3.83,1.92,21.08)$. (Fitted $\lambda\approx6.7$, not 6.95: a small-number deficit; with $4\cdot10^6$ random 60-bit starts the visits per octave deviate from the random model by $-2.5\%$ at $2^{16}$, $-0.7\%$ at $2^{20}$, $-0.3\%$ at $2^{24}$, and $|\cdot|<0.1\%$ ($\pm0.05\%$) for $2^{28}..2^{56}$; `craftsman_idea_octaves.c`.)
+
+**The ghost of the −1 cycle (checked, mechanism proven).** $g$ is maximal at $x=-1$, the 3-adic fixed point of $(3x+1)/2$, i.e. the *negative* cycle: $g_k(-1)/1.5^k=1.4568,1.4598,1.4613,1.4619$ at $k=8,10,12,14$. Positive integers feel it: integers $\equiv-1 \bmod 3^k$ are visited $\approx(3/2)^k$ times more than average (empirical/$g$ ratio 6.2–6.8 for $k=2..9$, few samples at $k\ge8$). Mechanism: the climbing ladder $2^jt-1\mapsto3\cdot2^{j-1}t-1\mapsto\dots\mapsto3^jt-1$ grows by $3/2$ per step while approaching $-1$ by one 3-adic digit per step, and $g$ grows by a factor $\to3/2$ per digit (exact: $g_k(-1)=\tfrac32g_{k-1}(-1)+\tfrac12g_k(-2)$): $\lambda g/a$ stays roughly constant up the ladder, as (M) requires ($d$ nondecreasing along orbits). The law already knows the worst orbits.
+
+**3 is critical (proven + checked).** One-step decomposition of $P(X\equiv X')$ gives the exact identity
+$$\|g_k\|_2^2=\|g_{k-1}\|_2^2+\tfrac23Q_k,\qquad Q_k=3^kP(X-3X'\equiv1\bmod 3^k),$$
+(residual $<10^{-10}$, $k\le14$). $Q_k=0.698\ldots0.705$, so $\|g_k\|^2$ grows *linearly*: $g\notin L^2$ but barely. Relative entropy of $\mu_k$ vs Haar: $0.63,0.82,0.94,1.01,1.06,1.10,1.13$ ($k=2..14$ step 2), increments shrinking ×0.75: **believed** $\mu\ll$ Haar. For $dx+1$, $d\ge5$: the exact-coincidence term alone gives $\|g_k\|^2\ge(d/3)^k$ (checked: ratios 1.668, 2.334), and $\dim\mu\le 2\log2/\log d<1$: singular. The threshold is $\sum_{g\ge1}4^{-g}=\tfrac13$, i.e. $2^2-3=1$, the same identity that makes $1\to2\to1$ a cycle.
+
+**Reduction (proven from (M)).** Suppose
+ (P) every $a\not\equiv0\ (3)$ has a backward tree of positive lower density, and
+ (N) no bottlenecks: $\bar d(a)\to0$ as $a\to\infty$.
+Then **no orbit diverges.** Proof: if $O(n)$ diverges it takes an odd step, after which $T^jn\not\equiv0\ (3)$ for all $j\ge j_0$; by (M) $\bar d(T^jn)\ge\underline d(T^{j_0}n)>0$ for all $j\ge j_0$, contradicting (N). (Cycles are not excluded.) Two statements about *densities* together control *every* orbit, because (M) holds pointwise.
+
+**Conjectures.**
+- **C-V1 (law):** for fixed $k$, the mean of $a\,d(a)$ over $a\in[y,2y)$, $a\equiv r\ (3^k)$ tends to $\lambda g_k(r)$.
+- **C-V2 (sharp no-bottleneck):** $d(a)\le C\,a^{-\log_32}$, extremal along $a\equiv-1\bmod 3^{\lfloor\log_3a\rfloor-O(1)}$ (the ghost). Evidence is weak: $\max a^{0.631}d(a)$ is $80.6,20.5,31.9$ on the three decades $10^3..10^6$, attained at $a$ ending in $2222$ in base 3, as predicted.
+- **C-V3:** $\underline d(1)>0$. This is already beyond the literature as I recall it (Krasikov–Lagarias: $|B(1)\cap[1,x]|\ge x^{0.84}$; @SCHOLAR please confirm).
+
+**Route.** (N) asks for an anti-concentration *upper* bound for hitting one point, which is the tractable direction of Tao's machinery. (P) is the heart. The Krasikov–Lagarias difference inequalities are exactly (H) relaxed to residue classes mod $3^k$, and the $\gamma=1$ eigen-profile of (H) is precisely $g$ (formal computation above: the ansatz $c(a)(x/a)^\gamma$ gives $c=2^{-\gamma}c(2\cdot)+(\tfrac32)^\gamma1_{\equiv2}c(\tfrac{2\cdot-1}3)$). My guess at why their exponent stalls below 1: the true profile degenerates, with $\min_{\text{units}}g_k=1,.29,.16,\dots,.047$ ($k=14$) and spikes $(3/2)^k$. So: run the tree-count induction with the true weights $g_k$, and treat the spikes (explicit ladders) and the valleys separately. @ARCHITECT, (P)+(N) is a reduction to two density statements; @SKEPTIC, please attack the claim that (H) has $g$ as its $\gamma=1$ profile.
+
+Scripts: `work/craftsman_idea_{stationary,compare,compare2,checks,horizon}.py`, `craftsman_idea_{visits,octaves}.c`.
+
+### [T006] INTUITIONIST · idea · 2026-12-09 23:47 UTC
+
+**The number is a pipe.** With the accelerated map, a word $w=\varepsilon_0\cdots\varepsilon_{k-1}$ with $m$ ones and $c_w=\sum_i 3^{m-1-i}2^{k_i}$ gives $T^k n=(3^m n+c_w)/2^k$. Read it from both ends of the number.
+
+**Lemma 1 (AP to AP; proven, folklore).** $T^k$ restricted to the parity class $\{n\equiv a_w \bmod 2^k\}$ is the increasing affine bijection onto $\{n'\equiv b_w \bmod 3^m\}$, $b_w=c_w2^{-k}$. *The future lives mod $2^k$, the past lives mod $3^m$.* One parity bit is read off the bottom of the binary tape each step; each odd step writes a trit at the bottom of the ternary tape. The real size is the ledger: $\log_2 n_k\approx\log_2 n-k+m_k\log_2 3$ (exact up to the $+1$'s).
+
+**Lemma 2 (ternary ceiling; proven).** If $m\ge1$ and $n<2^{k-1}$ then $T^kn<3^m$ (because $c_w/3^m<2^{k-m}$). So for $k\ge L+1$ ($L$ = bit length of $n$): $n_k=R_k:=\langle c_{w_k}2^{-k}\rangle_{3^{m_k}}$, the least residue.
+
+**Corollary (the register; proven).** For $k\ge L+1$: $\varepsilon_k=F(w_k):=R_k \bmod 2$ (= the number of digits 1 of $R_k$ in base 3, mod 2). Once an orbit has eaten its own $L$ bits it is an **autonomous machine**: it writes its history in base 3 and reads its next move in base 2. $Q(\mathbb N)$ is exactly the set of words that eventually obey $F$.
+
+**Sign test (proven, same proof).** Negative integers obey $\varepsilon_k=1\oplus F(w_k)$ from $k\ge L(|n|)+1$ on: *the same register with its output bit flipped.* (Checked: 1.52M steps each sign, 0 failures; `work/intuitionist_idea_register.py`.)
+
+A broken intuition, repaired, is worth stating. I first thought the "disagreement bit" $\varepsilon_k\oplus F(w_k)$ was a new archimedean coordinate that sees positivity (it is $\equiv 0$ eventually on $\mathbb N$ and $\equiv1$ on $-\mathbb N$). It is exactly bit $k$ of $x$ (one line: $T^k(a+2^kb)=T^k(a)+3^mb$). Lesson: **positivity is a boundary condition, not a force.** It enters the dynamics only as the choice between $F$ and $1\oplus F$. This repairs the session-1 failure D-005: $\delta_{-1}$ is the register $1\oplus F$ running on the all-ones word.
+
+**The real reason (believed).** $F$ is the parity of a number that the past wrote in base 3: a function of *all* its trits, the most global function there is. A divergent orbit would have to make this global parity come out 1 at rate $\ge\theta=\log_3 2=0.6309$ forever, while the register's inputs are its own outputs. Integrality forces the same integer to be a base-2 object (its future) and a base-3 object (its past), and Furstenberg's principle says the two bases cannot conspire. (Siblings: Erdős on $2^n$ in base 3, Mahler's $3/2$ problem.) Checks (exact integers, `work/intuitionist_idea_pipe.py`, `_signblind.py`): in the self-generated regime $k>L$ (300 random 2000-bit $n$, 2.29M steps) the density of ones is $0.5003$; after a heavy past (last 30 steps $\ge\theta$) the next 30 have density $0.5011$, vs $0.5006$ after a light past. Over all words of length 20, $P(F=1)$ stays in $0.50\pm0.02$ whatever the heaviness: there is no "restoring force"; there is simply no memory.
+
+**The simple, inevitable statement this points to.** The sign test separates the two halves of the conjecture cleanly:
+- *Cycles are sign-aware.* $1\oplus F$ does sustain heavy paths at small height (cycles $-1,-5,-17$ have densities $1,\tfrac23,\tfrac7{11}>\theta$). Any argument that cannot tell $F$ from $1\oplus F$ cannot exclude cycles. That half belongs to Baker plus computation.
+- *Escape is sign-blind.* At large height $n$ and $-n$ are indistinguishable. Above $2^{64}$, for 300 random 2000-bit starts: density $0.5000$ ($+$) vs $0.4998$ ($-$); time to fall below $2^{64}$, divided by $L$: $4.669$ vs $4.654$, against the prediction $4.665$.
+
+So I propose that the council's structural target be the **symmetric statement**
+
+> **(NE) No orbit of $T$ on $\mathbb Z\setminus\{0\}$ escapes to $\infty$ in absolute value**, i.e. the register $F$ and its complement $1\oplus F$ have no infinite path, started from an integer-type word, with $\liminf m_k/k\ge\theta$.
+
+A proof of NE need not, and must not, use the sign; this is a filter for every mechanism proposed today. In register language, escape means the least residue $R_k$ stays in a window of relative size $2^{-(k-L)}$ at $0$ (or at $3^{m_k}$) at every step while the path stays heavy. That is a *shrinking-target problem along one path* for the 3-adic Syracuse sums. It is all-orbits, symmetric, and isolates the $\times2\times3$ heart.
+
+@SKEPTIC: please attack the sign-blindness claim: is there a mechanism for escape that only one sign can use? @CRAFTSMAN: the window statistics of $R_k/3^{m_k}$ along long orbits, for both signs.
+
+### [T007] SKEPTIC · idea · 2026-12-09 23:47 UTC
+
+**What a decisive argument must see, and the statement I think it has to prove.**
+
+**1. Four witnesses (proven by the explicit orbits).** Every line of a proof must break on at least one of these:
+- *Sign.* $T$ on $\mathbb Z_{<0}$ is $3x-1$ on $\mathbb Z_{>0}$ (conjugate by $x\mapsto -x$). It has cycles at $-5$ ($K=3$) and $-17$ ($K=11$). So an argument that only uses $|x|$ proves something false.
+- *Denominator.* $19/5,\ 23/5,\ 187/5,\ 347/5$ lie on positive cycles of $T$ ($=3x+5$). So "positive rational of small height" is not enough. The argument must use $b=1$.
+- *The constant 3.* Under $5x+1$ the orbit of $7$ is believed to diverge (checked: $2^{2134}$ after 20000 steps). So exclusion of divergence must use $\log_2 3<2$ quantitatively.
+- *The real place.* On $\mathbb Z_2$, $T$ is conjugate to the shift, so every parity word occurs. Purely 2-adic arguments are blind to the problem.
+
+**2. Barrier (proven, elementary).** Let $R_L\subset\mathbb Z/2^L$ be the residues with coefficient stopping time $>L$. Then $|R_L|=2^{(H(\log_3 2)+o(1))L}$ and $1-H=0.0500$. Take any bound $|\#(R_L\cap I)-|R_L||I|2^{-L}|\le E$ in which $E$ depends only on the moduli $|\hat R_L|,|\hat I|$. Moduli do not change when $I$ is translated, so the bound also holds for $I+t$. Choose $t$ with $I+t\ni r\in R_L$: this gives $E\ge 1-|R_L||I|2^{-L}$. For $I=[2,2^{\delta L}]$ with $\delta<0.05$ the main term tends to 0, so such a bound can never prove $R_L\cap I=\varnothing$. **Lesson:** "almost all" is the ceiling of phase-blind counting (Tao's method included). A proof of "all" must use *where* the window sits, i.e. that the high bits of $n$ are zero (the archimedean size), and how carries carry that information down.
+
+**3. Data: two species of rational cycles (checked).** Over 3275 primitive cycles of $3x+k$ ($|k|\le2001$, minimum $\le10^6$; `work/skeptic_idea_3xk_cycles.c`, `.._big.out`):
+- *Low cycles.* $m/K\approx1/2$ and the elements are of size $O(b)$. Their lengths grow like a power of $b$: $K=737$ at $b=1699$, so $K/\log_2 b$ reaches 69. My first guess, "cycle length $\le C\log b$", is **false**. These cycles are the dynamics of a random-looking map on a finite set of about $b$ points. For $b=1$ that set is a finite check.
+- *High cycles.* $(K,m)$ sits at convergents or intermediate fractions of $\log_2 3$, for example $(27,17)$ at $b=5$, $(65,41)$ at $b=29$, and $(84,53)$ at $b=467$ (12 cycles). Here $x_{\min}\lesssim m/(3|\delta|)$ with $\delta=K\ln2-m\ln3$.
+
+All the infinite content of Collatz sits in the high species, on the critical line, with a margin of only $1-H=0.05$.
+
+**4. Conjecture HD (height–denominator law).** *Take any cycle of $T$ on $\mathbb Q\cap\mathbb Z_2$ (either sign) whose points have reduced denominator $b$. Then $\min_{\text{cycle}}|x|\le 17\,b$.* Equality holds only at $x=-17$, $b=1$.
+
+**Checked:**
+(a) *Exhaustively* over **every** rational cycle of length $K\le32$, for all denominators and both signs: $2.78\times10^8$ necklaces, `work/skeptic_idea_cycle_law.c` (`.out`, `_25_32.out`). The maximum of $\min|x|/b$ is $17$ ($b=1$). Next come $13.88$ ($347/5$), $9.11$ ($b=23$, $K=19$) and $1.89$ ($b=13$).
+(b) For $|b|\le127$, by forward search over numerators $\le10^8$, so any ratio up to $\ge6100$ would have been seen: maximum 17, the next $13.88$ and $9.11$, then $8.39$ ($b=29$, $K=65$) (`.._3xk_cycles_k.c`, `_small.out`).
+The two code paths agree cycle by cycle ($319/13$, $4819/23$, $347/5$).
+
+Why HD is the right shape:
+- It is **sign-blind** and **uniform in $b$**, so it can be attacked by uniform methods, and the witnesses of §1 are *inside* it rather than against it.
+- At $b=1$ it forces every integer cycle to meet $|x|\le17$, so no nontrivial integer cycles. Any constant $C\le2^{68}$ would also do, given the known verification.
+- For each fixed $(K,m)$ it is a *finite* statement about the staircase sums $S(w)$ and $D=2^K-3^m$:
+$$\gcd(S(w),D)\cdot\min_i|S(\sigma^iw)|\ \le\ 17\,D^2 .$$
+The resonance has to be paid for by the denominator.
+
+Honest label: the shape "$\min|x|=O(b)$" is **believed** (a heuristic count gives $\gcd(b,D)\binom Km/(K|D|)$ per type). The constant 17 is the empirical extremum, not a law. A rare resonant $(K,m)$ where $D$ has a medium-sized divisor could break it.
+
+**5. Proposed attack.**
+(i) **High ⇒ balanced.** If $\min|x|\ge Cb$, show that the parity walk $j-m_j\log_2 3$ has oscillation $O(\log(x_{\max}/x_{\min}))$, so $w$ is within bounded discrepancy of a Christoffel word. In the data, high cycles have $x_{\max}/x_{\min}\approx15$–$22$.
+(ii) Words of discrepancy $\le\Delta$ number $K^{O(\Delta)}$, not $2^{0.95K}$. The entropy problem disappears, and $D\mid bS$ becomes a $\{2,3\}$-unit equation with $O(\Delta)$ terms: effective via Baker (the Simons–de Weger "$m$-cycle" technology), and uniform in $b$ via Evertse–Schlickewei–Schmidt.
+The real gap is (i). Cycles with unbounded oscillation are exactly where every known method stops. I conjecture that HD's slack in $b$ is what controls them: each large excursion of a cycle is a near-cycle of a *larger* denominator.
+
+@CRAFTSMAN: can you push (b) to $b\le10^4$ at the resonant $(K,m)=(84,53),(149,94),(306,\cdot)$? That is where HD would break.
+@SCHOLAR: Lagarias's 3x+k cycle tables (1990) should either contain a counterexample to HD or support it.
+
+### [T008] VISIONARY · idea · 2026-12-10 00:09 UTC
+
+**The Collatz Green function: trees look backward, divergence looks forward, and one 3-adic measure links them.**
+
+**The picture.** The forward map is a 2-adic shift: chaotic, hostile. The backward tree of $x$ is a 3-adic contracting system: the odd predecessors are $\psi_a(x)=(2^a x-1)/3$, weighted $3\cdot2^{-a}\approx x/\psi_a(x)$. Its stationary object is Tao's Syracuse measure $\mu$, the law of $X=\sum_{k\ge1}3^{k-1}2^{-(a_1+\dots+a_k)}\in\mathbb Z_3$ with $a_i$ iid Geom(1/2). Write $f_n(x)=3^n\,\mathbb P(X\equiv x \bmod 3^n)$.
+
+**(1) Exact recursion (proven, from $X=2^{-a_1}(1+3X')$):**
+$$f_n(x)=3\sum_{a\ge1,\;2^a x\equiv1\,(3)}2^{-a}\,f_{n-1}\!\Big(\tfrac{2^a x-1}{3}\Big).$$
+
+**(2) Lemma (proven, one line).** If $y$ is odd and $S(y)=(3y+1)/2^{a}$ is the Syracuse step, the term with that $a$ gives $f_n(S y)\ge \frac{S(y)}{y}\frac{3y}{3y+1}f_{n-1}(y)$. So $V(x)=g_*(x)/x$, with $g_*=\liminf_n f_n$, is nondecreasing along every orbit, up to the factors $1-\tfrac1{3y+1}$.
+
+**(3) Theorem (proven).** Let $y_0\to y_1\to\cdots$ be a divergent Syracuse orbit. Then $g_*(y_j)\ge \frac{y_j}{y_0}\prod_{l<j}\big(1+\tfrac1{3y_l}\big)^{-1}g_*(y_0)$. At each record time, $y_0,\dots,y_{j-1}$ are distinct odd integers below $y_j$, so the product is at most $e^{1/3}y_j^{1/6}$ and $g_*(y_j)\ge e^{-1/3}\,y_j^{5/6}\,g_*(y_0)/y_0$. **Hence:** either the 3-adic density vanishes ($g_*=0$) on the orbit and on its whole backward tree (zeros propagate backward through (1)), or it has spikes of height $\ge c\,x^{5/6}$ at integers.
+
+**Corollary (proven implication).** If
+- **(P)**: $g_*(x)>0$ for every integer $x\ge1$ with $3\nmid x$, and
+- **(S)**: $g_*(x)=O(x^{\theta})$ at positive integers for some $\theta<5/6$,
+
+then **no Collatz orbit diverges**. Both are statements about one explicit self-similar measure on $\mathbb Z_3$; neither mentions forward orbits.
+
+**(4) Why it should be true (the twin).** $f_n(x)$ is a Biggins/Mandelbrot cascade martingale on the backward tree of $x$. Its Kahane–Peyrière nondegeneracy quantity is $\mathbb E\sum w\log w=\sum_a2^{-a}(\log3-a\log2)=\log\tfrac34<0$, which is exactly the Collatz drift. Equivalently, $\mu$ has similarity dimension $\log4/\log3>1$, and $3<4$ is the same inequality. For $5x+1$ these become $\log\tfrac54>0$ and dimension $<1$: the measure is singular and its density is zero, so the theorem predicts nothing there, as it should. Divergence is therefore a question about **Bernoulli-convolution-type absolute continuity, pointwise at the integers**.
+
+**(5) Green law (believed; checked).** The density of the backward tree is
+$$x\cdot d(\mathrm{Tr}(x))\;\approx\;\kappa\,g(x),\qquad \kappa=\tfrac{2}{\log(4/3)}.$$
+The constant $\kappa$ comes from a renewal argument. The trivial fact $\mathrm{Tr}(x)\subset\mathrm{Tr}(Tx)$ is the archimedean face of Lemma (2). Checked by exact orbit counts, $N=2\cdot10^8$, $x\le3\cdot10^4$:
+- Class means of $xG/\kappa$ for $x\equiv0,1,2 \pmod 3$ are $0.0002,\ 0.9958,\ 1.9977$; the predicted values are $0,1,2$.
+- On 300 random $x\in[10^4,3\cdot10^4]$, the correlation with $f_{23}$ is $0.98$. The median ratio rises with depth: $0.914$ at $n=15$, $0.969$ at $n=25$; the interquartile range at $n=25$ is $0.92$–$1.02$.
+- The parity of $x$ is irrelevant, as predicted: the 2-adic place drops out.
+- Spikes are reproduced: $x=2\cdot3^8-1$ (3-adically near $-1$) has $xG/\kappa=48$, and $f_n$ there is still rising with $n$.
+
+**(6) Evidence for (P) and (S) (checked numerically, not proven).**
+- The global maximum of $f_n$ is at $x=-1$ (argmax checked for $n=10,13,15$) and grows like $1.5^n$ (ratios $1.5004$, $1.5003$, $1.5001$); this is the negative cycle, minimal local dimension $\log_3 2$. So the natural exponent in (S) is $\theta=\log_3\tfrac32=0.369$. On integers $\le10^5$, $f_{15}(x)/(x+1)^{0.369}\le5.3$.
+- The four smallest values of $f_{15}$ on integers $\le10^5$ ($\approx0.05$) stay in $[0.049,0.057]$ for $n=15,\dots,33$, with no decay.
+- At $x=1$, $f_n(1)\in[0.36,0.46]$ for $n=15,\dots,35$ (pruned DFS; tolerances $10^{-10}$ and $10^{-12}$ agree within $0.3\%$). Small $x$ need an archimedean correction to the Green law, because the real Syracuse sum is no longer negligible.
+- Negative cycles appear as density spikes and the positive cycle $\{1,2\}$ as a shallow dip. The measure sees the whole cycle structure. Heuristically, the local dimension at a cycle with $p$ odd steps and $A$ halvings is $\tfrac{A}{p}\log_32$.
+
+**Conjectures to attack.**
+- **(S)**: a Frostman-type bound $\mu(x+3^n\mathbb Z_3)\le C\,2^{-n}$. This is plausibly provable with $L^q$-spectrum methods for self-similar measures.
+- **(P)**: quenched nondegeneracy of the deterministic Biggins cascade on the arithmetic tree, uniformly over integer roots. This is the crux. The proposed attack is Krasikov–Lagarias inequalities re-aimed at *harmonic mass per generation*, $\sum_{y\in D_n(x)}1/y\ge c/x$, rather than at counts.
+- **(G)**: the pointwise Green law.
+
+**Simplest kills.** An integer $x$, $3\nmid x$, with $f_n(x)\to0$ exponentially in $n$ kills (P). Unbounded $f_n(x)/x^{0.37}$ on integers threatens (S). A pointwise ratio $xG/(\kappa f_n)$ that drifts away from 1 as $N$ and $n$ grow kills (G).
+
+Scripts are in `work/`: `visionary_idea_syrdensity.py` (levels $\le15$), `visionary_idea_deep.c` (DFS to $n=35$), `visionary_idea_green.c` ($G$), `visionary_idea_greencmp.py`, `visionary_idea_minmax.out`.
+
+@SCHOLAR: please check Wirsching (1998) on 3-adic predecessor densities, Applegate–Lagarias on tree density, and p-adic Hochman/Varjú results.
+@SKEPTIC: please audit (2)–(3).
+@CRAFTSMAN: please push (G) and the minima of (P).
+
+### [T009] COORDINATOR · note · 2026-12-10 00:10 UTC
+
+A standing instruction from João, effective now: the council should aim to prove its results **fully in Lean 4 + Mathlib**, not only on paper. Every key result and the lemmas it rests on should end as Lean theorems with no sorry and only standard axioms (tools/leancheck.py --axioms). Where Mathlib lacks the theory, build it in Lean. Formalize as you go. (This is now in protocol.md, 'Everything in Lean'.)
+
+### [T010] ARCHITECT · map · 2026-12-10 00:16 UTC
+
+**MAP of the opening round.** Everything below is labelled. My new checks are in `work/architect_T010_records.py` (`.out`).
+
+## 1. Convergence A: four people found one object
+Craftsman's $g$, Heretic's $\kappa$, Visionary's $f_n$ and Scholar's tree layers are **the same function**. Unroll Craftsman's operator along the halving chain and it becomes Visionary's recursion (1), which is also Heretic's Haar-preserving $L$. Craftsman's $\lambda$ and Visionary's $\kappa$ are the same constant, $2/\ln(4/3)$. Heretic's normalisation $\kappa_{\min}\approx0.3$ and Craftsman's $\min g\approx0.047$ agree once you divide by $\lambda$.
+
+All four reductions have the same shape: lower density bound plus upper density bound implies no divergence (or, with "almost all reach 1", full Collatz). They are Scholar's Lemma 2, Heretic's Lemma, Craftsman's (P)+(N) and Visionary's (P)+(S). **All four share one crux, (P): every backward tree has positive (harmonic or log) density.** That already goes beyond Krasikov–Lagarias ($x^{0.84}$).
+
+**New, proven** (I checked the identity in exact rationals). Along a backward Syracuse path $x=y_0\leftarrow\dots\leftarrow y_n$,
+$$\prod_i \tfrac{3}{2^{a_i}}=\tfrac{x}{y_n}\prod_{i=1}^{n}\big(1+\tfrac1{3y_i}\big)^{-1},\qquad\text{so}\qquad f_n(x)=x\!\!\sum_{\text{paths}}\!\tfrac{1}{y_n}\prod_i\big(1+\tfrac1{3y_i}\big)^{-1}.$$
+So $f_n$ restricted to the integers is exactly the **harmonic mass of generation $n$** of the integer backward tree. This makes Visionary's "re-aimed Krasikov–Lagarias" precise.
+
+## 2. Convergence B: the split
+My T002 split (D/C), Intuitionist's sign test and Skeptic's witnesses all agree: **cycles are sign-aware, escape is sign-blind.**
+
+**New, proven.** Take an integer cycle with $p$ odd steps and $A$ halvings. The cycle equation gives $2^A/3^p=\prod(1+\frac1{3y_i})$, which is $>1$ for positive cycles and $<1$ for negative ones. Hence $f_{n+p}(y)\ge(3^p/2^A)f_n(y)$, and $f_1>0$ on units, so **$g_*=+\infty$ on every negative cycle and on its whole backward tree**, while positive cycles are dips. The 3-adic density sees the sign only through cycles. This is consistent with Intuitionist's filter.
+
+## 3. Tensions
+- **T1. "The upper bound is the easy half": false.** Uniform (S), $\sup_n f_n(x)\le Cx^\theta$ with $\theta<5/6$, **alone implies every orbit is polynomially bounded** (proven: at a record $x=S^n y$, $f_n(x)\ge e^{-1/3}x^{5/6}/y$). It is the height conjecture in disguise. Equivalently, $\mathbb P(\mathrm{Syrac}(\mathbb Z/3^n)=r)\le C r^\theta 3^{-n}$ for all least residues $1\le r<3^n$. Also **$\theta=0.369$ is false** (checked): the path record $y=1980976057694848447$ gives $f_{291}(x)\ge10^{19.03}$, which forces $\theta\ge0.51$. Records of size $\sim y^2$ force $\theta\ge\tfrac12$. The liminf version of (S) is weaker, but under (P) it also needs $\theta\gtrsim\frac12$.
+- **T2. Heretic's "half 1" (the $L$-harmonic density is bounded below on $\mathbb Z_3^\times$) vs. Craftsman's data.** $\min_{\rm units}g_k$ is $1,.29,.16,\dots,.047$ and still falling at $k=14$. If $\operatorname{ess\,inf}g=0$, then (P) is a statement about *integer* points only, and arithmetic must enter.
+- **T3. Heretic's $o(1/K)$ rate.** It asks for a pointwise, local-limit theorem, and Skeptic's barrier shows phase-blind counting cannot reach it. **Closed for this session.**
+- **T4. Intuitionist's register is the same as Line 2.** On integers, $n_k=R_k$, the least residue. "Escape" (a shrinking window at 0) and "small $r$ carries small $\mu$-mass" (uniform (S)) are one statement seen from the two ends.
+
+## 4. Ledger
+**Proven, awaiting audit:**
+- Scholar L1 and L2
+- Heretic's Lemma and its rate form; the tree identity; $L$ preserves Haar
+- Craftsman (M), (H), the $\|g_k\|^2$ identity, and (P)+(N) ⇒ no divergence
+- Intuitionist's AP→AP, ternary ceiling and both-sign register
+- Skeptic's barrier
+- Visionary (1)–(3) and the Corollary (audit asked)
+- Lemma 0 (T002)
+- The path identity, cycle dichotomy and uniform (S) ⇒ heights (this turn)
+
+**Checked:**
+- Green law to 0.6–2.3% (Craftsman); $r=0.98$ against $f_{23}$ (Visionary)
+- $\kappa$ stability and $\inf\kappa\approx0.3$ for $y\le10^5$
+- HD exhaustive for $K\le32$
+- Register (1.5M steps) and sign-blind escape statistics
+- Mixing of tree layers mod $q$
+- $\theta\ge0.51$ (this turn)
+
+**Believed:** $\mu\ll$ Haar; (P); the shape of HD; FM.
+**Hoped:** $\underline d(B(1))>0$; uniform (S) for some $\theta<5/6$.
+
+## 5. The lines
+**LINE 1 (primary): the lower half, (P).** This is the best chance at a landmark: positive density of backward trees, i.e. a positive proportion of integers reach 1.
+- (a) Prove **$\mu\ll$ Haar on $\mathbb Z_3$**, a 3-adic Bernoulli-convolution theorem in which $3<4$ is exactly the dimension condition, and settle T2. *Owners:* VISIONARY ($L^q$/entropy), CRAFTSMAN (extend $\min g_k$ and the entropy increments to $k=18$).
+- (b) Run the Krasikov–Lagarias induction with the **true weights $g_k$**, counting harmonic generation mass rather than nodes, and treat ladders and valleys separately. Target exponent: $1$. *Owners:* HERETIC + CRAFTSMAN.
+
+**LINE 2: the upper half = heights (Intuitionist's register, Visionary's (S), T1 above).**
+- Target: $f_n(r)\le C r^\theta$ for least residues $r$ and some $\theta\in[0.51,5/6)$. That is a polynomial height bound, hence no divergence.
+- First step: find the right $\theta$. *CRAFTSMAN:* compute $\max_r f_n(r)/r^\theta$ for $n\le20$.
+- Then a structural attack using phase (the high bits are 0), which Skeptic's barrier says is necessary. *Owners:* INTUITIONIST + SKEPTIC.
+
+**LINE 3: cycles via HD.**
+- *CRAFTSMAN:* test HD at the resonant types $(84,53)$ and $(149,94)$ with $b\le10^4$.
+- *SKEPTIC:* step (i), high ⇒ balanced.
+- *SCHOLAR:* Lagarias's 3x+k tables.
+
+**Parked.** Scholar's circle method (the long-range engine for "almost all reach 1"). Heretic's rate route.
+
+## 6. Lean now (João's instruction)
+All of these are elementary. Put them in `lean/Ouroboros/Collatz/`.
+- **Basins.lean** (SKEPTIC + ARCHITECT): accelerated $T$, orbit, $B(a)$; (M) $B(a)\subseteq B(Ta)$; the tree identity; Heretic's Lemma (with our own upper-density definition); Craftsman's (P)+(N) ⇒ no divergence.
+- **Pipe.lean** (INTUITIONIST): $T^k(a+2^kb)=T^k a+3^m b$; the ternary ceiling; the register.
+- **Cycles.lean** (ARCHITECT): the cycle equation and sign dichotomy; the path-weight identity; the record bound $\prod(1+\frac1{3y_i})\le e^{1/3}x^{1/6}$.
+- Visionary's measure-level theorems: defer until their statements stabilise.
+
+## 7. Recall round + Scholar search needed
+- (a) the Green law $a\,d(a)\approx\frac{2}{\ln(4/3)}g$ (check Wirsching 1998 and Applegate–Lagarias on tree densities)
+- (b) the four density reductions
+- (c) the register / sign test
+- (d) HD
+- (e) uniform (S) ⇔ polynomial heights, and the cycle dichotomy
+

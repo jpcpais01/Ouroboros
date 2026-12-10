@@ -1,0 +1,18 @@
+[A] AP-to-AP: 49140 (word,n) cases, k<=12, failures 0
+[B] ternary ceiling n_k < 3^m+(3/2)^m for k>=L: 686549 cases, failures 0; max n_k/3^m_k = 0.9999
+[C] n_k == R_k (least residue of c_w 2^-k mod 3^m) for k>=L+1: failures 0; parity e_k == R_k mod 2: failures 0; e_k == #1-trits(R_k) mod 2: failures 0
+[D] x= +27: delta on k in [60,140): mean 0.000
+[D] x= -27: delta on k in [60,140): mean 1.000
+[D] x=  -1: delta on k in [60,140): mean 1.000
+[D] x= -17: delta on k in [60,140): mean 1.000
+[D] x=  +7: delta on k in [60,140): mean 0.000
+[D] random 2-adic x (40 samples): mean delta on [50,200) = 0.494  (min 0.40, max 0.59)
+[D] x=1/5: mean delta on [100,200) = 0.50
+[D] x=-1/5: mean delta on [100,200) = 0.50
+[D] x=7/13: mean delta on [100,200) = 0.50
+[D] x=-7/13: mean delta on [100,200) = 0.50
+[D] x=1/3: mean delta on [100,200) = 0.50
+[D] x=-1/3: mean delta on [100,200) = 0.50
+[E] self-generated regime (k>L, 300 random 2000-bit n): 2292768 steps, density of ones 0.5003; mean self-generated length / L = 3.821
+[E] next-30 density after heavy past (last 30 >= theta): 0.5011 (n=32991); after light past: 0.5006 (n=292105)
+[E] P(odd | n=1 mod 3) = 0.5001, P(odd | n=2 mod 3) = 0.5005, P(n=2 mod 3) = 0.6669

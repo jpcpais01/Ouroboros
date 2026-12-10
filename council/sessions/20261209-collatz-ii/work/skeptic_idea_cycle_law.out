@@ -1,0 +1,25 @@
+K= 1 necklaces=2 max min|x|/b=1.0000 at w=1 (m=1) b=1 min|x|=1.0000
+K= 2 necklaces=3 max min|x|/b=1.0000 at w=1 (m=1) b=1 min|x|=1.0000
+K= 3 necklaces=4 max min|x|/b=5.0000 at w=3 (m=2) b=1 min|x|=5.0000
+K= 4 necklaces=6 max min|x|/b=1.0000 at w=5 (m=2) b=1 min|x|=1.0000
+K= 5 necklaces=8 max min|x|/b=1.0000 at w=1f (m=5) b=1 min|x|=1.0000
+K= 6 necklaces=14 max min|x|/b=5.0000 at w=1b (m=4) b=1 min|x|=5.0000
+K= 7 necklaces=20 max min|x|/b=1.0000 at w=7f (m=7) b=1 min|x|=1.0000
+K= 8 necklaces=36 max min|x|/b=1.8876 at w=5b (m=5) b=13 min|x|=24.5385
+K= 9 necklaces=60 max min|x|/b=5.0000 at w=db (m=6) b=1 min|x|=5.0000
+K=10 necklaces=108 max min|x|/b=1.0000 at w=155 (m=5) b=1 min|x|=1.0000
+K=11 necklaces=188 max min|x|/b=17.0000 at w=ef (m=7) b=1 min|x|=17.0000
+K=12 necklaces=352 max min|x|/b=5.0000 at w=6db (m=8) b=1 min|x|=5.0000
+K=13 necklaces=632 max min|x|/b=1.0000 at w=1fff (m=13) b=1 min|x|=1.0000
+K=14 necklaces=1182 max min|x|/b=1.0000 at w=1555 (m=7) b=1 min|x|=1.0000
+K=15 necklaces=2192 max min|x|/b=5.0000 at w=36db (m=10) b=1 min|x|=5.0000
+K=16 necklaces=4116 max min|x|/b=1.8876 at w=5b5b (m=10) b=13 min|x|=24.5385
+K=17 necklaces=7712 max min|x|/b=1.0000 at w=1ffff (m=17) b=1 min|x|=1.0000
+K=18 necklaces=14602 max min|x|/b=5.0000 at w=1b6db (m=12) b=1 min|x|=5.0000
+K=19 necklaces=27596 max min|x|/b=9.1096 at w=2bb5b (m=12) b=23 min|x|=209.5217
+K=20 necklaces=52488 max min|x|/b=1.0000 at w=55555 (m=10) b=1 min|x|=1.0000
+K=21 necklaces=99880 max min|x|/b=5.0000 at w=db6db (m=14) b=1 min|x|=5.0000
+K=22 necklaces=190746 max min|x|/b=17.0000 at w=778ef (m=14) b=1 min|x|=17.0000
+K=23 necklaces=364724 max min|x|/b=1.0000 at w=7fffff (m=23) b=1 min|x|=1.0000
+K=24 necklaces=699252 max min|x|/b=5.0000 at w=6db6db (m=16) b=1 min|x|=5.0000
+overall max 17.0000

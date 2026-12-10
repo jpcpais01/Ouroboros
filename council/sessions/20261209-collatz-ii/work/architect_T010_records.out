@@ -1,0 +1,3 @@
+y=27 oddmax x=3077 n=32 identity_ok=True log10 f_n(x)>= 2.023 theta_needed>= 0.5798
+y=41 oddmax x=3077 n=31 identity_ok=True log10 f_n(x)>= 1.846 theta_needed>= 0.5294
+y=1980976057694848447 oddmax x=21341555774064377843388625764754912673 n=291 identity_ok=True log10 f_n(x)>= 19.032 theta_needed>= 0.5099

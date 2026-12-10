@@ -86,7 +86,7 @@ Read it at the start of a session; it is the council's memory. Write to it with 
 ## Your tools
 
 Run them with Bash from the repository root. First run `source tools/env.sh` in a shell that will use Lean.
-Put your scripts and Lean files in `council/sessions/<session>/work/`, named after you and the turn
+Put your scripts and Lean files in `council/sessions/<session>/work/` (big data files: use .npy/.bin, which git ignores; keep committed outputs under ~5 MB), named after you and the turn
 (e.g. `work/craftsman_T014_series.py`) so they are kept and re-runnable.
 
 | Tool | What it does | Example |
@@ -104,6 +104,15 @@ Lean notes: the project is `lean/` (Lean 4 + Mathlib). Start files with `import 
 exploring: `exact?`, `apply?`, `simp?`, `aesop`, `omega`, `linarith`, `nlinarith`, `positivity`, `norm_num`,
 `ring`, `field_simp`, `decide`. To find a lemma, grep `lean/.lake/packages/mathlib/Mathlib/` or use `exact?`.
 A compiled theorem only proves what its statement says: re-read the statement every time.
+
+## Everything in Lean (standing instruction from João)
+
+The council aims to prove its results fully in Lean 4 + Mathlib, not only on paper. Every key result, and every
+lemma it depends on, should end up as a Lean theorem that compiles with no `sorry` and only standard axioms
+(`tools/leancheck.py --axioms`). Where Mathlib lacks the theory, build the needed definitions and lemmas in Lean
+yourselves, in `council/sessions/<session>/work/` or, for results worth keeping, in `lean/Ouroboros/`. Formalize as
+you go, not only at the end: a step that resists formalization is often a step that is not yet understood. A result
+counts as fully established when its Lean statement has been read and agreed to say what is claimed.
 
 ## When the session ends
 
