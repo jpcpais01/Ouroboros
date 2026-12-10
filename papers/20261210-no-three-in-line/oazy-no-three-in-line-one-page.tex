@@ -1,0 +1,196 @@
+% One-page paper, Ouroboros council session 20261210-no-three-in-line. Build: pdflatex oazy-no-three-in-line-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+\newtheoremstyle{tightrm}{3pt}{3pt}{}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tightrm}
+\newtheorem*{genrm}{}
+\newenvironment{rmk}[1]{\begin{genrm}[#1]}{\end{genrm}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+% \hyppanel{p}{points of H_k1}{points of H_k2}{extra drawing}
+\newcommand{\hyppanel}[4]{%
+\begin{tikzpicture}[x=0.255cm,y=0.255cm]
+  \foreach \i in {1,...,\numexpr#1-1\relax}{\foreach \j in {1,...,\numexpr#1-1\relax}{\fill[black!22] (\i,\j) circle (0.06);}}
+  \draw[black!35,densely dotted] (0.5,0.5) -- (#1-0.5,#1-0.5);
+  #4
+  \foreach \x/\y in {#2}{\fill[hypA] (\x,\y) circle (0.27);}
+  \foreach \x/\y in {#3}{\fill[hypB] (\x,\y) circle (0.27);}
+\end{tikzpicture}}
+
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,combinatorial geometry}{Report 2026-5\quad 10 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+No three in a line: two hyperbolas never make $\boldsymbol{2n}$ beyond $\boldsymbol{p=11}$,\\
+and where the missing idea must live}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261210-no-three-in-line}\,\textperiodcentered\,a progress report}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} An $n\times n$ grid holds at most $2n$ points with no three on a line, and the Guy--Kelly heuristic predicts only
+about $1.81\,n$ on large grids. We set out to prove that $2n$ eventually fails, and \textbf{did not}. A $2n$-set is two permutations laid
+on top of each other, and we show that the two natural algebraic recipes for the halves fail. A wrapped line $y\equiv ax+b$ never works
+for $n\ge5$ (Lean). Two wrapped modular hyperbolas $xy\equiv k_1,k_2$ form a no-three-in-line $2n$-set only for $p\in\{3,5,7,11\}$
+(Theorem~H$^*$): each hyperbola is its own mirror image, so its points pair up on $45^\circ$ lines, and Weil's bound forces the other
+hyperbola onto one of them. We also map the walls: for sets without an algebraic law, every forcing tool we know sees only the scales up to
+$\sqrt n$, half of the logarithmic range, while a counting proof would need about $\pi^2/12\approx0.82$ of it.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{The problem and where it stands}
+Write $[n]=\{0,\dots,n-1\}$. A set $S\subseteq[n]^2$ is \emph{no-three-in-line} if no three of its points are collinear, at any slope.
+A row holds at most two points, so $|S|\le2n$. Dudeney asked about the $8\times8$ board in 1900; the \emph{target} is
+\[
+  \exists N\ \forall n\ge N:\quad S\subseteq[n]^2\ \text{no-three-in-line}\ \Longrightarrow\ |S|<2n .
+\]
+It is open, and this session did not change that. Sets of size $2n$ exist for every $n\le46$ and $n=48,50,52$ (Flammenkamp) and,
+as of October 2026, for every $n\le78$ except $75,77$ (Prellberg; Heule and Prellberg). On every large grid the best constructions,
+the modular hyperbolas of Hall, Jackson, Sudbery and Wild, give $(\tfrac32-\varepsilon)n$; Guy and Kelly, as corrected by Ellmann,
+predict $(\pi/\sqrt3)\,n\approx1.814\,n$.
+
+\textbf{Rigidity} (Lean). If $|S|=2n$, every row and every column holds exactly two points. So a $2n$-candidate is the union of the
+graphs of two permutations with disjoint graphs, and the question is whether two permutations can always dodge each other's lines.
+
+\section{Theorem H\texorpdfstring{$^*$}{*}: hyperbola pairs die beyond \texorpdfstring{$p=11$}{p=11}}
+Let $p$ be an odd prime, $n=p-1$, and on the grid $\{1,\dots,p-1\}^2$ put
+\[
+  H_k=\{(x,\langle k/x\rangle_p)\},\qquad k\in\F_p^{*}.
+\]
+Each $H_k$ is a permutation graph, so for $k_1\ne k_2$ the union $H_{k_1}\cup H_{k_2}$ is a genuine $2n$-candidate: the building block
+of the $1.5n$ construction.
+
+\begin{thm}{Theorem H$^*$}
+For an odd prime $p$, some union $H_{k_1}\cup H_{k_2}$ $(k_1\ne k_2)$ is no-three-in-line if and only if $p\in\{3,5,7,11\}$, that is
+$n\in\{2,4,6,10\}$. Every pair carries at least $\tfrac p{24}-\tfrac{49}{12}\sqrt p-\tfrac58$ collinear triples.
+\end{thm}
+
+\begin{center}
+\hyppanel{11}{1/5,2/8,3/9,4/4,5/1,6/10,7/7,8/2,9/3,10/6}{1/6,2/3,3/2,4/7,5/10,6/1,7/4,8/9,9/8,10/5}{}%
+\hspace{0.35cm}%
+\hyppanel{13}{1/1,2/7,3/9,4/10,5/8,6/11,7/2,8/5,9/3,10/4,11/6,12/12}{1/7,2/10,3/11,4/5,5/4,6/12,7/1,8/9,9/8,10/2,11/3,12/6}%
+  {\draw[color=snake,line width=0.9pt] (0.6,8.4) -- (8.4,0.6);}\\[1pt]
+{\scriptsize Left: the last survivor, $p=11$, $H_5\cup H_6$ (20 points, no three in line). Right: $p=13$, $H_1\cup H_7$; the mirror pair
+$(2,7),(7,2)$ of $H_1$ and the pair $(4,5),(5,4)$ of $H_7$ share the line $x+y=9$. Dotted: the mirror axis $y=x$.\par}
+\end{center}
+
+\noindent\textbf{Proof idea.} \emph{The mirror} (Lean). $H_k$ is symmetric under $x\leftrightarrow y$, so its points come in mirror pairs,
+each on a $45^\circ$ line $x+y=s$, and only the fixed point on the diagonal is alone. If a point of $H_{k_2}$ lands on a line carrying a
+mirror pair of $H_{k_1}$, that line holds three points. So the pair dies as soon as
+$Q_A=\#\{(P_1,P_2)\in H_{k_1}\times H_{k_2}:x_1+y_1=x_2+y_2\ \text{in}\ \Z\}$ is positive.
+\emph{The curve.} Equal sums mod $p$ are the points of $x_1y_1=k_1$, $x_2(x_1+y_1-x_2)=k_2$, which becomes
+$w^2=(x_1^2+k_1)^2-4k_2x_1^2$: genus one for every pair.
+\emph{The touch.} Bombieri's form of Weil's bound, $|\sum e_p(h\cdot P)|\le8\sqrt p$ for $h\ne0$, and Hasse's
+$\#\text{points}\ge p-3-2\sqrt p$, fed into a discrete Fejér minorant of the region where the sums agree in $\Z$, give
+$Q_A\ge\tfrac p{12}-\tfrac{49}6\sqrt p-\tfrac54$; from these two, Lean derives $Q_A>0$ for every $p\ge8281=91^2$.
+\emph{The window} $5\le p\le9697$: two independent programs over all $1.72\cdot10^{10}$ pairs find a triple on a line of slope $\pm1$
+except for 12 pairs with $p\le19$; brute force over all slopes leaves exactly 3 pairs at $p=5$, 2 at $p=7$ and 1 at $p=11$. \qed
+
+\smallskip
+H$^*$ uses a \emph{law} of each half (the mirror), and a general $2n$-set has none. So it is not half a proof of the target, but a
+complete proof for a natural infinite class, and our one mechanism that forces triples at the largest scales.
+
+\section{Other results, in brief}
+\begin{itemize}
+\item \textbf{Affine halves} (Theorem E8, Lean, all slopes). For $n\ge5$ and all $a,b$ the graph of $x\mapsto(ax+b)\bmod n$ contains
+three collinear points: no $2n$-set has an affine half.
+\item \textbf{Torus lines} (Lean). A no-three set meets a line $\alpha x+\beta y\equiv c\pmod n$, $\gcd(\alpha,\beta,n)=1$, in at most
+$2\lfloor\sqrt{2n}\rfloor$ points.
+\item \textbf{The walls.} No fixed-weight linear argument beats $2n$ (Lean); $p-2$ directions never suffice (Lean); generic real
+coordinates admit every pattern (proven); slice rank pays 3 per line for a truth of 2 (Lean); in the twin world $\F_2[t]$, $2n$-sets
+exist for $n=4,8,\dots,64$ (checked), so a proof must fail there.
+\item \textbf{One number.} Count the grid steps spanned by a collinear triple: its \emph{scale}. Expected triples are spread evenly over
+scales on a logarithmic ruler from $1$ to $n$ (checked to $n=3000$). Every forcing tool for lawless sets stops at $\sqrt n$, $\theta=\tfrac12$;
+a Guy--Kelly counting proof would need $\theta\approx\pi^2/12\approx0.82$ (our estimate, not a theorem). For one permutation of prime
+size the wall is exact: some lattice permutation keeps every pair within $\sqrt{2p}+O(1)$ grid steps of each other along their line (Lemma P, proven),
+while pigeonhole forces about $\sqrt n$. So, we believe, a proof must use the \emph{cross pairs} between the two permutations, as H$^*$ does.
+\item \textbf{The mirror class.} Our conjecture that no $2n$-set with one mirror axis parallel to a side exists for $n\ge11$ is false:
+Flammenkamp's solutions at $n=26$ and $28$, verified by brute force, refute it. Flammenkamp's Conjecture~III on this class stays
+open.
+\end{itemize}
+
+\section{Status and novelty}
+\textbf{Not reached}: the target. \textbf{Lean} (no \texttt{sorry}, standard axioms): rigidity, E8, the torus-line bound, the walls marked
+Lean, and every step of Theorem~H$^*$ for $p\ge8281$ from two \emph{named hypotheses} \texttt{WeilH} and \texttt{HasseH}, the
+Bombieri--Weil and Hasse bounds for this one curve (not axioms; Mathlib has neither theorem). \textbf{Proven modulo Weil and
+Hasse}, statements read in the source: Theorem~H$^*$. \textbf{Checked}: the window $p<8281$ and the ``if'' direction at $p=5,7,11$ (two
+independent programs); the log-uniform scales; the mirror census; the twin. \textbf{Proven on paper}: Lemma~P (second reader the Skeptic) and
+the generic-real wall. \textbf{Believed}: the $\pi^2/12$ estimate and the cross-pair principle. \emph{Known}: $2n$ for $n\le78$ except
+$75,77$; the $\tfrac32n$ hyperbolas; the mirror pairing and the overloading of slope-$\pm1$ lines \emph{on average}
+(Kovács--Nagy--Szabó); $\lambda_1\asymp\sqrt p$ for good lattices. \emph{Apparently new}: the worst-case statement for every hyperbola
+pair, and that hyperbola pairs, exactly the 2-regular $2n$-candidates of this kind, all die beyond $p=11$; the gcd form of Lemma~P;
+the slice-rank overpayment. Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members proposed, proved and audited each result over 46 turns;
+record in \texttt{council/sessions/20261210-no-three-in-line/}. \emph{Lean~4 + Mathlib}: 9 files in
+\texttt{lean/Ouroboros/NoThreeInLine/}, axioms of 25 headline theorems re-printed (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} only); the statements of \texttt{curveE}, \texttt{WeilH}, \texttt{HasseH} and the H$^*$ chain were re-read against
+the paper proof and Blache's Thm~3.1 by the Skeptic, who also tested both hypotheses exactly as defined for every pair at $5\le p\le41$
+(a sanity check, not evidence at $p\ge8281$). \emph{Paper}: Theorem~H$^*$ by the Scholar, second reading by the Skeptic; Lemma~P by the
+Intuitionist, second reader the Skeptic. \emph{Computation}: the window by two programs with different methods and identical survivor
+lists, a third program over all slopes for $p\le457$.}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+R.~K.~Guy, P.~A.~Kelly, Canad.\ Math.\ Bull.\ 11 (1968).
+R.~Hall, T.~Jackson, A.~Sudbery, K.~Wild, JCTA 18 (1975).
+A.~Flammenkamp, JCTA 60 (1992), 81 (1998).
+T.~Prellberg, arXiv:2602.07751.
+Kovács, Nagy, Szabó, Adv.\ Comb.\ 2026:7.
+E.~Bombieri, Amer.\ J.\ Math.\ 88 (1966); R.~Blache, arXiv:math/0202206.\par
+}
+
+\end{document}

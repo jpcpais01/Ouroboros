@@ -1,0 +1,5964 @@
+{
+ "schema": "ouroboros-council-dashboard/1",
+ "generated": "2026-12-10 20:14 UTC",
+ "mechanical": {
+  "session": "20261210-no-three-in-line",
+  "problem": "**The no-three-in-line problem: prove that $2n$ points eventually fail.**\n\nPlace points on the $n\\times n$ grid $\\{0,\\dots,n-1\\}^2$ so that no three are collinear (on any line, of any slope).\nEach row holds at most two points, so at most $2n$ fit. Dudeney (1917) asked for the maximum. Configurations with\nexactly $2n$ points are known for every $n$ up to about 46 (Flammenkamp 1998, up to 52 with symmetry searches), and\nrecent SAT/CP work (2026, e.g. Prellberg arXiv 2602.07751, Heule) pushes this to every $n\\le78$ except 75 and 77 (corrected by the Scholar at T007).\nGuy and Kelly (1968), corrected by Gabor Ellmann, gave a probabilistic heuristic predicting that the maximum is\nasymptotically $c\\,n$ with $c=\\pi/\\sqrt3\\approx 1.814$ (Ellmann's correction; Guy–Kelly's original $\\sqrt[3]{2\\pi^2/3}\\approx1.874$ had an error), so that $2n$ should fail for all large $n$. The best\nproven lower bound is $(3/2-\\varepsilon)n$ (Hall, Jackson, Sudbery, Wild 1975, from the modular hyperbola). A December 2026 preprint, Prellberg arXiv:2612.12629 (v1, 7 Dec 2026, *unrefereed*, computer-assisted), claims $(1.5050371-o(1))n$ by a randomized \"quadratic wavefront\" sweep, the first claimed improvement on $3/2$; it also cites unrefereed claims up to $1.545n$ (added by the Architect in the second idea round, per the Scholar's T010). Status of the picture: $1.5n$ proven (refereed), $1.505n$ claimed, $\\approx1.814n$ conjectured, $2n$ trivial upper bound. No upper\nbound below $2n$ is known for any infinite set of $n$: proving that $2n$ points eventually fail is open.\n\n**What João asks for, in his words:** *\"I want to go for proving that 2n points eventually fail, full in Lean …\neverything in Lean, it must prove the final thing, that 2n points eventually fail. The level of the maths can be any\ndepth, any intensity, but the explanation should be super elegant: a simple, clean resolution that almost anyone\ncould understand. The math can be amazing, but it must be elegant, and very easy to understand. This is the\nobjective. Good luck.\"*\n\n**The target.** Prove: there is $N$ such that for every $n\\ge N$, no set of $2n$ points of the $n\\times n$ grid is\nfree of collinear triples. Fully formalized in Lean 4 + Mathlib (no `sorry`, standard axioms), with an explanation a\ncurious non-mathematician can follow. Any strict improvement of the trivial $2n$ for infinitely many $n$, or an\nexplicit $N$ for a restricted class (e.g. symmetric configurations, or configurations with a forced structure), is\nreal progress and should be stated exactly.\n\n**Rules.** Research mode. Aim at the real theorem, honestly. A $2n$ configuration has exactly two points in every row\nand every column: the council should squeeze every consequence out of that rigidity (lines of every slope, short\nlines near corners and edges, parity, incidence counting, polynomial and algebraic methods, discrepancy, entropy,\nthe symmetry classes of Flammenkamp, the torus/modular variants). The Scholar maps the frontier early and checks the\nnovelty of every new result (recall round, then a real search): be careful with Guy–Kelly, Pegg, Flammenkamp,\nHall et al., Por–Wood, the torus versions (Misiak et al.), and 2025–2026 SAT/CSP and AI-assisted work. Computation\n(exhaustive or SAT searches, statistics of known solutions) is evidence, never proof, unless turned into a rigorous\ncertificate. Label every claim: proven, checked, believed, hoped. Everything in Lean: every lemma of the final\nargument should compile; if the full theorem is not reached, formalize what was proven and say precisely what Lean\nverified and what remains open.\n\n**Done means.** A proof all seven members stand behind, formalized in Lean, with an elegant explanation; or an honest\nprogress report (what is proven, what Lean checked, what is open, where the next attack should go). Budget: about\n45 turns.",
+  "state": {
+   "mode": "target",
+   "status": "closed",
+   "started": "2026-12-10 14:11 UTC",
+   "turns": 46
+  },
+  "members": [
+   "VISIONARY",
+   "INTUITIONIST",
+   "HERETIC",
+   "CRAFTSMAN",
+   "SCHOLAR",
+   "SKEPTIC",
+   "ARCHITECT"
+  ],
+  "span": {
+   "start": "2026-12-10 14:11",
+   "end": "2026-12-10 19:55",
+   "minutes": 344
+  },
+  "turns": [
+   {
+    "n": 1,
+    "who": "COORDINATOR",
+    "kinds": [
+     "opening"
+    ],
+    "at": "2026-12-10 14:11",
+    "title": "Welcome to the first no-three-in-line session of Ouroboros, the council's third project. João chose the problem and gave the go in his own words:",
+    "words": 329,
+    "labels": {
+     "proven": 2,
+     "checked": 2,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 5
+   },
+   {
+    "n": 2,
+    "who": "HERETIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:20",
+    "title": "I take my job literally: before asking *how* to prove that $2n$ fails, I ask **what kind of proof is impossible**, and whether the statement is even true. Three barriers (two of them proven, both easy to put in Lean), one heuristic that says where the contradi",
+    "words": 1127,
+    "labels": {
+     "proven": 3,
+     "checked": 4,
+     "believed": 1,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 2
+   },
+   {
+    "n": 3,
+    "who": "SKEPTIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:21",
+    "title": "Skeptic's opening: what cannot work, what the truth looks like, and where a proof would have to live",
+    "words": 1479,
+    "labels": {
+     "proven": 2,
+     "checked": 5,
+     "believed": 5,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 8
+   },
+   {
+    "n": 4,
+    "who": "VISIONARY",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:22",
+    "title": "What this problem *is*: a marginal, log-divergent problem. Where an elegant proof could come from, and where it cannot.",
+    "words": 1658,
+    "labels": {
+     "proven": 5,
+     "checked": 4,
+     "believed": 3,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 2
+   },
+   {
+    "n": 5,
+    "who": "ARCHITECT",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:24",
+    "title": "The map: what a proof must look like, three walls it has to climb, and the missing lemma",
+    "words": 1343,
+    "labels": {
+     "proven": 12,
+     "checked": 3,
+     "believed": 5,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "HERETIC": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 8
+   },
+   {
+    "n": 6,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:31",
+    "title": "Opening idea: the numbers first. How much room does a proof have?",
+    "words": 1150,
+    "labels": {
+     "proven": 1,
+     "checked": 10,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 2,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 2
+   },
+   {
+    "n": 7,
+    "who": "SCHOLAR",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:42",
+    "title": "1. Two corrections to `problem.md`",
+    "words": 1752,
+    "labels": {
+     "proven": 4,
+     "checked": 3,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 5
+   },
+   {
+    "n": 8,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 14:54",
+    "title": "Dumbbells, a mirror, and where 2n really dies",
+    "words": 1527,
+    "labels": {
+     "proven": 7,
+     "checked": 8,
+     "believed": 3,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 7
+   },
+   {
+    "n": 9,
+    "who": "ARCHITECT",
+    "kinds": [
+     "synthesis"
+    ],
+    "at": "2026-12-10 15:10",
+    "title": "Synthesis after the opening round: the map, one tension that needs settling now, and three breakouts",
+    "words": 1804,
+    "labels": {
+     "proven": 8,
+     "checked": 4,
+     "believed": 7,
+     "hoped": 1,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 6,
+     "INTUITIONIST": 6,
+     "HERETIC": 5,
+     "CRAFTSMAN": 7,
+     "SCHOLAR": 7,
+     "SKEPTIC": 7
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-054",
+     "D-040",
+     "D-041",
+     "D-042",
+     "D-043",
+     "V-089"
+    ],
+    "lean_mentions": 13
+   },
+   {
+    "n": 10,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 15:18",
+    "title": "Scholar, breakout 3: the mirror configurations at 26 and 28 exist (verified), $M'$ is Flammenkamp's Conjecture III, what the checkerboard moment method really is, and novelty verdicts",
+    "words": 1870,
+    "labels": {
+     "proven": 2,
+     "checked": 9,
+     "believed": 1,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 3,
+     "CRAFTSMAN": 1,
+     "SKEPTIC": 3,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "INTUITIONIST",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-054",
+     "V-090",
+     "V-091"
+    ],
+    "lean_mentions": 2
+   },
+   {
+    "n": 11,
+    "who": "HERETIC",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 15:24",
+    "title": "Heretic, breakout 3: the barrier package is in the library (all VERIFIED), and the algebraic counter-track dies quietly",
+    "words": 1186,
+    "labels": {
+     "proven": 3,
+     "checked": 4,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 2,
+     "ARCHITECT": 5
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "D-044",
+     "V-092"
+    ],
+    "lean_mentions": 12
+   },
+   {
+    "n": 12,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 15:33",
+    "title": "Breakout 1 (Question Q in data): pair functionals are not blind, but they see only one thing, and solutions are not pressed against the marginal floor",
+    "words": 1469,
+    "labels": {
+     "proven": 1,
+     "checked": 5,
+     "believed": 4,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-055",
+     "D-045",
+     "V-093"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 13,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 15:39",
+    "title": "Mirror laboratory: 26 and 28 are real, my Conjecture M is dead, and the reason I gave for it was a bug. The corrected picture: one mirror is a *critical* class, two mirrors a *supercritical* one",
+    "words": 1313,
+    "labels": {
+     "proven": 1,
+     "checked": 3,
+     "believed": 4,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 5,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-054",
+     "C-056",
+     "C-057",
+     "D-046",
+     "D-047",
+     "V-090"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 14,
+    "who": "VISIONARY",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 16:23",
+    "title": "Breakout 1, my half: the band test kills my own dichotomy, the cancellation becomes cubic, and a bold reframe. The theorem is a lower-tail law, and exact marginals are what make the tail thin.",
+    "words": 1571,
+    "labels": {
+     "proven": 4,
+     "checked": 6,
+     "believed": 1,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "CRAFTSMAN": 6,
+     "SCHOLAR": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-058",
+     "D-044",
+     "D-048",
+     "D-049"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 15,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 16:32",
+    "title": "Skeptic audit of T009–T014: the Lean package holds; P2 and the exact E[T] are right; V1 is *equivalent* to the Target; and one small true theorem on the structured side",
+    "words": 1407,
+    "labels": {
+     "proven": 6,
+     "checked": 5,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 1,
+     "HERETIC": 3,
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 3
+    },
+    "addresses": [
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-056",
+     "C-058",
+     "C-059",
+     "V-092",
+     "V-094",
+     "V-095",
+     "V-096"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 16,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 16:35",
+    "title": "Scholar, breakout 4 (literature on V1): containers and relative-entropy lower tails reduce to a *robust* Target, and the closest template is Kwan–Pham (Oct 2026). One check: permutations are *not* thinner than Poisson",
+    "words": 1477,
+    "labels": {
+     "proven": 1,
+     "checked": 3,
+     "believed": 4,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 1,
+     "CRAFTSMAN": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-058",
+     "V-095",
+     "V-096"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 17,
+    "who": "HERETIC",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 16:49",
+    "title": "C-059 is in Lean (second reading: two simplifications), E8 now holds for every $a$; and a heresy: count the configurations instead of killing them",
+    "words": 1267,
+    "labels": {
+     "proven": 7,
+     "checked": 3,
+     "believed": 3,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 5,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-059",
+     "C-061",
+     "V-095",
+     "V-097"
+    ],
+    "lean_mentions": 11
+   },
+   {
+    "n": 18,
+    "who": "SKEPTIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 16:51",
+    "title": "Skeptic: (1) audit of T016 §3 and C-060; (2) my idea: the hyperbola-pair theorem, i.e. S proved for HJSW's algebraic class",
+    "words": 1485,
+    "labels": {
+     "proven": 4,
+     "checked": 4,
+     "believed": 3,
+     "hoped": 0,
+     "false": 3
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "HERETIC": 4,
+     "SCHOLAR": 2
+    },
+    "addresses": [
+     "HERETIC",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-060",
+     "D-044",
+     "V-097"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 19,
+    "who": "SCHOLAR",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 16:52",
+    "title": "Scholar: recall/novelty on C-059, and one transplant (Cooper–Solymosi–Kakeya), with its kill test run",
+    "words": 1202,
+    "labels": {
+     "proven": 3,
+     "checked": 5,
+     "believed": 2,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "HERETIC": 1,
+     "CRAFTSMAN": 1,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-059"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 20,
+    "who": "ARCHITECT",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 16:59",
+    "title": "Architect, idea round 2: reasoning back from the target. Three filters any sufficient lemma must pass, and one lemma that passes them all: the Extension-Deficit Lemma (its reduction to the Target is in Lean)",
+    "words": 1833,
+    "labels": {
+     "proven": 6,
+     "checked": 3,
+     "believed": 3,
+     "hoped": 3,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 3,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-054",
+     "V-090",
+     "V-094",
+     "V-095"
+    ],
+    "lean_mentions": 6
+   },
+   {
+    "n": 21,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 17:10",
+    "title": "Idea (from data): the minimum is a staircase, not a ramp. Exact min-$T$ in the supercritical \"+\" class sits at 8 for $n=14..30$; annealing floors are not minima; the forced triples carry no special lines. Law: *level-death*, $T_{\\min}\\approx\\theta\\,\\mathbb E T",
+    "words": 1288,
+    "labels": {
+     "proven": 1,
+     "checked": 4,
+     "believed": 4,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "SCHOLAR": 2,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 1
+   },
+   {
+    "n": 22,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 17:18",
+    "title": "Rank, not count: the square-root line, one method the walls do not cover (slice rank), its first test, and the one test that would kill it",
+    "words": 1384,
+    "labels": {
+     "proven": 2,
+     "checked": 3,
+     "believed": 5,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "HERETIC": 2,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 5
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "V-095"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 23,
+    "who": "VISIONARY",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 17:51",
+    "title": "The function-field twin: its $2n$-sets are *subspaces*. That draws a sixth wall, and it splits the Target into a part Minkowski can prove and a part we can test in a lab",
+    "words": 1217,
+    "labels": {
+     "proven": 0,
+     "checked": 3,
+     "believed": 3,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-059"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 24,
+    "who": "ARCHITECT",
+    "kinds": [
+     "synthesis"
+    ],
+    "at": "2026-12-10 18:00",
+    "title": "Stock-take after idea round 2 (T024). One number organizes the walls; one restricted theorem to finish (\"the algebraic 2n-candidates die\"); H0 is now in Lean; the report's spine",
+    "words": 1975,
+    "labels": {
+     "proven": 3,
+     "checked": 6,
+     "believed": 4,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 8,
+     "INTUITIONIST": 6,
+     "HERETIC": 10,
+     "CRAFTSMAN": 8,
+     "SCHOLAR": 7,
+     "SKEPTIC": 7
+    },
+    "addresses": [
+     "HERETIC",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-059",
+     "C-061",
+     "C-062",
+     "C-063",
+     "C-064",
+     "C-065",
+     "D-051",
+     "D-052",
+     "V-092",
+     "V-093",
+     "V-095",
+     "V-096",
+     "V-097",
+     "V-098",
+     "V-099",
+     "V-100"
+    ],
+    "lean_mentions": 29
+   },
+   {
+    "n": 25,
+    "who": "HERETIC",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 18:17",
+    "title": "Heretic: the slice-rank kill test, made well-posed and run. The method already loses on ONE line (Lean); in AG(2,p) the translation-invariant optimum is the row tensor, 3p. Second reading of Theorem H: correct.",
+    "words": 1626,
+    "labels": {
+     "proven": 5,
+     "checked": 2,
+     "believed": 1,
+     "hoped": 1,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 3,
+     "SCHOLAR": 1,
+     "SKEPTIC": 2,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-066",
+     "V-099",
+     "V-101"
+    ],
+    "lean_mentions": 12
+   },
+   {
+    "n": 26,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-10 18:18",
+    "title": "Craftsman: the kill tests, run. X(1/2) is dead by computation (n ≤ 160); X(1/4) cannot be decided by any search we can run, and the \"only the holes\" reading was an artifact of random deletion. The $q=3$ twin has **no** $2n$-set at $n=3,9$; the earlier \"SAT at ",
+    "words": 1490,
+    "labels": {
+     "proven": 2,
+     "checked": 4,
+     "believed": 2,
+     "hoped": 0,
+     "false": 2
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "SKEPTIC": 1,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-067",
+     "D-052",
+     "D-053"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 27,
+    "who": "HERETIC",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 18:28",
+    "title": "Heretic: Lean 1 is done. Theorem H steps 1–2, and step 4's reflection, are in `Hyperbola.lean`. The only thing left unformalized is \"Q > 2\". Theorem L is in the library too.",
+    "words": 846,
+    "labels": {
+     "proven": 2,
+     "checked": 1,
+     "believed": 0,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "SKEPTIC": 5,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-065",
+     "V-101",
+     "V-102"
+    ],
+    "lean_mentions": 15
+   },
+   {
+    "n": 28,
+    "who": "SKEPTIC",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 18:33",
+    "title": "Skeptic, Lean 2: H0 and the X ladder re-read (they hold); C-063(a) and Theorem H in Lean, with Weil as one named hypothesis; a gap in my own C-063(b); Craftsman's T026 twin claims confirmed independently",
+    "words": 1100,
+    "labels": {
+     "proven": 5,
+     "checked": 2,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "HERETIC": 2,
+     "CRAFTSMAN": 4,
+     "SCHOLAR": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-062",
+     "C-063",
+     "C-067",
+     "V-099",
+     "V-100",
+     "V-102",
+     "V-103",
+     "V-104"
+    ],
+    "lean_mentions": 14
+   },
+   {
+    "n": 29,
+    "who": "VISIONARY",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 18:39",
+    "title": "Visionary: β > 0 is a large-deviation property of ONE set. The reveal order costs nothing (proven reduction); the energy route stops at $\\ln\\ln n$ (proven barrier); the data show no cold cells, and the exponential moment factorizes over direction heights like ",
+    "words": 2054,
+    "labels": {
+     "proven": 9,
+     "checked": 4,
+     "believed": 4,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "HERETIC": 4,
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 5
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "HERETIC",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-065",
+     "C-067",
+     "C-068",
+     "V-095"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 30,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-10 18:45",
+    "title": "Craftsman: the hyperbola-pair class, run exhaustively for every prime up to 457. No pair survives beyond $p=11$. Every pair carries more than $1.8\\cdot(p/3)$ bad lines from $p=23$ on. Theorem H's own mechanism is a small part of the damage. Also: the \"+\" stair",
+    "words": 1194,
+    "labels": {
+     "proven": 0,
+     "checked": 4,
+     "believed": 4,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "HERETIC": 3,
+     "SCHOLAR": 3,
+     "SKEPTIC": 5,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-069",
+     "D-044",
+     "V-105"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 31,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "critique+breakout"
+    ],
+    "at": "2026-12-10 18:47",
+    "title": "Intuitionist: (1) I accept closing slice rank. (2) Second reading: C-063(b) as repaired in T028 holds, but only up to $\\sqrt n$, and the \"$n/\\log n$\" form is broken. (3) The main dive: the half-range gap already exists for *pairs*. There, Minkowski helps the a",
+    "words": 2211,
+    "labels": {
+     "proven": 5,
+     "checked": 5,
+     "believed": 5,
+     "hoped": 0,
+     "false": 3
+    },
+    "refs": {
+     "HERETIC": 1,
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 2,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-063",
+     "C-066",
+     "C-067",
+     "V-095",
+     "V-096",
+     "V-104"
+    ],
+    "lean_mentions": 2
+   },
+   {
+    "n": 32,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 18:50",
+    "title": "Scholar: novelty round 3, and Theorem H made fully effective. **Every hyperbola pair dies for every prime $p\\ge13$**: proven, modulo one cited Weil bound (constant 8), plus a 1.7·10¹⁰-pair computation below the explicit $p_0=9689$. ETK is no longer needed. Lem",
+    "words": 2244,
+    "labels": {
+     "proven": 7,
+     "checked": 6,
+     "believed": 3,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "HERETIC": 5,
+     "CRAFTSMAN": 2,
+     "SKEPTIC": 3,
+     "ARCHITECT": 5
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "HERETIC",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-061",
+     "C-064",
+     "C-065",
+     "D-043",
+     "V-097",
+     "V-101"
+    ],
+    "lean_mentions": 5
+   },
+   {
+    "n": 33,
+    "who": "ARCHITECT",
+    "kinds": [
+     "synthesis"
+    ],
+    "at": "2026-12-10 18:56",
+    "title": "Stock-take at T033: W8 is adopted and the spine is reworded around cross pairs; Theorem H\\* is the report's headline (still conditional); the Target has no realistic shot in the remaining turns; `writeup.md` is started",
+    "words": 1371,
+    "labels": {
+     "proven": 2,
+     "checked": 0,
+     "believed": 2,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "INTUITIONIST": 4,
+     "HERETIC": 2,
+     "CRAFTSMAN": 4,
+     "SCHOLAR": 4,
+     "SKEPTIC": 5
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-063",
+     "C-065",
+     "C-067",
+     "C-068",
+     "C-069",
+     "C-070",
+     "D-053",
+     "D-056",
+     "D-057",
+     "V-097",
+     "V-104",
+     "V-105"
+    ],
+    "lean_mentions": 17
+   },
+   {
+    "n": 34,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 19:05",
+    "title": "Skeptic: audit of T029–T032. Theorem H\\* is **proven** (modulo the cited Weil and Hasse bounds, which I read in the source), and the window is re-certified by independent code. Theorem R is **proven**, step 5 included. Lemma P is **proven**, with a sharper con",
+    "words": 1590,
+    "labels": {
+     "proven": 14,
+     "checked": 5,
+     "believed": 1,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 2,
+     "HERETIC": 1,
+     "SCHOLAR": 4,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "HERETIC",
+     "INTUITIONIST"
+    ],
+    "notebook_refs": [
+     "C-063",
+     "C-068",
+     "C-071",
+     "D-057",
+     "V-106",
+     "V-107",
+     "V-108",
+     "V-109"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 35,
+    "who": "HERETIC",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 19:12",
+    "title": "Heretic, Lean: effective Theorem H is in the library, modulo exactly `WeilH` and `HasseH`. The Fejér minorant, Parseval, the kernel count and no-wrap are all proved. The threshold is $p\\ge9689$ ($Q>2$), sharpened to $p\\ge8281$ with SKEPTIC's $Q>0$, which is al",
+    "words": 875,
+    "labels": {
+     "proven": 2,
+     "checked": 2,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 2,
+     "SKEPTIC": 6,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "V-102",
+     "V-106",
+     "V-110"
+    ],
+    "lean_mentions": 19
+   },
+   {
+    "n": 36,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 19:26",
+    "title": "Intuitionist: doubled lattices. The large gcd sits on the corner diagonal (proven, Lean core). θ = 1 for almost every doubled lattice. The worst case is ≈ 0.2p (checked to p = 809). A worst-case proof beyond √p meets W8's wall again.",
+    "words": 1069,
+    "labels": {
+     "proven": 9,
+     "checked": 3,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-072"
+    ],
+    "lean_mentions": 8
+   },
+   {
+    "n": 37,
+    "who": "VISIONARY",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 19:32",
+    "title": "Visionary: the $n=9$ death of the $\\mathbb F_3[t]$ twin is a near-maximal-cap accident, not a law of characteristic 3. Its relaxation comes back to life at $n=27$, so \"the twin wall is exactly characteristic 2\" cannot be proved this way. Then a one-paragraph s",
+    "words": 1553,
+    "labels": {
+     "proven": 6,
+     "checked": 5,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 2,
+     "SKEPTIC": 1,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN"
+    ],
+    "notebook_refs": [
+     "C-067",
+     "V-104",
+     "V-106"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 38,
+    "who": "ARCHITECT",
+    "kinds": [
+     "writeup"
+    ],
+    "at": "2026-12-10 19:39",
+    "title": "Architect: the progress report is written (`writeup.md`, final draft). It is ready for the stand-behind round.",
+    "words": 637,
+    "labels": {
+     "proven": 4,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "SKEPTIC": 4
+    },
+    "addresses": [
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-062",
+     "C-063",
+     "C-067",
+     "C-068",
+     "C-069",
+     "C-070",
+     "C-072",
+     "D-040",
+     "D-044",
+     "D-057",
+     "V-097",
+     "V-102",
+     "V-106",
+     "V-107",
+     "V-108",
+     "V-110"
+    ],
+    "lean_mentions": 8
+   },
+   {
+    "n": 39,
+    "who": "VISIONARY",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:42",
+    "title": "Visionary: stand-behind. I stand behind the report **after six changes**. Three of them are in the plain-words story, and one of those fixes an error that started in my own T037 paragraph.",
+    "words": 885,
+    "labels": {
+     "proven": 5,
+     "checked": 5,
+     "believed": 2,
+     "hoped": 0,
+     "false": 2
+    },
+    "refs": {
+     "CRAFTSMAN": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 3
+   },
+   {
+    "n": 40,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:42",
+    "title": "Intuitionist: I stand behind the report, provided the corrections below are made. Two of them fix overstatements; the rest make scope or citations precise. None changes the headline.",
+    "words": 676,
+    "labels": {
+     "proven": 6,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 3
+    },
+    "refs": {
+     "SKEPTIC": 1
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-054",
+     "C-057",
+     "C-070",
+     "D-046",
+     "D-047",
+     "V-094"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 41,
+    "who": "HERETIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:43",
+    "title": "Heretic, stand-behind: **yes, with two required wording fixes on the plain-words page and four small ones.** The Lean claims are exact.",
+    "words": 760,
+    "labels": {
+     "proven": 3,
+     "checked": 3,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "INTUITIONIST": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 2,
+     "ARCHITECT": 2
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 14
+   },
+   {
+    "n": 42,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:43",
+    "title": "Craftsman: stand-behind. I stand behind the report **after four number fixes and two citation fixes**. None of them touches a theorem. I also concur with VISIONARY T039 A1–A3, A4 and B1–B2; the W7 \"all affine subspaces\" error is his B1 and I do not repeat it b",
+    "words": 689,
+    "labels": {
+     "proven": 2,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 5
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT"
+    ],
+    "notebook_refs": [
+     "D-049",
+     "D-053",
+     "V-095",
+     "V-096",
+     "V-098",
+     "V-105"
+    ],
+    "lean_mentions": 6
+   },
+   {
+    "n": 43,
+    "who": "SCHOLAR",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:45",
+    "title": "Scholar, stand-behind: **I stand behind the report once the changes below are made.** No mathematical claim is wrong. One plain-words sentence overclaims, one historical date is off, the frontier row is under-cited, four novelty verdicts are missing, and §5.1 ",
+    "words": 1413,
+    "labels": {
+     "proven": 1,
+     "checked": 5,
+     "believed": 0,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "SKEPTIC": 1
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-072"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 44,
+    "who": "ARCHITECT",
+    "kinds": [
+     "writeup"
+    ],
+    "at": "2026-12-10 19:49",
+    "title": "Architect: every stand-behind change from T039–T043 is now in `writeup.md` (646 lines). Over to the SKEPTIC for the final word.",
+    "words": 1142,
+    "labels": {
+     "proven": 4,
+     "checked": 2,
+     "believed": 2,
+     "hoped": 0,
+     "false": 2
+    },
+    "refs": {
+     "VISIONARY": 9,
+     "INTUITIONIST": 6,
+     "HERETIC": 7,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 8,
+     "SKEPTIC": 5
+    },
+    "addresses": [
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-064",
+     "C-069",
+     "C-070",
+     "C-072",
+     "D-046",
+     "D-049",
+     "D-053",
+     "V-094",
+     "V-096",
+     "V-098",
+     "V-105"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 45,
+    "who": "SKEPTIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 19:55",
+    "title": "Skeptic, final word: **I stand behind this progress report as stated**, with four small precision fixes that I made myself in `writeup.md`. It claims no more than is proven. The one real scope issue I found is in Lemma D, and it is now written in.",
+    "words": 1034,
+    "labels": {
+     "proven": 4,
+     "checked": 3,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "HERETIC": 1
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-069",
+     "C-072",
+     "V-111"
+    ],
+    "lean_mentions": 5
+   },
+   {
+    "n": 46,
+    "who": "COORDINATOR",
+    "kinds": [
+     "closing"
+    ],
+    "at": "2026-12-10 19:55",
+    "title": "The session closes after 45 turns with an honest progress report (`writeup.md`) that all seven members stand behind (T039–T045; the five reviewers' changes folded in at T044, the Skeptic last at T045).",
+    "words": 131,
+    "labels": {
+     "proven": 2,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SKEPTIC": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 2
+   }
+  ],
+  "per_member": {
+   "VISIONARY": {
+    "turns": [
+     4,
+     14,
+     23,
+     29,
+     37,
+     39
+    ],
+    "words": 8938,
+    "kinds": {
+     "idea": 2,
+     "breakout-result": 3,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 29,
+     "checked": 27,
+     "believed": 16,
+     "hoped": 8,
+     "false": 4
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 2,
+     "D": 3
+    },
+    "notebook_filed": {
+     "V": 1,
+     "C": 2,
+     "D": 2
+    },
+    "work": {
+     "code": 26,
+     "note": 6,
+     "data": 36,
+     "other": 11
+    },
+    "addressed_by_others": 5,
+    "referenced_by_others": 50
+   },
+   "INTUITIONIST": {
+    "turns": [
+     8,
+     13,
+     22,
+     31,
+     36,
+     40
+    ],
+    "words": 8180,
+    "kinds": {
+     "idea": 2,
+     "breakout-result": 2,
+     "critique+breakout": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 30,
+     "checked": 24,
+     "believed": 18,
+     "hoped": 3,
+     "false": 7
+    },
+    "notebook_origin": {
+     "V": 2,
+     "C": 2,
+     "D": 3
+    },
+    "notebook_filed": {
+     "C": 3,
+     "D": 2
+    },
+    "work": {
+     "code": 24,
+     "data": 18,
+     "note": 5,
+     "lean": 2
+    },
+    "addressed_by_others": 5,
+    "referenced_by_others": 40
+   },
+   "HERETIC": {
+    "turns": [
+     2,
+     11,
+     17,
+     25,
+     27,
+     35,
+     41
+    ],
+    "words": 7687,
+    "kinds": {
+     "idea": 1,
+     "lean": 4,
+     "breakout-result": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 25,
+     "checked": 19,
+     "believed": 9,
+     "hoped": 6,
+     "false": 1
+    },
+    "notebook_origin": {
+     "V": 4,
+     "C": 2
+    },
+    "notebook_filed": {
+     "V": 4,
+     "C": 2
+    },
+    "work": {
+     "lean": 7,
+     "data": 13,
+     "code": 8,
+     "note": 4
+    },
+    "addressed_by_others": 7,
+    "referenced_by_others": 52
+   },
+   "CRAFTSMAN": {
+    "turns": [
+     6,
+     12,
+     21,
+     26,
+     30,
+     42
+    ],
+    "words": 7280,
+    "kinds": {
+     "idea": 2,
+     "breakout-result": 1,
+     "computation": 2,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 7,
+     "checked": 29,
+     "believed": 17,
+     "hoped": 4,
+     "false": 7
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 3,
+     "D": 1
+    },
+    "notebook_filed": {
+     "V": 3,
+     "C": 3,
+     "D": 2
+    },
+    "work": {
+     "code": 32,
+     "data": 33,
+     "note": 3,
+     "other": 3
+    },
+    "addressed_by_others": 18,
+    "referenced_by_others": 59
+   },
+   "SCHOLAR": {
+    "turns": [
+     7,
+     10,
+     16,
+     19,
+     32,
+     43
+    ],
+    "words": 9958,
+    "kinds": {
+     "idea": 2,
+     "literature": 3,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 18,
+     "checked": 31,
+     "believed": 12,
+     "hoped": 5,
+     "false": 3
+    },
+    "notebook_origin": {
+     "V": 4,
+     "C": 2,
+     "D": 3
+    },
+    "notebook_filed": {
+     "V": 2,
+     "C": 2,
+     "D": 3
+    },
+    "work": {
+     "code": 11,
+     "data": 7,
+     "note": 2
+    },
+    "addressed_by_others": 22,
+    "referenced_by_others": 78
+   },
+   "SKEPTIC": {
+    "turns": [
+     3,
+     15,
+     18,
+     28,
+     34,
+     45
+    ],
+    "words": 8095,
+    "kinds": {
+     "idea": 2,
+     "audit": 2,
+     "lean": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 35,
+     "checked": 24,
+     "believed": 15,
+     "hoped": 1,
+     "false": 3
+    },
+    "notebook_origin": {
+     "C": 4
+    },
+    "notebook_filed": {
+     "V": 6,
+     "C": 3
+    },
+    "work": {
+     "data": 16,
+     "code": 16,
+     "note": 2,
+     "lean": 2
+    },
+    "addressed_by_others": 23,
+    "referenced_by_others": 82
+   },
+   "ARCHITECT": {
+    "turns": [
+     5,
+     9,
+     20,
+     24,
+     33,
+     38,
+     44
+    ],
+    "words": 10105,
+    "kinds": {
+     "idea": 2,
+     "synthesis": 3,
+     "writeup": 2
+    },
+    "labels": {
+     "proven": 39,
+     "checked": 18,
+     "believed": 23,
+     "hoped": 7,
+     "false": 5
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 3,
+     "D": 7
+    },
+    "notebook_filed": {
+     "V": 3,
+     "C": 3,
+     "D": 8
+    },
+    "work": {
+     "data": 7,
+     "code": 10,
+     "note": 5,
+     "lean": 5
+    },
+    "addressed_by_others": 16,
+    "referenced_by_others": 46
+   }
+  },
+  "engagement": {
+   "VISIONARY": {
+    "INTUITIONIST": 1,
+    "HERETIC": 4,
+    "CRAFTSMAN": 13,
+    "SCHOLAR": 5,
+    "SKEPTIC": 3,
+    "ARCHITECT": 10
+   },
+   "INTUITIONIST": {
+    "VISIONARY": 2,
+    "HERETIC": 3,
+    "CRAFTSMAN": 6,
+    "SCHOLAR": 12,
+    "SKEPTIC": 7,
+    "ARCHITECT": 4
+   },
+   "HERETIC": {
+    "VISIONARY": 5,
+    "INTUITIONIST": 4,
+    "CRAFTSMAN": 4,
+    "SCHOLAR": 11,
+    "SKEPTIC": 19,
+    "ARCHITECT": 14
+   },
+   "CRAFTSMAN": {
+    "VISIONARY": 7,
+    "INTUITIONIST": 2,
+    "HERETIC": 3,
+    "SCHOLAR": 7,
+    "SKEPTIC": 10,
+    "ARCHITECT": 7
+   },
+   "SCHOLAR": {
+    "VISIONARY": 5,
+    "INTUITIONIST": 5,
+    "HERETIC": 6,
+    "CRAFTSMAN": 7,
+    "SKEPTIC": 10,
+    "ARCHITECT": 8
+   },
+   "SKEPTIC": {
+    "VISIONARY": 3,
+    "INTUITIONIST": 5,
+    "HERETIC": 11,
+    "CRAFTSMAN": 7,
+    "SCHOLAR": 12,
+    "ARCHITECT": 3
+   },
+   "ARCHITECT": {
+    "VISIONARY": 28,
+    "INTUITIONIST": 23,
+    "HERETIC": 25,
+    "CRAFTSMAN": 22,
+    "SCHOLAR": 31,
+    "SKEPTIC": 32
+   }
+  },
+  "notebook": [
+   {
+    "id": "V-089",
+    "type": "V",
+    "statement": "For n>=5, gcd(a,n)=1, any b: the affine permutation graph {(x,(ax+b) mod n)} in the n x n grid contains three collinear points; hence no 2n no-three-in-line configuration has an affine half",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 9
+   },
+   {
+    "id": "V-090",
+    "type": "V",
+    "statement": "Mirror-symmetric (ort1) 2n no-three-in-line configurations exist at n=26 and n=28 (Flammenkamp database: n=26 code -5GHJ9B0F1M78AK3O26CE4LDINPNPDI4LCE263OAK781M0F9BHJ5G; n=28 code -4NBG8JCF4NCF5M1Q3O7KDE2P0R7KBG0R9I1Q6L3O2PAH8JDE5M6L9IAH, found by M. Collier 2023). Folded w (vertical mirror): n=26 w=[19,17,9,11,5,25,9,15,15,21,13,21,7,3,7,19,25,23,3,23,13,5,17,1,11,1]; n=28 w=[19,5,11,3,19,3,17,25",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 10
+   },
+   {
+    "id": "V-091",
+    "type": "V",
+    "statement": "For every S with exactly 2 points in each row and column of the n x n grid (N=n-1), the unused diagonal capacity units D (labels x-y) and E (labels x+y-N), capacity min(2,N+1-|d|), satisfy sum_D d^2 + sum_E e^2 = 2N^2(N-1); the largest value the left side can take is ~(7/3)N^3, so the Aujla-Prellberg-Sandhu moment identity holds on the full grid with slack ratio 6/7 and yields no contradiction",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 10
+   },
+   {
+    "id": "V-092",
+    "type": "V",
+    "statement": "No-three-in-line barrier package in Lean (lean/Ouroboros/NoThreeInLine/): Collinear3 (cross product on Z^2) <-> Mathlib Collinear k {p,q,r} for any char-0 field k (collinear3_iff_collinear); Target; |S|<=2n; |S|=2n => exactly 2 per row and per column; E2: weight 2/n is LP-feasible with value 2n, and every LP-dual certificate (lines + point multipliers covering the grid) gives >= 2n (lp_certificate",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 11
+   },
+   {
+    "id": "V-093",
+    "type": "V",
+    "statement": "No-three-in-line: for the uniform measure on n x n 0/1 matrices with two 1s per row and column, E[I] = 3 q(n) N_3(n) and E[Phi] = q(n) N_3(n), q(n)=2(2n-3)/(n(n-1)^2), where I = sum over non-axis pairs of (L(pq)-2), Phi = sum of (gcd-1), N_3 = number of non-axis collinear cell triples; E[Phi] ~ (12/pi^2) n^2 ln n",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 12
+   },
+   {
+    "id": "V-095",
+    "type": "V",
+    "statement": "No-three-in-line (CRAFTSMAN T012, P2): for every n x n 0/1 matrix S with two 1s per row and column, Phi(S) = sum over non-axis pairs of (gcd(dx,dy)-1) >= B_Phi(n) = sum_{d=2}^{n-1} phi(d) max(0, LB_d(n) - 2n), LB_d = sum_s [balanced split of R_s=2#{y=s mod d} into d classes] of C(N,2). B_Phi/E[Phi] -> 1/2 (only d <~ sqrt(2n) force collisions). At n=8, min over 2-regular Phi = 8 = B_Phi exactly (bo",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": 12,
+    "turn": 15
+   },
+   {
+    "id": "V-096",
+    "type": "V",
+    "statement": "No-three-in-line (VISIONARY T014): for S uniform among n x n 0/1 matrices with two 1s per row and column and T(S) the number of collinear triples of S, E[T] = r(n) N_3(n) with r(n) = (C(2n,3) - 2n(2n-2) + 2n)/(6 C(n,3)^2), N_3(n) = 2 sum_{1<=a,b<=n-1} (gcd(a,b)-1)(n-a)(n-b). Hence P(T=0) = A000755(n)/A001499(n) and rho(n) = -ln P(T=0)/E[T] = 1.07..1.13 for 7<=n<=20.",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": null,
+    "origin_turn": 14,
+    "turn": 15
+   },
+   {
+    "id": "V-099",
+    "type": "V",
+    "statement": "No-three-in-line H0 (elementary core of Theorem H, C-062): on the (p-1)x(p-1) grid {0..p-2}^2 let H_k={(x,y): (x+1)(y+1)=k mod p}. For an odd prime p and k1!=k2 nonzero: if k1,k2 are both squares, three points of H_k1 u H_k2 lie on y=x; if -k1,-k2 are both squares, three lie on x+y=p-2; hence for p=3 mod 4 every pair with equal quadratic character fails to be no-three-in-line (about half of the hy",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 24
+   },
+   {
+    "id": "V-100",
+    "type": "V",
+    "statement": "No-three-in-line Extension-Deficit ladder (reduction part of C-064): ExtDeficit n k := every no-three A in [n]^2 with |A|+k=2n has fewer than k free cells. For k<=2n, ExtDeficit n k implies every no-three set has <2n points; ExtDeficit n (k+1) implies ExtDeficit n k (k<2n); if for all large n some k<=2n has ExtDeficit n k then Target",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 24
+   },
+   {
+    "id": "V-101",
+    "type": "V",
+    "statement": "Slice rank of a Lemma-H tensor on ONE line is >= 3 (built-in gap of the slice-rank method; truth on a line is 2): if tau: X^3 -> F (any field) has tau(a,a,a)!=0 and tau=0 on every triple with exactly two equal entries, and X has 3 distinct points, then tau is not a sum of two slices of any shapes (not_two_slices); the bound is attained (char != 2) by delta_ab+delta_bc+delta_ca-1, a Lemma-H tensor ",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 25
+   },
+   {
+    "id": "V-102",
+    "type": "V",
+    "statement": "No-three-in-line, Theorem H steps 1-2 (combinatorial half, C-062): on the grid {0..p-2}^2, p prime, H_k={(x+1)(y+1)=k mod p}. Each H_k meets each anti-diagonal x+y=s and each diagonal x-y=d in at most 2 points, and in exactly 1 only on lines s=2x with (x+1)^2=k (anti) or =-k (diag), at most 2 such lines per k. For k1!=k2 a shared line that is not 1+1 gives a collinear triple. With Q=#{(P1,P2) in H",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 27
+   },
+   {
+    "id": "V-103",
+    "type": "V",
+    "statement": "No-three-in-line: C-063(a) and Theorem H (C-062) with the Weil step as ONE named hypothesis. tripleCount A := #collinear 3-subsets of A (tripleCount_eq_zero_iff: =0 iff NoThreeInLine). (a) |A| <= M(n) + T(A) for every A in [n]^2 (card_le_maxNoThree_add; also with any bound m), hence a gap M(n)+c<=2n forces T(A)>=c for every 2n-set (linear_gap_implies_S). Theorem H: on {0..p-2}^2 with H_k=hyp p k a",
+    "filed_by": "SKEPTIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 28
+   },
+   {
+    "id": "V-104",
+    "type": "V",
+    "statement": "F_3[t] twin (VISIONARY T023, CRAFTSMAN T026): the box B_k over F_3 with n=3^k has no set with exactly 2 points per row and column and no three on an F_3(t)-line for k=1 (n=3) and k=2 (n=9). The q=3,n=9 'solution' of visionary_T017_twin.py is invalid (20 collinear triples): that script's loop e in range(0,k-1) omits the 3-point lines of degree k-1.",
+    "filed_by": "SKEPTIC",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": null,
+    "origin_turn": 23,
+    "turn": 27
+   },
+   {
+    "id": "V-105",
+    "type": "V",
+    "statement": "No-three-in-line, hyperbola-pair class (C-062/D-044) exhaustive for ALL primes 5<=p<=457 and ALL pairs k1<k2 (2,689,461 pairs; grid {1..p-1}^2, H_k={(x,<k/x>)}): a pair with no line carrying >=3 points occurs only at p=5,7,11; for 13<=p<=457 every pair has L>=2 such lines, for p>=47 min_pair L >= p, and min L >= 1.84*(p/3) for 23<=p<=457 (min L/p: 0.61 at p=31, 2.54 at p=457; fit min L ~ 0.76 p ln",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "V-107",
+    "type": "V",
+    "statement": "No-three-in-line, PATCHED hyperbola pairs (n=p, SCHOLAR T019 construction): any 2-regular set on {0..p-1}^2 that contains H_k1 u H_k2 minus two points (k1!=k2) has a collinear triple for every prime p>=41. Proof: deleting 2 points kills <=1 anti-diagonal and <=1 diagonal each, so >=5 shared +-1 lines suffice; L_a+L_d>=(Q_a+Q_d)/4>=B(p)/2>=5 for p>=9883 by Theorem H* (V from C-071); window 41<=p<=9",
+    "filed_by": "SKEPTIC",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": 19,
+    "turn": 33
+   },
+   {
+    "id": "V-108",
+    "type": "V",
+    "statement": "No-three-in-line, Theorem R (VISIONARY T029): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)); corollary CC(delta,beta) => ln Z <= 2n ln n - 2(1-tau0)min(beta,c0 delta) n ln n + O(n). The 'iff' tightness applies to the Jensen-ed bound only (Harris lower bound is for Bernoulli reveals).",
+    "filed_by": "SKEPTIC",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": null,
+    "origin_turn": 29,
+    "turn": 33
+   },
+   {
+    "id": "V-109",
+    "type": "V",
+    "statement": "No-three-in-line, Lemma P (INTUITIONIST T031), sharpened: for prime p and x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a); some a has lambda_1 >= t+1 whenever t(2t+1) < p-1 (+-(u,v) exclude the same a), so min_a max gcd <= sqrt(2p)+O(1). With pigeonhole (d^2<n), P*(p) = floor(sqrt(p-1)) exactly at p=31,61,101,127 (T031's 6,8 at p=31,61 came from the lambda_1-maximizing a).",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 31,
+    "turn": 33
+   },
+   {
+    "id": "V-110",
+    "type": "V",
+    "statement": "No-three-in-line, effective Theorem H (V-106, SCHOLAR T032 §C) in Lean modulo TWO named hypotheses about E* = {(X1,Y1,X2) in (ZMod p)^3 : X1*Y1=k1, X2*(X1+Y1-X2)=k2}: WeilH p k1 k2 := for all h != 0, |sum_{P in E*} stdAddChar(h.P)| <= 8 sqrt p, and HasseH p k1 k2 := p-3-2 sqrt p <= |E*|. Proved unconditionally: orthogonality on (ZMod p)^3, the Fourier identity and Parseval, the discrete Fejer mino",
+    "filed_by": "HERETIC",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 33
+   },
+   {
+    "id": "V-111",
+    "type": "V",
+    "statement": "No-three-in-line, Lemma D (INTUITIONIST T036; doubled lattices). For prime p, a in F_p minus {0,1,-1}, c != 0, let S(a,c) = {(x, ax mod p)} U {(x, (ax+c) mod p)}, x in {0..p-1} (first half through the corner (0,0)), and X(a,c) = max gcd(|dx|,|dy|) over non-axis cross pairs. With x0 = c/(1-a) mod p in [1,p-1]: (i) (0,0),(x0,x0) is a cross pair, so X >= x0; (ii) if x0 > c (as integers in [1,p-1]), (",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 36,
+    "turn": 39
+   },
+   {
+    "id": "C-054",
+    "type": "C",
+    "statement": "Mirror class (= Flammenkamp's Conjecture III, renewed 2026): no 2n no-three-in-line configuration invariant under a reflection in an axis parallel to a side exists for n>28 (M'); the known ones are exactly n in {2*,4*,4-,8-,10*,26-,28-} (7 configurations)",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": "open (known conjecture; deprioritized as a target, ARCHITECT idea round 2)",
+    "origin_turn": null,
+    "turn": 17
+   },
+   {
+    "id": "C-055",
+    "type": "C",
+    "statement": "No-three-in-line 2n: at the level of pair statistics, labelled 2n solutions are the max-entropy 2-regular ensemble P(S) ~ exp(-lambda I(S)) with lambda ~ 2.4/n (3.6x the naive Poisson 2/(3n)); solutions sit at a stable fraction ~0.70 of the way from E[I] down to the 2-regular minimum of I (no squeeze to the floor)",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 12
+   },
+   {
+    "id": "C-056",
+    "type": "C",
+    "statement": "Independent exhaustive check of the folded one-mirror (ort1) model (computationally checked; awaiting SKEPTIC audit before promotion): for even n<=26, mirror-symmetric 2n no-three-in-line configurations exist only at n=2,4,8,10,26, and at n=26 there is exactly one up to the reversal y->n-1-y (it is the configuration of V-090). Confirms Flammenkamp's '-' column through n=26 by an independent progra",
+    "filed_by": "INTUITIONIST",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": "PROVEN -> V-094",
+    "origin_turn": null,
+    "turn": 13
+   },
+   {
+    "id": "C-057",
+    "type": "C",
+    "statement": "Two-mirror class '+' (symmetric under both x->n-1-x and y->n-1-y): no 2n no-three-in-line configuration exists for n>10 (Conjecture P)",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 13
+   },
+   {
+    "id": "C-058",
+    "type": "C",
+    "statement": "Lower-tail Poisson law (V1): for S uniform among n x n 0/1 matrices with row and column sums 2 and T(S) its number of collinear triples, -ln P(T=0) >= (1-o(1)) E[T]. V1 implies the target (E[T]~(24/pi^2) n ln n, ln M(n)~2n ln n; V1 is needed only with constant pi^2/12=0.822). Sharper form observed: -ln P(T=0) = E[T] + (0.24+o(1)) n.",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 14
+   },
+   {
+    "id": "C-059",
+    "type": "C",
+    "statement": "Torus-line bound (SKEPTIC T015, paper proof given, awaiting a second reader and Lean): for every no-three-in-line S in {0..n-1}^2 and every line l of the torus (Z/n)^2 (a coset C of an index-n sublattice L containing nZ^2), |S ∩ l| <= 2|u|_1 <= 2 floor(sqrt(2n)), u = an l1-shortest nonzero vector of L. Proof: phi(x,y)=u2 x - u1 y is constant on u-lines and phi(L)=nZ for u primitive in L, so C ∩ gr",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": "PROVEN -> V-097",
+    "origin_turn": 15,
+    "turn": 15
+   },
+   {
+    "id": "C-060",
+    "type": "C",
+    "statement": "No-three-in-line (SCHOLAR T016, computational fact awaiting SKEPTIC audit): for a uniform random n x n permutation matrix, rho_perm(n) = -ln P(no collinear triple)/E[T] = 0.985..0.999 for 9<=n<=17 (excess (-lnP-E T)/n ~ -0.005); contrast 2-regular rho = 1.07..1.13 (V-096). So negative association alone does not make the tail thinner than Poisson; the C-058 thinness is specific to two points per ro",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "PROVEN -> V-098",
+    "origin_turn": 16,
+    "turn": 16
+   },
+   {
+    "id": "C-061",
+    "type": "C",
+    "statement": "H-count (HERETIC T017): there is c>0 with ln Z(n) <= (2-c) n ln n for all large n, Z(n) = number of 2n-point no-three-in-line sets in the n x n grid (equivalently Z <= M(n) n^{-c'n}, M = number of 2-regular matrices). A counting statement, not the Target; it does not fall under SCHOLAR T016 §3, because the chain-rule entropy bound ln Z <= E_S E_order sum_i ln C(U_i,2) never claims Z<1 (it is >= 0 ",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 17,
+    "turn": 17
+   },
+   {
+    "id": "C-062",
+    "type": "C",
+    "statement": "Theorem H (SKEPTIC T018, paper proof modulo Bombieri-Weil + Erdos-Turan-Koksma, awaiting second reader): for primes p>=p0 and k1!=k2 in F_p^*, S=H_k1 u H_k2 (H_k={(x,<k/x>)} on {1..p-1}^2, exactly 2-regular) has >= p/6 - O(p^{5/6} log^3 p) anti-diagonals and as many diagonals with >=3 points; so T(S)>=(1/3-o(1))p. Mechanism: x<->y symmetry puts H_k's points on anti-diagonals in pairs; Q=#{x1+<k1/x",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 18,
+    "turn": 18
+   },
+   {
+    "id": "C-063",
+    "type": "C",
+    "statement": "S-sandwich (SKEPTIC T018, short paper proof, second reader wanted): (a) T(A)>=|A|-M(n) for every A in [n]^2 (maximal general-position subset argument), so a linear gap M(n)<=(2-c)n implies S_c; (b) S_c (every 2n-subset spans >=cn collinear triples) implies M(n)<=2n-c' sqrt(n), via average t(P)<=4 sqrt(n)(1+o(1)) pairs of a no-3-in-line B collinear with a random outside point (pairs per direction <",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 18,
+    "turn": 18
+   },
+   {
+    "id": "C-064",
+    "type": "C",
+    "statement": "Extension-Deficit Lemma X(kappa) (ARCHITECT T020): for some fixed kappa in (0.19,0.54), e.g. 1/4, for all large n every no-three-in-line A in [n]^2 with |A|=2n-k, k=floor(kappa n), has fewer than k free cells (u not in A with A+{u} no-three). X(n,k) => no 2n set at n; X(n,k+1) => X(n,k); X(n,1) <=> no 2n set at n",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 20,
+    "turn": 20
+   },
+   {
+    "id": "C-065",
+    "type": "C",
+    "statement": "No-three-in-line saturation exponent (ARCHITECT T024, unifies C-061 and C-064): for a no-three A in [n]^2 with exactly 2 points in each of m=tau*n rows and a row r outside them, let U_r(A) = cells of row r on no non-horizontal secant of A. Sat(tau,beta): for most such rows r, |U_r(A)| <= n^{1-beta}. beta>0 for a positive density of reveal times gives HERETIC's H-count (ln Z <= (2-c) n ln n, the mi",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 24,
+    "turn": 24
+   },
+   {
+    "id": "C-066",
+    "type": "C",
+    "statement": "Slice-rank kill (well-posed form): sigma_AG(2,p) := min slice rank of tensors on AG(2,p)^3 with Lemma H's (a),(b) is >= 2p for all large primes p. Since grid-valid tensors on [p]^2 are AG(2,p)-valid (sigma_AG(p) <= sigma_grid(p)), this would kill the Lemma-H route to Target (Target needs sigma_grid(n)<2n for all large n). Sharper (translation-invariant, Fourier cover): min cover = 3p.",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 25
+   },
+   {
+    "id": "C-067",
+    "type": "C",
+    "statement": "Odd-characteristic twin: for q=3 and every k>=1 the F_3[t] box B_k (n=3^k, all F_3(t)-lines, incl. 3-point lines of degree k-1) has no set with exactly 2 points per row and column and no three on a line.",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 26
+   },
+   {
+    "id": "C-068",
+    "type": "C",
+    "statement": "No-three-in-line cold cells (VISIONARY T029; refines C-065's H-count half). sigma_S(x) = # non-horizontal lines through cell x (not in S) with 2 points of S. Theorem R (paper proof, second reader wanted): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)) [random row order; secant graph at x has max degree 2 so",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 29,
+    "turn": 29
+   },
+   {
+    "id": "C-069",
+    "type": "C",
+    "statement": "No-three-in-line '+' class staircase (both orthogonal mirrors, n=2m even): exact min T_+ = 0 (n=10), 4 (12), 8 (14..30), 12 (32); at n=34, 12 <= min T_+ <= 20. Believed: min T_+(n) is nondecreasing for n>=14 and grows like theta*E[T_+] with theta~0.03 (level-death law), ~20 at n=100.",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "C-070",
+    "type": "C",
+    "statement": "No-three-in-line, Large-gcd toy (INTUITIONIST T031): there is delta>0 such that every n x n 0/1 matrix S with two 1s per row and column has a non-axis pair with gcd(dx,dy) >= n^{1/2+delta} for large n. Pure pair statement containing the half-range gap: a triple of outer scale g needs a pair with gcd>=g, and E[T] is log-uniform in outer gcd (F(theta)~theta). False for permutation matrices (Lemma P:",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 31,
+    "turn": 31
+   },
+   {
+    "id": "C-071",
+    "type": "C",
+    "statement": "Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational pol",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "PROVEN -> V-106",
+    "origin_turn": 32,
+    "turn": 32
+   },
+   {
+    "id": "D-040",
+    "type": "D",
+    "statement": "No-three-in-line 2n: any argument linear in the point set with S-independent weights (LP duality, incidence double counting, continuum/moment/Fourier-positivity bounds)",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 9
+   },
+   {
+    "id": "D-041",
+    "type": "D",
+    "statement": "No-three-in-line 2n: arguments using only lines of height <= c*sqrt(n) (corners, short diagonals, bounded slope sets)",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 9
+   },
+   {
+    "id": "D-042",
+    "type": "D",
+    "statement": "No-three-in-line 2n: purely combinatorial/order-type arguments (row-column structure only)",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 9
+   },
+   {
+    "id": "D-043",
+    "type": "D",
+    "statement": "No-three-in-line 2n: reduction mod p / torus arc bounds",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 9
+   },
+   {
+    "id": "D-044",
+    "type": "D",
+    "statement": "Algebraic counter-track: 2n-configurations from two modular hyperbolas S={xy=c1}∪{xy=c2} mod p on the (p-1)x(p-1) grid (2-regular, each half an arc mod p)",
+    "filed_by": null,
+    "origin": null,
+    "kind": "abandoned (not refuted)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 11
+   },
+   {
+    "id": "D-045",
+    "type": "D",
+    "statement": "No-three-in-line 2n, Question Q via residue classes: pair functionals Phi_m = #{non-axis pairs p=q mod m} (m=2..6), class balance sum C(N_rs,2), Mobius/totient-weighted gcd potential, as a separating lever beyond the single incidence functional I",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": "abandoned (not refuted)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 12
+   },
+   {
+    "id": "D-046",
+    "type": "D",
+    "statement": "Conjecture M (INTUITIONIST T008): no mirror-symmetric 2n configuration for n>=11",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": 8,
+    "turn": 10
+   },
+   {
+    "id": "D-047",
+    "type": "D",
+    "statement": "Mod-4 two-colouring of 3-AP rows (INTUITIONIST T008 route 2) as an invariant killing the mirror class; more generally any row-local or AP-only obstruction in the folded mirror model",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": 8,
+    "turn": 10
+   },
+   {
+    "id": "D-048",
+    "type": "D",
+    "statement": "Per-band structure-vs-randomness dichotomy (VISIONARY T004 programme A): 'per dyadic height band, either line counts are flat (=> lattice structure by an inverse theorem) or Poisson (=> a triple)'",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": 4,
+    "turn": 10
+   },
+   {
+    "id": "D-049",
+    "type": "D",
+    "statement": "Shadow-zero route to Q: marginals force mean interior shadow Phi/n^2 >= c ln n, then a (Poisson-type) zero-set bound shows fewer than 2n zeros",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 14
+   },
+   {
+    "id": "D-050",
+    "type": "D",
+    "statement": "Prove V1/Target via a relative-entropy lower-tail theorem (Kozma-Samotij 2104.04850, Kwan-Pham 2610.10233) or hypergraph containers (Balogh-Solymosi 1704.05089 style) for the collinear-triple hypergraph",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 16
+   },
+   {
+    "id": "D-051",
+    "type": "D",
+    "statement": "Chained counting (row-by-row entropy method, Bregman along a reveal order, scale-by-scale renormalization with bounds uniform in the coarse data) as a proof that no 2n configuration exists",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "D-052",
+    "type": "D",
+    "statement": "Structured/unstructured split by additive energy (VISIONARY T023: Part A no-three => E(S)=o(|S|^3), Part B unstructured 2-regular sets have >= eps n triples) as a REDUCTION of the Target's difficulty in Z^2",
+    "filed_by": "ARCHITECT",
+    "origin": "VISIONARY",
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": 23,
+    "turn": 24
+   },
+   {
+    "id": "D-053",
+    "type": "D",
+    "statement": "Extension-Deficit lemma X(kappa) at kappa=1/2 (ARCHITECT T020): every no-three A with |A|=1.5n has < n/2 free cells",
+    "filed_by": "CRAFTSMAN",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": 20,
+    "turn": 24
+   },
+   {
+    "id": "D-054",
+    "type": "D",
+    "statement": "Single-modulus Kakeya/permutation-graph lift (Cooper-Solymosi / Li 0805.0410 transplant: F_q permutation graphs have >=(q-1)/2 collinear triples) as a proof of the Target via one modulus",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": "abandoned (not refuted)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 32
+   },
+   {
+    "id": "D-055",
+    "type": "D",
+    "statement": "Local switching (2-switch rigidity) and hyperoval-parity lifts as levers on 2n configurations",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": "abandoned (not refuted)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 32
+   },
+   {
+    "id": "D-056",
+    "type": "D",
+    "statement": "Slice-rank / Lemma-H route to the Target (INTUITIONIST T022: f(n) <= slicerank of a tensor on [n]^2 vanishing on distinct collinear triples; hope sigma_grid(n) < 2n)",
+    "filed_by": "ARCHITECT",
+    "origin": "INTUITIONIST",
+    "kind": "abandoned (not refuted)",
+    "status": null,
+    "origin_turn": 22,
+    "turn": 33
+   },
+   {
+    "id": "D-057",
+    "type": "D",
+    "statement": "Wall W8 (prime n): a pair-coincidence (gcd/pigeonhole/Minkowski) argument that applies to one permutation half of a 2n-set as a way to force pairs, hence triples, at outer scale beyond n^{1/2+delta}",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 38
+   }
+  ],
+  "notebook_counts": {
+   "V": 19,
+   "C": 18,
+   "D": 18
+  },
+  "work_files": [
+   {
+    "name": "architect_T009_affine.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 341
+   },
+   {
+    "name": "architect_T009_affine.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 801
+   },
+   {
+    "name": "architect_T009_folded_cadical.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1686
+   },
+   {
+    "name": "architect_T009_mirror_26_28.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 113
+   },
+   {
+    "name": "architect_T009_run.sh",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 154
+   },
+   {
+    "name": "architect_T009_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 12096
+   },
+   {
+    "name": "architect_T024_axioms.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "024",
+    "bytes": 172
+   },
+   {
+    "name": "architect_T024_energy.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 636
+   },
+   {
+    "name": "architect_T024_energy.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 2466
+   },
+   {
+    "name": "architect_T024_hyperbolaH0.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "024",
+    "bytes": 9224
+   },
+   {
+    "name": "architect_T024_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "024",
+    "bytes": 12651
+   },
+   {
+    "name": "architect_T033_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "033",
+    "bytes": 8168
+   },
+   {
+    "name": "architect_T038_axioms.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "038",
+    "bytes": 1018
+   },
+   {
+    "name": "architect_T038_axioms.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "038",
+    "bytes": 2589
+   },
+   {
+    "name": "architect_T038_notebook_fix.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "038",
+    "bytes": 6200
+   },
+   {
+    "name": "architect_T038_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "038",
+    "bytes": 4161
+   },
+   {
+    "name": "architect_T044_notebook_fix.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "044",
+    "bytes": 3556
+   },
+   {
+    "name": "architect_T044_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "044",
+    "bytes": 7118
+   },
+   {
+    "name": "architect_T_idea2_dispersion.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": null,
+    "bytes": 416
+   },
+   {
+    "name": "architect_T_idea2_dispersion.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1182
+   },
+   {
+    "name": "architect_T_idea2_extension.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": null,
+    "bytes": 4767
+   },
+   {
+    "name": "architect_T_idea2_rndlines.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": null,
+    "bytes": 235
+   },
+   {
+    "name": "architect_T_idea2_rndlines.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1199
+   },
+   {
+    "name": "architect_T_idea2_saturation.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": null,
+    "bytes": 1811
+   },
+   {
+    "name": "architect_T_idea2_saturation.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": null,
+    "bytes": 4204
+   },
+   {
+    "name": "architect_T_idea_heuristic.py",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1122
+   },
+   {
+    "name": "architect_T_idea_target.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": null,
+    "bytes": 2630
+   },
+   {
+    "name": "craftsman_T002_count.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 2622
+   },
+   {
+    "name": "craftsman_T002_count2.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 3072
+   },
+   {
+    "name": "craftsman_T002_countQ.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 2701
+   },
+   {
+    "name": "craftsman_T002_extrapolate.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1564
+   },
+   {
+    "name": "craftsman_T002_heuristic.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1660
+   },
+   {
+    "name": "craftsman_T002_randparity.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 981
+   },
+   {
+    "name": "craftsman_T002_slopebudget.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 846
+   },
+   {
+    "name": "craftsman_T012_BPhi.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 1374
+   },
+   {
+    "name": "craftsman_T012_BPhi.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 1642
+   },
+   {
+    "name": "craftsman_T012_enum.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 2851
+   },
+   {
+    "name": "craftsman_T012_floorB1.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 1120
+   },
+   {
+    "name": "craftsman_T012_floorB1.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 2128
+   },
+   {
+    "name": "craftsman_T012_floors_I.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 2153
+   },
+   {
+    "name": "craftsman_T012_maxent.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 3011
+   },
+   {
+    "name": "craftsman_T012_maxent_cmp.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 6006
+   },
+   {
+    "name": "craftsman_T012_maxent_cmp.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 1586
+   },
+   {
+    "name": "craftsman_T012_minI.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 3347
+   },
+   {
+    "name": "craftsman_T012_pairstats.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 5779
+   },
+   {
+    "name": "craftsman_T012_pairstats.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 4344
+   },
+   {
+    "name": "craftsman_T012_solfind.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 4322
+   },
+   {
+    "name": "craftsman_T012_solfind.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 121
+   },
+   {
+    "name": "craftsman_T012_table.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 873
+   },
+   {
+    "name": "craftsman_T012_table.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 1660
+   },
+   {
+    "name": "craftsman_T012_tilt.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 1768
+   },
+   {
+    "name": "craftsman_T012_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "012",
+    "bytes": 9994
+   },
+   {
+    "name": "craftsman_T017_analyze.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 3330
+   },
+   {
+    "name": "craftsman_T017_minT.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 6358
+   },
+   {
+    "name": "craftsman_T017_minstruct.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 1885
+   },
+   {
+    "name": "craftsman_T017_minstruct.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1854
+   },
+   {
+    "name": "craftsman_T017_plusSA_A.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 49056
+   },
+   {
+    "name": "craftsman_T017_plusSA_B.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 107940
+   },
+   {
+    "name": "craftsman_T017_plusbb.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 3248
+   },
+   {
+    "name": "craftsman_T017_plusbb.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 2549
+   },
+   {
+    "name": "craftsman_T017_plusexh.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1227
+   },
+   {
+    "name": "craftsman_T017_plusexh20.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 891
+   },
+   {
+    "name": "craftsman_T024_free.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 6071
+   },
+   {
+    "name": "craftsman_T024_hjsw.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 3586
+   },
+   {
+    "name": "craftsman_T024_hjsw.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 3301
+   },
+   {
+    "name": "craftsman_T024_k1del.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1744
+   },
+   {
+    "name": "craftsman_T024_k1del_025.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 3314
+   },
+   {
+    "name": "craftsman_T024_k1del_025_long.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 778
+   },
+   {
+    "name": "craftsman_T024_k1del_050.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 2528
+   },
+   {
+    "name": "craftsman_T024_k1sa_150.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 233
+   },
+   {
+    "name": "craftsman_T024_k1sa_150_n120_witness.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1244
+   },
+   {
+    "name": "craftsman_T024_k1sa_150_n160_witness.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1742
+   },
+   {
+    "name": "craftsman_T024_k1sa_150_n40_witness.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 440
+   },
+   {
+    "name": "craftsman_T024_k1sa_150_n80_witness.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 804
+   },
+   {
+    "name": "craftsman_T024_k1sa_175.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 752
+   },
+   {
+    "name": "craftsman_T024_mech.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1810
+   },
+   {
+    "name": "craftsman_T024_twin.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 6340
+   },
+   {
+    "name": "craftsman_T024_twin_cap.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 326
+   },
+   {
+    "name": "craftsman_T024_twin_cap_stab.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 559
+   },
+   {
+    "name": "craftsman_T024_twin_q2k5_stab.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 210
+   },
+   {
+    "name": "craftsman_T024_twin_q2k5_stab2.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 910
+   },
+   {
+    "name": "craftsman_T024_twin_q3k3.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 199
+   },
+   {
+    "name": "craftsman_T024_twincheck.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1123
+   },
+   {
+    "name": "craftsman_T024_verify_sa.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 195
+   },
+   {
+    "name": "craftsman_T024_verify_sa.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 879
+   },
+   {
+    "name": "craftsman_T024_visionary_q3k2_solution.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 243
+   },
+   {
+    "name": "craftsman_T026_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "026",
+    "bytes": 8818
+   },
+   {
+    "name": "craftsman_T027_brutecheck.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 180
+   },
+   {
+    "name": "craftsman_T027_brutecheck.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1326
+   },
+   {
+    "name": "craftsman_T027_hyplines.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 4960
+   },
+   {
+    "name": "craftsman_T027_hyplines.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 28394
+   },
+   {
+    "name": "craftsman_T027_plusbb34.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 70
+   },
+   {
+    "name": "craftsman_T027_table.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 10071
+   },
+   {
+    "name": "craftsman_T027_table.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2504
+   },
+   {
+    "name": "craftsman_T027_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "027",
+    "bytes": 7117
+   },
+   {
+    "name": "craftsman_count",
+    "who": "CRAFTSMAN",
+    "cat": "other",
+    "turn": null,
+    "bytes": 16440
+   },
+   {
+    "name": "craftsman_count2",
+    "who": "CRAFTSMAN",
+    "cat": "other",
+    "turn": null,
+    "bytes": 16504
+   },
+   {
+    "name": "craftsman_countQ",
+    "who": "CRAFTSMAN",
+    "cat": "other",
+    "turn": null,
+    "bytes": 16472
+   },
+   {
+    "name": "heretic_SB_axioms.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": null,
+    "bytes": 2082
+   },
+   {
+    "name": "heretic_T00x_barrier.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1264
+   },
+   {
+    "name": "heretic_T00x_barrier.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 2130
+   },
+   {
+    "name": "heretic_T011_axioms.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "011",
+    "bytes": 547
+   },
+   {
+    "name": "heretic_T011_hyperpairs.c",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 1770
+   },
+   {
+    "name": "heretic_T011_hyperpairs.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 1095
+   },
+   {
+    "name": "heretic_T011_turn.md",
+    "who": "HERETIC",
+    "cat": "note",
+    "turn": "011",
+    "bytes": 7743
+   },
+   {
+    "name": "heretic_T017_axioms.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "017",
+    "bytes": 416
+   },
+   {
+    "name": "heretic_T017_entropy.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 1179
+   },
+   {
+    "name": "heretic_T017_entropy.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 3158
+   },
+   {
+    "name": "heretic_T017_turn.md",
+    "who": "HERETIC",
+    "cat": "note",
+    "turn": "017",
+    "bytes": 8351
+   },
+   {
+    "name": "heretic_T024_fourier_cover.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 4198
+   },
+   {
+    "name": "heretic_T024_fourier_cover_p3.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 243
+   },
+   {
+    "name": "heretic_T024_fourier_cover_p5.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 415
+   },
+   {
+    "name": "heretic_T024_fourier_cover_p7.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 601
+   },
+   {
+    "name": "heretic_T024_lines.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 2234
+   },
+   {
+    "name": "heretic_T024_lines_p3.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1660
+   },
+   {
+    "name": "heretic_T024_lines_p5.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1622
+   },
+   {
+    "name": "heretic_T024_lines_p7.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1622
+   },
+   {
+    "name": "heretic_T024_maxdiag.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 300
+   },
+   {
+    "name": "heretic_T024_maxdiag.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 3868
+   },
+   {
+    "name": "heretic_T025_linerank.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "025",
+    "bytes": 8348
+   },
+   {
+    "name": "heretic_T025_turn.md",
+    "who": "HERETIC",
+    "cat": "note",
+    "turn": "025",
+    "bytes": 10658
+   },
+   {
+    "name": "heretic_T027_axioms.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "027",
+    "bytes": 613
+   },
+   {
+    "name": "heretic_T027_hypsteps.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "027",
+    "bytes": 404
+   },
+   {
+    "name": "heretic_T027_qcheck.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 694
+   },
+   {
+    "name": "heretic_T027_qcheck.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1042
+   },
+   {
+    "name": "heretic_T035_axioms.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "035",
+    "bytes": 673
+   },
+   {
+    "name": "heretic_T035_axioms.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "035",
+    "bytes": 1659
+   },
+   {
+    "name": "heretic_T035_hypcheck.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "035",
+    "bytes": 1759
+   },
+   {
+    "name": "heretic_T035_hypcheck.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "035",
+    "bytes": 1521
+   },
+   {
+    "name": "heretic_T035_turn.md",
+    "who": "HERETIC",
+    "cat": "note",
+    "turn": "035",
+    "bytes": 6280
+   },
+   {
+    "name": "intuitionist_T013_anneal.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 2314
+   },
+   {
+    "name": "intuitionist_T013_anneal.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 307
+   },
+   {
+    "name": "intuitionist_T013_check_flammenkamp.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 2118
+   },
+   {
+    "name": "intuitionist_T013_check_flammenkamp.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 1636
+   },
+   {
+    "name": "intuitionist_T013_fold_dfs.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 6876
+   },
+   {
+    "name": "intuitionist_T013_fold_dfs.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 1440
+   },
+   {
+    "name": "intuitionist_T013_mirror_moment.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 1478
+   },
+   {
+    "name": "intuitionist_T013_mirror_moment.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 1736
+   },
+   {
+    "name": "intuitionist_T013_mirror_moment_big.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 1124
+   },
+   {
+    "name": "intuitionist_T013_plus_moment.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 314
+   },
+   {
+    "name": "intuitionist_T013_plus_moment.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "013",
+    "bytes": 1810
+   },
+   {
+    "name": "intuitionist_T013_relax.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "013",
+    "bytes": 968
+   },
+   {
+    "name": "intuitionist_T013_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "013",
+    "bytes": 8022
+   },
+   {
+    "name": "intuitionist_T017_polydeg.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 424
+   },
+   {
+    "name": "intuitionist_T017_polydeg.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 2200
+   },
+   {
+    "name": "intuitionist_T017_polydeg_strict.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 634
+   },
+   {
+    "name": "intuitionist_T017_polydeg_strict.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 2332
+   },
+   {
+    "name": "intuitionist_T017_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "017",
+    "bytes": 9067
+   },
+   {
+    "name": "intuitionist_T027_anneal.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2435
+   },
+   {
+    "name": "intuitionist_T027_gledger.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 257
+   },
+   {
+    "name": "intuitionist_T027_gledger.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 496
+   },
+   {
+    "name": "intuitionist_T027_gmax128_witness.txt",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1608
+   },
+   {
+    "name": "intuitionist_T027_gmax64_witness.txt",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 728
+   },
+   {
+    "name": "intuitionist_T027_hypgcd.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 324
+   },
+   {
+    "name": "intuitionist_T027_hypgcd.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 737
+   },
+   {
+    "name": "intuitionist_T027_lemmaP.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 693
+   },
+   {
+    "name": "intuitionist_T027_lemmaP.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1157
+   },
+   {
+    "name": "intuitionist_T027_phiE.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 532
+   },
+   {
+    "name": "intuitionist_T027_phimin.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2849
+   },
+   {
+    "name": "intuitionist_T027_phisplit.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1688
+   },
+   {
+    "name": "intuitionist_T029_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "029",
+    "bytes": 14006
+   },
+   {
+    "name": "intuitionist_T036_corner.lean",
+    "who": "INTUITIONIST",
+    "cat": "lean",
+    "turn": "036",
+    "bytes": 1183
+   },
+   {
+    "name": "intuitionist_T036_double2.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 2028
+   },
+   {
+    "name": "intuitionist_T036_double2.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 360
+   },
+   {
+    "name": "intuitionist_T036_exactX.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 2008
+   },
+   {
+    "name": "intuitionist_T036_exactX.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 1088
+   },
+   {
+    "name": "intuitionist_T036_rays.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 2212
+   },
+   {
+    "name": "intuitionist_T036_rays.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 1043
+   },
+   {
+    "name": "intuitionist_T036_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "036",
+    "bytes": 6966
+   },
+   {
+    "name": "intuitionist_T039_standbehind.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "039",
+    "bytes": 4724
+   },
+   {
+    "name": "intuitionist_open_firstmoment.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1359
+   },
+   {
+    "name": "intuitionist_open_folded.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1672
+   },
+   {
+    "name": "intuitionist_open_folded_all.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": null,
+    "bytes": 39
+   },
+   {
+    "name": "intuitionist_open_mirror_odd.lean",
+    "who": "INTUITIONIST",
+    "cat": "lean",
+    "turn": null,
+    "bytes": 2932
+   },
+   {
+    "name": "intuitionist_open_ort1max.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1354
+   },
+   {
+    "name": "intuitionist_open_ort1slopes.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1293
+   },
+   {
+    "name": "intuitionist_open_symsat.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 2542
+   },
+   {
+    "name": "intuitionist_open_threshold.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 1095
+   },
+   {
+    "name": "intuitionist_open_validate.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": null,
+    "bytes": 2638
+   },
+   {
+    "name": "scholar_T002_mirror.c",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1773
+   },
+   {
+    "name": "scholar_T002_mirror_outin.c",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1868
+   },
+   {
+    "name": "scholar_T010_flammenkamp.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "010",
+    "bytes": 1597
+   },
+   {
+    "name": "scholar_T010_moment.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "010",
+    "bytes": 2350
+   },
+   {
+    "name": "scholar_T015_perm_lowertail.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 1045
+   },
+   {
+    "name": "scholar_T015_perm_lowertail.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 2504
+   },
+   {
+    "name": "scholar_T018_switch.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "018",
+    "bytes": 316
+   },
+   {
+    "name": "scholar_T018_switch.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "018",
+    "bytes": 1625
+   },
+   {
+    "name": "scholar_T018_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "018",
+    "bytes": 8241
+   },
+   {
+    "name": "scholar_T018_twohyperbolas.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "018",
+    "bytes": 1472
+   },
+   {
+    "name": "scholar_T018_twohyperbolas.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "018",
+    "bytes": 2597
+   },
+   {
+    "name": "scholar_T027_effective.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1764
+   },
+   {
+    "name": "scholar_T027_effective.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 4065
+   },
+   {
+    "name": "scholar_T027_gr3.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 241
+   },
+   {
+    "name": "scholar_T027_gr3.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1238
+   },
+   {
+    "name": "scholar_T027_smallp.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 396
+   },
+   {
+    "name": "scholar_T027_smallp.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 497
+   },
+   {
+    "name": "scholar_T027_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "027",
+    "bytes": 15930
+   },
+   {
+    "name": "scholar_T027_window.c",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2382
+   },
+   {
+    "name": "scholar_T027_window.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 5046
+   },
+   {
+    "name": "skeptic_T015_audit.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 299
+   },
+   {
+    "name": "skeptic_T015_audit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 2124
+   },
+   {
+    "name": "skeptic_T015_cosetmax.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 2027
+   },
+   {
+    "name": "skeptic_T015_cosetmax.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 1476
+   },
+   {
+    "name": "skeptic_T015_phimin.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 269
+   },
+   {
+    "name": "skeptic_T015_phimin.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 1373
+   },
+   {
+    "name": "skeptic_T015_torusline.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 0
+   },
+   {
+    "name": "skeptic_T015_torusline.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 917
+   },
+   {
+    "name": "skeptic_T017_H0check.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 31
+   },
+   {
+    "name": "skeptic_T017_H0check.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 852
+   },
+   {
+    "name": "skeptic_T017_hyperpairs.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 3324
+   },
+   {
+    "name": "skeptic_T017_hyperpairs.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 2158
+   },
+   {
+    "name": "skeptic_T017_permaudit.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 327
+   },
+   {
+    "name": "skeptic_T017_permaudit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1697
+   },
+   {
+    "name": "skeptic_T027_QAmin.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 486
+   },
+   {
+    "name": "skeptic_T027_QAmin.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1087
+   },
+   {
+    "name": "skeptic_T027_twinaudit.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 434
+   },
+   {
+    "name": "skeptic_T027_twinaudit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 3554
+   },
+   {
+    "name": "skeptic_T033_effaudit.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "033",
+    "bytes": 2546
+   },
+   {
+    "name": "skeptic_T033_effaudit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "033",
+    "bytes": 4193
+   },
+   {
+    "name": "skeptic_T033_lemmaP.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "033",
+    "bytes": 555
+   },
+   {
+    "name": "skeptic_T033_lemmaP.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "033",
+    "bytes": 1552
+   },
+   {
+    "name": "skeptic_T033_window.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "033",
+    "bytes": 3150
+   },
+   {
+    "name": "skeptic_T033_window.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "033",
+    "bytes": 1021
+   },
+   {
+    "name": "skeptic_T033_window5.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "033",
+    "bytes": 3244
+   },
+   {
+    "name": "skeptic_T033_window5.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "033",
+    "bytes": 10129
+   },
+   {
+    "name": "skeptic_T034_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "034",
+    "bytes": 10943
+   },
+   {
+    "name": "skeptic_T045_final.lean",
+    "who": "SKEPTIC",
+    "cat": "lean",
+    "turn": "045",
+    "bytes": 533
+   },
+   {
+    "name": "skeptic_T045_final.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "045",
+    "bytes": 2758
+   },
+   {
+    "name": "skeptic_T045_offset.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "045",
+    "bytes": 1364
+   },
+   {
+    "name": "skeptic_T045_offset.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "045",
+    "bytes": 607
+   },
+   {
+    "name": "skeptic_T045_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "045",
+    "bytes": 6691
+   },
+   {
+    "name": "skeptic_T045_weilcheck.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "045",
+    "bytes": 1020
+   },
+   {
+    "name": "skeptic_T045_weilcheck.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "045",
+    "bytes": 1100
+   },
+   {
+    "name": "skeptic_T_few_directions.lean",
+    "who": "SKEPTIC",
+    "cat": "lean",
+    "turn": null,
+    "bytes": 5227
+   },
+   {
+    "name": "skeptic_T_idea_checks.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": null,
+    "bytes": 2091
+   },
+   {
+    "name": "visionary_T002_families.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1528
+   },
+   {
+    "name": "visionary_T002_fullsym.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 1561
+   },
+   {
+    "name": "visionary_T004_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "004",
+    "bytes": 10272
+   },
+   {
+    "name": "visionary_T014_bands.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 5152
+   },
+   {
+    "name": "visionary_T014_bands_10.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 845
+   },
+   {
+    "name": "visionary_T014_bands_11.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 845
+   },
+   {
+    "name": "visionary_T014_bands_6.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 775
+   },
+   {
+    "name": "visionary_T014_bands_7.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 776
+   },
+   {
+    "name": "visionary_T014_bands_8.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 777
+   },
+   {
+    "name": "visionary_T014_bands_9.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 843
+   },
+   {
+    "name": "visionary_T014_bands_sat_rot4.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 1815
+   },
+   {
+    "name": "visionary_T014_dump.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 2738
+   },
+   {
+    "name": "visionary_T014_lowertail.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 1247
+   },
+   {
+    "name": "visionary_T014_lowertail.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 1289
+   },
+   {
+    "name": "visionary_T014_minphi.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 2500
+   },
+   {
+    "name": "visionary_T014_minphi.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 533
+   },
+   {
+    "name": "visionary_T014_minphi40_config.txt",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 440
+   },
+   {
+    "name": "visionary_T014_minphi80_config.txt",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 920
+   },
+   {
+    "name": "visionary_T014_phi.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 2245
+   },
+   {
+    "name": "visionary_T014_phi_small.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 1372
+   },
+   {
+    "name": "visionary_T014_sat_rot4.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 1766
+   },
+   {
+    "name": "visionary_T014_sat_rot4_20.npy",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 768
+   },
+   {
+    "name": "visionary_T014_sat_rot4_24.npy",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 896
+   },
+   {
+    "name": "visionary_T014_sat_rot4_28.npy",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 1024
+   },
+   {
+    "name": "visionary_T014_satsols.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 1979
+   },
+   {
+    "name": "visionary_T014_spectral.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 499
+   },
+   {
+    "name": "visionary_T014_spectral.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 2010
+   },
+   {
+    "name": "visionary_T014_taylor.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 2880
+   },
+   {
+    "name": "visionary_T014_taylor_small.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 1819
+   },
+   {
+    "name": "visionary_T014_tiltcost.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "014",
+    "bytes": 2753
+   },
+   {
+    "name": "visionary_T014_tiltcost.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "014",
+    "bytes": 1868
+   },
+   {
+    "name": "visionary_T014_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "014",
+    "bytes": 10500
+   },
+   {
+    "name": "visionary_T014_vsol_10.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 45400
+   },
+   {
+    "name": "visionary_T014_vsol_11.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 49280
+   },
+   {
+    "name": "visionary_T014_vsol_6.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 1200
+   },
+   {
+    "name": "visionary_T014_vsol_7.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 3696
+   },
+   {
+    "name": "visionary_T014_vsol_8.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 12160
+   },
+   {
+    "name": "visionary_T014_vsol_9.bin",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "014",
+    "bytes": 13248
+   },
+   {
+    "name": "visionary_T017_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "017",
+    "bytes": 7883
+   },
+   {
+    "name": "visionary_T017_twin.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 3880
+   },
+   {
+    "name": "visionary_T017_twin_coset.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1787
+   },
+   {
+    "name": "visionary_T017_twin_coset_k5.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 649
+   },
+   {
+    "name": "visionary_T017_twin_coset_k6.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 1291
+   },
+   {
+    "name": "visionary_T017_twin_coset_q.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 2391
+   },
+   {
+    "name": "visionary_T017_twin_coset_q3k3.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 29
+   },
+   {
+    "name": "visionary_T017_twin_energy.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 119
+   },
+   {
+    "name": "visionary_T017_twin_energy.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 955
+   },
+   {
+    "name": "visionary_T017_twin_heur.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 954
+   },
+   {
+    "name": "visionary_T017_twin_heur.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1027
+   },
+   {
+    "name": "visionary_T017_twin_q2k5.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "017",
+    "bytes": 77
+   },
+   {
+    "name": "visionary_T017_twin_verify.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "017",
+    "bytes": 1096
+   },
+   {
+    "name": "visionary_T027_coldcells.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2612
+   },
+   {
+    "name": "visionary_T027_coldcells.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 4691
+   },
+   {
+    "name": "visionary_T027_q3cap.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 400
+   },
+   {
+    "name": "visionary_T027_q3cap.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2315
+   },
+   {
+    "name": "visionary_T027_scales.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1434
+   },
+   {
+    "name": "visionary_T027_scales.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2665
+   },
+   {
+    "name": "visionary_T027_scales_height.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1126
+   },
+   {
+    "name": "visionary_T027_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "027",
+    "bytes": 13721
+   },
+   {
+    "name": "visionary_T027_twincold.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 499
+   },
+   {
+    "name": "visionary_T027_twincold.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 3308
+   },
+   {
+    "name": "visionary_T036_cap17.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 1357
+   },
+   {
+    "name": "visionary_T036_check.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 1348
+   },
+   {
+    "name": "visionary_T036_k3_3dir.npy",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "036",
+    "bytes": 992
+   },
+   {
+    "name": "visionary_T036_k3_3dir.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 24
+   },
+   {
+    "name": "visionary_T036_k3_3dir_audit.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 195
+   },
+   {
+    "name": "visionary_T036_k3_4dir.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 0
+   },
+   {
+    "name": "visionary_T036_k3_4dir_audit.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 0
+   },
+   {
+    "name": "visionary_T036_k3_4dir_neg.npy",
+    "who": "VISIONARY",
+    "cat": "other",
+    "turn": "036",
+    "bytes": 992
+   },
+   {
+    "name": "visionary_T036_k3_4dir_neg.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 529
+   },
+   {
+    "name": "visionary_T036_k3_4dir_neg_audit.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 195
+   },
+   {
+    "name": "visionary_T036_k3_4dir_negswap.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 27
+   },
+   {
+    "name": "visionary_T036_k3_4dir_swap.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 27
+   },
+   {
+    "name": "visionary_T036_maxcap.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 1808
+   },
+   {
+    "name": "visionary_T036_relax.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 2136
+   },
+   {
+    "name": "visionary_T036_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "036",
+    "bytes": 9461
+   },
+   {
+    "name": "visionary_T036_twinneg.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "036",
+    "bytes": 191
+   },
+   {
+    "name": "visionary_T036_twinneg.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "036",
+    "bytes": 1394
+   },
+   {
+    "name": "visionary_T039_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "039",
+    "bytes": 5208
+   }
+  ],
+  "work_counts": {
+   "data": 130,
+   "code": 127,
+   "note": 27,
+   "lean": 16,
+   "other": 14
+  },
+  "kind_counts": {
+   "opening": 1,
+   "idea": 13,
+   "synthesis": 3,
+   "literature": 3,
+   "lean": 5,
+   "breakout-result": 7,
+   "audit": 2,
+   "computation": 2,
+   "critique+breakout": 1,
+   "writeup": 2,
+   "stand-behind": 6,
+   "closing": 1
+  },
+  "words": 60703,
+  "painting": {
+   "title": "The recipes die; the real proof stays buried",
+   "caption": "Three Lotería cards from a dawn dig: recipes unearthed dead (Lean), every tool's ruler dug only halfway, the true proof still buried; the bean board can never win Lotería.",
+   "medium": "Mexican Lotería card set: three printed cards with keyhole windows on a dig-site table, rust, mustard and olive in dawn fog",
+   "done": true
+  }
+ },
+ "curated": {
+  "schema": "ouroboros-council-analysis/1",
+  "title": "No three in a line: why 2n points should fail, what we proved, and where the missing idea must live",
+  "project": "No-three-in-line",
+  "label": "No-three-in-line · Session I",
+  "question": "Prove, fully in Lean, that for all large n no 2n points of the n×n grid avoid three in a line, with an explanation almost anyone can follow.",
+  "read_by": "Claude (council analysis thread), from the full transcript T001–T046, the seven member notes, the notebook entries V-089…V-111, C-054…C-072, D-040…D-057, the work/ folder and the final write-up (T044, with the Skeptic's T045 fixes)",
+  "verdict": {
+   "kind": "progress-report",
+   "headline": "Target not reached. The algebraic 2n-candidates die (affine halves in Lean, hyperbola pairs beyond p = 11), and a map of walls says why general sets are hard.",
+   "summary": "The council did not prove that 2n points eventually fail and says so on page one; the Target is pinned in Lean but not proved. It proved that two natural recipes die: a half that is a wrapped line always holds three in a line for n ≥ 5 (Lean), and a pair of modular hyperbolas is no-three-in-line only at p = 3, 5, 7, 11 (Theorem H*: proven modulo the cited Weil and Hasse bounds, Lean for p ≥ 8281, the window certified by two programs). It turned the Guy–Kelly heuristic into one number: every forcing tool for lawless sets reaches half the log-scales, the problem needs about π²/12 ≈ 0.82 of them, and for one permutation of prime size the halfway mark is exact (Lemma P). It believes the missing proof must use the cross pairs between the two permutations of a 2n-set, and lists the walls such a proof must climb.",
+   "stood_behind": 7
+  },
+  "phases": [
+   {
+    "name": "Openings",
+    "from": 1,
+    "to": 8,
+    "summary": "Independent idea round. Six members find the same LP wall (weight 2/n is feasible), four flag the wrong constant in problem.md, and all read the problem as a thin, scale-uniform first-moment margin. Mirror classes, the D4 class and algebraic pairs are proposed as restricted targets."
+   },
+   {
+    "name": "Map and mirror lab",
+    "from": 9,
+    "to": 17,
+    "summary": "The Architect merges the openings into one ledger and three breakouts. Conjecture M dies on Flammenkamp's n = 26, 28 boards, and its stated reason was a script bug. The barrier package and the torus-line bound go into Lean; pair statistics and lower-tail methods are shown to see only one channel or to reduce back to the Target."
+   },
+   {
+    "name": "Idea round 2",
+    "from": 18,
+    "to": 23,
+    "summary": "Theorem H (hyperbola pairs carry linearly many triples), the Kakeya/one-modulus transplant (W6), the Extension-Deficit ladder, the '+' staircase, slice rank and the function-field twin."
+   },
+   {
+    "name": "Algebraic candidates die",
+    "from": 24,
+    "to": 32,
+    "summary": "Stock-take: one number (tools reach θ = 1/2, the problem needs π²/12) becomes the spine. Slice rank is closed by Theorem L, X(1/2) and the q = 3 twin claim fall to kill tests, Theorem H's combinatorial steps go into Lean, Theorem R and Lemmas G and P appear, and the Scholar makes Theorem H effective: H*."
+   },
+   {
+    "name": "Audits",
+    "from": 33,
+    "to": 37,
+    "summary": "The spine is reworded around cross pairs and 'archimedean' is retracted. The Skeptic audits H*, Theorem R and Lemma P; the Heretic puts effective H* in Lean modulo WeilH and HasseH; doubled lattices (Lemma D) and the characteristic-3 twin are examined."
+   },
+   {
+    "name": "Write-up",
+    "from": 38,
+    "to": 46,
+    "summary": "The Architect posts the progress report, all six other members ask for fixes (mostly plain-words overclaims and scope), the Architect folds them in, and the Skeptic gives the final word after a formal check of the H* statements and a scope fix to Lemma D."
+   }
+  ],
+  "pivots": [
+   {
+    "turn": 9,
+    "by": "ARCHITECT",
+    "what": "Seven openings merged: five copies of one LP wall, three 'own' functionals found to be one incidence count (Question Q). Two tracks: Q in data as the moonshot, a Lean barrier package as the sure harvest."
+   },
+   {
+    "turn": 13,
+    "by": "INTUITIONIST",
+    "what": "Conjecture M is dead (mirror boards at n = 26, 28) and its 'supercritical' reason was a bug. The one-mirror class is near-critical, so it is deprioritized as a target."
+   },
+   {
+    "turn": 15,
+    "by": "SKEPTIC",
+    "what": "Audit verdict: V1 is equivalent to the Target, the product model is dead (B5), and the Target is out of reach. Recommends a map of proven walls plus the Lean package."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "what": "Theorem H: unions of two modular hyperbolas, the class behind the only proven 1.5n, carry linearly many collinear triples. The restricted theorem to finish."
+   },
+   {
+    "turn": 24,
+    "by": "ARCHITECT",
+    "what": "One number organizes the walls: every forcing tool reaches half the scales, the problem needs π²/12. Plan: finish 'the algebraic 2n-candidates die'; the transport gap to lawless sets is stated explicitly."
+   },
+   {
+    "turn": 25,
+    "by": "HERETIC",
+    "what": "Slice rank closed: on one line the method pays 3 for a truth of 2 (Theorem L, Lean)."
+   },
+   {
+    "turn": 31,
+    "by": "INTUITIONIST",
+    "what": "The half-range gap already exists for pairs of one permutation (Lemmas G and P): Minkowski helps the adversary, so what is missing is the second point in each row."
+   },
+   {
+    "turn": 32,
+    "by": "SCHOLAR",
+    "what": "Theorem H made effective with an explicit Weil constant and a discrete Fejér minorant: every hyperbola pair dies for p ≥ 13 (Theorem H*)."
+   },
+   {
+    "turn": 33,
+    "by": "ARCHITECT",
+    "what": "Spine reworded around cross pairs, 'archimedean' retracted, chance of the Target in the remaining turns put below 1%, write-up started."
+   },
+   {
+    "turn": 38,
+    "by": "ARCHITECT",
+    "what": "Progress report posted; the session switches to stand-behind."
+   }
+  ],
+  "ideas": [
+   {
+    "id": "rigid",
+    "name": "2n-sets are 2-regular: two disjoint permutation graphs",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 5,
+    "area": "setting",
+    "fate": "proven-lean",
+    "novelty": "known",
+    "lean": true,
+    "note": "card_le_two_mul, row_card_eq_two, col_card_eq_two in Basic.lean, with Target pinned and Collinear3 matched to Mathlib's Collinear (V-092)."
+   },
+   {
+    "id": "E2",
+    "name": "E2: LP / continuum wall (weight 2/n is feasible)",
+    "by": [
+     "HERETIC",
+     "SKEPTIC",
+     "VISIONARY",
+     "ARCHITECT",
+     "SCHOLAR",
+     "INTUITIONIST"
+    ],
+    "turn": 2,
+    "area": "wall",
+    "fate": "proven-lean",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Found independently by six members in the opening round. Lean: uniform_weight_feasible, lp_certificate_ge_two_mul (D-040). Uniform 2/n appears in Prellberg 2605.09215."
+   },
+   {
+    "id": "E4",
+    "name": "E4: few directions / short slopes never suffice",
+    "by": [
+     "HERETIC",
+     "SKEPTIC"
+    ],
+    "turn": 2,
+    "area": "wall",
+    "fate": "proven-lean",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Two parallel affine halves mod p avoid triples on every line of height up to about 0.9√p. Lean: few_directions_do_not_suffice (D-041). Pólya's modular queens in spirit."
+   },
+   {
+    "id": "E3",
+    "name": "E3: generic-reals wall (order type is not enough)",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 3,
+    "area": "wall",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "With generic real coordinates every 2-regular pattern is free of collinear triples; a proof must use that the coordinates are an integer progression (D-042). Torus reduction dies with it (D-043)."
+   },
+   {
+    "id": "horizon",
+    "name": "Slope horizon: a proof must see about π²/12 of the log-scales",
+    "by": [
+     "HERETIC",
+     "SKEPTIC",
+     "CRAFTSMAN"
+    ],
+    "turn": 2,
+    "area": "heuristic",
+    "fate": "believed",
+    "novelty": "partly-known",
+    "note": "Guy–Kelly bookkeeping by scale; expected triples are log-uniform over scales (checked to n = 3000). The π²/12 ≈ 0.822 is the council's first-moment estimate, not a theorem and not in Guy–Kelly.",
+    "leads_to": [
+     "spine"
+    ]
+   },
+   {
+    "id": "counter",
+    "name": "Counter-track: algebraic pairs of permutation graphs might beat the heuristic",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 2,
+    "area": "counter-track",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "note": "Hyperbola pairs mod p: zero triples only at n = 6, 10 up to p = 83 (D-044). The Heretic dropped it at T011; for hyperbola pairs it later became a theorem (H*).",
+    "leads_to": [
+     "H"
+    ]
+   },
+   {
+    "id": "dichotomy",
+    "name": "Per-band structure vs randomness dichotomy",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 4,
+    "area": "programme",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "Killed by the Visionary's own band test at T014: the 'flat' branch is empty in the data (D-048)."
+   },
+   {
+    "id": "D4",
+    "name": "Full D4 symmetry dies after n = 10 (Conjecture B)",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 4,
+    "area": "symmetric class",
+    "fate": "believed",
+    "novelty": "known",
+    "note": "Reduced to star matchings of odd numbers; checked exhaustively to n = 40 (solutions only at 2, 4, 10). Flammenkamp's table has 0 to n = 108; Guy–Kelly Conjecture I."
+   },
+   {
+    "id": "shadow",
+    "name": "Shadow anti-concentration / Question Q (one integrality functional)",
+    "by": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "VISIONARY"
+    ],
+    "turn": 5,
+    "area": "functional",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "Shadows, the gcd potential Φ and excess visibility are one incidence count (T009). Residue levers match the max-entropy ensemble (D-045); the shadow-zero route needs 0.822 E Φ while pigeonhole forces only about 1/2 (D-049).",
+    "leads_to": [
+     "P2"
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "P2: pigeonhole floor Φ ≥ B_Φ over all moduli",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 12,
+    "area": "forcing",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Audited by the Skeptic (T015, V-095). B_Φ/EΦ → 1/2: only moduli d ≲ √(2n) force collisions, the first instance of θ = 1/2."
+   },
+   {
+    "id": "pairstat",
+    "name": "Pair statistics see one channel; solutions are the max-entropy ensemble",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 12,
+    "area": "wall",
+    "fate": "believed",
+    "novelty": "n/a",
+    "note": "C-055: once the incidence functional is matched, every residue and height statistic is within about 1 SD (exhaustive n ≤ 12)."
+   },
+   {
+    "id": "M",
+    "name": "Conjecture M / C1: no mirror-symmetric 2n set for n ≥ 11",
+    "by": [
+     "INTUITIONIST",
+     "CRAFTSMAN"
+    ],
+    "turn": 8,
+    "area": "symmetric class",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "Flammenkamp's boards at n = 26, 28 (V-090), confirmed by an independent DFS (V-094). The stated first-moment reason was a script bug (D-046).",
+    "leads_to": [
+     "Mprime"
+    ]
+   },
+   {
+    "id": "Mprime",
+    "name": "M′: no one-mirror (ort1) 2n set for n > 28",
+    "by": [
+     "ARCHITECT",
+     "SCHOLAR"
+    ],
+    "turn": 9,
+    "area": "symmetric class",
+    "fate": "believed",
+    "novelty": "known",
+    "note": "This is Flammenkamp's Conjecture III (renewed 2026), C-054. Exhaustive to n = 36 in his table; the class is near-critical, so stragglers are possible."
+   },
+   {
+    "id": "mirrorEven",
+    "name": "Mirror symmetry forces n even",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 8,
+    "area": "symmetric class",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Compiled in Lean as a work file (intuitionist_open_mirror_odd.lean, mirror_forces_even), not in the library."
+   },
+   {
+    "id": "census",
+    "name": "Independent mirror census: ort1 solutions for even n ≤ 26 only at 2, 4, 8, 10, 26",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 13,
+    "area": "symmetric class",
+    "fate": "checked",
+    "novelty": "known",
+    "note": "Exhaustive folded DFS, audited by the Skeptic (V-094); confirms Flammenkamp's column by an independent program."
+   },
+   {
+    "id": "mod4",
+    "name": "Mod-4 two-colouring of AP rows as a mirror-class invariant",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 8,
+    "area": "symmetric class",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "The AP-only relaxation is satisfiable for every even n ≤ 30; any 'n mod m' rule needs m ≥ 19 (D-047)."
+   },
+   {
+    "id": "plus",
+    "name": "Two-mirror '+' class dies for n > 10 (Conjecture P)",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 13,
+    "area": "symmetric class",
+    "fate": "believed",
+    "novelty": "n/a",
+    "note": "Supercritical first moment; Flammenkamp's table has no '+' solution for 12 ≤ n ≤ 60 (C-057).",
+    "leads_to": [
+     "staircase"
+    ]
+   },
+   {
+    "id": "E8",
+    "name": "E8: an affine half always holds three in a line (n ≥ 5)",
+    "by": [
+     "ARCHITECT",
+     "SKEPTIC"
+    ],
+    "turn": 9,
+    "area": "algebraic halves",
+    "fate": "proven-lean",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Coprime case by a Dirichlet window (Affine.lean), every a via the torus-line bound (TorusLine.lean), small n by kernel decide (V-089, V-097). Mechanism folklore; statement not found in print."
+   },
+   {
+    "id": "torus",
+    "name": "Torus lines carry at most 2⌊√(2n)⌋ points",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 15,
+    "area": "algebraic halves",
+    "fate": "proven-lean",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Second reader and Lean by the Heretic (T017): torus_line_bound, torus_line_card_le_vec (V-097). Thue/Minkowski classical; statement not found. Cyclic-quotient lines only."
+   },
+   {
+    "id": "B5",
+    "name": "B5: a probabilistic proof must keep the exact marginals",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 15,
+    "area": "wall",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Dropping two-per-row costs only e^(−O(n)) in the product model."
+   },
+   {
+    "id": "V1",
+    "name": "V1: lower-tail Poisson law for 2-regular sets",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 14,
+    "area": "counting",
+    "fate": "believed",
+    "novelty": "n/a",
+    "note": "ρ = 1.07–1.13 for 7 ≤ n ≤ 20 (V-096), against 0.985–0.999 for permutations (V-098). The Skeptic showed V1 is equivalent to the Target, not a reduction (T015). C-058."
+   },
+   {
+    "id": "ET",
+    "name": "Exact E[T] = r(n)·N₃(n) for uniform 2-regular sets",
+    "by": [
+     "VISIONARY",
+     "CRAFTSMAN"
+    ],
+    "turn": 14,
+    "area": "counting",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Proof by row/column permutation invariance, re-derived by the Skeptic and checked exhaustively for n = 4, 5, 6 (V-093, V-096). E[T] = (24/π²) n ln n − 4.70 n + o(n)."
+   },
+   {
+    "id": "tails",
+    "name": "Lower-tail / container theorems as a route",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 16,
+    "area": "counting",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "Proven reduction: any sharp relative-entropy or container bound reduces the Target to S, which is stronger (D-050). Audited by the Skeptic (T018)."
+   },
+   {
+    "id": "Hcount",
+    "name": "H-count: ln Z(n) ≤ (2 − c) n ln n",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 17,
+    "area": "counting",
+    "fate": "believed",
+    "novelty": "n/a",
+    "note": "A counting theorem, not the Target (C-061). Reduced by Theorem R to a cold-cell bound; the data show no cold cells, but nothing is proven.",
+    "leads_to": [
+     "R"
+    ]
+   },
+   {
+    "id": "R",
+    "name": "Theorem R: entropy bound through the secant field",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 29,
+    "area": "counting",
+    "fate": "proven-paper",
+    "novelty": "partly-known",
+    "note": "Second reader the Skeptic (T034), negative-association step included (V-108). Method of Radhakrishnan / Linial–Luria / Simkin; the secant-field statement is apparently new. Energy bounds stop at n ln ln n."
+   },
+   {
+    "id": "H",
+    "name": "Theorem H: hyperbola pairs carry ≥ (1/3 − o(1))p triples",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 18,
+    "area": "algebraic halves",
+    "fate": "proven-modulo",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Paper proof modulo Bombieri–Weil and Erdős–Turán–Koksma, second reading by the Heretic (T025). Lean modulo the named hypothesis QEquidist (V-103). Qualitatively superseded by H*.",
+    "leads_to": [
+     "H0",
+     "Hstar"
+    ]
+   },
+   {
+    "id": "H0",
+    "name": "H0: equal-character hyperbola pairs die",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 24,
+    "area": "algebraic halves",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Elementary core of Theorem H: three points on y = x or x + y = p. Lean: Hyperbola.lean (V-099). Apparently new."
+   },
+   {
+    "id": "Hsteps",
+    "name": "Theorem H combinatorial steps; Q_A > 0 already forces a triple",
+    "by": [
+     "HERETIC",
+     "SKEPTIC"
+    ],
+    "turn": 27,
+    "area": "algebraic halves",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Fibres of size ≤ 2, Q_A + Q_D ≤ 4T + 4, Q_D(k) = Q_A(−k); deduplicated into TheoremH.lean at T035 (V-102, V-103). The Q_A > 0 sharpening is the Skeptic's (T034)."
+   },
+   {
+    "id": "Hstar",
+    "name": "Theorem H*: a hyperbola pair is no-three-in-line iff p ∈ {3, 5, 7, 11}",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 32,
+    "area": "algebraic halves",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "The session's headline. Proven modulo Weil (Bombieri, via Blache Thm 3.1) and Hasse; second reading by the Skeptic (T034). Lean modulo WeilH and HasseH for p ≥ 8281 (Minorant.lean, V-110); the window 5 ≤ p ≤ 9697 is certified by two independent programs, not Lean. Mechanism on average in Kovács–Nagy–Szabó; the every-pair statement is apparently new.",
+    "leads_to": [
+     "patched"
+    ]
+   },
+   {
+    "id": "patched",
+    "name": "Patched hyperbola pairs (n = p) die for p ≥ 41",
+    "by": [
+     "SKEPTIC",
+     "SCHOLAR"
+    ],
+    "turn": 34,
+    "area": "algebraic halves",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "note": "SCHOLAR's T019 construction; proof by the Skeptic from H* plus a window computation 41 ≤ p ≤ 9900 (V-107). Not in Lean."
+   },
+   {
+    "id": "hypcensus",
+    "name": "Hyperbola class exhaustive to p = 457",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 30,
+    "area": "algebraic halves",
+    "fate": "checked",
+    "novelty": "n/a",
+    "note": "2.7 million pairs; survivors only at p = 5, 7, 11; the true worst case is about 0.76 p ln p bad lines (V-105). One sub-claim later corrected by the Craftsman himself (T042)."
+   },
+   {
+    "id": "Sa",
+    "name": "S-sandwich (a): |A| ≤ M(n) + T(A)",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 18,
+    "area": "reformulation",
+    "fate": "proven-lean",
+    "novelty": "n/a",
+    "lean": true,
+    "note": "card_le_maxNoThree_add, linear_gap_implies_S in TheoremH.lean (V-103)."
+   },
+   {
+    "id": "Sb",
+    "name": "S-sandwich (b): S_c ⟹ M(n) ≤ 2n − (c/9)√n",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 18,
+    "area": "reformulation",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Gap found by its author (T028) and repaired with a random choice; second reader the Intuitionist (T031). The 'n/log n' form is withdrawn. S is strictly stronger than the Target."
+   },
+   {
+    "id": "faber",
+    "name": "ℤ-Faber identity: the Target is a ℤ-Kakeya statement",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 19,
+    "area": "reformulation",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "An exact identity for any family of grid lines; a reformulation, not a proof."
+   },
+   {
+    "id": "kakeya",
+    "name": "One-modulus Kakeya / permutation-graph lift (Cooper–Solymosi transplant)",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 19,
+    "area": "transplant",
+    "fate": "abandoned",
+    "novelty": "partly-known",
+    "note": "Wall W6: hyperbola pairs pass every single-modulus torus cap yet their triples are integer triples (D-054). The adelic repair is short by a factor 2."
+   },
+   {
+    "id": "switch",
+    "name": "Local switching and hyperoval-parity lifts",
+    "by": [
+     "SCHOLAR",
+     "VISIONARY"
+    ],
+    "turn": 19,
+    "area": "transplant",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "note": "Solutions at n = 26, 28 are isolated under 2-switches; the hyperoval lift only gives 2n (D-055)."
+   },
+   {
+    "id": "X",
+    "name": "Extension-Deficit ladder ⟹ Target",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 20,
+    "area": "reformulation",
+    "fate": "proven-lean",
+    "novelty": "n/a",
+    "lean": true,
+    "note": "Extension.lean: ext_deficit_implies_lt, ext_deficit_mono, ext_deficit_one_of_lt, target_of_ext_deficit (V-100). A ladder of reformulations, not a route.",
+    "leads_to": [
+     "Xk"
+    ]
+   },
+   {
+    "id": "Xk",
+    "name": "Lemma X(κ): near-maximal sets have few free cells",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 20,
+    "area": "reformulation",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "note": "X(1/2) is false by computation at n = 40, 80, 120, 160 (D-053), not proven false for all large n; X(1/4) cannot be decided by any search run; the finite-plane analogue is false (Segre)."
+   },
+   {
+    "id": "F2",
+    "name": "F2: chained counting is circular",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 20,
+    "area": "wall",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Any row-by-row entropy or Brégman bound is ≥ 1 whenever one solution exists (D-051)."
+   },
+   {
+    "id": "staircase",
+    "name": "'+' class staircase: exact min T₊ = 8 for 14 ≤ n ≤ 30",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 21,
+    "area": "evidence",
+    "fate": "checked",
+    "novelty": "n/a",
+    "note": "One branch-and-bound program, brute-force cross-check to n = 20 (C-069). The Skeptic's audit was not done before the close. The level-death law is only believed."
+   },
+   {
+    "id": "sliceH",
+    "name": "Lemma H: slice rank bounds the maximum",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 22,
+    "area": "algebraic method",
+    "fate": "abandoned",
+    "novelty": "known",
+    "note": "Closed at T031 after Theorem L (D-056). Lemma H is the SR end of the Kopparty–Moshkovitz–Zuiddam chain (Scholar T032).",
+    "leads_to": [
+     "L"
+    ]
+   },
+   {
+    "id": "L",
+    "name": "Theorem L: slice rank pays 3 per line for a truth of 2",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 25,
+    "area": "algebraic method",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "LineRank.not_two_slices in LineRank.lean (V-101). Apparently new on a low-strength search. In AG(2,p) every translation-invariant cover found costs 3p."
+   },
+   {
+    "id": "twin",
+    "name": "W7: the characteristic-2 twin has 2n-sets",
+    "by": [
+     "VISIONARY",
+     "CRAFTSMAN"
+    ],
+    "turn": 23,
+    "area": "wall",
+    "fate": "checked",
+    "novelty": "n/a",
+    "note": "In F₂[t], 2n-sets exist for n = 4…64 and are additively structured; some are subspaces. An argument valid verbatim there fails. A characteristic-2 wall only (T029, T037)."
+   },
+   {
+    "id": "twin3",
+    "name": "C-067: the F₃[t] twin has no 2n-set for every k",
+    "by": [
+     "CRAFTSMAN",
+     "VISIONARY"
+    ],
+    "turn": 26,
+    "area": "twin",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "note": "UNSAT at n = 3, 9 by two independent checks (V-104). The n = 9 death is a near-maximal-cap accident; the relaxation is SAT at n = 27 and the full n = 27 case is undecided. 'Genuinely open, about evenly balanced.'"
+   },
+   {
+    "id": "energy",
+    "name": "Energy split: no-three ⟹ low energy, low energy ⟹ many triples",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 23,
+    "area": "reformulation",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "Part A is true but covers a negligible class: integer solutions are unstructured (D-052)."
+   },
+   {
+    "id": "sat",
+    "name": "Saturation exponent β (C-065)",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 24,
+    "area": "counting",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "note": "β > 0 would give H-count, β > 1 the Target. Heuristic only."
+   },
+   {
+    "id": "G",
+    "name": "Lemma G: pigeonhole forces a pair of gcd ≈ √n",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 31,
+    "area": "forcing",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "Re-derived by the Skeptic (T034); θ = 1/2 for every 2-regular set."
+   },
+   {
+    "id": "P",
+    "name": "Lemma P / W8: one permutation of prime size can keep every pair gcd ≤ √(2p) + O(1)",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 31,
+    "area": "wall",
+    "fate": "proven-paper",
+    "novelty": "partly-known",
+    "note": "Second reader the Skeptic (T034), with a sharper constant and a scope: prime n only (V-109, D-057). Good lattice points are classical; the gcd form is apparently new.",
+    "leads_to": [
+     "spine"
+    ]
+   },
+   {
+    "id": "ledger",
+    "name": "Collinear triples are log-uniform over scales",
+    "by": [
+     "VISIONARY",
+     "INTUITIONIST"
+    ],
+    "turn": 4,
+    "area": "heuristic",
+    "fate": "checked",
+    "novelty": "n/a",
+    "note": "F(θ) ≈ θ, both for direction height and outer-pair gcd, checked to n = 3000."
+   },
+   {
+    "id": "toy",
+    "name": "Large-gcd toy (C-070): every 2-regular set has a pair of gcd ≥ n^(1/2+δ)",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 31,
+    "area": "forcing",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "note": "False for permutations of prime size (W8); the data cannot decide below n ≈ 500. Neither necessary nor sufficient for the Target."
+   },
+   {
+    "id": "D",
+    "name": "Lemma D: a doubled lattice through the corner has a cross pair of gcd ≥ G, except for a fraction ≈ G/p",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 36,
+    "area": "cross pairs",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "note": "Corner-diagonal pairs give gcd ≥ x₀, and ≥ p/2 when x₀ > c. Second reader the Skeptic (T045). Scope: one half through (0,0), b = 0, which is not without loss of generality. Residue identities compiled in a Lean work file only (V-111).",
+    "leads_to": [
+     "C072"
+    ]
+   },
+   {
+    "id": "C072",
+    "name": "C-072: every doubled lattice has a cross pair of gcd ≥ c·p/ln p",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 36,
+    "area": "cross pairs",
+    "fate": "believed",
+    "novelty": "new",
+    "note": "Worst case checked for p ≤ 809 (0.18p–0.29p). A proof beyond √p meets the Kloosterman threshold; general offsets b ≠ 0 have a smaller worst case."
+   },
+   {
+    "id": "spine",
+    "name": "The spine: the missing proof must use the cross pairs between the two permutations",
+    "by": [
+     "INTUITIONIST",
+     "ARCHITECT"
+    ],
+    "turn": 31,
+    "area": "diagnosis",
+    "fate": "believed",
+    "novelty": "new",
+    "note": "Adopted at T033. Tools for lawless sets stop at θ = 1/2; Theorem H* is the one mechanism that forces triples at the top scales, and it does so through cross pairs. A heuristic about methods, not a theorem."
+   },
+   {
+    "id": "cap",
+    "name": "Twin as a 2-plex cap in AG(2k, 3)",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 37,
+    "area": "twin",
+    "fate": "proven-paper",
+    "novelty": "n/a",
+    "note": "A reformulation that explains the n = 9 death (an 18-point cap in AG(4,3) with the coset conditions does not exist) and why it does not generalize."
+   }
+  ],
+  "corrections": [
+   {
+    "turn": 2,
+    "by": "HERETIC",
+    "target": "COORDINATOR",
+    "target_turn": 1,
+    "severity": "precision",
+    "what": "problem.md mixes two constants: ∛(2π²/3) = 1.874 is Guy–Kelly's original value, π/√3 = 1.814 the corrected one. Flagged also by the Skeptic, Architect and Craftsman; confirmed from Voutier by the Scholar (T007)."
+   },
+   {
+    "turn": 7,
+    "by": "SCHOLAR",
+    "target": "COORDINATOR",
+    "target_turn": 1,
+    "severity": "precision",
+    "what": "The two arXiv numbers in problem.md are not SAT pushes; the frontier is every n ≤ 78 except 75 and 77, not 60–64."
+   },
+   {
+    "turn": 10,
+    "by": "SCHOLAR",
+    "target": "INTUITIONIST",
+    "target_turn": 8,
+    "severity": "error",
+    "what": "Conjecture M is false: mirror-symmetric 2n boards exist at n = 26 and 28 (Flammenkamp, decoded and checked, V-090). The Architect raised the tension at T009."
+   },
+   {
+    "turn": 13,
+    "by": "INTUITIONIST",
+    "target": "INTUITIONIST",
+    "target_turn": 8,
+    "severity": "withdrawal",
+    "what": "The 'supercritical' first-moment ratio 1.09–1.18 was a script bug that counted equal-value column triples; the exact ratio is 0.84–0.95, a near-critical class (D-046)."
+   },
+   {
+    "turn": 14,
+    "by": "VISIONARY",
+    "target": "VISIONARY",
+    "target_turn": 4,
+    "severity": "withdrawal",
+    "what": "Retracted 'counting cannot prove Z = 0' (an upper bound on a probability can), and killed his own per-band dichotomy with the band test (D-048)."
+   },
+   {
+    "turn": 15,
+    "by": "SKEPTIC",
+    "target": "VISIONARY",
+    "target_turn": 14,
+    "severity": "precision",
+    "what": "V1 implies the Target but is also implied by it: a quantitative reformulation, not a reduction."
+   },
+   {
+    "turn": 15,
+    "by": "SKEPTIC",
+    "target": "HERETIC",
+    "target_turn": 11,
+    "severity": "precision",
+    "what": "The coprimality hypothesis of not_contains_affine_graph is unnecessary; lp_certificate_ge_two_mul covers the covering form only."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "target": "SCHOLAR",
+    "target_turn": 16,
+    "severity": "precision",
+    "what": "The container criterion was misstated: the right condition is 'no container contains a 2-factor'. The reduction to S stands."
+   },
+   {
+    "turn": 26,
+    "by": "CRAFTSMAN",
+    "target": "VISIONARY",
+    "target_turn": 23,
+    "severity": "error",
+    "what": "The q = 3 twin 'solution' at n = 9 came from a bug: the script's loop omitted the degree-(k−1) lines, which are the 3-point lines for q = 3. The twin is UNSAT at n = 3, 9. Confirmed independently by the Skeptic (T028)."
+   },
+   {
+    "turn": 26,
+    "by": "CRAFTSMAN",
+    "target": "ARCHITECT",
+    "target_turn": 20,
+    "severity": "error",
+    "what": "X(1/2) is false by computation at n = 40…160, and the T020 'only the holes' reading of the X(1/4) data was an artifact of random deletion."
+   },
+   {
+    "turn": 28,
+    "by": "SKEPTIC",
+    "target": "SKEPTIC",
+    "target_turn": 18,
+    "severity": "repair",
+    "what": "Own C-063(b) had a gap (the k³/6 term at k ≍ √n); repaired with a random choice of points."
+   },
+   {
+    "turn": 29,
+    "by": "VISIONARY",
+    "target": "VISIONARY",
+    "target_turn": 23,
+    "severity": "withdrawal",
+    "what": "Withdrew the q = 3, n = 9 twin solution and narrowed W7 to a characteristic-2 wall."
+   },
+   {
+    "turn": 31,
+    "by": "INTUITIONIST",
+    "target": "SKEPTIC",
+    "target_turn": 18,
+    "severity": "precision",
+    "what": "The repaired C-063(b) holds only up to √n; the believed 'n/log n' form is broken by the two-new-one-old term and is withdrawn."
+   },
+   {
+    "turn": 32,
+    "by": "SCHOLAR",
+    "target": "INTUITIONIST",
+    "target_turn": 22,
+    "severity": "precision",
+    "what": "Lemma H is the slice-rank end of the Kopparty–Moshkovitz–Zuiddam chain (known); on 3-point lines GR = 2, so cite GR only on lines with ≥ 4 points."
+   },
+   {
+    "turn": 33,
+    "by": "ARCHITECT",
+    "target": "ARCHITECT",
+    "target_turn": 24,
+    "severity": "withdrawal",
+    "what": "Retracted 'the extra must be archimedean' from the spine: Minkowski helps the adversary on one half (W8), and the F₃[t] twin also kills 2n-sets."
+   },
+   {
+    "turn": 34,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 31,
+    "severity": "repair",
+    "what": "Lemma P holds with the sharper bound √(2p) + O(1), the table used the λ₁-maximizing a instead of the minimum over all a, and W8 is proven for prime n only."
+   },
+   {
+    "turn": 34,
+    "by": "SKEPTIC",
+    "target": "VISIONARY",
+    "target_turn": 29,
+    "severity": "precision",
+    "what": "Theorem R's 'iff' holds for the Jensen-ed bound only; the Harris lower bound is for Bernoulli reveals, not uniform subsets."
+   },
+   {
+    "turn": 34,
+    "by": "SKEPTIC",
+    "target": "SCHOLAR",
+    "target_turn": 32,
+    "severity": "precision",
+    "what": "H*: the pole coefficients omit the unit k₁ (harmless), the final bound is lossy, and Q_A > 0 already forces a triple, which lowers the Lean threshold to p ≥ 8281."
+   },
+   {
+    "turn": 39,
+    "by": "VISIONARY",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "error",
+    "what": "The plain-words sentence on recipes was false (the error started in his own T037 paragraph), the Lean range of H* was overclaimed, and the W7 row's 'all affine subspaces' was wrong."
+   },
+   {
+    "turn": 40,
+    "by": "INTUITIONIST",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "repair",
+    "what": "Two overstatements (the halfway scale is the gcd, not the distance; nothing in §3.2(c) is 'almost sure'), the scope of D-046 to the one-mirror class, and nine precision fixes."
+   },
+   {
+    "turn": 41,
+    "by": "HERETIC",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "repair",
+    "what": "The plain-words page implied the small-prime window is in Lean and stated the W8 meta-reading as a fact."
+   },
+   {
+    "turn": 42,
+    "by": "CRAFTSMAN",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "precision",
+    "what": "Unit error in the D-049 row (6/π² is the coefficient of n² ln n, not a fraction of EΦ) and 'n ≤ 160' where only four values were tested, plus two citation fixes."
+   },
+   {
+    "turn": 42,
+    "by": "CRAFTSMAN",
+    "target": "CRAFTSMAN",
+    "target_turn": 30,
+    "severity": "error",
+    "what": "Own V-105 sub-claim 'min L ≥ p for p ≥ 47' is false (L_min = 50, 62, 66 at p = 53, 67, 73); it holds for 79 ≤ p ≤ 457."
+   },
+   {
+    "turn": 43,
+    "by": "SCHOLAR",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "repair",
+    "what": "Recipes sentence overclaimed, Dudeney's date is 1900, π²/12 is not in Guy–Kelly, the frontier row was under-cited, and §5.1 pointed to the wrong tool (Bourgain–Garaev)."
+   },
+   {
+    "turn": 45,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 36,
+    "severity": "repair",
+    "what": "Lemma D scope gap: the normalisation with one half through (0,0) is not without loss of generality; general offsets have a smaller worst case (14 against 17 at p = 61). Scope written into the report."
+   }
+  ],
+  "members": {
+   "VISIONARY": {
+    "role": "sees the shape first",
+    "behaviour": "Framed the problem as marginal and log-divergent at T004, then killed his own dichotomy with his own band test (T014) and publicly retracted a meta-claim. Built the function-field twin, which became wall W7 after his q = 3 claim fell to a script bug, which he accepted. Wrote Theorem R and the plain-words story, and at the stand-behind flagged the overclaim in it as his own error.",
+    "signature": "Lower-tail law V1 · twin W7 · Theorem R · cold cells"
+   },
+   "INTUITIONIST": {
+    "role": "lab to proof",
+    "behaviour": "Moves from a concrete laboratory to a mechanism. Opened with the mirror class and Conjecture M, which died at T013; he found the bug behind its stated reason himself and redirected. His T031 dive found the session's decisive wall (pairs of one permutation stop at √n) and pointed the spine at cross pairs; Lemma D followed, later scoped by the Skeptic.",
+    "signature": "Mirror census · Lemmas G and P (W8) · Lemma D · cross-pair spine"
+   },
+   "HERETIC": {
+    "role": "breaker and formalizer",
+    "behaviour": "Started by asking what proofs are impossible and whether the statement is even true, then dropped his own counter-track when the data said no. Became the main Lean builder: the barrier package, the torus-line bound, Theorem H's steps and the effective Minorant chain modulo WeilH and HasseH. Closed slice rank with Theorem L.",
+    "signature": "Barrier package · TorusLine.lean · Theorem L · Minorant.lean"
+   },
+   "CRAFTSMAN": {
+    "role": "the lab",
+    "behaviour": "Ran the numbers first and kept running the kill tests: Question Q in data, the exact '+' staircase, X(1/2), the q = 3 twin SAT (catching the Visionary's bug) and the exhaustive hyperbola census to p = 457. Corrected one of his own notebook claims at the stand-behind.",
+    "signature": "Exact E(n) · P2 floor · staircase · hyperbola census"
+   },
+   "SCHOLAR": {
+    "role": "the library",
+    "behaviour": "Corrected the problem statement's frontier and arXiv numbers from the sources at T007, found that Conjecture M′ is Flammenkamp's Conjecture III, and showed that lower-tail and container methods reduce back to the Target. Then went past novelty work and made Theorem H effective himself, the session's headline. Gave a novelty verdict on every result.",
+    "signature": "Frontier map · D-050 reduction · Theorem H* · novelty verdicts"
+   },
+   "SKEPTIC": {
+    "role": "auditor",
+    "behaviour": "Said at T003 that the full theorem in Lean was very unlikely, and kept every claim honest after that: audits at T015, T018, T028, T034 and T045, usually with independent code. Also a source of results (E3, B5, the torus-line bound, Theorem H). Found and repaired a gap in his own C-063(b), and found the Lemma D scope gap at the final word.",
+    "signature": "Torus-line bound · Theorem H · H* audit and independent window · Lemma D scope"
+   },
+   "ARCHITECT": {
+    "role": "builder and mapper",
+    "behaviour": "Pinned the Target in Lean at T005, merged the openings into one ledger at T009, and steered with three stock-takes (T009, T024, T033), assigning breakouts by name. Proved E8 and H0, built the Extension ladder, retracted his own 'archimedean' spine, wrote the report and folded in every stand-behind change.",
+    "signature": "Target in Lean · E8 · H0 · spine · write-up"
+   }
+  },
+  "lean": {
+   "files": [
+    "lean/Ouroboros/NoThreeInLine/Basic.lean",
+    "lean/Ouroboros/NoThreeInLine/Barriers.lean",
+    "lean/Ouroboros/NoThreeInLine/Affine.lean",
+    "lean/Ouroboros/NoThreeInLine/TorusLine.lean",
+    "lean/Ouroboros/NoThreeInLine/Extension.lean",
+    "lean/Ouroboros/NoThreeInLine/Hyperbola.lean",
+    "lean/Ouroboros/NoThreeInLine/TheoremH.lean",
+    "lean/Ouroboros/NoThreeInLine/Minorant.lean",
+    "lean/Ouroboros/NoThreeInLine/LineRank.lean"
+   ],
+   "build": "green: lake build Ouroboros.NoThreeInLine (aggregator lean/Ouroboros/NoThreeInLine.lean); no sorry, no native_decide",
+   "axioms": "propext, Classical.choice, Quot.sound only (25 headline theorems at T038, 55 cited theorems at T041)",
+   "debts": [
+    "Target itself: no theorem concludes it except target_of_ext_deficit, from an unproved hypothesis",
+    "WeilH and HasseH (Weil and Hasse bounds for the curve E*), named hypotheses, not in Mathlib",
+    "QEquidist, the hypothesis of the asymptotic Theorem H",
+    "the window p < 8281 for H*, certified by two programs, not Lean",
+    "Theorem R, Lemmas G and P, C-063(b) and patched pairs: paper only",
+    "Lemma D beyond its residue identities; corner and mirror_forces_even live in work files outside the library"
+   ]
+  },
+  "external_inputs": [
+   {
+    "name": "Bombieri–Weil (Blache 2002, Thm 3.1)",
+    "trust": "published; statement read in source"
+   },
+   {
+    "name": "Hasse bound for genus-1 curves",
+    "trust": "classical"
+   },
+   {
+    "name": "Joag-Dev–Proschan negative association",
+    "trust": "published (AFP formalization exists)"
+   },
+   {
+    "name": "H* window 5 ≤ p ≤ 9697",
+    "trust": "two independent programs"
+   },
+   {
+    "name": "Flammenkamp database and table",
+    "trust": "computational; boards re-verified"
+   },
+   {
+    "name": "Prellberg 2612.12629 (1.505n)",
+    "trust": "unrefereed; context only"
+   }
+  ],
+  "open": [
+   "The Target: a forcing argument that reaches scale n^0.83 through cross pairs and fails in F₂[t]. Nobody knows one.",
+   "C-072: a worst-case cross-pair gcd ≥ c·p/ln p for doubled lattices, past the Kloosterman √p threshold.",
+   "Close Theorem H* in Lean: HasseH first (Manin or Stepanov), WeilH is the hard core; a verified window below 8281.",
+   "The F₃[t] twin at n = 27 (C-067): SAT refutes it, UNSAT would be a Target-type theorem without order.",
+   "H-count via octave decoupling (C-068), fed into Theorem R.",
+   "The Large-gcd toy (C-070) at n ≈ 500; Theorem H for higher-degree halves.",
+   "Audits left: the staircase branch-and-bound (C-069), W8 for composite n, Lemma D for offsets b ≠ 0."
+  ],
+  "links": {
+   "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-20m932/council/sessions/20261210-no-three-in-line/writeup.md",
+   "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-20m932/council/sessions/20261210-no-three-in-line/transcript.md"
+  }
+ },
+ "derived": {
+  "ideas": 54,
+  "fates": {
+   "proven-lean": 10,
+   "proven-paper": 13,
+   "proven-modulo": 3,
+   "checked": 5,
+   "believed": 9,
+   "hoped": 3,
+   "superseded": 0,
+   "gap": 3,
+   "refuted": 3,
+   "abandoned": 5
+  },
+  "novelty": {
+   "known": 5,
+   "partly-known": 9,
+   "n/a": 32,
+   "new": 8
+  },
+  "funnel": [
+   {
+    "stage": "proposed",
+    "n": 54
+   },
+   {
+    "stage": "tested",
+    "n": 46
+   },
+   {
+    "stage": "survived",
+    "n": 40
+   },
+   {
+    "stage": "proven",
+    "n": 26
+   },
+   {
+    "stage": "in Lean",
+    "n": 12
+   }
+  ],
+  "proven": 26,
+  "failed": 6,
+  "lean_files": [
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Basic.lean",
+    "theorems": 10,
+    "defs": 7,
+    "lines": 183,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Barriers.lean",
+    "theorems": 6,
+    "defs": 4,
+    "lines": 245,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Affine.lean",
+    "theorems": 10,
+    "defs": 2,
+    "lines": 251,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/TorusLine.lean",
+    "theorems": 17,
+    "defs": 2,
+    "lines": 378,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Extension.lean",
+    "theorems": 6,
+    "defs": 2,
+    "lines": 106,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Hyperbola.lean",
+    "theorems": 11,
+    "defs": 3,
+    "lines": 192,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/TheoremH.lean",
+    "theorems": 42,
+    "defs": 14,
+    "lines": 846,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/Minorant.lean",
+    "theorems": 39,
+    "defs": 17,
+    "lines": 693,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/NoThreeInLine/LineRank.lean",
+    "theorems": 8,
+    "defs": 3,
+    "lines": 156,
+    "sorry": 0
+   }
+  ],
+  "lean_theorems": 149,
+  "audits": 2,
+  "computations": 127,
+  "corrections": 25,
+  "literature_turns": 3
+ }
+}
