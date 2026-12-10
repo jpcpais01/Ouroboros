@@ -26,7 +26,7 @@ PAINTINGS = ROOT / "council" / "paintings"
 STYLE_LOG = PAINTINGS / "styles.jsonl"
 SHARED = Path(os.environ.get("OUROBOROS_PAINTINGS_SHARED") or "/mnt/project-files/ouroboros-paintings")
 REPO_URL = os.environ.get("OUROBOROS_REPO_URL") or "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb"
-PAINTER_BUDGET_MIN = int(os.environ.get("OUROBOROS_PAINTER_MIN") or 20)
+PAINTER_BUDGET_MIN = int(os.environ.get("OUROBOROS_PAINTER_MIN") or 40)
 
 # ------------------------------------------------------------------ art direction pools
 SCENES = [

@@ -13,7 +13,7 @@ different ideas, always very well done, different vibes and imagination always")
 
 1. `python3 tools/painter.py brief <session>` prints a fresh ART DIRECTION (medium, scene metaphor, palette,
    composition, light), avoiding the recent media and ideas in `council/paintings/styles.jsonl`, plus the deadline
-   (20 minutes by default, `OUROBOROS_PAINTER_MIN` to change it).
+   (40 minutes by default, `OUROBOROS_PAINTER_MIN` to change it).
 2. Launch one agent (Agent tool, `general-purpose`, `run_in_background: true`, strong model) with: the brief below,
    the art direction, the session's write-up (or progress report) and the last part of the transcript.
 3. Commit and push the session's own results without waiting for it.
@@ -83,13 +83,24 @@ different ideas, always very well done, different vibes and imagination always")
 > free-floating shape positioned by eye. Text: one `<text>` per label, fully inside the canvas, never split across
 > elements, short enough to fit its banner, with the banner sized to the text.
 >
+> QUALITY (João, standing rule). The ideas have been good; the execution must match them. Always strive for really
+> high-quality, polished work, at the level of a professional illustrator, never "good enough":
+> - Shapes: no flat cut-out silhouettes or cone robes. Bodies have volume, weight and posture; robes have folds that
+>   follow the body; hands have fingers; trees, buildings and objects have structure, texture and shading.
+> - Faces: the most care of all. Real modelling with light and shadow, believable proportions, expressive eyes,
+>   individual features so no two members look alike. Inspect each one on the 4x face sheet and redraw it until it
+>   would pass in a printed book.
+> - Surfaces: every large area carries texture, gradient and detail true to the medium. No empty flat fills.
+> - Finish: clean line work, consistent light direction, small details that reward a close look, nothing crude.
+> Spend the whole budget polishing. Finishing early with a rough picture is a failure, not efficiency.
+>
 > TIME (hard). You have until the DEADLINE in the art direction. At that minute whatever is in painting.svg is
 > filed, finished or not. So:
 > - Put a complete first draft on disk by the halfway mark: the whole scene, every figure, the plaque. Write
 >   painting.json next to it at the same time, `{"title": "...", "caption": "...", "medium": "...", "done": false}`,
 >   and keep it current.
 > - Revise with targeted edits (the Edit tool on the parts that need it), never by rewriting the whole file.
-> - Use the time you have: the first painter finished in 3 of its 20 minutes. Keep revising (richer detail, light,
+> - Use the time you have: the first two painters finished in 3 of their 20 minutes, and it showed. Keep revising (richer detail, light,
 >   texture, faces) until the last 3 minutes, unless the picture is truly finished.
 > - Every preview prints the time left (`python3 tools/painter.py time <session>` too). With 3 minutes left, finish
 >   the fix you are on. At TIME UP, or as soon as you are happy, set `"done": true` in painting.json and reply.
