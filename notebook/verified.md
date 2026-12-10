@@ -591,3 +591,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Date: 2026-12-10
 - Checked by: SKEPTIC T018: brute-force DFS reproduces OEIS A179040 for n=1..10 and exact E[T]_perm formula equals full enumeration for n=3..8 (work/skeptic_T017_permaudit.py/.out); script indexing correct. Scope: n=11..17 use OEIS values not recomputed; contrast is plateau 1.10-1.13 (2-regular, n=9..20) vs 0.985-0.999 (perm, n=9..17).
 - Promoted from: C-060
+
+### [V-099] No-three-in-line H0 (elementary core of Theorem H, C-062): on the (p-1)x(p-1) grid {0..p-2}^2 let H_k={(x,y): (x+1)(y+1)=k mod p}. For an odd prime p and k1!=k2 nonzero: if k1,k2 are both squares, three points of H_k1 u H_k2 lie on y=x; if -k1,-k2 are both squares, three lie on x+y=p-2; hence for p=3 mod 4 every pair with equal quadratic character fails to be no-three-in-line (about half of the hyperbola-pair class; for p=1 mod 4 the square-square quarter)
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/Hyperbola.lean (hyp_pair_of_squares, hyp_pair_of_neg_squares, hyp_pair_same_char_three_mod_four), lake build OK, no sorry, axioms [propext, Classical.choice, Quot.sound] (work/architect_T024_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [V-100] No-three-in-line Extension-Deficit ladder (reduction part of C-064): ExtDeficit n k := every no-three A in [n]^2 with |A|+k=2n has fewer than k free cells. For k<=2n, ExtDeficit n k implies every no-three set has <2n points; ExtDeficit n (k+1) implies ExtDeficit n k (k<2n); if for all large n some k<=2n has ExtDeficit n k then Target
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/Extension.lean (ext_deficit_implies_lt, ext_deficit_mono, ext_deficit_one_of_lt, target_of_ext_deficit), lake build OK, no sorry, standard axioms (work/architect_T024_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [V-101] Slice rank of a Lemma-H tensor on ONE line is >= 3 (built-in gap of the slice-rank method; truth on a line is 2): if tau: X^3 -> F (any field) has tau(a,a,a)!=0 and tau=0 on every triple with exactly two equal entries, and X has 3 distinct points, then tau is not a sum of two slices of any shapes (not_two_slices); the bound is attained (char != 2) by delta_ab+delta_bc+delta_ca-1, a Lemma-H tensor that is a sum of 3 slices (lineTensor_lineH, lineTensor_three_slices). Consequence: the row tensor [same row]*(delta_xy+delta_yz+delta_zx-1) is Lemma-H-valid on [n]^2 and on AG(2,p) with slice rank <= 3n.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-no-three-in-line/work/heretic_T025_linerank.lean (VERIFIED, standard axioms, tools/leancheck.py --axioms Ouroboros.NoThree.LineRank.not_two_slices)
+- Session: 20261210-no-three-in-line
+- By: HERETIC

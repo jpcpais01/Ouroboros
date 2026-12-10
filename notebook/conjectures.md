@@ -451,3 +451,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+
+### [C-065] No-three-in-line saturation exponent (ARCHITECT T024, unifies C-061 and C-064): for a no-three A in [n]^2 with exactly 2 points in each of m=tau*n rows and a row r outside them, let U_r(A) = cells of row r on no non-horizontal secant of A. Sat(tau,beta): for most such rows r, |U_r(A)| <= n^{1-beta}. beta>0 for a positive density of reveal times gives HERETIC's H-count (ln Z <= (2-c) n ln n, the missing 'no cold rows'); beta>1 at density tau=1-kappa/2 is what X(kappa) needs, hence Target. Believed: beta>0 is compatible with the F2[t] twin (twin solutions are few subspaces), beta>1 is not (twin X is false), so the passage beta>0 -> beta>1 is where archimedean input must enter
+- Date: 2026-12-10
+- Evidence: Heuristic only: hits on row r are at least sum_a tau(r - y_a) (divisor function, deterministic count, ~n ln n), Poisson coverage gives uncovered fraction ~ n^{-c tau^2}; data work/architect_T_idea2_*.out: uncovered fraction of R x C on real solutions ~ n^{-2.2}, 3-7x below Poisson; no proof of any beta>0
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [C-066] Slice-rank kill (well-posed form): sigma_AG(2,p) := min slice rank of tensors on AG(2,p)^3 with Lemma H's (a),(b) is >= 2p for all large primes p. Since grid-valid tensors on [p]^2 are AG(2,p)-valid (sigma_AG(p) <= sigma_grid(p)), this would kill the Lemma-H route to Target (Target needs sigma_grid(n)<2n for all large n). Sharper (translation-invariant, Fourier cover): min cover = 3p.
+- Date: 2026-12-10
+- Evidence: HERETIC T025: translation-invariant K(y-x,z-x) on AG(2,p), exact feasibility mod l=8389081: p=3 all 2000 greedy minimal covers = 9 = 3p; p=5 best of 1500 greedy = 15 = 3p; line-structured covers p=3,5,7: one-class unions of <=2 lines infeasible, 3 lines feasible (cost 3p), two crossing lines infeasible (p=3,5). Proven: any Fourier cover with one of A,B,C empty costs >= 2p (coset certificate L1 x L2 + Jamison). Proven: the point-basis maximal-element (Sawin-Tao Prop 4) lower bound never exceeds the arc number p+1. Scripts work/heretic_T024_*.py/.out
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [C-067] Odd-characteristic twin: for q=3 and every k>=1 the F_3[t] box B_k (n=3^k, all F_3(t)-lines, incl. 3-point lines of degree k-1) has no set with exactly 2 points per row and column and no three on a line.
+- Date: 2026-12-10
+- Evidence: k=1: AG(2,3) caps have <=4<6 points (proven). k=2 (n=9): UNSAT, CaDiCaL 0.2 s and Glucose4 0.5 s (work/craftsman_T024_twin.py). k=3 (n=27): TIMEOUT 900 s. Earlier 'n=9 SAT' (visionary_T017_twin.py) omitted the 3-point lines; its solution has 20 collinear triples (craftsman_T024_twincheck.py). Contrast q=2: 2n-sets exist at n=16,32,64, all highly structured.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN

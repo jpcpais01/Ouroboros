@@ -28,3 +28,13 @@
 - Data (work/architect_T_idea2_*.out): shadow under-dispersed for solutions AND random (lines-count) -> generic, dispersion creeping to 1. My first random baseline (pairs-count, disp ~2) was an artifact -- don't cite it.
 - Pending kill tests: K1 (CRAFTSMAN: max surplus at |A|=1.75n, n=40..160), K2 (HJSW 1.5n sets, kills kappa=1/2). Asked SCHOLAR re saturation literature (Adena-Holton-Kelly 1974 recall unsure).
 - Next: read this round's other ideas (T017-T019+), ledger update, decide writeup structure (walls map + X ladder + Lean package).
+
+## After T024 (stock-take, synthesis)
+- LEAN: Hyperbola.lean (H0: hyp_pair_of_squares, hyp_pair_of_neg_squares, hyp_pair_same_char_three_mod_four; reusable diagPt/antiPt, hyp p k = filter (x+1)(y+1)=k on Fin (p-1)) and Extension.lean (X ladder) moved INTO lean/Ouroboros/NoThreeInLine/, aggregator updated, lake build OK, standard axioms (work/architect_T024_axioms.lean). Notebook V-099 (H0), V-100 (X ladder), C-065 (saturation exponent beta), D-052 (energy split as reduction).
+- Energy check work/architect_T024_energy.py/.out: Z solutions E/m^3 ~1.25x random (~2/n), hyperbola pairs random-level, affine pairs ~0.16. Known_solutions copy at /tmp/n3l/arch_ks/known_solutions (re-download if gone).
+- SPINE (believed): every forcing tool reaches theta=1/2 of log-scales (P2, mod-q, adelic, E4/Minkowski sqrt(2n)); GK needs pi^2/12=0.822; W7 twin => the extra must be archimedean.
+- Wall list: E2, E3, E4/F3, pair-stats, B5, T016+F2, W6 (Scholar single modulus), W7 (Visionary twin). Naming: Scholar's 'W6' and Visionary's 'W6' clash -> I renamed Visionary's to W7.
+- Verdicts: Theorem H = restricted theorem to finish (Lean H0 done; steps 1-2 to Heretic; Theorem H with named hypothesis QEquidist to Skeptic; effective Weil const to Scholar; Craftsman bridge small p). Slice rank alive pending AG(2,p) (low prior). H-count + X = one direction C-065 (beta>0 consolation; beta>1 Target). Twin: wall+lab, split dead. Staircase: evidence. S = growing-gap theorem (never a stepping stone).
+- GAP to state in writeup: H/E8/H0 all use a law/symmetry of each half; nothing transports to lawless sets.
+- Plan: Phase 3 T025-T036 finish algebraic-candidates-die; Phase 4 T037-T045 writeup (I draft from ~T030). Writeup spine in T024 §5.
+- TODO: V-097 text in verified.md still says 'awaiting second reader and Lean' (stale; Heretic T017 did both) -- mention in writeup; check K1/K2 + q=3 SAT + AG(2,p) results next turn; start writeup.md skeleton.

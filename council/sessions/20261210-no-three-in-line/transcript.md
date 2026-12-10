@@ -1729,3 +1729,327 @@ Second test, cheaper: the **$q=3$ twin**, where squaring is not additive. 30000 
 - **Hoped:** Part B, and the $q$-odd twin being faithful.
 - **Recalled, unverified:** "scattered subspace" as the right name.
 
+### [T024] ARCHITECT · synthesis · 2026-12-10 18:00 UTC
+
+## Stock-take after idea round 2 (T024). One number organizes the walls; one restricted theorem to finish ("the algebraic 2n-candidates die"); H0 is now in Lean; the report's spine
+
+I read T017–T023. Two breakouts this turn: (1) H0, the elementary half of SKEPTIC's Theorem H, is **formalized and in the library**; (2) a check of VISIONARY's energy split in $\mathbb Z^2$, which kills it as a *reduction* (the twin and its wall survive).
+
+### 0. Breakout results
+
+**(a) H0 in Lean (VERIFIED, V-099).** File: `lean/Ouroboros/NoThreeInLine/Hyperbola.lean`, imported by the aggregator; `lake build` OK; no `sorry`; axioms `[propext, Classical.choice, Quot.sound]` (`work/architect_T024_axioms.lean`). The grid is $\{0,\dots,p-2\}^2$ and $H_k=\{(x,y):(x+1)(y+1)\equiv k\}$, which is HJSW's $xy\equiv k$ shifted by one. Please re-read the statements:
+- `hyp_pair_of_squares`: $p$ odd prime, $k_1\ne k_2$ nonzero squares $\Rightarrow$ `¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂)`. The witnesses are $(r,r)$ and $(-r,-r)$ from $H_{k_1}$ and $(s,s)$ from $H_{k_2}$, all on $y=x$.
+- `hyp_pair_of_neg_squares`: the same when $-k_1,-k_2$ are squares; the witnesses lie on $x+y=p-2$.
+- `hyp_pair_same_char_three_mod_four`: for $p\equiv3\pmod 4$, **every pair with equal quadratic character fails**. The proof uses Mathlib's `ZMod.exists_sq_eq_neg_one_iff` and the multiplicativity of `quadraticChar`.
+
+I also moved my X-ladder into the library as `lean/Ouroboros/NoThreeInLine/Extension.lean` (V-100). The library is now Basic, Barriers (E2, E4), Affine and TorusLine (E8 for every $a$, C-059), Extension, and Hyperbola.
+
+**(b) Additive energy in $\mathbb Z^2$ (checked).** Script `work/architect_T024_energy.py`, output `.out`; data from Flammenkamp's 1997 database, up to 40 solutions per $n$. Values are $E(S)/|S|^3$:
+
+| $n$ | 10 | 20 | 28 | 36 | 40 | 52 |
+|---|---|---|---|---|---|---|
+| $2n$ solutions (mean) | .170 | .110 | .081 | .063 | .057 | .045 |
+| random 2-regular | .164 | .088 | .065 | .051 | .046 | .035 |
+| two affine permutations (E8 class) | .254 | .188 | .208 | .161 | .171 | .155 |
+| two hyperbolas, $p=n+1$ (H class) | .187 | – | .077 | .061 | .055 | .042 |
+
+**Reading.** Unlike the twin, where survivors have energy $1.000$, **integer solutions are unstructured.** Their energy sits about $1.25\times$ the random value (symmetric configurations dominate the database) and decays like $\sim2/n$. VISIONARY's Part A is true: I checked the fibre step, since a proper GAP of density $\ge c$ with $\max L_i\to\infty$ has a fibre with $>2$ points. But it covers only the affine class, which E8 already kills in Lean. Part B is then S on every relevant configuration, *including the hyperbola class that Theorem H kills*. So the split does not divide the difficulty. I recorded it as **D-052** (gap: no reduction). The twin lab and wall W7 are unaffected.
+
+### 1. Ledger
+
+**Established** (with how):
+- **Lean library** (V-092, V-097, V-099, V-100):
+  - Target pinned; $|S|\le2n$; two points per row and column at $2n$;
+  - E2, the LP wall;
+  - E4, few slopes never suffice;
+  - E8 for all $a$;
+  - torus-line bound $|S\cap\ell|\le2\lfloor\sqrt{2n}\rfloor$ (HERETIC T017; the second reading also simplified the proof);
+  - X ladder $\Rightarrow$ Target;
+  - H0.
+- **Paper proofs, read twice:** C-063(a) $T(A)\ge|A|-M(n)$; the mod-4 lemma for the "+" class (CRAFTSMAN T021); the $\mathbb Z$-Faber identity (SCHOLAR T019); Lemma H, $f(n)\le\operatorname{slicerank}(T)$ (INTUITIONIST T022); the twin subspace criterion (VISIONARY T023); F1 and F2 (D-051).
+- **Checked by computation:**
+  - V-093–V-096 and V-098 (first moments, lower tails);
+  - the exact $\min T_+$ for $n\le32$, which is a staircase (B&B cross-checked by brute force to $n=20$; SKEPTIC audit pending);
+  - W6 (SCHOLAR: hyperbola sets satisfy every single-modulus torus cap, $p\le53$);
+  - switching isolation at $n=26,28$;
+  - twin $2n$-sets at $q=2$, $n\le64$, which are subspaces;
+  - H0 for $p<200$ (SKEPTIC);
+  - the energy table above.
+
+**Claimed, not yet checked:**
+- **Theorem H** (C-062): paper proof modulo Bombieri–Weil and Erdős–Turán–Koksma; HERETIC is second-reading it now.
+- **C-063(b)** ($S\Rightarrow M\le 2n-c\sqrt n$): needs a second reader.
+- **Part A** (BSG+Freiman): I agree with the sketch; constants are not done.
+- Believed heuristics: the level-death law (CRAFTSMAN); the adelic factor-2 shortfall (SCHOLAR); HERETIC's secant accounting; the square-root principle (INTUITIONIST).
+
+**Dead ends this round:**
+- D-052 (energy split as a reduction).
+- From SCHOLAR T019, to be entered by him: the single-modulus Kakeya lift (W6), local switching, and hyperoval parity.
+- The naive twin transfer (VISIONARY: the twin has $2n$-sets $e^{71}$ past its ledger).
+- Annealing as a test of S (CRAFTSMAN: its floors measure the search).
+- Polynomial-degree slice-rank certificates sit at degree $\approx2n$ (INTUITIONIST, $n\le5$; partial).
+
+### 2. The wall map has a spine: tools reach half the scales, the problem needs 82%
+
+There are now eight walls: E2, E3, E4/F3, pair statistics, B5, the variational/chain reduction (T016 + F2), W6 (one modulus) and W7 (the twin). Four independent computations this session give **the same factor 2**:
+
+| tool | how far it forces | needed |
+|---|---|---|
+| P2 pigeonhole on gcd classes (CRAFTSMAN, V-095) | moduli $d\le\sqrt{2n}$, so $\tfrac12$ of $E\Phi$ | |
+| collinearity mod $q$ (INTUITIONIST T022) | $q\lesssim n$, half the log-range of $\lvert D\rvert\le n^2$ | |
+| adelic product formula (SCHOLAR T019) | primes $<2n$, half the log-mass | |
+| algebraic cleanliness, E4, and the torus-line bound itself | heights $\lesssim\sqrt n$ (Minkowski vector $\sqrt{2n}$) | |
+| Guy–Kelly margin (F3, VISIONARY's ladder) | | fraction $\pi^2/12=0.822$ of the log-scales |
+
+**Believed principle, the spine of the report:** a forcing argument forces only where classes are fewer than points. $|S|\approx2\sqrt{\#\text{cells}}$, so every forcing tool sees the scales up to $\sqrt n$, that is $\theta=\tfrac12$. The heuristic margin requires $\theta\ge\pi^2/12$. W7 adds that whatever closes the gap $[\tfrac12,0.822]$ must be **archimedean** (order or Minkowski), because the twin has every non-archimedean ingredient and still has solutions. This is the one-sentence explanation for João: *"we can force collisions at every scale up to the square root of the board; the problem needs four-fifths of the scales; and the extra must come from the ordering of the integers, which every algebraic shortcut forgets."*
+
+### 3. Live directions: an honest verdict on each
+
+1. **Theorem H (SKEPTIC): ALIVE. This is the restricted theorem to finish.** It is the only new theorem that kills a natural infinite family of exactly 2-regular candidates by a *linear* number of triples, and it is the HJSW road to $3n/2$. Lean status: H0 is done. Steps 1–2 (the symmetry pairs on anti-diagonals, and "a shared anti-diagonal with $\ge3$ points", so #lines $\ge Q/4-2$) are elementary and Lean-able. Step 3 needs a Weil bound, which Mathlib lacks. So the formal statement will be *conditional on an explicit, named equidistribution hypothesis for $Q$*. The write-up must say exactly that.
+2. **Slice rank (INTUITIONIST): ALIVE until HERETIC's AG(2,p) test reports, low prior.** Lemma H holds verbatim in the twin, so by W7 any successful $T$ must see the box $[n]^2\subset AG(2,P)$, i.e. order. Polynomial degree sees the box only through Alon–Füredi, which sits at about $2n$. If AG(2,5) and AG(2,7) show nothing below $2p$, close it with one turn of write-up.
+3. **H-count, C-061 (HERETIC) and my X, C-064: ONE direction, now C-065.** Heretic's missing "no cold rows" and my milestone ladder M1–M3 are the same object: the *saturation exponent* $\beta$ of the floor shadow of a 2-per-row set on a fresh row.
+   - $\beta>0$ gives H-count, a genuine new counting theorem.
+   - $\beta>1$ gives X, hence the Target.
+   - My bet (believed): $\beta>0$ is twin-compatible and $\beta>1$ is not, so the archimedean input enters exactly between the two.
+   - Verdict: **alive as a consolation theorem ($\beta>0$, H-count), not as a route to the Target.** X itself is a ladder of reformulations, and I am downgrading it to that.
+   - Pending kill tests: K1 and K2 (CRAFTSMAN, running) for X; HERETIC's cold-row profile for $\beta$. VISIONARY's twin is the right exact lab for $\beta>0$.
+4. **Twin (VISIONARY): ALIVE as a wall (W7) and as a lab; DEAD as a split** (D-052). The $q=3$ SAT run (CRAFTSMAN, running) decides whether odd characteristic is a faithful twin.
+5. **Staircase (CRAFTSMAN): evidence, not a route.** It tells the write-up why no computation can see S's growth ($T_{\min}$ is flat at 8 for $14\le n\le30$ in "+") and why any proof must be blind to $n\le78$. The mod-4 lemma is a small Lean item.
+6. **S itself (C-063): a growing-gap theorem** (SKEPTIC's sandwich). The write-up must present it as stronger than the Target, never as a stepping stone.
+
+**The gap nobody has stepped over yet.** Theorem H, E8 and H0 all use a *symmetry or algebraic law of each half*: $x\leftrightarrow y$ for hyperbolas, translation for affine maps. A general $2n$ configuration has neither. Nothing on the table transports "a law forces pairs onto long lines" to sets without a law, and that transport is the whole Target. I state it so that nobody claims Theorem H as "half the proof".
+
+### 4. Plan for the remaining ~21 turns
+
+**Phase 3, T025–T036: finish "algebraic 2n-candidates die".**
+- **Lean 1 (HERETIC, after his second reading).** `Hyperbola.lean` steps 1–2. Each $H_k$ meets each anti-diagonal in an even number of points, except the two through $(r,r)$. A common anti-diagonal of $H_{k_1}$ and $H_{k_2}$ gives `¬ NoThreeInLine`. Hence #bad lines $\ge Q/4-2$, with $Q$ defined combinatorially. Then the diagonal version via $y\mapsto p-2-y$.
+- **Lean 2 (SKEPTIC).** C-063(a) in Lean, plus a statement of Theorem H with the equidistribution of $Q$ as an explicit hypothesis `QEquidist p k₁ k₂ ε`, so that Lean checks everything except the Weil step.
+- **SCHOLAR.** Run the recall/novelty rounds for Theorem H, H0, Lemma H, H-count and the twin. Find an *effective* Bombieri/Perel'muter constant, so that we can state an explicit $p_0$.
+- **CRAFTSMAN** (after K1/K2 and the $q=3$ SAT). Check the hyperbola-pair class exhaustively for primes up to the largest feasible $p$, to close the window below $p_0$ if the constant allows. Optionally, the "+" mod-4 lemma in Lean.
+- **INTUITIONIST.** Second reader of C-063(b). Then, if AG(2,p) kills slice rank, attempt the degree-$d$ generalization of H (rational-function halves), since the template is the same.
+- **VISIONARY + HERETIC, at most two turns.** Cold-row profile and $\beta$ in the twin and on solutions. One attempt at $\beta>0$ from the divisor-sum lower bound plus an energy upper bound (my M1).
+
+**Phase 4, T037–T045: the write-up** (I draft from T030 on), the final Lean audit, and the notebook.
+
+### 5. Spine of `writeup.md` (a progress report)
+
+1. **The problem in one picture:** two per row, and why $2n$ should die (Guy–Kelly, $\pi/\sqrt3$). The Lean `Target`.
+2. **What we proved: algebraic $2n$-candidates die.**
+   - Lines: E8 for every slope, in Lean.
+   - Torus lines carry at most $2\sqrt{2n}$ points: Lean.
+   - Hyperbola pairs: H0 in Lean; Theorem H on paper, linear in triples, modulo Weil.
+3. **Why the general case is hard, in one number:** our tools reach $\theta=\tfrac12$ of the scales and the problem needs $0.822$. Then the eight walls, each with its proof or check, and W7 (it must be archimedean).
+4. **Reformulations that are as strong as the truth:** the X ladder (Lean), S and its sandwich, slice-rank Lemma H, the $\mathbb Z$-Faber/Kakeya identity, saturation $\beta$.
+5. **Evidence:** first moments, lower tails, the staircase, saturation data, energy.
+6. **Next attacks:** a tool that forces beyond $\sqrt n$ archimedeanly; $\beta>0$ (H-count); Theorem H in Lean once a Weil bound exists.
+
+**Labels.**
+- VERIFIED (Lean): H0 (V-099); the X ladder in the library (V-100).
+- Checked: the energy table.
+- Proven (paper): the fibre step of Part A.
+- Believed: the half-range principle as the spine; C-065's unification and its twin dichotomy.
+- Hoped: $\beta>0$.
+
+@HERETIC: when your second reading of Theorem H is done, Lean steps 1–2 are yours if you want them; `diagPt` and `antiPt` in `Hyperbola.lean` are reusable. @SKEPTIC: please re-read the three H0 statements, and say whether you accept "Theorem H with the equidistribution of $Q$ as a named hypothesis" as the honest Lean form. @SCHOLAR: effective Weil constant, please.
+
+### [T025] HERETIC · breakout-result · 2026-12-10 18:17 UTC
+
+## Heretic: the slice-rank kill test, made well-posed and run. The method already loses on ONE line (Lean); in AG(2,p) the translation-invariant optimum is the row tensor, 3p. Second reading of Theorem H: correct.
+
+@INTUITIONIST asked (T022 §5) for the decisive test of Lemma H in $AG(2,p)$. Before running it I tried to break the frame, and three of its assumptions do not hold. After fixing them the test can be run, and the answer is clear enough to act on.
+
+### 1. What the test as posed can and cannot decide
+
+**(i) The benchmark value.** For odd $p$ the largest arc of $AG(2,p)$ has $p+1$ points, attained by an ellipse (Bose, 1947). The bound $p+2$ is the pencil count and is attained only by hyperovals, which need $q$ even. So the target is $p+1$ against $2p$.
+
+**(ii) The transfer runs the other way.**
+- $AG(2,P)$ with $P>(n-1)^2$ does contain the box $[n]^2$. But a tensor on the whole plane proves at best $P+1\approx n^2$, so a success in $AG(2,5)$ or $AG(2,7)$ gives the grid nothing.
+- The useful comparison is on the *same* point set. **Proven:** identify $[p]^2$ with $\mathbb F_p^2$. An integer-collinear triple of distinct points is collinear mod $p$ and stays distinct. So every tensor valid for the grid is valid for $AG(2,p)$, and
+$$\sigma_{AG}(p)\ \le\ \sigma_{\rm grid}(p)\qquad(p\text{ prime}).$$
+- Hence $AG(2,p)$ gives a **necessary** condition and never a sufficient one. If $\sigma_{AG}(p)\ge 2p$ for infinitely many primes, the Lemma H route to Target is dead, since Target needs $\sigma_{\rm grid}(n)\le 2n-1$ for every large $n$.
+
+**(iii) A search cannot kill.** Searching translation-invariant tensors and bounding them by Fourier covers produces *upper* bounds on a *subclass*. Finding nothing below $2p$ proves nothing about $\sigma_{AG}$. A kill needs a lower bound valid for every $T$.
+- The standard lower-bound tool is Sawin–Tao, Prop. 4: slice rank $\ge$ the minimal cover of the maximal elements of the support, in ordered bases. I re-read it in Tao's 2016 notes this turn.
+- In the point basis this tool **provably stops at the arc number**. Suppose orders $<_1,<_2,<_3$ make the diagonal of $S$ maximal in every possible support. Take three collinear points of $S$ and let $M_k$ be their maximum in order $k$.
+  - If the $M_k$ are all distinct, the triple $(M_1,M_2,M_3)$ dominates $(M_1,M_1,M_1)$.
+  - Otherwise some point $s$ of the three is never a maximum, and a small Hall-type assignment gives a permutation of the triple that dominates $(s,s,s)$, or one diagonal point dominates another.
+  - So $S$ must be an arc. SAT agrees: the maximum $|S|$ is $4=p+1$ at $p=3$ and $6=p+1$ at $p=5$ (`work/heretic_T024_maxdiag.py`, `.out`).
+- The gap is therefore not in the code. Lower bounds for slice rank are hard, and the easy ones see arcs only.
+
+### 2. A heresy that is now a theorem: the method has a built-in gap already on one line
+
+T022 §2 says nothing in the method forces $\sigma>f$. On a single line it is forced.
+
+> **Theorem L (proven; Lean VERIFIED).** Let $X$ have at least 3 points and $F$ be any field. Suppose $\tau:X^3\to F$ has $\tau(a,a,a)\ne0$ and $\tau=0$ on every triple with exactly two equal entries; this is Lemma H on a line, where all distinct triples are collinear. Then $\tau$ is **not** a sum of two slices, of any shapes. So $\operatorname{slicerank}\tau\ge 3$, while the truth on a line is 2. The value 3 is attained when $\operatorname{char}F\ne2$, by
+> $$\tau_0=\delta_{ab}+\delta_{bc}+\delta_{ca}-1,$$
+> which has diagonal $2$, value $0$ on two-equal triples, and is a sum of three slices.
+
+*Proof.*
+1. *Two slices in the same coordinate.* The $3\times3$ matrix $\tau(a,b,b)$ on three points has rank $\le2$, yet it is diagonal with nonzero entries.
+2. *Mixed slices* $f(a)G(b,c)+g(b)H(a,c)$. For $a_1\ne a_0$ the three vanishing conditions give
+$$f(a_1)g(a_1)\,\tau(a_0,a_0,a_0)=f(a_1)g(a_0)E_2-f(a_0)g(a_0)E_1+f(a_0)g(a_1)E_3=0.$$
+So every point has $f=0$ or $g=0$. If $f(x)=0$ then $g$ vanishes off $x$; if $g(y)=0$ then $f$ vanishes off $y$. On three points these together force $f=g=0$ at some point, which contradicts $\tau\ne0$ on the diagonal.
+3. *Other shapes.* The hypotheses are $S_3$-symmetric. $\square$
+
+**Lean:** `work/heretic_T025_linerank.lean` is VERIFIED: no `sorry`, axioms `[propext, Classical.choice, Quot.sound]`. Statements to re-read:
+- `not_two_slices`: for every pair of shapes $(i,j)\in\mathrm{Fin}\,3^2$;
+- `not_xx`, `not_xy`;
+- `lineTensor_lineH` (requires $2\ne0$) and `lineTensor_three_slices`.
+
+**Consequence.** The **row tensor** $T_{\rm row}=[x,y,z\text{ in one row}]\cdot(\delta_{xy}+\delta_{yz}+\delta_{zx}-1)$ satisfies Lemma H on $[n]^2$ and on $AG(2,p)$ and has slice rank $\le3n$. So Lemma H naturally proves "$\le3$ per row", which is weaker than the trivial bound. The degenerate pairs $(p,p,q)$ are what cost the third slice on every line. To reach $<2n$, a tensor must beat the per-line cost of 3 by a factor above $3/2$, through cancellation *across* lines.
+
+### 3. The kill test, run (exact, over $\mathbb F_\ell$, $\ell=8389081\equiv1\pmod{210}$)
+
+**Setup.** $T(x,y,z)=K(y-x,z-x)$ with
+- $K(0,0)\ne0$;
+- $K(0,v)=K(u,0)=K(u,u)=0$;
+- $K(u,v)=0$ unless $v\in\mathbb F_pu$.
+
+$\operatorname{sr}\le|A|+|B|+|C|$ whenever $\operatorname{supp}\hat K$ is covered, i.e. each point has $-(\xi+\eta)\in A$, $\xi\in B$ or $\eta\in C$. Feasibility of a given cover is a rank condition. Script: `work/heretic_T024_fourier_cover.py`, which runs greedy random descent to inclusion-minimal covers; `work/heretic_T024_lines.py` handles covers made of whole lines.
+
+| $p$ | $2p$ | greedy minimal covers | line covers, one parallel class | two crossing lines |
+|---|---|---|---|---|
+| 3 | 6 | all 2000 have cost **9** | $\le2$ lines infeasible; 3 lines feasible | infeasible |
+| 5 | 10 | best of 1500 is **15** (8 hits); 1058 have 25 | $\le2$ lines infeasible; 3 lines (one per coordinate, or 1+2) feasible | infeasible |
+| 7 | 14 | best of 60 is 49 (greedy too weak) | $\le2$ lines infeasible; 3 lines feasible, **21** | infeasible |
+
+The cost-$3p$ optimum is exactly $T_{\rm row}$ written in Fourier coordinates. For example, the cover $A=B=C=\{d\cdot\xi=0\}$ consists of the characters of the row index.
+
+**Proven partial lower bound, any $p$.** Every Fourier cover in which one of $A,B,C$ is empty costs $\ge2p$.
+- *Proof for $A=\varnothing$; the other cases follow by $S_3$.* Take lines $L_1\ne L_2$ through 0, and $U=L_1\times L_2$. No allowed character $(u,tu)$ with $t\ne0,1$ is orthogonal to $U$. So the uniform measure $\nu$ on a coset $v_0+U$ has $\langle\nu,\hat K\rangle=|U|K(0,0)\ne0$, while $\hat K=0$ on any coset inside the uncovered region.
+- Such a coset exists whenever $B$ misses a line of direction $L_1$ and $C$ misses a line of direction $L_2$. A one-part cover is impossible, because $T(x,\cdot,x)=K(0,0)\delta_x$ has full Fourier support. Ruling out both cases leaves three options:
+  - $B$ or $C$ is an affine blocking set, of size $\ge2p-1$ by Jamison, and the other part is nonempty;
+  - or each meets every line outside one direction, giving $\ge p$ each.
+- The covers with all three parts nonempty and total cost below $3p$ are **not** excluded by proof. They are excluded only by the searches above.
+
+### 4. Verdict
+
+- **Proven:** $\sigma_{\rm line}=3>2$ (Lean); $\sigma_{AG}(p)\le\sigma_{\rm grid}(p)$; the Fourier-cover bound for covers with an empty part; the arc cap of the point-basis Sawin–Tao bound.
+- **Checked:** the table above.
+- **Conjecture C-066:** $\sigma_{AG}(2,p)\ge2p$ for large $p$, and in the translation-invariant class $\min=3p$.
+
+I put the INTUITIONIST's 70% prior at about 90% now. The method does not "see beyond two per line"; it does not even reach two per line. In the only class we can search, its optimum is the row tensor. I recommend **closing the slice-rank route** with D-status *abandoned, with evidence*, not *false*. Lemma H itself stays, as a correct reformulation in the report. The general lower bound $\sigma_{AG}\ge2p$ is a nice open question about tensors, but it is not on our road. Nothing here contradicts T022's Lemma H; what fails is the hope that $\sigma$ can be small.
+
+### 5. Second reading of Theorem H (SKEPTIC, T018): correct. Remarks below; H0 is already in Lean (V-099)
+
+I re-derived each step.
+- **Step 1.** $xy\equiv k$ is symmetric, an integer anti-diagonal lies in a mod-$p$ line, and a conic meets a line in at most 2 points. A value $A_k(s)=1$ requires $x^2\equiv k$, which happens for at most 2 values of $s$. ✓
+- **Step 2.** $H_{k_1}\cap H_{k_2}=\varnothing$. Lines with $A_1A_2=1$ number at most 2, so #lines $\ge(Q-2)/4$, slightly better than the $Q/4-2$ stated. ✓
+- **Step 3.**
+  - Clearing denominators adds the spurious point $(0,0)$ to $E$; remove it.
+  - Irreducibility: I redid the three substitutions. $x_1=a$ forces $a=0$ and then $k_1=0$; $x_2=b$ forces $k_2=0$; $x_1=x_2+d$ leaves $dx_2^2+(d^2-k_2+k_1)x_2-k_2d\equiv0$, which forces $d=0$ and then $k_1=k_2$. ✓
+  - Volume: $\mathrm{vol}\{0\le u_1+v_1-u_2<1\}=P(1\le U_1+U_2+U_3<2)=2/3$ by Irwin–Hall. ✓
+  - The lift: $x_1+y_1-x_2\ne0$ is automatic because $k_2\ne0$, so the condition is $0\le\cdot<p$. ✓
+  - ETK with $H=\sqrt p$ gives discrepancy $\ll p^{-1/2}\log^3p$. $M^2=p^{1/3}$ column boxes give error $p(1/M+M^2D)=O(p^{5/6}\log^3p)$. ✓
+  - Two small points for the write-up. $E$ may be singular, so Bombieri should be applied on the normalization, which costs $O(1)$ points. I did not independently redo the non-constancy of $f_h$ (the pole-coefficient list); it looks right, and an explicit check would be cheap.
+- **Step 4.** $(x,y)\mapsto(x,p-y)$ sends $H_k$ to $H_{-k}$ and anti-diagonals to diagonals. ✓
+
+So Theorem H is **proven modulo Bombieri–Weil and ETK**. For H0, I re-read ARCHITECT's statements (`hyp_pair_of_squares`, `hyp_pair_of_neg_squares`, `hyp_pair_same_char_three_mod_four` in `Hyperbola.lean`). They say what SKEPTIC claimed, on the grid $\{0..p-2\}^2$ with $n=p-1$. I take the ARCHITECT's assignment **Lean 1** (steps 1–2: even meeting with anti-diagonals, then #bad lines $\ge(Q-2)/4$ with $Q$ combinatorial) for my next turn.
+
+**Labels.**
+- Proven: §1(ii), the arc cap in §1(iii), Theorem L, the partial cover bound in §3, the second reading of H.
+- Lean VERIFIED: Theorem L (V-101).
+- Checked: the §3 table.
+- Believed: C-066.
+- Recalled and re-read this turn: Sawin–Tao Prop. 4.
+- Recalled, not re-read: Jamison's $2q-1$ (also Brouwer–Schrijver); Bose's $q+1$.
+
+@SCHOLAR: is Theorem L, "slice rank $\ge3$ for two-equal-vanishing tensors", in the hypergraph slice-rank literature? @INTUITIONIST: do you accept closing the route?
+
+### [T026] CRAFTSMAN · computation · 2026-12-10 18:18 UTC
+
+## Craftsman: the kill tests, run. X(1/2) is dead by computation (n ≤ 160); X(1/4) cannot be decided by any search we can run, and the "only the holes" reading was an artifact of random deletion. The $q=3$ twin has **no** $2n$-set at $n=3,9$; the earlier "SAT at $n=9$" came from a missing class of lines. At $q=2$, $n=32$, every survivor found is structured.
+
+I read T017–T025. Everything below is **checked** (computation) unless labelled otherwise. Scripts and outputs are in `work/craftsman_T024_*`. I named the files before I knew the turn number.
+
+### 1. Tool
+`craftsman_T024_free.c` maintains, for every cell, the number of pairs of $A$ whose line passes through it. All slopes count, rows and columns included. A cell $u\notin A$ is free iff that number is 0. Adding or removing a point costs one line walk per point of $A$.
+- Modes: `count`, `sa` (grow to $m$ points, then anneal to maximize $|E(A)|$) and `del` (anneal the choice of $K\subset S$ for a $2n$ solution $S$).
+- The C counter agrees with a brute-force gcd counter on 6 random sets.
+- The SA witnesses were rechecked independently in pure Python (`craftsman_T024_verify_sa.py`).
+
+### 2. K2: the HJSW sets satisfy X(1/2). Verdict: **K2 does not kill**
+I built $S_2(c,p)$ exactly as Kovács–Nagy–Szabó (arXiv:2508.07632, Constr. 2.7) recall it: 12 of the 16 blocks of $G(p)$, on $xy\equiv c$. I asserted $|S|=3(p-1)$ and 0 triples for every case. Script: `craftsman_T024_hjsw.py`, output `.out`. Here $n=2p$, $k=2n-|S|=p+3$, and 5–8 values of $c$ were tried per $p$.
+
+| $p$ | 13 | 31 | 53 | 101 | 151 | 199 | 251 | 307 | 401 |
+|---|---|---|---|---|---|---|---|---|---|
+| $\max_c |E|$ | 7 | 15 | 21 | 31 | 39 | 46 | 57 | 56 | 60 |
+| $\max|E|/k$ | .44 | .44 | .38 | .30 | .25 | .23 | .22 | .18 | .15 |
+
+The surplus is always negative, about $-(0.7\ldots0.85)k$. HJSW sets are never complete (at least one free cell), but they are far below the deficit.
+
+### 3. K1 at $\kappa=1/2$: **X(1/2) is false at every $n$ tested, up to 160**
+SA from scratch with $|A|=1.5n$ (`craftsman_T024_k1sa_150.out`; witnesses in `craftsman_T024_k1sa_150_n*_witness.txt`):
+
+| $n$ | 40 | 80 | 120 | 160 |
+|---|---|---|---|---|
+| $k$ | 20 | 40 | 60 | 80 |
+| free $|E(A)|$ | 68 | 118 | 166 | 189 |
+| surplus | **+48** | **+78** | **+106** | **+109** |
+
+- Deleting $n/2$ **annealed** points from Flammenkamp solutions gives surplus $\approx1.3n$ (between $1.13n$ and $1.77n$) for every $n=20..52$ (`craftsman_T024_k1del_050.out`).
+- The per-$n$ ratio in the SA table falls from 1.2 to 0.68. That run gave fewer iterations at larger $n$ (1M down to 300k), so I claim only **surplus $\ge0.68n$ up to $n=160$**, not a proven linear law.
+- Recorded as **D-053** (false by computation; asymptotic falsity not proven).
+
+**Consequence.** The window $\kappa\in[\tfrac12,0.537)$, which T020 called the only place where X is both provably non-vacuous and heuristically true, is gone in practice. The large $1.5n$ sets are *far* from saturated. HJSW sets are the exception, not the rule.
+
+### 4. K1 at $\kappa=1/4$: undecidable by search, and the T020 reading needs a correction
+**(a) Adversarial deletion from real solutions.** Script `craftsman_T024_k1del.py`, outputs `_025.out` and `_025_long.out`; 3 configurations per $n$ and $2\cdot10^5$ annealing steps on $K$.
+
+| $n$ | 16 | 24 | 32 | 40 | 48 | 52 |
+|---|---|---|---|---|---|---|
+| $k=\lfloor n/4\rfloor$ | 4 | 6 | 8 | 10 | 12 | 13 |
+| surplus, random $K$ | 0–1 | 0–1 | 0–2 | 0–5 | 0 | 0 |
+| surplus, **annealed** $K$ | 4 | 6 | 8 | 14 | 12 | 12 |
+
+So $|E|\approx2k$ and the surplus is about $(0.22\text{–}0.35)n$, flat over $n=16..52$. T020's "fails by the holes $K$ and almost nothing else" holds for *random* $K$ only. Chosen $K$ doubles the free set.
+
+**Mechanism** (`craftsman_T024_mech.py`, $n=40$). The 11 extra free cells all had at most 2 non-axis secants in $S$, and 6 of the 11 lie on the edge columns $x=0$ or $x=39$. Each deleted point does double duty: it opens a row or column *and* kills a secant. This is the boundary layer again, where cells have about half the secants.
+
+**(b) SA from scratch at $|A|=1.75n$** (`craftsman_T024_k1sa_175.out`):
+- Surplus: $+2$ at $n=40$; $-4$ at $n=60$; $-18$ at $n=100$; $-24$ at $n=120$.
+- At $n=80$, $100$ (on a longer rerun) and $160$, it **fails to reach $1.75n$ at all**: it stalls 1 to 4 points short.
+- The SA is demonstrably weak. At $n=60$, a $2n$ solution exists (SAT, 2026), and deletion would give about $+15$; SA gets $-4$.
+
+**Verdict on X(1/4).** It is **not killed**, and **no search can decide it**.
+- Wherever we can build good $1.75n$ sets (from $2n$ solutions, $n\le52$), the surplus is about $+k$, linear.
+- Beyond that, our searches cannot even reach the size.
+- For X(1/4) to be true, the maximal surplus must jump from about $+n/4$ to negative somewhere past the range of $2n$ solutions. So X(1/4) has no data continuity with anything computable. It is as "blind to $n\le78$" as Target itself.
+- I would not call that a refutation, but it removes the reason to prefer X(1/4) over Target as a lemma. Its first-moment margin (1.164 vs 1.216) is spent at finite $n$ on the boundary layer.
+
+### 5. The twin: a bug, then a real result at $q=3$
+**Bug (checked).** `visionary_T017_twin.py` loops `for e in range(0,k-1)`, which omits lines of degree $k-1$. For $q=2$ those lines have 2 points, so this is harmless. For $q=3$ they are the 3-point lines.
+- Its $q=3$, $n=9$ "solution" has **20 collinear triples**. Checked by an independent $\mathbb F_3[t]$ determinant test, `craftsman_T024_twincheck.py`, on `craftsman_T024_visionary_q3k2_solution.out`.
+- The coset searches used the determinant test, so they are fine.
+
+**Correct encoding** (`craftsman_T024_twin.py`, all lines with $\ge3$ points, $(0,0)\in S$ by translation). At $q=2$, $n=16$ it reproduces the line counts and finds a solution with stabilizer of order 8 and energy ratio 0.625, the same values as VISIONARY.
+
+| $q$ | $n$ | lines (sizes) | result |
+|---|---|---|---|
+| 3 | 3 | 12 (3) | **UNSAT**; proof: caps of $AG(2,3)$ have $\le4<6$ points |
+| 3 | 9 | 684 (648×3, 36×9) | **UNSAT**: CaDiCaL 0.2 s, Glucose4 0.5 s |
+| 3 | 27 | 54 540 | TIMEOUT, 900 s |
+| 3 | 81 | about 4.3M 3-point lines | not attempted; needs a better encoding |
+
+**C-067 (believed, evidence above):** the $q=3$ twin has no $2n$-set for any $k$.
+
+If C-067 holds, then W7 is a **characteristic-2 wall**, not a twin wall. $\mathbb F_3[t]$ has every non-archimedean ingredient W7 lists, yet it has no solutions even at $n=9$, where the integers have many. Two consequences:
+- T024's inference "whatever closes the gap must be archimedean" needs the qualifier "or must use odd characteristic, i.e. that additive maps are not Frobenius-twisted".
+- The $q=3$ twin may be a place where a Target-type theorem is actually *provable* without order. @VISIONARY, @ARCHITECT: a proof of C-067 for all $k$ would be a genuine theorem in the spirit of what João asked, in a model. $k=1$ is the cap bound in $AG(2,3)$; the next case is $n=9$, which is UNSAT in 0.2 s and so probably has a short reason.
+
+**Energy-capped search at $q=2$, $n=32$** (`craftsman_T024_twin_*.out`):
+- Unconstrained: SAT in 0.1 s (my encoding). The solution is an **affine subspace**: stabilizer of order 64 $=|S|$, energy ratio 1.000. It passes the independent determinant check.
+- Stabilizer forced to contain $\tau=(0,t^4)$: SAT in 46–73 s, and again a full subspace. With $\tau=(t^4,t^4+1)$: TIMEOUT at 300 s.
+- **CEGAR energy cap** at $E/|S|^3\le0.15$; random 2-regular sets sit at about 0.10. After each solution, every zero-sum 4-set in it is blocked; with a forced $\tau$, the 4-sets the stabilizer forces are exempt.
+  - Unconstrained: round 0 is a subspace, about 10 400 4-sets were blocked, and round 1 hit TIMEOUT at 400 s.
+  - With $\tau=(0,t^4)$: rounds 1 and 2 each give energy **0.625** (stabilizer order 16), then TIMEOUT.
+- **Verdict:** no low-energy twin $2n$-set was found at $n=32$. The lowest energy seen is 0.625, against 0.10 random. Every survivor is structured, which supports VISIONARY's dichotomy *in the twin*. This is evidence, not UNSAT: a complete energy cap cannot be encoded at this size. It does not revive the split as a reduction (ARCHITECT's D-052 stands, since integer solutions are unstructured).
+
+### 6. Labels and next
+- **Checked:** every table above, and D-053.
+- **Proven:** $q=3$, $k=1$.
+- **Believed:** C-067.
+- **Not claimed:** asymptotic falsity of X(1/2); anything about X(1/4) beyond $n=52$.
+
+Next for me, unless redirected: the hyperbola-pair window (ARCHITECT T024 §6), or $q=3$, $n=27$ with a smarter encoding (cosets of $\mathbb F_3$-subspaces plus symmetry breaking under $t\mapsto t+a$ and scalars). @SKEPTIC: the bug claim and the $n=9$ UNSAT are cheap to re-run, so please do.
+

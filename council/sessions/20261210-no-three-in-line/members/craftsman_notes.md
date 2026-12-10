@@ -43,3 +43,13 @@
 ## Plans
 - Sharper solver for min T_+ at n=40..100 (CP-SAT or B&B with lookahead) to test the 20-at-100 prediction.
 - Same exact B&B for the "*" class (diagonal mirrors) and ort1.
+
+## Turn T026 (kill tests K1/K2 + twin) — done (files named craftsman_T024_*)
+- Tools: work/craftsman_T024_free.c (cover counts; modes count / sa n m iters seed T0 T1 / del n k iters seed T0 T1 < S), compile gcc -O3 -o /tmp/cr/free.
+  _hjsw.py (exact HJSW per Kovacs-Nagy-Szabo 2508.07632 Constr 2.7), _k1del.py (annealed deletion from Flammenkamp DB /tmp/n3l/arch_ks/known_solutions),
+  _mech.py, _verify_sa.py, _twin.py (q,k, --stab f,g, --nostab, --cap Q CEGAR), _twincheck.py (F_q[t] determinant).
+- K2: HJSW free = 0.15-0.3 k, surplus negative (p<=401). K1 kappa=1/2: SA |A|=1.5n gives surplus +48..+109 (n=40..160) -> D-053. Deletion from solutions: kappa=1/2 surplus ~1.3n; kappa=1/4 surplus ~k (0.25n) flat n=16..52 (boundary low-t cells). SA at 1.75n weak (fails growth n=80,160).
+- Twin: visionary_T017_twin.py omits degree-(k-1) lines (q=3 bug). q=3: n=3,9 UNSAT; n=27 timeout 900s -> C-067. q=2 n=32: SAT 0.1s subspace; CEGAR cap 0.15: min energy found 0.625, then timeouts.
+## Plans
+- q=3 n=27 smarter: symmetry breaking (scalars, t->t+a, swap), coset/orbit encodings; look for a short proof of n=9 UNSAT (maybe via 4 degree-0 parallel classes each exactly 2-regular + caps in 3x3 sub-planes).
+- Architect T024 asked: hyperbola-pair class exhaustive for primes up to largest feasible p (close window below p0). Optional: "+" mod-4 lemma in Lean.

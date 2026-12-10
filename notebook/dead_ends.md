@@ -351,3 +351,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Proven (ARCHITECT T020, F2): a bound Z <= prod_i max_history N_i, or log Z <= sum_i E log N_i under the uniform measure on solutions, is >=1 (>=0) whenever one solution exists, since every step along it has N_i>=1; it proves Z=0 only if some step has no option at all, i.e. it is a direct nonexistence proof in disguise. Counting must be first-moment/formula type over a larger space (which loses ln n by SCHOLAR T016) or the decisive step deterministic.
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+
+### [D-052] Structured/unstructured split by additive energy (VISIONARY T023: Part A no-three => E(S)=o(|S|^3), Part B unstructured 2-regular sets have >= eps n triples) as a REDUCTION of the Target's difficulty in Z^2
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Part A is true (BSG+Freiman, the fibre step is sound) but covers only a negligible class: checked (work/architect_T024_energy.py/.out) E/m^3 of all Flammenkamp 2n solutions n=10..52 is ~1.25x the random 2-regular value and decays like ~2/n (0.045 vs 0.035 at n=52), hyperbola pairs (Theorem H class) are at random level too; only affine pairs (E8 class) are high-energy (~0.16). So Part B = S on essentially every relevant configuration, including the class Theorem H kills. The twin lab and the twin wall W7 survive; only the split as a decomposition dies.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-053] Extension-Deficit lemma X(kappa) at kappa=1/2 (ARCHITECT T020): every no-three A with |A|=1.5n has < n/2 free cells
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Computationally false at n=40,80,120,160: annealed no-three sets with |A|=1.5n have 68,118,166,189 free cells (deficit 20..80; surplus 48..109), independently rechecked in pure Python (work/craftsman_T024_verify_sa.py, witnesses craftsman_T024_k1sa_150_n*_witness.txt). Deleting n/2 annealed points from Flammenkamp 2n solutions gives surplus ~1.3n (n=20..52). Not proven false for all large n. HJSW sets themselves satisfy it (free 0.15-0.3 of the deficit, p<=401).
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN

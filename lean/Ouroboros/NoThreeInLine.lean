@@ -2,6 +2,8 @@ import Ouroboros.NoThreeInLine.Basic
 import Ouroboros.NoThreeInLine.Barriers
 import Ouroboros.NoThreeInLine.Affine
 import Ouroboros.NoThreeInLine.TorusLine
+import Ouroboros.NoThreeInLine.Extension
+import Ouroboros.NoThreeInLine.Hyperbola
 
 /-!
 # No-three-in-line (session 20261210-no-three-in-line): the barrier package
@@ -19,4 +21,12 @@ import Ouroboros.NoThreeInLine.TorusLine
   `α x + β y ≡ c (mod n)`, `gcd(α, β, n) = 1`, in at most `2 ⌊√(2n)⌋` points (`torus_line_bound`), and in
   at most `2 (|u₁| + |u₂|)` for every nonzero `u` of the line's lattice (`torus_line_card_le_vec`).
   Consequence: E8 for EVERY `a` (`affine_graph_has_collinear_triple`, `not_contains_affine_graph`).
+* `Ouroboros.NoThreeInLine.Extension`: the Extension-Deficit ladder (ARCHITECT T020, C-064): `ExtDeficit n k`
+  (every no-three `A` with `|A| = 2n - k` has fewer than `k` free cells) implies no `2n` set at `n`
+  (`ext_deficit_implies_lt`), is monotone in `k` (`ext_deficit_mono`), and `target_of_ext_deficit`.
+* `Ouroboros.NoThreeInLine.Hyperbola`: H0, the elementary core of Theorem H (SKEPTIC T018, C-062;
+  ARCHITECT T024): two modular hyperbolas `(x+1)(y+1) ≡ k₁, k₂ (mod p)` with `k₁, k₂` both squares
+  (`hyp_pair_of_squares`, diagonal), or `-k₁, -k₂` both squares (`hyp_pair_of_neg_squares`, anti-diagonal),
+  never form a no-three-in-line set; for `p ≡ 3 (mod 4)` this covers every pair of equal quadratic
+  character (`hyp_pair_same_char_three_mod_four`).
 -/

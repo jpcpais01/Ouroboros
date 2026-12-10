@@ -1,0 +1,12 @@
+q=2 k=5 n=32: 129 directions, 28128 lines with >=3 pts (sizes [(4, 24576), (8, 3072), (16, 384), (32, 96)]), built 0.2s
+vars 160384, clauses 339329
+round 0 result: SAT (45.9s)
+  |S|=64 energy ratio E/|S|^3=1.0000 stabilizer order 64
+  blocked 9920 zero-sum 4-sets
+round 1 result: SAT (172.6s)
+  |S|=64 energy ratio E/|S|^3=0.6250 stabilizer order 16
+  blocked 5824 zero-sum 4-sets
+round 2 result: SAT (52.8s)
+  |S|=64 energy ratio E/|S|^3=0.6250 stabilizer order 16
+  blocked 5824 zero-sum 4-sets
+[process ended: timeout wrapper; no further output = TIMEOUT]

@@ -1,0 +1,39 @@
+kappa=0.25: n, #configs tried, k, surplus with random K (iters=0), max surplus annealed K (per config)
+n= 12 cfg=3 k=  3 randomK=[0, 0, 0]  annealedK max=  4 all=[4, 2, 2]  surplus/n=0.333
+n= 13 cfg=3 k=  3 randomK=[0, 1, 0]  annealedK max=  3 all=[3, 2, 2]  surplus/n=0.231
+n= 14 cfg=3 k=  3 randomK=[1, 0, 0]  annealedK max=  2 all=[2, 2, 2]  surplus/n=0.143
+n= 15 cfg=3 k=  3 randomK=[0, 0, 0]  annealedK max=  2 all=[2, 2, 2]  surplus/n=0.133
+n= 16 cfg=3 k=  4 randomK=[0, 0, 1]  annealedK max=  4 all=[4, 3, 3]  surplus/n=0.250
+n= 17 cfg=3 k=  4 randomK=[0, 0, 0]  annealedK max=  3 all=[2, 3, 3]  surplus/n=0.176
+n= 18 cfg=3 k=  4 randomK=[0, 1, 0]  annealedK max=  4 all=[3, 4, 3]  surplus/n=0.222
+n= 19 cfg=3 k=  4 randomK=[1, 0, 0]  annealedK max=  3 all=[3, 3, 3]  surplus/n=0.158
+n= 20 cfg=3 k=  5 randomK=[1, 0, 0]  annealedK max=  5 all=[5, 4, 5]  surplus/n=0.250
+n= 21 cfg=3 k=  5 randomK=[1, 0, 0]  annealedK max=  6 all=[4, 4, 6]  surplus/n=0.286
+n= 22 cfg=3 k=  5 randomK=[0, 0, 0]  annealedK max=  5 all=[4, 4, 5]  surplus/n=0.227
+n= 23 cfg=3 k=  5 randomK=[0, 0, 0]  annealedK max=  6 all=[4, 5, 6]  surplus/n=0.261
+n= 24 cfg=3 k=  6 randomK=[1, 1, 0]  annealedK max=  6 all=[6, 6, 6]  surplus/n=0.250
+n= 25 cfg=3 k=  6 randomK=[0, 1, 1]  annealedK max=  8 all=[8, 7, 6]  surplus/n=0.320
+n= 26 cfg=3 k=  6 randomK=[1, 0, 0]  annealedK max=  6 all=[6, 6, 5]  surplus/n=0.231
+n= 27 cfg=3 k=  6 randomK=[2, 2, 0]  annealedK max=  8 all=[6, 8, 4]  surplus/n=0.296
+n= 28 cfg=3 k=  7 randomK=[0, 0, 0]  annealedK max=  7 all=[7, 6, 6]  surplus/n=0.250
+n= 29 cfg=3 k=  7 randomK=[0, 0, 0]  annealedK max= 11 all=[6, 11, 8]  surplus/n=0.379
+n= 30 cfg=3 k=  7 randomK=[0, 0, 0]  annealedK max=  7 all=[7, 6, 6]  surplus/n=0.233
+n= 31 cfg=3 k=  7 randomK=[0, 1, 0]  annealedK max=  8 all=[6, 8, 6]  surplus/n=0.258
+n= 32 cfg=3 k=  8 randomK=[0, 0, 2]  annealedK max=  8 all=[8, 6, 8]  surplus/n=0.250
+n= 33 cfg=3 k=  8 randomK=[0, 1, 0]  annealedK max= 11 all=[8, 10, 11]  surplus/n=0.333
+n= 34 cfg=3 k=  8 randomK=[1, 0, 0]  annealedK max=  9 all=[7, 9, 6]  surplus/n=0.265
+n= 35 cfg=3 k=  8 randomK=[0, 1, 0]  annealedK max= 12 all=[7, 10, 12]  surplus/n=0.343
+n= 36 cfg=3 k=  9 randomK=[0, 0, 0]  annealedK max=  9 all=[9, 8, 9]  surplus/n=0.250
+n= 37 cfg=3 k=  9 randomK=[0, 0, 1]  annealedK max= 10 all=[9, 10, 9]  surplus/n=0.270
+n= 38 cfg=3 k=  9 randomK=[0, 0, 0]  annealedK max= 11 all=[8, 11, 10]  surplus/n=0.289
+n= 39 cfg=3 k=  9 randomK=[0, 0, 0]  annealedK max= 10 all=[10, 10, 9]  surplus/n=0.256
+n= 40 cfg=3 k= 10 randomK=[0, 0, 5]  annealedK max= 14 all=[8, 10, 14]  surplus/n=0.350
+n= 41 cfg=1 k= 10 randomK=[0]  annealedK max=  7 all=[7]  surplus/n=0.171
+n= 42 cfg=3 k= 10 randomK=[0, 1, 0]  annealedK max= 10 all=[10, 9, 9]  surplus/n=0.238
+n= 43 cfg=1 k= 10 randomK=[1]  annealedK max= 11 all=[11]  surplus/n=0.256
+n= 44 cfg=3 k= 11 randomK=[1, 0, 0]  annealedK max= 10 all=[8, 10, 10]  surplus/n=0.227
+n= 45 cfg=1 k= 11 randomK=[0]  annealedK max=  9 all=[9]  surplus/n=0.200
+n= 46 cfg=1 k= 11 randomK=[0]  annealedK max= 10 all=[10]  surplus/n=0.217
+n= 48 cfg=1 k= 12 randomK=[0]  annealedK max= 12 all=[12]  surplus/n=0.250
+n= 50 cfg=2 k= 12 randomK=[0, 0]  annealedK max= 13 all=[11, 13]  surplus/n=0.260
+n= 52 cfg=1 k= 13 randomK=[0]  annealedK max= 12 all=[12]  surplus/n=0.231

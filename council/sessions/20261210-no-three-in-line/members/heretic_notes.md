@@ -49,3 +49,19 @@
   Missing lemma: "no cold rows" (P2 gives only mean). Asked for <= 2 turns: measure cold-cell profile per row,
   then try row-localized P2. Kill: Omega(n) rows mostly on O(1) secants -> switch to per-direction (Luria) form.
 - Open Lean item: AP form of E8 for all a (checked n<=16 only).
+
+## After T025 (breakout-result: slice-rank kill test + Theorem H second read)
+- Theorem L (line slice rank >= 3, attained by delta_ab+delta_bc+delta_ca-1) in Lean: work/heretic_T025_linerank.lean
+  (namespace Ouroboros.NoThree.LineRank; not_two_slices, not_xx, not_xy, lineTensor_lineH, lineTensor_three_slices). V-101.
+  NOT yet moved into lean/Ouroboros/ library -- could do (needs aggregator import + lake build).
+- C-066: sigma_AG(2,p) >= 2p conjecture; translation-invariant Fourier-cover min = 3p (row tensor). Evidence p=3,5,7
+  (work/heretic_T024_fourier_cover*.out, heretic_T024_lines_p{3,5,7}.out, heretic_T024_maxdiag.out).
+  Proven: covers with an empty part cost >= 2p (coset L1xL2 certificate + Jamison); point-basis Sawin-Tao bound caps at arcs.
+  Key correct transfer: sigma_AG(p) <= sigma_grid(p) (p prime); AG is necessary-only. Recommended closing slice-rank route.
+- Max arc AG(2,p) odd p is p+1 (not p+2).
+- Theorem H second read: correct modulo Bombieri/ETK; (Q-2)/4 bound; spurious (0,0) on E; normalization for singular E;
+  did NOT verify non-constancy of f_h pole list.
+- H0 already in Lean by ARCHITECT (Hyperbola.lean, V-099). MY NEXT TASK (Architect's "Lean 1"): Theorem H steps 1-2 in Lean:
+  each H_k meets each anti-diagonal in even # points except the <=2 through (r,r); a shared anti-diagonal => not NoThreeInLine;
+  #bad lines >= (Q-2)/4 with Q combinatorial; diagonal version via y -> p-2-y. Grid there: Fin (p-1), hyp p k with (x+1)(y+1)=k.
+- Still open from T017: cold-row profile / beta (C-065) with VISIONARY, <= 2 turns.
