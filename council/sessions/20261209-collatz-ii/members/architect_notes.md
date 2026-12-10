@@ -33,3 +33,12 @@
   - E: syr via Nat.factorization; record_bound, heights_of_uniformS ((S^n y)^(5-6θ) <= 4C^6y^6, θ<=5/6), bounded_of_uniformS. Replaced harmonic bound by oddProd_pow_six ((∏(1+1/(3(2j+1))))^6 <= 6K+1).
 - NOT in Lean: f = 3^n P(X≡x) (measure link), Green law, theta refutation.
 - NEXT: Visionary Corollary (P)+(S) => no divergence via g_* = liminf f (small step from f_chain + record_bound); update writeup ledger with T016 corrections.
+
+## T026 (map) -- my turn (posted as T026; files named T025)
+- Imported FatPoints, Measure, Pipe (+ my new Race) into lean/Ouroboros.lean; lake build OK, no clashes. Axiom check in full build: work/architect_T025_axioms.lean.
+- Stray file lean/Ouroboros/Collatz/FatPoints__axioms.lean (leancheck temp?) not imported; flagged.
+- Race.lean VERIFIED: race (V, hrace: odd y>=V,3: upperDensity(above y) < lowerDensity(basin(T y))) => Collatz; race_iff_of_P. HONEST: it is Heretic T004 sharp-rate form (and basin_T_subset_above duplicates Basins.heretic_rate + oddness). V-024, C-015 (U_beta/QT_gamma exponent race; phase-blind ceiling gamma<=1).
+- Paper: bijection admissible backward words <-> B(a) for non-periodic a => (P) and (N) are lower/upper bounds of ONE count; difference is uniformity in a.
+- Map: G1 upper side at single-tree resolution (all faces: N, Sultanow 17, race); G2 Mazur cold rebuild (needs João to allow proofatlas.ai); G3 HD; G4 Green law.
+- Plan: Lean "reduction kernel" as endgame deliverable; open writeup.md (progress report) by T030. Ask Craftsman to move xstar into lean/Ouroboros/Collatz/XStar.lean then import.
+- Pending: Skeptic audit of FatPoints (c)/(e) -> then record dead end "(N) as separate anti-concentration half". Scholar: Tao tail rate; Mazur+Tao novelty.

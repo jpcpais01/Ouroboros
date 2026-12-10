@@ -30,3 +30,13 @@
   min_units g_k: .0529 (12) ... .0418 (17), still falling. Tools: craftsman_T017_kl.c (args k mode [q lo hi steps]), craftsman_T017_gk.c (g_k to k=17 in 8s).
 - IDEAS next: (a) prove gamma_k<1 rigorously (Haar argument: int A phi <= int phi; need: no level-(k-1) fixed point of L_1); (b) 'min|x|/b -> 0' as a conjecture for notebook;
   (c) multi-digit-carry KL (state = class mod 3^{k+j} for predecessor) = f_n: circular with (P).
+
+## T028 (lean, computation): RP split along Z_3 vs R
+- PROVEN+LEAN (V-026): 3-adic RP: max mu_k <= (2/3)^k (argmax on Z/3^k; class 0,1 trivial; class 2 two-step). work/craftsman_T028_atomless.lean.
+  Paper refinement: mu_k(a)=1/2 sum_j 4^-j mu_{k-1}(psi^j a'), psi(b)=4b+1 cycles classes 2->0->1 => 11/21 (g: 11/7), tight at k=2.
+- PROVEN+LEAN (V-027): counter-model delta (chain-tail indicators) monotone superadditive [0,1], positive on all basins, 1/2-fat ray 2^i.
+  work/craftsman_T028_countermodel.lean. Dead end D-009. Missing axiom: dilation covariance d(2S)=d(S)/2.
+- OPEN QUESTION posed: does RP follow from order axioms + (P) + affine covariance? (Heretic asked to attack/kill.)
+- Break location: x2 isometry of Z_3 vs expansion of R; integer unrolled identity d(a)=sum_{j<J}[..]d(c_j)+d(B(2^J a)) (boundary = doubling-ray mass).
+- CHECKED: Green law L1 discrepancy 0.24 at depth 17, block-independent, decays ~0.94/level; integer block maxima exceed 3-adic model max by 1.2-3.3x and exceed proven bound up to 2x (funnels; Scholar exponent 1/2). work/craftsman_T028_transfer.py/.out (uses /tmp/hw/V8e8.bin, /tmp/cw/g_k*.bin).
+- TODO: (a) try covariant counter-model or proof (b) move X* lemma to lean/Ouroboros/Collatz/XStar.lean (Architect asked) (c) maybe Lean the 11/21 refinement.

@@ -99,3 +99,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: CRAFTSMAN
+
+### [C-015] Exponent race (ARCHITECT T026): (U_beta) d_lower(B(a)) >= a^{-beta-o(1)} for all a = 2 mod 3, and (QT_gamma) upper density of {N: orbit never below y} <= y^{-gamma+o(1)}. By Race.lean, (U_beta) and (QT_gamma) with gamma>beta imply Collatz. Believed: beta=1 is true (arithmetic form of Tao's strong beta / c_n=3^{-n+o(n)} question); gamma<=1 is the ceiling for any phase-blind (statistics-only) argument, since a planted tree of density ~1/y is consistent with all orbit statistics; Tao gives only gamma=0 (believed rate (log y)^{-c}).
+- Date: 2026-12-10
+- Evidence: Logical part proven (Lean Race.lean). Green law (checked) gives d(B(a)) ~ kappa g(a)/a, i.e. beta=1 for a with g(a) not tiny; ceiling argument heuristic.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: ARCHITECT
+
+### [C-016] Holder law for predecessor densities (SCHOLAR T027): max_{y in [Y,2Y)} d(B(y)) = Y^{-1/2+o(1)} = Y^{-1/h*+o(1)}; maximizers are high points of path-record orbits (funnels), not 3^k-1 ladders. Arithmetic twin of C-012. Proven companion: B(n) subset B(y) for y in O(n); so Wirsching's uniform c/n lower bound + any Holder bound d(B(y))<=C y^-alpha gives max O(n) <= (Cn/c)^{1/alpha} (rate in (N)/RP contains the height problem).
+- Date: 2026-12-10
+- Evidence: work/scholar_T025_funnels.py/.out (X=8e8, y<=4e6): dyadic block maxima of d*y^{1/2} flat 3.4-5.7 for j=13..21 while d*y^{log_3 2} grows 12->34; every argmax lies on the orbit of a path-record starter (27,447,703,1819,4255; OEIS A006884).
+- Status: open
+- Session: 20261209-collatz-ii
+- By: SCHOLAR

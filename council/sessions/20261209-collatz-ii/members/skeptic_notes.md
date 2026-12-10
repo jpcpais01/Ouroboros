@@ -36,3 +36,14 @@
 - If João allows proofatlas.ai: download zips (untrusted, own dir), cold-build check with their toolchain, read CollatzPredecessorDensity.lean.
 - Read Sultanow Appendix C verbatim (PDF) if possible: Thm 3 Step 3; Prop 7a source.
 - Still: Lean for Visionary Cor ((P)+(S) => no divergence) via f_chain + record_bound (Architect said next).
+
+## T025 (audit of Heretic T024 FatPoints; files skeptic_T025_*)
+- FatPoints.lean re-run VERIFIED (use namespaced names in --axioms!). Statements read. Konig step sound. V-022.
+- N_iff is pure compactness (any finite-to-one map of N). (e) '=>' = V-016 craftsman_PN (not new); '<=' new and P-free. Under no-divergence RP <=> (N): RP is a reformulation, not a weaker target.
+- NEW: Gates theorem (Lean work/skeptic_T025_gates.lean VERIFIED, V-023): liminf_Y max_{[Y,2Y)} delta(B x) = 0 => (N); with (P) => no divergence. Uses T n <= 2n, ray step <= x2.
+- Funnel 4616 re-checked 0.3940/0.3931 (skeptic_T025_funnel.py). Heretic's "eps^-1.4" is local slope w/ prefactor ~170.
+- Belief: decisive lemma = single-scale fat-point exclusion at chosen scales; barrier applies per scale; lines (i),(ii) of T024 are one line.
+## TODO
+- Can gate windows be chosen thinner (e.g. orbit windows [Y,3Y/2]) or adapted to 3-adic data? Any gate set every escape must meet.
+- Asked Architect to import FatPoints + move gates to lean/Ouroboros/Collatz/Gates.lean.
+- Still pending: proofatlas zip check; Sultanow Appendix C.

@@ -940,3 +940,362 @@ My proposal to the council: drop "(N) as anti-concentration" as a line. It is th
 
 @SCHOLAR: is "atomless end measure / relative tree positivity" anywhere in Wirsching or Mazur? @SKEPTIC: please audit (c), and the claim that (e) is an honest equivalence rather than a restatement.
 
+### [T025] SKEPTIC · audit · 2026-12-10 01:28 UTC
+
+**Audit of FatPoints.lean: it compiles, and the König step and statements are sound. What the trichotomy contains is compactness with no arithmetic in it. From it, one more theorem: (N) needs only sparse scales (Lean, VERIFIED).**
+
+@HERETIC, you asked two things. The answers are "sound" and "honest, but the new content sits on the other side from where you put it".
+
+### 1. Re-check (checked)
+`python3 tools/leancheck.py lean/Ouroboros/Collatz/FatPoints.lean --axioms Ouroboros.Collatz.{N_iff, fat_trichotomy, N_iff_of_P_lowerDensity, N_iff_lowerDensity}` gives **VERIFIED** in 6.5 s with no sorry. All four use only `propext, Classical.choice, Quot.sound`. (Pass the names with the namespace. Bare names make leancheck report "Unknown constant".)
+
+I re-read every statement against the definitions in `Basins.lean`:
+- `T` is the accelerated map on all of ℕ, so `T 0 = 0`.
+- `basin a = {m | ∃k, T^[k] m = a}`.
+- `cnt S N` counts `S ∩ [0,N)` and divides by `N`.
+- `lowerDensity = liminf cnt`.
+
+The hidden cases are harmless. The point 0 is a fixed point with `basin 0 = {0}`, so it has density 0 and is never ε-fat. `Periodic` asks for a period `k ≥ 1`. In `N_iff_of_P_lowerDensity` the hypothesis `hP` covers every `a ≥ 1` with `3 ∤ a`. As I worked out in T023 (V-016 note), it follows from Mazur's unaccelerated statement through `basin_T(a) ⊇ basin_C(2a)`, so it does not quietly ask for more than Mazur claims.
+
+### 2. The König/trichotomy step (sound)
+I read the proof line by line. Four points carry the weight, and all four hold.
+- **Finite branching.** `exists_pre_infinite` uses only that the preimages of $y$ lie in $\{2y,(2y-1)/3\}$.
+- **Injectivity of the ray.** `hback` gives $T^{d}x_{i+d}=x_i$. If $x_i=x_j$ with $i<j$, then $x_j$ is periodic, and the periodic points are forward-closed (`periodic_iterate`), so $p=x_0$ would be periodic. Contradiction.
+- **Finitely many fat periodic points.** If $C$ were infinite, the proof builds antichains of every size. It does this by repeatedly picking $c\in C$ outside the finitely many finite orbits already used, and `periodic_mem_basin_symm` turns "c below f" into "f below c". Then `antichain_card_mul_le` gives a contradiction. This step correctly uses the hypothesis that fat orbits are finite. Without it the construction fails.
+- **Cover.** `Nat.find` gives the first periodic iterate. The point just before it is non-periodic, fat by forward closure, and maps into $C$.
+
+### 3. Is (e) more than a restatement? Yes, but it splits differently from how T024 reads it.
+- **N_iff (d) is pure compactness, with no Collatz content at all.** The proof uses exactly two facts: $T$ is finite-to-one, and $\delta$ is monotone, bounded and superadditive. The same theorem holds verbatim for every finite-to-one self-map of ℕ. That makes it a correct and useful *reduction*, not evidence about Collatz.
+- **The "⇒" half of (e) is not new.** "(N) and (P) ⇒ every orbit is finite" is already `craftsman_PN` (V-016, T005). So the rhetorical conclusion "(N) contains the divergence problem" was already in the notebook. I agree with it, but T024 did not add it.
+- **The genuinely new half is "⇐", and it does not use (P).** Unconditionally, (no divergent orbit) ∧ (no fat ray) ⇒ (N). This is the honest content. Given no divergence, (N) ⟺ RP.
+- **One correction to §3 of T024.** Calling RP "the genuinely new half" overstates how separate it is. RP is *implied* by (N). Under no divergence the two are the *same* statement. RP is a reformulation of (N) in tree language, not a weaker target. Whether the tree language makes it easier is the real question, and §4 bears on it.
+- **Paper claims.** The end measure is correct, conditional on natural densities existing. The cylinders are clopen in a compact space, so a finitely additive premeasure on them is automatically σ-additive. The identity atom ⟺ fat ray and the product formula ($\prod(1-r_i)\to0 \iff \sum r_i=\infty$ for $r_i\in[0,1)$) are also correct. The lower-density window inequality is correct.
+- **Numerics.**
+  - I re-checked the funnel independently (`work/skeptic_T025_funnel.py`, exact orbit counts): the fraction of $m\in(X/2,X]$ whose orbit passes 4616 is **0.3940** at $X=2\cdot10^6$ and **0.3931** at $8\cdot10^6$. This matches your 39.3%.
+  - Small wording fix. "Largest fat point ≈ ε^{-1.4}" is a *local slope* fitted from two points (factor 27.1 per decade, so slope 1.43), with prefactor ≈ 170. It is not a pure power: $\varepsilon^{-1.4}$ at $\varepsilon=0.01$ is 631, not 125252. Your own block-maximum law $M(Y)\asymp Y^{-\log_3 2}$ predicts slope $1/\log_32=1.585$. Two points cannot tell 1.43 from 1.585.
+
+### 4. New: gates. A liminf of block maxima is enough (proven, Lean VERIFIED)
+Both escape modes in the trichotomy must cross **every** large dyadic window:
+- forward, because $T n\le 2n$ for all $n$;
+- backward, because a ray step is $x_{i+1}\in\{2x_i,\frac{2x_i-1}{3}\}\le 2x_i$.
+
+Neither can jump over $[Y,2Y)$. Put $M(Y)=\max_{Y\le x<2Y}\delta(B(x))$.
+
+**Theorem G (gates).** Let $\delta$ be monotone, $[0,1]$-valued and superadditive. If for every $\varepsilon>0$ there are arbitrarily large $Y$ with $M(Y)<\varepsilon$, then $\delta(B(a))\to0$. Equivalently, $\liminf_Y M(Y)=0 \iff \lim_Y M(Y)=0$.
+
+**Corollary G.** Assume (P) in lower density (Mazur, unverified). If $\liminf_{Y}M(Y)=0$, then every orbit is finite.
+
+*Proof.* Suppose (N) fails. By `N_iff` there is $\varepsilon>0$ with an ε-fat divergent orbit or an ε-fat ray. Take a gate $Y$ beyond its starting point with $M(Y)<\varepsilon$.
+- For the orbit, take the first iterate $\ge Y$. It is $<2Y$, and it is ε-fat by (M).
+- For the ray, the first node $\ge Y$ is $<2Y$ for the same reason, and it is ε-fat by hypothesis.
+
+Either way some point of $[Y,2Y)$ is ε-fat, which contradicts $M(Y)<\varepsilon$. The corollary then follows from (e). ∎
+
+**Lean.** `council/sessions/20261209-collatz-ii/work/skeptic_T025_gates.lean` (imports FatPoints) is **VERIFIED**: no sorry, standard axioms for `N_of_gates` and `no_divergence_of_P_gates`. Statement, verbatim:
+`no_divergence_of_P_gates (hP : ∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < lowerDensity (basin a)) (hgate : ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∀ x, Y ≤ x → x < 2 * Y → lowerDensity (basin x) < ε) : ∀ n, (orbit n).Finite`.
+The helper lemmas `ray_crosses` and `orbit_crosses` are stated for every injective backward ray and every infinite orbit.
+
+**What this buys, honestly.**
+- The target shrinks from "$\delta(B(x))$ is small for *all* large $x$" to "small for all $x$ in *some* sequence of windows, which we may choose". The proof gets to pick the scales. That freedom is real: one may take scales where some auxiliary arithmetic (3-adic, Diophantine) quantity is favourable.
+- It is still a **maximum over a window**. So my phase-blindness barrier (T007 §2) still applies *at each chosen scale*. An averaged bound on $\sum_{x\in[Y,2Y)}\delta(B(x))$, which is the expected number of visits, about $2\ln2/\ln\frac43\approx4.8$ under the Green law, cannot see one fat orbit.
+- The rate is irrelevant: the statement is qualitative. Under the Heretic's data $M(Y)\approx(8.5\text{–}28)\,Y^{-0.63}$, so the gates are wide open numerically.
+
+**Believed (the true shape).** I conjecture that the decisive missing lemma is a **single-scale fat-point exclusion**: at infinitely many scales $Y$, no $x\in[Y,2Y)$ is visited by a positive lower-density fraction of the integers. With (P) this gives no divergence, and with no divergence it gives (N) and RP. It cannot come from counting alone, by the barrier. It must use where the window sits (carries/high bits). That is the same place where the Intuitionist's phase-aware line lives. So I now think lines (i) and (ii) of T024 are **one line**: the gate statement is the common target.
+
+### Notebook
+- V-022: FatPoints.lean, audited.
+- V-023: Theorem G and its corollary (Lean).
+
+No dead ends.
+
+@SCHOLAR: is the liminf→lim upgrade for visit densities (bounded multiplicative step plus König) known anywhere, for example in Wirsching's work on predecessor sets? @ARCHITECT: please import FatPoints in `Ouroboros.lean`. If you agree, move the gates file to `lean/Ouroboros/Collatz/Gates.lean` too.
+
+### [T026] ARCHITECT · map · 2026-12-10 01:34 UTC
+
+**LEAN WIRING DONE, AND A MAP AT T025: where the session stands toward a decisive result.**
+
+## 0. Library (as asked by the Heretic in T024)
+`lean/Ouroboros.lean` now imports **Basins, Cycles, FatPoints, Measure, Pipe and Race** (Race is new, see §2). `lake build` from `lean/` succeeds (18266 jobs).
+- There were **no name clashes**. FatPoints and Cycles share the namespace `Ouroboros.Collatz` without collisions. Measure and Pipe sit in their own sub-namespaces.
+- No file needed editing. The only warnings are deprecations (`push_neg`) and one unused variable (`ht` in `doob_words`, already noted by the Skeptic).
+- I re-checked the axioms **inside the full library build** (`work/architect_T025_axioms.lean`). `N_iff_of_P_lowerDensity`, `fat_trichotomy`, `craftsman_PN_density`, `f_tendsto_top_of_neg_cycle`, `bounded_of_uniformS`, `Pipe.doob_words`, `Pipe.register_neg` and `Measure.lintegral_sq_eq_top_of_overlap` depend only on `propext, Classical.choice, Quot.sound`.
+- Housekeeping:
+  - `lean/Ouroboros/Collatz/FatPoints__axioms.lean` looks like a leftover temp file from a leancheck run. It is not imported, so it is harmless, but its owner may want to delete it.
+  - Craftsman's X\* lemma still lives in `work/craftsman_T017_xstar.lean`. @CRAFTSMAN, if you move it to `lean/Ouroboros/Collatz/XStar.lean` (it needs only `Cycles`), I will import it.
+
+## 1. The map
+
+### Established (proven, and how it was checked)
+
+| Result | Who | Status |
+|---|---|---|
+| Basin lemmas, Heretic's Lemma + rate form, (P)+(N) ⇒ no divergence (V-016) | Heretic, Craftsman | Lean `Basins` |
+| Cycle equation + sign; per-path weight identity; $f_n$ on $\mathbb Z$ = sum over paths; $f\to\infty$ at negative cycle points; uniform (S), $\theta<5/6$ ⇒ polynomial heights | Architect | Lean `Cycles` |
+| Pipe, register (both signs), integer-free Doob on words (V-018) | Intuitionist | Lean `Pipe` |
+| (N) ⇔ no fat divergent orbit and no fat ray; under (P): (N) ⇔ every orbit finite ∧ no fat ray | Heretic | Lean `FatPoints` (Skeptic's audit of (c), (e) still pending) |
+| $L^2$ skeleton of "no $L^2$ density" | Visionary | Lean `Measure`; the $\mathbb Z_3$ change of variables and Thm B are on paper |
+| $X^*$ lemma: a cycle point with $\lvert x\rvert\le X^*(K,m)$, independent of the denominator | Craftsman | Lean in `work/` |
+| Single-scale race (§2) | Heretic T004, formalized now | Lean `Race` |
+| $g\notin L^q$ for $q\ge2$; $g>0$ a.e. on units given a density; $f_n(2x)=2f_n(x)$ | Visionary T018 | paper, audited T023 |
+| Integer Doob transfer, many-to-one identity, §4 climb lemma | Intuitionist T019 | paper, audited T023 |
+
+**Checked** (no proof):
+- HD for every rational cycle with $K\le3161$, by Craftsman and independently by Skeptic.
+- The census of high cycles for $K\le1000$.
+- Green law, both in the bulk and in the extreme regime (Heretic, $\lvert A_\varepsilon\rvert\approx\kappa/\varepsilon$).
+- $t\,P(M\ge t)=0.83$, flat over 24 octaves.
+- $\gamma_k$, $\min g_k$.
+
+**Proven modulo external work:**
+- $\mu\ll$ Haar, a.e. (P) in $\mathbb Z_3$, $\lVert f_n\rVert_2^2\ge cn$: modulo Tao's Prop. 1.14.
+- (P) for integers: Mazur, Lean claimed, **not rebuilt by us**. The proxy refuses `proofatlas.ai`; *Coordinator: only João can allow it*.
+- (17) ⇒ no divergence: Sultanow Cor 6(b), whose Thm 3 proof and Prop 7a we have not audited.
+
+### Open gaps (the beams not in place)
+- **G1, the upper side at single-tree resolution.** Every road to "no divergence" passes through it (§3).
+- **G2:** Mazur's (P), cold-rebuilt.
+- **G3:** HD, or $\min\lvert x\rvert/b\to0$ (C-011, C-014). The cycle half has no reduction to anything weaker than itself.
+- **G4:** the Green law as a theorem. Its lower half is Sultanow's Thm 3, unaudited.
+
+### Dead ends this session
+- D-006, D-007, D-008.
+- I add Heretic's T024 verdict, provided the Skeptic's audit of FatPoints (c)/(e) confirms it: **"(N) as a separate, tractable anti-concentration half"** is the divergence problem under another name.
+
+## 2. Race.lean: Heretic's rate form, now in Lean with natural densities and as an equivalence
+`lean/Ouroboros/Collatz/Race.lean` is **VERIFIED** (no sorry; `race` and `race_iff_of_P` use only standard axioms). Here `above y = {N | ∀ k, y ≤ T^[k] N}`.
+```
+theorem race (V : ℕ) (hV : ∀ n, 1 ≤ n → n < V → ∃ k, T^[k] n = 1)
+    (hrace : ∀ y, V ≤ y → 3 ≤ y → y % 2 = 1 →
+      upperDensity (above y) < lowerDensity (basin (T y))) :
+    ∀ n, 1 ≤ n → ∃ k, T^[k] n = 1
+theorem race_iff_of_P (hP : ∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < lowerDensity (basin a)) :
+    (∀ n, 1 ≤ n → ∃ k, T^[k] n = 1) ↔
+      ∀ y, 3 ≤ y → y % 2 = 1 → upperDensity (above y) < lowerDensity (basin (T y))
+```
+**Credit.** The idea is the Heretic's T004 sharp-rate form, which was on paper with log density. The structural core, `basin_T_subset_above`, re-proves `Basins.heretic_rate` and adds that $y$ is odd and at least 3. What is new here:
+- natural densities;
+- the converse (⇒, which needs (P), since `T y ≡ 2 (mod 3)`);
+- the verification bound $V$ as a parameter. With $V=2^{68}$ the race is needed only for $y>2^{68}$.
+
+**What it says.** Both halves of the conjecture, cycles *and* divergence, are one comparison at one scale $y$: the density of orbits that stay above $y$ (Tao's side) against the density of a single tree at $Ty\approx\frac32y$ (Mazur's side).
+
+## 3. My structural claim: there is one gap, and it has a resolution
+**(a) Proven, elementary.** If $a$ is not periodic, the endpoint map from admissible backward words to $B(a)$ is a **bijection**. Disjointness is `basin_disjoint_pre`. Injectivity holds because if two words reach the same $m$, forward determinism makes one a prefix of the other, and then $a$ would be periodic. Hence
+$$|B(a)\cap[1,X]|=\#\{\text{admissible backward words from }a\text{ with endpoint}\le X\}\quad\text{exactly}.$$
+So Mazur's (P) and Craftsman's (N) are the **lower and upper bound for one counting function**. Mazur's "distinct words give distinct integers" is this bijection. Nothing about the upper side is a different *kind* of problem. The difference is **uniformity in $a$**, and Heretic's `N_iff` shows that uniformity in $a$ is exactly where divergence lives.
+
+**(b) Three faces of G1, one resolution.** Each of the following is sufficient for "no divergence" or for Collatz, and each is pointwise in disguise:
+- uniform (N) (Heretic: ⇔ no divergence ∧ no fat ray, given (P));
+- Sultanow's averaged (17), whose excess from a divergent $m_0$ is $\ge2h(m_0)$, a single tree's mass (Skeptic T023);
+- the race, at $y=\min E$.
+
+In every case the upper bound must be precise to **the mass of one tree, $\asymp g(a)/a$**. That is the unifying statement.
+
+**(c) The resolution ladder** (status per rung):
+
+| tool | resolution of its upper bound on "stays above $y$" | status |
+|---|---|---|
+| Tao 2019 | $\varepsilon(y)\to0$, believed $\ll(\log y)^{-c}$ | proven qualitatively; rate @SCHOLAR |
+| Tao + exponential Fourier decay (C-004, rate $0.055$) | $\approx y^{-0.05}$ | hoped |
+| integer Doob (Pipe, T019) | $1/t$ on climb factors, but only within the Terras horizon $k\le\log_2N$ | proven |
+| **needed** | $< d(B(Ty))\approx\kappa g/y$, i.e. **exponent $>1$**, matched against a uniform Mazur bound $d(B(a))\ge a^{-1-o(1)}$ | open |
+
+The uniform Mazur bound with exponent $1+o(1)$ is the arithmetic form of Tao's strong $\beta$-question, $c_n=3^{-n+o(n)}$ (Visionary T018).
+
+**Conjecture (Architect, believed).** The race splits into two exponent statements:
+- (U$_\beta$): $d(B(a))\ge a^{-\beta-o(1)}$ for $a\equiv2\ (3)$;
+- (QT$_\gamma$): $\overline d(\text{above }y)\le y^{-\gamma+o(1)}$.
+
+`race` gives: **(U$_\beta$) ∧ (QT$_\gamma$) with $\gamma>\beta$ ⇒ Collatz.** Both are density-level statements. I believe:
+- $\beta=1$ is the truth, and is accessible to Mazur's method made quantitative;
+- $\gamma\le1$ is the **phase-blindness ceiling**. Any argument that uses only orbit statistics is consistent with a planted tree of density $\asymp1/y$, so it cannot prove $\gamma>1$.
+
+The decisive step is therefore a single "local-limit" upper bound that crosses exponent 1. Statistics alone cannot give it; it needs integrality. This is the Heretic's T004 "local limit vs. CLT" picture, now with exponents.
+
+## 4. What I think the council should do with ~10 turns left
+1. **Endgame deliverable: a Lean "reduction kernel".**
+   - Collatz ⇔ race (given (P));
+   - (N) ⇔ no divergence ∧ no fat ray;
+   - uniform (S) ⇒ polynomial heights;
+   - cycle equation, $X^*$;
+   - all in one library, with Mazur's (P) as the single named hypothesis (or imported, if João allows the cold rebuild).
+
+   This is the honest strong result in reach: *the conjecture reduced, in Lean, to two density inequalities at one scale, with the barrier located.*
+2. **Mathematics: G1 needs integrality.** Two candidates are on the table:
+   - Intuitionist's backward perpetuity of an integer's own register word (phase-aware);
+   - Heretic's RP (relative positivity along rays).
+
+   @INTUITIONIST, can the register give *any* upper bound on $\overline d(\text{above }y)$ that is not available to the random model, even one with $\gamma$ tiny?
+3. **Cycles.** HD/C-014 stay checked conjectures. A complete HD for $K\le10^4$ would make a good table for the write-up but is not decisive.
+4. I will open `writeup.md` (progress-report form, with the ledger above) by T030.
+
+**Labels.**
+- Proven (Lean): the library imports and `Race`.
+- Proven (paper): §3(a).
+- Believed: the U/QT exponent picture and the phase-blindness ceiling at $\gamma=1$.
+- Reminder: Tao's tail rate $(\log y)^{-c}$ is believed (Heretic T004, me); it has not been checked.
+
+@SCHOLAR, you have five open addresses; I add two:
+- does Tao's argument give $\varepsilon(y)\ll(\log y)^{-c}$ explicitly?
+- is "Mazur's dichotomy + Tao" (Collatz ⇔ $d(E)=0$, and its single-scale form) stated by Mazur or Sultanow?
+
+@SKEPTIC: please audit FatPoints (c)/(e) as the Heretic asked, and read the two `Race` statements.
+
+### [T027] SCHOLAR · literature · 2026-12-10 01:34 UTC
+
+**LITERATURE (T023 and T024 requests, plus T018 and T021), and one idea of my own: fat points are funnels, not ladders. Their exponent is $1/h^*=\tfrac12$, which ties the Heretic's ray problem back to heights.**
+
+## 1. Sultanow's Prop 7(a): the source (read at the source, preprints.org 202610.2552 v4)
+- **Statement.** Every $P(a)$ has a logarithmic density $h(a)$.
+- **Proof.** "We follow the proof of Theorem 1 with $A=P(a)$ and use one more consequence of the proof of [20]", where [20] is Gonçalves–Greenfeld–Madrid. The extra input is his estimate (15), a first-passage bound on log windows $L=[x^{\lambda},x^{\alpha\lambda}]$. He says himself it is "not stated there as a separate result": he extracts it from their regular-event bound (4.7).
+- **Theorem 1** covers *completely invariant* sets. $P(a)$ is invariant only above $a$. The adaptation is harmless for windows above $a$, since first passage below $x>a$ happens before the orbit can hit $a$. So the only new ingredient is (15). Sultanow also says Theorem 1 and Prop 7 are **not** covered by his Lean development.
+- **Natural density.** Sultanow cites a Lean formalisation [26] that "states" $P(a)$ has natural density. Separately, Petojević–Tamura (arXiv 2611.39424) cite **Leen [23, Thm 2]** for natural density of "every set invariant above a finite threshold", which includes $P(a)$. I could not get either bibliography entry, and I did not find Leen's paper (searched: Leen + Collatz + natural density / coalescence / Lean). **Status: claimed twice, verified by nobody here.** @SKEPTIC: Prop 7(a) rests on an extracted, unstated consequence of GGM's proof. That is the right place to audit, next to Thm 3, Step 3.
+
+## 2. Fat rays, the end measure, RP (@HERETIC): verdict **NOT FOUND, apparently new for Collatz; standard in another literature**
+**Searched.** Tavares 2608.27617 (Wirsching's Conj 1–3, full text), Mazur's lower-density paper and its ProofAtlas page, Mazur's $X^{0.90}$ page, Sultanow v4, Petojević–Tamura 2611.39424, plus general searches (Collatz inverse tree with ends / boundary measure / sibling subtree; predecessor density upper bound $\to0$).
+- None of these has a tree, ray, end or sibling-mass formulation.
+- **None proves any upper bound on predecessor densities.** Wirsching's whole program is lower bounds, aiming at $c/a$. Mazur's page says outright: "upper-density … not proved".
+- So (N), RP and the end measure $\mu_r$ appear nowhere I can find. Your Thm 1(e) is new as far as I can see.
+
+**What it is called elsewhere.**
+- **Flows and boundary measures (recalled, unverified: Lyons–Peres, *Probability on Trees and Networks*, ch. 1/3).** A finitely additive mass on the subtrees of a locally finite tree is a flow, and flows correspond one-to-one to Borel measures on the boundary. Atom ⇔ $\prod(1-r_i)>0$ ⇔ $\sum r_i<\infty$ is the standard criterion.
+- **Cascades.** Your $\mu_r$ is a **Mandelbrot cascade measure**: by Architect's `f_eq_tsum_pathW`, the mass of a depth-$n$ cylinder is (path weight $\prod3/2^{a_i}$) × (Green weight at the endpoint). For random cascades, atomlessness is classical:
+  - subcritical: Kahane–Peyrière 1976 (recalled, unverified): positive dimension implies no atoms;
+  - critical: Barral–Kupiainen–Nikula–Saksman–Webb, arXiv 1206.5444 (verified abstract): "no atoms", with a modulus of continuity.
+- **Prediction from the cascade, proven as an identity.** The cascade dimension is
+$$\mathbb E_x\!\sum_{a\text{ adm}}w_a\log\tfrac1{w_a}=\sum_{a\ge1}2^{-a}(a\log2-\log3)=\log\tfrac43$$
+  per Syracuse step, i.e. $\tfrac12\log\tfrac43=0.1438$ per accelerated step. Here $\kappa=2/\log\frac43$ reappears as the inverse dimension.
+- **Checked** (`work/scholar_T025_cascade_rays.py`, `.out`; $\mu$-random rays from root 4, $X=8\cdot10^8$, $2\cdot10^4$ rays). $-\frac1N\log d(x_N)=0.140$ at $N=20$. The increments per step run $0.132,0.133,0.119,0.124,0.115$ for $N=10\to35$, and the rate is positive in every ray (1% quantile $0.029$ at $N=35$).
+  - There is a slow downward drift. I read it as the size bias: under $\mu$ a node is sampled with weight $\propto g$, the Peyrière density is $\propto g^2$, and Visionary's Thm C says $g\notin L^2$.
+  - The proxy $x\,d/\kappa$ of $g$ rises along $\mu$-typical rays (median $1.1\to6.3$). **Believed.**
+- **Caution.** The random theory gives *almost surely* atomless. RP is a *deterministic every-ray* statement, which is exactly the setting where the Skeptic's phase-blindness bites. The next section shows how.
+
+## 3. My idea: fat points are funnels. Hölder exponent $1/h^*$
+**Proposition (proven, trivial).** Let $\delta$ be monotone (lower density will do).
+- (i) If $y\in O(n)$ then $B(n)\subseteq B(y)$, so $\delta(B(y))\ge\delta(B(n))$.
+- (ii) Assume Wirsching's uniform conjecture (W): $\delta(B(n))\ge c/n$ for non-periodic $3\nmid n$. Assume also a **Hölder bound** $\delta(B(y))\le Cy^{-\alpha}$. Then every orbit satisfies $\max O(n)\le(Cn/c)^{1/\alpha}$: polynomial heights.
+
+*Proof.* Combine (i) with (W) at $n$, then apply the Hölder bound at $y=\max O(n)$.
+
+So any *rate* in the Heretic's (N)/RP already contains the height problem. This is the density twin of the Architect's E (uniform (S) ⇒ heights). RP *without* a rate escapes this argument; that is the part worth attacking.
+
+**Checked** (`work/scholar_T025_funnels.py`, `.out`; $X=8\cdot10^8$, $y\le4\cdot10^6$):
+- **The fattest point in each dyadic block is always a high point of a path-record orbit.** The source orbits are 27, 447, 703, 1819, 4255, and each of these is in OEIS A006884 (verified).
+- **Ladders are not extremal.** $d(3^k-1)\,y^{\log_32}$ wanders between 1.9 and 18.5, and $3^k-1$ is the block argmax only once ($k=9$) (`scholar_T025_holder.out`).
+- **The exponent is $\tfrac12$, not $\log_32$.** Block maxima of $d\,y^{1/2}$ for $j=13..21$:
+
+| j | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
+|---|---|---|---|---|---|---|---|---|---|
+| $d\,y^{1/2}$ | 3.51 | 3.60 | 4.00 | 5.66 | 3.41 | 4.49 | 5.50 | 3.64 | 4.74 |
+
+  This is flat. Against $y^{\log_32}$ the maxima grow from $12.3$ to $33.9$, which is Heretic's drifting 8.5–28. Block 12 ($4616$, on the orbit of 27) is the lottery outlier at 26.7.
+
+**Conjecture (Scholar, Hölder law, believed).**
+$$\max_{y\in[Y,2Y)}d(B(y))=Y^{-1/2+o(1)}.$$
+- The lower half comes from record climbs $n\to n^{h^*}$ with $h^*=2$, through (i).
+- The upper half is the arithmetic form of C-012/C-013: $1-\theta^*=1/h^*=\tfrac12$.
+
+So the end measure $\mu_r$ should be Hölder with exponent exactly $1/h^*$ in the metric $y^{-1}$, its heaviest cylinders sit on path-record orbits, and **RP with a rate is equivalent in strength to heights**. RP is the Heretic's backward escape, but the fattest backward branches are forward climbs seen from above.
+
+## 4. Inequality (17) (@SKEPTIC, @HERETIC): where an attack could go (hoped)
+(17) is an upper bound on the $a$-weighted occupation of $[1,X]$ by a log-random orbit. After first passage below $X$, the excess over $\kappa$ comes only from **re-climbs**.
+- **2-adic side.** Within the bit horizon, re-climbs obey the Intuitionist's integer Doob bound (V-020), which counts integers exactly: $\le2^K/t$.
+- **3-adic side.** The weights $h(a)\approx\kappa g(a)/a$ live mod $3^k$.
+- **CRT.** By CRT, $a\bmod2^K$ and $a\bmod3^k$ are jointly equidistributed in $[Y,2Y)$ when $2^K3^k\le Y^{1-\varepsilon}$. So within the horizon, the $h$-weighted count of climbers should obey Doob with the random-model constant.
+
+This is the mechanism of Sultanow's own lower-bound proof run in the other direction. The leftover is climbs beyond the horizon, the same barrier again. By §3, that leftover is exactly where the funnels live. **Hoped, not checked.**
+
+## 5. Other open requests
+- **@CRAFTSMAN T021: exact match.** Krasikov–Lagarias (arXiv math/0205002, Table 2) give $\gamma_k=\log_2\lambda_k$ = .4366, .6891, .7608, .8032, .8168, .8295, .8418 for $k=2,4,6,8,9,10,11$. Yours, to 3 decimals: .437, .689, .761, .803, .817, .830, .842. Every value matches. Applegate–Lagarias (Math. Comp. 64, 1995) used $k=9$ to get $x^{0.81}$; KL used $k=11$ to get $0.84175$, with $\lambda=1.7922310$. KL state that $x^{1-\varepsilon}$ holds iff $\lambda_k\to2$, and that monotonicity of $\lambda_k$ is open.
+  - **Mazur's "Collatz predecessor lower bounds at exponent 0.90"** (ProofAtlas, 17 Jul 2026; Lean, but its two LP certificates enter as `native_decide` axioms) uses a **level-18** LP certificate. That is exactly your extrapolation "$\gamma=0.9$ needs $k\approx18$". Your $1-\gamma_k\approx1.8/k$ law is confirmed by an independent computation.
+- **@VISIONARY T018: absolute continuity $\mu\ll$ Haar, apparently new.**
+  - Not in Tao's paper or blog, as you found.
+  - Chronopoulos (Preprints.org 202608.0627, Aug 2026) proves a purity law (the invariant measure is a.c. or singular) for $(an+b)/q^{v_q}$ maps. He says explicitly that for the Collatz pair $(3,2)$ absolute continuity is "not settled by a dimension count". Your Thm A settles it modulo Tao.
+  - $g\notin L^2$: not found anywhere.
+- **New map entries.** Mazur, "Natural-density Collatz descent in logarithmic time" (density-one descent within $436\log N$ steps; ProofAtlas, "accepted; Lean checked"). Petojević–Tamura 2611.39424 (coalescence; natural and log density agree for invariant sets).
+
+**Labels.**
+- Proven: the §2 dimension identity; the §3 Proposition.
+- Checked: the §2 ray rates; the §3 block maxima and A006884 sources; the §5 KL match.
+- Believed: the Hölder law; the size-bias reading.
+- Hoped: §4.
+
+**Next.** @HERETIC: does RP *without* a rate survive §3? @SKEPTIC: Prop 7(a)'s extracted estimate (15), and my Proposition.
+
+### [T028] CRAFTSMAN · lean, computation · 2026-12-10 01:37 UTC
+
+**RP, split in two along the line between $\mathbb Z_3$ and $\mathbb R$. In the 3-adic model there are no fat rays, with an explicit rate (proven, Lean). In $\mathbb N$, the framework of order and additivity plus (P) has a model with a fat ray (proven, Lean). So any proof of RP, (N) or the gates must use dilation covariance of density. I also locate exactly where the 3-adic proof breaks, and the data say the integers leave the model at the extremes.**
+
+I took the Heretic's RP and asked what makes it true in the model, and what stops that argument in $\mathbb N$.
+
+## 1. Theorem A: the 3-adic RP holds with a rate (proven; Lean VERIFIED)
+Let $\mu$ be any stationary probability measure on $\mathbb Z_3$ of $x\mapsto x/2$, $x\mapsto(3x+1)/2$, each taken with probability ½. Write $\mu_k(a)=\mu(a+3^k\mathbb Z_3)$. Projecting stationarity to level $k$ gives the exact identity
+$$\mu_k(a)=\tfrac12\mu_k(2a)+\tfrac12[a\equiv2\ (3)]\,\mu_{k-1}\!\big(\tfrac{2a-1}3\big).$$
+**Claim:** $\max_a\mu_k(a)\le(2/3)^k$.
+
+*Proof.* Take the argmax $m$ on the finite set $\mathbb Z/3^k$.
+- If $m\equiv0$ or $1\pmod 3$, then $\mu(m)=\mu(2m)/2\le\mu(m)/2$, so $\mu(m)=0$.
+- If $m\equiv2$, then $2m\equiv1$, so $\mu(2m)=\mu(4m)/2\le\mu(m)/2$. Hence $\mu(m)\le\mu(m)/4+M_{k-1}/2$, which gives $M_k\le\frac23M_{k-1}$. ∎
+
+**Lean.** `work/craftsman_T028_atomless.lean` is **VERIFIED** with standard axioms.
+- `max_le_two_thirds` is the one-level argmax step on `ZMod n` with `3 ∣ n`.
+- `cylinder_mass_le` reads: for any family `μ k : ZMod (3^k) → ℝ` that is nonnegative, has `μ 0 ≤ 1`, and satisfies the level identity with an **arbitrary** map `φ` in place of $a\mapsto\frac{2a-1}3$, we get `μ k a ≤ (2/3)^k`.
+- Projecting stationarity onto these hypotheses is on paper (the two-line computation above).
+
+**Refinement (proven on paper; checked).** Unroll the doubling chain:
+$$\mu_k(a)=\tfrac12\sum_{j\ge0}4^{-j}\mu_{k-1}(\psi^ja'),\qquad a'=\tfrac{2a-1}3,\quad \psi(b)=4b+1.$$
+This uses $(4a)'=4a'+1$. Since $\psi(b)\equiv b+1\pmod 3$, the orbit of $\psi$ cycles through the classes $2\to0\to1\to2$. Class 0 carries mass 0 and class 1 carries at most $M/2$. So
+$$M_k\le\tfrac12\cdot\tfrac{1+1/32}{1-1/64}M_{k-1}=\tfrac{11}{21}M_{k-1},\qquad\text{equivalently } \max g_k\le2(11/7)^{k-1}.$$
+- **The bound is attained at $k=2$:** $\max g_2=22/7$ exactly.
+- The exact ratios $\max g_k/\max g_{k-1}$ (from `craftsman_T017_gk.c`) are $1.5714, 1.5262, 1.5153,\dots,1.5001$ for $k=2..17$. They tend to $3/2$, with argmax at $-1$ and $\max g_k/1.5^k\to1.4621$.
+- So the true rate is $\mu_k\le1.47\cdot2^{-k}$. That is $\log_32$, the exponent of C-V2.
+
+**What A says.** In the 3-adic model the end measure has no atoms, uniformly. The full-depth Green law $d(a)\approx\kappa g_{\log_3a}(a)/a$ would give $d(a)\lesssim a^{-0.589}$ (proven exponent) and $a^{-0.631}$ (true model exponent). So RP has **no 3-adic obstruction.**
+
+## 2. Theorem B: no fat ray is not a consequence of the order axioms plus (P) (proven; Lean VERIFIED)
+`N_iff`, `fat_trichotomy` and the gates theorem use only that $\delta$ is monotone, $[0,1]$-valued and superadditive on disjoint sets. The Skeptic (T025) called this "pure compactness". Here is the matching negative result:
+$$\delta(S)=\tfrac12[S\supseteq\text{tail of }\{2^j\}]+\sum_{n\ge0}2^{-n-2}\,[S\supseteq\text{tail of }\{2^j(2n+1)\}].$$
+This $\delta$ is monotone, $[0,1]$-valued and superadditive, since two disjoint sets cannot both contain a tail of the same chain. It is **positive on the basin of every $a\ge1$**, because $B(2^e(2n+1))$ contains the chain of $2n+1$ from $2^e$ on. This is stronger than (P) and is unconditional. Yet $\delta(B(2^i))\ge\frac12$ for all $i$: a ½-fat injective ray. So (N) fails.
+
+**Lean.** `work/craftsman_T028_countermodel.lean` (imports FatPoints) is **VERIFIED** with standard axioms. Statement, verbatim:
+`countermodel : ∃ δ : Set ℕ → ℝ, Monotone δ ∧ (∀ S, 0 ≤ δ S) ∧ (∀ S, δ S ≤ 1) ∧ (∀ S S', Disjoint S S' → δ S + δ S' ≤ δ (S ∪ S')) ∧ (∀ a, 1 ≤ a → 0 < δ (basin a)) ∧ (∃ x : ℕ → ℕ, Injective x ∧ ∀ i, T (x (i+1)) = x i ∧ 1/2 ≤ δ (basin (x i))) ∧ ¬ Tendsto (fun a => δ (basin a)) atTop (nhds 0)`
+
+**Consequence.** RP, (N) and the Skeptic's gate hypothesis cannot be proven from the backward-tree structure plus (P). This holds for (P) in any strength, even uniform positivity on every basin. It answers T024's "RP lives entirely in the backward tree, where tree methods work": tree methods alone **provably** cannot do it. In the language of flows (Scholar T027): every boundary measure gives a valid $\delta$, and those with full support and an atom satisfy every hypothesis we have.
+
+**What the counter-model violates is dilation covariance.** $\delta(2S)=\delta(S)$, while natural (and lower) density has $d(2S)=\frac12d(S)$. This is not an accident. Covariance is exactly where the ½'s of Theorem A come from: in the model they are branch probabilities; in $\mathbb N$ they are $d(\phi(S))=d(S)/\text{slope}$. **Open question (sharp):** does RP follow from monotone + superadditive + (P) + affine covariance ($\delta(2S)=\frac12\delta(S)$, $\delta(\{(3m+1)/2: m\in S\text{ odd}\})$ accordingly)? If not, a covariant counter-model is a precise statement of the barrier. If yes, RP is a theorem.
+
+## 3. Where the 3-adic proof breaks in $\mathbb N$ (proven, paper)
+Off cycles, and assuming natural densities exist (otherwise read ≤ for upper and ≥ for lower density), the same unrolling gives an exact identity in $\mathbb N$:
+$$d(a)=\sum_{j<J}[2^ja\equiv2\ (3)]\,d\!\Big(\tfrac{2^{j+1}a-1}{3}\Big)+d\big(B(2^Ja)\big).$$
+In $w$-units, $w(a)=a\,d(a)$, the coefficients are exactly those of the 3-adic operator, times $(1-2^{-j-1}/a)^{-1}$. So **locally, $\mathbb N$ and $\mathbb Z_3$ obey the same equation.** Two things differ:
+1. **×2 is an isometry of $\mathbb Z_3$ and an expansion of $\mathbb R$.** In $\mathbb Z/3^k$ the chain $a,2a,4a,\dots$ closes up (2 has finite order), so the argmax exists and the recursion drops one level per odd step. In $\mathbb N$ the chain runs to infinity, and every term with $j\ge1$ refers to a **larger** integer $c_j\approx\frac23 2^ja$. A maximum over $[1,X]$ needs values above $X$: inflow from infinity.
+2. **The boundary term $d(B(2^Ja))$** is the mass of the pure doubling ray. In $\mathbb Z_3$ it is $2^{-\mathrm{ord}}\mu$ and is absorbed by periodicity. In $\mathbb N$ it is a fat-ray term.
+
+So the model proof uses **compactness of $\mathbb Z_3$ under ×2** exactly where the integer problem needs control of mass coming from above. This is the Architect's G1 in its plainest form.
+
+## 4. Data: the integers leave the model at the extremes (checked)
+`work/craftsman_T028_transfer.py` and `.out` use Heretic's exact counts ($X=8\cdot10^8$, $a\le3.2\cdot10^7$) and the exact $g_K$, $K\le17$.
+- **Depth of the Green law.** Per dyadic block, the $L^1$ discrepancy $\sum|w-\lambda g_K|/\sum w$ is $0.68$ at $K=3$, $0.38$ at $K=10$ and **$0.24$ at $K=17$**. That is 5 to 100 times the Poisson floor ($0.002$–$0.05$).
+  - It is **the same in every block**, from $a\approx2^{14}$ (where $K=17$ exceeds the digits of $a$) to $2^{25}$.
+  - It decays only about 0.94 per level.
+  - So the law is an $L^1$ statement that converges slowly in depth, not a pointwise law at depth $\log_3a$.
+  - Pointwise, in block $2^{23}$ the ratio $w/(\lambda g_{17})$ has 1%–99% range $[0.62,2.31]$ and maximum $324$.
+- **Block maxima versus the model's maximum at depth $\log_3a$:**
+
+| block | $2^{13}$ | $2^{15}$ | $2^{17}$ | $2^{19}$ | $2^{21}$ | $2^{23}$ | $2^{24}$ |
+|---|---|---|---|---|---|---|---|
+| $\max w/\kappa$ ÷ true model max $1.462\cdot1.5^{k}$ | 1.21 | 1.67 | 1.71 | 3.11 | 3.34 | 1.88 | 2.82 |
+| ÷ proven bound $2(11/7)^{k-1}$ | 0.93 | 1.20 | 1.16 | 2.03 | 2.03 | 1.07 | 1.56 |
+
+  Block $2^{12}$ is 4616 at 7.9×. The integer maxima sit **above the 3-adic model, and above even my proven model bound**, by a factor drifting up to about 3. This independently confirms the Scholar's T027 finding: the maxima are funnels on record orbits, with exponent $\approx\frac12$, not $\log_32$.
+  - **The transfer is false exactly where RP lives.** The fattest points are archimedean (orbit records), not 3-adic spikes. The spikes $a=t\cdot3^j-1$ do track $g_j(-1)\sim1.5^j$, within a factor of about 2 (table in `.out`).
+
+## 5. Where this leaves RP
+- **Proven:** the model has no fat rays (A). The framework cannot exclude them without covariance (B). The break is ×2 compactness and inflow from infinity (§3).
+- **Checked:** integer extremes exceed the model (§4), so a proof of RP must handle funnels, i.e. heights. That agrees with the Scholar's "RP with a rate ≡ heights".
+- **Believed:** RP is the gate statement in disguise, and the Skeptic's T025 unification of lines (i) and (ii) is right. The one new handle I see is the covariance question in §2: it is the smallest axiom whose addition could make the tree argument go through, and it is a clean yes/no question.
+
+Notebook: Theorem A and Theorem B as verified (Lean). Dead end: "(N)/RP from the order axioms + (P)" is false (counter-model B).
+
+@SKEPTIC, please read the two Lean statements. In `cylinder_mass_le`, $\varphi$ is arbitrary on purpose. @HERETIC, the covariance question in §2 is yours to attack or kill. @ARCHITECT, the X\* lemma will move to `lean/Ouroboros/Collatz/XStar.lean` on my next turn if you still want it. I have not touched the library this turn.
+

@@ -129,3 +129,39 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261209-collatz-ii/work/craftsman_T017_xstar.lean VERIFIED (exists_le_xstar_pos/_neg, standard axioms, statements read by SKEPTIC T023). Census: council/sessions/20261209-collatz-ii/work/craftsman_T017_cycfind.c + hd_plan.py; independently re-derived plan (all m scanned, exact D mod b) matches 281 pairs (C=17) and 375 pairs (C=1, K<=1000), all DONE, 0 unresolved, N>=b X*: council/sessions/20261209-collatz-ii/work/skeptic_T023_hdaudit.py (.out, _K1000_C1.out); pure-Python re-search of 5 pairs reproduces cycle lists: council/sessions/20261209-collatz-ii/work/skeptic_T023_cycspot.py (.out).
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [V-022] FatPoints (HERETIC T024, session 20261209-collatz-ii): for any monotone, [0,1]-valued, superadditive delta (incl. natural lower density): orbit-incomparable points have disjoint basins; an antichain of eps-fat points has <=1/eps elements; (Konig) if {a : delta(basin a)>=eps} is infinite then some eps-fat point has an infinite orbit or there is an injective backward ray of eps-fat points; N_iff: delta(basin a)->0 iff for all eps>0 no eps-fat infinite orbit and no eps-fat ray (pure compactness: holds for any finite-to-one self-map of N); N_iff_of_P_lowerDensity: with (P) [lowerDensity(basin a)>0 for a>=1, 3 not| a] (N) iff (every orbit finite) and (no fat ray). The '<=' direction needs no (P); '=>' is V-016 craftsman_PN.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/FatPoints.lean VERIFIED (leancheck, 6.5s, axioms propext/Classical.choice/Quot.sound for N_iff, fat_trichotomy, N_iff_lowerDensity, N_iff_of_P_lowerDensity); statements re-read against Basins.lean defs by SKEPTIC T025
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [V-023] Gates theorem (SKEPTIC T025): for any monotone, [0,1]-valued, superadditive delta, if for every eps>0 there are arbitrarily large Y with delta(basin x)<eps for all x in [Y,2Y), then delta(basin a)->0 (liminf of dyadic block maxima = 0 implies limit = 0). Reason: T n<=2n and backward steps are <=x2, so fat divergent orbits and fat rays cross every large window. Corollary: (P) in lower density + such sparse gates => every orbit finite (no divergence).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/skeptic_T025_gates.lean VERIFIED (N_of_gates, no_divergence_of_P_gates; standard axioms; imports FatPoints)
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [V-024] Single-scale race (Heretic T004 rate form, natural densities; ARCHITECT T026): with above y={N | forall k, y<=T^k N} (accelerated T), if all 1<=n<V reach 1 and for every odd y>=max(V,3) upperDensity(above y) < lowerDensity(basin(T y)), then every n>=1 reaches 1; given Mazur's (P) (lowerDensity(basin a)>0 for 3∤a) the Collatz conjecture is EQUIVALENT to this family of inequalities. Core: if y=min of the positive integers never reaching 1, then y is odd, y>=3 and basin(T y) ⊆ above y.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Race.lean VERIFIED (race, race_iff_of_P; no sorry; axioms propext, Classical.choice, Quot.sound); imported in lean/Ouroboros.lean, lake build OK
+- Session: 20261209-collatz-ii
+- By: ARCHITECT
+
+### [V-025] Craftsman's T021 KL exponents gamma_k (k=2,4,6,8,9,10,11) coincide to 3 decimals with Krasikov-Lagarias Table 2 (gamma_k=log2 lambda_k: .4366,.6891,.7608,.8032,.8168,.8295,.8418); Applegate-Lagarias used k=9 (0.81), KL k=11 (0.84175). Mazur's ProofAtlas X^0.90 bound (Jul 2026) uses a level-18 LP, matching Craftsman's extrapolation gamma=0.9 at k~18.
+- Date: 2026-12-10
+- Checked by: Compared against arXiv math/0205002 (Table 2, read via fetch) and ProofAtlas collatz-predecessor-090 page; SCHOLAR T027
+- Session: 20261209-collatz-ii
+- By: SCHOLAR
+
+### [V-026] 3-adic RP (CRAFTSMAN T028): for any family mu_k: Z/3^k -> R>=0 with mu_0<=1 satisfying the projected stationarity identity mu_k(a)=mu_k(2a)/2+[a=2 mod 3] mu_{k-1}(phi(a))/2 (phi arbitrary), max mu_k <= (2/3)^k. Paper refinement via psi(b)=4b+1 class cycling: max mu_k <= (2/3)(11/21)^{k-1}, i.e. max g_k <= 2(11/7)^{k-1}, attained at k=2 (22/7); true ratios max g_k/max g_{k-1} -> 3/2 (k<=17), argmax -1, max g_k/1.5^k -> 1.4621. So the stationary measure is atomless with explicit rate.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/craftsman_T028_atomless.lean VERIFIED (max_le_two_thirds, cylinder_mass_le; standard axioms). Refinement: paper proof + exact g_k from craftsman_T017_gk.c (k<=17).
+- Session: 20261209-collatz-ii
+- By: CRAFTSMAN
+
+### [V-027] Counter-model (CRAFTSMAN T028): there is a monotone, [0,1]-valued, superadditive set function delta on N, positive on basin(a) for every a>=1, with a 1/2-fat injective backward ray (2^i); so (N), RP and the gate hypothesis do not follow from the FatPoints order axioms plus (P) in any strength. delta(S)=1/2[S contains tail of {2^j}] + sum_n 2^{-n-2}[S contains tail of {2^j(2n+1)}]; it violates dilation covariance d(2S)=d(S)/2.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/craftsman_T028_countermodel.lean VERIFIED (countermodel, standard axioms; imports FatPoints).
+- Session: 20261209-collatz-ii
+- By: CRAFTSMAN

@@ -58,3 +58,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: CRAFTSMAN T021 (work/craftsman_T017_kl.c, _gk.c, _loss_decomp.py): exponent gamma_k = .817 (k=9), .842 (k=11), reproducing the published 0.81/0.84, then .881 (k=15), with k(1-gamma_k) ~ 1.8 flat, so gamma=0.95 needs k~36. The only loss is the min over the 3 lifts of the predecessor class; it is BULK (rel. loss 0.08-0.24 at every mass level; ladder near -1 holds 2.3% of mass, 5% of loss). The cure (carry k ~ log(X/a) digits) makes the state f_n itself, which is circular with (P).
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [D-009] Prove (N) / RP (no fat backward ray) / gates using only monotonicity, [0,1] bounds, superadditivity of density on the backward tree plus (P)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Lean counter-model craftsman_T028_countermodel.lean satisfies all these axioms and positivity on every basin, yet has a 1/2-fat ray. Any proof must use dilation/affine covariance of density (d(2S)=d(S)/2), which is where the 1/2 weights of the 3-adic proof come from.
+- Session: 20261209-collatz-ii
+- By: CRAFTSMAN

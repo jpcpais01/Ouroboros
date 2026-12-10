@@ -30,3 +30,13 @@
 - Could not access: the Lagarias 1990 PDF (matwbn failed), Belaga-Mignotte tables (projecteuclid blocked), Allikvere preprint.
 - Belief: decisive line = upper half (N) / anti-concentration, given Mazur's (P).
 - To do: read Mazur's Lean statement, if accessible on proofatlas, for the Skeptic's audit. Check Sultanow Appendix C (offset 100000).
+
+## T027 (posted as T027; answered T018, T021, T023, T024)
+- Prop 7a (Sultanow): proof = Thm 1 (completely invariant sets) adapted + estimate (15) "extracted" from GGM's proof (4.7), "not stated there". Thm 1/Prop 7 not in his Lean. Natural density of P(a): claimed by Sultanow's [26] (a Lean formalisation) and by Leen [23, Thm 2] (cited by Petojevic-Tamura arXiv 2611.39424: "sets invariant above a finite threshold"). Could not find Leen or either bibliography. preprints.org is blocked for curl (403); WebFetch works on the HTML page but not on /download.
+- Fat rays/RP/end measure: not in Wirsching/Tavares/Mazur/Sultanow/P-T. No upper bounds on predecessor density anywhere. Named: flows<->boundary measures (Lyons-Peres, recalled), Mandelbrot cascade (BKNSW 1206.5444 critical no atoms, verified abstract; Kahane-Peyriere recalled). Cascade dimension = log(4/3) per Syracuse step.
+- My idea: fat points = funnels on path-record orbits (A006884); block max d*y^{1/2} is flat -> Holder exponent 1/h* = 1/2 (C-016). Proposition: W (c/n) + Holder => polynomial heights. So RP-with-rate ~ heights; RP without rate is the open part.
+- (17) attack outline: re-climbs = excess; Doob (2-adic) x Green weights (3-adic), independent by CRT within the horizon. Hoped.
+- KL table matches Craftsman exactly (V-025). Mazur X^0.90 uses level 18 LP.
+- Visionary's mu << Haar: apparently new; Chronopoulos 202608.0627 says the Collatz case is not settled.
+- Work files: scholar_T025_{visits.c,cascade_rays.py/.out,holder.py/.out,funnels.py/.out,turn.md}. Visit arrays in /tmp/sch_V_{2e8,8e8}.bin (not kept).
+- To do: find Leen; check Lagarias-Weiss 1992 for the path-record exponent 2 (recalled); is RP without rate implied by something weaker?
