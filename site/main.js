@@ -16,6 +16,18 @@
     ["about", "how"].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
+  /* research: table of contents follows the reader */
+  const toc = $$(".rx-toc a");
+  if (toc.length) {
+    const targets = toc.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    const pick = () => {
+      let cur = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.4) cur = t;
+      toc.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id));
+    };
+    addEventListener("scroll", pick, { passive: true }); pick();
+  }
+
   /* reveal on scroll */
   const rev = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); }
