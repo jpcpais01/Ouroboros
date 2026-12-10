@@ -760,3 +760,21 @@ html { scrollbar-width: thin; scrollbar-color: rgba(111, 216, 178, .45) var(--bg
 .folder:hover .f-p1 { transform: translateY(-14px) rotate(-1.6deg); }
 .folder:hover .f-p2 { transform: translateY(-6px) rotate(3deg); }
 .project-card + .project-card { margin-top: 28px; }
+
+/* ===== per-project pages ===== */
+.project-page main { padding-top: clamp(100px, 13vh, 130px); }
+.crumbs { display: flex; align-items: center; gap: 10px; font: 400 13px/1 var(--sans); color: var(--dim); }
+.crumbs a { color: var(--muted); text-decoration: none; transition: color .3s; }
+.crumbs a:hover { color: var(--jade-2); }
+.crumbs a::before { content: "← "; }
+.project-page .dossier { margin-top: 84px; }
+.research:not(.project-page) .shelf { padding-bottom: clamp(90px, 14vh, 150px); }
+/* labels never shrink below their text (the global min-width: 0 let them collapse in flex rows) */
+.tag, .sp-tools span, .fl-file, .f-tab, .d-tab, .btn, .link-arrow { flex-shrink: 0; min-width: max-content; white-space: nowrap; }
+/* on its own page the project needs no folder frame: the page is the folder */
+.project-page .dossier { margin: 40px 0 120px; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.project-page .dossier::before, .project-page .dossier::after { display: none; }
+.project-page .d-tab { display: none; }
+.project-page .d-toc { margin-bottom: 8px; }
+.project-page .px-head { margin-top: 56px; }
+@media (max-width: 860px) { .project-card .pc-tags { padding-right: 64px; } .flow-out i { margin: 0 4px; } }
