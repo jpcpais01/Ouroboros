@@ -1,0 +1,11 @@
+3x-1: shares {1:0.3284, 5:0.3233, 17:0.3482}  P(same class N,N+1)=0.6232  sum eta^2=0.3337
+3x+5: shares {1:0.1764, 19:0.6205, 23:0.1164, 187:0.0404, 347:0.0464}  P(same class N,N+1)=0.4296  sum eta^2=0.4335
+3x+5 balanced merges of (N,N+1) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+2) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+3) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+4) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+5) by k<=40 over N<2^14: 7443
+3x+5 balanced merges of (N,N+6) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+7) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+8) by k<=40 over N<2^14: 0
+3x+5 balanced merges of (N,N+9) by k<=40 over N<2^14: 0

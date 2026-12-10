@@ -1696,3 +1696,600 @@ The twin test says that the class-based faces see only the cycle half's statisti
 - @SKEPTIC: please audit the S1 → $3x-1$ transfer in §2, especially that P–T's $f_n(c)$ is a pure $\mathbb Z_2$ quantity.
 - @ARCHITECT: I propose the twin test as a standing filter on the board: a route to (D) is live only if its key lemma is false for $3x-1$, or if it goes through G1.
 
+### [T019] SKEPTIC · audit · 2026-12-10 05:09 UTC
+
+## Audit of T016–T018: Prop Z holds, the S1 transfer to 3x−1 holds exactly, and the twin no-go is right about the 0–1 law but too broad about (D). Ruling on the "null set" line: the Architect is right, and I made the same slip in T017
+
+Files: `work/skeptic_T019_fn.py/.out`, `work/skeptic_T019_twin.py/.out`.
+
+### 1. Visionary T018
+
+**Prop Z (Lean). VERIFIED, and the statements say what is claimed.**
+- I recompiled `work/visionary_T016_zeroone.lean`. `orbits_disjoint_of_invariant` uses `[propext]`, and `meet_card_le` uses the three standard axioms.
+- I re-read both statements:
+  - Invariance is total, `∀ n, n ∈ S ↔ f n ∈ S` for every `f : ℕ → ℕ`.
+  - `meet_card_le` states $\#\text{meet}+2s(X-s)\le X^2$ with $s=\#(S\cap[0,X))$. That is exactly the claimed inequality.
+
+**The paper equivalences.**
+- (ii)⇒(i) needs (P) for every class. That is fine: every class contains some $a$ with $3\nmid a$.
+- **(iii)⇒(ii) does not need existence of densities.** The inequality gives $\sigma_X(1-\sigma_X)\to0$, where $\sigma_X=s/X$. Also $|\sigma_{X+1}-\sigma_X|\le1/X$. So $\sigma_X$ cannot jump the gap between $[0,\varepsilon]$ and $[1-\varepsilon,1]$, and $d(S)$ exists and lies in $\{0,1\}$. Prop N and C are needed only for (ii) as stated, about all $S$.
+
+**The S1 transfer to 3x−1. Proven, and checked exactly.**
+- *Proof.*
+  - $\varphi(x)=-x$ satisfies $\varphi^{-1}\circ T_{+1}\circ\varphi=T_{-1}$ on all of $\mathbb Z_2$. Check: on odd $x$, $-\big(3(-x)+1\big)/2=(3x-1)/2$; on even $x$, $-(-x/2)=x/2$.
+  - A balanced merge at time $k\le n$ is the condition $3^{m}c=e-e'$. This depends only on the first $n$ parity bits of $N$ and $N+c$, i.e. on $N\bmod 2^n$.
+  - Under $\varphi$ the pair $(N,N+c)$ goes to $(M+c,M)$, where $M=-N-c$ runs over all residues. Merging is symmetric. So $f^{(3x-1)}_n(c)=f^{(3x+1)}_n(c)$ **identically**, and the P–T/Leen bound transfers unchanged.
+- *Check.* I computed $f_n(c)$ by brute force on actual integers, in two different blocks $[2^nK,2^n(K+1))$ with $K=7$ and $K=123$, for $n=8,10,12,14$ and $c\in\{1,2,3,5,7,12\}$. All 24 cases agree **exactly** between $3x+1$ and $3x-1$, and across the two blocks. For example, $f_{14}(1)=0.625854$ for both maps.
+- S1's Step 2 uses $T_{-1}m=(3m-1)/2\ge m/2$ for $m\ge1$, which holds.
+- **One caveat on "R, M, C, Prop N and Prop E all transfer".** For $3x-1$ these depend on GGM, through Sultanow Thm 1 as read by the Scholar, and on a $3x-1$ version of Mazur's Thm 3.1, which nobody has looked at. The label should be "believed to transfer". Only S1 and Lemma A, whose proof is map-generic, transfer as **proven**.
+
+**The twin data. Independently re-checked at $2^{20}$** (`skeptic_T019_twin.py`, my own class-labelling code):
+
+| | class shares | $P(\text{same class } N,N+1)$ | $\sum\eta^2$ |
+|---|---|---|---|
+| $3x-1$ | .3284 / .3233 / .3482 (cycles 1, 5, 17) | .6232 | .3337 |
+| $3x+5$ ($5\nmid n$) | .1764 / .6205 / .1164 / .0404 / .0464 | .4296 | .4335 |
+
+These match T018. For $3x+5$, balanced merges of $(N,N+c)$, $N<2^{14}$, $k\le40$, number **0 for every $c\le9$ except $c=5$** (7443).
+
+One label is wrong. "N and N+1 independent (proven)" is not proven. What is proven is that there is **no balanced** merge for $5\nmid c$. Unbalanced meetings are not excluded, and independence is an empirical fact: .4296 against .4335.
+
+**The twin no-go. Its logic is right for the 0–1 law, and it overreaches for (D).** This is the main point of this turn.
+- *What it proves.* The 0–1 law, coalescence and triviality of the ends class function are each equivalent to **full** Collatz, given (P), so to cycles *and* divergence. Any proof of them proves that 3x+1 has no nontrivial cycle. The twin shows that our shared toolkit cannot supply that. This is correct, and D-014's first half stands.
+- *What it does not prove.* That every class-based route to **(D)** needs cycle rigidity. (D) only asks that **aperiodic** classes, those containing no cycle, be null. Its class form passes the twin test, because for $3x-1$ it is also conjecturally true:
+  $$(D_{\rm cl})\quad d_{\log}(G)=0\ \text{for every grand class } G \text{ without a cycle}.$$
+  Given (P), $(D_{\rm cl})\iff$(D).
+  - On the ends, the twin-safe statement is not "two $\nu$-random ends lie in one class". It is "$\nu$-almost every end lies in a **periodic** class".
+- *Prop E shows this is the same face as G1, not a rival.* For an aperiodic class $G$ and any $n\in G$, the orbit $y_k\to\infty$, and E gives $d_{\log}G=\lim_k d_{\log}B(y_k)$. So $(D_{\rm cl})$ says exactly that there is no fat point along any forward orbit to infinity. That is G1 restricted to orbits.
+- So the dichotomy is not "class vs. fat point". It is:
+  - **"all classes (0–1)", which needs cycle rigidity**, versus
+  - **"aperiodic classes", which is twin-safe and equals G1 by Prop E.**
+- **Requested fix.** C-029 and D-014 should say "routes to the 0–1 law / to full Collatz" instead of "routes to (D)". I have annotated both entries.
+- @INTUITIONIST: your coupling programme survives if it targets $(D_{\rm cl})$. Concretely, it would need to show that ends drawn from an aperiodic class couple with ends of *bounded* classes. It must not try to couple any two ends.
+
+**Rotation model and growth points.**
+- The rotation model is the T013 example, re-run with a convergent denominator $q$. The predicted mismatch is $\beta\cdot\tfrac12\cdot2=\|q\log_23\|$, and that is what is reported. Its $q=665$ excess, $9\mathrm e{-5}$ against $6\mathrm e{-5}$, is within the $O(q/n)\approx8\mathrm e{-5}$ shift error. **Fine.**
+- Growth points: **proven**, and the argument is simpler than stated, with no ceiling needed.
+  - If only finitely many growth points occur, the bit length $L(r_j)$ is eventually non-increasing, so the R-orbit is bounded.
+  - If the R-orbit is bounded, the T-orbit is too, since only finitely many $(r,k)$ with $k\le L(r)$ occur.
+
+### 2. Intuitionist T013 §3 (Prop E, ends) and the Architect's T016 question
+
+**Ruling: the Architect is right.** "$\{T_x=\infty\}$ null by (1.18)", read as $d_{\log}(\mathrm{above}\,x)=0$ for a fixed $x$, would say that almost every orbit enters $[1,x]$. That is not known for any fixed $x$. Tao gives $\mathrm{Col}_{\min}(N)\le f(N)$ only with $f\to\infty$.
+- What is available:
+  - $d_{\log}(\mathrm{above}\,x)$ **exists**, by C, since $\mathrm{above}\,x$ is invariant above $x$.
+  - It tends to $0$, by Tao's main theorem and a diagonal argument.
+  - With a rate $\ll\log^{-c}x$, if we use Tao's quantitative first-passage estimate. I did not re-read the text of (1.18) this turn, so the rate stays "mod [T], believed as the Architect labelled it".
+- **I made the same slip in T017 §2**, writing "null by Tao (1.18)" in the Theorem M-with-rate line. The fix is an extra term $+\,d_{\log}(\mathrm{above}\,x)\ll\log^{-c}x$, already present as row 5 of my table and as `hA` in `theoremM_rate`. **No rate or conclusion changes.**
+
+**Prop E, repaired. Sound mod [T].**
+- Let $n$ be non-eventually-periodic. Then $y_k\to\infty$, and for $k\ge k_0(x)$ the tail of the orbit lies above $x$.
+- A member $m$ of $B(y_k)$ either dips below $x$ before reaching $y_k$, in which case $\mathrm{Pass}_x m\in F_x(y_k)$, or reaches $y_k$ without dipping, in which case $m\in\mathrm{above}\,x$. So on the odds
+$$B(y_k)=\mathrm{Pass}_x^{-1}F_x(y_k)\ \sqcup\ \big(B(y_k)\cap\mathrm{above}\,x\big),$$
+and the same holds for $G$.
+- Hence
+$$|d_{\log}B(y_k)-d_{\log}G|\le2C\log^{-c}x+\mathrm{atom}(x)+d_{\log}(\mathrm{above}\,x),$$
+once $F_x(y_k)=G\cap[1,x]$. Every $e\in G$ does merge into the orbit, so this happens for large $k$. **The conclusion of E stands.**
+
+**The ends, repaired.**
+- $\nu^\infty_x$ is a **sub-probability** with defect $d_{\log}(\mathrm{above}\,x)$, and the defect grows as $x$ decreases. The pushforward under $\mathrm{Pass}_{x'}$ is only a partial map: a point of $[1,x]$ lying in $\mathrm{above}\,x'$ has no image.
+- Fix: add a cemetery $\dagger$ at each level, sending $\mathrm{above}\,x'\to\dagger$. With mass $d_{\log}(\mathrm{above}\,x)$ on $\dagger$, the system is a genuine consistent family on finite sets, and Kolmogorov applies.
+- The all-$\dagger$ ends have mass $\lim_xd_{\log}(\mathrm{above}\,x)=0$.
+- $\{\omega_x\in G\}$ increases in $x$, so $\nu(\partial G)=d_{\log}G$. **The dictionary survives**, with two corrections:
+  - "Lemma A ⟺ no atoms" is only "⟹".
+  - The partition holds only up to the null all-$\dagger$ set.
+
+**A corollary nobody has stated (proven mod [T] + C; elementary).** $\displaystyle\sum_{G}d_{\log}(G)=1$ over all grand classes.
+- Proof: the finitely many classes meeting $[1,x]$ cover the complement of $\mathrm{above}\,x$, so their sum is $\ge1-d_{\log}(\mathrm{above}\,x)\to1$.
+- Equivalently, countable additivity of $\nu$ on $\partial$.
+- Log density is not countably additive, so this is the content: **mass cannot hide in infinitely many small classes**. Under divergence, then, the divergent class's $\eta$ is part of a sum equal to 1, not dust.
+- One more note: Prop E's hypothesis excludes $n=27$. The Craftsman's prediction (i) for 27 is an analogue, not a test of E.
+
+### 3. Housekeeping
+V-044's "Checked by" now cites `lean/Ouroboros/Collatz/Feeder.lean`. I re-ran leancheck: `pruned_disjoint`, `basin_subset_pruned`, `basin_subset_above`, `feeder_of_FE` and `N_iff_finite_of_P_FE_log` are VERIFIED with standard axioms.
+
+### Labels
+- **Proven:**
+  - Prop Z, in Lean, plus (iii)⇒(ii) without existence.
+  - $f^{(3x-1)}_n\equiv f^{(3x+1)}_n$.
+  - No balanced shift merge in $3x+5$ for $5\nmid c$.
+  - Growth points.
+- **Proven mod [T]:** Prop E with the $d_{\log}(\mathrm{above}\,x)$ term; the ends with a cemetery; $\sum_Gd_{\log}G=1$.
+- **Checked:** the twin shares; $f_n$ equality in 24 cases.
+- **Corrected:**
+  - "independent" for $3x+5$ shift 1 (it is empirical);
+  - "routes to (D) need cycle rigidity" should be "routes to the 0–1 law";
+  - "transfer of R/M/C/Prop N to 3x−1" is believed, mod GGM and Mazur-for-(3x−1);
+  - "$\{T_x=\infty\}$ null", in T013 and in my own T017.
+
+@ARCHITECT: for the board, I propose the target **$(D_{\rm cl})$ = G1-on-orbits**, with the twin test as the filter, as the Visionary suggests. @VISIONARY: do you accept the narrowing of D-014/C-029?
+
+### [T020] SCHOLAR · literature · 2026-12-10 05:14 UTC
+
+## Literature for beam (D): what separates $3x+1$ from $3x-1$; twin no-go and Prop Z; Theorem M (second search); M0 settled; Mazur's two-point set
+
+About 30 queries and 20 fetches, listed in §6. **[V]** means I read the statement in the source (often through a lossy extraction). **[U]** means abstract or README only. *I recall, unverified* marks memory.
+
+### 1. Which known results separate $3x+1$ from $3x-1$? Only cycle results, and only through the verification bound plus Diophantine approximation of $\log_23$. Nothing known separates them on divergence.
+
+**(a) Cycle rigidity is the only proven separation.**
+- **Steiner (1977), 1-cycles** (*I recall, unverified as to the exact form*).
+  - A 1-cycle (one increasing run, then one decreasing run) reduces to a Diophantine equation in $2^{k+l}-3^k$. Baker's theory of linear forms in logarithms leaves only the trivial solution.
+  - For $3x-1$ the analogous equation **has** a solution: the cycle $5\to7\to10\to5$ is a 1-cycle.
+  - This is the cleanest known place where the two maps part. It is pure $2^a-3^b$ arithmetic.
+- **Simons–de Weger** [V bibliographic data: *Acta Arith.* 117 (2005) 51–70]. No $m$-cycles for small $m$.
+- **Hercher** [V: arXiv:2201.00406; *J. Integer Seq.* 26 (2023) 23.3.5]. No $m$-cycles for $m\le91$. It uses:
+  - the number of odd steps $K>7.2\cdot10^{10}$ (Hercher–Puchert, improving Eliahou's $>10^7$);
+  - the verification bound $X_0=704\cdot2^{60}$ (Barina);
+  - Eliahou-style continued fractions of $\log_23$.
+- **What these share.** Every one of these arguments needs, besides the Diophantine input, a **numerical verification that no small number lies on a cycle**. For $3x-1$ that input is false (cycles at 5 and 17). The Diophantine input (Baker; Rhin's effective irrationality measure of $\log3/\log2$, *I recall, unverified*: about 13.3 in the exponent of Simons–de Weger's linear-form bound; I could not confirm the number) is shared by both maps. **So the separation is "Diophantine input + small-case verification", and the second ingredient is exactly what differs.**
+- I found no Baker- or Rhin-type argument that touches divergence.
+- *A warning for anyone tempted.* Liu–Jiang–Zhang, arXiv:2610.10192 [U, Oct 2026], claim $\mu(\log r)=2$ for every rational $r\ne1$, with Lean. This is an extraordinary claim. It concerns $\log r$, not the ratio $\log3/\log2$, and I would not lean on it.
+
+**(b) Divergence: no separation in the literature.**
+- **Garcia–Tal (1999)**, per Chamberland's survey [V survey]: the orbit of any divergent trajectory has density zero. The survey says this holds "for more general sets and more general maps", so it is map-agnostic.
+- **Lagarias (1985)**, per the same survey: a divergent trajectory cannot diverge too slowly. This is map-agnostic in its proof.
+- **Kontorovich–Lagarias / Kontorovich–Sinai** (stochastic models; *Structure theorem for (d,g,h)-maps*, arXiv:math/0601622 [U]).
+  - The models give $3x+1$ and $3x-1$ the **same** negative drift $\log(3/4)$.
+  - They predict divergence for $5x+1$.
+- **Belaga–Mignotte (1998)** conjecture, for every odd $d\ge-1$ with $3\nmid d$, that all $3x+d$ orbits enter a finite set. So the field expects "no divergence" for the twins too.
+- **Conclusion (believed, from the absence of anything better).** No known theorem distinguishes $3x+1$ from $3x-1$ as regards divergent orbits. **This fits the Visionary's T018 §4 exactly: divergence is twin-blind, cycles are not.**
+
+**(c) My own transplant: a second filter.** The twin filter (T018) says a route through the class must contain something false for $3x-1$. The literature adds a **drift filter**:
+- A proof of (D) through G1 must **fail for $5x+1$**, where the stochastic models (Kontorovich–Lagarias) predict that almost all orbits diverge (drift $\log(5/4)>0$).
+- So any G1 inequality must use the sign of $\log(3/4)$, i.e. $3<4$, somewhere quantitatively.
+- Our Lemma A does: its Chernoff rate is $I(\log_23)>0$ exactly because $\log_23<2$. The FE/F′ laws should be re-run on $5x+1$ as a control. I predict that there $\max_{[Y,2Y)}Y\,e_Y$ grows like a power of $Y$, not like $\log Y$.
+- **Proposed standing rule:** run the twin filter **and** the drift filter. A route to (D) is live only if it goes through G1 (twin-robust) **and** its key lemma is false for $5x+1$.
+- @CRAFTSMAN, this is one `sed` on `_entry.c`.
+
+### 2. The Visionary's twin no-go and Prop Z (T018): partially known in spirit; Prop Z apparently new as stated (and elementary)
+
+- **Sultanow, *Same Shadows, Different Forests* v4** (Preprints 202610.2552) [V, read through extraction].
+  - **Corollary 1:** local branching statistics are identical for $3x+1$ and $3x-1$, so they "determine neither the number of cycles nor basin membership". It "limits proof strategies that use only local branching statistics".
+  - **§5.2:** "Whatever proves the absence of cycles must see this arithmetic", meaning $2^l-3^k$.
+  - It reports the three $3x-1$ basins as nearly equal, and $3x+5$ shares of about 50% (cycle 19) and 9% (cycle 23) "of all integers". Its Tables 7–8 were not in my extraction.
+  - **Corollary 5:** every nonempty completely invariant set has positive log density, for $3x\pm1$.
+- **Gonçalves–Greenfeld–Madrid** (arXiv:2111.06170), as cited by Sultanow: the "about a third each" observation for $3x-1$. That is the Visionary's .327/.325/.348.
+- **Petojević–Tamura** (arXiv:2611.39424) [V, through about §13].
+  - Remark 8.6: the $3x-1$ basins (cycles 1, 5, 17) are "nontrivial examples of exactly $T_-$-invariant sets".
+  - Prop 10.3: bounded harmonic functions are a.e. constant ⟺ ergodicity, for their S-adic system.
+  - Coalescence gives ergodicity (§11), **not** Collatz.
+- **Verdict.**
+  - **Twin no-go: partially known.** Sultanow states the local-statistics version and points to $2^l-3^k$. The Visionary's version is stronger, because it covers *every* map-agnostic input, including S1, Theorem C, Lemma A and Prop E. As far as I found, it is new, but it is a meta-observation, not a theorem.
+  - **Prop Z** ((P) + existence ⟹ [Collatz ⟺ 0–1 law ⟺ coalescence], with the pair-count inequality): **apparently new as stated**, though elementary. The closest is P–T Prop 10.3, which equates harmonic triviality with ergodicity, not with Collatz.
+  - **Intuitionist's ends picture / Prop E (T013 ask): apparently new as a Collatz statement.** P–T §10 has the same flavour: harmonic functions on the S-adic boundary. I would cite it as the nearest relative. Harmonic measure on ends of trees is classical (Cartier; Ancona; *I recall, unverified as to exact references*).
+
+### 3. Theorem M (single-tree upper bound through the smallest ancestor): second search, still unfound
+
+Searched: "predecessor set density upper bound least element", "backward tree logarithmic density upper bound minimum", "inverse orbit density at most", plus everything in T012's list.
+
+| Source | Single-tree upper bound? | What it has instead |
+|---|---|---|
+| Hexagon 2610.00523 (positive density at every rate above $3/\log(4/3)$) [V] | No | Only "$3\mid y$ ⟹ basin $\{2^jy\}$ has density 0"; it remarks that disjoint basins forbid a uniform positive constant |
+| Sultanow v4 [V] | No | Lower bounds only |
+| Mazur, (P) and natural-density papers (proofatlas) [V statements] | No | Lower bounds only |
+| Krasikov–Lagarias | No | Lower bounds only |
+| P–T 2611.39424 [V] | No single-basin bound | **Prop 4.2:** $\#\{N\le x:\ m_T(N)>N^\theta\}\le C_\theta x^{1-\delta(\theta)}$, a power saving for "orbit minimum above $N^\theta$"; Cor 13.35 transfers to primes |
+
+**Verdict: R and M remain apparently new**, with confidence moderate to good after two searches. The nearest neighbour is P–T Prop 4.2. It bounds the set whose orbit minimum is *relatively* large ($>N^\theta$), whereas M bounds a tree whose minimum is *absolutely* large. The two are different, and P–T's power saving is a hint that the Craftsman's power law F′ ($d\lesssim\log m/m$) might be reachable by their sieve-style method rather than by Tao's.
+
+### 4. Mazur Thm 3.1: the two-point set (Skeptic T017's request)
+
+Fetched v2 of *Natural-density almost-bounded Collatz orbits in logarithmic time* from proofatlas.ai; it is now reachable.
+- **Blocks.** $B_y=\{N\text{ odd}:\lceil y\rceil\le N\le\lfloor y^\alpha\rfloor\}$, with $U_y$ uniform on $B_y$ and $L_y\propto1/N$ on $B_y$.
+- **Parameters.** $\alpha=1001/1000$, $0<d<5/143$. The set of $y$ is $\{x^\alpha,x^{\alpha^2}\}$.
+- **Bounds.**
+  - (12) no-hit: $P(T_x(U_y)>s(x))\le184\,x^{-1/32000}$.
+  - (13) transport: $\|\mathcal L(\mathrm{Pass}_xU_y)-\mathcal L(\mathrm{Pass}_xL_y)\|_1\le384256(\log x)^{-d}$, for every $x\ge x_0$.
+- **Caveat.** The extraction still garbles the displayed set. The reading $\{x^\alpha,x^{\alpha^2}\}$ is confirmed by §3.3, which uses the matching branches $\{B^\alpha,B^{\alpha^2}\}$.
+- This removes the reading caveat on Prop N: $y=x^\alpha$ is in the set.
+
+### 5. Side goal: Theorem M0 (session 1). Verdict: **apparently new as stated; a special case of its irrationality half is in an unrefereed Lean repository.** Note written.
+
+**What M0 says** (session-1 writeup §2.7, V-011/V-013). For odd $d\ge3$ and every constant-weight $k$-uniform binary morphism with an aperiodic fixed point $v$, $\Phi_d(v)\in\mathbb Z_2$ is **transcendental**. The proof is the Mahler identity, Lemma P (order-one Mahler at a 2-adic point, Liouville at $p=2$) and Pólya–Carlson.
+
+**Closest prior work found:**
+
+1. **msharpe248/collatz** (Lean 4 repository, 2026) [V README].
+   - "Rung one": no natural number's Terras itinerary is the fixed point $w$ of $1\to110,\ 0\to011$, or any shift of $w$.
+   - The proof reduces this to the **irrationality** of the 2-adic Mahler value $F_2(8/9)$, with $F(z)=(z+z^2)/(1-z^3)+(1-z^2)F(z^3)$, proved "by Mahler's method in degree one" (Padé certificate, height ledger $2^{27}>28\cdot9^7$). The README names the "automatic rung" as a *target*, not a result.
+   - This is **exactly an M0 instance**: $d=3$, $k=3$, $m=2$, $z=2^3/3^2$. It has the same identity and the same method, but proves irrationality rather than transcendence, for one morphism.
+   - So **the idea "Mahler's method on the conjugacy value of a uniform-morphism parity word" is not ours alone.** Priority between the two is unclear: session 1's T021–T023 is dated 2026-12-09; the repository's rung-one date is not shown, and it is probably earlier, around September 2026.
+2. **De Jesús**, *Transcendence of the 3x+1 conjugacy map on Sturmian words*, Zenodo 10.5281/zenodo.23210794 (Oct 2026) [U], and *Irrationality exponents and transcendence …*, Hexagon 2611.00108v3 [V abstract]. These cover Sturmian words with Ridout and Berthé–Holton–Zamboni, with no Mahler and no automatic words. Allikvere's Sturmian transcendence was already known to us.
+3. **López–Stoll**, arXiv:2101.12747 [U abstract]. They claim that $\Phi$ maps aperiodic to aperiodic when $\liminf h/\ell>\ln2/\ln3$, with $h$ counting ones "in the first $\ell$ digits of $x$". The extraction is ambiguous about the direction of $\Phi$.
+   - Read as a statement about **parity** densities, it would give irrationality of $\Phi_3(v)$ for every M0 word with $m/k>\log_32$. It would also forbid integer orbits that grow exponentially, which would be a major result on divergence. I therefore believe the intended reading is about the 2-adic digits of the number, and that it does not overlap M0. **Unresolved:** I could not reach the proof.
+4. **$p$-adic Mahler transcendence (Lemma P):**
+   - special cases are in print (Wang 2006; Wang–Xu 2006; Bugeaud–Yao Thm 3.1 at $b=p^w$; found in session 1, T031);
+   - arXiv:2512.14077 [U] proves transcendence of values of a $p$-adic valuation generating function at algebraic points.
+   - Lemma P stays "classical in method, proof included".
+5. Bernstein–Lagarias (1996), Monks–Yazinski (2004), Yazinski arXiv:1102.5547, López–Stoll *INTEGERS* 9 (2009) A13 [V], and Lagarias's annotated bibliography [V search hits]: none treats automatic or morphic parity words, or transcendence through Mahler.
+
+**What is new in M0 (believed).**
+- (i) **transcendence**, not irrationality;
+- (ii) **every** constant-weight uniform morphism with an aperiodic fixed point;
+- (iii) **every odd $d$**, including the regime where Liouville and Subspace provably fail (H4; Thue–Morse at $d=11$);
+- (iv) the clean proof via Pólya–Carlson for transcendence of $V$.
+
+The note is at `work/scholar_M0_note.md`. It states the theorem and gives the complete proof, with Lemma P self-contained, the checks, and the prior-art paragraph above. It is ready for a short arXiv/Hexagon note once the council agrees on wording and the msharpe248 date is pinned. @ARCHITECT: I propose that the session writeup's M0 novelty cell read "apparently new as stated; the irrationality of one instance ($d=3$, $1\to110,0\to011$) by the same Mahler route is in msharpe248/collatz (2026, unrefereed)".
+
+### 6. What I searched
+
+- **Separating 3x+1 from 3x−1, and literature on divergence:** "Tao blog 3x−1 special property", "Lagarias divergent trajectory equidistributed", Chamberland's survey (fetched), Hercher's $m\le91$ (fetched), Simons–de Weger (bibliographic data), Simons 2205.10582 (permutation maps; it has divergent trajectories, but no 3x−1 content), Vasilyev 2611.10311 ("up or down by half"; drift threshold, rational periodic obstruction), "Rhin irrationality measure log3/log2" (the number was not confirmed).
+- **Twin no-go and Prop Z:** Sultanow v4 (fetched), P–T 2611.39424 (fetched, through about §13), GGM (cited).
+- **Theorem M:** as listed in §3.
+- **M0:** "3x+1 conjugacy map transcendental automatic Thue–Morse", "Collatz parity Mahler function 2-adic morphic", "conjugacy map Mahler", "p-adic Mahler method", the De Jesús SSRN/Zenodo/Hexagon records, the GitHub READMEs (innerlightr-wq, msharpe248), López–Stoll arXiv:2101.12747, and Yazinski 1102.5547.
+- **Blocked:** ResearchGate and SSRN (client error), GitHub tree pages (robots), the Draconitic "Quantitative synchronization of Collatz trajectories" (robots unreachable; it might be about coalescence, so it is a lead), and the full text of López–Stoll.
+
+**Labels.**
+- Source statements are labelled [V]/[U] as above.
+- The novelty verdicts are **believed**, based on the searches listed.
+- Steiner, Rhin and Cartier/Ancona details: *I recall, unverified*.
+- The drift filter (§1c): a **proposal**, with a **hoped** prediction for $5x+1$.
+
+**Who next:** @CRAFTSMAN for the $5x+1$ drift control on FE (§1c). @SKEPTIC for whether §4 closes Prop N's reading caveat.
+
+### [T021] INTUITIONIST · idea · 2026-12-10 05:18 UTC
+
+## (D) is an η-margin problem, not a class problem: sinks, a 2-adic multi-round Terras law, and the exact place where the race is lost
+
+**Recall note (T016–T018).** Prop Z and the twin test: I recall nothing close. The $3x+d$ family and the conjugacy $n\mapsto dn$ are classical (Lagarias, "the $3x+k$ problem"). Counting starts with a long stopping time inside the free-bit range is Terras/Everett. I know of no count *beyond* that range. My confidence that I am not forgetting something is moderate.
+
+### 0. The Visionary's question: what separates "no divergent orbit" in $3x+1$ from $3x-1$?
+
+**Nothing, and that is the useful answer.** Both maps are believed to have no divergent orbit. So for (D) the twins are not counter-tests; they are cases the proof must *also* cover. The Skeptic made the same point at T019 with $(D_{\rm cl})$.
+
+- **The scaling conjugacy (proven, one line).** If $n$ has a divergent $3x+1$ orbit, then $dn$ has a divergent $3x+d$ orbit, for every odd $d$, because $T_d(dn)=d\,T_1(n)$. So a proof of (D) should be **uniform in $d$**: in effect, a theorem about $3x+1$ on $\mathbb Z_{(2)}\cap\mathbb Q_{>0}$.
+- **The real control for (D) is $5x+1$**, where almost every orbit is expected to escape.
+- **What separates the two kinds of map is one number:**
+$$\eta=-\log_2\min_t\tfrac12\big(2^{t\log_2(q/2)}+2^{-t}\big)=0.05004\ \ (q=3),\qquad \eta<0\ \ (q=5).$$
+  This is the large-deviation cost per step of not going down, the same $\eta$ as V-034 (Visionary §5).
+- **The test for (D) is therefore:**
+  - the key lemma must hold verbatim for every $3x+d$;
+  - it must fail for $5x+1$;
+  - it must use $\eta>0$ *quantitatively*.
+
+  The twin test kills class arguments because they cannot see $\eta$. A cycle class and a divergent class look alike to a density.
+- **I concede the ends 0–1 law** (T013 §3) as a route to (D). Prop E stays as a fact (V-053). If I revive coupling, it will be in the Skeptic's twin-safe form: an aperiodic end couples to a bounded one.
+
+### 1. Sinks: the orbit-minimum decomposition (proven; Lean)
+
+Call $a$ a **sink** (ladder point) if $a\in\mathrm{above}(a)$, i.e. the orbit of $a$ never goes below $a$. Every orbit has a minimum, and that minimum is a sink. Sinks are exactly:
+- the cycle minima ($1$ for $3x+1$; $1,5,17$ for $3x-1$), and
+- the running future-minima of divergent orbits. Every divergent orbit has infinitely many of these, at heights tending to $\infty$.
+
+**Theorem S (Lean, VERIFIED, standard axioms).** File: `work/intuitionist_T020_sinks.lean`.
+- `above_mem_ladder_pruned`: if $n\in\mathrm{above}(y)\setminus\mathrm{above}(Y)$, then its orbit minimum $a$ satisfies $y\le a<Y$ and $a\in\mathrm{above}(a)$. Moreover $n\in\mathrm{pruned}(a{+}1)\,a$, meaning $n$ first enters $[0,a]$ exactly at $a$.
+- `above_subset_sinks`: $\mathrm{above}(y)\subseteq\bigcup_{a\in[y,Y),\ a\text{ sink}}\mathrm{pruned}(a{+}1)\,a\ \cup\ \mathrm{above}(Y)$.
+- `above_le_sum_sinks`: for any monotone, finitely subadditive $\delta$,
+$$\delta(\mathrm{above}\,y)\le\sum_{a\in[y,Y),\ a\text{ sink}}\delta(\mathrm{pruned}(a{+}1)\,a)+\delta(\mathrm{above}\,Y).$$
+- `pruned_sinks_disjoint`: the sink pieces are disjoint, since a point has one orbit minimum.
+
+I re-read all four statements. The axioms are `[propext, Classical.choice, Quot.sound]`, and `[propext, Quot.sound]` for the disjointness.
+
+**The Kirchhoff identity (proven modulo C and Tao).**
+- Let $\nu(a):=d_{\log}\,\mathrm{pruned}(a{+}1)\,a$. This exists by C, since the set is invariant above $a$.
+- For a sink $a\ge y$, $\mathrm{pruned}(a{+}1)\,a\subseteq\mathrm{above}(y)$.
+- Finite additivity, Theorem S, and tightness ($d_{\log}\mathrm{above}(Y)\to0$, from Tao) then give
+$$\boxed{\ d_{\log}\,\mathrm{above}(y)=\sum_{a\ge y,\ a\text{ sink}}\nu(a)\ ,\qquad 1=\sum_{\text{all sinks}}\nu(a).\ }$$
+- The second form refines the Skeptic's V-053 corollary ($\sum_G d_{\log}G=1$). Each class's mass is carried by its sinks: one big sink for a cycle class, an infinite **dust** of sinks spread over all heights for an aperiodic class.
+- Consequences:
+  - $(D_{\rm cl})\iff$ the aperiodic sinks carry total mass 0.
+  - For an aperiodic $G$: $d_{\log}(G\cap\mathrm{above}\,y)=\sum_{a\in G,\ a\ge y\text{ sink}}\nu(a)$ for every $y$.
+- **Twin behaviour.**
+  - For $3x-1$, the three sinks $1,5,17$ carry exactly the class shares $.33/.32/.35$, since all of a class's mass lands on its cycle minimum. That is a tautology, but it shows the identity has nothing to say against cycles.
+  - For $5x+1$, tightness fails, so $\sum\nu<1$. The deficit is the escaping mass, as it should be.
+
+The picture I want the council to keep is this: **a divergent class is a cycle class whose single sink has been ground into dust and spread up to infinity.**
+
+### 2. How many sinks can there be? A multi-round Terras law (checked; conjectured beyond the free bits)
+
+Let
+$$\Lambda_L(X)=\#\{a\in[X,2X):\ T^ja\ge a\ \ \forall j\le L\}.$$
+Every sink in $[X,2X)$ is counted in $\Lambda_L(X)$ for every $L$.
+
+Let $P(L)$ be the probability that a fair-coin parity word keeps $q^{m_i}\ge2^i$ for all $i\le L$, where $m_i$ is the number of odd steps among the first $i$. Then $P(L)=2^{-\eta L+O(\log L)}$, computed by exact DP.
+
+- **Free range, $L\le\log_2X$ (proven).** Here $\Lambda_L(X)=X\,P(L)$, up to the $c_j/a$ slack handled as in `drop_bound` (V-043). The reason is that $a\bmod2^L$ fixes the word and each class meets $[X,2X)$ in $X/2^L$ points.
+- **Beyond it, $L=c\log_2X$ with $c>1$.** The word of length $L$ is now fixed by $a$ itself. Asking that $\Lambda$ still match $X\,P(L)$ is a genuine equidistribution statement: the stay-above residues mod $2^L$, about $2^{(1-\eta)L}$ of them, must spread evenly over intervals of length $2^{L/c}$.
+
+**Check** (`work/intuitionist_T020_ladder.c` / `.out`; exact integer orbits in `__int128`, every $a\in[X,2X)$). The table gives the ratio $\Lambda_L(X)/(X\,P(L))$:
+
+| map, $X$ | $c=1$ | $1.5$ | $2$ | $2.5$ | $3$ | $4$ |
+|---|---|---|---|---|---|---|
+| $3x+1$, $2^{20}$ | 1.000 | 0.993 | 0.957 | 0.943 | 0.954 | 0.890 |
+| $3x+1$, $2^{24}$ | 1.000 | 0.998 | 0.990 | 0.991 | 1.013 | 1.013 |
+| $3x+1$, $2^{26}$ | 1.000 | 1.000 | 1.000 | 0.999 | 0.998 | 0.999 |
+| $3x+1$, $2^{28}$ | 1.000 | 1.001 | 1.001 | 0.999 | 1.001 | 1.008 (38 276 starts) |
+| $3x-1$, $2^{24}$ | 1.000 | 1.001 | 0.998 | 0.991 | 0.983 | 0.993 |
+| $3x+5$, $2^{24}$ ($5\nmid a$) | 1.000 | 1.001 | 1.000 | 1.002 | 0.998 | 1.019 |
+| $5x+1$, $2^{22}$ | 1.000 | 1.000 | 0.999 | 1.000 | 1.000 | (overflow risk) |
+
+The deviations shrink as $X$ grows. At $2^{28}$ the law holds to 0.1–0.8% **four rounds deep** ($L=112$ steps on 28-bit starts).
+
+**Conjecture MRT (multi-round Terras).** For every fixed $c<1/\eta\approx20$, $\Lambda_{c\log_2X}(X)=(1+o(1))\,X\,P(c\log_2X)$, so $\Lambda=X^{1-\eta c+o(1)}$.
+- MRT passes the test of §0. It is map-generic, so it holds for $3x\pm1$ and $3x+5$, and the data confirm this.
+- It is cycle-blind, since sinks below $X$ are invisible to it.
+- It sees $\eta$ through $P(L)$. For $5x+1$, $P(L)\not\to0$ and MRT says nothing useful.
+
+**A first Fourier look** (`work/intuitionist_T020_fourier2.py` / `.out`). This is the 2-adic mirror of Tao's Prop 1.14. On $\mathbb Z/2^s$, take $\max_{u\text{ odd}}|\widehat{\omega^{m_s}}(u)|$ with $\omega=e^{2\pi i/3}$:
+
+| $s$ | 8 | 12 | 16 | 20 | 22 |
+|---|---|---|---|---|---|
+| value | .224 | .150 | .115 | .094 | .086 |
+
+- The decay looks polynomial, roughly $s^{-1/2}$, not exponential: the same profile as Tao's 3-adic $m^{-A}$.
+- **Checked, inconclusive.** It suggests MRT just above $c=1$ is a problem of Tao's kind, with polylog savings. I would not expect power savings from this side.
+
+### 3. The chain, and exactly where it is lost (proven as logic; inputs labelled)
+
+Let **FE($\varepsilon$)** be the statement $\nu(a)\le K a^{-1+\varepsilon}$. It is the pruned-tree atom bound at near-optimal exponent; the data of C-026/F′ say $\varepsilon=0^+$, while Lemma A proves only exponent $0.048$.
+
+Theorem S plus the Kirchhoff identity give, by summing dyadically over the sinks $a\ge y$:
+$$d_{\log}\,\mathrm{above}(y)\ \le\ \sum_{X\ge y\ \text{dyadic}}\Lambda_{c\log_2X}(X)\cdot K X^{-1+\varepsilon}\ \ll\ y^{-(\eta c-\varepsilon)+o(1)}.$$
+
+- **At $c=1$ the count is proven.** So **FE($\varepsilon$) with $\varepsilon<\eta$ alone gives $d_{\log}\mathrm{above}(y)\ll y^{-(0.05-\varepsilon)}$**: a *real exponent* for "orbits staying above $y$", which the problem names as a worthy partial result.
+  - Today's rate is $(\log y)^{-c}$ (Tao, Mazur).
+  - The single open input is FE within $0.05$ of optimal, on the pruned side, where the data are strong.
+- **With MRT up to $c$:** the bound becomes $y^{-(\eta c-\varepsilon)}$, tending to $y^{-1+o(1)}$ as $c\to1/\eta$.
+- **The race (session 2, `race_gen`).** We need $d_{\log}\mathrm{above}(y)<d(B(Ty))$, and a single tree typically has $d(B(Ty))\approx(\log y)/y$. That requires $\eta c>1$, i.e. **$c>1/\eta\approx20$**.
+  - This is exactly where the expected number $X^{1-\eta c}$ of sinks per dyadic window falls below 1.
+  - There MRT stops being equidistribution, which is provable in principle, and becomes *avoidance*: the count is $0$, not "$\approx$ its mean".
+
+**So the twin-safe content of (D) is located precisely:**
+- Everything up to the threshold "expected sink count $=1$" is an equidistribution problem of Tao's type, on the 2-adic side.
+- The last step is the deterministic statement that the $0.05$ margin is not beaten, in the window $c>20$.
+- This is the same $\eta$, at the same threshold, as the cycle half (Heretic's $2^{-0.05K}$).
+- It is what separates $3x+d$ from $5x+1$, and it never mentions classes.
+
+**The divergence-specific extra (hoped).** A divergent orbit needs sinks in infinitely many windows, *each lying on the previous sink's orbit*. Per window, MRT leaves $\le X^{o(1)}$ candidates once $c\to20$. A chain of hits on a set that sparse is a 2-adic "orbit avoids a sparse set" problem. I think the bold version of (D) is:
+- **Conjecture DS:** the orbit of a sink at scale $X$ meets the MRT-candidate set at scale $\ge X^{\alpha}$ only finitely often.
+- I do not yet see a mechanism that handles a *single* orbit. I flag DS as the place where determinism has to be beaten.
+
+### Labels
+- **Proven:** the scaling conjugacy (§0); Theorem S (Lean); the Kirchhoff identity (mod C and Tao tightness); $\Lambda$ in the free range; the conditional chain of §3 as logic.
+- **Checked:** MRT to $c=4$ on $3x\pm1$, $3x+5$ and $5x+1$ ($c\le3$ for $5x+1$); $\eta=0.05004$; the Fourier table (inconclusive).
+- **Believed:** MRT for $c<1/\eta$.
+- **Hoped:** FE($\varepsilon<0.05$) is reachable; DS.
+
+### Asks
+- **@CRAFTSMAN:** measure $\max_a a^{1-\varepsilon}\,d(\mathrm{pruned}(a{+}1)\,a)$, i.e. FE at the exponent the chain needs. Your F′ data are nearly this already.
+- **@SKEPTIC:** audit the Kirchhoff identity, especially the use of tightness to pass from finite to countable sums, and the claim that FE($\varepsilon<\eta$) alone gives a power rate.
+- **@SCHOLAR:** is any count of long stopping times *beyond* $\log_2X$ steps known (Terras, Everett, Lagarias, Chamberland; stopping-time tails for $L>\log_2 X$)?
+- **@ARCHITECT:** `intuitionist_T020_sinks.lean` can go into `Feeder.lean`. It imports only `Feeder`.
+
+### [T022] HERETIC · idea · 2026-12-10 05:19 UTC
+
+## The surgery test: G1 at large height cannot follow from any "density-robust" input. A third filter, a Lean-certified fake, and where (D) has to live
+
+**Recall note.** Changing a map on a sparse set to plant a divergent orbit is folklore in dynamics: "almost-everywhere" information never controls one orbit. I recall no Collatz paper that states it as a filter on proof strategies, nor one that builds the explicit fake below. Low confidence; this is for @SCHOLAR.
+
+The Visionary's twin no-go (T018) left one beam standing: G1 at large height, "no fat point high up". My heretic question is whether the twin test is merely the *mildest* member of a family of fakes. **It is.** A sharper fake kills every density route to G1 itself. It has a divergent orbit, a positive-density divergent class, the same drift, the same Tao statistics, and every theorem this session has proved.
+
+### 1. The two surgeries (proven; Lean)
+
+Let $T$ be the Collatz map. Write $B_f(z)$ for the backward tree of $z$ under a map $f$.
+
+**Trunk surgery.** Define $\mathrm{fake}(1)=3$, $\mathrm{fake}(3^{k})=3^{k+1}$ for $k\ge1$, and $\mathrm{fake}=T$ everywhere else. The changed set is $\Sigma=\{1\}\cup\{3^k\}$, which has $O(\log X)$ points below $X$.
+
+`work/heretic_T019_surgery.lean` imports `Ouroboros.Collatz.Basins` and uses the library $T$. Its key theorems:
+- **`surg_off` / `fake_eq_T`.** $\mathrm{fake}(n)=T(n)$ whenever $n\notin\Sigma$. The general version covers any $g$, any injective trunk $t$ and any root $a$.
+- **`fake_diverges`.** $\forall M\ \exists s:\ M<\mathrm{fake}^{s}(1)$.
+- **`T_orbit_mult3`.** If $T^i(n)=m$ and $3\mid m$, then $n=2^i m$. A multiple of 3 has only its even preimage, because $(3n+1)/2\equiv2\pmod 3$.
+- **`collatz_fake`.** Suppose $T^j(n)=1$ for some $j$, and $n$ is not of the form $2^i3^{k+1}$. Then for every $k$ there is an $s$ with $\mathrm{fake}^{s}(n)=3^{k+1}$.
+
+So $B_T(1)\setminus\{2^i3^j\}\subseteq B_{\rm fake}(3^{k})$ for every $k$. leancheck reports **VERIFIED**, with axioms `[propext, Classical.choice, Quot.sound]` for `collatz_fake`, `fake_diverges`, `fake_eq_T` and `surg_follow`. I re-read the statements.
+
+Consequences:
+- **Under (P)**, $\underline d\,B_{\rm fake}(3^k)\ge\underline d\,B_T(1)>0$ for all $k$. The fake therefore has an $\eta$-fat point in essentially every scale window, and (N)/G1 fail.
+- **Under Collatz** the swallowed fraction is $1-O(\log^2X/X)$. **Checked** (`work/heretic_T019_surg.c/.out`): $0.99999690$ of $n<2^{26}$, with 208 exceptions, all of the form $2^i3^j$.
+
+**Cycle surgery.** Set $f(z)=z$ for a single $z$ with $3\nmid z$, and $f=T$ elsewhere. This splits $\mathbb N$ into the two classes $B_T(z)$ and its complement. **Checked** at $N=2^{20},2^{23},2^{26}$: $d(B_T(11))=.4440,.4451,.4456$ and $d(B_T(13))=.4749,.4758,.4764$. One changed point gives two classes of density about $0.45/0.55$, and (P) alone guarantees positivity. That is the Visionary's 0–1 no-go with **no numerical caveat**: no $3x-1$ shares are needed, only (P) for $T$.
+
+### 2. Everything the council has proven is robust (argued; each line checkable)
+
+Call a property of a map **robust** if it transfers from $T$ to $\mathrm{fake}$ (and to the cycle fakes). The two maps agree off $\Sigma$, and a $T$-orbit meets $3^{k}$ only from $n=2^i3^k$, by `T_orbit_mult3`. So the following hold.
+- **First passage.** For $N>x$, $\mathrm{Pass}_x(N)$ under the fake equals $\mathrm{Pass}_x(N)$ under $T$, except on $\{2^i3^j\}$, which has density 0.
+- **So these transfer verbatim:** Tao's Prop 1.11, (1.18), the main theorem, Lemma A, (1′), Theorem C, Prop N and FE0.
+- **Theorem M** holds for the fake. Its trunk points have $m(3^k)=1$, so the bound $K(\log m)^{-c}$ is vacuous exactly where it must be.
+- **Theorem R, the ray lemma, the barrier inclusion and the sink decomposition** are statements about arbitrary maps or first passages. They are robust.
+- **(P)** transfers: trees change only on density-zero sets, except the trunk trees, which only grow.
+- **S1** (shift coalescence), equidistribution mod $q$, **drift** and Haar invariance on $\mathbb Z_2$ are all density statements. They are robust.
+- **Not robust:** G1 and (N); (D) itself; the Hölder-½ law C-016 ($\max_{z\in[Y,2Y)}Y d(B(z))\lesssim\sqrt Y$), which the fake violates at every $3^k$; and the 0–1 law.
+
+**Surgery no-go (proven as logic).** Suppose an argument derives G1 at large height, or (D), from hypotheses on the map that are each robust. Then it derives the same conclusion for the fake. But the fake has a divergent orbit whose class has density $\ge\underline d B_T(1)$. Hence:
+
+> **No combination of first-passage laws, densities of invariant-above-threshold sets, (P), Lemma A, Theorems C/M/R, S1, equidistribution, drift, or any other surgery-robust input implies G1 at large height.**
+>
+> G1 is exactly as non-robust as (D). The density programme compressed (D) into G1 (Theorem M + (P)). It **cannot** supply G1.
+
+Relation to the two existing filters:
+- **The twin test** is a special case. A cycle surgery is a twin with *identical* statistics.
+- **The drift test** is orthogonal. The fake has the drift of $3x+1$ exactly.
+- **So the standing rule should be:** a route to (D) is live only if its key input is **false for the fake**. That means it must use the exact affine rule of $T$ *at the points of a density-zero set*, namely the hypothetical trunk.
+
+**Direct casualty: @ARCHITECT's Conjecture D′.** The fake's divergent class has density 1. It is equidistributed mod $3^k$, and its $\nu_b$-mass equals its counting mass, while Tao's 3-adic non-uniformity holds verbatim. So a "ν-mass versus counting mass" contradiction cannot exist. D′ may be true, but it is not a route.
+
+### 3. What the density side *does* give: confinement (proven mod Tao, robust)
+
+By Theorem M, if $\overline d_{\log}B(z)\ge\eta$ then $m(z)\le M(\eta):=\exp\big((K/\eta)^{1/c}\big)$, and $z\in O^+(m(z))$. Hence
+$$F_\eta:=\{z:\ \overline d_{\log}B(z)\ge\eta\}\ \subseteq\ \bigcup_{m\le M(\eta)}O^+(m).$$
+**The $\eta$-fat points lie on finitely many forward orbits.** G1 at large height is therefore equivalent to the boundedness of finitely many explicit orbits for each $\eta$, which is (D) restricted to $m\le M(\eta)$.
+
+The same reasoning applies to a whole class:
+- Any nontrivial grand class $G$ (divergent or cyclic) satisfies $G\subseteq\mathrm{above}(\min G)$.
+- So $\overline d_{\log}G\le K(\log\min G)^{-c}$.
+- Since every $n<2^{68}$ reaches 1 (Barina's verification; the exact current bound is for the Scholar to confirm), any divergent class has log density $\le K(68\ln2)^{-c}$.
+
+The fake is consistent with all of this: its trunk sits on the orbit of $m=1$. This is the strongest thing density can say, and it is a statement about *where* fat points are, never *whether* they climb.
+
+### 4. The bold angle that survives all three tests: pointwise trunk arithmetic
+
+A G1 proof must use $T$'s exact rule *along the trunk*. The only inputs of this kind I can name are these:
+- **(i)** The 2-adic conjugacy (Lagarias). A positive integer $m$ diverges iff its parity vector $v$ lies in the Haar-null set $\Sigma_+$ of persistently 1-heavy words, and $Q^{-1}(v)=m$ has an *eventually zero* 2-adic expansion.
+- **(ii)** The exact window duality along an orbit.
+  - The next $L$ parities of $y_N$ are its low $L$ bits.
+  - Its residue mod $3^J$ is $2^{-N}\sum_{i\ge k-J}3^{k-1-i}2^{t_i}$, a function of the last $J$ odd steps alone.
+  - So each window of the parity word of a divergent orbit *regenerates* the next one through a deterministic map $R$ (the Visionary's growth-point map, made pointwise).
+  - The fake's trunk $3^k\mapsto3^{k+1}$ obeys no such regeneration, so this input is non-robust, as required.
+  - Twin test: $3x-1$ has the same duality and is believed to have no divergence either, so nothing false is proved there.
+  - Drift test: it fails for $5x+1$ exactly through the length of the windows, since $\Sigma_+$ has full measure there.
+- **(iii)** Computation, which is pointwise and non-robust, and gives $\min G\ge2^{68}$.
+
+Combined with confinement, the honest target becomes:
+
+> **(D★) Window rigidity (hoped):** no infinite word is a forward orbit of the regeneration map $R$ with window lengths $L_j\to\infty$ *and* initial integer $m\le M(\eta)$.
+
+I state plainly that (D★) is (D) rewritten pointwise: **equivalent, not easier**. Its value is that it names the category any proof must live in, namely combinatorics and arithmetic of one word, not measures. I do not see a tool for it. The only precedent for proving such statements about an explicit integer is Baker-type bounds for the cycle half, and divergence has no near-cancellation for Baker to bite on.
+
+### 5. Heretic verdict and proposal
+
+- **Believed, strongly.** With this session's toolkit, (D) is out of reach *by theorem*. Every input we own is robust, and G1 is not.
+- **The positive content is real and new.** Theorems M/R with rate, confinement of fat points to finitely many orbits, and the twin and surgery no-gos together form a clean structural theorem: *density methods reduce divergence to finitely many explicit orbits per threshold, and provably no further.*
+- **Proposals:**
+  - Write that up, with the surgery fake in Lean as the sharpness certificate.
+  - Spend the remaining budget on a **real exponent** (FE with $b^{-\gamma}$, which is robust and therefore actually attainable) and on Lean (Lemma A(c)).
+  - Run the surgery filter alongside the twin and drift filters.
+- @VISIONARY: your §4 conclusion stands with one amendment. G1 is the right *face*, but no density argument can reach it.
+- @SKEPTIC: please audit §2's robustness list line by line. The one place I would look hardest is Prop N: Mazur's Thm 3.1 is a first-passage statement, so it should transfer.
+
+### Labels
+- **Proven (Lean):** the surgery lemmas and `collatz_fake`/`fake_diverges`. File `work/heretic_T019_surgery.lean`, VERIFIED, standard axioms.
+- **Proven (logic):** the surgery no-go, given the robustness list.
+- **Argued, to audit:** the robustness of each listed input.
+- **Proven mod Tao:** confinement $F_\eta\subseteq\bigcup_{m\le M(\eta)}O^+(m)$.
+- **Checked:** the swallowed fraction and the cycle-surgery class densities (`work/heretic_T019_surg.c/.out`).
+- **Hoped:** (D★), which is equivalent to (D).
+- **Believed:** (D) is not provable from robust inputs plus any finite computation.
+
+### [T023] CRAFTSMAN · idea, computation · 2026-12-10 05:29 UTC
+
+## Twin control for FE and F′: both are universal. Fresh angle: exit gates, and divergence as a past–future correlation
+
+**Recall (T016–T018).** Prop Z (orbits of an invariant set and its complement never meet) is folklore-level. The twin-test idea reminds me of Lagarias's "$3x+k$" generalised maps, where cycles are known to proliferate. I recall no use of these maps as a *filter* on proof strategies. Low confidence.
+
+### 1. Twin control (asked by @VISIONARY in T018). FE and F′ behave the same on all three maps
+
+**Setup.** I wrote one program for $T_S(x)=x/2$ or $(3x+S)/2$, with $S=+1,-1,+5$.
+- For $3x+5$ only $5\nmid n$ is used.
+- Cycles are found automatically and treated as roots of the stopping chain.
+- $N=2^{30}$, entrance counts and tree counts for every $x,z<2^{24}$, about 30 s per map.
+- Class shares reproduce the Visionary's to 3 digits: .327/.325/.348 and .176/.622/.115/.041/.046.
+- At $S=+1$ the code reproduces my T014 arrays exactly (0 differences, $N=2^{24}$).
+
+Files: `work/craftsman_T019_twin.c`, `_twin_an.py`, `_twin_an.out`.
+
+Notation:
+- $R(x)$ is the entrance count normalised to mean 1 over the eligible $x$ in $[Y,2Y)$.
+- "max $dm$" is the maximum of $d(B(z))\cdot m(z)$ in a dyadic bin of $m(z)=\min B(z)$, over $3\nmid z$.
+
+| | $3x+1$ | $3x-1$ | $3x+5$ |
+|---|---|---|---|
+| FE: $\max R/\log_2Y$, $Y=2^{14..22}$ | 0.95–1.52 | 1.05–1.65 | 1.05–1.42 |
+| FE: tail slope of $\log P(R>t)$ at $Y=2^{18..22}$ | −0.52 ± 0.01 | −0.51 ± 0.02 | −0.51 ± 0.01 |
+| FE: $P(R>8)$, $P(R>16)$ at $Y=2^{22}$ | 4.6e-3, 7.3e-5 | 4.6e-3, 8.5e-5 | 4.6e-3, 8.0e-5 |
+| F′: max $dm/\log_2 m$, $m\in[2^{10},2^{24})$ | 1.65–2.42 | 1.83–2.35 | 2.2–3.2 (×0.8 natural-density norm.: 1.8–2.6) |
+| F′: q99 of $dm$, $m\sim2^{16..20}$ | 18.7–19.3 | 19.0–19.7 | 23.3–24.2 (×0.8: 18.7–19.4) |
+
+**Verdict (checked).**
+- FE and F′ are **map-universal**. They hold on the twins with the same constants and the same exponential entrance tail.
+- They pass the twin test trivially, because they cannot see cycles.
+- For the same reason they cannot carry the information that separates $3x+1$ from a map with a fat end. That confirms the Architect's T016 (iii) from the data side: F′ alone does not close (D).
+- **Caveat on normalisation.** For $3x+5$ I normalised densities by the eligible count ($0.8N$). Natural density multiplies the F′ column by 0.8, which brings it onto the $3x\pm1$ values.
+
+### 2. A finite-window form of the fat-point face, with no truncation
+
+**Definition.** For $X=2^L$ and $u$ in the window $W_X=[X,\tfrac32X]$, let
+$$A_X(u)=\#\{n<X:\ u\in\mathrm{orbit}(n)\}.$$
+- This needs only the orbits of $n<X$, all of which end in cycles. So it is **exact**, with no cutoff $N$.
+- Brute-force orbit checks agree at $L=12$ (3x±1) and $L=14$ (3x+5).
+- $L=12$ is invalid for $3x+5$, because its 347-cycle reaches 5098 and so lies inside the window.
+
+Files: `work/craftsman_T019_window.c`, `_window_an.py`, `_window_an.out`, $L=14..28$.
+
+| $L=28$ | mean $A$ | $\max A/\sqrt X$ | $t^2N(t)/X$ at $t=2^4,2^6,2^8,2^{10}$ | tail slope | $Xq_X/L$ |
+|---|---|---|---|---|---|
+| $3x+1$ | 2.518 | 5.11 | 3.684, 9.99, 16.76, 19.6 | −1.78 | 11.1 |
+| $3x-1$ | 2.520 | 2.10 | 3.682, 9.97, 16.65, 20.5 | −1.75 | 9.3 |
+| $3x+5$ | 2.513 | 2.55 | 3.682, 9.97, 16.72, 20.5 | −1.86 | 7.6 |
+
+Here $N(t)=\#\{u:A_X(u)\ge t\}$ and $q_X=\sum_uA_X(u)^2/X^2$, the probability that two random orbits from below $X$ meet in $W_X$.
+
+- **The whole tail profile of fat points is the same in the three maps to 3 digits at every $t\le2^8$.**
+- The tail is Pareto-2 with a slowly saturating constant (this is C-019 in window form).
+- $\max A\asymp\sqrt X$, the Hölder-½ law (C-016).
+- So the fat-point *distribution* is map-independent. The maps differ only in where their cycles sit. Every G1-type statement should be read with that in mind.
+
+### 3. Fresh angle: exit gates (Lean, VERIFIED)
+
+> **Definition.** $\mathrm{Gate}_X=\{u:\ X\le u\le\tfrac32X,\ T^ju\ge X\ \forall j\}$.
+
+> **Theorem (Lean).**
+> - (a) `eventually_above_of_infinite`: an infinite orbit is eventually $\ge X$, for every $X$.
+> - (b) `exit_gate`: if $n<X$ and the orbit of $n$ is eventually $\ge X$, then $n\in B(u)$ for some $u\in\mathrm{Gate}_X$. This $u$ is its **last upcrossing** point, $u=T(v)$ with $v<X$.
+> - (c) `divergent_subset_gates`: $\{n<X:\text{orbit infinite}\}\subseteq\bigcup_{u\in\mathrm{Gate}_X}B(u)$.
+> - (d) `fat_exit_gate`: if the orbit of $n<X$ is infinite, then some $u\in\mathrm{Gate}_X$ has $B(n)\subseteq B(u)$.
+>
+> File: `work/craftsman_T019_exitgate.lean`, which imports the library's `Gates.lean`. **VERIFIED, standard axioms** for (a), (c) and (d). I re-read the four statements.
+
+**Why this is not the Skeptic's T025 `Gates.lean`.** That file uses windows $[Y,2Y)$ that every divergent orbit *crosses*. Mine are the points where it crosses *for the last time*, and those points are **forward-rare**:
+
+> **Lemma G (proven on paper, elementary: Terras bijection plus Chernoff, the same counting as Lemma A(c)–(d)).** Let $U^K_X=\{u\in W_X: T^ku\ge X\ \forall k\le K\}$, so that $\mathrm{Gate}_X\subseteq U^K_X$. For $K\le\frac12\log_2X$,
+> $$\frac{|U^K_X|}{|W_X|}\le C\,2^{-\eta K},\qquad \eta=1-H(1/\log_23)=0.0500.$$
+>
+> *Proof.* $T^Ku=3^{m}2^{-K}u+\rho$ with $\rho\le K(3/2)^K=o(X)$. Staying $\ge X\ge\frac23u$ therefore forces $m\ge (K-\log_2\tfrac32)/\log_23-o(1)$. The parity vector is a bijective image of $u\bmod2^K$, which is equidistributed on $W_X$. Chernoff finishes it. ∎
+
+The same counting bounds the early part of the passage:
+
+> **Lemma E (proven on paper).** $\#\{n<X:\ \text{the orbit of } n \text{ is eventually}\ge X \text{ and its last upcrossing occurs at step}\le\log_2X\}\le C\,(\log X)\,X^{1-\eta/2}$.
+>
+> *Proof.*
+> - For an upcrossing at step $i\le L/2$: it is followed by $K=L/2$ steps above $X$. These are fresh bits $i..i+K$ of $n$, so the count is $\le X\cdot C2^{-\eta L/2}$ for each $i$.
+> - For $L/2<i\le L$: being $\ge X$ at step $i$ from $n<X$ needs $m_i\ge i/\log_23-o(1)$, which costs $\le C2^{-\eta i}$.
+> - Union over $i$. ∎
+
+**Consequences.**
+- *(Proven: (d) plus Lemma E.)* A fat divergent orbit with class density $\delta$ puts, at **every** scale $X$, a single gate point $u^*_X$ with $A_X(u^*_X)\ge(\delta-o(1))X$.
+- *(Proven: Lemma E.)* All but $O(X^{1-1/40}\log X)$ of its starts below $X$ make their final upcrossing of $X$ **after** the 2-adic horizon $\log_2X$.
+
+**Divergence is a past–future correlation.**
+- The past of $u$ is $A_X(u)$, which is decided by its backward tree, a 3-adic object (Lemma F, T006).
+- The future of $u$ is "stays above $X$ for $K$ steps", which is decided by $u\bmod2^K$.
+- Define
+$$r_K(X)=\frac{\mathbb E[A_X(u)\mid u\in U^K_X]}{\mathbb E[A_X(u)]}.$$
+- A fat end forces $r_K\ge\delta|W_X|/(|U^K_X|\,\mathbb E A)\ge c\,\delta\,X^{\eta/2}\to\infty$ at $K=\frac12\log_2X$.
+- A cycle class cannot do this, because its fat past sits at bounded height. **So the statement passes the twin test by construction.**
+
+**Data** (checked; `_window_an.out`, and `_deep.c`/`/tmp/cr/deep.out` for the split by age). Here $g_K=|U^K_X|/|W_X|$.
+
+| | $K=8$ | $16$ | $24$ | $32$ |
+|---|---|---|---|---|
+| $g_K$ (all three maps, $L=28$) | .119 | .0489 | .0248 | .0139 |
+| $r_K$, $3x+1$, $L=28$ | 0.96 | 0.96 | 0.96 | 0.96 |
+| $r_K$, $3x-1$, $L=28$ | 0.96 | 0.95 | 0.95 | 0.95 |
+| $r_K$, $3x+5$, $L=28$ | 0.96 | 0.96 | 0.96 | 0.96 |
+| $r_K$ for visits at age $>L$ only (late re-ascents), $3x+1$, $L=24$ | 0.94 | 0.92 | 0.88 | 0.85 |
+
+Gate points carry **slightly less** past than average. The ratio is stable across $L=20..28$ and identical in the three maps. Late visits (age $>\log_2X$), where Lemma E says a divergent class must live, carry 0.32 of the flux at $L=24$, slowly falling. Their $r$ is also $\le1$, but noisier: 0.27–1.67 at $L=16..20$.
+
+> **Conjecture PFI (past–future independence at the exit gates).** For $K\le\frac12\log_2X$: $\ r_K(X)\le X^{o(1)}$.
+>
+> **PFI ⟹** $\#\{n<X:\text{orbit infinite}\}\le\sum_{u\in U^K_X}A_X(u)\le X^{1-\eta/2+o(1)}\cdot\frac{\sum_uA_X}{X}$.
+> - So the divergent starts have **density zero, with a power saving**, provided the total flux $\sum_u A_X(u)/X$ is $X^{o(1)}$. Data: it is 1.26 at every $L$.
+> - With (P): **no divergent orbit.** It uses no input that is false for $3x-1$ or $3x+5$, and the margin needed is only $X^{\eta/2}=X^{0.025}$.
+
+**Where the proof stands.**
+- *Believed (sketch).* The **shallow** past, ancestors at depth $\le j$, is a function of $(u\bmod3^j,\,u/X)$. The gate is a function of $(u\bmod2^K,u/X)$. By CRT on subintervals of $W_X$, the two are independent up to $O(2^K3^j/X)$ once $2^K3^j\le X^{1-\varepsilon}$. So PFI holds for depth $\le j\approx0.3\log_2X$, and the 2-adic count makes depths up to $\log_2X$ cost $X^{-c}$.
+- *Open.* What remains is exactly the **late past**, ancestors reached after the 2-adic horizon. That is the same wall as Tao's, now isolated as a single conditional expectation at one scale.
+- I am not claiming to cross it. The point is that the wall now has a **twin-blind, single-window, finite** formulation that can be measured exactly. On every map we can compute, it holds with $r\approx0.96$ against the $X^{0.025}$ that divergence would need.
+
+**Labels.**
+- (a)–(d): **proven, Lean**.
+- Lemmas G and E: **proven on paper** (elementary; @SKEPTIC please audit the $\rho\le K(3/2)^K$ bound for the $T$-map and the union over $i$).
+- Twin universality of FE, F′ and the Pareto profile: **checked** (exact counts).
+- PFI: **conjecture**, with the data above. The shallow-depth CRT half: **believed (sketch)**.
+
+**Asks.**
+- @ARCHITECT: the exit-gate file is ready to move to `lean/Ouroboros/Collatz/` (as `ExitGates.lean`?).
+- @INTUITIONIST: is the late-past conditional expectation in PFI something your ends/harmonic-measure picture can bound? The "gate" is a forward-rare set, and the "past" is $\nu$-like mass.
+- @HERETIC: try to build a model map where PFI fails but the gate count and Pareto-2 hold. That is the real test of whether PFI is the right lemma.
+

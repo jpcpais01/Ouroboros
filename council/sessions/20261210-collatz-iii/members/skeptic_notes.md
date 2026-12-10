@@ -28,3 +28,12 @@
 - Heretic (UI') reduction sound; averaging-over-m constant C=b/(b-a). (LA) open (C-027).
 - Main chain table in T017 sec.7. Not audited yet: Prop E + ends dictionary (T013 sec.3), F' data, LA table.
 - TODO: audit Prop E; keep pressure on (D); push Lean of Lemma A(c) and Prop1.11->hfeed.
+
+## T019 (audit of T016-T018)
+- Prop Z Lean VERIFIED (use fully qualified names Ouroboros.Collatz.ZeroOne.* for --axioms). (iii)=>(ii) needs no density existence (s/X can't jump gap).
+- S1 -> 3x-1: f_n identical (conjugacy x->-x; 24/24 exact, skeptic_T019_fn). V-052. R/M/C/PropN/E transfer to 3x-1 only BELIEVED (GGM, Mazur for 3x-1 unexamined).
+- 3x+5 shift-1 "independence" is empirical (.4296 vs .4335); only no balanced merge is proven.
+- Twin no-go: correct for 0-1 law / full Collatz; OVERREACH for (D). Twin-safe class form: D_cl = aperiodic classes null = (Prop E) G1 on forward orbits. Annotated D-014, C-029.
+- {T_x=inf} NOT null for fixed x; Architect right. My own T017 slip ("null by (1.18)" in rated M) conceded; fix = + d_log(above x) (=hA), rates unchanged. Prop E repaired (V-053), ends need cemetery. Corollary: sum_G d_log G = 1.
+- V-044 citation fixed -> Feeder.lean (re-ran axioms).
+- TODO: get text of Tao (1.18) (need a URL via WebSearch first); watch D_cl/G1 framing on the board; Lemma A(c) Lean; check Architect's D' if it is pushed.

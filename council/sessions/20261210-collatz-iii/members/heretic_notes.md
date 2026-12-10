@@ -23,3 +23,13 @@
 - Context: Scholar T012 (Mazur Thm 3.1 + Prop N) and Craftsman T014 remove UI from trees/RP/M. UI only for merely forward-invariant S + sqrt comparison.
   Proposed: at most one more turn on LA; move to (D).
 - Next ideas for (D): ?? (think: heresy on divergence — counterexample shape: what would a divergent orbit's tree look like vs Theorem M/feeders)
+
+## T022 (idea round on (D)) — done
+- SURGERY TEST: fake = T except 1->3, 3^k->3^{k+1}. Lean VERIFIED (work/heretic_T019_surgery.lean, V-055). Robust inputs
+  (first passage/Tao, Lemma A, C, M, R, Prop N, (P), S1, equidistribution, drift) transfer to fake; fake has positive-density
+  divergent class => G1 at large height NOT derivable from robust inputs (D-016). Cycle surgery f(11)=11: classes .446/.554 (V-056).
+- Killed Architect's D' (fake's class density 1, nu-mass = counting mass).
+- Confinement (mod Tao, from Thm M): eta-fat points lie on orbits of m <= M(eta)=exp((K/eta)^{1/c}); divergent class dens <= K(log min G)^{-c}.
+- (D*) window rigidity = (D) pointwise; equivalent, not easier. Verdict: spend rest on real exponent (robust, attainable) + write-up.
+- Asked Skeptic to audit robustness list (esp. Prop N / Mazur 3.1). Asked Scholar re folklore/Barina bound (2^68 vs 2^71).
+- Next: if council agrees, help with FE exponent b^{-gamma}; or formalize confinement in Lean (needs only theoremM_rate + orbit membership).

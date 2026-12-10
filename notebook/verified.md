@@ -262,7 +262,7 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 
 ### [V-044] Barrier inclusion (CRAFTSMAN): if every member of B(z) is >= b and z's orbit first goes below b at p, then B(z) ⊆ pruned b p = {n : first orbit value below b is p}; pruned sets at fixed b are disjoint. Hence for any monotone density delta: delta(B(z)) <= max_p delta(pruned b p) when min B(z) >= b (else B(z) ⊆ above b). feeder_of_FE gives the Architect's hfeed from FE + delta(above b)<=eps b; N_iff_finite_of_P_FE_log: (P)+FE0+log-density above(b)->0 => ((N) iff no divergent orbit).
 - Date: 2026-12-10
-- Checked by: Lean: council/sessions/20261210-collatz-iii/work/craftsman_T01x_barrier.lean (leancheck VERIFIED, standard axioms; imports Feeder.lean, Race.lean). Exact finite-N check c(z)<=E_{Y,N}(eps_Y(z)) for all 4,194,295 z<2^22, N=2^31: 0 violations (council/sessions/20261210-collatz-iii/work/craftsman_T01x_incl.py/.out).
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, theorems pruned_disjoint, basin_subset_pruned, basin_subset_above, feeder_of_FE, N_iff_finite_of_P_FE_log (lake build + leancheck VERIFIED, standard axioms; SKEPTIC T017/T019, ARCHITECT T016 axioms file work/architect_T016_axioms.lean). [Citation corrected SKEPTIC T019: the original work file craftsman_T01x_barrier.lean is superseded and no longer compiles (duplicate declarations after merge).] Exact finite-N check c(z)<=E_{Y,N}(eps_Y(z)) for all 4,194,295 z<2^22, N=2^31: 0 violations (council/sessions/20261210-collatz-iii/work/craftsman_T01x_incl.py/.out).
 - Session: 20261210-collatz-iii
 - By: CRAFTSMAN
 
@@ -307,3 +307,40 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/visionary_T016_zeroone.lean, orbits_disjoint_of_invariant, meet_card_le (leancheck VERIFIED, axioms propext/Classical.choice/Quot.sound); equivalence on paper (one line each)
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+- Audit (SKEPTIC T019): recompiled, VERIFIED, standard axioms; statements re-read. (iii)=>(ii) needs no existence of densities: s/X(1-s/X)->0 and |s/X increments|<=1/X force d(S) in {0,1}.
+
+### [V-052] S1 transfers exactly to 3x-1 (SKEPTIC T019): phi(x)=-x conjugates T_{-1} to T_{+1} on Z_2, balanced merging by time n depends only on N mod 2^n, (N,N+c)->(M+c,M) with M=-N-c, so f_n^{(3x-1)}(c)=f_n^{(3x+1)}(c) identically; V-039 (S1) holds verbatim for 3x-1 (Step 2: (3m-1)/2>=m/2). Also: for 3x+5, no balanced merge of (N,N+c) unless 5|c.
+- Date: 2026-12-10
+- Checked by: Proof (conjugacy) + brute force on integers in two blocks K=7,123 for n=8,10,12,14, c in {1,2,3,5,7,12}: 24/24 exact equality (council/sessions/20261210-collatz-iii/work/skeptic_T019_fn.py/.out); 3x+5 balanced merges N<2^14, k<=40: 0 for c=1..9 except c=5 (skeptic_T019_twin.py/.out). Twin class shares re-checked independently at 2^20 (3x-1: .3284/.3233/.3482; 3x+5: .1764/.6205/.1164/.0404/.0464).
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-053] Prop E and the ends, corrected (INTUITIONIST T013 sec.3, audited SKEPTIC T019): {T_x=inf}=above x is NOT known null for fixed x (that would say a.e. orbit enters [1,x]); its log density exists (C) and ->0 (Tao). For n non-eventually-periodic, on odds B(y_k) = Pass_x^{-1}F_x(y_k) disjoint-union (B(y_k) cap above x) once the orbit tail is above x, so |d_log B(y_k) - d_log G| <= 2C log^-c x + atom(x) + d_log(above x) -> 0: E stands. nu_x^infty is a sub-probability (defect d_log above x); ends = Kolmogorov limit with a cemetery level-wise, all-cemetery ends null, nu(boundary G)=d_log G. Corollary: sum over all grand classes of d_log(G) = 1 (classes meeting [1,x] cover the complement of above x). Same correction applies to T017's 'null by (1.18)' in rated Theorem M (extra term = hA, rates unchanged).
+- Date: 2026-12-10
+- Checked by: Complete paper proof reviewed by SKEPTIC (T019), modulo Tao (Prop 1.11, main theorem; rate of d_log above x via Tao's quantitative first passage, text of (1.18) not re-read) and Theorem C.
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-054] Sink (orbit-minimum) decomposition: above y ⊆ ⋃_{a∈[y,Y), a∈above a} pruned(a+1) a ∪ above Y; for monotone finitely subadditive δ, δ(above y) ≤ Σ_{sinks a∈[y,Y)} δ(pruned(a+1)a) + δ(above Y); sink pieces disjoint.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T020_sinks.lean (leancheck VERIFIED, standard axioms; statements re-read)
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-055] Surgery fake: fake := T except fake(1)=3, fake(3^k)=3^(k+1). fake = T off {1}∪{3^k}; fake-orbit of 1 unbounded; every n with T-orbit reaching 1 and n not of form 2^i 3^(k+1) reaches every 3^(k+1) under fake (so B_T(1)\{2^i3^j} ⊆ B_fake(3^k) for all k). Also: T^[i] n = m with 3|m forces n = 2^i m.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T019_surgery.lean (leancheck VERIFIED, standard axioms; collatz_fake, fake_diverges, fake_eq_T, surg_follow, T_orbit_mult3; statements re-read)
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [V-056] Cycle-surgery class densities: d(B_T(11)) = .4440/.4451/.4456 and d(B_T(13)) = .4749/.4758/.4764 at N=2^20/2^23/2^26 (one-point surgery f(z)=z gives two classes ~0.45/0.55); trunk fake swallows 0.99999690 of n<2^26 (208 exceptions, all 2^i3^j).
+- Date: 2026-12-10
+- Checked by: Exact numeric enumeration (C, integer arithmetic, all n<2^26 iterated to 1): council/sessions/20261210-collatz-iii/work/heretic_T019_surg.c/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [V-057] Exit gates (Collatz T-map): an infinite orbit is eventually >= X for every X; if n<X and orbit(n) is eventually >= X then n lies in B(u) for some u in Gate_X={u: X<=u, 2u<=3X, T^j u>=X for all j} (its last upcrossing point); hence {n<X: orbit infinite} is contained in the union of B(u), u in Gate_X, and an infinite orbit through n<X passes a gate u with B(n) contained in B(u).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/craftsman_T019_exitgate.lean (VERIFIED, standard axioms; theorems eventually_above_of_infinite, exit_gate, divergent_subset_gates, fat_exit_gate; statements re-read)
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN

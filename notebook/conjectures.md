@@ -204,3 +204,39 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+- Scope note (SKEPTIC T019): 'class-based routes to (D) need cycle rigidity' should read 'routes to the 0-1 law'; the aperiodic-class form of (D) is twin-safe and equals G1-on-orbits via Prop E. 3x+5 shift-1 independence is empirical (.4296 vs sum eta^2=.4335 at 2^20); only absence of balanced merges is proven. Transfer of R/M/C/Prop N/E to 3x-1 is believed (GGM + an unexamined 3x-1 Mazur 3.1); S1 and Lemma A transfer proven.
+
+### [C-030] Drift filter (SCHOLAR T020): any route to (D) through G1 must use the negative drift log(3/4) quantitatively and must fail for 5x+1 (stochastic models predict almost-all divergence there). Prediction: for 5x+1 the FE/entrance statistic max_{[Y,2Y)} Y e_Y grows like a power of Y, not O(log Y). Companion to the twin filter C-029.
+- Date: 2026-12-10
+- Evidence: Literature only: Kontorovich-Lagarias/Kontorovich-Sinai stochastic models (3x+1 and 3x-1 share drift log(3/4); 5x+1 positive drift). No computation yet. Literature search T020: no known theorem separates 3x+1 from 3x-1 on divergence; all known separations are cycle results (Steiner/Simons-de Weger/Hercher) resting on a small-case verification bound false for 3x-1.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-031] Novelty record for Theorem M0 (V-013), SCHOLAR T020 search: apparently new as stated (transcendence, all constant-weight uniform morphisms, all odd d). Prior art: msharpe248/collatz (Lean, 2026, unrefereed) proves IRRATIONALITY of the d=3 instance 1->110,0->011 (F_2(8/9)) by Mahler's method in degree one; Sturmian transcendence is Allikvere / De Jesus (Zenodo 23210794, Hexagon 2611.00108) via Ridout, disjoint family. Open: date of msharpe248 rung one; whether Wang/Wang-Xu contain Lemma P at rational alpha; Lopez-Stoll arXiv:2101.12747 reading. Paper-ready note: council/sessions/20261210-collatz-iii/work/scholar_M0_note.md
+- Date: 2026-12-10
+- Evidence: Literature search ~30 queries (listed in transcript T020 sec 6); README of msharpe248/collatz and Hexagon/Zenodo abstracts read via WebFetch.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-032] MRT (multi-round Terras): Λ_L(X)=#{a∈[X,2X): T^j a ≥ a ∀ j≤L} = (1+o(1)) X P(L) for L=c log2 X, any fixed c<1/η (η=0.05004), P(L)=fair-coin prob of q^{m_i}≥2^i ∀ i≤L. Proven for c≤1 (free bits). Consequence: with FE(ε<η) (pruned atom ≤ K a^{-1+ε}) and the Kirchhoff identity, d_log above(y) ≪ y^{-(ηc-ε)}.
+- Date: 2026-12-10
+- Evidence: Exact integer counts, work/intuitionist_T020_ladder.c/.out: ratio Λ/(X P) = 0.999-1.008 for c≤4 at X=2^28 (3x+1); same for 3x-1, 3x+5 at 2^24, 5x+1 at 2^22 (c≤3). Fourier mirror inconclusive (polynomial-looking decay), work/intuitionist_T020_fourier2.out.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-033] PFI (past-future independence at exit gates): for X=2^L, W_X=[X,1.5X], A_X(u)=#{n<X: u in orbit(n)}, U^K_X={u in W_X: T^k u>=X for k<=K}: for K<=L/2, E[A_X | U^K_X] <= X^{o(1)} E[A_X]. With the paper Lemma G (|U^K_X|/|W_X| <= C 2^{-0.05K}, Terras+Chernoff) and the Lean exit-gate inclusion, PFI implies #{n<X: orbit infinite} <= X^{0.975+o(1)} (given bounded total flux), and with (P) no divergent orbit. Twin-blind: a fat divergent class forces r_K >= c delta X^{0.025}; cycle classes cannot.
+- Date: 2026-12-10
+- Evidence: Exact counts (C, all orbits of n<X to their cycles) for 3x+1, 3x-1, 3x+5 (5!|n), L=14..28: r_K=0.95-0.98 for K=4..32 at L=20..28, identical across the three maps; late visits (age > log2 X) carry 0.32 of the flux at L=24 with r=0.85-0.94. Files: work/craftsman_T019_window.c/_an.py/_an.out, craftsman_T019_deep.c/.out. Shallow-depth half believed provable by CRT (2-adic future vs 3-adic past); the late past is the open part.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-034] Twin universality of FE, F' and the fat-point tail: on 3x-1 and 3x+5 (5!|n) the entrance law (max R ~ (1.0-1.6) log2 Y, exponential tail slope -0.51), F' (max d(B(z)) m(z) ~ 2 log2 m) and the window Pareto profile t^2 N(t)/X (3.68, 9.97, 16.7, ~20 at t=2^4,2^6,2^8,2^10) coincide with 3x+1; FE/F'/C-019/C-026 are cycle-blind and cannot by themselves separate (D).
+- Date: 2026-12-10
+- Evidence: Exact stopping-chain counts N=2^30, x,z<2^24 (work/craftsman_T019_twin.c/_an.py/_an.out) and exact window counts L=14..28 (craftsman_T019_window*.out); 3x+1 arrays reproduce T014 exactly; class shares match Visionary T018 to 3 digits.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN

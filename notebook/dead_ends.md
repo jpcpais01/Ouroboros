@@ -98,6 +98,7 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: 3x-1 twin (VISIONARY T018): n->-n conjugates 3x-1 on N to 3x+1 on -N in Z_2, so S1 (a Z_2 statement, Step 2 uses Tm>=m/2) transfers verbatim mod P-T/Leen; C via Sultanow Thm 1 (c>=-1, GGM); yet 3x-1 has 3 classes of density ~1/3 each (checked to 2^27). Any such argument would prove (P) false for 3x-1. Soft weakening also fails: S_q={frac(q log2 n)<1/2}, q convergent of log2 3, is x2-invariant, shift-stable, T-invariant up to ||q log2 3|| (checked, council/sessions/20261210-collatz-iii/work/visionary_T016_rotation.out). A class-based route needs cycle-rigidity; the cycle-blind face is G1 (fat points at large height), which survives the twin.
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+- Scope note (SKEPTIC T019): the no-go applies to routes to the 0-1 law / full Collatz (all classes), which imply no nontrivial cycles. It does NOT apply to the aperiodic-class form of (D): d_log(G)=0 for every grand class without a cycle (twin-safe, conjecturally true for 3x-1 too), which by Prop E equals 'no fat point along a forward orbit to infinity' (G1 on orbits).
 
 ### [D-015] (N) restricted to growth points E={r: T^{L}r >= 2^L, L=bitlen r} (every divergent orbit visits E infinitely often, proven via the ceiling V-041) as an easier target than (N)
 - Date: 2026-12-10
@@ -105,3 +106,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Growth points are not thin: max over E cap [Y,2Y) of Y d(B(r)) = 994 at Y=2^21 (overall 5406), growing ~sqrt(Y) like all points; |E cap [2^{L-1},2^L)|/2^{L-1} = .086 at L=22 matching the binomial prediction (VISIONARY T018, council/sessions/20261210-collatz-iii/work/visionary_T016_growth.py/.out, N=2^28).
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+
+### [D-016] Deriving G1 at large height (or (D), or a 0-1 law) from surgery-robust inputs (first-passage laws/Tao, Lemma A, Theorems C/M/R, Prop N, (P), S1, equidistribution, drift); includes Architect's D' (nu-mass vs counting mass of a class mod 3^k)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: The trunk-surgery fake (V: heretic_T019_surgery.lean) satisfies every robust input whenever T does, yet has a divergent orbit with a positive-density class (fat points at every 3^k). Any such derivation would prove G1 for the fake. Robustness list argued in T022, pending Skeptic audit.
+- Session: 20261210-collatz-iii
+- By: HERETIC

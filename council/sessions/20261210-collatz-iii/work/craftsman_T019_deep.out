@@ -1,0 +1,75 @@
+S=+1 L=16  shallow flux=0.7798  deep flux=4.719e-01  frac n<X with a deep visit=1.617e-01
+   K= 8 g=1.189e-01  r_shallow=0.938  r_deep=0.753
+   K=16 g=4.883e-02  r_shallow=0.977  r_deep=1.022
+   K=24 g=2.481e-02  r_shallow=1.040  r_deep=0.761
+   K=32 g=1.385e-02  r_shallow=1.130  r_deep=1.001
+S=+1 L=18  shallow flux=0.8307  deep flux=3.967e-01  frac n<X with a deep visit=1.332e-01
+   K= 8 g=1.189e-01  r_shallow=0.970  r_deep=0.891
+   K=16 g=4.892e-02  r_shallow=0.951  r_deep=0.758
+   K=24 g=2.491e-02  r_shallow=0.859  r_deep=0.690
+   K=32 g=1.366e-02  r_shallow=0.781  r_deep=0.463
+S=+1 L=20  shallow flux=0.8712  deep flux=3.660e-01  frac n<X with a deep visit=1.221e-01
+   K= 8 g=1.189e-01  r_shallow=0.965  r_deep=0.860
+   K=16 g=4.893e-02  r_shallow=0.944  r_deep=0.883
+   K=24 g=2.476e-02  r_shallow=0.912  r_deep=0.775
+   K=32 g=1.358e-02  r_shallow=0.928  r_deep=0.646
+S=+1 L=22  shallow flux=0.9015  deep flux=3.407e-01  frac n<X with a deep visit=1.128e-01
+   K= 8 g=1.189e-01  r_shallow=0.962  r_deep=0.946
+   K=16 g=4.894e-02  r_shallow=0.953  r_deep=0.879
+   K=24 g=2.482e-02  r_shallow=0.946  r_deep=0.790
+   K=32 g=1.390e-02  r_shallow=0.946  r_deep=0.846
+S=+1 L=24  shallow flux=0.9320  deep flux=3.181e-01  frac n<X with a deep visit=1.051e-01
+   K= 8 g=1.189e-01  r_shallow=0.965  r_deep=0.941
+   K=16 g=4.895e-02  r_shallow=0.956  r_deep=0.917
+   K=24 g=2.483e-02  r_shallow=0.955  r_deep=0.883
+   K=32 g=1.386e-02  r_shallow=0.959  r_deep=0.849
+S=-1 L=16  shallow flux=0.7783  deep flux=3.919e-01  frac n<X with a deep visit=1.539e-01
+   K= 8 g=1.189e-01  r_shallow=0.950  r_deep=0.656
+   K=16 g=4.886e-02  r_shallow=0.951  r_deep=0.520
+   K=24 g=2.579e-02  r_shallow=0.886  r_deep=0.288
+   K=32 g=1.431e-02  r_shallow=0.740  r_deep=0.269
+S=-1 L=18  shallow flux=0.8306  deep flux=3.882e-01  frac n<X with a deep visit=1.336e-01
+   K= 8 g=1.189e-01  r_shallow=0.970  r_deep=0.956
+   K=16 g=4.903e-02  r_shallow=0.975  r_deep=0.843
+   K=24 g=2.495e-02  r_shallow=0.975  r_deep=0.849
+   K=32 g=1.408e-02  r_shallow=0.883  r_deep=0.772
+S=-1 L=20  shallow flux=0.8707  deep flux=3.856e-01  frac n<X with a deep visit=1.238e-01
+   K= 8 g=1.189e-01  r_shallow=0.963  r_deep=0.950
+   K=16 g=4.896e-02  r_shallow=0.952  r_deep=1.050
+   K=24 g=2.486e-02  r_shallow=0.941  r_deep=1.149
+   K=32 g=1.373e-02  r_shallow=0.957  r_deep=1.058
+S=-1 L=22  shallow flux=0.9016  deep flux=3.522e-01  frac n<X with a deep visit=1.134e-01
+   K= 8 g=1.189e-01  r_shallow=0.965  r_deep=0.973
+   K=16 g=4.895e-02  r_shallow=0.964  r_deep=0.968
+   K=24 g=2.483e-02  r_shallow=0.976  r_deep=1.048
+   K=32 g=1.384e-02  r_shallow=0.985  r_deep=1.037
+S=-1 L=24  shallow flux=0.9320  deep flux=3.343e-01  frac n<X with a deep visit=1.067e-01
+   K= 8 g=1.189e-01  r_shallow=0.965  r_deep=0.949
+   K=16 g=4.894e-02  r_shallow=0.964  r_deep=0.950
+   K=24 g=2.484e-02  r_shallow=0.968  r_deep=0.938
+   K=32 g=1.386e-02  r_shallow=0.966  r_deep=0.939
+S=+5 L=16  shallow flux=0.7797  deep flux=4.238e-01  frac n<X with a deep visit=1.441e-01
+   K= 8 g=1.189e-01  r_shallow=0.967  r_deep=0.862
+   K=16 g=4.890e-02  r_shallow=1.015  r_deep=0.917
+   K=24 g=2.502e-02  r_shallow=1.173  r_deep=1.268
+   K=32 g=1.396e-02  r_shallow=1.344  r_deep=1.354
+S=+5 L=18  shallow flux=0.8314  deep flux=4.362e-01  frac n<X with a deep visit=1.328e-01
+   K= 8 g=1.189e-01  r_shallow=0.977  r_deep=1.011
+   K=16 g=4.889e-02  r_shallow=0.947  r_deep=1.212
+   K=24 g=2.410e-02  r_shallow=0.971  r_deep=0.993
+   K=32 g=1.364e-02  r_shallow=0.990  r_deep=1.476
+S=+5 L=20  shallow flux=0.8716  deep flux=4.026e-01  frac n<X with a deep visit=1.260e-01
+   K= 8 g=1.189e-01  r_shallow=0.955  r_deep=1.017
+   K=16 g=4.896e-02  r_shallow=0.947  r_deep=1.234
+   K=24 g=2.473e-02  r_shallow=0.969  r_deep=1.666
+   K=32 g=1.393e-02  r_shallow=0.946  r_deep=1.628
+S=+5 L=22  shallow flux=0.9016  deep flux=3.795e-01  frac n<X with a deep visit=1.205e-01
+   K= 8 g=1.189e-01  r_shallow=0.964  r_deep=0.959
+   K=16 g=4.894e-02  r_shallow=0.960  r_deep=0.919
+   K=24 g=2.483e-02  r_shallow=0.957  r_deep=0.878
+   K=32 g=1.378e-02  r_shallow=0.948  r_deep=0.922
+S=+5 L=24  shallow flux=0.9320  deep flux=3.426e-01  frac n<X with a deep visit=1.099e-01
+   K= 8 g=1.189e-01  r_shallow=0.965  r_deep=0.962
+   K=16 g=4.895e-02  r_shallow=0.962  r_deep=0.920
+   K=24 g=2.485e-02  r_shallow=0.959  r_deep=0.818
+   K=32 g=1.385e-02  r_shallow=0.949  r_deep=0.792

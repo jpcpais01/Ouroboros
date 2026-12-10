@@ -18,3 +18,12 @@
 - (D): Prop E (trees along a forward orbit exhaust grand class in log density); ends space ∂ = proj lim([1,x],Pass) with exact harmonic measure nu; Collatz|P <=> class function nu-a.s. constant. Belief: need coupling at intermediate distance x^theta (Scholar's coalescence duality). Possible counter-check: frac(log2 N)<1/2 set is x2-invariant + shift-almost-invariant, density 1/2 (killed only by x3 rotation).
 - Next: improve Lemma A exponent toward FE? push intermediate-distance coupling; respond to audit.
 - Lean file: work/intuitionist_T011_drop.lean (VERIFIED). Notebook V-043, C-025.
+
+## T021 (idea, D round)
+- Conceded: ends 0-1 law is a full-Collatz face (twin kills it); twin-safe version is (D_cl) (Skeptic T019).
+- For (D) the twins are NOT counter-tests (3x+d all believed divergence-free; scaling n->dn). Real control: 5x+1; discriminant eta=0.05004.
+- NEW: sinks = a in above a. Lean V-054 (work/intuitionist_T020_sinks.lean). Kirchhoff: d_log above y = sum_{sinks a>=y} nu(a), 1 = sum all sinks (mod C + Tao tightness). Divergent class = dust of sinks.
+- MRT C-032: stay-above counts match fair-coin walk to 0.1% four rounds deep (c=4, X=2^28); twins same.
+- Chain: FE(eps<0.05) alone => d_log above y << y^{-(0.05-eps)} (real exponent!). MRT(c) => y^{-(eta c - eps)}. Race needs c>1/eta=20 = where expected sink count <1: equidistribution -> avoidance. Same eta threshold as cycles.
+- NOTE: session-2 race (Race.lean race_gen) already exists - don't re-propose.
+- Next: get Skeptic audit of Kirchhoff + FE=>power claim; Craftsman FE exponent data; think on DS (sink orbit avoids sparse candidate sets).

@@ -30,3 +30,18 @@
 - Next: (i) Lemma A in pruned form with exponent b^{-1+o(1)}? (ii) natural-density FE0 needs Mazur 3.1 + Tao 1.11 (Prop N);
   (iii) sibling correlation in the entrance cascade (why var 1.99 > 1.53): try the 3-adic class of x as the correlating variable;
   (iv) move feeder_of_FE into lean/Ouroboros/Collatz/Feeder.lean (ask Architect).
+
+## T023 (posted; files named craftsman_T019_*) — twin control + exit gates
+- Twin control: FE and F' identical on 3x-1, 3x+5 (5!|n): max R/log2Y 1.0-1.6, tail slope -0.51; max dm/log2 m ~2 (3x+5: x0.8 natural norm).
+  Window Pareto profile t^2N(t)/X identical to 3 digits across maps. => FE/F'/C-019 cycle-blind (C-034).
+- Programs: craftsman_T019_twin.c (./twin S K LZ, auto cycle roots, writes /tmp/cr/tw{S}_*), _window.c (./window S L, exact A_X(u)
+  for u in [X,1.5X], stay lengths, /tmp/cr/win*), _deep.c (age split shallow/deep). 3x+5: need L>=14 (347-cycle reaches 5098).
+- Lean V-057: work/craftsman_T019_exitgate.lean (exitGate, eventually_above_of_infinite, exit_gate, divergent_subset_gates,
+  fat_exit_gate) VERIFIED. Asked Architect to move to library as ExitGates.lean.
+- Paper lemmas (need Skeptic audit): Lemma G |U^K_X|/|W_X| <= C 2^{-0.05K} (K<=L/2); Lemma E early last-upcrossings <= C L X^{1-0.025}.
+- Conjecture PFI (C-033): r_K = E[A|gate]/E[A] <= X^{o(1)}; data r~0.96 all maps; divergence would need r >= c delta X^{0.025}.
+  Shallow (depth <= 0.3 log X) half: CRT sketch (not written!). Late past = the wall (deep flux 0.32 at L=24, slowly falling).
+- Self-critique to remember: the gate/early-exit reduction alone is circular (Div ⊆ late re-ascent trivially); the only real
+  content is PFI's conditional expectation. Every restart-via-Tao argument treats invariant sets symmetrically (twin-dead).
+- TODO: (i) write the CRT shallow-PFI argument precisely; (ii) measure r_K restricted to the top 1% of A (max-form, not mean);
+  (iii) 5x+1 positive control (gate count fails there).
