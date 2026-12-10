@@ -19,3 +19,12 @@
 - Entrance-trace V-040 exact.
 - NT withdrawn (Mazur v2 claims it). Redirect: UI*.
 - TODO: watch that nobody claims rates from R/C; check LD lemma when Intuitionist writes it; check Mazur's (P)/Leen ref for natural-density existence of invariant sets; audit Craftsman Lemma F and Architect (H)/Lemma A(class-2) (not done this turn).
+
+## T010 (recap) / T017 (audit of T011-T015)
+- Lemma A unconditional, corrected to K_alpha x^{-c0} (T013's 1/((alpha-1)ln x) prefactor overclaims; Chernoff term lacks it). V-047. Checks: skeptic_T016_lemmaA/count.
+- I WAS WRONG in T010 that rates are lost: subsequence Y_J=x^{alpha^J} + existence gives (1') with rate. V-048. Rated M/R/FE0 mod Tao.
+- Prop N sound mod Mazur 3.1 (x0 existential, two-point set likely {x^a,x^{a^2}}); step-1 off-by-one fix (first value <= y0). Rates transfer to natural density exactly. V-049.
+- craftsman_T01x_barrier.lean no longer compiles (merged into Feeder.lean). logRate trap (log b at b<=1 -> 0) caught; current uses log(b+2). V-050.
+- Heretic (UI') reduction sound; averaging-over-m constant C=b/(b-a). (LA) open (C-027).
+- Main chain table in T017 sec.7. Not audited yet: Prop E + ends dictionary (T013 sec.3), F' data, LA table.
+- TODO: audit Prop E; keep pressure on (D); push Lean of Lemma A(c) and Prop1.11->hfeed.

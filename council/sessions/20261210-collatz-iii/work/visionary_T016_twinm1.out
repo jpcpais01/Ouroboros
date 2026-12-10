@@ -1,0 +1,78 @@
+N=1048576 units=1048575 cycles(min)= 1 5 17
+class 1 share 0.32844
+class 5 share 0.32335
+class 17 share 0.34822
+pair-coalescence prob sum eta^2 = 0.3337
+q=  2  max_r,class |share_r/share - 1| = 0.0020 (class 1, r=0)
+q=  4  max_r,class |share_r/share - 1| = 0.0055 (class 1, r=0)
+q=  8  max_r,class |share_r/share - 1| = 0.0116 (class 5, r=1)
+q= 16  max_r,class |share_r/share - 1| = 0.0182 (class 5, r=1)
+q= 32  max_r,class |share_r/share - 1| = 0.0191 (class 1, r=1)
+q= 64  max_r,class |share_r/share - 1| = 0.0271 (class 1, r=1)
+q=  3  max_r,class |share_r/share - 1| = 0.0022 (class 1, r=1)
+q=  9  max_r,class |share_r/share - 1| = 0.0072 (class 1, r=1)
+q= 27  max_r,class |share_r/share - 1| = 0.0154 (class 17, r=0)
+q=  7  max_r,class |share_r/share - 1| = 0.0072 (class 5, r=5)
+q= 11  max_r,class |share_r/share - 1| = 0.0081 (class 17, r=2)
+q= 13  max_r,class |share_r/share - 1| = 0.0098 (class 5, r=12)
+q= 25  max_r,class |share_r/share - 1| = 0.0149 (class 5, r=15)
+q=125  max_r,class |share_r/share - 1| = 0.0440 (class 5, r=56)
+shift c=  1  P(same class)=0.6232
+shift c=  2  P(same class)=0.5517
+shift c=  3  P(same class)=0.4820
+shift c=  5  P(same class)=0.4910
+shift c= 10  P(same class)=0.4543
+shift c= 25  P(same class)=0.4087
+shift c=125  P(same class)=0.3753
+N=16777216 units=16777215 cycles(min)= 1 5 17
+class 1 share 0.32755
+class 5 share 0.32429
+class 17 share 0.34816
+pair-coalescence prob sum eta^2 = 0.3337
+q=  2  max_r,class |share_r/share - 1| = 0.0005 (class 1, r=0)
+q=  4  max_r,class |share_r/share - 1| = 0.0010 (class 1, r=0)
+q=  8  max_r,class |share_r/share - 1| = 0.0025 (class 5, r=1)
+q= 16  max_r,class |share_r/share - 1| = 0.0036 (class 1, r=1)
+q= 32  max_r,class |share_r/share - 1| = 0.0067 (class 1, r=1)
+q= 64  max_r,class |share_r/share - 1| = 0.0095 (class 1, r=1)
+q=  3  max_r,class |share_r/share - 1| = 0.0004 (class 1, r=2)
+q=  9  max_r,class |share_r/share - 1| = 0.0016 (class 1, r=8)
+q= 27  max_r,class |share_r/share - 1| = 0.0044 (class 5, r=1)
+q=  7  max_r,class |share_r/share - 1| = 0.0012 (class 5, r=5)
+q= 11  max_r,class |share_r/share - 1| = 0.0016 (class 17, r=5)
+q= 13  max_r,class |share_r/share - 1| = 0.0022 (class 5, r=10)
+q= 25  max_r,class |share_r/share - 1| = 0.0052 (class 17, r=23)
+q=125  max_r,class |share_r/share - 1| = 0.0104 (class 17, r=28)
+shift c=  1  P(same class)=0.6426
+shift c=  2  P(same class)=0.5761
+shift c=  3  P(same class)=0.5106
+shift c=  5  P(same class)=0.5185
+shift c= 10  P(same class)=0.4849
+shift c= 25  P(same class)=0.4397
+shift c=125  P(same class)=0.4058
+N=134217728 units=134217727 cycles(min)= 1 5 17
+class 1 share 0.32702
+class 5 share 0.32451
+class 17 share 0.34847
+pair-coalescence prob sum eta^2 = 0.3337
+q=  2  max_r,class |share_r/share - 1| = 0.0004 (class 1, r=0)
+q=  4  max_r,class |share_r/share - 1| = 0.0010 (class 1, r=0)
+q=  8  max_r,class |share_r/share - 1| = 0.0016 (class 1, r=0)
+q= 16  max_r,class |share_r/share - 1| = 0.0022 (class 1, r=1)
+q= 32  max_r,class |share_r/share - 1| = 0.0031 (class 1, r=1)
+q= 64  max_r,class |share_r/share - 1| = 0.0044 (class 1, r=1)
+q=  3  max_r,class |share_r/share - 1| = 0.0002 (class 17, r=1)
+q=  9  max_r,class |share_r/share - 1| = 0.0005 (class 17, r=1)
+q= 27  max_r,class |share_r/share - 1| = 0.0010 (class 5, r=2)
+q=  7  max_r,class |share_r/share - 1| = 0.0008 (class 1, r=1)
+q= 11  max_r,class |share_r/share - 1| = 0.0006 (class 1, r=0)
+q= 13  max_r,class |share_r/share - 1| = 0.0010 (class 5, r=0)
+q= 25  max_r,class |share_r/share - 1| = 0.0014 (class 17, r=17)
+q=125  max_r,class |share_r/share - 1| = 0.0052 (class 17, r=1)
+shift c=  1  P(same class)=0.6539
+shift c=  2  P(same class)=0.5899
+shift c=  3  P(same class)=0.5266
+shift c=  5  P(same class)=0.5342
+shift c= 10  P(same class)=0.5019
+shift c= 25  P(same class)=0.4584
+shift c=125  P(same class)=0.4265

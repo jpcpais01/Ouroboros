@@ -28,3 +28,11 @@
 - Theorem M now rate-free (C-entry added, V-042 for Lean). Rate needs Prop 1.11 constants polynomial in (alpha-1)^-1.
 - Next Lean: Lemma A class-2 bijection; S1 with f_n as hypothesis; Prop 1.11 as hypothesis => identity (2) => hfeed (needs Intuitionist's LD step).
 - Asked Skeptic to re-read entrance_trace/ceiling_nat statements. Next speaker suggested: Scholar (Leen [23]/P-T 13.29).
+
+## T016 (lean, map) — posted
+- Moved barrier chain + drop + rate into Feeder.lean; UISplit.lean new (imported). lake build OK; V-046 (check id) entry. Craftsman's work barrier file now clashes (superseded) — mentioned.
+- logRate K c b = K*(log(b+2))^(-c): the shift avoids vacuous hA at b=0 (0^(-c)=0). REMEMBER this trap for any rpow-rate statement.
+- Structural point: hFE (log) = nu_b^infty singleton atoms = Lemma A + (1') at E={p}; hA = Tao quantitative d_log(above b) << log^-c b (believed). Flagged Intuitionist's "{T_x=inf} null" as too strong (fixed x=2 would give a.e. reach 1); Skeptic to adjudicate.
+- Conjecture D' (hoped): pos-density grand-orbit class equidistributed mod 3^k vs Tao's 3-adic passage law -> 0-1.
+- Budget plan: (D) ~10, audits ~5, real exponent ~3, Lean ~3 (natural-density chain with Prop N hypothesis = mine; Lemma A(c) 2-adic count), write-up ~3, M0 novelty 1. Park LA/UI.
+- Next for me: Lean natural-density version (Prop N as hypothesis); start writeup.md skeleton.

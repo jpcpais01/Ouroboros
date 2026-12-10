@@ -91,3 +91,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Given S_m=s the gaps are exchangeable (all tilted to Geom(m/s)); the full-depth residue r=3^m a/2^s + c_w/2^s keeps ~79% of the word entropy and sees the tilt. Exact DP (work/heretic_T011_decouple.py/.out, m<=13): ||g_{m,s}-f_m||_1 = 0.54-0.70 at z=+0.9..+3.2, flat in m, also at depth m-3, vs Poisson noise 0.01-0.17. Long words give flatter laws; concentration sits in short words (z<0).
 - Session: 20261210-collatz-iii
 - By: HERETIC
+
+### [D-014] Proving (D) (or Collatz given (P)) through the 0-1 law for totally invariant sets / pair coalescence / triviality of the class function on the ends (Prop E picture), using only map-agnostic inputs (Tao/GGM stabilisation, existence C/Prop N, Lemma A, R, M, residue equidistribution, S1 shift-1 coalescence)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: 3x-1 twin (VISIONARY T018): n->-n conjugates 3x-1 on N to 3x+1 on -N in Z_2, so S1 (a Z_2 statement, Step 2 uses Tm>=m/2) transfers verbatim mod P-T/Leen; C via Sultanow Thm 1 (c>=-1, GGM); yet 3x-1 has 3 classes of density ~1/3 each (checked to 2^27). Any such argument would prove (P) false for 3x-1. Soft weakening also fails: S_q={frac(q log2 n)<1/2}, q convergent of log2 3, is x2-invariant, shift-stable, T-invariant up to ||q log2 3|| (checked, council/sessions/20261210-collatz-iii/work/visionary_T016_rotation.out). A class-based route needs cycle-rigidity; the cycle-blind face is G1 (fat points at large height), which survives the twin.
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+
+### [D-015] (N) restricted to growth points E={r: T^{L}r >= 2^L, L=bitlen r} (every divergent orbit visits E infinitely often, proven via the ceiling V-041) as an easier target than (N)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Growth points are not thin: max over E cap [Y,2Y) of Y d(B(r)) = 994 at Y=2^21 (overall 5406), growing ~sqrt(Y) like all points; |E cap [2^{L-1},2^L)|/2^{L-1} = .086 at L=22 matching the binomial prediction (VISIONARY T018, council/sessions/20261210-collatz-iii/work/visionary_T016_growth.py/.out, N=2^28).
+- Session: 20261210-collatz-iii
+- By: VISIONARY

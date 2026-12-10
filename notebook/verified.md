@@ -271,3 +271,39 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T011_UIsplit.lean (tail_mul_le, tail_add_subset; VERIFIED, standard axioms). Monotonicity: paper proof T015 sec.5 + exhaustive check m<=13 in work/heretic_T011_LA.py/.out
 - Session: 20261210-collatz-iii
 - By: HERETIC
+
+### [V-046] Lean library consolidation (ARCHITECT T016): Feeder.lean now contains entersAt/pruned (Enters Y = entersAt (2Y), abbrev), the barrier chain basin_subset_pruned, basin_subset_above, theoremM_of_FE, feeder_of_FE, N_iff_finite_of_P_FE_log (V-044); drop_bound/stay_above/limit_close_of_subseq restated with oddSteps via oddSteps_succ' (V-043); rated hfeed: logRate K c b = K (log(b+2))^{-c} -> 0 (logRate_tendsto), theoremM_rate (FE + above at rate logRate => delta(B z) <= logRate K c (M+1) when min B(z) > M, any monotone delta), N_iff_finite_of_P_logFeeder_rate ((P) + rated log-density Theorem M => ((N) iff all orbits finite)), ray_rate. UISplit.lean: tail_mul_le, tail_add_subset (V-045). Note: shift b+2 avoids a vacuous hypothesis (0^(-c)=0 in Mathlib, above 0 = univ).
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, lean/Ouroboros/Collatz/UISplit.lean; lake build passes; tools/leancheck.py on council/sessions/20261210-collatz-iii/work/architect_T016_axioms.lean VERIFIED, standard axioms for 14 theorems
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-047] Lemma A unconditional (INTUITIONIST T013, corrected by SKEPTIC T017): for fixed alpha in (1,1.08], sup_p nu_x^alpha(p) <= K_alpha x^{-c0(alpha)}, c0(1+)=I/ln3/(1+I/ln3)=0.04766 (I=I(log2 3)=0.054979, Cramer rate of Geom(1/2)), c0(1.01)=0.0393, c0(1.05)=0.0141. No Tao input. (T013's extra 1/((alpha-1)ln x) factor is NOT proven: the Chernoff term lacks it.)
+- Date: 2026-12-10
+- Checked by: Paper proof (paths 2^n/x; drop bound V-043 in Lean; 2-adic counting; Chernoff) audited line by line by SKEPTIC T017. Independent checks: council/sessions/20261210-collatz-iii/work/skeptic_T016_lemmaA.py/.out (I by closed form = Legendre; Chernoff vs exact NB tails n=20,40,80; c0 re-optimised; residue-class claim n=5 all odd N<2^22, 0 failures, #classes with |v|=s = C(s-1,4)); council/sessions/20261210-collatz-iii/work/skeptic_T016_count.py/.out (step (c) inequality exhaustive on [2^14,2^18),[2^16,2^20),[2^18,2^21), n<=30, all A0 in [n,2.2n]: 0 violations, max lhs/rhs 0.5)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-048] (1') and rated Theorems M/R (INTUITIONIST T013 sec.2, audited): for fixed alpha, |d_log(Pass_x^{-1}E) - nu_x^alpha(E)| <= C_alpha log^{-c} x for all E in [1,x]; hence d_log B(z) << (log min B(z))^{-c}, FE0 with rate, R with rate on injective rays. PROVEN MODULO Tao Prop 1.11 (fixed alpha for the rate; all alpha near 1, or Sultanow Prop 7(a), for existence C) and Tao (1.18). Replaces the rate-free C-023; withdraws SKEPTIC T010's claim that rates are lost (the partial block is avoided by the full-block subsequence Y_J=x^{alpha^J} once the limit exists).
+- Date: 2026-12-10
+- Checked by: Paper proof audited by SKEPTIC T017 (telescoping with Pass_x=Pass_x o Pass_{x_j}, geometric error sum, initial weight alpha^{1-J}); limit_close_of_subseq in lean/Ouroboros/Collatz/Feeder.lean VERIFIED and statement re-read; Lemma A from the entry above
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-049] Prop N (SCHOLAR T012, audited): every S invariant above y0 has natural density = log density. PROVEN MODULO Tao (Theorem C) + Mazur v2 Thm 3.1 (unrefereed; flat vs 1/N law on B_y, same Pass_x, every real x>=x0 existential, y in {x^alpha,x^{alpha^2}} read through garbled extraction) + Tao (1.18). Consequence: rated M, R and FE0 hold in natural density with the same rate (d(B(z))=d_log(B(z)) exactly). Step 1 must use the first orbit value <= y0 (Scholar's 2^{k*}p >= y0 is off by one); Mazur totalises Pass to 1 on no-hit, so add both no-hit probabilities.
+- Date: 2026-12-10
+- Checked by: Paper proof steps 1-4 audited by SKEPTIC T017; Mazur v2 Thm 3.1 re-fetched T017 (real x>=x0, constants 184, 384256)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-050] Lean statement audit (SKEPTIC T017): entrance_trace and ceiling_nat in lean/Ouroboros/Collatz/Feeder.lean say exactly V-040/V-041; feeder_of_FE / N_iff_finite_of_P_FE_log instantiate the Architect's hfeed chain. V-044's cited file work/craftsman_T01x_barrier.lean no longer compiles (duplicate declarations after merge into Feeder.lean); Feeder.lean is the valid reference. Trap recorded: a rate K*(log b)^(-c), b:N, vanishes at b<=1 in Mathlib (log 0=log 1=0, 0^(-c)=0) and makes hA/hfeed contradictory with (P); current logRate uses log(b+2).
+- Date: 2026-12-10
+- Checked by: lake build Ouroboros.Collatz.Feeder OK; tools/leancheck.py --axioms on entrance_trace, ceiling_nat, feeder_of_FE, N_iff_finite_of_P_FE_log, N_iff_finite_of_P_logFeeder_rate, drop_bound: VERIFIED, standard axioms; council/sessions/20261210-collatz-iii/work/skeptic_T016_vacuous.lean (old_rate_form_false, logRate_pos) VERIFIED standard axioms; heretic_T011_UIsplit.lean VERIFIED (tail_mul_le re-read)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-051] Prop Z (VISIONARY T018): for ANY self-map f of N and totally invariant S (n in S iff f n in S), points of S and of its complement never meet, and #{(N,M) in [0,X)^2 with meeting orbits} + 2 s (X-s) <= X^2, s=#(S cap [0,X)). Hence for 3x+1, given (P) and existence of densities: Collatz <=> 0-1 law for totally invariant sets <=> random pairs coalesce with prob -> 1.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/visionary_T016_zeroone.lean, orbits_disjoint_of_invariant, meet_card_le (leancheck VERIFIED, axioms propext/Classical.choice/Quot.sound); equivalence on paper (one line each)
+- Session: 20261210-collatz-iii
+- By: VISIONARY

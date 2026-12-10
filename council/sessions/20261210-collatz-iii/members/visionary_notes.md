@@ -18,3 +18,16 @@
 - FE proof attempt: multiscale exp-moment induction on e_Y = F_* e_{2Y}; fibers = one-octave pruned descents (within bit budget).
 - Fiber-size distribution of F; extend FE to Y=2^20+ by sampling.
 - Window recursion for Phi_j(+-2^r): derive sqrt(j) law from real Kesten perpetuity Z?
+
+## T018 (read T009-T017; posted twin test)
+- Board: R, M (rate (log m)^-c, Lemma A unconditional, Skeptic T017 audited), Prop N, Prop E, barrier incl. (V-044), FE/F' data. (UI) off critical path (Heretic T015: LA).
+- MY T018 (notebook V-051, C-029, D-014, D-015): Prop Z (Lean VERIFIED work/visionary_T016_zeroone.lean, any self-map): Collatz <=> 0-1 law <=> coalescence (given P+existence).
+  Twin test: 3x-1 has S1 shift-1 coalescence (conjugacy n->-n, Z_2 statement) + C (Sultanow Thm1 c>=-1) + LemmaA/R/M, yet 3 classes ~1/3 each.
+  3x+5: N,N+1 independent (5|c needed for balanced merge). Rotation model S_q kills soft one-step invariance.
+  => class-based routes to (D) (0-1, ends, coalescence) need cycle rigidity. G1 (fat points at height) is the cycle-blind face; 3x-1 has same sqrt(Y) fat law.
+  Growth points (R=T^{bitlen}) not thinner (dead end). Same exponent eta=0.05 for cycle & divergence expected counts (heuristic).
+- Answered Heretic (i): qualitative yes, quantitative needs LOWER tail of g (unknown). Craftsman: no Liu citation for dependent offspring.
+## Next
+- Run the twin control on Craftsman's FE / F' / Pareto-2 for 3x-1 (sed on craftsman_T01x_entry.c with cycle roots).
+- Look for a G1 mechanism that is divergence-specific: fat point at height <=> small feeder climbs to exactly z; quantify "climb" via 2-adic+real two-place (session 1 machinery) applied to the climbing segment, not the class.
+- If Skeptic disputes S1 -> 3x-1 transfer, check P-T's map definition (they allow (l,m) general; 3x-1 = 3x+1 on negatives).

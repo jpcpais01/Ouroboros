@@ -15,3 +15,4 @@ import Ouroboros.Collatz.Fresh
 import Ouroboros.Collatz.Coalescence
 import Ouroboros.Collatz.LogDensity
 import Ouroboros.Collatz.Feeder
+import Ouroboros.Collatz.UISplit

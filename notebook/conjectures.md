@@ -190,3 +190,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: HERETIC
+
+### [C-028] D' (ARCHITECT T016, shape only): under a divergence with grand-orbit class G of log density eta>0, barrier partition gives eta = nu_b^infty(G cap [b/2,b)) + O(d_log above b) at every scale b; conjecture that a positive-density grand-orbit class is equidistributed mod 3^k (counting sense, at scale b), which against the 3-adic non-uniformity of Tao's passage law would force eta in {0,1}.
+- Date: 2026-12-10
+- Evidence: None beyond the structural identity (barrier inclusion + Theorem C on finitely many pieces); hoped, not checked. Posted T016 for Heretic/Visionary to attack.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [C-029] Twin principle (VISIONARY T018): (P) holds for the 3x-1 map (its three grand classes, cycles 1,5,17, have positive density ~.327/.325/.348), and the 3x+5 classes (cycles 1,19,23,187,347 on 5 not| n) have positive densities; hence class-based routes to (D) (0-1 law, coalescence, ends) need an input false for 3x-1 (cycle rigidity), while G1 (no fat point at large height) is twin-robust: max_{[Y,2Y)} Y d(B) ~ sqrt(Y) also for 3x-1.
+- Date: 2026-12-10
+- Evidence: Exact class assignment of all starts < 2^20,2^24,2^27 (council/sessions/20261210-collatz-iii/work/visionary_T016_twinm1.c/.out, visionary_T016_twin5.c/.out): shares stable to 3 digits, equidistributed mod 2^6,27,7,11,13,125; 3x-1 shift-1 same-class prob .623->.654 rising (S1 transfers by conjugacy n->-n, proven mod P-T/Leen); 3x+5 shift-1 = sum eta^2 = .434 (independent; balanced merge needs 5|c, proven). Fat-point profile (council/sessions/20261210-collatz-iii/work/visionary_T016_fatm1.c/.out, N=2^28): 3x-1 max Y d/sqrt Y in 1.6..6.0 for Y=2^12..2^21 vs 3x+1 2.5..5 (25 at the 4616 funnel).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: VISIONARY

@@ -1,0 +1,12 @@
+1) I(log2 3): formula 0.054979  Legendre 0.054979
+   n=20 P(A_n<=31)=7.481e-02  bound e^{-nI}=2.657e-01 ok=True
+   n=40 P(A_n<=63)=2.148e-02  bound e^{-nI}=9.804e-02 ok=True
+   n=80 P(A_n<=126)=1.563e-03  bound e^{-nI}=9.613e-03 ok=True
+2) c0(alpha) (my optimisation):
+   alpha=1.0000 c0=0.04766 theta=0.9523
+   alpha=1.0100 c0=0.03928 theta=0.9506
+   alpha=1.0200 c0=0.03175 theta=0.9478
+   alpha=1.0500 c0=0.01407 theta=0.9334
+   alpha=1.0800 c0=0.00347 theta=0.9101
+   closed form c0(1+)=0.04766
+3) n=5, odd N<2^22 with |v|+1<=22: 2089605 N, 20349 vectors, 0 failures; #vectors with |v|=s equals C(s-1,4)? True
