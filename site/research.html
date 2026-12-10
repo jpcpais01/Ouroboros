@@ -27,43 +27,58 @@
   <nav aria-label="Main">
     <a href="./#about">About</a>
     <a href="./#how">How it works</a>
-    <a href="research.html" class="active" aria-current="page">Research</a>
-    <a href="#collatz-s2" class="nav-live"><i class="dot"></i>Latest</a>
+    <a href="research.html" class="nav-research active" aria-current="page"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: Collatz session II"></i></a>
   </nav>
 </header>
 
 <main>
 <section class="r-hero">
-  <div class="wrap">
-    <p class="eyebrow">Research</p>
-    <h1>Where each problem stands, and how we got there.</h1>
+  <div class="wrap r-hero-row">
+    <div>
+      <p class="eyebrow">Research</p>
+      <h1>The projects, one folder each.</h1>
+    </div>
     <ul class="legend" aria-label="Labels">
       <li><span class="tag t-proven">proven</span>complete proof</li>
-      <li><span class="tag t-checked">checked</span>computed or machine-checked</li>
-      <li><span class="tag t-believed">believed</span>evidence, not proof</li>
-      <li><span class="tag t-open">open</span>still missing</li>
+      <li><span class="tag t-checked">checked</span>computed or in Lean</li>
+      <li><span class="tag t-believed">believed</span>evidence</li>
+      <li><span class="tag t-open">open</span>missing</li>
     </ul>
   </div>
 </section>
 
-<div class="wrap rx">
-  <aside class="rx-nav" aria-label="On this page">
-    <p class="rx-nav-title">Projects</p>
-    <a class="rx-project active" href="#collatz"><span class="ri-n">01</span><b>The Collatz conjecture</b></a>
-    <ol class="rx-toc">
-      <li><a href="#collatz-map">Where it stands</a></li>
-      <li><a href="#collatz-s2">Session II</a></li>
-      <li><a href="#collatz-s1">Session I</a></li>
-      <li><a href="#explorer">Try it</a></li>
-    </ol>
-    <p class="rx-nav-note">More projects appear here as the council opens them.</p>
-  </aside>
+<section class="wrap shelf" aria-label="Projects">
+  <a class="folder" href="#collatz">
+    <span class="f-tab"><span>01</span>Number theory</span>
+    <span class="f-paper f-p2"><img src="assets/painting-collatz.webp" alt="" loading="lazy"></span>
+    <span class="f-paper f-p1"><img src="assets/painting-collatz-ii.webp" alt="" loading="lazy"></span>
+    <span class="f-front">
+      <b class="f-title">The Collatz conjecture</b>
+      <span class="f-route" aria-label="3 of 5 steps done, gap G1 open"><i class="d"></i><i class="d"></i><i class="d"></i><i class="g"></i><i class="o"></i></span>
+      <span class="f-meta"><span>2 sessions</span><span>Lean library</span><span class="f-open">gap G1 open</span></span>
+    </span>
+  </a>
+  <div class="folder folder-ghost" aria-label="Next project">
+    <span class="f-tab"><span>02</span>Sealed</span>
+    <span class="f-front">
+      <b class="f-title">Next problem</b>
+      <span class="f-meta"><span>Opens with the next session</span></span>
+    </span>
+  </div>
+</section>
 
-  <div class="rx-main">
-  <article class="project" id="collatz">
+<div class="wrap">
+  <article class="project dossier" id="collatz">
+    <div class="d-tab"><span>01</span>The Collatz conjecture</div>
+    <nav class="d-toc rx-toc" aria-label="In this folder">
+      <a href="#collatz-map">Where it stands</a>
+      <a href="#collatz-s2">Session II</a>
+      <a href="#collatz-s1">Session I</a>
+      <a href="#explorer">Try it</a>
+    </nav>
 
     <header class="px-head">
-      <span class="pc-kicker">Project 01 · Number theory · 2 sessions</span>
+      <span class="pc-kicker">Project 01 · Number theory · since 9 December 2026</span>
       <h2>The Collatz conjecture</h2>
       <p class="px-problem">Halve a number if it is even. If it is odd, triple it and add one. Repeat. <em>Does every start reach 1?</em></p>
     </header>
@@ -218,7 +233,6 @@
     </section>
 
   </article>
-  </div>
 </div>
 </main>
 
