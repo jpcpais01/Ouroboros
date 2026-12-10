@@ -56,3 +56,14 @@ for lab, Ta, Tb, xs in (("free-fall sd/rest", Tsd, Trest, np.arange(30, 81, 2.0)
     p2 = np.polyfit(np.log(xs), y, 2)
     print(f"  {lab}: slope a = {p[0]:.2f}, rms residual {np.sqrt((r**2).mean()):.3f};  local slopes (quadratic fit) at X=35,50,65: " +
           ", ".join(f"{np.polyval(np.polyder(p2), np.log(X)):.2f}" for X in (35, 50, 65)))
+# (b2) added at the T046 stand-behind round: the Euler-set choreography count quoted in T042 (4, 6, 10 at X = 50, 60, 70)
+#      was not printed by section (b), which used chor462 only and counted its duplicate entries.  Here: catalogue
+#      choreographies (chor462 u nontriv164, unique T* to 1e-4) that are met in the Euler set (|dT*| < 1e-4).
+NT = np.array([float(l.split()[3]) for l in open(FF + '/nontriv_180.txt')])
+CH = np.unique(np.round(np.concatenate([C, NT]), 4))
+EU = np.unique(np.round(E[:, 3], 4))
+met = np.array([c for c in CH if c < 70 and np.min(np.abs(EU - c)) < 1e-4])
+print("\nEuler-set choreographies (chor462 u nontriv164, unique, met in the Euler set), T* < 70:", met)
+Nc = {X: int((met < X).sum()) for X in (50, 60, 70)}
+print("  N_chor(T*<X) at X=50,60,70:", Nc)
+print(f"  crude rates: log(N70/N50)/20 = {np.log(Nc[70]/Nc[50])/20:.4f}, log(N70/N60)/10 = {np.log(Nc[70]/Nc[60])/10:.4f}")

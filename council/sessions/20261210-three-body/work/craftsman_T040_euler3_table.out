@@ -4,7 +4,7 @@ T*= 45.991835  closure 6.9e-03 (rejected)  in choreography catalogue: False
 T*= 46.012532  n_s= 30  |Sym|=12 |Stab|=12  sigma in Sym: True   in catalogue: True   closure 1.3e-07
 T*= 46.015698  n_s= 30  |Sym|=12 |Stab|=12  sigma in Sym: True   in catalogue: True   closure 4.2e-07
 T*= 46.045983  n_s= 30  |Sym|= 2 |Stab|=12  sigma in Sym: False  in catalogue: False  closure 1.2e-06
-T*= 46.047750  n_s= 29  |Sym|= 2 |Stab|= 0  sigma in Sym: False  in catalogue: False  closure 6.6e-05  (odd n_s: extraction failed)
+T*= 46.047750  n_s= 30  |Sym|= 2 |Stab|=12  sigma in Sym: False  in catalogue: False  closure 6.6e-05
 T*= 46.054719  n_s= 30  |Sym|= 2 |Stab|=12  sigma in Sym: False  in catalogue: False  closure 2.1e-08
 T*= 46.063863  n_s= 30  |Sym|=12 |Stab|=12  sigma in Sym: True   in catalogue: True   closure 2.5e-09
 T*= 46.084083  n_s= 30  |Sym|= 2 |Stab|=12  sigma in Sym: False  in catalogue: False  closure 5.2e-04
@@ -19,8 +19,8 @@ T*= 53.241340  n_s= 36  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: F
 T*= 53.245940  n_s= 36  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: False  closure 1.2e-05
 T*= 53.250903  n_s= 36  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: False  closure 3.8e-06
 T*= 53.260118  n_s= 36  |Sym|= 6 |Stab|= 6  sigma in Sym: True   in catalogue: True   closure 2.5e-05
-T*= 53.296466  n_s= 35  |Sym|= 2 |Stab|= 0  sigma in Sym: False  in catalogue: False  closure 3.7e-05  (odd n_s: extraction failed)
-T*= 53.297597  n_s= 35  |Sym|= 2 |Stab|= 0  sigma in Sym: False  in catalogue: False  closure 3.6e-05  (odd n_s: extraction failed)
+T*= 53.296466  n_s= 36  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: False  closure 3.7e-05
+T*= 53.297597  n_s= 36  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: False  closure 3.6e-05
 T*= 60.726292  closure 1.3e-03 (rejected)  in choreography catalogue: False
 T*= 60.786596  closure 6.1e-03 (rejected)  in choreography catalogue: False
 T*= 60.833448  n_s= 42  |Sym|= 4 |Stab|=12  sigma in Sym: False  in catalogue: False  closure 5.6e-07
@@ -47,7 +47,7 @@ T*= 66.745191  closure 4.3e-02 (rejected)  in choreography catalogue: False
 T*= 66.826863  closure 1.1e-02 (rejected)  in choreography catalogue: False
 T*= 66.848969  closure 6.6e-02 (rejected)  in choreography catalogue: False
 T*= 66.879726  closure 4.5e+00 (rejected)  in choreography catalogue: False
-T*= 66.892012  n_s= 47  |Sym|= 2 |Stab|= 0  sigma in Sym: False  in catalogue: False  closure 2.6e-04  (odd n_s: extraction failed)
+T*= 66.892012  n_s= 48  |Sym|= 2 |Stab|= 6  sigma in Sym: False  in catalogue: False  closure 2.6e-04
 T*= 66.904629  closure 6.5e-03 (rejected)  in choreography catalogue: False
 T*= 66.923710  closure 1.3e-02 (rejected)  in choreography catalogue: True
 T*= 66.925570  closure 1.7e-02 (rejected)  in choreography catalogue: False

@@ -56,3 +56,11 @@
 ## Recall round 3 (T031–T033) — appended
 - Recalled: anharmonic S3, fundamental unit/centraliser, Pell, Sarnak 2007, Suvakov 2014 3∤k, Basmajian–Suzzi Valli (low), Parry–Pollicott Chebotarev, Galan et al PRL 2002 + Moore 1993 eight continuation (medium), Ong 1975 Kepler JM curvature (medium).
 - Nothing recalled: CF-root symmetry formula for three-body, eight = golden geodesic cubed, |H|-th root law, pi floor / D ceiling, alpha* Z3 breaking.
+
+## T046 (stand-behind round) — verdict: I STAND BEHIND IT WITH CHANGES
+- Confirmed II.1 "exactly one closed geodesic" (oriented, unit speed, up to time shift; c != c^{-1} in F2; powers = j-fold traversal, Sym computed with minimal period = Stab(c0) = Stab(c)).
+- II.2 FIX: class of gamma_u over minimal period is always PRIMITIVE (B1(2)), so map is 2-to-1 onto PRIMITIVE admissible classes with ((ij),-1) in Stab; union = primitive reciprocal classes. Fibres over c, c^{-1}: {u1,u2}, {-u1,-u2}.
+- Abstract "each met twice" wrong for union (eight met 6 times over k): replace with "twice at every Euler point whose transposition reverses it".
+- Minor: Lemma 3 step 2 tau^k -> tau^{-k}; M1 Lagrange-Jacobi gives I affine, periodicity makes it constant; abstract "one orbit up to time shift, rotation, scaling"; §4.7 status; §11 row.
+- Checked: strip density residual <=4e-15; Pants.lean names all exist, no sorry; strip_path_length_ge_pi has free x' (harmless).
+- Replacement texts C1-C8 are in T046. Check Architect applied them before final sign-off.

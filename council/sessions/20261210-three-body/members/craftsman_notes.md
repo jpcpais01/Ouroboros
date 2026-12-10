@@ -93,3 +93,13 @@
 2. A branch upward (pseudo-arclength) -> fold? collision? reach 2? ; a II.B example pitchfork.
 3. I.A_90 at higher precision (mpmath/Taylor) -- near-symmetries.
 4. Free-fall prefactor: compare with Skeptic's exact model counts (X^{r-1}).
+
+## T050 (stand-behind round on writeup.md) -- verdict: I STAND BEHIND IT WITH CHANGES
+- Turn text: work/craftsman_T046_standbehind.md (appended as T050). Theorems I/II signed; spot-checked W8 (tr 18) and all 15 rows (e*Sigma alpha, reversibility, H0 via chi/det): 0 mismatches.
+- My errors found: T042 "36 of 43 not choreographies" -> 36 deficient, 34 non-chor, 2 chor without mirror (64.6517/64.6554);
+  "38 brake orbits" (my T028_E8.out label) -> 30 of 38 trivial-class orbits are brake (craftsman_T046_trivial_brake.py/.out);
+  T018 "1.2-3.2%" -> two-cost CV 3.2-4.9% off equal masses.
+- Also asked: "class C |Stab|=2" -> II.C (unequal I.C has |Stab|=4); abstract scope of "exactly II.A u II.B" (Li-Liao only);
+  §6.1 scope (44 rejected, 6 ambiguous, 2 trivial; unequal Stab = mass-preserving part); §10 header (.out names); B2a .out annotated not rerun.
+- File fixes made: euler3_table.out regenerated (was stale, pre-jsonl-fix); rootlaw.py + section (b2) (10 choreographies printed); analyze2.out created.
+- Pending: check that the Architect applied changes 1-6; notebook D-020, D-022, C-027 need the same fixes.

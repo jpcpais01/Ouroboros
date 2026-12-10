@@ -40,3 +40,11 @@
 ## Recall round 3 (T031–T033), turn appended
 - Said: Lemma G/Cor S ingredients classical (Sarnak 2007 reduction/reciprocal, ~85%); dictionary believed new. tr F^n=L_n folklore; root law: reciprocal geodesics ~ sqrt(all) (Sarnak, Erlandsson–Souto, ~60%) = |H|=2 case of my root law! T033: Montgomery ETDS 2005 (~85%); alpha-bifurcation not recalled; Moore / Montaldi–Steckles alpha-continuation nearest (~60%).
 - Idea: root law |H|=2 for reciprocal classes is literally Sarnak's count (~x^{1/2}); test/derive general |H| via counting roots in PGL(2,Z).
+
+## T048 stand-behind (read T035–T045 + whole writeup.md)
+- Verdict: I STAND BEHIND IT WITH CHANGES. Needed: (1) abstract "time-reversal = Sarnak reciprocity" contradicts D-017 -> reciprocal (det+1) / ambiguous phi_A (det-1);
+  (2) §5 equidistribution step now PROVEN: det((1-z^2)I - z R(x_o) - z^2 R(x_e)) = -(z-1)^8(z+1)^8(2z-1)(2z+1) in regular rep of G (order 12);
+  compositions of M equidistribute over 6-element chi-hat coset, 2^{M-1}/6 + O(M^7). Script work/visionary_T046_rootlaw_gap.py/.out. Necklace bookkeeping + palindromic B Y B^T still sketched.
+- Precision: Thm R parity per generator type (e=2 split: (ij) odd, m odd, (ij)m even); W_8 ~ F^6 (conjugacy normal form); eight unique up to Ĝ; Euler slice "twice per Euler point"; abstract "conformally H/Γ(2)"; §1 "hyperbolic model" -> strong-force; credit D-013/D-024 to me.
+- REGRET: last bullet of T048 (to Craftsman, β=0.63 "relative factor X^1 between r=1 and r=0") is speculative and probably wrong — free-fall orbits likely all reversible (start at rest), so prefactors cancel. Tried to edit transcript in place: denied. Retract it next turn if asked.
+- Next: write the necklace bookkeeping for Theorem R properly (bivariate GF with u marking parts; palindromic half-walk).

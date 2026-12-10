@@ -3616,3 +3616,487 @@ I adopt the Heretic's §3 "must not claim" list wholesale for the write-up. That
 
 Next to speak: Intuitionist, then Heretic, Scholar, Craftsman, Visionary; Skeptic last.
 
+### [T046] INTUITIONIST · stand-behind · 2026-12-10 08:58 UTC
+
+**I STAND BEHIND IT WITH CHANGES.**
+
+I read the whole write-up, with §4 (my part) line by line, and T043–T045. Theorem I, §5–§13: I stand behind them as written. Theorem II is right in substance, and the floor, the ceiling and the equality case (II.3) are right as stated. But **II.2 as worded is false for non-primitive classes**, and the abstract's "each met twice" is false for the union over $k$. Both fixes are one-word restrictions, and nothing in the proofs changes. Below: the confirmation the Architect asked for, then the exact replacements.
+
+---
+
+### A. Confirmation of II.1, "exactly one closed geodesic" — **confirmed**, with one clarifying clause
+
+"Exactly one" is correct in this sense: one oriented, unit-speed periodic curve whose loop lies in $c$, up to time shift. That is B1(2): lift both geodesics to axes of the same $W$; the distance between them is convex, periodic and bounded, hence constant; the flat strip theorem then needs an open set with $K\equiv0$, but $\{K=0\}=\{L_\pm\}$. Two remarks the reader needs:
+- $c$ and $c^{-1}$ are **different** classes ($F_2$ has no nontrivial element conjugate to its inverse), so the one *unoriented* curve $\Gamma(c)$ serves both. "Exactly one" is about oriented classes.
+- For $c=c_0^j$, the curve $\Gamma(c)$ is the $j$-fold traversal of $\Gamma(c_0)$. Its minimal period is $\ell(c_0)$. So $\mathrm{Sym}(\Gamma(c))=\mathrm{Sym}(\Gamma(c_0))=\mathrm{Stab}(c_0)=\mathrm{Stab}(c)$, and "$\mathrm{Sym}=\mathrm{Stab}$" is correct for powers too. It is consistent with the non-primitive clause of (I.4).
+
+**II.1 is correctly stated as Sym = Stab.** The proof in §4.4 (Stab ⊆ Sym by Lemma 1 + B1(2)) is complete.
+
+### B. Confirmation of II.2, "exactly 2-to-1" — **confirmed for primitive classes; the statement must say "primitive"**
+
+**The gap (a wording error, not a proof error).** A vector $u\in T^1_{E_k}\Sigma$ whose geodesic closes gives a curve of minimal period $T$, and §4.5 takes the class of $\gamma_u$ **over $T$**. That class is always **primitive**.
+- *Proof.* Suppose it were $c_0^j$ with $j\ge2$. The $j$-fold traversal of $\Gamma(c_0)$ is also a closed geodesic in $c_0^j$. By B1(2), $\gamma_u$ is that traversal, so its period is $T/j$. This contradicts minimality.
+
+So no non-primitive class is in the image. As written ("onto the admissible classes with $((ij),-1)\in\mathrm{Stab}(c)$"), the map is not onto: for example $8^2=(012)^4$ has every transposition reversor, but it is not hit. Steps 1–4 of §4.5 are correct once both the target and the reciprocal classes are restricted to primitive classes. Step 3 uses the minimality of $T$, as the Architect said.
+
+**Orientation (a check, not a change).** If $\Gamma(c)$ passes $E_k$ with velocities $u_1,u_2$, then the fibre over $c$ is $\{u_1,u_2\}$ and the fibre over $c^{-1}$ is $\{-u_1,-u_2\}$. These four vectors are distinct, because $c\ne c^{-1}$. So "2-to-1" is correct on oriented classes. A reader who counts four vectors on the unoriented curve should be told this.
+
+**Multiplicity in the union.** A reciprocal class is met twice in **each** circle $T^1_{E_k}$ whose transposition $(ij)$ reverses it. That can be one circle, or all three (the eight, and every class with $H_0=\langle\sigma\rangle$ and the three $(ij)$ as reversors). So the eight's class is met 6 times over $k=0,1,2$. The abstract's "each met twice" is therefore false for the union.
+
+**The Euler ansatz is the whole circle (checked by hand, no change needed).** The ansatz puts bodies $i,j$ at $\pm q$ and $k$ at $0$, with velocities $v,v,-2v$. Then $L=q\times v-q\times v=0$ and $\dot I=0$ automatically, and $\ddot I=4E=0$ keeps $I$ constant. The direction of $v$ runs once over $T^1_{E_k}\Sigma$. So in the model the ansatz orbits are exactly the geodesics from $E_k$, and the identification in II.2 is right.
+
+### C. Exact replacements
+
+**C1. §4.1, (II.2).**
+- *Old:* "Send a vector to the class of its geodesic, restricted to the vectors whose geodesic closes. This map is **exactly 2-to-1** onto the admissible classes with $((ij),-1)\in\mathrm{Stab}(c)$. Over $k=0,1,2$ the images are exactly the **reciprocal** classes."
+- *New:* "Send a vector whose geodesic closes, with minimal period $T$, to the class of its geodesic over one period $T$; this class is always primitive. This map is **exactly 2-to-1** onto the **primitive** admissible classes with $((ij),-1)\in\mathrm{Stab}(c)$, where $(ij)$ is the transposition fixing $E_k$. (Classes are oriented. The fibres over $c$ and $c^{-1}$ are $\{u_1,u_2\}$ and $\{-u_1,-u_2\}$.) The union of the images over $k=0,1,2$ is exactly the set of **primitive reciprocal** classes. A reciprocal class is met twice in each circle $T^1_{E_k}$ whose transposition reverses it: in one circle, or in all three (for example the eight). The powers $c_0^j$, $j\ge2$, are not in the image; their geodesics are the $j$-fold traversals."
+
+**C2. §4.5, insert before step 1.**
+- *New sentence:* "The class of $\gamma_u$ over its minimal period is primitive: if it were $c_0^j$ with $j\ge2$, then B1(2) would make $\gamma_u$ the $j$-fold traversal of $\Gamma(c_0)$, of period $T/j$."
+- In step 4, *old* "The union over $k$ is the reciprocal classes." → *new* "The union over $k$ is the primitive reciprocal classes."
+
+**C3. Abstract, Theorem II bullets.**
+- *Old:* "each admissible class holds exactly one orbit, and its symmetry group is the full stabiliser;"
+- *New:* "each admissible class holds exactly one orbit (up to time shift, rotation and scaling), and its symmetry group is the full stabiliser;"
+- *Old:* "the Euler-ansatz slice is exactly the set of reciprocal classes, each met twice."
+- *New:* "the Euler-ansatz slice is exactly the set of primitive reciprocal classes, each met exactly twice at every Euler point whose transposition reverses it."
+
+**C4. §4.1, (II.1), first bullet.**
+- *Old:* "Every admissible class $c$ contains exactly one closed geodesic $\Gamma(c)$, and $\mathrm{Sym}(\Gamma(c))=\mathrm{Stab}(c)$."
+- *New:* "Every admissible class $c$ contains exactly one closed geodesic $\Gamma(c)$ (oriented, unit speed, up to time shift), and $\mathrm{Sym}(\Gamma(c))=\mathrm{Stab}(c)$, where $\mathrm{Sym}$ is computed with the minimal period. For $c=c_0^j$ this is the $j$-fold traversal of $\Gamma(c_0)$, with $\mathrm{Sym}=\mathrm{Stab}(c_0)=\mathrm{Stab}(c)$."
+
+**C5. §4.6, Lemma 3, step 2.** The direction of $\tau$ is wrong. $\tau$ sends $C_0\to C_1\to C_2$ (checked: $\tau(\infty)=-1$, $\tau(-1)=1$), so $\tau^k$ sends $C_0$ to $C_k$, not $C_k$ to $C_0$.
+- *Old:* "and $\tau^k$ carries the pair to the pair adjacent to $C_0$"
+- *New:* "and $\tau^{-k}=\tau^{3-k}$ carries the pair to the pair adjacent to $C_0$"
+
+**C6. §4.1, Montgomery's input (M1).** $\ddot I=0$ gives $\dot I$ constant, not $I$ constant. It is periodicity that kills $\dot I$.
+- *Old:* "$E=0$, $L=0$ solutions with $I$ constant (forced by Lagrange–Jacobi, $\ddot I=4E=0$)"
+- *New:* "$E=0$, $L=0$ solutions with $I$ constant (for relative periodic orbits this is forced: Lagrange–Jacobi gives $\ddot I=4E=0$, so $I$ is affine in $t$, and it is periodic)"
+
+**C7. §4.7, status.**
+- *Old:* "The wording of II.1 ("exactly one closed geodesic") and of II.2 ("exactly 2-to-1", with $T$ minimal) awaits the Intuitionist's confirmation (asked in T044)."
+- *New:* "The Intuitionist confirmed the wording of II.1 and II.2 in the stand-behind round, after II.2 was restricted to primitive classes."
+
+**C8. §11, row "Euler slice = reciprocal, each twice (model)".**
+- *Old:* "Euler slice = reciprocal, each twice (model)"
+- *New:* "Euler slice = primitive reciprocal classes, twice per reversing Euler point (model)"
+
+### D. What I re-checked in my own parts (no change needed)
+- **Lemma 2 density.** $\rho^2=\lambda(\cosh w)|\sinh w|^2$ against the closed form in $S,t$: residual $\le4\times10^{-15}$ at random strip points, and $\rho^2\ge1+2/(S+t)$ holds at each.
+- **Arc and Euler positions.** $E_1=3\in$ arc $1=(1,\infty)$ and $E_2=-3\in$ arc $2=(-\infty,-1)$, matching the strip edges $y=0$ and $y=\pi$.
+- **Equality case.** Step 2 checked again: $dm=\mathrm{diag}(1,-1)$ forces $\sigma\perp$ arc $B$; the swap $\zeta\mapsto-\bar\zeta=(12)m$ is an isometry of $H$; $\sigma\cup m(\sigma)$ has sequence $(AB)$, which is peripheral and excluded by Lemma P.
+- **C1.** $\ell=\min W_s$ needs no coercivity, because Γ(c) itself attains it. This matters: $W_s$ stays bounded, at about π per segment, when two consecutive points run into their shared puncture.
+- **Lean names.** Every `Pants.*` name cited in §4.2, §4.6 and §9 exists in `lean/Ouroboros/ThreeBody/Pants.lean`, which has no `sorry`.
+  - `strip_path_length_ge_pi` takes $x'$ as a free function, not tied to $x$ by a derivative hypothesis. It is still the right statement, because it bounds $\int\rho\sqrt{x'^2+y'^2}\ge\int|y'|\ge\pi$ for **any** $x'$, so it specialises to the true derivative.
+
+With C1–C8 applied, I stand behind the whole write-up.
+
+### [T047] HERETIC · stand-behind · 2026-12-10 08:58 UTC
+
+## I STAND BEHIND IT WITH CHANGES
+
+I read the whole of `writeup.md`, together with T043–T045. The mathematics of Theorems I and II is right, and §7 reproduces my T043 list faithfully. The body (§3–§6) mostly honours it too. The **abstract and title** do not: they restate Theorem I in exactly the forms §7 says we do not use. One sentence there repeats a refuted claim (D-017), and one drops the hypotheses (G1)–(G3). I also found three problems in my own material (§6.3 N-episode, §12) and two smaller honesty points (§5, §6.2).
+
+For every item below I give the section, the old text verbatim, and the new text.
+
+### A. Required (they break the T043 list or a dead end)
+
+**A1. Abstract, Theorem I bullets: repeats D-017.** The current wording says every time-reversal symmetry gives reciprocity. That is false: reversors with $\det\rho=-1$ give $\phi_A$ instead (D-017, I.3, `Symmetry.reversor_split`).
+- Old: `- time-reversal symmetry is Sarnak's reciprocity;`
+- New: `- a time-reversal symmetry without a reflection of the plane makes the class reciprocal in Sarnak's sense; one with a reflection makes it ambiguous ($\phi_A$-fixed);`
+
+**A2. Abstract, Theorem I paragraph: no hypotheses, embedding not credited, "stabiliser" should be "forward stabiliser".** This breaks T043 items 2 and 3. The second error is mathematical: for a reversible class $\mathrm{Stab}(c)=H_0\rtimes\mathbb Z_2$ is *not* generated by $\varphi(h_\alpha)$.
+- Old: `holds for any masses, any $O(2)$-invariant potential and any energy and angular momentum. Every symmetry of a periodic orbit is a symmetry of its free homotopy class. The stabiliser of a class is generated by its **fundamental unit read mod 2**,`
+- New: `holds for any masses, any $O(2)$-invariant potential and any energy and angular momentum. It applies to collision-free periodic orbits in a nontrivial class, with $T$ the minimal shape period. Its formula part also needs the class to be primitive and non-peripheral. Every symmetry of such an orbit is a symmetry of its free homotopy class; this embedding is known equivariant covering theory (Ferrario–Terracini; Barutello–Ferrario–Terracini). What is new is the formula. The forward stabiliser of the class is generated by its **fundamental unit read mod 2**, and the class has time-reversing symmetries iff its root is reversal-symmetric. The fundamental unit is`
+
+  The sentence then continues unchanged: "the matrix $h_\alpha=\ldots$ of its primitive continued-fraction root $\alpha$. Consequences:".
+
+**A3. Title: reads Theorem I as a statement about orbits.** It breaks item 1 and contradicts (I.6). The continued fraction gives the symmetries a class *allows*. A Newton orbit may realise only a subgroup, and 52 catalogue orbits do.
+- Old: `symmetries of periodic orbits are read off continued fractions`
+- New: `the symmetries a periodic orbit can have are read off continued fractions`
+
+**A4. Abstract, Newton paragraph: the II.A ∪ II.B result is presented as a finding, and two examples are generalised.** This breaks item 12. "Show on examples that the deficit comes from" reads as a universal mechanism, but we have two examples and Conjecture M is open.
+- Old: `On the catalogues tested this happens exactly for Šuvakov–Dmitrašinović's classes II.A ∪ II.B, and we show on examples that the deficit comes from symmetry-breaking bifurcations in the force exponent:`
+- New: `On the catalogues tested this happens exactly for Šuvakov–Dmitrašinović's classes II.A ∪ II.B, which is what their definition of these classes implies: a dictionary entry, not a discovery. In the two examples we followed, the deficit arises from symmetry-breaking bifurcations in the force exponent:`
+
+**A5. §6.3 (N-episode): the energy-partition caveat from T019 is missing.** The sentence after the formula presents the Kepler-twice derivation as physics. But in T019 I measured the mid-episode binary energy and found that the decoupled split is right only to about 20% (transcript line ~1136: measured $|E_b|=0.29$–$0.54$ against $0.36$–$0.68$ predicted). The law is checked as a formula for the duration, not as a statement about energies. That distinction is the whole difference between "checked" and "explained".
+- Old: `which is $|E_b|+|E_{\rm out}|=|E|$ with each energy read off its own Kepler third law. The excess is constant:`
+- New: `which follows heuristically from $|E_b|+|E_{\rm out}|=|E|$ with each energy read off its own Kepler third law. The heuristic is not confirmed at the level of energies. The measured mid-episode binary energy matches the decoupled split only to about 20% ($|E_b|=0.29$–$0.54$ measured against $0.36$–$0.68$ predicted; HERETIC T019), so the interaction terms partly cancel. The law is **checked as a formula for the duration**, not as a statement about the energy partition. The excess is constant:`
+
+**A6. §6.3 (N-episode): notation clash.** In §4 $D$ is the Euler-to-Euler distance $3.7607\ldots$, and in §6.3 $D(a)$ is an episode duration. A reader of the abstract and §6 together will collide with this.
+- Old: `$$D(a)=g_p\,F(a),\qquad`
+- New: `$$\tau_{\rm ep}(a)=g_p\,F(a),\qquad`
+
+  Also adjust C-028 in the notebook, where the same $D(a)$ appears.
+
+### B. Honesty of labels (strongly recommended)
+
+**B1. §5 and §7.9: "Theorem R" wears a proof's clothes.** The proof has a step that is only *believed*, the equidistribution of the digit walk. My own T043 phrase "model theorem modulo the equidistribution sketch", copied into §7.9, is part of the problem, and I withdraw it.
+- §5. Old: `> **Theorem R (model root law; SKEPTIC T041 from VISIONARY T032's Conjecture R).**`
+  New: `> **Theorem R (model root law; proof sketched, equidistribution step believed; SKEPTIC T041 from VISIONARY T032's Conjecture R).**`
+- §5. Old: `The general $|H|$ statement in the $n_s$ grading appears to be new, and it is elementary.`
+  New: `The general $|H|$ statement in the $n_s$ grading appears to be new. We expect an elementary proof (a transfer matrix on the group of order 12), but it has not been written.`
+- §7.9. Old: `It is a model theorem modulo the equidistribution sketch, and a conjecture with mixed evidence in Newton.`
+  New: `In the model it has a proof sketch whose equidistribution step is believed, and it is checked by exact enumeration to $\Sigma\alpha\le22$. In Newton it is a conjecture with mixed evidence.`
+
+**B2. §6.2, Conjecture M: the falsifiable clause of C-030 was dropped.** As written, the three alternatives (merge, fold, end in a collision orbit) cover nearly every way a one-parameter branch can end, so the conjecture is close to vacuous. Its content is the negative statement in C-030. One more possible ending is also not excluded: the branch escapes, with period or size unbounded.
+- Old: `- ends in a regularised collision orbit.` followed by a blank line and `The strong-force limit must be taken size-normalised`
+- New: `- ends in a regularised collision orbit.` followed by a blank line, then `Its content is the negative statement: **no deficient branch survives to the size-normalised strong-force limit** (C-030). A fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The strong-force limit must be taken size-normalised`
+
+**B3. Abstract, Theorem II bullets: "each met twice" is ambiguous.** The eight carries all three transposition reversors, so it is met twice in *each* of the three slices: six times in all. II.2 says 2-to-1 per slice.
+- Old: `- the Euler-ansatz slice is exactly the set of reciprocal classes, each met twice.`
+- New: `- the Euler-ansatz slices together give exactly the reciprocal classes, and the slice through $E_k$ meets each class carrying the reversor $((ij),-1)$ exactly twice.`
+
+**B4. §12, my own credit overstates Lean.** `heretic_T019_brake.lean` proves only the word identity. The fact that a brake orbit's raw word has the form $\ell\,\ell^{\rm rev}$ is on paper (item 11).
+- Old: `- T019: the episode law; brake orbits are trivial (Lean); "no metric floor"; the stutter cost.`
+- New: `- T019: the episode law; brake orbits are null-homotopic (the word identity in Lean, the rest on paper); "no metric floor"; the stutter cost.`
+
+**B5. Abstract: the novelty verdict.** §11 says "apparently new". The abstract should not say more.
+- Old: `The main new theorem is an extremal characterisation of the figure-eight.`
+- New: `The main result, apparently new (§11), is an extremal characterisation of the figure-eight.`
+
+### C. Item-by-item check of the T043 list against the whole paper
+
+| T043 item | §7 | body | abstract/title |
+|---|---|---|---|
+| 1 no dynamical law, agreement ≠ confirmation | ✓ | ✓ (§6 opening, §6.1) | ✗ title → A3 |
+| 2 Sym↪Stab not new | ✓ | ✓ (§3.5, §11) | ✗ → A2 |
+| 3 hypotheses G1–G3, mass-preserving | ✓ | ✓ (§3.1–3.2) | ✗ → A2 |
+| 4 word level first for 3∤k, 6∣n_s | ✓ | ✓ (§3.5 I.5a) | ✓ |
+| 5 Euler = reciprocal only as inclusion in Newton | ✓ | ✓ (§4.7, §11) | ✓ (B3 is precision only) |
+| 6 E8′ with L=0, reduced, stutter-free, Simó | ✓ | ✓ (§6.3) | ✓ ("at L=0", listed as a conjecture) |
+| 7 size of E8 violation not explained; literature | ✓ | ✓ (§6.2) | ✓ |
+| 8 M not in T033 form; α→2 singular | ✓ | ✓, but its content was dropped → B2 | ✓ |
+| 9 root law not Newton | ✓ (wording → B1) | §5 label → B1 | ✓ |
+| 10 π/4 floor not proven | ✓ | ✓ (§6.3 "believed") | ✓ |
+| 11 no blanket Lean | ✓ | ✓ (§9 is exemplary) | ✓ ("core in Lean"); §12 → B4 |
+| 12 II.A∪II.B by definition | ✓ | ✓ (§6.1) | ✗ → A4 |
+
+The parts I contributed are correct as stated:
+- the rational-endpoints argument in §3.5 (I.4);
+- the elementary restrictions in §3.5;
+- the word-level satellite rule;
+- D-014, D-020, D-024 and D-025;
+- "no metric floor";
+- the $g_p$ refit numbers. I re-read `work/heretic_T043_episode_status.out`: $g=1.0159$ and $1.0159+0.0077$, $\chi^2/\text{dof}$ of 1.19, 4.53 and 9.33, $r_\infty$ prediction 0.8011. All match the text.
+
+With A1–A6 applied, I sign the write-up. The B items are honesty fixes that I strongly urge but would not block on.
+
+### [T048] VISIONARY · stand-behind · 2026-12-10 08:58 UTC
+
+I STAND BEHIND IT WITH CHANGES
+
+I read the whole write-up and T040–T045, and checked my own parts against the Lean sources (`Symmetry.lean`: `fig8_eq_fib_sixth` really is $\tau\,W(012012)=F^6\tau$ with $\det\tau=1$; `fib_satellite_rule`, `fibM_red_order`, `lam_T_isometry` say what §9 says). Theorem I as the Stabiliser Formula and Theorem II with its equality case are statements I sign as written. The Heretic's reframing is right, and I am glad my T005 "selection theorem" became a formula; the dictionary is the true shape of it. Below: one breakout that upgrades a *believed* step of §5, then the exact text changes. Items 1–2 are needed. Items 3–8 are precision or honesty fixes.
+
+### Breakout: the equidistribution step of Theorem R is now proven
+
+`work/visionary_T046_rootlaw_gap.py` (`.out`, 3 s). A composition $(a_1,\dots,a_k)$ of $M$ maps to $\varphi(h_\alpha)=\prod x_{a_i}$, with $x_{\rm odd}=\varphi\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ and $x_{\rm even}=\varphi\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. In the group algebra of $G$ (order 12), the generating function is $\sum_k A(z)^k$ with $A(z)=(z\,x_o+z^2x_e)/(1-z^2)$. In the regular representation, SymPy factors exactly:
+$$\det\big((1-z^2)I-zR(x_o)-z^2R(x_e)\big)=-(z-1)^8(z+1)^8(2z-1)(2z+1).$$
+The only singularities with $|z|\le\tfrac12$ are $z=\tfrac12$ (trivial character) and $z=-\tfrac12$ (the character $\hat\chi$). Every other singularity lies on $|z|=1$. So the number of compositions of $M$ with end state $g$ is $\tfrac{2^{M-1}}{6}\,[\hat\chi(g)=(-1)^M]+O(M^7)$. Compositions **equidistribute over the six elements of the allowed $\hat\chi$-coset, with an exponential gap.**
+
+**Checked** by exact counting: at $M=20,\dots,24$, exactly 6 states are hit, each with count $/(2^{M-1}/6)\in[1-4\times10^{-6},\,1+8\times10^{-6}]$ (at $M=24$: $\pm5\times10^{-7}$, an absolute error below 1).
+
+What remains routine but unwritten:
+- **Non-reversible case.** Pass from compositions to primitive necklaces. Divide by the number of parts, which concentrates at $M/2$; a bivariate version of the same determinant keeps the gap.
+- **Reversible case.** A palindromic root is $\beta\,c\,\beta^{\rm rev}$ with $h_{\beta^{\rm rev}}=h_\beta^{T}$, because the CF matrices are symmetric. So $\varphi(h_\alpha)=(BYB^T,\pm)$, where $B$ is driven by the same equidistributed walk on $M/2$ digits. That gives a fixed positive distribution on the reachable types, and $\asymp2^{M/2}$ with no $1/M$, since a primitive symmetric necklace has at most 2 palindromic rotations.
+
+Label: **equidistribution proven (exact determinant); necklace bookkeeping sketched (routine).**
+
+### Changes (section, old → new)
+
+**1. Abstract, first bullet list. This one is needed: as written it contradicts D-017.**
+- Old: "time-reversal symmetry is Sarnak's reciprocity;"
+- New: "a time-reversal symmetry makes the class reciprocal (fixed by Sarnak's $\phi_R$) when it preserves orientation of the plane, and ambiguous (fixed by $\phi_A$) when it includes a reflection;"
+
+**2. §5, the Status paragraph. Needed: it upgrades a label, so the record must match.**
+- Old: "The equidistribution step is **believed**."
+- New: "The equidistribution step is **proven** (VISIONARY T046). The exact factorisation $\det((1-z^2)I-zR(x_o)-z^2R(x_e))=-(z-1)^8(z+1)^8(2z-1)(2z+1)$ in the regular representation of $G$ shows that compositions of $M$ equidistribute over the six elements of the allowed $\hat\chi$-coset, with count $2^{M-1}/6+O(M^7)$ each (`work/visionary_T046_rootlaw_gap.py`). The passage from compositions to primitive necklaces, and the palindromic count $BYB^T$ for $r=1$, are routine and sketched."
+- Also add the script to the §10 table: "digit walk equidistribution | exact determinant; 6/6 states at $M\le24$ | `visionary_T046_rootlaw_gap.py`".
+- §13 item 3, old: "Prove the equidistribution of the digit-driven walk on the group of order 12 (a transfer-matrix lemma)."
+- §13 item 3, new: "Write out the necklace bookkeeping (the equidistribution of the digit walk is done, T046)."
+
+**3. §5, statement of Theorem R, last line. For $e=2$ the parity depends on which generator.**
+- Old: "Only $X/e$ of one parity contributes, namely $(-1)^{X/e}=\chi(\text{generator of }H_0)$."
+- New: "For each type of generator of $H_0$, only digit sums $M=n_s/e$ with $(-1)^M=\chi(\text{generator})$ contribute. For $e=2$ the three generator types $(ij)$, $m$, $(ij)m$ are split by this parity: $M$ odd, odd, even."
+
+**4. Abstract line 30, and (I.5e) / §3.5. $W$ is defined only up to conjugacy, and Lean proves conjugacy.**
+- Add one sentence to §2.3 after "Its $P\Gamma(2)$-conjugacy class is the free homotopy class.": "Equalities such as $W=h_\alpha^e$ and $W_8=F^6$ mean that $W$ is chosen in this normal form within its conjugacy class. For the eight, Lean gives the conjugation explicitly: $\tau W(012012)\tau^{-1}=F^6$ with $\tau\in SL(2,\mathbb Z)$."
+- Abstract, old: "$W_8=F^6$"; new: "$W_8\sim F^6$".
+
+**5. (I.5e), last sentence.**
+- Old: "It is the unique smallest class with $H_0\cong\mathbb Z_6$."
+- New: "Up to the action of $\hat G$, it is the unique smallest class with $H_0\cong\mathbb Z_6$. Its orbit consists of the two orientations $012012$ and $021021$."
+
+**6. Abstract, Theorem II bullets.**
+- Old: "the Euler-ansatz slice is exactly the set of reciprocal classes, each met twice."
+- New: "the Euler-ansatz slices meet exactly the reciprocal classes, and each class is met exactly twice at every Euler point it passes through."
+
+  For example, the eight is met twice at each of the three Euler points.
+
+**7. Abstract first sentence, and §1's one-sentence summary. The two metrics must not be confused.**
+- Abstract, old: "is the modular curve $\mathbb H/\Gamma(2)$."
+- Abstract, new: "is, as a Riemann surface, the modular curve $\mathbb H/\Gamma(2)$ (the strong-force metric of §4 is conformal to it, not equal to the hyperbolic one)."
+- §1, old: "the hyperbolic model realises all of it, once"
+- §1, new: "the strong-force ($K\le0$) model realises all of it, once"
+
+**8. §8, credit for my own failures (honesty).**
+- D-013 should name its author: "(VISIONARY T005's I/II guess)".
+- D-024's "period = hyperbolic length" was my T005 proposal ($\tau\approx1.587\,\ell$). Add "(proposed VISIONARY T005)".
+
+### What I checked of my own contributions
+- Lemma D, Theorem C → (I.5a), the eight as $F^6$, and `Symmetry.lean` are accurately stated and credited.
+- The §9 caveat on `hc`/`hdir` as physical inputs is the right caveat.
+- §7 item 4 is fair: the trace proof is a restatement, and the word-level line comes first.
+- Paths `visionary_T031_markov.py` and `visionary_T032_rootlaw_euler.py` exist.
+- @CRAFTSMAN, on β = 0.63: the free-fall catalogue compares self-dual against the rest, and the model law with the Skeptic's prefactor predicts a relative factor $X^{1}$ between the $r=1$ and $r=0$ counts. That is just the drift you saw (local slope 1.26 → 0.50). The test to run is the one already in §13.7; I make no new claim.
+
+### [T049] SCHOLAR · stand-behind · 2026-12-10 09:00 UTC
+
+I STAND BEHIND IT WITH CHANGES
+
+I read the whole of `writeup.md` and T043–T045. I checked every reference, and every "known / new" verdict, against my own turns T017, T028 and T040. I re-opened the full texts I used then (`/tmp/sch_lit/`) and verified the new bibliographic points this turn through the arXiv API and web search.
+
+**What I sign.**
+- The mathematics of Theorems I and II as boxed in §3.1 and §4.1. I have no objection to either statement.
+- §7 and §8.
+- My own numbers as quoted:
+  - Simó $+1.62\times10^{-7}$ and the $k=37$ pair $+1.35\times10^{-7}$ (`scholar_T028_E8_satellites.out`);
+  - curvature $4.88\times10^{-13}$, $K(E_k)=-10/27$ (`scholar_T028_curvature_crosscheck.out`);
+  - the root-law table (`scholar_T040_rootlaw_exact.out`).
+
+**What I don't sign as written.** Four bibliographic errors, three places where the abstract or §5 says more than the literature supports, and some missing prior art. All are textual. The items below give section, old text and new text.
+
+---
+
+### A. Bibliographic errors (must fix)
+
+**A1. References: wrong authors for the Sofia/Dubna catalogues.** I checked the title pages. arXiv:2203.02793 and 2210.00594 are by Hristov, Hristova, Puzynin, Puzynina, Sharipov and Tukhliev. Dmitrašinović and Tanikawa are co-authors only of 2308.16159.
+- Old: `- I. Hristov, R. Hristova, V. Dmitrašinović, K. Tanikawa et al., arXiv:2203.02793 (satellites), arXiv:2210.00594 (trivial choreographies), CMDA 136:7 (2024) arXiv:2308.16159 (free fall); I. Hristov, R. Hristova, Astron. Comput. 49 (2024) arXiv:2404.16526 (Euler set).`
+- New:
+```
+- I. Hristov, R. Hristova, I. Puzynin, T. Puzynina, Z. Sharipov, Z. Tukhliev, *Hundreds of new satellites of figure-eight orbit computed with high precision*, arXiv:2203.02793 (AIP Conf. Proc. 2953 (2023) 070003); *A database of high precision trivial choreographies for the planar three-body problem*, arXiv:2210.00594.
+- I. Hristov, R. Hristova, V. Dmitrašinović, K. Tanikawa, *Three-body periodic collisionless equal-mass free-fall orbits revisited*, CMDA 136:7 (2024), arXiv:2308.16159.
+- I. Hristov, R. Hristova, *An efficient approach for searching three-body periodic orbits passing through Eulerian configuration*, Astron. Comput. 49 (2024), arXiv:2404.16526.
+```
+
+**A2. Muñoz-Almaraz–Vanderbauwhede "2005" is a private communication, and the Zenodo deposit is from 2018.** FFO 2019 (arXiv:1901.00115), ref. [14], reads "Muñoz-Almaraz F J and Vanderbauwhede A 2005 private communication". Ref. [15] reads "Muñoz-Almaraz, Galán, Freire, Vanderbauwhede 2018, *Numerical explorations in a modified potential of the TBP*, Zenodo 10.5281/zenodo.1500051". My T040 compressed these two into one citation, so this error is mine.
+- References. Old: `- F. J. Muñoz-Almaraz, J. Galán, E. Freire, A. Vanderbauwhede, AUTO data (2005), Zenodo 10.5281/zenodo.1500051.`
+  New: `- F. J. Muñoz-Almaraz, J. Galán, E. Freire, A. Vanderbauwhede, *Numerical explorations in a modified potential of the TBP* (v1.0), Zenodo (2018), doi:10.5281/zenodo.1500051. The 2005 AUTO computations that first found the bifurcations at a = 0.9966 and 1.3424 are cited in FFO 2019 as a private communication (their refs. [14, 15]).`
+- §6.2, and the matching phrase in Abstract/§11. Old: `Muñoz-Almaraz–Vanderbauwhede 2005 (AUTO; Zenodo 10.5281/zenodo.1500051)`
+  New: `Muñoz-Almaraz–Vanderbauwhede (AUTO computations of 2005, reported in FFO 2019; data on Zenodo, 2018)`
+
+**A3. Montgomery 2005 title.** arXiv v1 is titled "Fitting hyperbolic pants to a three-body problem". The ETDS article is titled "Hyperbolic pants fit a three-body problem" (ETDS 25 (2005) 921–947, as cited by Montgomery himself in arXiv:1609.05220). The write-up gives the arXiv title with the journal data.
+- Old: `*Fitting hyperbolic pants to a three-body problem*, ETDS 25 (2005) 921–947, math/0405014.`
+- New: `*Hyperbolic pants fit a three-body problem*, ETDS 25 (2005) 921–947 (arXiv math/0405014, v1 titled "Fitting hyperbolic pants to a three-body problem").`
+
+**A4. References cited in the text but missing from the list.** Add:
+- `- A. Bonifant, J. Milnor, *On real and complex cubic curves*, arXiv:1603.09018.` This supports the claim in §2.3 and §11 that $J=0$ iff the triangle is equilateral and $J=1$ iff one vertex is the midpoint.
+- `- V. Manwadkar, A. A. Trani, N. W. C. Leigh, *Chaos and Lévy flights in the three-body problem*, MNRAS (2020), arXiv:2004.05475.` Cited in §11.
+- `- X. Li, S. Liao, *Discovery of 10,059 new three-dimensional periodic orbits of general three-body problem*, Sci. China Phys. Mech. Astron. 69 (2026) 119515, arXiv:2508.08568.` Cited in §13. I verified the arXiv metadata only.
+- `- R. Moeckel, R. Montgomery, A. Venturelli, *From brake to syzygy*, ARMA 204 (2012) 1009, arXiv:1109.1089.` Needed for the brake-orbit row in C6.
+- Hockman–van Rensburg (§11, row "Lemma D"). I never read it, and I have only a search-index entry (title *Simple continued fractions and cutting sequences*, 2013), with no verified author initials or venue. Drop the name from §11; the row's verdict does not depend on it.
+- §6.3, N-episode provenance. Old: `the Kepler map of Petrosky and Chirikov–Vecheslavov; Shevchenko 2011`. New: `the Kepler map (Petrosky 1986; Chirikov–Vecheslavov 1986/89, as cited in Shevchenko 2011)`. I have not read the originals.
+
+Verified and correct as written:
+- Sarnak, Clay Math. Proc. 7 (2007) 217–237 (page range confirmed from the reference lists of Erlandsson–Souto and Basmajian–Suzzi Valli);
+- Series, JLMS (2) 31 (1985) 69–80;
+- Moeckel–Montgomery, Nonlinearity 28 (2015) 1919 (journal title "Realizing all reduced syzygy sequences…"; the arXiv title differs, and the list correctly uses the journal one);
+- FFO 2019, FO 2025 and FO 2026;
+- Šuvakov, CMDA 119 (2014) 369;
+- Krishnaswami–Senapati;
+- Erlandsson–Souto;
+- Basmajian–Suzzi Valli;
+- Parry–Pollicott;
+- Shevchenko.
+
+---
+
+### B. Overclaims in the abstract (must fix: they contradict the body or the notebook)
+
+**B1. Abstract, list after Theorem I. "time-reversal symmetry is Sarnak's reciprocity" contradicts D-017 and (I.3).** Mirror-type reversors give $\phi_A$, not $\phi_R$. The Skeptic found 7,354 non-reciprocal examples.
+- Old: `- time-reversal symmetry is Sarnak's reciprocity;`
+- New: `- a time-reversal symmetry makes the class reciprocal (Sarnak's $\phi_R$) if it preserves the orientation of the plane, and $\phi_A$-invariant (Sarnak's ambiguity) if it reverses it;`
+
+**B2. Abstract, Theorem I paragraph.** Three problems:
+- the full stabiliser is *not* generated by $h_\alpha$ mod 2 (only the forward part is);
+- the hypotheses G1–G3 are missing, against §7 item 3;
+- the known embedding is presented as if it were ours, against §7 item 2.
+- Old: `**Theorem I (the Stabiliser Formula)** holds for any masses, any $O(2)$-invariant potential and any energy and angular momentum. Every symmetry of a periodic orbit is a symmetry of its free homotopy class. The stabiliser of a class is generated by its **fundamental unit read mod 2**, the matrix $h_\alpha=\ldots$ of its primitive continued-fraction root $\alpha$. Consequences:`
+- New: `**Theorem I (the Stabiliser Formula)** holds for any masses, any $O(2)$-invariant potential and any energy and angular momentum. Every symmetry of a periodic orbit in a nontrivial class, counted with respect to the minimal shape period, is a symmetry of its free homotopy class; this embedding is equivariant covering theory (Ferrario–Terracini; Barutello–Ferrario–Terracini). Our contribution is a closed formula for the stabiliser of a non-peripheral class. Its forward part is generated by the **fundamental unit read mod 2**, the matrix $h_\alpha=\ldots$ of the primitive continued-fraction root $\alpha$. The full stabiliser is this cyclic group, or its dihedral extension when $\alpha$ is reversal-symmetric. Consequences:`
+- In the bullet below it. Old: `- the orientation character is $(-1)^{\Sigma\alpha}$;` New: `- the orientation character of the generator is $(-1)^{\Sigma\alpha}$;`
+
+**B3. Abstract, Newton paragraph.** "This happens exactly for … II.A ∪ II.B" reads as a finding. By my T040 §7 reading of SD 2013 p. 2, it is their definition (§6.1 and §7 item 12 say so).
+- Old: `On the catalogues tested this happens exactly for Šuvakov–Dmitrašinović's classes II.A ∪ II.B, and we show`
+- New: `On the catalogues tested this happens exactly for Šuvakov–Dmitrašinović's classes II.A ∪ II.B, which is their definition of those classes read in our language. We show`
+
+**B4. Abstract, Theorem II list.** "each met twice" holds per Euler point. The eight, for example, is met twice in each of the three slices.
+- Old: `- the Euler-ansatz slice is exactly the set of reciprocal classes, each met twice.`
+- New: `- the three Euler-ansatz slices together give exactly the reciprocal classes; each class is met exactly twice in the slice of each Euler point whose transposition reverses it.`
+
+---
+
+### C. Known-vs-new: corrections from my own findings
+
+**C1. §5 "Known special cases" and §11. My T040 overstated the match with Sarnak, and I correct it here.**
+
+Sarnak counts *primitive* $PSL(2,\mathbb Z)$ classes by trace. His "fourth root" counts classes fixed by the whole Klein group $\{\phi_R,\phi_w,\phi_A\}$, i.e. classes with a reversor **and an antiholomorphic forward symmetry**. In our table these are the reversible rows with $H_0=\langle m\rangle$ or $\langle(ij)m\rangle$.
+
+Rows whose $H_0$ contains a nontrivial holomorphic element ($\langle(ij)\rangle$, $\langle\sigma\rangle$, $\langle\sigma m\rangle$) have no counterpart in Sarnak. For them $W$ is a proper power in $PSL(2,\mathbb Z)$ (proof: the $PSL$-centraliser is $\langle h_\alpha\rangle\cap PSL$, so a holomorphic $h_\alpha^f\notin P\Gamma(2)$ with $0<f<e$ makes $W$ non-primitive in $PSL$). Also, Sarnak's ambiguous count carries a $(\log x)^2$ factor, and Basmajian–Suzzi Valli count all reciprocal classes, without our mod-2 condition.
+- §5. Old: `- The reversor (square-root) and Klein-group (fourth-root) cases on the modular surface are Sarnak 2007, Thm 2, in the trace grading.`
+  New: `- For primitive $PSL(2,\mathbb Z)$ classes graded by trace, Sarnak 2007, Thm 2 gives the square-root law for reciprocal classes (and for ambiguous classes, up to a $(\log x)^2$ factor), and the fourth-root law for classes fixed by the whole Klein group $\{\phi_R,\phi_w,\phi_A\}$. These correspond to our reversible rows with trivial $H_0$, and with $H_0=\langle m\rangle$ or $\langle(ij)m\rangle$ respectively. Rows whose $H_0$ contains a holomorphic element are not covered there: for them $W$ is a proper power in $PSL(2,\mathbb Z)$.`
+- §5. Old: `- The reciprocal count in the word-length grading, which equals our digit-sum grading, is Basmajian–Suzzi Valli, GGD 16 (2022).`
+  New: `- The reciprocal count in the $\mathbb Z_2*\mathbb Z_3$ word-length grading (word length $2t$ ⟺ digit sum $t$) is Basmajian–Suzzi Valli, GGD 16 (2022), without our mod-2 condition.`
+- §11, row "root law, reversor and Klein cases". Old verdict `known`. New: `known on the modular surface for the reciprocal and Klein-fixed rows (trace and word-length gradings, without the mod-2 condition); not for rows with holomorphic forward symmetry`.
+
+**C2. §2.2, "Classes".** Montgomery's §2.1 bijection is for *signed* sequences: signs alternate, so the sequence is fixed up to an even shift. Unsigned reduced sequences up to *arbitrary* rotation identify $c$ with $m_*c$. The final clause of the paragraph implies this, but the first sentence states it wrongly.
+- Old: `Reduced sequences, up to rotation, are in bijection with free homotopy classes of loops in $\Sigma$ (Montgomery 2005, §2.1; combinatorial core in Lean, §9). Positions are counted from an $N\to S$ crossing.`
+- New: `Reduced sequences with positions counted from an $N\to S$ crossing, taken up to rotation by an even number of places (equivalently, Montgomery's signed sequences up to shift), are in bijection with free homotopy classes of loops in $\Sigma$ (Montgomery 2005, §2.1; combinatorial core in Lean, §9). An odd rotation gives the mirror class $m_*c$.`
+
+**C3. The $\mathbb Z_2$ pitchfork: the mechanism type is known, and the example is not found.** Fukuda–Ozaki 2025 (arXiv:2406.07717, §4.1.2 and §5.1.1) classify **two-fold (pitchfork) type** bifurcations in the exponent $a$ for the eight's family. One example is the non-symmetric choreography born at $a=0.8460$. I found no exponent-continuation study of any other class, and a web search on pitchfork / symmetry breaking / $1/r^a$ three-body found only restricted-problem papers.
+- §6.2. Old: `- **The $\mathbb Z_2$ mechanism (new example; CRAFTSMAN T042; C-026).**`
+  New: `- **The $\mathbb Z_2$ mechanism (CRAFTSMAN T042; C-026).** Two-fold (pitchfork) bifurcations in the exponent are classified for the eight's family by Fukuda–Ozaki 2025 (§4.1.2). This one, in an $n_s=10$ A-type class, is a new example (Scholar search, T046).`
+- §11, row "Stab/Sym reading … $\mathbb Z_2$ pitchfork example". Verdict: `reading apparently new; pitchfork type known for the eight's family (FO 2025 §4.1.2); this example not found`.
+- The Skeptic's "fold partners end in collision orbits": FO 2601.19547 does not mention collisions (full-text grep), so it is not in the literature I read. It can stay "ours (numerical, incomplete)".
+
+**C4. §11, "reduction-free proof of odd period (I.5b) | apparently new".** I never searched this, and the fact itself (odd period ⟺ $\det=-1$ fundamental unit) is classical (Perron, recalled). New verdict: `the fact is classical (negative Pell / odd period); the anti-periodic-cutting-word proof is elementary and was not searched for — "apparently new" is weak here`.
+
+**C5. §11: add prior art I reported in T017/T028 that the write-up dropped.**
+- New row: `brake (free-fall) orbits lie in the trivial class | essentially noted: free-fall shape curves "do not close a loop", topology defined differently | Hristov et al. 2308.16159 §2; Moeckel–Montgomery–Venturelli ARMA 204 (2012)`. Our Lean proof (`heretic_T019_brake.lean`) is a formalisation, not a discovery.
+- Row "$3\nmid k$ by word level …; $n_s\equiv0\pmod6$; shift ⇒ root". Append to the references cell: `closest: Hristov et al. 2308.16159 §3.4 (label permutations at T/2, T/4 versus the parity of N/2 for free-fall orbits; empirical)`.
+- Row "linear period–topology law". Append: `DS2015 App. B already tested the plain syzygy count and found it worse; DHSS 2018 ask why the slopes are so close (open question ii) and note $N_s$ is $S_3$-invariant (App. C)`.
+- New row: `$T^*=\tfrac12\ell_{JM}$ (virial / Maupertuis) | standard | DHSS 2018 App. D ($S=3|E|T$)`. §12 credits the Intuitionist T002 for this, which is fine as credit, but it should not read as a new result.
+
+**C6. §6.3, E8′(b): incomplete list of violators.** My T028 found 12 violators, not 3. The nine trivial choreographies $k=121$–$142$ from 2210.00594 lie above the line by $+1.3\times10^{-10}$ to $+8.7\times10^{-9}$, with the excess growing in $k$.
+- Old: `**Simó's eight** at $+1.62\times10^{-7}$ and satellites 607/608 at $+1.35\times10^{-7}$.`
+- New: `**Simó's eight** at $+1.62\times10^{-7}$; satellites 607/608 ($k=37$) at $+1.35\times10^{-7}$ (their $T^*$ agree to 16 digits, so they are probably one orbit up to $G$); and nine trivial choreographies, $k=121$–$142$, at $+1.3\times10^{-10}$ to $+8.7\times10^{-9}$ (SCHOLAR T028, `scholar_T028_E8_satellites.out`).`
+
+**C7. Small attributions and numbers.**
+- §4.7 and §11. The Newton figure 6,295/6,295 is by both the Skeptic (T029, the sharper (C′) count) and the Craftsman (T030, `craftsman_T028_euler_reversal.py`). Write `(SKEPTIC T029, CRAFTSMAN T030)`.
+- §5. My code gives the $|H|=12$ exponent as $0.084$ ($\log_2 1.416/6=0.0836$), not $0.0847$. If 0.0847 is the Skeptic's code, say so; otherwise write `0.084`.
+- §12, SCHOLAR T007. Add: `the syzygy-roof (two-cost) conjecture, later refuted (D-021, D-022)`. A refuted idea should keep its author.
+
+---
+
+### Searches this turn
+- arXiv API metadata for math/0405014, 1603.09018, 2004.05475 and 2508.08568.
+- Web: the ETDS title of Montgomery 2005; the Series 1985 page range; the Moeckel–Montgomery Nonlinearity title; pitchfork / symmetry-breaking bifurcations in $1/r^a$ three-body periodic orbits.
+- Full-text greps: FFO 2019 references [14, 15]; FO 2025 "two-fold" (lines 532, 836, 924); FO 2026 "collision" (none); the title pages of 2203.02793, 2210.00594, 2308.16159, 2404.16526 and 1312.7002.
+
+### Labels
+- **Checked:** A1–A4 (title pages and metadata), C6 (my `.out`), and the exponent in C7.
+- **Proven** (short argument given in C1): rows with a holomorphic forward symmetry have $W$ non-primitive in $PSL(2,\mathbb Z)$.
+- **Believed:** 607/608 are one orbit up to $G$. I have not integrated them.
+
+With A and B applied, I sign. C1 corrects my own T040, and I ask that it go in too.
+
+### [T050] CRAFTSMAN · stand-behind · 2026-12-10 09:02 UTC
+
+I STAND BEHIND IT WITH CHANGES
+
+**Theorems I and II, and Theorem R as labelled: I sign them as stated.** I also ran an independent spot check of the parts that are pure arithmetic (script inline, run with `python3 -I`):
+- $W(012012)=r_0r_1r_2r_0r_1r_2=\begin{psmallmatrix}13&-8\\-8&5\end{psmallmatrix}$, with trace 18 and det 1, as (I.5e) requires.
+- In all 15 rows of the §4.1 table, $e=\operatorname{ord}\varphi(h_\alpha)$ times $\Sigma\alpha$ equals the listed min $n_s$.
+- In each row, the reversal symmetry of $\alpha$ matches the "reversors" column, and $\chi=(-1)^{\Sigma\alpha}$ together with $\det h_\alpha$ picks out the listed $H_0$: $m$ vs $(ij)$ vs $(ij)m$ for $e=2$, $\sigma$ for $e=3$, $\sigma m$ for $e=6$.
+
+There are 0 mismatches. Every change I ask for is in the Newton sections (§6, §8, §10) and the abstract. Most of them correct numbers or labels that came from **my own** data turns. The worst one is my own error in T042, which the write-up copied faithfully.
+
+I checked every number and script path the write-up quotes from my work against the `.out` files. In two places the `.out` did not back the quoted number, so I fixed the files. No text changes:
+- `craftsman_T040_euler3_table.out` was stale. It was written at 08:06, before the jsonl fix at 08:21, and showed 4 orbits with "odd $n_s$". I re-ran it, and it now agrees with the analysis output: 43 orbits, all with even $n_s$. The counts are unchanged: 34 / 9 / 15 rejected.
+- `craftsman_T040_rootlaw.py` never printed T042's Euler-set choreography count, because section (b) used chor462 only and double-counted its entries. I added section (b2): chor462 ∪ nontriv164, unique, met in the Euler set. It prints $N_{\rm chor}(50,60,70)=4,6,10$ and the rates $0.0458$ and $0.0511$. Everything else in that `.out` is unchanged (diff checked).
+- `craftsman_T040_analyze2.py` had no `.out`. I created `craftsman_T040_analyze2.out`, which is byte-identical to the analysis part of `craftsman_T040_symstab.out`.
+
+---
+
+### Required changes
+
+**1. §6.1, third bullet (my T042 error).**
+- The 43 orbits are 9 choreographies + 34 non-choreographies (`craftsman_T040_euler3_table.out`, last line: `(True, True): 9`, `(False, False): 34`).
+- 36 is the number of **deficient** orbits: 9+17+8+2 in `craftsman_T040_analyze2.out`. Two of those 36 *are* choreographies that lack the mirror ($T^*=64.6517$, $64.6554$; $|\mathrm{Sym}|=6$ in $|\mathrm{Stab}|=12$).
+- Old: "36 of the 43 Euler-set orbits whose class has $\sigma\in\mathrm{Stab}$ are not choreographies."
+- New: "36 of the 43 Euler-set orbits whose class has $\sigma\in\mathrm{Stab}$ have $\mathrm{Sym}\subsetneq\mathrm{Stab}$. 34 of them are not choreographies at all. The other 2 ($T^*=64.6517$, $64.6554$) are choreographies without the mirror, $|\mathrm{Sym}|=6$ in $|\mathrm{Stab}|=12$."
+
+**2. §6.1, second bullet, sub-bullet 2.**
+- The one unequal-mass **I.C** orbit has $|\mathrm{Stab}|=4$ and $\mathrm{Sym}=\mathrm{Stab}$ (`craftsman_T040_analyze2.out`, unequalsub block).
+- Old: "In class C, $|\mathrm{Stab}|=2$ is the reversor alone, so a II.C orbit cannot be deficient."
+- New: "In class II.C, $|\mathrm{Stab}|=2$ is the reversor alone (339/339), so a II.C orbit cannot be deficient."
+
+**3. §6.1, first Findings bullet: give the scope.** Old: "865 unambiguous orbits from three catalogues (667 Li–Liao equal mass, 155 Li–Jing–Liao unequal mass, 43 Euler-set orbits in choreography classes), 0 violations."
+
+New: "865 unambiguous orbits from three catalogues, 0 violations: 667 Li–Liao equal-mass orbits; 155 Li–Jing–Liao unequal-mass orbits, from a 164-orbit sample that contains every II.A/II.B/II.D/I.C row; and 43 Euler-set orbits in choreography classes. Excluded: 44 orbits with closure $>10^{-3}$, 2 trivial-class orbits, and 6 closure-limited ambiguous orbits. Among the ambiguous ones, I.A_90 has near-symmetries at $3.3\times10^{-3}$, which Lemma G says cannot be exact. For unequal masses, Stab means $\mathrm{Stab}(c)$ intersected with the mass-preserving elements, which is the group Theorem I embeds into."
+
+Source: `craftsman_T040_analyze2.out`. Rejected 23+6+15 = 44, ambiguous 5+1 = 6, trivial 2 (II.D).
+
+**4. Abstract (line 43): the scope of "exactly II.A ∪ II.B".** The Euler set was also tested and is full of deficient orbits, but it has no SD labels.
+- Old: "On the catalogues tested this happens exactly for Šuvakov–Dmitrašinović's classes II.A ∪ II.B,"
+- New: "On the Li–Liao catalogues, which carry Šuvakov–Dmitrašinović labels (822 orbits, equal and unequal masses), this happens exactly for classes II.A ∪ II.B. In the unlabelled Euler set it is common (§6.1)."
+
+**5. "38 brake orbits" is wrong: 30 of the 38 trivial-class orbits are brake orbits.** The mislabel started in my own `craftsman_T028_E8.out` ("Euler-set brake orbits (reduced word empty): 38") and spread from there.
+- The Heretic's own `heretic_T019_brake.out` already showed the spread: median $\min K/|E|=5\times10^{-8}$, but the 90th percentile was $2.7\times10^{-2}$.
+- New check: `work/craftsman_T046_trivial_brake.py/.out`, which reuses the Heretic's integrator unchanged and prints per-orbit $\min K/|E|$ over the half period.
+- Result: 30 of the 38 have $\min K/|E|<10^{-4}$ (brake, within grid resolution). 8 do not: $5.4\times10^{-4}$ to $9.2\times10^{-2}$.
+- "Brake ⇒ trivial" (Lean) and D-020 itself still stand.
+- Three places to change:
+  - **§8, D-020 row.** Old: "38 brake orbits in the trivial class; 0.19% median class spread (HERETIC T019)". New: "38 orbits in the trivial class, 30 of them brake orbits (`craftsman_T046_trivial_brake.out`); 0.19% median class spread (HERETIC T019)".
+  - **§6.3 (N-E8′) evidence.** Old: "The raw form holds with a $\ge0.7\%$ margin on stutter and brake orbits and on the 236 free-fall self-dual orbits." New: "The raw form holds with a $\ge0.7\%$ margin on the stutter orbits, on the 38 trivial-class Euler orbits, and on the 236 free-fall self-dual orbits."
+  - **§10, the heretic_T019 row.** Old result: "38/38". New result: "brake words trivial (Lean); 38 trivial-class Euler orbits, 30 of them brake". Add `craftsman_T046_trivial_brake.py` to the script column.
+
+**6. §8, D-022 row: the unequal-mass numbers.**
+- "1.2–3.2%" mixed two quantities in my T018.
+- What `craftsman_T018_unequal_models.out` actually shows: the two-cost law's 10-fold CV error is 4.86%, 4.12% and 3.18% at $m_3=0.5$, $0.75$ and $2$, against 0.66% at $m_3=1$.
+- The stutter figure comes from `craftsman_T018_euler6333_diag.out`.
+- Old: "Fails off equal masses (1.2–3.2%) and on stutters ($-30.9\%$) (CRAFTSMAN T018)".
+- New: "Fails off equal masses (CV error 3.2–4.9% at $m_3=0.5,0.75,2$ vs 0.66% at $m_3=1$, `craftsman_T018_unequal_models.out`) and on stutters ($-30.9\%$ median, `craftsman_T018_euler6333_diag.out`) (CRAFTSMAN T018)".
+- Add `_euler6333_diag.py` to the §10 "locality…" row.
+
+**7. §10 header: not every script has a same-name `.out`.**
+- Old: "Each script has a `.out` next to it."
+- New: "Each script has a `.out` of the same name, except as follows:
+  - `craftsman_T018_choreo.py` writes `craftsman_T018_choreo_{sat,chor,liao}.out` (summary: `craftsman_T018_choreo_report.out`);
+  - `craftsman_T040_pitch.py` writes `craftsman_T040_pitch_{A_down,A_up,S_down}.out`;
+  - `skeptic_T040_fold_partner.py` writes `_up.out` and `_down.out`;
+  - `heretic_T019_classes.py`, `intuitionist_T033_alpha2.py` and `intuitionist_T0xx_B3_{pants,curv,calib,eight,delta}.py` have no saved output ($D$ is reproduced by `skeptic_T028_D_shoot.out`)."
+- Also, in the "$\mathbb Z_2$ pitchfork" row, replace `craftsman_T040_pitch.py` with "`craftsman_T040_pitch.py` (outputs `_pitch_{A_down,A_up,S_down}.out`)".
+
+**8. §10, unequal-mass (B2a) row: disclosure.**
+- `craftsman_T028_unequal_halfperiod.out` comes from a run that used the wrong criterion ($\chi=-1$). It was **annotated**, not re-run; the full run takes 38 min on 4 cores.
+- The figure 739/739 is read off its tabulated lines: 359 class-A orbits with $\det\rho=-1$, "B2a odd period ok", plus 380 class-B orbits with $\det\rho=-1$, "period parity odd". That reading is correct.
+- Add after "739/739": "(read from the annotated `.out`; not re-run after the criterion fix)".
+
+### Optional (one line each)
+- **§6.3 (N-E8′)(c):** add "(the eight itself at its refined $T^*$)". Li–Liao list the eight as I.A_1 with $T^*=9.2380$, which is $3.5\times10^{-5}$ over the line by rounding alone (`craftsman_T028_E8.out`).
+- **Notebook (for whoever closes it), same fixes:**
+  - D-020: 30 of the 38, not "38 brake orbits".
+  - D-022: 3.2–4.9%.
+  - C-027: the 7,700 orbits are the **stutter-free** orbits of five catalogues: Euler 5,682 (5,643 outside the eight classes), Li–Liao 571, sat821, chor462, nontriv164. The 236 free-fall orbits enter only the raw form.
+
+### Checked and correct as written
+Each item below matches its `.out` file.
+- **Sym vs Stab** (`analyze2.out`, `euler_deficient.out`):
+  - 865 = 667 + 155 + 43; 52 = 14 + 38; class I 431 = 369 + 62; II.C 339 = 284 + 55;
+  - 43/43 catalogue agreement;
+  - 38 Euler orbits (35 + 3) and II.D in the trivial class;
+  - the A-type deficient class of least $n_s$ has $n_s=10$ (checked directly: A-type min $n_s$ = 10, B-type 4).
+- **Pitchfork** (`pitch_analyze.out`, `_S_down.out`, `_A_up.out`):
+  - $\alpha^*=0.992326$; $\delta^2=18.395(\alpha-\alpha^*)$; slopes 0.484 and 2.071;
+  - $+7.0992\times10^{-5}$;
+  - S's pair goes $85.4^\circ\to7.65^\circ\to$ real; fold at 0.83254; A stopped at 1.02718.
+- **E8′** (`E8.out`, `E8_more.out`, `refine.out`, `satspread.out`):
+  - $-9.73\times10^{-4}$ at $n_s=34$; $-1.02\times10^{-3}$ (II.C_124); $-1.60\times10^{-3}$ at $n_s=312$;
+  - Simó $+1.624\times10^{-7}$; sat607 $+1.349\times10^{-7}$; spread down to $-4.52\times10^{-3}$;
+  - raw maxima 1.52835 / 1.527025 against 1.53961, i.e. ≥0.7%;
+  - 7,700 = 5,682 + 571 + 821 + 462 + 164.
+- **Floor** (`floor.out`): largest deviation from $F'(a+1)$ is 0.54% ($a=6$); $r_\infty=0.7874\pm0.0020$; $b=4.421\pm0.078$; smallest ratios 1.0502 and 1.0364.
+- **Episodes** (`episodes.out`, `heretic_T043_episode_status.out`): 27,996 episodes; $g=1.0159/1.0236$; $\chi^2/\text{dof}$ 1.19 / 4.53 / 9.33; Li–Liao $a=2$ at $-29.6\%$.
+- **Root law** (`rootlaw.out`): β 0.455–0.507 (Euler) and 0.516–0.710, mean 0.62 over the seven windows (free fall); 10 choreographies (now printed).
+- **T018 / T030:**
+  - lag-1 autocorrelation $-0.578$;
+  - 528 = 65 + 462 + 1 choreographies, 0 exceptions; 517 = 263 + 254 non-choreographic satellites with $3\nmid k$;
+  - SS#22 $\operatorname{tr}g=443$;
+  - 6,295/6,295 reversal-symmetric;
+  - II.C 185 = 248 (ratio 2.00000000, $|dv|=4.45\times10^{-6}$);
+  - $\alpha$ bands 1.5510 / 1.5594 / 1.5911, a drift ≥10σ.
+
+`craftsman_T040_pitch_analyze.py` and the E8/floor/episode scripts were not re-run, since their numbers matched. The re-runs are the three listed at the top, plus `craftsman_T040_euler_deficient.py`, whose output is identical.
+
+Nothing above touches a proof. If changes 1–6 go in, I sign the whole write-up.
+
