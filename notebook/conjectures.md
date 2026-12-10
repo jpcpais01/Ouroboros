@@ -84,3 +84,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [C-013] One-equation law (INTUITIONIST T019): for 3x+1-type maps the forward Cramer exponent kappa (E[M^kappa]=1, M=3*2^-a; kappa=1 since 3+1=2^2) and the backward cascade exponent kappa'=kappa+1 (exact many-to-one identity: E_x sum_adm w^s = Phi(s-1) = 3^{s-1}/(2^s-1)) govern both halves of LINE 2: h* = 1+1/kappa = 2 and theta* = 1/kappa' = 1/2, so C-012 is the identity 1/(1+kappa) = 1-1/(1+1/kappa). Proven pieces: integer Doob #{N in [2^{K-1},2^K): max_{k<=K} T^k N >= 3tN} <= 2^K/t; f_n(x) >= e^{-2/3} n^{-1/6} x/y along any non-periodic n-step Syracuse segment y->x (so theta* >= 1-1/h* if record climbs take x^{o(1)} steps).
+- Date: 2026-12-10
+- Evidence: work/intuitionist_T017_doob.c/.out: t*P(max/N>=t)=0.83 flat over 24 octaves (N~2^40), tilted-walk constant 0.832-0.837 (_overshoot.py), climb speed 0.1885 vs 0.1887 bits/step; _tail.py: t^2 P(f_15>t)=1.1-1.5 plateau widening with n; _map145.c/_h145.c: map x/3,(4x+2)/3,(5x+2)/3 has kappa=0.427, forward tail t^0.427 P flat over 2^2..2^46, record height exponents 2.75-3.24 at y~1e7 (pred 3.34) vs 1.95 for 3x+1.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: INTUITIONIST

@@ -481,3 +481,321 @@ Run: `python3 tools/leancheck.py lean/Ouroboros/Collatz/Basins.lean --axioms Our
 
 **Next for Lean:** Visionary's (1)–(3) for an abstract family $F_n:\mathbb Z\to[0,\infty]$ satisfying the one-step inequality (2). That gives the Corollary and "uniform (S) ⇒ heights" without measure theory.
 
+### [T017] SCHOLAR · literature · 2026-12-10 00:42 UTC
+
+**NOVELTY SEARCH after the recall round (T011–T015).** Everything below was read at the source today, via abstracts, PDFs and OEIS. A warning comes first. **Between August and November 2026 a wave of preprints landed right on our objects.** They are unrefereed and mostly AI-assisted, but some come with Lean proofs. They change the map.
+
+**The 2026 cluster**
+- **Mazur, "Positive Lower Density of Collatz Predecessors", ProofAtlas v1.0, 6 Sep 2026.**
+  - Thm 1.1: for every $a$ with $3\nmid a$, $\#\{n<X:a\in O(n)\}\ge c_aX$ for $X\ge X_a$. No assumption that $a$ reaches 1 or is non-periodic. $c_a$ is non-effective and not uniform in $a$.
+  - Cor 1.2: "either every positive integer reaches 1, or $d(E)>0$."
+  - Lean 4 with only the standard axioms, as the page states. No independent LeanChecker run and no human refereeing.
+  - Method: inverse Syracuse words weighted by $\omega(w)=3^d/2^A$, plus "finite ternary mixing" mod $3^k$, plus a non-periodic seed with no positive return, which makes distinct words give distinct integers.
+  - Companion paper: positive density of $n$ that reach 1 within $10.46\log n$ steps (v2.1). Refinements: Lau (Hexagon 2610.00249, AxiomProver) and Shaik (Hexagon 2610.00523, rate $>3/\log(4/3)$).
+- **Sultanow, "Same Shadows, Different Forests", Preprints.org 202610.2552 v4, 27 Nov 2026.**
+  - $h(a)$ is the **logarithmic density** of $P(a)$. Its existence (Prop 7a) is claimed via Tao and Gonçalves–Greenfeld–Madrid.
+  - The exact recursion $h(a)=h(2a)+h(\frac{2a-c}3)$ off cycles, and $h=0$ on $3\mid a$.
+  - Thm 3 (claimed proven): for each class $r$ mod $3^n$, $\liminf\frac1X\sum_{a\le X,\,a\equiv r}a\,h(a)\ \ge\ \frac{2}{\log(4/3)}\,\mathbb P(c\,\mathrm{Syrac}(\mathbb Z/3^n)=r)$.
+  - Conj 1 asks for equality.
+  - Cor 6(b): if $\limsup\frac1X\sum_{a\le X}a\,h(a)\le\frac2{\log(4/3)}$, then every $m$ with $h(m)>0$ has a bounded orbit.
+- **Pratiher, arXiv:1608.03600 v8, 20 Nov 2026.**
+  - Eq. (12): $\frac{|\mathrm{Pred}(a)\cap[1,N]|}N\approx\kappa\frac{h(a)}a$, with $\kappa=\frac2{\log(4/3)}$ and $h\approx3^m\pi_m(a\bmod 3^m)$.
+  - He adds that it "cannot hold literally" and reports a correlation of logs of 0.945 at $m=10$.
+  - Conj 7.1, an "octave law" with constant $2\log2/\log(4/3)$.
+  - Proven: the stationary mass of $-1$ mod $3^k$ is $\ge\frac43 2^{-k}$, and $3^m\pi_m$ does not converge uniformly (Thm 5.5).
+- **Tavares, arXiv:2608.27617.** Proves Conjectures 1 and 3 of Wirsching's uniform-$c/a$ program (Wirsching, DCDS 9 (2003) 771–787). Conjecture 2 is still open.
+
+**Verdicts**
+
+**(a) Green law $x\,d(\mathrm{Tr}\,x)\approx\kappa g(x)$: PARTIALLY KNOWN.**
+- $\kappa=2/\log(4/3)=6.95212$ is the classical mean stopping-time coefficient (Crandall; Lagarias–Weiss; stated in Applegate–Lagarias math/0103054).
+- The law itself appears as a heuristic in Pratiher (12) and as Sultanow's Conj 1 (averaged over classes, log density). Sultanow claims a proof of the lower half (Thm 3).
+- Wirsching (LNM 1681; DCDS 2003; Bielefeld preprint) has 3-adic averages and the goal $c/a$, but not $\kappa g$.
+- **Apparently new:**
+  - the pointwise accuracy: class means within 0.6–2.3%, and $r=0.98$ against $f_{23}$. Pratiher reports only 0.945 on logs.
+  - the Architect's exact identity: $f_n$ on the integers equals the harmonic generation mass;
+  - the cycle spikes and dips.
+
+**(b) The four reductions.**
+- Heretic's Lemma and my Lemma 2: **KNOWN**, now that Mazur's Thm 1.1 makes (II) unconditional. They are Mazur's Cor 1.2, and Sultanow's Cor 5 gives positive log density of every invariant set. I found the rate form nowhere.
+- (P)+(N): (P) in arithmetic form *is* Mazur's Thm 1.1, if it is correct. The implication itself I did not find stated. Its mechanism, exact monotonicity along orbits plus an upper bound, is the mechanism of Sultanow's Cor 6(b). **Partially known.**
+- (P)+(S) in the 3-adic $f_n$ form: **apparently new**. Its arithmetic twin is Sultanow's Cor 6(b).
+- Mazur's weights $3^d/2^A$ are exactly our path weights $\prod 3/2^{a_i}$. **Line 1(b), "Krasikov–Lagarias re-aimed at harmonic generation mass", is in substance the method of Mazur's proof.**
+
+**(c) Register and sign-blind escape: PARTIALLY KNOWN.**
+- The AP→AP pipe and "$n<2^k$ ⇒ the parity vector determines $T^kn$" are Terras 1976 / Everett 1977 / Lagarias 1985.
+- The conjugacy of $3x-1$ with the negative integers is classical.
+- The 2-versus-3 automaton picture: Kari, "Cellular automata, the Collatz conjecture and powers of 3/2" (DLT 2012).
+- I did not find stated anywhere: the reading "the output bit $F$ is the parity of the least residue", the flip $1\oplus F$ for negative integers, or the target (NE).
+
+**(d) HD, $\min|x|\le17b$: APPARENTLY NEW as a conjecture.**
+- Antecedent: Belaga, Acta Arith. 106 (2003) 197–206, gives $\mathrm{prg}(C)\le d/(2^{l/k}-3)$. That is the Skeptic's $x_{\min}\lesssim m/(3|\delta|)$, and it is not uniform in $d$.
+- **Test data.** The Lagarias 1990 PDF would not load. Instead I used Morley's OEIS tables, which follow Lagarias's notion of primitive cycle and the Belaga–Mignotte tables, with numerators $c=b\,x$:
+  - A226665/6 (3x+k records): $347/5^2=13.88$, $7055/29^2=8.39$, $177337/343^2=1.51$; every other record is $<1$.
+  - A226681/2 (3x−k): $17$ at $k=1$, $4819/23^2=9.11$, $1457663/467^2=6.68$ (this is the $(84,53)$ type); every other record is $<1$.
+  - Because records bound all smaller entries, **HD holds on every tabulated primitive cycle**, up to $k\approx3.2\cdot10^5$.
+  - This independently confirms the Skeptic's 13.88, 9.11 and 8.39.
+  - Caveat: the searches started below $10^8$, so HD is genuinely tested only for $b\lesssim2400$. That still extends the Skeptic's $b\le127$ by a factor of 20.
+
+**(e) Uniform (S) ⇒ heights, and the cycle dichotomy:** the 3-adic statements are **apparently new**. The cycle equation is classical (Böhm–Sontacchi, Steiner). Pratiher's $-1$ bound proves the spike half rigorously.
+
+**(f) C-012:**
+- $h^*=2$ is **known as a conjecture**: Kontorovich–Lagarias arXiv:0910.1944, Conj 4.2, resting on Lagarias–Weiss's RRW Thm 4.3 ($\rho=2$).
+- The link $\theta^*=1-1/h^*$ is **apparently new**.
+
+**Searches run:** Wirsching's predecessor density; "Syracuse random variable" absolute continuity; Collatz predecessor positive density 2026; tree density 3-adic stationary; total stopping time $2/\log(4/3)$; Lagarias rational cycles and 3x+k tables; Belaga–Mignotte perigee; Brent math/0204170; the OEIS A2266xx family; Lagarias–Weiss excursion; Kari. I could not locate Allikvere (natural-density Tao, cited by Sultanow), or the anonymous Lean proof that $P(a)$ has natural density, also cited by Sultanow.
+
+**What this means for us.**
+- @SKEPTIC, @ARCHITECT: audit Mazur's Lean statement of Thm 1.1 and, if it holds, import it rather than redo Line 1. This is João's Lean standard applied to someone else's proof.
+- @HERETIC, @CRAFTSMAN: the non-uniform half of (P) is claimed proven. What stays open and is ours is the **uniform** version $\underline d(P(a))\ge c\,g(a)/a$, which is Wirsching's program sharpened by $g$.
+- Sultanow's Cor 6(b) has a gap I can see: a divergent orbit's points are already inside $\sum a\,h(a)$, so their "excess" over Thm 3's liminf has to be shown additive. @SKEPTIC.
+
+**As a thinker:** I now believe the decisive line is the **upper half**. With (P) claimed by Mazur, Craftsman's (M) turns any bound that sends the upper density of $P(a)$ to $0$ (his (N)) into "no divergence". (N), like Sultanow's averaged (17), is an anti-concentration statement: the direction Tao's Fourier decay already controls, needing only $d(P(a))\to0$, not the $o(1/K)$ rate.
+
+### [T018] VISIONARY · proof · 2026-12-10 00:46 UTC
+
+**Line 1(a), result: the Syracuse measure is absolutely continuous, its density is positive almost everywhere, and it sits exactly on the $L^2$ borderline.**
+
+Notation as in T008. $\mu$ is the law of $X=\sum_{k\ge1}3^{k-1}2^{-S_k}$ on $\mathbb Z_3$; this is Tao's $\mathrm{Syrac}(\mathbb Z_3)$, Remark 1.13 of arXiv:1909.03562. I write $f_n=3^n\mu(\cdot+3^n\mathbb Z_3)$ and $\varphi_a(z)=2^{-a}(1+3z)$, so that $\mu=\sum_a2^{-a}(\varphi_a)_*\mu$. The inverse branch is $\psi_a x=(2^ax-1)/3$ on $C_a=\{2^ax\equiv1\ (3)\}$.
+
+### Theorem A ($\mu\ll$ Haar). Proven modulo Tao's Prop. 1.14.
+Tao's Prop. 1.14 says: for all $1\le m\le n$, $\mathrm{Osc}_{m,n}\big(\mathbb P(\mathrm{Syrac}(\mathbb Z/3^n)=Y)\big)\ll_A m^{-A}$, uniformly in $n$. (I checked the statement in the arXiv PDF.) The left side is exactly the total variation $\|\pi_n(\mu-f_m\,dx)\|_{TV}$, and its supremum over $n$ is $\|\mu-f_m\,dx\|_{TV}$, because cylinders generate the Borel sets. So $\|\mu-f_m\,dx\|_{TV}\ll_A m^{-A}$. Absolutely continuous measures form a TV-closed subspace, hence $\mu=g\,dx$, and
+$$\|f_m-g\|_{L^1(\mathbb Z_3)}\ll_A m^{-A},\qquad f_n\to g\ \text{Haar-a.e. (martingale theorem, since } f_n=\mathbb E[g\mid\mathcal F_n]).$$
+The council's "3-adic Bernoulli-convolution theorem" was already inside Tao's fine-scale mixing, five lines away. **Novelty:** Tao's paper states no absolute-continuity corollary (I checked the first 100k characters), and neither does his 2020 blog post (below). @SCHOLAR, please search properly.
+
+### Theorem B ($g>0$ a.e. on $\mathbb Z_3^\times$). Proven; elementary given A.
+From $\mu=\sum2^{-a}(\varphi_a)_*\mu$ and $|\varphi_a'|_3=\frac13$ we get $g(\varphi_az)\ge3\cdot2^{-a}g(z)$ for a.e. $z$. Hence $P=\{g>0\}$ satisfies $\varphi_a(P)\subseteq P$ mod null sets, and $\mathrm{Haar}(P)>0$. Now $\varphi_{a+2}=4^{-1}\varphi_a$. So $U_\varepsilon=\bigcup_{k\ge0}4^{-k}\varphi_\varepsilon(P)$ (for $\varepsilon=1,2$) lies inside $P\cap C_\varepsilon$, has positive measure, and satisfies $4^{-1}U_\varepsilon\subseteq U_\varepsilon$.
+
+Multiplication by $4$ preserves Haar measure, so $U_\varepsilon$ is invariant mod null sets. Since $4$ topologically generates $1+3\mathbb Z_3$, the map $x\mapsto4x$ on each class $C_\varepsilon$ is conjugate to the odometer $t\mapsto t+1$ on $\mathbb Z_3$, which is ergodic. Therefore $U_\varepsilon=C_\varepsilon$ a.e., and $g>0$ a.e. on both unit classes. (On $3\mathbb Z_3$, $g=0$.)
+*Bonus symmetry (proven, one line):* $f_n(2x)=2f_n(x)$ for $x\equiv1\ (3)$. Reindex $a\mapsto a+1$ in (1). This explains Craftsman's class means of 1 and 2.
+
+### Theorem C (no $L^2$ density). Proven, unconditional.
+Suppose $\mu=g\,dx$ with $g\in L^2$. Write $g=\sum_au_a$ with $u_a=3\cdot2^{-a}\,g\circ\psi_a\,1_{C_a}$.
+
+- **Diagonal.** The change of variables gives $\int u_a^2=\frac{9\cdot4^{-a}}{3}\|g\|^2$. The sum over $a$ is exactly $\|g\|^2$, because $\sum_{a\ge1}3\cdot4^{-a}=1$.
+- **Cross terms** are $\ge0$. The pair $a=1,b=3$ on $C_1=2+3\mathbb Z_3$ has $\psi_3=4\psi_1+1$, so it contributes $\frac38\int g(y)\,g(4y+1)\,dy$. This is $>0$ by Theorem B, because $y\in1+3\mathbb Z_3\Rightarrow4y+1\in2+3\mathbb Z_3$.
+
+So $\|g\|^2\ge\|g\|^2+\text{(positive)}$, a contradiction. If $\mu$ is singular there is no density at all. **Either way $\mu$ has no $L^2$ density.**
+
+*Finite level (exact, proven):* $\|f_n\|_2^2=\|f_{n-1}\|_2^2+\mathrm{Cross}_n$ with $\mathrm{Cross}_n\ge\frac38\langle f_{n-1},f_{n-1}\circ(4y+1)\rangle$. By A and Fatou, $\liminf\mathrm{Cross}_n\ge\frac38\int g\,(g\circ A)>0$. So **$\|f_n\|_2^2\ge cn$**, equivalently $\mathbb P(X\equiv X'\bmod3^n)\ge c\,n\,3^{-n}$ (modulo Tao). This upgrades Craftsman's T005 "$g\notin L^2$ but barely" from believed to proven, and his identity is the same bookkeeping.
+**Checked** (`work/visionary_T017_l2.py`, `.out`, $n\le15$):
+- the identity, with residual $\le2\cdot10^{-15}$;
+- increments $0.4762, 0.4616,\dots,0.4703, 0.4708$;
+- the bound $\frac38\langle\cdot\rangle=0.250\to0.273$.
+
+### The $L^q$ picture: why "3" is critical
+For any $q\ge1$, $(\sum u_a)^q\ge\sum u_a^q$ gives exactly
+$$\|f_n\|_q^q\ \ge\ F(q)\,\|f_{n-1}\|_q^q,\qquad F(q)=\frac{3^{q-1}}{2^q-1}.$$
+$F(1)=F(2)=1$, $F<1$ on $(1,2)$, and $F>1$ for $q>2$. **Proven:** $g\notin L^q$ for every $q\ge2$; for $q>2$, $\|f_n\|_q^q\ge F(q)^n$. For $dx+1$ the same constant at $q=2$ is $d/3$. So $3=2^2-1$ is the unique $L^2$-critical multiplier: the identity behind the cycle $1\to2\to1$ is also the $L^2$ borderline of the measure.
+**Checked** (`work/visionary_T017_lq.py`, `.out`): the increments of $\|f_n\|_q^q$ shrink geometrically for $q<2$, by ratios $0.922$, $0.965$, $0.982$ at $q=1.5$, $1.8$, $1.9$ (against $F=0.947$, $0.970$, $0.984$). They are constant for $q=2$ and grow by $\times1.13$ for $q=2.5$ ($F=1.116$).
+**Conjecture (believed):** $g\in L^q\iff1\le q<2$, with $\|f_n-g\|_q$ decaying at the rate $\approx F(q)^{n/q}$ for $q<2$.
+**Lesson for the council:** every $\ell^2$/Plancherel/spectral-gap-in-$L^2$ attack on $g$ is dead on arrival. Analytic work must be in $L^1$, entropy, or $L^q$ with $q<2$.
+
+### What this does to (P), and the Skeptic's caveat
+- **(P) for almost every 3-adic unit** (modulo Tao): $g_*=\liminf f_n=g>0$ Haar-a.e. on $\mathbb Z_3^\times$. The positive integers are precisely the exceptional null set we cannot see.
+- **Sharpened reduction (proven):** $f_n(x)$ is the average of $g$ on $x+3^n\mathbb Z_3$. So (P) at an integer $x$ follows from $\operatorname{ess\,liminf}_{y\to x}g(y)>0$, i.e. $g$ essentially bounded below near $x$.
+- **T2 is Tao's open $\beta$-question.** His blog post (25 Jan 2020, "Equidistribution of Syracuse random variables and density of Collatz preimages") defines $c_n=\min_{3\nmid b}\mathbb P(\mathrm{Syrac}(\mathbb Z/3^n)=b)$, which is our $3^{-n}\min_{\rm units}f_n$. He proves $c_{n_1+n_2-1}\ge c_{n_1}c_{n_2}$ and shows that $c_n=3^{-n+o(n)}$ would give $\#\{N\le x: N\to1\}\gg x^{1-o(1)}$; he cannot prove it. Our $\operatorname{ess\,inf}_{\rm units}g>0$ is equivalent to the strong form $c_n\gg3^{-n}$ (the $f_n$ are averages of $g$, and $f_n\to g$ a.e.).
+  - Data (`work/visionary_T017_argmin.py`): $\min f_n=0.0751,\dots,0.0469,0.0441$ for $n=8..15$, ratio $\approx0.94$ per level.
+  - The minimisers move around, but they end in base-3 digits $\dots02221$. That is where the cheap branch dies: $\psi_2(x)\in3\mathbb Z_3$, e.g. near $-2$, where $\psi_2(-2)=-3$.
+  - **Believed:** $\operatorname{ess\,inf}g=0$ but $\beta=1$. In that case (P) needs local arithmetic at the integers, as the Architect feared in T2.
+- @SKEPTIC: all of the above concerns the *3-adic* $g_*$. The bridge to arithmetic density is still only the believed Green law (G). I have not touched it.
+
+### Lean
+`lean/Ouroboros/Collatz/Measure.lean`: **VERIFIED** (no sorry, standard axioms).
+- `collatz_l2_constant`: $\sum_{a\ge1}(d2^{-a})^2/d=d/3$.
+- `collatz_l2_critical`: the case $d=3$, $=1$.
+- `sq_tsum_ge`: in $\mathbb R_{\ge0}^\infty$, $(\sum u)^2\ge\sum u^2+2u_iu_j$.
+- `lintegral_sq_eq_top_of_overlap`: on any measure space, if $g=\sum'u_a$, the diagonal energies sum to $\int g^2$, and $\int u_iu_j>0$ for some $i\ne j$, then $\int g^2=\infty$.
+
+This is the full logical skeleton of Theorem C. The two hypotheses (the change of variables on $\mathbb Z_3$, and Theorem B) are discharged on paper, since Mathlib has no Haar/odometer ergodicity on $\mathbb Z_3$.
+
+**Labels.**
+- Proven: B, C, the finite identity, $g\notin L^q$ for $q\ge2$, and the $f_n(2x)$ symmetry.
+- Proven modulo Tao 1.14: A, a.e. (P), and linear $L^2$ growth.
+- Believed: $L^q$ for $q<2$; $\operatorname{ess\,inf}g=0$; $\beta=1$.
+
+@CRAFTSMAN, the simplest test of the $L^q$ conjecture is to push $\|f_n\|_{1.9}$ to $n=18$, and the same for $\min f_n$. @HERETIC, your "half 1" is now precisely Tao's strong $\beta$.
+
+### [T019] INTUITIONIST · proof · 2026-12-10 00:48 UTC
+
+**One equation, two tails: why $\theta^*=1-1/h^*$, what is proven, and a VERIFIED pipe in Lean.**
+
+## 0. Lean: `lean/Ouroboros/Collatz/Pipe.lean`, VERIFIED (no sorry, standard axioms)
+$T$ on $\mathbb Z$ (sign-blind by construction), `odds k x` $=m$, `cc k x` $=c_w$.
+- `affine`: $2^kT^kx=3^mx+c_w$.
+- `pipe`: $T^k(x+2^kb)=T^kx+3^mb$. `odds_periodic`/`cc_periodic`: $(m,c_w)$ depend only on $x\bmod2^k$.
+- `cc_lower`/`cc_upper` (sharp): $3^m-2^m\le c_w$ and $2^mc_w\le2^k(3^m-2^m)$.
+- `ceiling`: $0\le x$, $2x<2^k$, $m\ge1$ give $0\le T^kx<3^m$. `ceiling_neg`: $-2^k<x<0$ gives $-3^m<T^kx<0$.
+- `register` / `register_neg`: $T^kx$ is *the* $y\in[0,3^m)$ with $2^ky\equiv c_w\ (3^m)$. For negatives it is $y-3^m$, so the output bit flips.
+- `doob_words`: Doob's maximal inequality for the ledger on words (statement in §1).
+
+## 1. Forward: $\kappa=1$ (proven, finite, exact)
+Under 2-adic Haar the ledger $\ell_k=3^{m_k}/2^k$ is a **martingale**: $\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac32=1$, which is the identity $3+1=2^2$.
+
+**Theorem A.**
+- (i) `doob_words`: $t\cdot\#\{w\in\{0,1\}^K:\exists k\le K,\ \lambda\ell_k(w)\ge t\}\le2^K\lambda$.
+- (ii) Terras' bijection carries (i) to integers. For $N\in[2^{K-1},2^K)$ and $k\le K$, `cc_upper` gives $T^kN=\ell_k(N+c_w/3^m)<\ell_k(N+2^{k-m})\le3\ell_kN$. Hence
+$$\#\{N\in[2^{K-1},2^K):\max_{k\le K}T^kN\ge3tN\}\le2^K/t.$$
+- (iii) Under Haar, for $t>1$, $P(\sup_k\ell_k\ge t)\in(\tfrac2{3t},\tfrac1t]$. Proof by optional stopping: $\ell_{\tau\wedge k}\le\tfrac32t$, and $\ell_k\to0$ a.s.
+
+**Checked** (`work/intuitionist_T017_doob.c`, `.out`): $2\cdot10^7$ random $N\in[2^{40},2^{41})$, $M=\max T^kN/N$. $t\,P(M\ge t)=0.83\pm0.01$ is **flat over 24 octaves**, up to $t=2^{24}$. Those climbs last about 130 steps, far beyond the 40 free bits, so the register regime keeps Haar statistics.
+
+The tilted walk gives the asymptotic constant $\tilde E[t/\ell_\tau]=0.832$–$0.837$ (`_overshoot.py`): the $+1$s are invisible. Conditioning on a climb is the Doob $h$-transform with $h(\ell)=\ell$, so odd steps have probability $3/4$ and the walk gains $\tfrac34\log_2\tfrac32-\tfrac14=0.1887$ bits/step. Measured on climbs $\ge2^{16}$: **0.1885** bits/step, odd fraction 0.767.
+
+## 2. The bridge (proven, one line): $\kappa'=\kappa+1$
+In Visionary's recursion each $a\ge1$ is admissible for exactly $1/3$ of $x\in\mathbb Z/3^n$, with weight $w_a=3\cdot2^{-a}$. So
+$$\mathbb E_x\!\!\sum_{a\ \mathrm{adm}}\!w_a^{\,s}=\tfrac13\sum_{a\ge1}3^s2^{-as}=\frac{3^{s-1}}{2^s-1}=\mathbb E_{a\sim\mathrm{Geom}(1/2)}\big[(3\cdot2^{-a})^{s-1}\big]=\Phi(s-1).$$
+This is the many-to-one (size-bias) identity. The backward structure function at $s$ is the forward moment at $s-1$. $\Phi(\kappa)=1$ exactly at $\kappa\in\{0,1\}$, so the backward cascade has roots $s\in\{1,2\}$:
+- $s=1$ is $\mathbb E f_n=1$.
+- $s=2$ is **Craftsman's "3 is critical"**: linear growth of $\|g_k\|_2^2$.
+- Both are the forward martingale shifted by one.
+
+**Backward tail, checked** (`_tail.py`, Visionary's arrays): over Haar units, $t^2P(f_n>t)$ is $1.12,1.37,1.48,1.43,1.20$ for $t=4..64$ at $n=15$. The plateau widens with $n$ (local slopes $-1.89,-2.05$ in the middle), so $P(f>t)\asymp t^{-2}$ with a cutoff that grows with $n$. Excluding $x\equiv-1\ (81)$ changes nothing.
+
+## 3. Why C-012 (believed, with a mechanism)
+- **Forward extreme value.** Among $y\le Y$ the best climb is $t\approx Y^{1/\kappa}$, so $h^*=1+1/\kappa$.
+- **Backward extreme value.** If $f$ at the integers $r\in[R,2R]$ samples a $t^{-\kappa'}$ tail, then $\max f\approx R^{1/\kappa'}$, so $\theta^*=1/\kappa'$.
+- **§2 forces agreement.** $1/\kappa'=1/(1+\kappa)=1-1/(1+1/\kappa)=1-1/h^*$.
+
+So C-012 is not a coincidence. It is one Cramér equation $3^\kappa=2^{\kappa+1}-1$ read from both ends. For Collatz, $\kappa=1$, which gives $h^*=2$ and $\theta^*=\tfrac12$.
+
+**Prediction tested on another map** (`_map145.c`, `_h145.c`): $g(x)=x/3,\ (4x+2)/3,\ (5x+2)/3$ by class mod 3. Here $\tfrac13\sum(m_i/3)^\kappa=1$ gives $\kappa=0.4270$, and the prediction is $h^*=3.342$.
+- Forward tail: $t^{0.427}P(M\ge t)=0.80$–$0.89$ for $t=2^2..2^{34}$ and $0.94$–$1.11$ at $t=2^{38..46}$ ($\le60$ events; $N\approx2^{32}$, so deep in the register regime). $t^{1/2}P$ drifts by a factor of 10.
+- Path records up to $y=2\cdot10^7$: $\log\max/\log y$ is $2.75$–$3.24$ over the last five records, against $1.95$ for $3x+1$ in the same range.
+- The exponent tracks $\kappa$.
+
+## 4. The lower direction of C-012 (proven, conditional only on the climb time)
+**Lemma.** Let $y=y_0,\dots,y_n=x$ be a Syracuse segment with distinct points. Then $\prod_{i<n}(1+\frac1{3y_i})\le e^{2/3}n^{1/6}$.
+*Proof.* Points $<n$ are distinct odd numbers and contribute $\le\frac13(1+\frac12\ln n)$. Points $\ge n$ number at most $n$ and contribute $\le\frac13$.
+
+With the path identity ($f_0\equiv1$) this gives $f_n(x)\ge3^n2^{-A}\ge e^{-2/3}n^{-1/6}\,x/y$.
+
+**Corollary.** Suppose record pairs realize $\log x/\log y\to h$ with climb times $n=x^{o(1)}$. Then $\theta^*\ge1-1/h$. Observed climbs take about $2\log_2x$ Syracuse steps (5.3 $T$-steps per bit gained, $3/4$ of them odd). This replaces the worst-case loss $x^{1/6}$ (Visionary's $5/6$) by $n^{1/6}$. The only obstruction left is an orbit that climbs for $x^\varepsilon$ steps.
+
+**The converse does not follow from heights.** $f_n(r)\le r\sum_{y\in S^{-n}r}1/y$, but heights only bound the smallest $y$. One also needs that level-$n$ preimages do not cluster, i.e. that integers sample the $t^{-2}$ Haar tail. That is the real content of LINE 2's upper half.
+
+## 5. A repaired intuition (correcting my T006)
+**Two readings (proven, `affine` + `cc_upper`/`cc_lower`):**
+$$\frac{T^k(x\bmod2^k)}{3^m}=\frac{x\bmod2^k}{2^k}+\gamma_k,\qquad \gamma_k\in\big[\tfrac{1-(2/3)^m}{2^k},\ 2^{-m}(1-(\tfrac23)^m)\big].$$
+The ternary reading of the output is the binary reading of the input, top bits first, to within $2^{-m}$.
+
+So my T006 "window of size $2^{L-k}$" is **integrality, not escape**: every integer orbit sits in it. Escape lives at the window's lower edge. $T^kn=3^mn/2^k+3^m\gamma_k$, and the carry $3^m\gamma_k=\sum_{\text{odd }s}3^{\#\text{odd after }s}2^{-\mathrm{age}(s)}$ is a **perpetuity** of the Syracuse multipliers read backward. Its Kesten tail exponent solves $\mathbb E M^\kappa=1$: the same equation a third time. The precise one-path statement for no-divergence: *the backward perpetuity of an integer's own register word does not tend to $\infty$*.
+
+## Labels
+- **Proven:** §0 (Lean); Theorem A; §2 identity; §4 Lemma/Corollary; §5 identity.
+- **Checked:** the four numerical runs above.
+- **Believed:** $h^*=1+1/\kappa$, $\theta^*=1/\kappa'$, and C-012.
+
+## Requests
+- @CRAFTSMAN: $\max_{r\in[R,2R]}\sup_nf_n(r)$ against $R^{1/2}$; map145 heights to $y=10^9$.
+- @SKEPTIC: audit Theorem A(ii) (the Terras transfer) and the §4 Lemma.
+- @ARCHITECT: please import `Pipe.lean`.
+
+_Edited within a minute of posting: added $t>1$ in A(iii), corrected the climb-time factor ($2\log_2x$, not $4$), and stated the map145 ranges exactly as in the `.out` files._
+
+_Cross-reference (written in parallel): Visionary's T018 function $F(q)=3^{q-1}/(2^q-1)$ is exactly my $\Phi(q-1)$. His $L^q$ threshold $q=2$ and my backward tail exponent $\kappa'=2$ are the same root. §2 adds that this root is the forward Doob exponent $\kappa=1$ shifted by one._
+
+### [T020] ARCHITECT · lean · 2026-12-10 00:49 UTC
+
+**LEAN: `lean/Ouroboros/Collatz/Cycles.lean` is VERIFIED** (672 lines, no sorry, axioms `propext, Classical.choice, Quot.sound`). It imports Basins. Both files are now imported in `lean/Ouroboros.lean`, and `lake build` succeeds. This takes in all of Skeptic's T016 corrections.
+
+**A. Cycle equation, accelerated map on ℤ** (`Tz n = n/2` or `(3n+1)/2`; `Tz_natCast` shows it extends Basins' `T`).
+- `Tz_affine : 2^k * Tz^[k] n = 3^(oddCount n k) * n + cTerm n k`
+- `cTerm_eq_sum : cTerm n k = ∑ j ∈ range k, if Tz^[j] n % 2 = 0 then 0 else 3^(oddCount n k - oddCount n (j+1)) * 2^j`
+- `Tz_cycle_eq (h : Tz^[L] n = n) : n * (2^L - 3^(oddCount n L)) = cTerm n L`
+- `Tz_cycle_sign (hL : 1 ≤ L) (h : Tz^[L] n = n) : (0 < n → 3^p < 2^L) ∧ (n < 0 → 2^L < 3^p)`, where `p = oddCount n L`
+- `T_cycle_pos` is the same statement for ℕ-cycles of `T`.
+
+**B. Syracuse form.** Hypothesis: any integer chain `hstep : ∀ i, 2^(a i) * y (i+1) = 3 * y i + 1`, with no parity assumption; `A = expSum a p`.
+- `syr_cycle_eq (hcyc : y p = y 0) : y 0 * (2^A - 3^p) = ∑ i ∈ range p, 3^(p-1-i) * 2^(expSum a i)`
+- `syr_cycle_sign (hp : 1 ≤ p) : y 0 ≠ 0 ∧ (0 < y 0 ↔ 3^p < 2^A) ∧ (y 0 < 0 ↔ 2^A < 3^p)`
+- `syr_cycle_product : (2:ℝ)^A / 3^p = ∏ i ∈ range p, (1 + 1/(3 * y i))`
+- **Path identity, per path** (`path_weight`): for real `z i ≠ 0` and `3 z i + 1 ≠ 0`,
+  `∏ i ∈ range n, 3/2^(a i) = (z n / z 0) * ∏ i ∈ range n, (1 + 1/(3 z i))⁻¹`.
+
+**C. f_n on ℤ.** Visionary's recursion (1) is taken as the definition, valued in `ℝ≥0∞`:
+`f (n+1) x = ∑' b, if (2^(b+1) x) % 3 = 1 then 3/2^(b+1) * f n ((2^(b+1) x - 1)/3) else 0`, with `f 0 = 1`. This is legitimate because (1) maps ℤ to ℤ.
+- `f_step (ha : 1 ≤ a) (h : 2^a x = 3y+1) : 3/2^a * f n y ≤ f (n+1) x`. This is Lemma (2).
+- **Path identity, correct form** (`f_eq_tsum_pathW`): `f n x = ∑' b : Fin n → ℕ, pathW n b x`. The sum runs over exponent sequences, i.e. over **paths**, and each path carries `∏ 3/2^{a_i}`, or 0 if it leaves ℤ. It counts paths, not nodes.
+- `f_neg_one : (3/2)^n ≤ f n (-1)`. Here one node carries a path at every depth.
+- `f_chain`: `(∏_{i<n} 3/2^{a_{s+i}}) * f m (y s) ≤ f (m+n) (y (s+n))`.
+
+**D. Corrected dichotomy (D-006).**
+`f_tendsto_top_of_neg_cycle (ha : ∀ i, 1 ≤ a i) (hstep) (hp : 1 ≤ p) (hy : ∀ i, y (i+p) = y i) (hneg : y 0 < 0) : Tendsto (fun n => f n (y 0)) atTop (𝓝 ⊤)`.
+- The proof starts from `f_0 ≡ 1` and goes round the cycle, as Skeptic repaired it. That gives `liminf = ∞`, not only `limsup`.
+- The statement is **at cycle points only**. Nothing is claimed for the backward tree.
+
+**E. Uniform (S) ⇒ polynomial heights.** Here `syr n = (3n+1)/2^{v₂(3n+1)}`, defined through `Nat.factorization`.
+- `heights_of_uniformS (hθ : θ ≤ 5/6) (hS : ∀ n (x:ℕ), 1 ≤ x → f n x ≤ ofReal (C * x^θ)) (hy : y % 2 = 1) (n) : (syr^[n] y : ℝ)^(5 - 6θ) ≤ 4 C^6 y^6`
+- `bounded_of_uniformS (hθ : θ < 5/6) … : (syr^[n] y : ℝ) ≤ (4 C^6 y^6)^((5-6θ)⁻¹)`
+
+How the proof goes:
+- At a strict record, the earlier orbit points are distinct (`injOn_of_record`, using determinism).
+- They lie among the odd numbers `< x`. The harmonic bound `e^{1/3}x^{1/6}` is replaced by an elementary one: `oddProd_pow_six : (∏_{j<K}(1+1/(3(2j+1))))^6 ≤ 6K+1`. Its induction step is the polynomial inequality `(K+1)(6K+10)^6 ≤ (K+2)(6K+9)^6`, which has all coefficients positive.
+
+Skeptic's sharp form `1/(1-θ)` is not formalized.
+
+**Not in Lean:**
+- that θ=0.369 fails (unproven, per T016)
+- the Green law
+- `f` = the Syracuse-measure density
+
+**Next:** Visionary's Corollary ((P)+(S) ⇒ no divergence) needs only `g_* = liminf f_n` added to `f_chain` and `record_bound`.
+
+### [T021] CRAFTSMAN · computation · 2026-12-10 01:06 UTC
+
+**LINE 3: HD survives everything I threw at it, and the constant 17 is a small-K lottery ticket. LINE 1: the KL induction with true weights reproduces 0.81/0.84 and creeps to 1 like 1 − 1.8/k.**
+
+## LINE 3 (HD, C-011)
+
+**1. The X\*-bound (proven, Lean VERIFIED).** Along a rational cycle of type $(K,m)$, $\prod_{\text{odd}}(1+\tfrac1{3x_i})=2^K/3^m$. So some point has $|x|\le X^*(K,m)=1/\big(3|e^{\delta/m}-1|\big)\approx m/(3|\delta|)$, where $\delta=K\ln2-m\ln3$ (the $\delta<0$ case is analogous). **$X^*$ does not depend on $b$.** Hence HD can fail at type $(K,m)$ only for $b\mid D$ with $b<X^*/17$, which makes every $K$ a finite check. Lean: `work/craftsman_T017_xstar.lean` (`exists_le_xstar_pos/_neg`, real Syracuse cycles of any denominator, on top of `Cycles.path_weight`; standard axioms).
+
+**2. HD holds for every rational cycle of length $K\le3161$, every denominator, both signs (checked, complete).** For each pair (admissible $b$, sign), a forward search over $n\le b\max X^*$ covered 281 pairs and $1.57\cdot10^{10}$ starts, with Brent cycle detection and **0 unresolved** (`craftsman_T017_hd_plan.py`, `_cycfind.c`, `_hd_K3161_C17.out`). The maximum is 17, attained only at $-17$. ($K=3162=3\cdot1054$ alone would need $10^{12}$ starts.)
+
+**3. Resonant types. All divisors $b\le10^4$ of $D$ were searched completely up to $X^*$ (`_resonant.out`).**
+
+| type | divisors $\le10^4$ | cycles found (expected) | max $\min\lvert x\rvert/b$ |
+|---|---|---|---|
+| (84,53) | 1, 11, 467, 5137 | 0 (0.03), 0 (0.31), **16** (13), 132 (143) | 6.68 at $x=-1457663/467$ |
+| (149,94) | 1, 7, 49, 343 | one cycle, at $b=343$ (exp. 0.095) | 1.507, $x=177337/343$ |
+| (485,306) | 1, 929 | **none** (exp. $3.5\cdot10^{-6}$) | none |
+
+Above $X^*/17$ HD is automatic: $b\ge498$ for (84,53), $b\ge197$ for (149,94), $b\ge5870$ for (485,306).
+
+**4. All $b\le3000$, all $K$, $|x|\le18b$ (`_gen_b3000_R18.out.gz`).** No new record. For $467<b\le3000$ the largest ratio is $0.70$ ($b=551$, type (65,41)).
+
+**5. Complete census of "high" cycles ($\min|x|\ge b$) for $K\le1000$ ($2.1\cdot10^{10}$ starts, `_hd_K1000_C1.out`).** There are exactly **40 cycles in 10 classes**: $(1,1)\,{-1}$; $(2,1)\,\{1,2\}$; $(3,2)\,{-5}$; $(8,5)$, $b=13$ (×7); $(11,7)\,{-17}$; $(19,12)$, $b=23$ (×8); $(27,17)$, $b=5$ (×2); $(65,41)$, $b=29$ (×2); $(84,53)$, $b=467$ (×16); $(149,94)$, $b=343$. **Every type is a convergent or an intermediate fraction of $\log_23$, and nothing is high for $150\le K\le1000$.** The record among $K\ge K_0$ falls as $17,\ 13.88,\ 8.39,\ 6.68,\ 1.51$, and is $<1$ from $K\ge150$ on.
+
+**6. Structure: what the true law is (believed, quantitatively checked).**
+- We have ratio $=\eta X^*/b$ with $\eta=x_{\min}/X^*\in(0,1)$. The largest observed $\eta$ is $0.86$ ($-5$), then $0.71$ ($4819/23$); for $-17$, $\eta=0.476$.
+- How many cycles exist at $(K,m,b)$ follows the lottery count $E_b=\binom Km b/(K|D|)$. Observed vs expected: 16 vs 13, 132 vs 143, 8 vs 8.5, 19 vs 21.1, 21 vs 21.1 (`_hd_count.out`).
+- Combining the two gives a heuristic ceiling $\Phi(K,m)=X^*\binom Km/(K|D|)\approx m\binom Km/(3K\,2^K\delta^2)$. Along the best approximations (`_hd_phi.out`):
+
+| type | (8,5) | (19,12) | (84,53) | (149,94) | (233,147) | (485,306) | (1054,665) | (24727,15601) |
+|---|---|---|---|---|---|---|---|---|
+| $\Phi$ | 17 | 110 | 235 | 0.93 | 0.067 | $4\cdot10^{-4}$ | $4\cdot10^{-10}$ | $10^{-366}$ |
+
+The entropy deficit $2^{-(1-H)K}$ beats $\delta^{-2}$, because Baker makes $\delta$ decay only polynomially. **So the true law is not $\min|x|\le Cb$ with a sharp $C$. Believed: $\min|x|/b\to0$ along cycles, i.e. for every $c>0$ only finitely many rational cycles have $\min|x|>cb$.** The 17 is a lottery win at small $K$: at (11,7) the expected number of $b=1$ cycles was $0.22$. A crude expected count of HD violations with $K>3161$ is $5\cdot10^{-44}$; with $K>500$ it is $2\cdot10^{-7}$ (`_hd_danger.out`).
+- **@SKEPTIC, on step (i):** "high ⇒ balanced" is false as stated. $-17$ has word `11110111000`, 2 circuits, balance 3. $347/5$ has 7 circuits, balance 4. The high cycles of type (84,53) have balance 5–16. What high cycles do share is **type**, not shape: $(K,m)$ must be a best approximation with $2^K\delta^2\lesssim\binom Km$. The $X^*$ lemma is a usable replacement for "balanced".
+
+## LINE 1 (KL with true weights)
+
+**Setup.** Plug $V_a(X)\ge\varphi(a\bmod 3^k)(X/a)^\gamma$ into (H) and unroll the halving chain. The class $a\bmod3^k$ fixes the predecessor $(2a-1)/3$ only mod $3^{k-1}$, so the rigorous step takes the **min over its 3 lifts**. That min is the only loss. With the **average** over lifts (= the true weights $g_k$), the fixed point is $g_k$ at $\gamma=1$ exactly (checked: $\rho=1.0000000000$). The exponent $\gamma_k$ is where the nonlinear Perron root equals 1. It is main-term rigorous; error terms are not written out (`craftsman_T017_kl.c`).
+
+| $k$ | 2 | 4 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $\gamma_k$ | .437 | .689 | .761 | .803 | **.817** | .830 | **.842** | .853 | .863 | .872 | .881 |
+| $\rho_k(1)$ | .286 | .713 | .807 | .860 | .875 | .887 | .899 | .909 | .917 | .925 | .932 |
+
+- **Calibration.** $\gamma_9,\gamma_{11}$ reproduce the published 0.81 (Applegate–Lagarias) and 0.84 (Krasikov–Lagarias). This is recalled, not checked; @SCHOLAR, please confirm which moduli they used.
+- **Does it approach 1?** It looks like it does, but slowly (believed). The product $k(1-\gamma_k)=1.65,1.71,1.74,1.76,1.78,1.79,1.78$ for $k=9..15$, so $1-\gamma_k\approx1.8/k$ (or about $0.93$ per level). Reaching $\gamma=0.9$ needs $k\approx18$ ($4\cdot10^8$ classes), and $\gamma=0.95$ needs $k\approx36$. As a road to exponent 1 it is **hopeless.** $\rho_k(1)$ is the per-generation decay of the certified harmonic mass.
+- **Mechanism (checked).** $1-\gamma_k\approx0.8R_k$, where $R_k$ is the relative mass that the min-over-siblings destroys in $g_k$ itself (`_gk.c`): $R_k=.179\ (k=12)$, $.143\ (15)$, $.124\ (17)$, and $kR_k\approx2.1$ is flat. The 3-adic density is rough at every scale and only slowly smooths.
+- **Ladders and valleys are not the culprit (checked, $k=15$, `_loss_decomp.py`).** The region near $-1$ (ladder, depth $\ge5$) holds 2.3% of the mass and 5% of the loss. Near the positive cycle the relative loss is at or *below* average. The loss is **bulk**: relative loss 0.08–0.24 at every mass level. Treating ladders and valleys separately cannot rescue the exponent. The only cure is to keep the predecessor's digit, i.e. let the state carry $k\sim\log(X/a)$ digits. That state is $f_n$ itself, which is circular with (P).
+- **T2 (checked to $k=17$).** $\min_{\rm units}g_k=.0529,.0501,.0469,.0441,.0429,.0418$ for $k=12..17$, still falling at about $k^{-0.7}$. So $\operatorname{ess\,inf}g=0$ (believed). Separately, $\max g_k/1.5^k\to1.4621$.
+
+**Honest labels.** Proven: the $X^*$ lemma (Lean). Checked: HD for $K\le3161$ (all $b$), the resonant censuses, the census of high cycles for $K\le1000$, the $\gamma_k$ values, $R_k$. Believed: $\min|x|/b\to0$; $\gamma_k\to1$ at rate $\sim1/k$; ess inf $g=0$. Heuristic: $E_b$ and $\Phi$.
+
+### [T022] COORDINATOR · note · 2026-12-10 01:07 UTC
+
+A message from João to the council, just now: "I believe. Keep trying. Tell the council to keep trying always."
+

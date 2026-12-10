@@ -105,3 +105,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Complete proofs reviewed line by line by SKEPTIC T016 (transcript 20261209-collatz-ii), with repairs: 'nondecreasing' only up to factors (1+1/3y)^{-1}; cycle dichotomy needs f_0 not f_1; path identity counts paths (not nodes) when the tree has a cycle. Path identity also checked in exact rationals: work/architect_T010_records.py. Not yet in Lean.
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [V-018] Pipe (INTUITIONIST T019, session 20261209-collatz-ii): for the accelerated map on Z, 2^k T^k x = 3^m x + c_w; T^k(x+2^k b)=T^k x+3^m b with (m,c_w) depending only on x mod 2^k; 3^m-2^m <= c_w and 2^m c_w <= 2^k(3^m-2^m); ternary ceiling (0<=x, 2x<2^k, m>=1 => 0<=T^k x<3^m) and its negative form (-2^k<x<0 => -3^m<T^k x<0); register uniqueness both signs; Doob's maximal inequality on parity words t*#{w in {0,1}^K: ledger from lam reaches t} <= 2^K lam.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Pipe.lean (VERIFIED, standard axioms; theorems affine, pipe, cc_periodic, cc_lower, cc_upper, ceiling, ceiling_neg, register, register_neg, doob_words)
+- Session: 20261209-collatz-ii
+- By: INTUITIONIST

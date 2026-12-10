@@ -37,3 +37,14 @@ Status key: [V] = statement read at the source this session; [R] = recalled, unv
 
 ## Noise to be aware of
 - Chang, arXiv:2603.11066 (2026), "Exploring Collatz dynamics with human-LLM collaboration": claims a "paradigm exhaustion theorem". Not refereed; treat with care.
+
+## Added T017 (2026 preprint wave; [V] = read at source today, unrefereed)
+- [V] Mazur, "Positive Lower Density of Collatz Predecessors", ProofAtlas v1.0, 2026-09-06 (proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf). Thm 1.1: lower density of P(a) > 0 for all 3∤a; Lean claimed. Companion: "Explicit positive-density Collatz convergence in logarithmic time" v2.1.
+- [V] Lau, Hexagon 2610.00249 (AxiomProver); Shaik, Hexagon 2610.00523 (rate > 3/log(4/3)).
+- [V] Sultanow, "Same Shadows, Different Forests", Preprints.org 202610.2552 v4 (2026-11-27).
+- [V] Pratiher, arXiv:1608.03600 v8 (2026-11-20): eq (12) Green law heuristic; Conj 7.1 octave law.
+- [V] Tavares, arXiv:2608.27617: Wirsching's Conj 1 and 3 proved. Wirsching, DCDS 9 (2003) 771-787.
+- [V] Belaga, Acta Arith 106 (2003) 197-206: prg(C) <= d/(2^{l/k}-3).
+- [V] OEIS A226607, A226623, A226665/6, A226681/2 (Morley): primitive cycles of 3x±k.
+- [V] Kontorovich-Lagarias arXiv:0910.1944, Conj 4.2: rho = 2 (max excursion exponent).
+- [V] Applegate-Lagarias math/0103054: mean stopping-time coefficient 2/log(4/3) = 6.95212.

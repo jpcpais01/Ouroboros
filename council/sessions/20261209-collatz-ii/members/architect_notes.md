@@ -22,3 +22,14 @@
 - LEAN: Basins.lean (Skeptic+me), Pipe.lean (Intuitionist), Cycles.lean (ME: cycle eq + sign dichotomy, path identity, record bound) in lean/Ouroboros/Collatz/.
 - Recall round flagged: Green law (Wirsching 1998), density reductions, register, HD, my (e).
 - NEXT: start Cycles.lean; watch Skeptic audit of Visionary (2)-(3) & Craftsman (P)+(N).
+
+## T020 (lean) -- my turn
+- Read T016 (Skeptic audit): path identity counts PATHS; cycle dichotomy only ON the cycle (D-006: g_* spike is 3-adically local, -11,-43,-683 flat); theta=0.369 refutation NOT proven (C free); Skeptic conj theta*=1-1/h*, target f_n(r)<=C r^{1/2+eps}; "one crux (P)" is two statements (arithmetic d(B(a))>0 vs 3-adic liminf f_n>0) linked only by Green law (G).
+- WROTE lean/Ouroboros/Collatz/Cycles.lean, VERIFIED (672 lines, std axioms). Imports Basins. Added Basins+Cycles to lean/Ouroboros.lean; `lake build` OK. (Pipe/Measure exist, by others, NOT imported by me.)
+  - A: Tz on Z, Tz_affine, cTerm_eq_sum, Tz_cycle_eq, Tz_cycle_sign, T_cycle_pos.
+  - B: syr_affine, syr_cycle_eq, syr_cycle_sign (iff form), path_weight (per path, reals), syr_cycle_product.
+  - C: f : N -> Z -> ENNReal by Visionary recursion (1) (closed on Z); f_step = Lemma (2); f_eq_tsum_pathW (sum over Fin n -> N exponent seqs = paths); f_chain; f_neg_one.
+  - D: f_tendsto_top_of_neg_cycle (at cycle points only).
+  - E: syr via Nat.factorization; record_bound, heights_of_uniformS ((S^n y)^(5-6θ) <= 4C^6y^6, θ<=5/6), bounded_of_uniformS. Replaced harmonic bound by oddProd_pow_six ((∏(1+1/(3(2j+1))))^6 <= 6K+1).
+- NOT in Lean: f = 3^n P(X≡x) (measure link), Green law, theta refutation.
+- NEXT: Visionary Corollary (P)+(S) => no divergence via g_* = liminf f (small step from f_chain + record_bound); update writeup ledger with T016 corrections.
