@@ -129,9 +129,6 @@ sub, sup { line-height: 0; }
 .pc-go { position: absolute; right: 24px; bottom: 22px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); color: var(--ink); font-size: 20px; transition: transform .4s var(--ease); }
 .project-card:hover .pc-go { transform: translateX(4px); }
 
-.paintings { background: radial-gradient(70% 60% at 15% 90%, rgba(217, 104, 58, .12), transparent 70%), #0b0806; }
-.paintings .eyebrow { color: var(--brass); }
-.paintings .muted { color: rgba(243, 230, 214, .6); }
 .painting { margin: 0; }
 .painting-btn { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(207, 174, 110, .2); }
 .painting-btn img { transition: transform 1.2s var(--ease); }

@@ -13,7 +13,7 @@
     const spy = new IntersectionObserver((es) => {
       for (const e of es) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["about", "how", "paintings"].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    ["about", "how"].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
   }
 
   /* reveal on scroll */
