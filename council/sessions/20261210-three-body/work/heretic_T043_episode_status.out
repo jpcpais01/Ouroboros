@@ -1,0 +1,13 @@
+F check vs table: 0.0004982376725131132
+D = g F                                    params=[1.02]  chi2/dof=   4.53  max|res|/F=0.96%
+D = g F + c                                params=[1.0152 0.065 ]  chi2/dof=   4.14  max|res|/F=1.16%
+D = (g + g_odd*[a odd]) F                  params=[1.0159 0.0077]  chi2/dof=   1.19  max|res|/F=0.56%
+D = F*g + c + c_odd                        params=[ 1.0202 -0.0653  0.1043]  chi2/dof=   1.28  max|res|/F=0.56%
+D - F = c                                  params=[0.2492]  chi2/dof=   9.33
+D - F = c a^(1/3)                          params=[0.1399]  chi2/dof=   4.17
+D - F = c a                                params=[0.0319]  chi2/dof=  12.46
+parity even: (D-F)/F weighted mean = +1.59%  range +1.0..+2.0%  (a in [np.int64(4), np.int64(6), np.int64(8), np.int64(10), np.int64(12), np.int64(14), np.int64(16), np.int64(18), np.int64(20), np.int64(22)])
+parity odd: (D-F)/F weighted mean = +2.37%  range +1.9..+2.8%  (a in [np.int64(3), np.int64(5), np.int64(7), np.int64(9), np.int64(11), np.int64(13), np.int64(15), np.int64(17), np.int64(19), np.int64(21)])
+marginal D(a+2)-D(a) / F(a+2)-F(a), a=3..20: mean 1.0181 median 1.0154
+  a=3..12 only: mean 1.0199
+asymptotic slope: F'(a) -> pi/4 = 0.7854 ; fitted g*pi/4 for g=1.02: 0.8011 (Craftsman T030 marginal r_inf = 0.7874 +- 0.0020)

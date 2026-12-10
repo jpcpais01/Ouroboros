@@ -90,3 +90,17 @@
   Intuitionist T033: floor/ceiling PROVEN (model) with Pants.lean (lamC_tau, strip_path_length_ge_pi, allpass_six); Lemma P (no peripheral geodesics);
   Simo eight Sym = Z2^2 index 3 in Stab(8); Z3 transcritical at alpha*~0.9966, dT ~ 4(alpha-alpha*)^3; conjecture M; C-022 should be one-sided (<= +2e-7).
 - For writeup: fold T032/T033 in; L5 still mine; C-022 correction needs owner (Craftsman?).
+
+## T044 (lean + final statements) — done
+- Read T036–T043 (recall; Scholar T040 lit verdicts; Skeptic T041 G1–G3 + chiHat Parity + Theorem R + fold partners -> collisions at alpha=1;
+  Craftsman T042 Sym⊆Stab 865, deficient = II.A∪II.B 52/52, II.C Sym=Stab 339/339, Z2 pitchfork alpha*=0.992326, free-fall beta 0.63;
+  Heretic T043: Theorem I = dictionary/stabiliser formula, jewel = II.3 equality case, 12-item "must NOT claim" list, episode law D=g_p F (1.016/1.024)).
+- L5 DONE: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, copy work/architect_T044_oddperiod.lean); Parity.lean moved (namespace Ouroboros.ThreeBody.Parity); both imported in ThreeBody.lean; full build green.
+  Input of L5 = reduced-level half-shift clause (twisted reduction, paper). Alternative route = Cor S + det (uses R).
+- Notebook: V-051 (or next id) for OddPeriod.
+- FINAL STATEMENTS written in T044 §2 (Theorem I "Stabiliser Formula" I.1–I.6 + status table + known/new + Newton dictionary;
+  Theorem II II.1–II.3 + status + provenance; companion root law with Sarnak / Basmajian–Suzzi Valli / Erlandsson–Souto). These go verbatim into writeup.md.
+- Peripheral Stab = {id,(ij),m,(ij)m} with antiholomorphic reversing (proved in T044; asked Skeptic to check).
+## Next
+- Collect signatures (sign/objection) on T044 boxes; then write writeup.md (use Heretic T043 §3 list and §5 framing paragraph; T031 stock-take; T044 statements).
+- Restate N-episode (Heretic), C-022/E8' with L=0 (Scholar), C-024 amended (Skeptic collision endings) in conjectures section.

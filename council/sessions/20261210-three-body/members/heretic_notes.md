@@ -59,3 +59,14 @@ Galan-Munoz-Freire-Doedel-Vanderbauwhede PRL 2002 (eight continued in exponent) 
 Kepler JM K>0: Moser, Ong 1975. Basmajian-Suzzi Valli unsure.
 Heretic target for final attack: T032 root law fails in its own model table at |H|=6,12 (0.333 vs 0.167; 0.167 vs 0.083), and
 |H|=1 exponent 1.022 ~ fine. Probably the law should be 1/|H_0| (shift order) times 1/2 per reversor; check which H's mismatch.
+
+## T043 (my turn, critique of the headline; text work/heretic_T043_critique.md, refit work/heretic_T043_episode_status.py/.out)
+- Theorem I = covering-space functoriality (Sym->Stab) + elementary restrictions (time circle, D6 orders) + word-level one-liners
+  (n_s=0 mod 6; 3∤k via rotation of (012)^{2k} by 2k). New content = Corollary S as formula (fundamental unit mod 2, n_s=e Σα, parity char).
+  No falsifiable Newton prediction except via counting (root law). Suggested rename: "stabiliser formula / symmetry dictionary".
+- Jewel = equality case of II.3 (eight = unique class whose Euler chain is the geodesic; max cost per syzygy).
+- Proven aside: PGL(2,Z) reflection lines have rational endpoints (disc 4) -> centraliser of hyperbolic is cyclic.
+- Episode law final: D = g_p F, g_even=1.016, g_odd=1.024, flat a=3..22 (chi2/dof 1.19); additive offset rejected (9.3).
+  Tension: orbit-pair marginal cost = F'(a+1) within 0.6% (r_inf .7874) vs g=1.02 predicting .801. Believed: partition effect.
+- 12-item "must not claim" list given to Architect. Signed Theorems I, II as reframed; not the title "Arithmetic Selection Theorem".
+- alpha->2 continuation is singular at fixed E<0 (Lagrange-Jacobi <U>=2|E|/(2-alpha)).

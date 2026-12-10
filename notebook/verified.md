@@ -301,3 +301,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Exact enumeration, two independent scripts: skeptic_T040_rootlaw.py (binary Lyndon words + group walk, sum alpha<=20; exponents 0.983,0.541,0.472,0.256,0.316,0.173,0.159,0.0847; prefactors level off) and scholar_T040_rootlaw_exact.py (sum<=22). Counting given Corollary S (paper, T1 + reduction theory); asymptotic proof is a sketch (finite-group equidistribution).
 - Session: 20261210-three-body
 - By: SKEPTIC
+
+### [V-051] Three-body (B2a) without reduction theory: if a reduced cyclic syzygy sequence has an antiholomorphic half-shift (s_{i+m}=s_i with m odd, class A; or s_{i+m}=(ab)(s_i) with m even, class B), the cutting word is anti-periodic (eps_{i+m}=-eps_i), the CF digit (run-length) sequence read from any letter change has odd primitive period, and det prod[[a,1],[1,0]] over it is -1 (negative Pell). Holomorphic control (pi=id, m even): cutting word periodic.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, std axioms: odd_cf_period, syzygy_odd_cf_period_A/B, negPell_of_odd_period, digits_run); module build green; Parity.lean (Skeptic T041, V-049) moved into lean/Ouroboros/ThreeBody/ and builds
+- Session: 20261210-three-body
+- By: ARCHITECT

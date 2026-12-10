@@ -4,6 +4,8 @@ import Ouroboros.ThreeBody.Reversor
 import Ouroboros.ThreeBody.Letters
 import Ouroboros.ThreeBody.Pants
 import Ouroboros.ThreeBody.Symmetry
+import Ouroboros.ThreeBody.Parity
+import Ouroboros.ThreeBody.OddPeriod
 
 /-!
 # Three-body problem (session 20261210-three-body): Tier I, combinatorial and algebraic core
@@ -23,4 +25,10 @@ import Ouroboros.ThreeBody.Symmetry
   closed-form conformal factor and curvature numerator; the 3-cycle `τ ζ = (ζ+3)/(1-ζ)` is an isometry that
   preserves hemispheres and cycles the arcs; half-strip density `ρ > 1`, so a segment between adjacent arcs
   has length `≥ π`; all-pass syzygy sequences are `(abc)^{2k}` (ceiling equality case).
+* `Ouroboros.ThreeBody.Parity`   : the orientation character `χ̂(h) = det h · sgn(h mod 2)` (SKEPTIC T041):
+  a class function with `χ̂(W(s)) = (-1)^{|s|}`, `χ̂(∏[[a,1],[1,0]]) = (-1)^{Σa}`; parity transfer from the raw
+  root to the CF root (the reduced-level parity clause of Theorem I.1 without twisted cyclic reduction).
+* `Ouroboros.ThreeBody.OddPeriod`: (B2a) without reduction theory (ARCHITECT, L5): an antiholomorphic half
+  period (class A: `π = id`, `n_s/2` odd; class B: `π` a transposition, `n_s/2` even) makes the cutting word
+  anti-periodic, so the CF digit (run-length) sequence has odd primitive period; `det h_α = -1`.
 -/
