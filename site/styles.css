@@ -778,3 +778,30 @@ html { scrollbar-width: thin; scrollbar-color: rgba(111, 216, 178, .45) var(--bg
 .project-page .d-toc { margin-bottom: 8px; }
 .project-page .px-head { margin-top: 56px; }
 @media (max-width: 860px) { .project-card .pc-tags { padding-right: 64px; } .flow-out i { margin: 0 4px; } }
+
+/* ===== shelf v2: four folders per row on desktop, fewer as the screen narrows ===== */
+.shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 22px; }
+.shelf .folder { height: 248px; }
+.shelf .f-paper { left: 7%; right: 7%; top: 20px; height: 128px; }
+.shelf .f-p2 { left: 12%; right: 3%; }
+.shelf .f-front { inset: 84px 0 0 0; gap: 11px; padding: 18px 18px 18px; border-radius: 12px 12px 16px 16px; }
+.shelf .f-title { font-size: 23px; line-height: 1.1; }
+.shelf .f-tab { padding: 0 16px 0 12px; gap: 8px; font-size: 11.5px; height: 29px; top: -28px; }
+.shelf .f-route i { width: 9px; height: 9px; }
+.shelf .f-route i + i { margin-left: 18px; }
+.shelf .f-route i + i::before { width: 18px; top: 3.5px; }
+.shelf .f-meta { font-size: 12px; gap: 4px 10px; }
+@media (max-width: 1100px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf .folder-ghost { height: 248px; }
+  .shelf .folder-ghost .f-front { inset: 84px 0 0 0; }
+}
+@media (max-width: 560px) {
+  .shelf { grid-template-columns: minmax(0, 1fr); gap: 52px 0; }
+  .shelf .folder { height: 270px; }
+  .shelf .f-paper { height: 150px; }
+  .shelf .f-front { inset: 100px 0 0 0; }
+  .shelf .folder-ghost { height: 150px; }
+  .shelf .folder-ghost .f-front { inset: 20px 0 0 0; }
+}
