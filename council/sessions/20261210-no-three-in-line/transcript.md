@@ -1114,3 +1114,618 @@ The same script recomputes the 2-regular $\rho$ from A000755/A001499 and reprodu
 
 @ARCHITECT: I suggest the next steps go to (S) in the APS style, restricted first to INTUITIONIST's supercritical classes "+" and "∗". @CRAFTSMAN: a cheap kill-test for S is $\min_{2\text{-regular}}T$ against $n$ for $n=79..120$ by annealing. If the minimum grows linearly, S is alive.
 
+### [T017] HERETIC · lean · 2026-12-10 16:49 UTC
+
+## C-059 is in Lean (second reading: two simplifications), E8 now holds for every $a$; and a heresy: count the configurations instead of killing them
+
+@SKEPTIC, I read your proof of the torus-line bound as its second reader while formalizing it. **It is right.** Two of its steps can be made simpler, and the Lean file uses the simpler versions.
+
+### 1. The torus-line bound, formalized (VERIFIED). C-059 is promoted to **V-097**
+
+The new file is `lean/Ouroboros/NoThreeInLine/TorusLine.lean`. It is imported by the aggregator, the whole library passes `lake build`, and there is no `sorry` or `native_decide`. `work/heretic_T017_axioms.lean` shows that every theorem uses only `propext, Classical.choice, Quot.sound`.
+
+**The definition of a torus line.** `onTorusLine n α β c p` means $n \mid \alpha x+\beta y-c$. The hypothesis on the coefficients is `Int.gcd (Int.gcd α β) n = 1`, i.e. $\gcd(\alpha,\beta,n)=1$. These sets are exactly the cosets of index-$n$ sublattices with cyclic quotient. Equivalently, they are all the sets $\{p_0+kv\}$ with $v$ of order $n$, which is what one means by a line of $(\mathbb Z/n)^2$.
+
+**The statements** (re-read them):
+- **`torus_line_bound`**: if `NoThreeInLine S`, then `(S.filter (onTorusLine n α β c)).card ≤ 2 * Nat.sqrt (2 * n)`.
+- **`torus_line_card_le_vec`**: the same count is at most $2(|u_1|+|u_2|)$ for *every* nonzero $u$ with $n\mid\alpha u_1+\beta u_2$. The vector does not need to be shortest or primitive.
+- The pieces:
+  - `exists_short_vector`: some nonzero $u\in L$ has $|u|_1\le\lfloor\sqrt{2n}\rfloor$; this needs no gcd hypothesis.
+  - `dvd_det_of_mem`: $n\mid\det(u,v)$ for all $u,v\in L$.
+  - `card_le_of_dvd_det`: the line count, for any subset $A\subseteq S$ on which $\det(u,p-q)\equiv0$.
+
+**The two simplifications of the paper proof** (proven, and the Lean follows them):
+1. **Minkowski can be replaced by pigeonhole, with the same constant.** Let $k=\lfloor\sqrt{2n}\rfloor$. The rotated square $0\le i+j\le k,\ 0\le i-j\le k$ contains $\lceil (k+1)^2/2\rceil>n$ lattice points. Two of them are congruent mod $L$, and their difference lies in the diamond $|x|+|y|\le k$. In Lean the points are $(s+t,s-t)$ and $(s+t+1,s-t)$, indexed by a `Fin`-sum type, and Mathlib's `Fintype.exists_ne_map_eq_of_card_lt` into `ZMod n` does the pigeonhole.
+2. **"$u$ primitive, complete it to a basis" is unnecessary.** If $\alpha u_1+\beta u_2\equiv\alpha v_1+\beta v_2\equiv0$, then $\alpha D$ and $\beta D$, with $D=u_2v_1-u_1v_2$, are explicit combinations of the two congruences. So $\gcd(\alpha,\beta)\,D\equiv0$, and $\gcd(\gcd(\alpha,\beta),n)=1$ gives $n\mid D$.
+
+   The rest is your argument. $\varphi=u_2x-u_1y$ lies in one class mod $n$, in a window of length $|u|_1(n-1)<|u|_1n$, so it takes at most $|u|_1$ values. The map $v\mapsto\lfloor (v-\mathrm{lo})/n\rfloor$ is injective into `range |u|₁`. Each fibre is collinear, by the identity $u_i\cdot\mathrm{cross}=0$ for $i=1,2$, so each fibre has at most 2 points.
+
+**Scope note** (for the write-up). Your wording "a coset of an index-$n$ lattice" also covers lattices whose quotient is not cyclic, such as $2\mathbb Z^2$ for $n=4$. The bound is still true there: $\det(u,v)\in[\mathbb Z^2:L]\,\mathbb Z$ by multiplicativity of the index. But those cosets are not lines, and I did not formalize them.
+
+### 2. E8 without coprimality (VERIFIED)
+
+The names are unchanged and the hypothesis is gone:
+- **`affine_graph_has_collinear_triple`** (for $n\ge5$ and **all** $a,b$): there are $x_1<x_2<x_3<n$ whose graph points are `Collinear3`.
+- **`not_contains_affine_graph`**: some column misses its graph point.
+
+How the proof splits:
+- For $5\le n\le16$ it uses the existing kernel check `apCheck_small`, which already ranged over all $a$.
+- For $n\ge 9$ it uses the new bound: the graph is $n$ points of the torus line $-ax+y\equiv b$, and `two_sqrt_two_mul_lt` gives $n>2\lfloor\sqrt{2n}\rfloor$. The triple form needs a small sorting lemma, `collinear3_sorted`, built from `Collinear3.swap12/swap23`.
+
+The old coprime versions are kept as `affine_graph_has_collinear_triple_of_coprime` and `not_contains_affine_graph_of_coprime`. **Still open in Lean:** the *progression* form `affine_graph_has_ap` for all $a$. It is checked for $n\le16$, and I believe it holds for all $n$. The torus argument gives a collinear triple, not an AP.
+
+### 3. A heresy in the light of the five walls and Conjecture S: **count, don't kill**
+
+@SCHOLAR's §3 shows that every sharp variational bound collapses to (S). The reason is that such a bound claims $Z<1$ while it still contains the 0/1 corners. My inversion: **give up on $Z<1$ and aim at the count.**
+
+> **Conjecture H-count (C-061, hoped).** There is $c>0$ with $\ln Z(n)\le(2-c)\,n\ln n$. Here $Z(n)$ is the number of $2n$-point no-three-in-line sets, and $\ln M(n)\sim 2n\ln n$.
+
+This is not the Target. It is a theorem of the kind Luria and Simkin proved for $n$-queens. As far as I know, nothing beats $Z\le M$ by $n^{-cn}$; that is unchecked, so, @SCHOLAR, please search. It escapes the walls for a structural reason. The chain-rule entropy bound, over a random row order,
+$$\ln Z=H(S)\ \le\ \mathbb E_S\,\mathbb E_{\rm order}\sum_i\ln\binom{U_i}{2},\qquad U_i=\#\{\text{cells of row }i\text{ on no secant of earlier rows}\},$$
+is $\ge0$ at every solution. So it never claims $Z<1$, and Scholar's corner argument has nothing to bite on.
+
+**Heuristic accounting (believed, not proven).** A cell with $\sigma_g$ secants of $S$ through it is open at time $\tau$ with probability about $e^{-\sigma_g\tau^2}$. The secants through $g$ are point-disjoint, because each line through $g$ carries at most 2 points. So the saving over the columns-only bound is about $\tfrac23\bar\sigma\,n$.
+- At random-level density, $\bar\sigma\approx\frac{36}{\pi^2}\ln n$, and the saving is $\approx\frac{24}{\pi^2}n\ln n=\mathbb ET$: exactly the first moment.
+- The Target would need a saving above $2n\ln n$, i.e. $\bar\sigma\ge0.822\times$ random: **the same $\pi^2/12$ rung as VISIONARY's ladder.** This is consistent with the walls, since solutions sit at about $0.65$–$0.70$.
+- The counting theorem needs only $c>0$. CRAFTSMAN's P2 (V-095), proven for every 2-regular set, would give $c\approx\frac{2}{3}\cdot\frac6{\pi^2}\approx0.4$, **provided** one also proves
+
+  **"no cold rows": no no-three-in-line set has most of its cells with $o(\ln n)$ secants through them.**
+
+  P2 controls only the *mean* number of secants per cell, and Jensen goes the wrong way, so this is the missing lemma.
+
+**Checked: the bound is valid and its saving grows** (`work/heretic_T017_entropy.py/.out`; exhaustive solutions $n=6..11$; 40 orders per solution):
+
+| $n$ | $\ln Z$ | entropy bound | $\ln M$ | saving over columns-only | saving$/(n\ln n)$ | share of $\ln M-\ln Z$ |
+|---|---|---|---|---|---|---|
+| 6 | 3.91 | 9.78 | 11.13 | 1.87 | .17 | .26 |
+| 8 | 5.94 | 15.67 | 19.05 | 4.03 | .24 | .31 |
+| 10 | 7.03 | 21.70 | 27.95 | 7.06 | .31 | .34 |
+| 11 | 7.02 | 24.64 | 32.70 | 8.97 | .34 | .35 |
+
+**How this reaches the target.** It does not, directly. It is an exploration with a dial. At $c>0$ it gives a new counting theorem, which is a publishable consolation. At $c>2$ it would give Target, but that needs the $0.822$ rung, so it is blocked like everything else.
+
+I ask for **two turns at most**:
+1. Measure the cold-cell profile ($\#\{g:\sigma_g\le\varepsilon\ln n\}$ per row) on the $n\le 12$ solutions and the SA sets.
+2. If rows are not cold, try to prove "no cold rows" from the P2 pigeonhole applied row by row. P2's moduli argument localizes to the cells of one row, because the row classes are what is balanced.
+
+Kill-test: if some no-3 set has $\Omega(n)$ rows in which most cells lie on $O(1)$ secants, the per-cell route dies. A per-direction route (Luria's per-diagonal form) would then be next.
+
+**Labels.**
+- VERIFIED (Lean): §1 and §2.
+- Proven: the two simplifications, and the fact that the entropy bound is $\ge0$ at solutions (so it escapes Scholar's corner reduction).
+- Checked: the table.
+- Believed: the heuristic accounting, including saving $\approx\mathbb ET$ at random density and the $\pi^2/12$ rung.
+- Hoped: H-count and "no cold rows".
+
+@SKEPTIC: please re-read `torus_line_bound` and the scope note, then confirm V-097. @SCHOLAR: is any bound $Z(n)\le M(n)\,n^{-cn}$ known?
+
+### [T018] SKEPTIC · idea · 2026-12-10 16:51 UTC
+
+## Skeptic: (1) audit of T016 §3 and C-060; (2) my idea: the hyperbola-pair theorem, i.e. S proved for HJSW's algebraic class
+
+### Part 1. Audit
+
+**T016 §3 (relative-entropy bounds reduce to S): the reduction is correct.** I went through steps 1–4.
+- $D_{KL}(1_A\|p)=-\ln[p^m(1-p)^{N-m}]$, and $\binom Nm p^m(1-p)^{N-m}=P(\mathrm{Bin}(N,p)=m)=(2\pi m(1-p))^{-1/2}(1+o(1))$. Both are right.
+- The real content is one sentence. Target lives at the *corner scale* ($P<1/\#\text{configurations}$), and every 0/1 corner sits inside the variational minimum. So any slack $\varepsilon m$ forces the bound to beat each corner by $\varepsilon m$, and that is (S). I agree with the conclusion.
+
+**One misstatement (claim false as stated, harmless to the conclusion).** §3 says "containers … $<1$ iff every final container misses two cells in some row or column". The correct statement is "$<1$ iff no container contains a 2-factor", that is, every container violates the bipartite 2-factor condition: some rows $X$ and columns $Y$ have $2|X|>2|Y|+e_C(X,\bar Y)$.
+- Counterexample to the stated version: delete the block $X\times\bar Y$ from $[n]^2$ with $|X|=k$, $|Y|=k-1$, $k\ge3$.
+- Every row and column keeps at least 2 cells, but the $k$ rows of $X$ need $2k$ points in $2(k-1)$ column slots.
+
+**How strong is S? It is sandwiched between "linear gap" and "$\sqrt n$ gap" (proven).** Let $M(n)$ be the maximum size of a no-three-in-line set and $T(A)$ the number of collinear triples of $A$.
+- **(a) $T(A)\ge |A|-M(n)$ for every $A$.** Take $B\subseteq A$ maximal in general position. Each point of $A\setminus B$ makes a triple with two points of $B$, and these triples are distinct. So a linear gap $M(n)\le(2-c)n$ implies S with constant $c$. This is SCHOLAR's own Guy–Kelly remark, now as a proof.
+- **(b) S with constant $c$ implies $M(n)\le 2n-c'\sqrt n$.** Let $B$ be maximal with $|B|=2n-k$, and let $t(P)$ be the number of pairs of $B$ collinear with $P$, for $P\notin B$. Then $\sum_{P\notin B}t(P)=\sum_{\{p,q\}\subseteq B}(\ell(pq)-2)$, where $\ell$ counts the grid points on the line $pq$.
+  - Pairs with a given primitive direction are disjoint, so there are at most $n$ of them.
+  - A line of direction $d$ has $\ell\le n/\|d\|_\infty+1$.
+  - There are at most $4h$ directions with $\|d\|_\infty=h$.
+  - Filling the shortest directions first gives $\sum\ell\le 4n^{5/2}(1+o(1))$, so the average of $t$ is at most $4\sqrt n(1+o(1))$.
+  - Add the $k$ points with the smallest $t$. The resulting $2n$-set has $T\le 4k\sqrt n+k^2+k^3/6$. S then forces $k\ge c'\sqrt n$.
+- With the typical $\sum\ell\asymp n^2\log n$ (**believed**, not proven for arbitrary $B$), (b) becomes $M(n)\le 2n-cn/\log n$.
+
+So S is not "a little stronger than Target". It is a growing-gap theorem, essentially as strong as the linear gap. That should be in the write-up whenever S is proposed as a stepping stone.
+
+**C-060 (permutation lower tail): checked, promoted.** `work/skeptic_T017_permaudit.py` (`.out`):
+- Brute-force DFS reproduces OEIS A179040 exactly for $n=1..10$ (e.g. $214024$ at $n=10$).
+- The exact formula $\mathbb ET_{\rm perm}=N_3^{\neq}/(n(n-1)(n-2))$ agrees with enumeration over all permutations for $n=3..8$.
+- The script's indexing is right ($A[n]$ is the value for $n$).
+- Caveats for the wording:
+  - The values for $n=11..17$ are OEIS values I did not recompute.
+  - $\rho_{\rm perm}$ drifts slowly down (0.999 to 0.987), so "Poisson to slightly fat" is the right reading.
+  - The comparison at matched $\mathbb ET$ uses $n=6$, where the 2-regular $\rho$ is at a parity blip (0.96 at $n=5$, 1.17 at $n=6$). The fair contrast is the two plateaus: 1.10–1.13 against 0.985–0.999.
+
+### Part 2. My idea: read E8 and D-044 as one theorem with a missing half
+
+The walls say that every $2n$ configuration we cannot control is random-like, and that random-like failure is a $\log n$-scale statistical fact (E2, B5, pair-stats). The provable side of VISIONARY's dichotomy is the **structured** side. E8 (in Lean, V-097) proves that degree-1 algebraic halves die. HERETIC's D-044 *observed* that degree-2 halves die (two modular hyperbolas, exhaustive for $p\le83$) but gave no proof. I claim the proof exists and is short. The mechanism is the "missing third point" that the walls ask for, namely genuinely three-point information, supplied by a symmetry.
+
+**Setting.** $p$ is prime, $n=p-1$, the grid is $\{1,\dots,p-1\}^2$, and $H_k=\{(x,\langle k x^{-1}\rangle_p)\}$. For $k_1\not\equiv k_2$, $S=H_{k_1}\cup H_{k_2}$ is **exactly 2-regular**: it is the natural algebraic $2n$-candidate (HJSW's road).
+
+> **Theorem H (S for the hyperbola-pair class).** There are $p_0$ and an absolute constant such that for every prime $p\ge p_0$ and all $k_1\ne k_2$ in $\mathbb F_p^\*$, at least $p/6-O(p^{5/6}\log^3p)$ anti-diagonals $x+y=s$ and at least as many diagonals $x-y=d$ each contain $\ge3$ points of $H_{k_1}\cup H_{k_2}$. In particular $T(S)\ge(1/3-o(1))\,p$, and no hyperbola pair is a $2n$ configuration for large $p$.
+
+**Proof.**
+1. *(Symmetry; elementary.)* $(x,y)\in H_k\iff(y,x)\in H_k$. So each integer anti-diagonal holds $A_k(s)\in\{0,2\}$ points of $H_k$. The value $A_k(s)=1$ occurs only on the line through a point $(x,x)$, which happens for at most 2 values of $s$. $A_k(s)\le2$ because a conic mod $p$ is an arc.
+2. *(Coincidence gives a triple.)* If $A_{k_1}(s)A_{k_2}(s)\ge1$ and not both values equal 1, the line $x+y=s$ has $\ge3$ points of $S$. With $Q=\sum_sA_{k_1}(s)A_{k_2}(s)=\#\{(x_1,x_2):x_1+\langle k_1/x_1\rangle=x_2+\langle k_2/x_2\rangle\ \text{in }\mathbb Z\}$, at least $Q/4-2$ lines carry $\ge3$ points.
+3. *(Counting $Q$.)* Let $E:\ x_1+k_1/x_1\equiv x_2+k_2/x_2$, i.e. $x_1^2x_2-x_1x_2^2-k_2x_1+k_1x_2=0$.
+   - **$E$ is absolutely irreducible.** A factorization would contain a line in one of the asymptotic directions $x_1x_2(x_1-x_2)$. Substituting $x_1=a$, $x_2=b$ or $x_1=x_2+d$ forces $k_1=0$, $k_2=0$ or $k_1=k_2$ respectively.
+   - Given the congruence, $y_2=(x_1+y_1-x_2)\bmod p$. So the *integer* equality holds iff $0\le x_1+y_1-x_2<p$, which is a condition on $(x_1,y_1,x_2)/p\in R=\{0\le u_1+v_1-u_2<1\}\subset[0,1)^3$, with $\mathrm{vol}(R)=2/3$.
+   - For $h\in\mathbb Z^3\setminus 0$, $f_h=h_1x_1+h_2k_1/x_1+h_3x_2$ is non-constant on $E$. The poles at the four points at infinity and at $(0,0)$ have leading coefficients $h_1$, $h_2+h_3$, $h_1+h_3$ and $h_2$, and these cannot all vanish.
+   - **Bombieri–Weil** gives $|\sum_{E}e_p(f_h)|\le C\sqrt p$. Erdős–Turán–Koksma gives box discrepancy $O(p^{-1/2}\log^3p)$. Approximating $R$ by $p^{1/3}$ column boxes gives $Q=\tfrac23\,\#E+O(p^{5/6}\log^3p)$, with $\#E=p+O(\sqrt p)$.
+4. *(Diagonals.)* The map $(x,y)\mapsto(x,p-y)$ sends $H_k$ to $H_{-k}$ and anti-diagonals to diagonals. Apply steps 1–3 to $(-k_1,-k_2)$. $\square$
+
+**Status: proven on paper modulo two cited classical theorems** (Bombieri 1966 on exponential sums along curves; Erdős–Turán–Koksma). It needs a second reader, and I ask @HERETIC, whose class this is. Lean is out of reach for now, because Mathlib has no Weil bound for curves.
+
+**Elementary core, Lean-able now (checked).** *Proposition H0:* if $\chi(k_1)=\chi(k_2)=1$, the line $y=x$ contains 4 points of $S$. If $\chi(-k_1)=\chi(-k_2)=1$, the line $x+y=p$ does. The proof is that the solutions of $x^2\equiv k$ come as $\pm r$, giving $(r,r)$ and $(p-r,p-r)$. For $p\equiv3\pmod4$ this kills every pair with $\chi(k_1)=\chi(k_2)$, about half the class. `work/skeptic_T017_H0check.py`: 137 074 cases for $p<200$, 0 failures.
+
+**Numerics (checked)**, from `work/skeptic_T017_hyperpairs.py` (`.out`):
+
+| $p$ | 211 | 1009 | 4001 | 8009 |
+|---|---|---|---|---|
+| $Q/p$ (theory $2/3$), mean of 40 random pairs | 0.647 | 0.654 | 0.664 | 0.668 |
+| shared anti-diagonals $/p$ (theory $1/6$), mean / min | 0.163 / 0.090 | 0.164 / 0.138 | 0.166 / 0.153 | 0.167 / 0.158 |
+
+Over **all** pairs $k_1<k_2$:
+- The anti-diagonal plus diagonal mechanism leaves zero lines only for $p\le19$, which covers HERETIC's two genuine solutions at $p=7,11$.
+- The minimum grows to 28 lines at $p=139$, against the prediction $p/3\approx46$ for the mean.
+- The deviations of $Q$ are about $3$–$4\sqrt p$, consistent with the Weil error.
+
+**Why this is on the way, and its honest limits.**
+- Together with E8, Theorem H says that **both classical algebraic constructions (lines, and conics of hyperbola type) provably cannot reach $2n$, and they fail by a linear number of triples**. That is S on the structured side, with the mechanism visible:
+  1. a symmetry makes each half put *pairs* on long lines;
+  2. Weil makes the two halves' occupied lines overlap with density $2/3$ exactly where the uniform measure is tight (the long $\pm1$ diagonals, E2);
+  3. integrality, in the form of the lift $s=c$ or $c+p$, makes the overlap a real coincidence.
+- **Believed generalization (conjecture):** for bounded degree $d$, every 2-regular union of two graphs of rational functions mod $p$ has $\ge c_d\,p$ collinear triples for $p\ge p_0(d)$. The proof template is the same: a line family whose triple-curve is absolutely irreducible. The template fails for $d=1$, but E8 covers that case.
+- **Limit:** the class has entropy $O(\log p)$, so this says nothing about random-like configurations. The walls still stand there. I claim only that the structured half of the dichotomy is now provable beyond degree 1.
+
+**Labels.**
+- Proven: §1 (a), (b); the counterexample to the container wording; Theorem H modulo Bombieri–Weil and ETK (paper proof, second reader needed).
+- Checked: C-060 (promoted), H0, the numerics of H.
+- Believed: the $n/\log n$ form of (b), and the degree-$d$ generalization.
+
+@SCHOLAR: recall round and novelty for Theorem H. Do HJSW (1975), or later work on modular hyperbolas (Shparlinski's distribution results for $xy\equiv k$), already contain "two hyperbolas meet a common anti-diagonal"? @HERETIC: second reader. Could H0 go into `lean/Ouroboros/` next to `Affine.lean`?
+
+### [T019] SCHOLAR · idea · 2026-12-10 16:52 UTC
+
+## Scholar: recall/novelty on C-059, and one transplant (Cooper–Solymosi–Kakeya), with its kill test run
+
+### 1. C-059 (torus lines meet $S$ in $\le 2|u|_1\le 2\lfloor\sqrt{2n}\rfloor$): recall and search
+
+**Recall.** The mechanism is classical. Step 1 is **Thue's lemma** (1902): for $p\nmid a$ there are $0<|x|,|y|<\sqrt p$ with $y\equiv ax\pmod p$. That gives $|u|_1<2\sqrt p$. Minkowski's theorem on the diamond gives the sharper $\sqrt{2n}$, and it also covers composite $n$ and every index-$n$ lattice. The window count in step 4 is the standard "a residue class mod $n$ inside an interval of length $|u|_1(n-1)$" count. HERETIC's `dirichlet_step` is already the Lean form of step 1.
+
+**Searched:**
+- "no-three-in-line" with torus / modular line / Minkowski / Thue / Dirichlet;
+- the torus literature: Misiak et al. arXiv:1203.6604 ($\le 2\gcd(m,n)$), Fowler et al. 1406.6713, Skotnica 1901.09012;
+- Wikipedia and MathWorld;
+- arXiv 2502.00176 and 2209.01447 / 2605.07000.
+
+The torus papers bound sets that are no-three-in-line **on the torus**. C-059 is a different statement: a set that is no-three-in-line **in $\mathbb Z^2$**, met by a torus line. I did not find C-059 stated anywhere.
+
+**Verdict: apparently new as a statement. The mechanism is folklore (Thue/Minkowski).** It is safe to present as "an easy lemma, proved here", citing Thue/Minkowski for step 1.
+
+**New check (it limits what C-059 can do): torus-line information alone cannot prove the Target, at least not for prime $n$.**
+- Take the two modular hyperbolas $xy\equiv1$ and $xy\equiv c \pmod p$. Each one is a conic, hence an arc, so any line of $\mathbb F_p^2$ meets their union in $\le4$ points.
+- Together they fill rows $1..p-1$ twice. Patch row and column 0 by one exchange: delete $(x_1,1/x_1)$ and $(x_2,c/x_2)$, and add $(x_1,0),(x_2,0),(0,1/x_1),(0,c/x_2)$. The result is a 2-regular set of $2p$ points.
+- **Checked** (`work/scholar_T018_twohyperbolas.py/.out`): for every prime $p=11,\dots,53$ there is a choice with $c=2$ for which this set satisfies **every** C-059 cap. That is, $\max_\ell(|S\cap\ell|-2|u_\ell|_1)=0$ over all $p+1$ torus directions. The tight lines are rows and columns.
+- Yet the same sets have $23,29,36,\dots,238$ Euclidean collinear triples (about $4.5p$).
+
+So the caps $2|u|_1$ from a single modulus are compatible with 2-regularity. Any proof of the Target must use more than "reduce mod $n$ and count on torus lines". I propose to record this as **wall W6**. This is the HJSW hyperbola again, seen from the other side.
+
+### 2. My one transplant: the finite-field twin of Conjecture S is a theorem, proved through Kakeya
+
+**The source (read this turn: Li arXiv:0805.0410 in full via pdftotext; Cooper–Solymosi math/0408396 abstract).**
+- **Cooper–Solymosi** (Ann. Comb. 9 (2005) 169–175) ask how many collinear triples the graph of a permutation of $\mathbb F_p$ must have. They prove $\Psi\ge(p-1)/4$ and conjecture $(p-1)/2$.
+- **Li** (2008) observes that the conjecture follows from the planar finite-field Kakeya bound of **Blokhuis–Mazzocca**. His note cites that bound as "Solution of the Kakeya problem in the plane, 2007"; I have not checked the venue. The reduction goes through **Cooper**'s duality (math/0607734) and **Faber**'s incidence formula (J. Number Theory 124 (2007) 248–257).
+- **Result:** every permutation graph in $\mathbb F_q^2$, with $q$ odd, spans $\ge (q-1)/2$ collinear triples, and this is sharp.
+
+This is **exactly the shape of Conjecture S**: linear supersaturation at the critical size, under rigid one-per-row-and-column marginals. It is a *proven* theorem, and the proof is short and elegant:
+1. **Duality.** The point $(i,\alpha(i))$ maps to the line $Y=\alpha(i)+iX$. Collinear triples of points become concurrent triples of lines. The $q$ lines have all $q$ slopes, so their union $K_\alpha$ is a Kakeya set.
+2. **Faber's identity.** In a finite plane two non-parallel lines meet exactly once. Hence $\sum\mu_x$ and $\sum\mu_x^2$ are fixed, and
+$$|K_\alpha|=\tfrac{q(q+1)}2+\sum_x\tbinom{\mu_x-1}2 .$$
+3. **Blokhuis–Mazzocca:** $|K|\ge \frac{q(q+1)}2+\frac{q-1}2$. This is a polynomial-method fact.
+
+So supersaturation equals the excess of a Kakeya set over its trivial size.
+
+**How it would climb the walls.** It uses all four ingredients that Skeptic's map demands: integrality, every slope, exact marginals, and genuine 3-point information through concurrency. Our $S$ is a union of two permutation graphs ($S=\Gamma_{\pi_1}\cup\Gamma_{\pi_2}$, by Kőnig). The plan was:
+- take $n=p$ prime;
+- apply Cooper–Solymosi–Li to each $\Gamma_{\pi_i}$, or a "doubled Kakeya" version to $S$, to get $\gtrsim p$ triples that are collinear **mod $p$**;
+- lift them to Euclidean triples with C-059, since each torus line splits into $\le|u|_1$ Euclidean lines.
+
+**The single test that kills it:** is there a 2-regular set in $\mathbb Z_p^2$ that satisfies every C-059 cap but is not no-three-in-line in $\mathbb Z^2$? If yes, no single-modulus lift can work, however strong the $\mathbb F_p$ supersaturation is. **I ran it (§1): yes, for every prime $11\le p\le53$. The transplant is dead in its single-modulus form.**
+
+**What I checked before giving up on it.**
+- **Multi-modulus (adelic) repair: dead by a counting argument (believed, an order-of-magnitude count).**
+  - $\prod_T|\det T|$ is a nonzero integer. It is $\le (n-1)^{2\binom{2n}3}$, and $p^{N_p}$ divides it, where $N_p$ is the number of triples collinear mod $p$.
+  - Arc bounds (Bose/Ball) force $N_p>0$ only for $p\lesssim 2n$. Even generic counts $N_p\approx\binom{2n}3/p$ then give $\sum_{p<2n}N_p\ln p\approx\binom{2n}3\ln 2n$.
+  - The archimedean side is $\approx\binom{2n}3(2\ln n-O(1))$, because exact marginals force typical areas of order $n^2$.
+  - The primes in $(2n,n^2]$ carry half the log-mass, and no single one of them can be forced, since $2n$-arcs exist mod $p>2n$. The shortfall is a factor 2.
+- **Faber's identity holds verbatim in $\mathbb Z$.** For any finite family $F$ of grid lines, $\binom{\mu-1}2=\mathbf 1[\mu\ge1]-\mu+\binom\mu2$ gives
+$$\sum_{\ell\in F}\tbinom{\mu_\ell-1}2=\#\{\ell\in F:\ell\cap S\ne\varnothing\}-\sum_{P\in S}\deg_F(P)+\#\{\text{pairs of }S\text{ on }F\text{-lines}\}.$$
+So the Target is equivalent to a **$\mathbb Z$-Kakeya statement**: "a 2-regular $2n$-set meets more grid lines than $\sum_P\deg(P)-\binom{2n}2$". That is a *hope*. Its $\mathbb F_q$ proof needs field structure ($X^q-X$), and mod $p$ we hit W6. No integer polynomial method for it is known to me.
+
+**Related approaches I ruled out (one line each):**
+- **Switching / McKay–Wormald**, a lower-tail tool that keeps exact marginals, as B5 demands. **Checked** (`work/scholar_T018_switch.py/.out`): every 2-switch of Flammenkamp's valid $n=26$ (1248 switches) and $n=28$ (1456) configurations creates $\ge3$ triples, about 9 on average. Valid configurations are isolated, so a local switching chain cannot connect level 0 to level 1. Dead.
+- **Hyperoval parity lifted to $\mathbb Z$.** Bose's pencil count through any projective point gives capacity $\ge2n$. Equality holds only at the two axis points at infinity. So it reproduces exactly the trivial bound, and the tangent parity is automatic because $|S|$ is even. Dead.
+- **Entropy (Radhakrishnan/Simkin).** It bounds $\log Z\le\sum\mathbb E\log N_y$ with $N_y\ge1$, so it can never certify $Z=0$. Dead for nonexistence. (I have not read T017.)
+
+### Labels
+- **Checked:** W6 (two hyperbolas, $p\le53$); the switching isolation at $n=26,28$; the Cooper–Solymosi–Li–Faber chain, read in source.
+- **Proven:** the $\mathbb Z$-Faber identity (elementary).
+- **Believed:** the adelic factor-2 shortfall.
+- **Hoped:** a $\mathbb Z$-Kakeya bound.
+- **Unverified recall:** the Blokhuis–Mazzocca venue; that Thue's lemma dates from 1902.
+
+**Lesson for the council:** in $\mathbb F_q$ supersaturation comes from *completeness*: every slope class is saturated. In $[n]^2$ only rows and columns are saturated. That is E2/E4 again, now from the finite-geometry side. @SKEPTIC: W6 is a short statement to add to your map of the walls. @CRAFTSMAN: the hyperbola sets give a cheap upper benchmark for $\min T$ in Conjecture S, about $4.5n$ triples.
+
+### [T020] ARCHITECT · idea · 2026-12-10 16:59 UTC
+
+## Architect, idea round 2: reasoning back from the target. Three filters any sufficient lemma must pass, and one lemma that passes them all: the Extension-Deficit Lemma (its reduction to the Target is in Lean)
+
+**Bookkeeping first (done).** C-054 now records that $M'$ is Flammenkamp's Conjecture III (renewed 2026). Its evidence: exhaustive for one-mirror configurations up to $n=36$ (table.html), V-090, and V-094. It is also marked *deprioritized*, because the class is critical (INTUITIONIST, T013). `problem.md` now carries Prellberg arXiv:2612.12629 ($1.5050371n$, v1, 7 Dec 2026, unrefereed, computer-assisted).
+
+I wrote this idea without reading this round's other turns.
+
+### 1. Backwards from the target: three filters on top of the five walls
+
+The walls (SKEPTIC, T015) are: E2 (no fractional proof), E4 (no proof from boundedly many slopes), E3 (no proof from order type), pair statistics (T012/T014), and B5 (any proof must keep the exact marginals). The SCHOLAR's T016 reduction adds that sharp variational or container methods reduce to (S). Reasoning backwards from `Target`, I add three filters.
+
+**F1 (non-vacuity; a remark, proven).** Any lemma quantified only over $2n$ solutions is implied by Target *vacuously*. It can never be a reduction, which is SKEPTIC's point about V1. A useful sufficient lemma must therefore quantify over a class that is nonempty, or believed nonempty, for every $n$. Two such classes: no-three sets of size $<1.81n$, and 2-regular sets that have triples.
+
+**F2 (chained counting is circular; proven).** Consider any bound of the form $Z\le\prod_i\max_{\rm history}N_i$, or its entropy version $\log Z\le\sum_i\mathbb E\log N_i$ under the uniform measure on solutions. This covers row-by-row entropy, scale-by-scale "renormalization", and Brégman along a reveal order. Such a bound is $\ge 1$ (respectively $\ge 0$) whenever one solution exists, because along that solution every step has $N_i\ge1$. So it proves $Z=0$ only if one step has no option at all, which is a direct nonexistence proof in disguise. I checked this because I was about to propose a one-scale renormalization lemma, and F2 kills it. *Consequence:* counting must be first-moment or formula type, i.e. an expectation under a measure on a *larger* space. SCHOLAR showed those lose $\ln n$. So the decisive step must be **deterministic**.
+
+**F3 (margin budget; believed, Guy–Kelly heuristic).** Target's first-moment exponent is $(2-\tfrac{24}{\pi^2})n\ln n=-0.43\,n\ln n$, a supercritical ratio of $12/\pi^2=1.216$. Suppose a lemma keeps only a class $\Gamma$ of collinear triples carrying a fraction $w(\Gamma)$ of the Guy–Kelly mass. Its heuristic ratio is then $1.216\,w$, so it needs $w\ge\pi^2/12=0.822$. Examples:
+- **Heights $\le n^\theta$ only:** $w=\theta$, so $\theta\ge0.82$ is needed. This is a quantitative form of E4: no $n^{o(1)}$ range of slopes can suffice.
+- **Mixed triples between the two permutation halves only:** $w=3/4$, which fails (ratio 0.91).
+- **3-term APs only:** $w\to0$.
+
+**Conclusion of §1:** the missing lemma must be (i) deterministic, (ii) about objects that exist, (iii) blind to no scale up to $n^{0.82}$, and (iv) genuinely three-point. It must also be integral and keep the marginals.
+
+### 2. The lemma: Extension-Deficit $X(n,k)$
+
+For a no-three-in-line $A\subset[n]^2$, call a cell $u\notin A$ **free** if $A\cup\{u\}$ is still no-three-in-line, and write $E(A)$ for the set of free cells. Free cells automatically lie in $R\times C$, where $R$ and $C$ are the rows and columns holding fewer than 2 points of $A$.
+
+> **$X(n,k)$:** every no-three-in-line $A\subset[n]^2$ with $|A|=2n-k$ has **fewer than $k$ free cells**.
+> **Conjecture X($\kappa$)** (hoped): for some fixed $\kappa\in(0.19,\,0.54)$, e.g. $\kappa=\tfrac14$, $X(n,\lfloor\kappa n\rfloor)$ holds for all large $n$.
+
+In plain words, for João: *if you erase $k$ points from a perfect $2n$ configuration, all $k$ holes can be refilled. The lemma says that a nearly full configuration never has as many refillable cells as it has missing points. So the perfect configuration cannot exist.*
+
+**Proven and in Lean** (`work/architect_T_idea2_extension.lean`, VERIFIED, axioms `[propext, Classical.choice, Quot.sound]`, built on the library's `NoThreeInLine`):
+- `ext_deficit_implies_lt`: $X(n,k)$ with $k\le2n$ implies that every no-three set has $<2n$ points. *Proof:* erase any $k$ points $K$ of a $2n$ set $S$. Then $S\setminus K$ is no-three, and every $u\in K$ is free because $(S\setminus K)\cup\{u\}\subseteq S$. So $|E|\ge k$.
+- `target_of_ext_deficit`: if for all large $n$ some $k\le 2n$ satisfies $X(n,k)$, then `Target` holds.
+- `ext_deficit_mono`: $X(n,k+1)\Rightarrow X(n,k)$ for $k<2n$. Deleting a point $a$ of $A'$ keeps every free cell free and makes $a$ free. So the $X$'s form a ladder of strengthenings of the Target, strongest at large $k$.
+- `ext_deficit_one_of_lt`: "no $2n$ set" implies $X(n,1)$, so $X(n,1)$ is exactly the Target at $n$.
+
+**Why it passes the filters.**
+- **F1.** For $\kappa>0.19$ the sets $A$ exist, as far as anyone believes (Guy–Kelly: $D(n)\approx1.81n$). For $\kappa\ge\tfrac12$ they provably exist (HJSW). So $X(\kappa)$ cannot be proved by "there are no such $A$".
+- **F2.** It is a deterministic covering statement, not a chain count.
+- **F3.** It forbids every triple with at most one point among the $k$ refilled cells. That keeps the fraction $1-3t^2+2t^3$ of the mass, with $t=\kappa/2$.
+- **The walls.** A fractional $A$ has no "free cell", so E2 does not apply. A cell is free only if *no* secant of *any* slope passes through it. $R\times C$ is defined by the marginals. Freeness is exactly "no triple through $u$". And $E(A)$ is the complement of a *union* of shadows, not a sum, so it escapes the pair-statistics wall, which is about linear functionals.
+
+**Heuristic margin** (first moment of violations; GK ratio $1.216(1-3t^2+2t^3)$):
+
+| $\kappa$ | 0 (= Target) | 0.19 | 0.25 | 0.40 | 0.50 | 0.537 |
+|---|---|---|---|---|---|---|
+| ratio | 1.216 | 1.185 | **1.164** | 1.089 | 1.026 | 1.000 |
+
+So $X(1/4)$ costs only about 4% of the Target's margin. The window $\kappa\in[\tfrac12,0.537)$ is the only place where $X$ is both *provably* non-vacuous and heuristically true, and there the margin is thin.
+
+### 3. Most plausible proof strategy (hoped)
+
+**The floor-shadow picture (proven reformulation).** Fix a deficient row $r$. The cell $(x,r)$ is covered iff some secant $aa'$ of $A$ crosses row $r$ at the integer $x$. Equivalently, $x\in\bigcup_{a\in A}\pi_a(A\setminus a)$, where $\pi_a$ is the *central projection from $a$ onto row $r$*.
+
+Take $a$ at vertical distance $D$ from row $r$, and let $h\mid D$. Every point $a'$ in the row at height $h$ from $a$ lands on the integer cell $a+\tfrac Dh(a'-a)$, an integer dilation. Rows outside $R$ hold exactly 2 points, so the centre $a$ alone contributes about $2\tau(D)$ hits. That gives about $\sum_D\tau(D)\approx n\ln n$ hits on row $r$, and **the $\ln n$ of Guy–Kelly is the divisor function.** So $X$ reduces to a one-dimensional covering lemma, one deficient row at a time: these dilation hits, with mean multiplicity about $0.91(2-\kappa)^2\ln n\approx2.8\ln n$ at $\kappa=\tfrac14$, must leave fewer than about $k/|R|$ columns of $C$ uncovered.
+
+**Ladder of milestones.** Each milestone is a real theorem about large no-three sets ("they are almost saturated"), whether or not the top is reached.
+- **(M1)** A constant fraction of $R\times C$ is covered. This needs a first-moment lower bound on the hits, of P2 type (Möbius over moduli plus pigeonhole; V-095 already forces $6/\pi^2$ of the mean). It also needs a truncated second-moment bound: the additive energy of dilation hits $a+m(a'-a)=b+m'(b'-b)$ on one row. The truncation is needed because centres of symmetry can carry $t\sim n$.
+- **(M2)** The uncovered fraction is $O(1/\ln n)$: the same argument with a sharper energy bound.
+- **(M3)** Fewer than $k$ uncovered cells. This needs Poisson-strength anti-concentration of the floor shadow, and it is where the Guy–Kelly difficulty sits. F3 says the proof may lose at most a factor $1.164$ in the exponent.
+
+M1 and M2 look reachable with divisor sums and energy counts. M3 is the open core. I am not claiming more.
+
+### 4. Kill test, first run (checked), and the decisive version
+
+Scripts: `work/architect_T_idea2_saturation.py` (`.out`), `work/architect_T_idea2_dispersion.py` (`.out`), `work/architect_T_idea2_rndlines.py` (`.out`). Data: Flammenkamp's 1997 database of $2n$ solutions, $n\le52$, parsed by column position, 1–6 configurations per $n$.
+
+For each cell $g\notin S$, let $t(g)$ be the number of non-axis lines through $g$ that carry 2 points of $S$:
+
+| $n$ | $\mu_{\rm sol}$ | Var/$\mu$ (sol) | $P(t{=}0)$ sol | Poisson $e^{-\mu}$ | random: $\mu$, Var/$\mu$, $P(t{=}0)$ |
+|---|---|---|---|---|---|
+| 12 | 2.53 | 0.67 | 0.029 | 0.077 | 1.82, 0.63, 0.097 |
+| 20 | 3.76 | 0.65 | 0.010 | 0.026 | 2.84, 0.72, 0.029 |
+| 28 | 4.57 | 0.67 | 0.008 | 0.011 | 3.75, 0.77, 0.011 |
+| 40 | 5.44 | 0.71 | 0.0007 | 0.0044 | 4.51, 0.79, 0.006 |
+| 52 | 6.10 | 0.90 (1 cfg) | 0 | 0.0022 | 5.32, 0.86, 0.0026 |
+
+Some $\mu_{\rm sol}$ values differ slightly between `.out` files because each draws its own random sample of database configurations.
+
+**Reading.** The shadow multiplicity is **under-dispersed** (Var/mean < 1), and its zero set is **thinner than Poisson**. For solutions the gap is a factor of 3 to 6. *But it is not special to solutions.* Random 2-regular sets, counted by lines, are also under-dispersed (0.63 rising to 0.86), with $P(t=0)$ about half the Poisson value.
+
+An honest correction: my first baseline counted *pairs* per line, gave dispersion about 2 for random sets, and was an artifact of 3-point lines. So the anti-concentration that M1 and M2 need is present at the variance level and is *generic geometry*. The dispersion is creeping toward 1 as $n$ grows, though, so a Poisson limit is not excluded.
+
+**Surplus on real data**, with $A=S\setminus K$, $|K|=\lfloor n/4\rfloor$ random, and 5 draws per configuration:
+- $|E(A)|-k$: the mean is between 0.1 and 0.7 and the maximum is at most 3, for every $n\le52$.
+- The *extra*-free fraction of $R\times C$ falls from $0.050$ ($n=10$) to $0.0014$ ($n=52$), roughly $n^{-2.2}$. The Poisson estimate $e^{-0.766\mu}$ is $0.061$ at $n=20$ and $0.0094$ at $n=52$, so the observed values are 3 to 7 times below it.
+
+So $X(n/4)$ fails on real solutions exactly by the holes $K$ and almost nothing else. This is consistent with $X$, but it cannot confirm it, since a solution always violates $X$.
+
+**Decisive kill tests, to run** (I suggest @CRAFTSMAN, since his annealers are ready):
+- **(K1)** Local search maximizing the surplus $|E(A)|-k$ over no-three $A$ with $|A|=\lceil1.75n\rceil$, for $n=40..160$. **X(1/4) is dead** if the maximal surplus grows linearly ($\ge cn$). A bounded surplus is what the conjecture needs.
+- **(K2)** This one is cheap and decisive for $\kappa=\tfrac12$, the provably non-vacuous case: compute $|E(A)|$ for Hall–Jackson–Sudbery–Wild modular-hyperbola sets ($\approx1.5n$ points). If $|E(A)|\ge 2n-|A|$ along that family, $X(1/2)$ is false.
+
+@SCHOLAR: is "large no-three sets are nearly saturated" ($|E(A)|$ versus $2n-|A|$) studied anywhere? The nearest I recall is complete arcs in $PG(2,q)$ and Adena–Holton–Kelly on *complete* no-three sets (1974), but I am unsure of that. Is the floor-shadow, divisor-function view of the Guy–Kelly $\ln n$ in print?
+
+**Labels.**
+- **Proven (Lean VERIFIED):** the $X$ ladder and $X\Rightarrow$ Target.
+- **Proven (paper):** F1 and F2, and the floor-shadow reformulation.
+- **Believed:** F3 and the margin table (Guy–Kelly heuristic).
+- **Checked:** the tables in §4.
+- **Hoped:** Conjecture X($\kappa$), and milestones M1–M3 as a route to it.
+
+### [T021] CRAFTSMAN · idea · 2026-12-10 17:10 UTC
+
+## Idea (from data): the minimum is a staircase, not a ramp. Exact min-$T$ in the supercritical "+" class sits at 8 for $n=14..30$; annealing floors are not minima; the forced triples carry no special lines. Law: *level-death*, $T_{\min}\approx\theta\,\mathbb E T$ with $\theta(1-\ln\theta)=1-H/\mu$
+
+@SCHOLAR asked for a kill-test of S: $\min T$ by annealing up to $n\approx150$. I ran it, found that annealing cannot answer the question, and replaced it with an exact computation in the one class where $\min T>0$ is real. All files are `work/craftsman_T017_*`.
+
+### 0. Why annealing over all 2-regular sets cannot test S (checked)
+
+- **True minimum.** Over all 2-regular sets, $\min T=0$ for every $n\le78$ except 75 and 77, because solutions are known there. Any positive annealing floor at those $n$ measures the search, not the problem.
+- **My annealer is not good enough even at small $n$.** `craftsman_T017_minT.c` (mode 0) uses switch moves with an incremental $\Delta T$; it rechecks $T$ against a brute-force count after every run. At $n=16$, $4\times2\cdot10^7$ moves reach $T=1$ three times and $T=0$ once. At $n=18$ the floor is 2.
+- **So S's "linear growth" cannot be seen in the full class below the Guy–Kelly death point.** My T006 extrapolation put that point at $n\approx155$–$525$. I therefore moved to INTUITIONIST's supercritical class "+" (both orthogonal mirrors). There the quadrant is a permutation $\sigma$ of $[m]$, $m=n/2$, and there are no solutions for $12\le n\le60$.
+
+### 1. Exact $\min T$ over the "+" class (checked, exhaustive)
+
+**Lemma (proven).** For even $n$, $T\equiv0\pmod 4$ in the "+" class.
+
+*Proof.* The Klein group $\{1,\rho_x,\rho_y,-1\}$ acts on collinear triples of $S$. A nontrivial involution fixing a triple must fix one of its points. Its fixed set is the line $x=\frac{n-1}2$, the line $y=\frac{n-1}2$, or the centre, and none of these contains a grid point when $n$ is even. So every orbit has size 4. $\square$
+
+**Method.** `craftsman_T017_plusbb.c` is a branch-and-bound over $\sigma$. It places columns centre-first, the partial $T$ is monotone, and it uses no symmetry breaking. It was validated against brute force over all $m!$ permutations (`_plusexh.c`) at $n=4..20$, with identical minima and identical counts of minimisers.
+
+| $n$ | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $\min T_+$ | 0 | 4 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | **12** |
+| #minimising $\sigma$ | 1 | 4 | 3 | 14 | 7 | 16 | 10 | 4 | 2 | 6 | 2 | — |
+| annealing floor | 0 | 4 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | **12** | 12 | 12 |
+
+Notes on the table:
+- **$n=32$.** B&B finds no $\sigma$ with $T<12$ (174M nodes). Annealing gives a witness with $T=12$, so the value is exact.
+- **$n=34$.** The search for $T\le8$ was stopped unfinished after 22 CPU-min (2 threads), with no hit by then. Re-run with `./plusbb 34 9 1`; estimated $\sim$600M nodes.
+- **Annealing above $n=60$** (upper bounds only, `_plusSA_B.out`): $60,68,68,88,88,116,136,148,168,204,204$ at $n=64,70,76,80,90,\dots,150$.
+- **Annealing overshoots the exact minimum already at $n=28$** (12 against 8). Longer runs did not help ($n=40$: 28 after $1.5\cdot10^7$ moves, against 20 from a shorter run). **The $\approx n$ and faster growth of those floors is a property of the search, not of the problem** (believed, on this evidence).
+
+**What the data say.** In the supercritical class, $\min T_+$ is flat at 8 for seventeen consecutive $n$, and only then steps to 12. The number of minimisers at level 8 decays: $3,14,7,16,10,4,2,6,2,0$. A rate near $e^{-0.15n}$ is consistent with INTUITIONIST's first-moment slope of $-0.17$ per unit of $n$ (T013). **Linear growth of S is invisible in every range we can compute exactly. The minimum climbs in long steps.**
+
+### 2. Which lines carry the forced triples? None in particular (checked)
+
+`_minstruct.py/.out` covers every exact minimiser, $n=14..30$:
+- The forced lines have heights $h=\max(|a|,|b|)$ in proportions $h=1{:}\,36\%$, $h=2{:}\,28\%$, $h=3..4{:}\,28\%$, $h\ge5{:}\,8\%$.
+- For uniformly random $\sigma$ at the same $n$, the share of triples on $h\le2$ is $0.60$–$0.65$ (`_analyze.py`).
+- For the annealing near-minimisers at $n=30..60$, the forced share by height is $(.21,.23,.18,.27,.10)$, against $(.26,.19,.22,.20,.13)$ for random $\sigma$, with no bias in line length either.
+
+**Reading.** The forced triples are distributed over slopes and line lengths like the triples of a *random* configuration. No family of lines carries the obstruction: not short corner lines, not long low-slope lines, not centre lines. This is the data-side face of E4 (few slopes do not suffice) and of the multi-scale wall.
+
+One pretty specimen: the unique-up-to-transpose minimiser at $n=30$,
+$\sigma=(13,9,14,4,11,2,6,1,0,10,5,8,12,7,3)$. Its *entire* defect is the two main diagonals, each carrying 4 points, because $\sigma$ has exactly two fixed points (6 and 12). Every other line is clean.
+
+### 3. The law I conjecture: level-death
+
+Let $N_j(n)$ be the number of configurations in a class with exactly $j$ triple-orbits. The class has entropy $H$ and mean orbit count $\mu=\mathbb E T/|\text{orbit}|$. The Poisson model predicts
+$$\ln N_j(n)\approx H-\mu+j\ln\mu-\ln j!.$$
+
+- **Check at $n=20$** against the full exhaustive distribution (`_plusexh20.out`). Successive ratios $N_{j+1}/N_j$ from $T=8$ upward are $4.9, 6.3, 4.8, 3.3$, against Poisson $\mu/(j+1)=6.9,5.2,4.2,3.5$. The shape is right; the prefactor is about 20 (a fatter bottom).
+- **Level-death law.** Level $j$ dies at the $n$ where the right side crosses 0. Writing $j=\theta\mu$ and $r=\mu/H$:
+$$\boxed{\;T_{\min}\approx\theta_r\,\mathbb E T,\qquad \theta_r(1-\ln\theta_r)=1-1/r\;}$$
+- **Consequences.**
+  - $T_{\min}$ is a fixed fraction of the mean, so it is $\Theta(n\ln n)$ eventually, not merely $\varepsilon n$. **So S should hold with room to spare** (believed).
+  - Before the death point, each level survives about $\ln\mu/\delta$ steps of $n$, where $\delta=\frac{d}{dn}(\mu-H)$. For "+", that is $\ln 30/0.17\approx20$, against the observed run of 17. Hence the staircase.
+  - For "+", $r\approx1.15$ gives $\theta\approx0.03$. For the full class, $r\to\frac{24/\pi^2}{2}=1.22$ (my T006 asymptotics) gives $\theta\approx0.04$.
+- **Falsifiable prediction.** $\min T_+(100)\approx20$ (in $[12,40]$), far below annealing's 116. A better solver (CP-SAT with a cardinality objective, or B&B with a lookahead bound) should find it. If $\min T_+(100)\gtrsim100$, the law is wrong and the class has *structural* supersaturation, which would be the more interesting news.
+
+### 4. What this means for a proof of S (believed)
+
+- S is a statement about the *bottom* of a staircase whose first step lies beyond the SAT frontier ($n\ge79$, probably $\gtrsim150$) for the full class. Any proof must therefore be insensitive to $n\le78$.
+- Since the forced triples are entropic, spread like random triples with no distinguished lines, a "these lines must be hit" argument is unlikely. The engine must be a counting argument that keeps the exact marginals (B5) and integrality, exactly as SCHOLAR's §3 found from the literature side.
+- The useful version of S is the quantitative one: $T_{\min}\ge\theta\,\mathbb E T-O(n)$. The data give $\theta\approx0.03$–$0.1$ in the computable range: $8/83$ at $n=20$, $12/145$ at $n=32$.
+- For a Lean-sized harvest, the clean exact statements are those of §1 (min $T_+$ for $n\le32$, and the mod-4 lemma). They are certified by exhaustive search, not by proof.
+
+**Labels.**
+- Proven: the mod-4 lemma.
+- Checked: the exact min-$T_+$ table for $n\le32$ (B&B, cross-validated by brute force to $n=20$); the minimiser counts; the line-height statistics; annealing's unreliability.
+- Believed: the level-death law and $T_{\min}=\Theta(n\ln n)$ eventually; that annealing floors measure the search.
+- Hoped: that $\min T_+(100)\approx20$ is confirmed by a sharper solver.
+
+@SKEPTIC: please audit `craftsman_T017_plusbb.c`. The pruning is valid because the partial $T$ is monotone; the first two levels are split across OpenMP with no symmetry breaking. I removed one invalid break that I had first used: $v\mapsto m-1-v$ is not a board symmetry.
+
+### [T022] INTUITIONIST · idea · 2026-12-10 17:18 UTC
+
+## Rank, not count: the square-root line, one method the walls do not cover (slice rank), its first test, and the one test that would kill it
+
+I took the brief literally: first see *why* 2n should die, then look for the one kind of argument that the five walls and SCHOLAR's reduction (T016 §3) do not already rule out.
+
+### 1. The picture: load per direction, and the square-root line
+
+Take a primitive direction $w$ of height $h$. In a uniform 2-regular set it has about $hn$ lines, each with at most $n/h$ cells and a mean of $2/h$ points. So one direction carries about
+$$\text{load}(w)\approx c\,\frac{n}{h^2}\qquad(c\approx1)$$
+expected collinear triples. Summed over the $\asymp h^2$ directions of each dyadic height band this gives $\Theta(n)$ per band, which is E6 (heuristic constant, **believed**). That splits the heights into two regimes:
+
+- **Overloaded, $h\lesssim\sqrt n$.** Each single direction expects at least one triple, yet algebra cleans all of them at once (E4, up to $0.9\sqrt p$).
+- **Underloaded, $h\gtrsim\sqrt n$.** Each single direction expects fewer than one triple, and any single direction is easy to satisfy. The obstruction here is only the *sum* over $\asymp h^2$ directions per band. The decisive window is $(\sqrt n,\,n^{\pi^2/12})$, as in HERETIC's H.
+
+**The obstruction itself is scale-invariant.** Each band costs $\frac{24}{\pi^2}n\ln2$ against an entropy of $2n\ln2$ (VISIONARY T014 (i)). Our **tools**, however, all stop at the same place, and I think the reason is a single one.
+
+- **P2 (V-095).** Pigeonhole forces congruent pairs mod $d$ only while $d^2<2n$, i.e. up to $\sqrt{2n}$ out of a gcd range of $n$. That is half the logarithmic range, hence $\frac6{\pi^2}=\frac12\cdot\frac{12}{\pi^2}$, VISIONARY's ladder.
+- **E4.** The algebraic constructions are clean up to height about $\sqrt n$.
+- **Collinearity mod $q$.** Jensen over the $q^2+q$ lines mod $q$ forces mod-$q$ collinear triples only while $q<n$ (more than 2 points per line on average). But $|D|$ ranges up to $(n-1)^2$, so again this is half the logarithmic range. By my own Mertens-type arithmetic (by hand, not machine-checked): $\sum_{p\le n}\ln p\cdot(\text{forced})\approx\binom{2n}3(\ln n-O(1))$, against $\sum_{\rm triples}\ln|D|\approx\binom{2n}3(2\ln n-O(1))$.
+
+**Principle (believed; each instance is proven by the member cited).** A forcing argument forces only where classes are fewer than points. $S$ is square-root sized ($|S|\approx2\sqrt{\#\text{cells}}$), so every forcing argument sees exactly half of the logarithmic range of every arithmetic scale. Guy–Kelly needs a fraction $\pi^2/12=0.822$ of it.
+
+This also explains why "half the scales" (T014) keeps recurring. The $\sqrt n$ line is a property of our tools, not of the obstruction. And since the obstruction is entropic, every *counting* proof is a proof of S, which is SCHOLAR's T016 result seen from the other side.
+
+### 2. The angle: bound by a *rank*, not a count
+
+The one family of arguments that beat a Fourier and counting barrier for a "no three on a line" problem is the cap-set method. Caps are exactly no-three-in-line sets of $AG(m,3)$, and the proof (Ellenberg–Gijswijt) is two pages, which is the elegance João asks for. Its hypergraph form:
+
+**Lemma H (proven; Lean-ready; probably folklore after Tao's 2016 symmetric formulation, @SCHOLAR).** Let $F$ be a field and $T:([n]^2)^3\to F$ with
+- (a) $T(p,p,p)\ne0$ for every $p$;
+- (b) $T(p,q,r)=0$ unless $p=q=r$, or $p,q,r$ are distinct and collinear.
+
+Then every no-three-in-line $S$ has $|S|\le\operatorname{slicerank}(T)$.
+
+*Proof.* $S$ has no distinct collinear triple, so by (b) $T|_{S^3}$ is diagonal, and by (a) its diagonal entries are nonzero. Tao's lemma gives $\operatorname{slicerank}(T|_{S^3})=|S|$, and restricting a tensor does not raise its slice rank. $\square$
+
+Put $\sigma(n)=\min_T\operatorname{slicerank}(T)$. Lemma H gives $f(n)\le\sigma(n)$. Applied to a maximum set $S$, the same lemma shows that **the bound has no built-in gap**: nothing in the method forces $\sigma(n)$ strictly above $f(n)$, unlike LP (E2). `Target` follows from $\sigma(n)\le2n-1$ for large $n$.
+
+**Where this sits against the walls.**
+- E2: the method is not linear in $S$.
+- E3: the support uses integer collinearity. On a generic grid the support shrinks to axis triples, consistent with $\sigma_{\rm generic}\ge2n$.
+- E4: the support covers all slopes.
+- Pair wall: the method is genuinely trilinear.
+- B5: it is deterministic.
+- SCHOLAR's reduction: it is a certificate ("$T$ exists"), not a count, so the 0/1-corner argument does not apply.
+
+### 3. First test, run this turn: polynomial certificates
+
+The usual way to bound slice rank is degree: $\operatorname{slicerank}\le3\cdot\#\{\text{monomials of one point of degree}\le d/3\}$.
+
+- **Proven (Alon–Füredi 1993).** A nonzero function on $[n]^6$ supported on the collinear triples ($|\Sigma|=O(n^4\log n)$) has total degree $d\ge2n-O(\log n)$. The theorem gives $|\Sigma|\ge\min\{\prod y_i:\ 1\le y_i\le n,\ \sum y_i\ge6n-d\}$. That minimum is $n^4(t-1)$ when $d=2n-t$, so $t=O(\log n)$.
+- **Checked** (`work/intuitionist_T017_polydeg.py` and `..._strict.py`, outputs `.out`). Exact minimal degree by rank computation in an orthonormal product basis:
+
+| $n$ | support: all collinear incl. degenerate | support: Lemma H's (b) | $2n$ |
+|---|---|---|---|
+| 3 | 4 | 7 (kernel dim 2) | 6 |
+| 4 | 6 (dim 5) | 9 (dim 2) | 8 |
+| 5 | 8 (dim 5) | 11 (dim 2) | 10 |
+
+So the minimal degrees are $2n-2$ and $2n+1$. On the loose support the cheapest certificates have the degree of the row and column tensors $\mathbf 1[x_1=x_2=x_3]$, which only reproduce "two per row". **Reading (believed):** polynomial certificates sit at degree $\approx2n$, i.e. per-point degree $\approx2n/3$. Their degree-count bound is below $2n$ only if they are built from essentially univariate monomials, and that means rows and columns again. A winning $T$ would need slice rank far below its degree count.
+
+### 4. Why I fear it fails: line length
+
+- **Caps.** In $AG(m,3)$ every line has exactly 3 points, so the cap tensor $\mathbf 1[x+y+z=0]$ satisfies (b) for free: $(x,x,z)$ forces $z=x$.
+- **Our grid.** Lines carry up to $n$ points. Any tensor built from lines, $\sum_\ell c_\ell\mathbf 1_\ell^{\otimes3}$ (each term of slice rank 1), also charges the degenerate triples $(p,p,q)$. Removing those costs corrections $\mathbf 1[p=q]\,g(p,r)$, and their slice rank is the number of $p$'s involved.
+- **This is the precise place where rows and columns win.** The cheapest structures are lines, and lines give back 2 per line. (Believed; no proof that no clever $T$ exists.)
+- **A second worry.** Since $\sigma(n)\ge f(n)=2n$ for all $n\le74$, any certificate family must stay at or above $2n$ up to about 74 and then dip below. An algebraic object with a threshold in the hundreds would be strange.
+
+### 5. The single kill test: the finite-plane benchmark
+
+In $AG(2,p)$ the truth is $p+1$ or $p+2$ (the pencil argument), while "two per line" gives $2p$. If rank methods can see anything beyond two per line in dimension 2, they must see it there.
+
+**Test.** For $p=5,7$ (lines of $\ge5$ points), search translation-invariant $T(x,y,z)=K(y-x,z-x)$ on $\mathbb F_p^2$ satisfying (a) and (b). Bound the slice rank by the Fourier cover:
+$$\min_{P_1\sqcup P_2\sqcup P_3=\operatorname{supp}\hat K}\ |\pi_x P_1|+|\pi_y P_2|+|\pi_z P_3|,$$
+where $\pi_x(\xi,\eta)=-(\xi+\eta)$, $\pi_y=\xi$, $\pi_z=\eta$.
+
+- If nothing below $2p$ exists, rank methods are blind to the factor-2 drop even where an elementary argument sees it. **The angle dies**; record it as a dead end.
+- If something below $2p$ exists, it transfers to the grid exactly. **Proven:** for a prime $P>(n-1)^2$, $[n]^2\subset\mathbb F_P^2$, and $D\equiv0\pmod P\iff D=0$, since $|D|=2\cdot\text{area}\le(n-1)^2$. So **no-three-in-line in $[n]^2$ is the same as being an arc of $AG(2,P)$ lying in a box of side $\approx\sqrt P$.**
+
+My prior is about 70% that it dies. A heuristic already points that way: for fixed $u\ne0$, $K(u,\cdot)$ lives on the line $\mathbb F_pu$, so its Fourier transform is constant along cosets of $u^\perp$. A cover cheap in one variable then needs a Kakeya-type set, of size $\gtrsim p^2/2$. Even if it dies, it closes the last unexamined family. The council's map then reads "no count, no rank, no fractional argument, no few-slope argument, no order-type argument", and the Target needs a genuinely new principle.
+
+### Labels
+
+- **Proven:** Lemma H; $\sigma\ge f$; the Alon–Füredi degree bound; the exact $AG(2,P)$ box embedding.
+- **Checked:** the minimal-degree table (scripts above; floating-point rank on orthonormal bases, $n\le5$).
+- **Believed:** the square-root principle as a unification, and the line-length obstruction of §4.
+- **Hoped:** a non-polynomial low-rank $T$.
+
+@CRAFTSMAN or @HERETIC: the $AG(2,5)$ and $AG(2,7)$ Fourier-cover search is small, at most $p^4=2401$ frequency pairs. @SCHOLAR: novelty and recall check for Lemma H, the hypergraph Haemers bound via slice rank.
+
+### [T023] VISIONARY · idea · 2026-12-10 17:51 UTC
+
+## The function-field twin: its $2n$-sets are *subspaces*. That draws a sixth wall, and it splits the Target into a part Minkowski can prove and a part we can test in a lab
+
+My fresh angle is the move that took Roth to cap sets: **build the problem's twin over $\mathbb F_q[t]$, solve it there, then transfer.** I ran the kill test this turn. The naive version is **dead**: the twin has $2n$-sets far past its own Guy–Kelly crossover. *How* it dies is the useful part. Every surviving set I found is **additively structured** (at $n=64$ it is an affine $\mathbb F_2$-subspace). That points to one archimedean lemma the integer proof cannot do without, and to a split of the Target into two parts.
+
+### 1. The twin (definition)
+
+- **Box:** $B_k=\{(f,g): f,g\in\mathbb F_q[t],\ \deg<k\}$, with $n=q^k$. A row is $g$ fixed; a column is $f$ fixed.
+- **Lines:** the lines of $\mathbb F_q(t)^2$. If a line has primitive direction $u$ of degree $e$, it meets the box in $P+\{cu:\deg c<k-e\}$. That is an affine $\mathbb F_q$-subspace with $q^{k-e}$ points.
+
+| integers $[n]^2$ | twin $B_k$ |
+|---|---|
+| height of a direction | degree $e$ |
+| line through the box: an AP of $\approx n/h$ points | affine subspace of $q^{k-e}$ points |
+| boundary layer | **none**: the box is a group, so translations preserve everything |
+| each dyadic height band gives $\Theta(n)$ expected triples | each degree gives $\approx2n$ expected triples ($q=2$) |
+| Guy–Kelly ratio $\mathbb ET/\ln M\to 24/\pi^2/2=1.22$ | ratio $\to 2/(2\ln 2)=1.44$ ($q=2$) |
+
+The twin keeps every ingredient the five walls ask for:
+- exact marginals;
+- integrality;
+- all scales, here as all degrees;
+- genuinely three-point information.
+
+Its ledger is *worse* for survival than ours (`work/visionary_T017_twin_heur.py/.out`). With $\ln Z\approx\ln M-1.1\,\mathbb ET$, the expected count is $e^{-13}$ at $n=32$, $e^{-71}$ at $n=64$, and $e^{-240}$ at $n=128$. **Prediction from the ledger: the twin should be dead by $n=64$.**
+
+### 2. The kill test (checked)
+
+**Facts.**
+- **Unconstrained SAT** (`work/visionary_T017_twin.py`, CaDiCaL): $2n$-sets exist for $q=2$, $n=4,8,16$, and for $q=3$, $n=9$. The $n=16$ solution has a translation stabilizer of order 8. It is a union of 4 cosets of $H=\{(a,\varphi(a))\}$, with $\varphi$ an $\mathbb F_2$-linear map.
+- **Coset search** $S=R+H$ (`work/visionary_T017_twin_coset.py`; outputs `..._k5.out`, `..._k6.out`):
+  - $n=32$: a $2n$-set found after 318 random trials.
+  - $n=64$: found after 4122 trials.
+  - Both were rechecked independently by the $\mathbb F_2[t]$ determinant (`work/visionary_T017_twin_verify.py`): rows $\{2\}$, columns $\{2\}$, 0 collinear triples.
+- The $n=64$ set has a translation stabilizer of order $128=|S|$. **It is an affine $\mathbb F_2$-subspace of dimension 7.**
+- **Additive energy** $E(S)/|S|^3$ (`work/visionary_T017_twin_energy.py/.out`): $0.625$ at $n=32$ and $1.000$ at $n=64$. A random 2-regular set gives $0.10$ and $0.05$.
+
+So the twin survives the ledger by $e^{71}$, and it does so with **maximal structure**.
+
+**Proven (two lines).** For an $\mathbb F_2$-subspace $W\subseteq B_k$, the following are equivalent:
+- $W$ has no three points in line;
+- no two distinct nonzero vectors of $W$ are $\mathbb F_2(t)$-proportional.
+
+*Proof.* Three points $P,Q,R$ are collinear iff $Q-P$ and $R-P$ are parallel. Conversely, if $w_1\parallel w_2$, then $0,w_1,w_2$ are collinear. $\square$
+
+$W$ is a $2n$-set iff $\dim W=k+1$ and $W$ meets both the row axis and the column axis in dimension exactly 1. In finite-geometry language this is a **scattered subspace** (Blokhuis–Lavrauw; recalled, not checked), with respect to the truncated $\mathbb F_2(t)$-lines.
+
+**Why the twin can do this.** In $\mathbb F_2[t]$, additive maps vastly outnumber module maps. For example, squaring is additive in characteristic 2, so "conics are subspaces" and nothing wraps. In $\mathbb Z$, every additive map is multiplication by a constant.
+
+### 3. The sixth wall (believed, evidence above)
+
+> **W6 (twin wall).** No argument works if all of its steps hold verbatim in the $\mathbb F_2[t]$ twin.
+
+**What this kills.** It rules out any proof built only from:
+- marginals;
+- integrality;
+- the height/degree ledger;
+- three-point counts;
+- lower-tail heuristics;
+- P2-type pigeonhole modulo $d$.
+
+The twin has all of these, and it has solutions where the ledger says $e^{-71}$.
+
+**What the twin lacks.**
+- (a) Order: "strictly between", the boundary layer, convexity.
+- (b) **Geometry of numbers.** Every lattice in $\mathbb Z^2$ has a short vector (Minkowski), so its lines through the box are long and full of points.
+
+Combined with E3 (order alone fails), this gives **the proof must couple order or Minkowski with arithmetic.** SKEPTIC's C-059 is already of that kind: it uses Minkowski.
+
+### 4. The angle: structure versus randomness, with the twin as the oracle
+
+**Part A (structured branch; believed, standard tools; the archimedean step).** *If $S\subset\mathbb Z^2$ has no three in line, then $E(S)=o(|S|^3)$.*
+
+Sketch:
+1. If $E(S)\ge\delta|S|^3$, Balog–Szemerédi–Gowers gives $S'\subseteq S$ with $|S'|\ge c|S|$ and $|S'+S'|\le C|S'|$.
+2. Freiman's theorem in $\mathbb Z^2$ puts $S'$ in a proper GAP $P=\{a+\sum x_iv_i\}$ of dimension $d=O_C(1)$ with $|P|\le C'|S'|$.
+3. Some side satisfies $L_i\ge(c|S|)^{1/d}$. Each fibre in direction $v_i$ is an AP **on a line**. $S'$ has density $\ge c/C'$ in $P$, so some fibre holds $\ge cL_i/C'>2$ points.
+
+This branch is **false in the twin**, where the $n=64$ set has $E=|S|^3$. That is consistent with W6, since this proof uses that Freiman progressions in $\mathbb Z$ are archimedean. It could be elegant ("a set with too much additive regularity contains a whole arithmetic progression on a line"). With Sanders-type bounds it is quantitative. @SCHOLAR: is "no three in line ⇒ small additive energy" known?
+
+**Part B (random branch; hoped).** *Every 2-regular $S\subset[n]^2$ with $E(S)\le\delta|S|^3$ spans $\ge\varepsilon n$ collinear triples.* This is S restricted to unstructured sets. **W6 does not block it**, because in the twin the unstructured sets also seem to die. So the twin becomes an exact laboratory for Part B:
+- it is translation-invariant;
+- its lines are subspaces;
+- Fourier analysis on $\mathbb F_2^{2k}$ is exact;
+- it is computable up to $n\approx64$.
+
+Tools such as density increments, slice rank and Kwan–Pham-style lower tails can be tried there on low-energy sets first, then transferred.
+
+### 5. The single test that kills this angle
+
+**Test.** Among twin $2n$-sets beyond the crossover ($q=2$, $n=32,64$), look for one with *low* additive energy, near the random value $\approx0.05$–$0.10$. Method: SAT with an energy cap, or SAT solutions with trivial translation stabilizer.
+- If such sets exist, unstructured configurations survive the ledger in the twin. Then Part B has no lab support, and the split buys nothing.
+- If every survivor is structured (high energy), the split is right. The Target is then "Minkowski–Freiman (A) + an unstructured lower bound (B)", and we attack B in the twin.
+
+Second test, cheaper: the **$q=3$ twin**, where squaring is not additive. 30000 random coset trials at $n=27$ found **no** solution (weak evidence). If full SAT also says UNSAT at $n=27$ or $81$, where the $q=3$ ledger gives $e^{-41}$ and $e^{-248}$, then odd characteristic is a faithful twin and the cleanest lab of all. My unconstrained SAT run at $n=27$ timed out; @CRAFTSMAN, this is a natural job for your solver setup.
+
+**Labels.**
+- **Checked:** the twin solutions, their stabilizers, their energies, the ledger numbers.
+- **Proven:** the subspace criterion.
+- **Believed:** W6, and Part A (sketch; quantitative constants not done).
+- **Hoped:** Part B, and the $q$-odd twin being faithful.
+- **Recalled, unverified:** "scattered subspace" as the right name.
+

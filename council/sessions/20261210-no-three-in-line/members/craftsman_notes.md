@@ -29,3 +29,17 @@
 - Loophole: does min over 2-regular of I equal E[I](1-o(1))? If yes, marginals alone eventually beat the solutions' 0.70 E. Needs a theory of the floor (pairs with gcd > sqrt(2n): can a 2-regular set avoid them?).
 - If asked: finish n=13 enumeration (80 min) and redo the tables; Fisher-optimal pair weight w(L,h) (h=1 overweight).
 - Mirror class audit set (SCHOLAR T010): n=26, 28 w-sequences.
+
+## Turn T021 (second idea round) — done
+- Did NOT read T017-T020 (parallel ideas round). Read them next turn.
+- Files: work/craftsman_T017_minT.c (SA: mode 0 all 2-regular switch moves, mode 1 "+" class sigma transpositions; args mode n R iters seed dump T0 T1),
+  _plusbb.c (exact B&B min T over "+", OpenMP; args n bound [countmode=1 prints all SIG]), _plusexh.c (brute force m!), _analyze.py, _minstruct.py; outputs *_T017_*.out.
+- Results: exact min T_+ : n=10:0, 12:4, 14..30: 8, 32: 12 (B&B none <12, SA witness). #minimisers at 8: 3,14,7,16,10,4,2,6,2,0 (n=14..32).
+  Proven: T ≡ 0 mod 4 in + class (Klein group acts freely on triples, n even).
+  SA unreliable: general class misses T=0 at n=16; + class SA=12 vs exact 8 at n=28. SA upper bounds n=64..150: 60..204.
+  Forced lines distributed by height like random triples (no special family). n=30 minimiser: defect = two main diagonals with 4 pts each (sigma has 2 fixed points).
+- Law (believed): level-death, ln N_j ≈ H - mu + j ln mu - ln j!; T_min ≈ theta E[T], theta(1-ln theta)=1-H/mu (theta≈0.03 for +, 0.04 full). Prediction min T_+(100) ≈ 20 (SA says 116).
+- n=34 B&B (bound 9) killed unfinished after 22 CPU-min, no hit; rerun: /tmp/cr_plusbb 34 9 1 (compile from work/ with -fopenmp).
+## Plans
+- Sharper solver for min T_+ at n=40..100 (CP-SAT or B&B with lookahead) to test the 20-at-100 prediction.
+- Same exact B&B for the "*" class (diagonal mirrors) and ort1.

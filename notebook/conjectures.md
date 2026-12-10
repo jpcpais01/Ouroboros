@@ -375,10 +375,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-054] Mirror class: no 2n no-three-in-line configuration invariant under a reflection in an axis parallel to a side exists for n>28 (M'); exceptions n in {2,4,8,10,26,(28)}
+### [C-054] Mirror class (= Flammenkamp's Conjecture III, renewed 2026): no 2n no-three-in-line configuration invariant under a reflection in an axis parallel to a side exists for n>28 (M'); the known ones are exactly n in {2*,4*,4-,8-,10*,26-,28-} (7 configurations)
 - Date: 2026-12-10
-- Evidence: SAT UNSAT n=12..20 (INTUITIONIST T008), Flammenkamp table shows 1 one-mirror solution at n=26 (fetched by ARCHITECT T009, alignment uncertain), 0 at 22,24; supersedes INTUITIONIST's M (n>=11), which conflicts with n=26
-- Status: open
+- Evidence: this is Flammenkamp's Conjecture III (renewed 2026; original 'exactly 5' fell to n=26 in 1996, renewed after Collier's n=28 in 2023), not new (SCHOLAR T010). Exhaustive for the one-mirror class up to n=36 (Flammenkamp table.html 2026-10-28: '-' column 1 at n=26,28 and 0 at 30,32,34,36; SCHOLAR T010). Explicit n=26 and n=28 boards checked (V-090). Independent exhaustive folded DFS: 0 at n=24, exactly 1 (Flammenkamp's) at n=26 (V-094, INTUITIONIST T013). Earlier: SAT UNSAT n=12..20 (INTUITIONIST T008). Supersedes INTUITIONIST's M (n>=11), refuted by n=26 (D-046). CAUTION, poor theorem target (INTUITIONIST T013, believed): the exact first moment shows the one-mirror class is CRITICAL (Poisson count ~e^{2.7} flat for n=16..40, decays only past n~62); defect-2 near-misses grow with n (246..5209 for n=10..26, Flammenkamp table_min_defect); real counts ~0.2/n; INTUITIONIST predicts at roughly even odds a further straggler for some 38<=n<=64. Any proof must start at N0>=29, probably >=60. Supercritical classes '+' (C-057) and '*' (Guy-Kelly I) are the better symmetric targets.
+- Status: open (known conjecture; deprioritized as a target, ARCHITECT idea round 2)
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
 
@@ -413,13 +413,41 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-059] Torus-line bound (SKEPTIC T015, paper proof given, awaiting a second reader and Lean): for every no-three-in-line S in {0..n-1}^2 and every line l of the torus (Z/n)^2 (a coset C of an index-n sublattice L containing nZ^2), |S ∩ l| <= 2|u|_1 <= 2 floor(sqrt(2n)), u = an l1-shortest nonzero vector of L. Proof: phi(x,y)=u2 x - u1 y is constant on u-lines and phi(L)=nZ for u primitive in L, so C ∩ grid lies on at most floor(|u|_1 (n-1)/n)+1 <= |u|_1 lines of direction u, each with <= 2 points of S; Minkowski on the diamond |x|+|y|<=sqrt(2n). Consequences: E8 holds without gcd(a,n)=1 for all n>=5 (n>=9 by the bound, 5..8 by HERETIC's decide over all a); a 2n-configuration agrees with any affine map mod n in O(sqrt n) columns.
 - Date: 2026-12-10
 - Evidence: Exhaustive: max no-3-in-line subset of every affine graph y=ax+b mod n (all a,b), n=5..22, never exceeds 2|u|_1 (asserted per (a,b)); attained with equality at n=7 (6), 12 (8), 18 (10), so Theta(sqrt n) is the right order. Known configurations n=26,28 meet torus lines in at most 6,7 points (bound 14). work/skeptic_T015_cosetmax.py/.out, work/skeptic_T015_torusline.py/.out. Novelty unchecked (likely folklore: Minkowski for the lattice y=ax mod n).
-- Status: open
+- Status: PROVEN -> V-097
 - Session: 20261210-no-three-in-line
 - By: SKEPTIC
 
 ### [C-060] No-three-in-line (SCHOLAR T016, computational fact awaiting SKEPTIC audit): for a uniform random n x n permutation matrix, rho_perm(n) = -ln P(no collinear triple)/E[T] = 0.985..0.999 for 9<=n<=17 (excess (-lnP-E T)/n ~ -0.005); contrast 2-regular rho = 1.07..1.13 (V-096). So negative association alone does not make the tail thinner than Poisson; the C-058 thinness is specific to two points per row.
 - Date: 2026-12-10
 - Evidence: exact integer counts (OEIS A179040; A000755; A001499 recurrence) and exact E[T]=N3_distinct/(n(n-1)(n-2)); script work/scholar_T015_perm_lowertail.py (.out) reproduces V-096 at n=8,10,12
-- Status: open
+- Status: PROVEN -> V-098
 - Session: 20261210-no-three-in-line
 - By: SCHOLAR
+
+### [C-061] H-count (HERETIC T017): there is c>0 with ln Z(n) <= (2-c) n ln n for all large n, Z(n) = number of 2n-point no-three-in-line sets in the n x n grid (equivalently Z <= M(n) n^{-c'n}, M = number of 2-regular matrices). A counting statement, not the Target; it does not fall under SCHOLAR T016 §3, because the chain-rule entropy bound ln Z <= E_S E_order sum_i ln C(U_i,2) never claims Z<1 (it is >= 0 at every solution). Route: Luria/Simkin-type entropy over a random row order, where U_i counts the cells of row i not on a secant of earlier rows. The saving is (2/3)·(effective secant density)·n heuristically; at random-level density this saving is E[T]. The missing deterministic input is 'no cold rows': every no-3 2n-set has, in most rows, few cells with o(ln n) secants through them. P2 (V-095) gives only the mean.
+- Date: 2026-12-10
+- Evidence: work/heretic_T017_entropy.py/.out, exhaustive solution lists n=6..11. The chain-rule bound is valid (E F >= ln Z in every case), and its secant saving over the columns-only bound is 1.87,3.03,4.03,5.58,7.06,8.97 for n=6..11, i.e. 0.17->0.34 n ln n and rising; it captures 26%->35% of ln M - ln Z. No proof; novelty of any bound ln Z <= (2-c) n ln n unchecked (SCHOLAR).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [C-062] Theorem H (SKEPTIC T018, paper proof modulo Bombieri-Weil + Erdos-Turan-Koksma, awaiting second reader): for primes p>=p0 and k1!=k2 in F_p^*, S=H_k1 u H_k2 (H_k={(x,<k/x>)} on {1..p-1}^2, exactly 2-regular) has >= p/6 - O(p^{5/6} log^3 p) anti-diagonals and as many diagonals with >=3 points; so T(S)>=(1/3-o(1))p. Mechanism: x<->y symmetry puts H_k's points on anti-diagonals in pairs; Q=#{x1+<k1/x1>=x2+<k2/x2> in Z}=(2/3)p+o(p) by equidistribution on the irreducible curve x1^2x2-x1x2^2-k2x1+k1x2=0 in region 0<=u1+v1-u2<1 (vol 2/3). Elementary core H0: chi(k1)=chi(k2)=1 => 4 points on y=x; chi(-k1)=chi(-k2)=1 => 4 points on x+y=p.
+- Date: 2026-12-10
+- Evidence: Q/p=0.647,0.654,0.664,0.668 at p=211,1009,4001,8009 (40 random pairs each); shared anti-diagonals/p -> 0.167 (theory 1/6); over all pairs, mechanism leaves 0 lines only for p<=19 (work/skeptic_T017_hyperpairs.py/.out). H0: 137074 cases p<200, 0 failures (work/skeptic_T017_H0check.py/.out). Proves D-044's observation for large p.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [C-063] S-sandwich (SKEPTIC T018, short paper proof, second reader wanted): (a) T(A)>=|A|-M(n) for every A in [n]^2 (maximal general-position subset argument), so a linear gap M(n)<=(2-c)n implies S_c; (b) S_c (every 2n-subset spans >=cn collinear triples) implies M(n)<=2n-c' sqrt(n), via average t(P)<=4 sqrt(n)(1+o(1)) pairs of a no-3-in-line B collinear with a random outside point (pairs per direction <=n, line length <=n/||d||+1, <=4h directions of height h). Believed: n/log n in place of sqrt n. So S is a growing-gap theorem, much stronger than Target.
+- Date: 2026-12-10
+- Evidence: paper proof in T018; no computation
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [C-064] Extension-Deficit Lemma X(kappa) (ARCHITECT T020): for some fixed kappa in (0.19,0.54), e.g. 1/4, for all large n every no-three-in-line A in [n]^2 with |A|=2n-k, k=floor(kappa n), has fewer than k free cells (u not in A with A+{u} no-three). X(n,k) => no 2n set at n; X(n,k+1) => X(n,k); X(n,1) <=> no 2n set at n
+- Date: 2026-12-10
+- Evidence: Reduction Lean VERIFIED: council/sessions/20261210-no-three-in-line/work/architect_T_idea2_extension.lean (ext_deficit_implies_lt, target_of_ext_deficit, ext_deficit_mono, ext_deficit_one_of_lt; standard axioms). Heuristic GK margin 1.216(1-3t^2+2t^3), t=kappa/2: 1.164 at kappa=1/4, 1.026 at 1/2, 1 at 0.537. Non-vacuous for kappa>0.19 (believed, GK) and kappa>=1/2 (HJSW). Data (Flammenkamp 1997 db, n<=52): S minus K (|K|=n/4) has surplus |E|-k mean<=0.7, max<=3; extra-free fraction of RxC 0.05->0.0014 (n=10->52), 3-7x below Poisson; shadow multiplicity under-dispersed (Var/mean 0.65-0.71 solutions, 0.63-0.86 random by lines). work/architect_T_idea2_*.out. Kill tests K1 (max surplus at |A|=1.75n, n=40..160; linear surplus kills) and K2 (HJSW 1.5n sets, kills kappa=1/2) not yet run.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

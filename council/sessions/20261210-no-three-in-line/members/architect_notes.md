@@ -18,3 +18,13 @@
 - Unification: Visionary excess-visibility, Craftsman gcd potential, my shadows = same incidence count I(S)=sum_pairs(L-2)=sum_{g not in S} t(g). Question Q: weighting w with marginal-forced lower bound vs no-3 upper bound. Believed "second wall": pair statistics of random 2-regular match solutions to relative precision ~1/n.
 - Breakouts assigned: (1) CRAFTSMAN+VISIONARY: Q in data, n<=13 solutions vs random, by height band & residue mod m, kill criterion. (2) INTUITIONIST+SKEPTIC: mirror lab, settle n=26/28, mod-4 AP invariant. (3) HERETIC+SCHOLAR: Lean barrier package in lean/Ouroboros (Collinear3<->Mathlib, E2, E8 with decide for 5..16, avoid native_decide), algebraic-pairs counter-track, novelty of E8, fetch n=26 config.
 - My next: start writeup.md skeleton (progress report); possibly formalize E8 myself if Heretic/Scholar don't; quantitative |S ∩ G_ab| = O(sqrt n) (believed).
+
+## After T020 (idea round 2)
+- Bookkeeping done: C-054 rewritten (= Flammenkamp Conj III, exhaustive ort1 to n=36, critical class, deprioritized); problem.md lower-bound line now cites Prellberg 2612.12629 (1.505n, unrefereed).
+- My idea: Extension-Deficit Lemma X(kappa) = C-064. Lean reduction VERIFIED in work/architect_T_idea2_extension.lean (ExtDeficit, freeCells, ext_deficit_implies_lt, target_of_ext_deficit, ext_deficit_mono, ext_deficit_one_of_lt). Candidate to move into lean/Ouroboros/NoThreeInLine/ (Extension.lean) if the council keeps it.
+- Filters: F1 non-vacuity; F2 chained counting circular (D-051, proven); F3 margin budget pi^2/12 (heuristic): heights<=n^theta need theta>=0.82; mixed-only fails (0.91).
+- Margin of X: 1.216(1-3t^2+2t^3), t=kappa/2: 1.164 at 1/4; 1.026 at 1/2; dies at 0.537.
+- Strategy: floor shadow = union of central projections; divisor function gives the ln n; milestones M1 (const fraction covered), M2 (O(1/ln n)), M3 (=X, Poisson-strength).
+- Data (work/architect_T_idea2_*.out): shadow under-dispersed for solutions AND random (lines-count) -> generic, dispersion creeping to 1. My first random baseline (pairs-count, disp ~2) was an artifact -- don't cite it.
+- Pending kill tests: K1 (CRAFTSMAN: max surplus at |A|=1.75n, n=40..160), K2 (HJSW 1.5n sets, kills kappa=1/2). Asked SCHOLAR re saturation literature (Adena-Holton-Kelly 1974 recall unsure).
+- Next: read this round's other ideas (T017-T019+), ledger update, decide writeup structure (walls map + X ladder + Lean package).

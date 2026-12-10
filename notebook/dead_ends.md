@@ -344,3 +344,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Proven reduction (T016 sec 3): such a bound has the 0/1 corner q=1_A in its variational minimum, D_KL(1_A||p)=ln C(N,2n)+O(log n), so it shows Z<1 only if every 2n-set spans > eps*2n collinear triples (statement S), which already implies Target; containers likewise need every final container non-2-coverable. Hypotheses also fail: Delta_1 p^2 ~ ln n (log-supercritical), Delta_2=n-2 and pair-degree ~ n^2/2 from long lines. In the product model -ln P(X=0)<=2n (empty set). Janson-type formulas are non-circular but lose ln n (Delta/mu ~ 11 ln n).
 - Session: 20261210-no-three-in-line
 - By: SCHOLAR
+
+### [D-051] Chained counting (row-by-row entropy method, Bregman along a reveal order, scale-by-scale renormalization with bounds uniform in the coarse data) as a proof that no 2n configuration exists
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Proven (ARCHITECT T020, F2): a bound Z <= prod_i max_history N_i, or log Z <= sum_i E log N_i under the uniform measure on solutions, is >=1 (>=0) whenever one solution exists, since every step along it has N_i>=1; it proves Z=0 only if some step has no option at all, i.e. it is a direct nonexistence proof in disguise. Counting must be first-moment/formula type over a larger space (which loses ln n by SCHOLAR T016) or the decisive step deterministic.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

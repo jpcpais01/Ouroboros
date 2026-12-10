@@ -1,0 +1,4 @@
+   (d, #monomials, kernel dim) last rows: [(5, 420, np.int64(0)), (6, 756, np.int64(5))]
+n=4: |Sigma|=1000 of 4096; minimal degree of a nonzero Sigma-supported function = 6; Alon-Furedi lower bound = 4; 2n = 8
+   (d, #monomials, kernel dim) last rows: [(7, 1548, np.int64(0)), (8, 2499, np.int64(5))]
+n=5: |Sigma|=2737 of 15625; minimal degree of a nonzero Sigma-supported function = 8; Alon-Furedi lower bound = 5; 2n = 10

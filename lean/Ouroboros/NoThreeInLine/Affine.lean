@@ -206,23 +206,24 @@ theorem affine_graph_has_ap {n a : ℕ} (b : ℕ) (hn : 5 ≤ n) (ha : Nat.Copri
   obtain ⟨x, hx, heq⟩ := window_step (b := b) ha ht0 hd hsmall'
   exact ⟨x, t, ht0, hx, heq⟩
 
-/-- **E8.** For `n ≥ 5` and `gcd(a, n) = 1`, three distinct points of the graph
-`{(x, (a x + b) mod n)}` are collinear. -/
-theorem affine_graph_has_collinear_triple {n a : ℕ} (b : ℕ) (hn : 5 ≤ n) (ha : Nat.Coprime a n) :
+/-- **E8 (coprime case).** For `n ≥ 5` and `gcd(a, n) = 1`, three distinct points of the graph
+`{(x, (a x + b) mod n)}` are collinear. The hypothesis `gcd(a, n) = 1` is removed in
+`Ouroboros.NoThreeInLine.TorusLine` (`affine_graph_has_collinear_triple`). -/
+theorem affine_graph_has_collinear_triple_of_coprime {n a : ℕ} (b : ℕ) (hn : 5 ≤ n)
+    (ha : Nat.Coprime a n) :
     ∃ x₁ x₂ x₃ : ℕ, x₁ < x₂ ∧ x₂ < x₃ ∧ x₃ < n ∧
       Collinear3 ((x₁ : ℤ), (aff n a b x₁ : ℤ)) ((x₂ : ℤ), (aff n a b x₂ : ℤ))
         ((x₃ : ℤ), (aff n a b x₃ : ℤ)) := by
   obtain ⟨x, t, ht, hx, heq⟩ := affine_graph_has_ap b hn ha
   exact ⟨x, x + t, x + 2 * t, by omega, by omega, hx, collinear3_of_ap x t _ _ _ heq⟩
 
-/-- **E8, consequence.** For `n ≥ 5`, a no-three-in-line set never contains a whole affine permutation
-graph: some column `x` misses the point `(x, (a x + b) mod n)`. -/
-theorem not_contains_affine_graph {n a : ℕ} (b : ℕ) (hn : 5 ≤ n) (ha : Nat.Coprime a n)
+/-- A progression in the graph keeps the graph out of every no-three-in-line set. -/
+lemma not_contains_of_ap {n a b x t : ℕ} (ht : 0 < t) (hx : x + 2 * t < n)
+    (heq : aff n a b x + aff n a b (x + 2 * t) = 2 * aff n a b (x + t))
     (S : Finset (Fin n × Fin n)) (hS : NoThreeInLine S) :
     ∃ x : Fin n, ∀ p ∈ S, ¬ ((p.1 : ℕ) = x ∧ (p.2 : ℕ) = aff n a b x) := by
   by_contra hcon
   push Not at hcon
-  obtain ⟨x, t, ht, hx, heq⟩ := affine_graph_has_ap b hn ha
   have hpos : 0 < n := by omega
   have mem : ∀ (z : ℕ) (hz : z < n),
       ((⟨z, hz⟩ : Fin n), (⟨aff n a b z, Nat.mod_lt _ hpos⟩ : Fin n)) ∈ S := by
@@ -236,5 +237,14 @@ theorem not_contains_affine_graph {n a : ℕ} (b : ℕ) (hn : 5 ≤ n) (ha : Nat
   · intro h; have := congrArg (fun p : Fin n × Fin n => (p.1 : ℕ)) h; simp at this; omega
   · intro h; have := congrArg (fun p : Fin n × Fin n => (p.1 : ℕ)) h; simp at this; omega
   · exact collinear3_of_ap x t _ _ _ heq
+
+/-- **E8, consequence (coprime case).** For `n ≥ 5`, a no-three-in-line set never contains a whole affine
+permutation graph. The hypothesis `gcd(a, n) = 1` is removed in `Ouroboros.NoThreeInLine.TorusLine`
+(`not_contains_affine_graph`). -/
+theorem not_contains_affine_graph_of_coprime {n a : ℕ} (b : ℕ) (hn : 5 ≤ n) (ha : Nat.Coprime a n)
+    (S : Finset (Fin n × Fin n)) (hS : NoThreeInLine S) :
+    ∃ x : Fin n, ∀ p ∈ S, ¬ ((p.1 : ℕ) = x ∧ (p.2 : ℕ) = aff n a b x) := by
+  obtain ⟨x, t, ht, hx, heq⟩ := affine_graph_has_ap b hn ha
+  exact not_contains_of_ap ht hx heq S hS
 
 end Ouroboros.NoThree

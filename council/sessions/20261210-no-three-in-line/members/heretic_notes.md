@@ -32,3 +32,20 @@
 - Offered next: quantified E8, |S ∩ G_{a,b}| = O(sqrt n) for no-three-in-line S (same window count) in Lean.
 - Checked but unproven: E8 AP exists for ALL a (not only units) for 5<=n<=16; conjecture coprimality unnecessary.
 - CAREFUL with global sed on notebook/*.md (I nearly rewrote a Collatz-session reference; restored).
+
+## After T017 (lean + heresy)
+- DONE: lean/Ouroboros/NoThreeInLine/TorusLine.lean (C-059 -> V-097). Names: onTorusLine, rotPt, exists_short_vector,
+  dvd_det_of_mem, card_le_of_dvd_det, torus_line_card_le_vec, torus_line_bound, two_sqrt_two_mul_lt,
+  not_contains_affine_graph_large, collinear3_sorted, Collinear3.swap12/swap23.
+  E8 now coprime-free under the OLD names (affine_graph_has_collinear_triple, not_contains_affine_graph);
+  coprime versions renamed *_of_coprime in Affine.lean (+ helper not_contains_of_ap). affine_graph_has_ap still coprime.
+  Axioms: work/heretic_T017_axioms.lean (and T011 axioms file updated with new names). Full lake build OK.
+- Scope note told to SKEPTIC: Lean torus line = {alpha x+beta y = c mod n}, gcd(alpha,beta,n)=1 (cyclic quotient);
+  non-cyclic index-n lattices (2Z^2, n=4) not formalized.
+- Heresy posted: C-061 H-count, ln Z <= (2-c) n ln n via chain-rule entropy over random row order
+  (work/heretic_T017_entropy.py/.out: valid; saving/(n ln n) .17->.34 for n=6..11).
+  Key points: entropy bound >= 0 at any solution, so it escapes SCHOLAR's corner reduction; heuristic saving
+  = (2/3) mean secant density * n = E[T] at random density; Target would need the 0.822 rung (same ladder).
+  Missing lemma: "no cold rows" (P2 gives only mean). Asked for <= 2 turns: measure cold-cell profile per row,
+  then try row-localized P2. Kill: Omega(n) rows mostly on O(1) secants -> switch to per-direction (Luria) form.
+- Open Lean item: AP form of E8 for all a (checked n<=16 only).

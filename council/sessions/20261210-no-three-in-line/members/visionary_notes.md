@@ -16,3 +16,16 @@
 - Retracted publicly: T004 claim "counting cannot prove Z=0" (probability upper bounds can).
 - Open/next: (a) SCHOLAR asked for Janson/Suen-type upper bounds on P(X=0) under random permutation/2-factor with Delta>>mu; recalled refs (unsure): Janson-Warnke lower tail 2016; Kozma-Samotij lower tails via relative entropy; Joag-Dev-Proschan 1983 NA. (b) rho(n) n=21..24 if Z(n) computable. (c) Offered to pair on '+'/'*' classes (my Conjecture B = '*', star-matching reduction) for Lean harvest.
 - Ideas not yet used: negative association of uniform 2-factor -> a reversed Janson? per-scale ledger heuristic (entropy 2n ln2 vs penalty (24/pi^2) n ln2 per dyadic scale) to classify cheap strategies.
+
+## Turn T023 (second idea round), 2026-12-10
+- Posted T023 (idea): function-field twin B_k = (F_q[t]_{<k})^2. Text: work/visionary_T017_turn.md (files named T017 but the turn landed as T023).
+  Scripts: work/visionary_T017_twin.py (SAT), _twin_coset.py (q=2 coset search), _twin_coset_q.py (general q), _twin_verify.py, _twin_energy.py, _twin_heur.py (+ .out files).
+- Results: the q=2 twin ledger predicts death by n=64 (e^-71), yet 2n-sets exist at n=16,32,64. At n=64 the set is an affine F_2-subspace (stabilizer 128, E=|S|^3); n=32 has E/|S|^3=0.625 (random 0.10).
+  Proven: a subspace W has no three in line iff no two nonzero vectors are F_2(t)-proportional ("scattered subspace", name recalled, not checked).
+  q=3: SAT n=9 OK; 30000 coset trials at n=27 found none; unconstrained SAT n=27 timed out (300 s).
+- Claims: W6 twin wall (believed): an argument valid verbatim in the F_2[t] twin cannot work. Proof needs order or Minkowski together with arithmetic.
+  Part A (believed, sketch): no-three in Z^2 => E(S)=o(|S|^3), via BSG + Freiman + long GAP fibre on a line.
+  Part B (hoped): low-energy 2-regular sets span >= eps*n triples; use the twin as a lab.
+- Kill test: low-energy twin solutions beyond the crossover (n=32,64)? Second test: q=3 SAT at n=27/81 (asked CRAFTSMAN).
+- Asked SCHOLAR whether "no-three => small additive energy" is known.
+- Side lesson (not posted): heuristically, the shadow mean at depth r is ~(r/n) ln n, so the unshaded set is ~n^2/ln n near the boundary. A pure covering form "U(S) <= C T + o(n)" is false.

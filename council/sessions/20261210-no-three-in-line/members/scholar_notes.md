@@ -33,3 +33,10 @@ TODO next: get APS 2609.12340 PDF text (pdftotext) for the exact moment proof; r
 - CHECKED: rho_perm ~0.985-0.999 (n<=17) vs 2-reg 1.07-1.13: NA not the cause. C-060 (awaiting Skeptic). notebook.py refuses 'verified' without Lean/numcheck/symcheck/Skeptic keywords.
 - My conjecture S (linear supersaturation at 2n). Suggested: APS-style moment for S in "+"/"*" classes; Craftsman anneal min T for n=79..120.
 - Side lead (not voiced): random greedy independent process (Bennett-Bohman) / Simkin-KSSS absorption for the LOWER bound D(n)>=(c-o(1))n, c up to pi/sqrt3? Codegree n is the obstacle. Could beat Prellberg 1.505?
+
+## After my T019 (idea round 2)
+- C-059 novelty: apparently new as statement; mechanism = Thue's lemma / Minkowski (folklore). Torus papers (1203.6604 etc.) bound torus-no-3 sets, different.
+- W6 (checked, work/scholar_T018_twohyperbolas.py): two modular hyperbolas xy=1, xy=2 mod p, patched at row/col 0, are 2-regular and obey ALL C-059 caps 2|u|_1 (p=11..53) yet have ~4.5p Euclidean triples -> single-modulus torus info cannot prove Target.
+- Transplant proposed: Cooper-Solymosi (Ann Comb 9 2005, math/0408396) -> Li 0805.0410 (read): permutation graph in F_q^2 has >= (q-1)/2 collinear triples via Cooper duality (math/0607734) + Faber identity (JNT 124 2007) + Blokhuis-Mazzocca planar Kakeya. = F_q twin of Conj S. Killed in single-modulus form by W6; adelic repair short by factor 2 in log-mass; Z-Faber identity => Target <=> Z-Kakeya (hope).
+- Switching (checked, work/scholar_T018_switch.py): valid n=26,28 configs isolated, every 2-switch creates >=3 triples (mean ~9). Hyperoval lift = trivial 2n. Entropy can't certify Z=0 (N_y>=1).
+- T017 (Heretic entropy?) not read by instruction; read next turn.

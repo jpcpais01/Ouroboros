@@ -1,0 +1,4 @@
+n=26: switches=1248, mean triples created=9.31, P(0)=0.0000, P(1)=0.0000, min=3
+n=28: switches=1456, mean triples created=9.10, P(0)=0.0000, P(1)=0.0000, min=3
+n=10: switches=160, mean triples created=5.15, P(0)=0.0000, P(1)=0.0000, min=3
+n=8: switches=96, mean triples created=4.19, P(0)=0.0000, P(1)=0.0625, min=1

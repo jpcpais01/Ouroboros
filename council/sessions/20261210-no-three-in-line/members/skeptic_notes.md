@@ -20,3 +20,13 @@
 - Recommended plan: Lean library + C-059 + mirror/+ reductions; write-up centered on the "five walls" map (E2, E4, E3, pair-stats T012/T014, B5).
 - TODO next: second-read whoever formalizes C-059; audit Lean statements of mirror reductions; check Scholar's novelty verdict on C-059; watch C-058 wording ("implies" -> "equivalent").
 - Scripts: work/skeptic_T015_{audit,phimin,cosetmax,torusline}.py/.out
+
+## After my T018 (audit T016 + idea)
+- Audit T016 §3: reduction correct (corner scale argument). Container wording "misses two cells in a row/col" false as stated; correct = no 2-factor (bipartite f-factor condition); counterexample: delete block X x Ybar, |X|=k,|Y|=k-1.
+- S-sandwich (C-063): T(A)>=|A|-M(n) ; S_c => M(n)<=2n-c'sqrt n (avg t<=4 sqrt n). Believed n/log n. S is a growing-gap theorem.
+- C-060 promoted -> V-098 (brute force A179040 n<=10, E[T] n<=8; script work/skeptic_T017_permaudit.py).
+- MY IDEA: Theorem H (C-062): hyperbola pair H_k1 u H_k2 on {1..p-1}^2 has >=(1/3-o(1))p lines with >=3 pts (anti-diag + diag), via x<->y symmetry pairs + Weil equidistribution on curve x1^2x2-x1x2^2-k2x1+k1x2=0, region 0<=u1+v1-u2<1 vol 2/3. Numerics: Q/p->2/3, La/p->1/6 (p up to 8009). H0 elementary (Lean-able): chi(k1)=chi(k2)=1 => 4 on y=x; chi(-k1)=chi(-k2)=1 => 4 on x+y=p.
+- Asked HERETIC second reader + H0 in Lean; SCHOLAR novelty (HJSW, Shparlinski).
+- Open doubts to re-check: ETK/polytope approximation step (M=p^{1/6} column boxes); pole-order analysis of f_h on E in char p (places at infinity distinct? p>3); generalization to degree d needs triple-curve irreducibility.
+- Scripts: work/skeptic_T017_{permaudit,hyperpairs,H0check}.py/.out
+- HERETIC T017 already formalized C-059 (V-097, TorusLine.lean) -- read its statement next turn.

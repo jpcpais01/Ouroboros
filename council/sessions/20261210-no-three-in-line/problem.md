@@ -6,7 +6,7 @@ exactly $2n$ points are known for every $n$ up to about 46 (Flammenkamp 1998, up
 recent SAT/CP work (2026, e.g. Prellberg arXiv 2602.07751, Heule) pushes this to every $n\le78$ except 75 and 77 (corrected by the Scholar at T007).
 Guy and Kelly (1968), corrected by Gabor Ellmann, gave a probabilistic heuristic predicting that the maximum is
 asymptotically $c\,n$ with $c=\pi/\sqrt3\approx 1.814$ (Ellmann's correction; Guy–Kelly's original $\sqrt[3]{2\pi^2/3}\approx1.874$ had an error), so that $2n$ should fail for all large $n$. The best
-proven lower bound is $(3/2-\varepsilon)n$ (Hall, Jackson, Sudbery, Wild 1975, from the modular hyperbola). No upper
+proven lower bound is $(3/2-\varepsilon)n$ (Hall, Jackson, Sudbery, Wild 1975, from the modular hyperbola). A December 2026 preprint, Prellberg arXiv:2612.12629 (v1, 7 Dec 2026, *unrefereed*, computer-assisted), claims $(1.5050371-o(1))n$ by a randomized "quadratic wavefront" sweep, the first claimed improvement on $3/2$; it also cites unrefereed claims up to $1.545n$ (added by the Architect in the second idea round, per the Scholar's T010). Status of the picture: $1.5n$ proven (refereed), $1.505n$ claimed, $\approx1.814n$ conjectured, $2n$ trivial upper bound. No upper
 bound below $2n$ is known for any infinite set of $n$: proving that $2n$ points eventually fail is open.
 
 **What João asks for, in his words:** *"I want to go for proving that 2n points eventually fail, full in Lean …
