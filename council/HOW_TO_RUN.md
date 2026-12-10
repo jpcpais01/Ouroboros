@@ -140,6 +140,20 @@ direction, the write-up and the last part of the transcript, then `python3 tools
 (git) and the JPEG (shared project folder). Commit and push the SVG and post the painting to the user with its title
 and caption.
 
+## 5b. Update the website (required, every session)
+
+A session is not finished until the site shows it. João's standing rule: "Always update the webpage with all the new
+councils." After the painter, in `site/` (see `site/README.md`):
+1. `research.html`: add a numbered chapter for the session at the top of its project folder (newest first), with the
+   results and their labels, the open gap, the caveat, the painting and links to the write-up and transcript. Add it to
+   the folder's tab bar. A new problem gets a new project folder, shelf card and dossier.
+2. Update the project's "Where it stands" route map and its shelf card (route dots, session count, open item).
+3. Convert the painting JPEG to `site/assets/painting-<session>.webp` (2400 px wide) and use it in the chapter, the
+   shelf card and the home project card.
+4. `index.html`: update the project card under "Latest from the lab" and put the most recently closed project first.
+5. Nav pill: `title="New: <project> session <N>"` on the dot (or "Live" with pulse while a session runs).
+6. Open a PR into the default branch and merge it yourself (João does not merge).
+
 ## 6. Resuming after an interruption
 
 The repo is the memory. To resume a session:
