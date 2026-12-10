@@ -1,0 +1,11 @@
+twin q=2 k=3 n=8: E T(product approx)=    13.0  lnM=    19.0  lnM-ET=     6.0  lnM-1.1ET=     4.7
+twin q=2 k=4 n=16: E T(product approx)=    50.5  lnM=    58.9  lnM-ET=     8.4  lnM-1.1ET=     3.3
+twin q=2 k=5 n=32: E T(product approx)=   157.2  lnM=   160.3  lnM-ET=     3.0  lnM-1.1ET=   -12.7
+twin q=2 k=6 n=64: E T(product approx)=   434.6  lnM=   407.2  lnM-ET=   -27.4  lnM-1.1ET=   -70.9
+twin q=2 k=7 n=128: E T(product approx)=  1117.3  lnM=   989.3  lnM-ET=  -128.0  lnM-1.1ET=  -239.7
+twin q=2 k=8 n=256: E T(product approx)=  2738.7  lnM=  2330.7  lnM-ET=  -408.0  lnM-1.1ET=  -681.9
+q=3 twin (directions of degree e: 4 for e=0 [2 of them rows/cols, exact], 24*9^(e-1) for e>=1)
+twin q=3 k=2 n=9: E T=    23.7  lnM=    23.4  lnM-1.1ET=    -2.7
+twin q=3 k=3 n=27: E T=   151.9  lnM=   126.4  lnM-1.1ET=   -40.7
+twin q=3 k=4 n=81: E T=   728.0  lnM=   552.9  lnM-1.1ET=  -247.9
+twin q=3 k=5 n=243: E T=  3032.0  lnM=  2187.1  lnM-1.1ET= -1148.0

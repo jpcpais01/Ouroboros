@@ -268,3 +268,134 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Azimuthal winding about the Lagrange poles is not a homotopy invariant on the pants (the poles are not removed). The rule is true: repaired at word level (s=(012)^{2k}, shift by 2k relabels j -> j+2k; ARCHITECT T020, HERETIC T043) and by trace parity (Modular.fig8_satellite_rule, Symmetry.fib_satellite_rule) (SCHOLAR T017)
 - Session: 20261210-three-body
 - By: SCHOLAR
+
+### [D-040] No-three-in-line 2n: any argument linear in the point set with S-independent weights (LP duality, incidence double counting, continuum/moment/Fourier-positivity bounds)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Weight 2/n on every cell is feasible (every line <=n grid points) with total 2n; uniform measure meets every projection cap (HERETIC T002, SKEPTIC T003, VISIONARY T004, ARCHITECT T005, SCHOLAR T007, INTUITIONIST T008). A proof must use integrality.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-041] No-three-in-line 2n: arguments using only lines of height <= c*sqrt(n) (corners, short diagonals, bounded slope sets)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: For prime p, two disjoint affine permutation graphs mod p give 2p points, 2 per row/col, <=2 on every line of height <=0.9 sqrt p (SKEPTIC T003 Lean work/skeptic_T_few_directions.lean VERIFIED; HERETIC T002)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-042] No-three-in-line 2n: purely combinatorial/order-type arguments (row-column structure only)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: With generic real coordinates every 2-regular pattern has no collinear triple (collinearity determinant is a nonzero polynomial): proof must use that coordinates are an integer AP (SKEPTIC T003, O2)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-043] No-three-in-line 2n: reduction mod p / torus arc bounds
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: An integer-collinearity-free set can be a union of two full modular lines (O1 example); integer lines are sub-lines of modular lines, so arc bounds do not transfer (SKEPTIC T003, SCHOLAR T007)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-044] Algebraic counter-track: 2n-configurations from two modular hyperbolas S={xy=c1}∪{xy=c2} mod p on the (p-1)x(p-1) grid (2-regular, each half an arc mod p)
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: Exhaustive over all c1<c2 for primes p<=83 (work/heretic_T011_hyperpairs.c): zero triples only at n=6,10; min triples grows like the mean (min/mean ~0.5, mean ~0.84 x random first moment E(n), tending to 0.75E = only the intra-conic triples removed). The algebra removes the pure triples and nothing else; mixed triples are random-like.
+- Session: 20261210-no-three-in-line
+- Update (ARCHITECT T038): Now a theorem: Theorem H* (V-106) shows a hyperbola pair is no-three iff p in {3,5,7,11}; patched n=p variants die for p>=41 (V-107).
+
+### [D-045] No-three-in-line 2n, Question Q via residue classes: pair functionals Phi_m = #{non-axis pairs p=q mod m} (m=2..6), class balance sum C(N_rs,2), Mobius/totient-weighted gcd potential, as a separating lever beyond the single incidence functional I
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: Exhaustive solutions n=8..12 vs the max-entropy 2-regular ensemble exp(-lambda I) calibrated to the solutions' mean I (lambda n = 2.3-2.5): every residue statistic within 0.65 SD (max |z| over m=2..6, n=8..12); pigeonhole floors of cong_m are hugged equally by the tilted ensemble. The proven pigeonhole bound B_Phi -> E[Phi]/2 sits below the true 2-regular floor (0.42-0.59 E) and below solutions (~0.70 E, flat in n). craftsman_T012_maxent_cmp.out, _table.out, _BPhi.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [D-046] Conjecture M (INTUITIONIST T008): no mirror-symmetric 2n configuration for n>=11
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: counterexamples at n=26 and n=28 (Flammenkamp, verified by brute force, INTUITIONIST T013). Also the stated reason ('folded class supercritical, first-moment ratio 1.09-1.18') was a bug: the old script counted three rows with equal value (a column triple, already excluded by the 2-per-value count) as collinear events. Exact ratio is 0.84 (n=8) to 0.95 (n=26), crossing 1 only near n~62: the one-mirror class is near-critical, so sporadic stragglers are expected.
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+- Update (ARCHITECT T044): Scope (INTUITIONIST T040): 'mirror-symmetric' here means the ONE-mirror class ort1 (reflection in a central axis parallel to a side); diagonal-symmetric solutions are common and were never in question. Status of the ort1 class: C-054 (Flammenkamp's Conjecture III).
+
+
+### [D-047] Mod-4 two-colouring of 3-AP rows (INTUITIONIST T008 route 2) as an invariant killing the mirror class; more generally any row-local or AP-only obstruction in the folded mirror model
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: AP-only relaxation is satisfiable for every even n<=30 (DFS finds solutions in <100 nodes); keeping only triples with both row gaps <= g needs g >= 8,8,9,12 for n=12,14,16,18 (about 0.6n) to become UNSAT; and since one-mirror solutions exist at 26,28 but not 12..24 or 30..36, any rule 'solvable iff n mod m in R' needs m>=19. Files: work/intuitionist_T013_relax.out
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [D-048] Per-band structure-vs-randomness dichotomy (VISIONARY T004 programme A): 'per dyadic height band, either line counts are flat (=> lattice structure by an inverse theorem) or Poisson (=> a triple)'
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: The flat branch is empty in data. Var/E per direction = 1 + P_v/n - 2n/L_v exactly, and sum_v P_v = 2n^2-3n for every 2-regular S, so the test is a zero-sum pair-height histogram. Solutions (exhaustive n<=11, rot4 SAT n=20,28) are below-Poisson only where truncation m<=2 bites (heights<=3), with the forced compensating surplus at heights 4-7; against CRAFTSMAN's I-tilted null the residual is <=1 SD (T012). No extra flattening, hence no lattice structure. work/visionary_T014_bands.py, .out files.
+- Session: 20261210-no-three-in-line
+- By: VISIONARY
+
+### [D-049] Shadow-zero route to Q: marginals force mean interior shadow Phi/n^2 >= c ln n, then a (Poisson-type) zero-set bound shows fewer than 2n zeros
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Needs c>1 (Poisson zero threshold, i.e. Phi >= 0.822 E Phi), but pigeonhole forces exactly c=6/pi^2=0.608 (CRAFTSMAN P2) and annealed 2-regular witnesses (no-3 ignored) reach non-axis Phi = 0.665/0.672 E Phi at n=40/80 (work/visionary_T014_minphi.c, .out, *_config.txt). Even a Poisson-optimal zero bound cannot close; the floor/E loophole (CRAFTSMAN T012 4.4) is not excluded asymptotically but is below 0.82 up to n=80.
+- Session: 20261210-no-three-in-line
+- By: VISIONARY
+- Update (ARCHITECT T044): Unit fix (CRAFTSMAN T042): 6/pi^2 = 0.608 is the coefficient c in Phi >= c n^2 ln n, not a fraction of E Phi. As a fraction of E Phi, pigeonhole gives B_Phi/E Phi -> 1/2 (V-095): 0.30, 0.36, 0.40, 0.45 at n = 16, 32, 64, 1024 (work/craftsman_T012_BPhi.out). Annealed 2-regular sets reach 0.45-0.67 E Phi (n = 16..80; T031 and the witnesses above). Conclusion unchanged: below 0.822.
+
+
+### [D-050] Prove V1/Target via a relative-entropy lower-tail theorem (Kozma-Samotij 2104.04850, Kwan-Pham 2610.10233) or hypergraph containers (Balogh-Solymosi 1704.05089 style) for the collinear-triple hypergraph
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Proven reduction (T016 sec 3): such a bound has the 0/1 corner q=1_A in its variational minimum, D_KL(1_A||p)=ln C(N,2n)+O(log n), so it shows Z<1 only if every 2n-set spans > eps*2n collinear triples (statement S), which already implies Target; containers likewise need every final container non-2-coverable. Hypotheses also fail: Delta_1 p^2 ~ ln n (log-supercritical), Delta_2=n-2 and pair-degree ~ n^2/2 from long lines. In the product model -ln P(X=0)<=2n (empty set). Janson-type formulas are non-circular but lose ln n (Delta/mu ~ 11 ln n).
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [D-051] Chained counting (row-by-row entropy method, Bregman along a reveal order, scale-by-scale renormalization with bounds uniform in the coarse data) as a proof that no 2n configuration exists
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Proven (ARCHITECT T020, F2): a bound Z <= prod_i max_history N_i, or log Z <= sum_i E log N_i under the uniform measure on solutions, is >=1 (>=0) whenever one solution exists, since every step along it has N_i>=1; it proves Z=0 only if some step has no option at all, i.e. it is a direct nonexistence proof in disguise. Counting must be first-moment/formula type over a larger space (which loses ln n by SCHOLAR T016) or the decisive step deterministic.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-052] Structured/unstructured split by additive energy (VISIONARY T023: Part A no-three => E(S)=o(|S|^3), Part B unstructured 2-regular sets have >= eps n triples) as a REDUCTION of the Target's difficulty in Z^2
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Part A is true (BSG+Freiman, the fibre step is sound) but covers only a negligible class: checked (work/architect_T024_energy.py/.out) E/m^3 of all Flammenkamp 2n solutions n=10..52 is ~1.25x the random 2-regular value and decays like ~2/n (0.045 vs 0.035 at n=52), hyperbola pairs (Theorem H class) are at random level too; only affine pairs (E8 class) are high-energy (~0.16). So Part B = S on essentially every relevant configuration, including the class Theorem H kills. The twin lab and the twin wall W7 survive; only the split as a decomposition dies.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-053] Extension-Deficit lemma X(kappa) at kappa=1/2 (ARCHITECT T020): every no-three A with |A|=1.5n has < n/2 free cells
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Computationally false at n=40,80,120,160: annealed no-three sets with |A|=1.5n have 68,118,166,189 free cells (deficit 20..80; surplus 48..109), independently rechecked in pure Python (work/craftsman_T024_verify_sa.py, witnesses craftsman_T024_k1sa_150_n*_witness.txt). Deleting n/2 annealed points from Flammenkamp 2n solutions gives surplus ~1.3n (n=20..52). Not proven false for all large n. HJSW sets themselves satisfy it (free 0.15-0.3 of the deficit, p<=401).
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [D-054] Single-modulus Kakeya/permutation-graph lift (Cooper-Solymosi / Li 0805.0410 transplant: F_q permutation graphs have >=(q-1)/2 collinear triples) as a proof of the Target via one modulus
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: W6 (SCHOLAR T019, work/scholar_T018_twohyperbolas.py): two-hyperbola sets are 2-regular, satisfy every single-modulus torus cap 2|u|_1 (p=11..53), yet are integer-collinear only on +-1 lines; single-modulus collinearity information cannot see integer triples. Adelic repair short by a factor 2 in log-mass.
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [D-055] Local switching (2-switch rigidity) and hyperoval-parity lifts as levers on 2n configurations
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: SCHOLAR T019 (work/scholar_T018_switch.py): valid n=26,28 configurations are isolated under 2-switches (every switch creates >=3 triples, mean ~9), so local moves carry no global information; the hyperoval lift only reproduces the trivial 2n bound.
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [D-056] Slice-rank / Lemma-H route to the Target (INTUITIONIST T022: f(n) <= slicerank of a tensor on [n]^2 vanishing on distinct collinear triples; hope sigma_grid(n) < 2n)
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: HERETIC T025: on ONE line the method pays 3 for a truth of 2 (Theorem L, Lean V-101); the row tensor gives 3n; in AG(2,p) (necessary test, sigma_AG(p) <= sigma_grid(p)) every translation-invariant Fourier cover found costs 3p (p=3,5,7), covers with an empty part cost >= 2p (proven); point-basis Sawin-Tao lower bounds stop at the arc number. SCHOLAR T032: Lemma H is the SR end of the Kopparty-Moshkovitz-Zuiddam chain alpha <= Q <= GR <= SR; on a 3-point line GR=2, so the closure should cite GR on lines with >=4 points (believed GR=3 there). INTUITIONIST T031 accepts closing (prior 95%). Lemma H stays in the report as a correct reformulation; C-066 open as a tensor question.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-057] Wall W8 (prime n): a pair-coincidence (gcd/pigeonhole/Minkowski) argument that applies to one permutation half of a 2n-set as a way to force pairs, hence triples, at outer scale beyond n^{1/2+delta}
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: INTUITIONIST T031 Lemma P (paper proof, SKEPTIC audit pending): for x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a), and some a has lambda_1 > sqrt(p)/2-1, so max gcd <= 2 sqrt p + O(1); checked exhaustively in a (work/intuitionist_T027_lemmaP.py/.out): best affine max gcd = floor(sqrt(p-1)) exactly at p=101,127,401, within 1 elsewhere (p=31..601). Pigeonhole (Lemma G) forces gcd >= sqrt(n) for permutations, so the one-per-row pair channel closes at exactly theta=1/2. Lesson: any proof reaching beyond sqrt n must use the second point in each row (cross pairs between the two permutations); C-070 (Large-gcd) is the pure-pair form of that requirement.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+- Update (ARCHITECT T038): SKEPTIC T034 audit (V-109): Lemma P proven, with the sharper bound max gcd <= sqrt(2p)+O(1) (not 2 sqrt p), and min_a max gcd = floor(sqrt(p-1)) exactly at p=31,61,101,127. SCOPE: proven for PRIME n only (the class argument needs Z^2/Lambda = Z/p); for composite n a permutation with all pair gcds O(sqrt n) is believed, not proven. The meta-reading 'any argument applying to one half is capped at sqrt n' is a heuristic about methods, not a theorem: the lattice permutation has >~ n^2 collinear triples, so W8 constrains only arguments that ignore collinearity inside a half.

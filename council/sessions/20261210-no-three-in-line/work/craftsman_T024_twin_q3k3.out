@@ -1,0 +1,3 @@
+q=3 k=3 n=27: 244 directions, 54540 lines with >=3 pts (sizes [(3, 52488), (9, 1944), (27, 108)]), built 0.1s
+vars 38745, clauses 140725
+[process ended: timeout wrapper; no further output = TIMEOUT]

@@ -1,0 +1,14 @@
+n=40 m=70 k=10 best free=12 surplus=2 (final free 12)
+n=60 m=105 k=15 best free=7 surplus=-8 (final free 7)
+n=80 m=140 growth FAILED: reached 139 after 4000000 swaps
+n=100 m=175 k=25 best free=0 surplus=-25 (final free 0)
+n=120 m=210 k=30 best free=4 surplus=-26 (final free 4)
+n=160 m=280 growth FAILED: reached 277 after 1200000 swaps
+n=40 m=70 k=10 best free=12 surplus=2 (final free 12)
+n=60 m=105 k=15 best free=11 surplus=-4 (final free 10)
+n=80 m=140 growth FAILED: reached 139 after 4000000 swaps
+n=100 m=175 k=25 best free=7 surplus=-18 (final free 6)
+n=120 m=210 k=30 best free=6 surplus=-24 (final free 4)
+n=160 m=280 growth FAILED: reached 276 after 1200000 swaps
+--- n=100 long:
+n=100 m=175 growth FAILED: reached 174 after 16000000 swaps

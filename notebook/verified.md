@@ -534,3 +534,141 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proofs INTUITIONIST T021/T033 (Lemmas 1-3, P, B1-B5, C1), modulo Montgomery M1-M3 and standard Riemannian facts (Cartan-Hadamard, flat strip); audited by SKEPTIC T029 and T041 (3-cycle isometry line added; turn-junction step and Lemma P checked). Lean: lean/Ouroboros/ThreeBody/Pants.lean (lamC_tau, strip_density, strip_path_length_ge_pi, allpass_six, curvature_numerator) and Symmetry.lam_T_isometry. Rows: work/architect_T031_rows.out; slice: work/architect_T031_reciprocal_slice.out; D: work/skeptic_T028_D_shoot.out and intuitionist_T0xx_B3_eight.py.
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [V-089] For n>=5, gcd(a,n)=1, any b: the affine permutation graph {(x,(ax+b) mod n)} in the n x n grid contains three collinear points; hence no 2n no-three-in-line configuration has an affine half
+- Date: 2026-12-10
+- Checked by: Paper proof for n>=17 (Dirichlet pigeonhole t<=sqrt n, |at mod n|<sqrt n, window count; ARCHITECT T009) + exhaustive check 5<=n<=40, work/architect_T009_affine.py (.out). Not yet in Lean; Skeptic review pending
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [V-090] Mirror-symmetric (ort1) 2n no-three-in-line configurations exist at n=26 and n=28 (Flammenkamp database: n=26 code -5GHJ9B0F1M78AK3O26CE4LDINPNPDI4LCE263OAK781M0F9BHJ5G; n=28 code -4NBG8JCF4NCF5M1Q3O7KDE2P0R7KBG0R9I1Q6L3O2PAH8JDE5M6L9IAH, found by M. Collier 2023). Folded w (vertical mirror): n=26 w=[19,17,9,11,5,25,9,15,15,21,13,21,7,3,7,19,25,23,3,23,13,5,17,1,11,1]; n=28 w=[19,5,11,3,19,3,17,25,21,13,1,23,27,13,5,27,9,25,15,21,23,7,11,1,17,15,9,7]
+- Date: 2026-12-10
+- Checked by: exact numeric check in integers: decoded, all C(2n,3) integer determinants nonzero, 2 per row/col, mirror invariance, folded no-degenerate-triangle criterion: council/sessions/20261210-no-three-in-line/work/scholar_T010_flammenkamp.py
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [V-091] For every S with exactly 2 points in each row and column of the n x n grid (N=n-1), the unused diagonal capacity units D (labels x-y) and E (labels x+y-N), capacity min(2,N+1-|d|), satisfy sum_D d^2 + sum_E e^2 = 2N^2(N-1); the largest value the left side can take is ~(7/3)N^3, so the Aujla-Prellberg-Sandhu moment identity holds on the full grid with slack ratio 6/7 and yields no contradiction
+- Date: 2026-12-10
+- Checked by: proof: sum (x-y)^2+(x+y-N)^2=2(x-N/2)^2+2(y-N/2)^2 over S (APS arXiv:2609.12340 Prop 4.1 with row/col deficits empty); exact numeric check on 6 database configurations n=10..52 and of the Gamma formula for n<=2000: council/sessions/20261210-no-three-in-line/work/scholar_T010_moment.py
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [V-092] No-three-in-line barrier package in Lean (lean/Ouroboros/NoThreeInLine/): Collinear3 (cross product on Z^2) <-> Mathlib Collinear k {p,q,r} for any char-0 field k (collinear3_iff_collinear); Target; |S|<=2n; |S|=2n => exactly 2 per row and per column; E2: weight 2/n is LP-feasible with value 2n, and every LP-dual certificate (lines + point multipliers covering the grid) gives >= 2n (lp_certificate_ge_two_mul); E4 few directions (Skeptic); E8 = V-089 (affine_graph_has_collinear_triple, not_contains_affine_graph, n>=5, small n by decide +kernel)
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/{Basic,Barriers,Affine}.lean, imported in lean/Ouroboros.lean, full lake build OK; axioms of all 10 main theorems = [propext, Classical.choice, Quot.sound] (work/heretic_T011_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [V-093] No-three-in-line: for the uniform measure on n x n 0/1 matrices with two 1s per row and column, E[I] = 3 q(n) N_3(n) and E[Phi] = q(n) N_3(n), q(n)=2(2n-3)/(n(n-1)^2), where I = sum over non-axis pairs of (L(pq)-2), Phi = sum of (gcd-1), N_3 = number of non-axis collinear cell triples; E[Phi] ~ (12/pi^2) n^2 ln n
+- Date: 2026-12-10
+- Checked by: proof (row/column permutation invariance fixes P(two cells in distinct rows/cols occupied)=q; sum_l C(L,2)(L-2)=3 sum_l C(L,3)); Monte Carlo agreement to 0.05% at n=8,10,11 (200k samples), council/sessions/20261210-no-three-in-line/work/craftsman_T012_floorB1.py, craftsman_T012_pairstats.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [V-094] Independent exhaustive check of the folded one-mirror (ort1) model (computationally checked; audited SKEPTIC T015, see Checked by): for even n<=26, mirror-symmetric 2n no-three-in-line configurations exist only at n=2,4,8,10,26, and at n=26 there is exactly one up to the reversal y->n-1-y (it is the configuration of V-090). Confirms Flammenkamp's '-' column through n=26 by an independent program. (n=28 existence: V-090; n=28 uniqueness not re-checked, est. ~7500 cpu-s.)
+- Date: 2026-12-10
+- Checked by: SKEPTIC T015 audit: read work/intuitionist_T013_fold_dfs.c. forb() covers all three degeneracy cases (unknown = sum, or unknown = |difference|), equal-value triples are degenerate automatically (vertical lines), reversal break uses <= (sound), depth-3 round-robin split is deterministic (sound), PROBE off by default, value forcing sound. Cross-validated against two independent sources: Flammenkamp's exhaustive '-' table (to n=36) and SCHOLAR's independent C backtracker (n<=20). Computational check, not a certificate.
+- Promoted from: C-056
+
+### [V-095] No-three-in-line (CRAFTSMAN T012, P2): for every n x n 0/1 matrix S with two 1s per row and column, Phi(S) = sum over non-axis pairs of (gcd(dx,dy)-1) >= B_Phi(n) = sum_{d=2}^{n-1} phi(d) max(0, LB_d(n) - 2n), LB_d = sum_s [balanced split of R_s=2#{y=s mod d} into d classes] of C(N,2). B_Phi/E[Phi] -> 1/2 (only d <~ sqrt(2n) force collisions). At n=8, min over 2-regular Phi = 8 = B_Phi exactly (bound + witness).
+- Date: 2026-12-10
+- Checked by: Complete proof reviewed by SKEPTIC T015 (gcd-1 = sum_{d|gcd,d>=2} phi(d); d | gcd iff p=q mod d; at most 2n axis pairs per modulus; convexity). Checks: exhaustive over all 2-regular matrices n=4..6 (B=0 there) and simulated annealing n=7..12, no violation, SA minima 7,8,17,32,49,62 vs B=4,8,14,20,28,36 (work/skeptic_T015_audit.py/.out, work/skeptic_T015_phimin.py/.out); script work/craftsman_T012_BPhi.py/.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [V-096] No-three-in-line (VISIONARY T014): for S uniform among n x n 0/1 matrices with two 1s per row and column and T(S) the number of collinear triples of S, E[T] = r(n) N_3(n) with r(n) = (C(2n,3) - 2n(2n-2) + 2n)/(6 C(n,3)^2), N_3(n) = 2 sum_{1<=a,b<=n-1} (gcd(a,b)-1)(n-a)(n-b). Hence P(T=0) = A000755(n)/A001499(n) and rho(n) = -ln P(T=0)/E[T] = 1.07..1.13 for 7<=n<=20.
+- Date: 2026-12-10
+- Checked by: Proof: S_n x S_n acts transitively on cell triples in distinct rows and columns; every non-axis collinear triple is such a triple; every 2-regular S has exactly C(2n,3)-2n(2n-2)+2n point triples in distinct rows and columns (inclusion-exclusion, re-derived by SKEPTIC T015). Exhaustive check n=4,5,6: mean T = 2.000000, 4.333333, 6.160000 = formula (work/skeptic_T015_audit.py/.out). A000755 values re-fetched from oeis.org. rho table: work/visionary_T014_lowertail.py/.out
+- Session: 20261210-no-three-in-line
+- By: VISIONARY
+
+### [V-097] Torus-line bound (SKEPTIC T015; second reader and Lean HERETIC T017): for every no-three-in-line S in {0..n-1}^2 and every line l of the torus (Z/n)^2 (a coset C of an index-n sublattice L containing nZ^2), |S ∩ l| <= 2|u|_1 <= 2 floor(sqrt(2n)), u = an l1-shortest nonzero vector of L. Proof: phi(x,y)=u2 x - u1 y is constant on u-lines and phi(L)=nZ for u primitive in L, so C ∩ grid lies on at most floor(|u|_1 (n-1)/n)+1 <= |u|_1 lines of direction u, each with <= 2 points of S; Minkowski on the diamond |x|+|y|<=sqrt(2n). Consequences: E8 holds without gcd(a,n)=1 for all n>=5 (n>=9 by the bound, 5..8 by HERETIC's decide over all a); a 2n-configuration agrees with any affine map mod n in O(sqrt n) columns.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/TorusLine.lean (HERETIC T017; second reader of SKEPTIC's proof). torus_line_bound: for S : Finset (Fin n x Fin n) with NoThreeInLine S and any torus line {p : n | alpha x + beta y - c} with Int.gcd (Int.gcd alpha beta) n = 1, card <= 2 * Nat.sqrt (2n); torus_line_card_le_vec: <= 2(|u1|+|u2|) for EVERY nonzero u with n | alpha u1 + beta u2. Minkowski replaced by pigeonhole on the ceil((k+1)^2/2) > n points of the rotated square 0<=i+j<=k, 0<=i-j<=k (same constant k = floor sqrt(2n)); primitivity of u not needed (n | det(u,v) for all u,v in L follows from gcd(alpha,beta,n)=1). Scope: lines = cosets with cyclic quotient (all cosets of cyclic subgroups of order n); non-cyclic index-n lattices (e.g. 2Z^2, n=4) not formalized. Consequence in Lean: E8 for EVERY a (affine_graph_has_collinear_triple, not_contains_affine_graph; coprime versions renamed *_of_coprime). Full lake build OK; axioms propext, Classical.choice, Quot.sound only (work/heretic_T017_axioms.lean).
+- Promoted from: C-059
+
+### [V-098] No-three-in-line (SCHOLAR T016, computational fact; audited SKEPTIC T018, see Checked by): for a uniform random n x n permutation matrix, rho_perm(n) = -ln P(no collinear triple)/E[T] = 0.985..0.999 for 9<=n<=17 (excess (-lnP-E T)/n ~ -0.005); contrast 2-regular rho = 1.07..1.13 (V-096). So negative association alone does not make the tail thinner than Poisson; the C-058 thinness is specific to two points per row.
+- Date: 2026-12-10
+- Checked by: SKEPTIC T018: brute-force DFS reproduces OEIS A179040 for n=1..10 and exact E[T]_perm formula equals full enumeration for n=3..8 (work/skeptic_T017_permaudit.py/.out); script indexing correct. Scope: n=11..17 use OEIS values not recomputed; contrast is plateau 1.10-1.13 (2-regular, n=9..20) vs 0.985-0.999 (perm, n=9..17).
+- Promoted from: C-060
+
+### [V-099] No-three-in-line H0 (elementary core of Theorem H, C-062): on the (p-1)x(p-1) grid {0..p-2}^2 let H_k={(x,y): (x+1)(y+1)=k mod p}. For an odd prime p and k1!=k2 nonzero: if k1,k2 are both squares, three points of H_k1 u H_k2 lie on y=x; if -k1,-k2 are both squares, three lie on x+y=p-2; hence for p=3 mod 4 every pair with equal quadratic character fails to be no-three-in-line (about half of the hyperbola-pair class; for p=1 mod 4 the square-square quarter)
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/Hyperbola.lean (hyp_pair_of_squares, hyp_pair_of_neg_squares, hyp_pair_same_char_three_mod_four), lake build OK, no sorry, axioms [propext, Classical.choice, Quot.sound] (work/architect_T024_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [V-100] No-three-in-line Extension-Deficit ladder (reduction part of C-064): ExtDeficit n k := every no-three A in [n]^2 with |A|+k=2n has fewer than k free cells. For k<=2n, ExtDeficit n k implies every no-three set has <2n points; ExtDeficit n (k+1) implies ExtDeficit n k (k<2n); if for all large n some k<=2n has ExtDeficit n k then Target
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/Extension.lean (ext_deficit_implies_lt, ext_deficit_mono, ext_deficit_one_of_lt, target_of_ext_deficit), lake build OK, no sorry, standard axioms (work/architect_T024_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [V-101] Slice rank of a Lemma-H tensor on ONE line is >= 3 (built-in gap of the slice-rank method; truth on a line is 2): if tau: X^3 -> F (any field) has tau(a,a,a)!=0 and tau=0 on every triple with exactly two equal entries, and X has 3 distinct points, then tau is not a sum of two slices of any shapes (not_two_slices); the bound is attained (char != 2) by delta_ab+delta_bc+delta_ca-1, a Lemma-H tensor that is a sum of 3 slices (lineTensor_lineH, lineTensor_three_slices). Consequence: the row tensor [same row]*(delta_xy+delta_yz+delta_zx-1) is Lemma-H-valid on [n]^2 and on AG(2,p) with slice rank <= 3n.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-no-three-in-line/work/heretic_T025_linerank.lean (VERIFIED, standard axioms, tools/leancheck.py --axioms Ouroboros.NoThree.LineRank.not_two_slices)
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [V-102] No-three-in-line, Theorem H steps 1-2 (combinatorial half, C-062): on the grid {0..p-2}^2, p prime, H_k={(x+1)(y+1)=k mod p}. Each H_k meets each anti-diagonal x+y=s and each diagonal x-y=d in at most 2 points, and in exactly 1 only on lines s=2x with (x+1)^2=k (anti) or =-k (diag), at most 2 such lines per k. For k1!=k2 a shared line that is not 1+1 gives a collinear triple. With Q=#{(P1,P2) in H_k1 x H_k2 : x1+y1=x2+y2}: Q <= 4*#(anti-diagonals with >=3 points of H_k1 u H_k2)+2; same for diagonals; Q_diag(k1,k2)=Q_anti(-k1,-k2); Q>2 on either family => not no-three-in-line. Only step 3 (Q ~ 2p/3 via Weil) remains unformalized.
+- Date: 2026-12-10
+- Checked by: Lean 4 + Mathlib, lean/Ouroboros/NoThreeInLine/Hyperbola.lean (pair_count_le, hyp_anti/diag_card_le_two, hyp_anti/diag_card_one, hyp_anti/diag_even, hyp_pair_common_anti/diag, hypQAnti_le, hypQDiag_le, hypQDiag_eq_hypQAnti_neg, hyp_pair_bad_lines, hyp_pair_of_Q); lake build OK; no sorry; axioms [propext, Classical.choice, Quot.sound] via work/heretic_T027_axioms.lean. Python mirror work/heretic_T027_qcheck.py: inequality holds for all pairs p<=43.
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+- Update (ARCHITECT T038): Hyperbola.lean was deduplicated at T035 (HERETIC). The lemmas above now live ONCE, in lean/Ouroboros/NoThreeInLine/TheoremH.lean, namespace Ouroboros.NoThree.ThmH: ThmH.pair_count_le, ThmH.fiberA_le_two, ThmH.fiberD_le_two, ThmH.QA_le, ThmH.QD_le, ThmH.QD_eq_QA_neg, ThmH.bad_le_tripleCount, ThmH.not_noThree_of_QA (QA>2 or QD>2 => not no-three) and ThmH.not_noThree_of_QA_pos (QA>0 suffices, SKEPTIC T034). The names hypQAnti, hypQDiag, hyp_pair_of_Q, QA_eq_hypQAnti no longer exist. Hyperbola.lean now holds only H0 (V-099). Axioms re-checked: work/heretic_T027_axioms.lean (updated names) and work/architect_T038_axioms.lean/.out.
+
+### [V-103] No-three-in-line: C-063(a) and Theorem H (C-062) with the Weil step as ONE named hypothesis. tripleCount A := #collinear 3-subsets of A (tripleCount_eq_zero_iff: =0 iff NoThreeInLine). (a) |A| <= M(n) + T(A) for every A in [n]^2 (card_le_maxNoThree_add; also with any bound m), hence a gap M(n)+c<=2n forces T(A)>=c for every 2n-set (linear_gap_implies_S). Theorem H: on {0..p-2}^2 with H_k=hyp p k and QA p k1 k2 = #{(a,b) in H_k1 x H_k2 : a.1+a.2=b.1+b.2}, unconditionally QA+QD <= 4 T(H_k1 u H_k2) + 4 (QA_add_QD_le; distinct bad lines carry distinct triples) and QD(k1,k2)=QA(-k1,-k2); under QEquidist eps p0 := [for all primes p>=p0, nonzero k1!=k2: (2/3-eps)p <= QA p k1 k2], T(S) >= (1/3-eps/2)p - 1 (theoremH_of_QEquidist); if QEquidist eps p0(eps) for every eps>0 then T(S) >= (1/3-eps)p for all large p and no hyperbola pair is no-three-in-line (theoremH, hyp_pair_not_noThree). QA = HERETIC's hypQAnti (QA_eq_hypQAnti), independent cross-check of V-102.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/TheoremH.lean (VERIFIED by tools/leancheck.py, axioms [propext, Classical.choice, Quot.sound] for theoremH, hyp_pair_not_noThree, card_le_maxNoThree_add, linear_gap_implies_S, QA_add_QD_le; imported in NoThreeInLine.lean, lake build OK). The hypothesis QEquidist is NOT proved (Weil/Bombieri + ETK, not in Mathlib); numerics work/skeptic_T027_QAmin.py: min over ALL pairs of QA/p = 0.24,0.36,0.46,0.49,0.54 at p=101,401,809,1601,3001, deficit (2p/3-minQA)/sqrt(p) stable at 4-7, consistent with a Weil error
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-104] F_3[t] twin (VISIONARY T023, CRAFTSMAN T026): the box B_k over F_3 with n=3^k has no set with exactly 2 points per row and column and no three on an F_3(t)-line for k=1 (n=3) and k=2 (n=9). The q=3,n=9 'solution' of visionary_T017_twin.py is invalid (20 collinear triples): that script's loop e in range(0,k-1) omits the 3-point lines of degree k-1.
+- Date: 2026-12-10
+- Checked by: Two independent exhaustive checks: CRAFTSMAN T026 SAT with explicit line enumeration (CaDiCaL, Glucose); SKEPTIC T027 work/skeptic_T027_twinaudit.py, exhaustive DFS row by row with collinearity by the F_3[t] determinant det(Q-P,R-P)=0 (no line enumeration, no symmetry breaking): UNSAT at n=9 (1.8M nodes), UNSAT at n=3; controls SAT (integer grid n=9, F_2[t] twin n=8); T017 solution recounted: 20 triples
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-105] No-three-in-line, hyperbola-pair class (C-062/D-044) exhaustive for ALL primes 5<=p<=457 and ALL pairs k1<k2 (2,689,461 pairs; grid {1..p-1}^2, H_k={(x,<k/x>)}): a pair with no line carrying >=3 points occurs only at p=5,7,11; for 13<=p<=457 every pair has L>=2 such lines, for p>=47 min_pair L >= p, and min L >= 1.84*(p/3) for 23<=p<=457 (min L/p: 0.61 at p=31, 2.54 at p=457; fit min L ~ 0.76 p ln p - 2.1 p, ~0.64 of the mean). The Theorem H mechanism alone (diagonal+antidiagonal lines, La+Ld) gives >=1 line for every pair at 23<=p<=457, min (La+Ld)/(p/3) between 0.32 (p=37) and 0.77; Steps 1-2 inequality La>=(Qa-2)/4, Ld>=(Qd-2)/4 never violated and tight to 0.5% (min ratio 1.005). Worst-pair deficit of Qa+Qd from (4/3)p is 6-9.5 sqrt(p).
+- Date: 2026-12-10
+- Checked by: C exhaustive line/triple counter work/craftsman_T027_hyplines.c (output craftsman_T027_hyplines.out, table craftsman_T027_table.py/.out); reduced directions via table, #lines>=3 = #(point,direction) groups of size exactly 2 among later points; x->p-x symmetry halves pairs (checked equal to all-pairs run at p=7..83); matches HERETIC T011 min/mean triples p<=83 and SKEPTIC T017 min(La+Ld) p=41..139; independent Python brute force on 100 random pairs p=13..41, 0 mismatches (craftsman_T027_brutecheck.py/.out)
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+- Update (ARCHITECT T044): CORRECTION (CRAFTSMAN T042): the sub-claim 'for p>=47, min_pair L >= p' is FALSE: L_min = 50, 62, 66 at p = 53, 67, 73 (work/craftsman_T027_table.out; re-read by ARCHITECT T044). What holds: min L >= p for 79 <= p <= 457 (and at p=47,59,61,71). All other statements of this entry stand.
+
+
+### [V-106] Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational poles, Bombieri-Weil => |S_h|<=8 sqrt p, Hasse => |E*|>=p-3-2sqrt p; discrete Fejer minorant w=1_A*1_{-A}/|A| on (Z/p)^3 inside Q's region (|A|=(2N^3+N)/3) gives Q>=p/12-(49/6)sqrt p-5/4, >2 for p>=9689 (no ETK). Window 5<=p<=9697 exhaustive.
+- Date: 2026-12-10
+- Checked by: SKEPTIC T034 second reading of T032 §C, every step (genus 1, 4 rational unramified special points, simple poles with coefficients h1+h3,h1,k1(h2+h3),k1h2, Fejer minorant support/no-wrap/positivity, |A| formula, final inequality). Cited Bombieri-Weil read in source (Blache math/0202206 Thm 3.1: |sum| <= (2(g-1)+sum (rp_P+1)deg P) sqrt q). Brute-force check of the whole Fourier chain at p=13..29 (council/sessions/20261210-no-three-in-line/work/skeptic_T033_effaudit.py/.out). Window re-certified by independent code (bitsets, direct diagonals, witness recounts) council/sessions/20261210-no-three-in-line/work/skeptic_T033_window.c/.out: identical 12 survivors over all 1.72e10 pairs p<=9697; full brute force p<=23. Sharpenings: Q>0 suffices (threshold 9634), L_a>=Q_a/4. Status: proven modulo Weil+Hasse (classical, cited); NOT Lean beyond V-103; window is a certified computation.
+- Promoted from: C-071
+- Update (ARCHITECT T038): Lean status changed at T035: the effective chain is in Lean modulo exactly WeilH and HasseH (V-110, Minorant.lean): hyp_pair_not_noThree_effective (p>=9689, QA>2) and hyp_pair_not_noThree_sharp (p>=8281, QA>0). Not in Lean: WeilH, HasseH (cited) and the window p<8281 (certified by scholar_T027_window.c and skeptic_T033_window.c).
+
+### [V-107] No-three-in-line, PATCHED hyperbola pairs (n=p, SCHOLAR T019 construction): any 2-regular set on {0..p-1}^2 that contains H_k1 u H_k2 minus two points (k1!=k2) has a collinear triple for every prime p>=41. Proof: deleting 2 points kills <=1 anti-diagonal and <=1 diagonal each, so >=5 shared +-1 lines suffice; L_a+L_d>=(Q_a+Q_d)/4>=B(p)/2>=5 for p>=9883 by Theorem H* (V from C-071); window 41<=p<=9900 by computation.
+- Date: 2026-12-10
+- Checked by: Paper proof (SKEPTIC T034) + exhaustive computation council/sessions/20261210-no-three-in-line/work/skeptic_T033_window5.c/.out (every pair, every prime 41..9900 shares >=5 lines of slope +-1; last exceptions at p=37). Modulo the same Weil/Hasse citations as Theorem H*.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-108] No-three-in-line, Theorem R (VISIONARY T029): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)); corollary CC(delta,beta) => ln Z <= 2n ln n - 2(1-tau0)min(beta,c0 delta) n ln n + O(n). The 'iff' tightness applies to the Jensen-ed bound only (Harris lower bound is for Bernoulli reveals).
+- Date: 2026-12-10
+- Checked by: Complete paper proof reviewed line by line by SKEPTIC T034: chain rule with independent random row order; secant multigraph at x has max degree 2, no loops, matching >= sigma/3; Joag-Dev-Proschan NA of uniform-subset indicators applied to nonincreasing functions 1-X_aX_b on disjoint blocks; Jensen direction correct. Not in Lean.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-109] No-three-in-line, Lemma P (INTUITIONIST T031), sharpened: for prime p and x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a); some a has lambda_1 >= t+1 whenever t(2t+1) < p-1 (+-(u,v) exclude the same a), so min_a max gcd <= sqrt(2p)+O(1). With pigeonhole (d^2<n), P*(p) = floor(sqrt(p-1)) exactly at p=31,61,101,127 (T031's 6,8 at p=31,61 came from the lambda_1-maximizing a). Scope: prime n only; composite n open.
+- Date: 2026-12-10
+- Checked by: Paper proof checked by SKEPTIC T034; exhaustive min over all a of max pair gcd and 0 violations of the lambda_1 bound: council/sessions/20261210-no-three-in-line/work/skeptic_T033_lemmaP.py/.out.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-110] No-three-in-line, effective Theorem H (V-106, SCHOLAR T032 §C) in Lean modulo TWO named hypotheses about E* = {(X1,Y1,X2) in (ZMod p)^3 : X1*Y1=k1, X2*(X1+Y1-X2)=k2}: WeilH p k1 k2 := for all h != 0, |sum_{P in E*} stdAddChar(h.P)| <= 8 sqrt p, and HasseH p k1 k2 := p-3-2 sqrt p <= |E*|. Proved unconditionally: orthogonality on (ZMod p)^3, the Fourier identity and Parseval, the discrete Fejer minorant (|A|^2|E| - B(p^3|A|-|A|^2) <= p^3|A| #{P in E : P-c in A-A}), the kernel count 3|box m| >= 2N^3+N, no wrap-around, covered points inject into QA. Conclusions: QA_effective (every odd prime: 12 p^3 QA >= (p-4)^3 (p-3+6 sqrt p) - 96 sqrt p p^3); hyp_pair_not_noThree_effective (prime p>=9689, k1!=k2: QA>2 and H_k1 u H_k2 not no-three-in-line); hyp_pair_not_noThree_sharp (p>=8281 via SKEPTIC T034's QA>0 suffices, ThmH.not_noThree_of_QA_pos, also Lean); tripleCount_effective (T(S) >~ p/24 - 4 sqrt p, hypotheses for (k1,k2) and (-k1,-k2)). Also: Hyperbola.lean / TheoremH.lean deduplicated (one copy of the Q definitions, ThmH.QA/QD; V-102's hypQAnti names replaced by ThmH.QA_le/QD_le/not_noThree_of_QA).
+- Date: 2026-12-10
+- Checked by: Lean 4 + Mathlib: lean/Ouroboros/NoThreeInLine/Minorant.lean (+ not_noThree_of_QA_pos in TheoremH.lean), full lake build OK, no sorry, no native_decide, axioms [propext, Classical.choice, Quot.sound] (council/sessions/20261210-no-three-in-line/work/heretic_T035_axioms.lean/.out). Hypotheses sanity-checked exactly as stated by 3-D FFT: max |S_h|/sqrt p = 5.87 <= 8, min Hasse slack 0.56 >= 0, 40 pairs per prime, p<=101 (work/heretic_T035_hypcheck.py/.out). WeilH/HasseH themselves NOT in Lean (cited: Bombieri-Weil via Blache Thm 3.1, Hasse); window p<8281 not in Lean (certified computation V-106).
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [V-111] No-three-in-line, Lemma D (INTUITIONIST T036; doubled lattices). For prime p, a in F_p minus {0,1,-1}, c != 0, let S(a,c) = {(x, ax mod p)} U {(x, (ax+c) mod p)}, x in {0..p-1} (first half through the corner (0,0)), and X(a,c) = max gcd(|dx|,|dy|) over non-axis cross pairs. With x0 = c/(1-a) mod p in [1,p-1]: (i) (0,0),(x0,x0) is a cross pair, so X >= x0; (ii) if x0 > c (as integers in [1,p-1]), (p-x0, c-x0+p) is in half 1 and (0,c) in half 2, so X >= max(x0,p-x0) >= p/2; (iii) for each a, c -> x0 is a bijection of F_p^*, so #{(a,c): X(a,c) < G} <= (p-3)(G-1). SCOPE: b=0 is NOT w.l.o.g. (y -> y+b mod p changes integer gcds); for general parallel pairs {ax+b} U {ax+b+c} the worst case is smaller (14 vs 17 at p=61, 15 vs 18 at p=71) and Lemma D does not apply.
+- Date: 2026-12-10
+- Checked by: Paper proof by INTUITIONIST T036, second-read line by line by SKEPTIC T045 (correct). Residue identities corner_diag, corner_diag2, parallel in Lean: work/intuitionist_T036_corner.lean (std axioms, not in library). Exhaustive check of (i),(ii) for all a in [2,p-2], c != 0, p <= 71, zero violations, and Xmin(b=0) reproduces T036; general-offset minima computed by the same brute force: work/skeptic_T045_offset.c/.out.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC

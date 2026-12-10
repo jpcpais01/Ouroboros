@@ -1,0 +1,11 @@
+n=8  solutions=380  random=1500  E[triples random]=12.08  P(no triple)=0.0000
+band(heights)   pairs: sol mean / rand mean (ratio, z)     dispersion Var/E: sol / rand
+  [ 1, 1]     11.45 /   18.57  (0.617, z=-1.87)     0.649 / 1.094
+  [ 2, 3]     41.48 /   42.77  (0.970, z=-0.33)     0.849 / 0.862
+  [ 4, 7]     51.06 /   42.66  (1.197, z=+2.34)     0.802 / 0.783
+shadow u(g)=#non-axis lines through empty g with >=2 pts of S; dispersion vs own-population positional mean
+  dispersion sum(t-lam)^2/sum(lam): sol 0.464+-0.077   rand 0.497+-0.101
+  mean t' off S:                    sol 1.683   rand 1.271
+  #empty cells with t'=0 (free):    sol 5.05   rand 8.72
+  #empty cells with t'<=1:          sol 21.53   rand 30.24
+  max_g t'(g):                      sol 3.86   rand 3.25

@@ -1,0 +1,6 @@
+n=6: Z=50 lnZ=3.912 | entropy bound E[F]=9.780 (min 9.12, max 10.30) | loss E[F]-lnZ=5.868 | lnM=11.127, cols-only bound=11.652 | secant saving (cols-only - F) = 1.872, needed lnM-lnZ = 7.215
+n=7: Z=132 lnZ=4.883 | entropy bound E[F]=12.507 (min 11.47, max 13.38) | loss E[F]-lnZ=7.624 | lnM=14.950, cols-only bound=15.540 | secant saving (cols-only - F) = 3.033, needed lnM-lnZ = 10.068
+n=8: Z=380 lnZ=5.940 | entropy bound E[F]=15.674 (min 14.28, max 16.92) | loss E[F]-lnZ=9.734 | lnM=19.049, cols-only bound=19.703 | secant saving (cols-only - F) = 4.028, needed lnM-lnZ = 13.109
+n=9: Z=368 lnZ=5.908 | entropy bound E[F]=18.546 (min 17.59, max 19.57) | loss E[F]-lnZ=12.638 | lnM=23.390, cols-only bound=24.128 | secant saving (cols-only - F) = 5.582, needed lnM-lnZ = 17.482
+n=10: Z=1135 lnZ=7.034 | entropy bound E[F]=21.704 (min 19.88, max 23.54) | loss E[F]-lnZ=14.669 | lnM=27.947, cols-only bound=28.760 | secant saving (cols-only - F) = 7.057, needed lnM-lnZ = 20.913
+n=11: Z=1120 lnZ=7.021 | entropy bound E[F]=24.636 (min 23.12, max 26.21) | loss E[F]-lnZ=17.615 | lnM=32.699, cols-only bound=33.606 | secant saving (cols-only - F) = 8.969, needed lnM-lnZ = 25.678

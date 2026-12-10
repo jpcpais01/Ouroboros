@@ -1,0 +1,7 @@
+run 1: T=0 I=450
+run 3: T=0 I=458
+run 5: T=0 I=504
+run 10: T=0 I=464
+run 11: T=0 I=459
+run 5: T=0 I=569
+run 8: T=0 I=591

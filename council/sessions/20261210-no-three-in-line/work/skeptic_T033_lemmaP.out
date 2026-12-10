@@ -1,0 +1,4 @@
+p=31: min_a maxgcd=5 (a=6), pigeonhole floor(sqrt(p-1))=5, violations of gcd<=(p-1)/lambda1: 0, sharpened bound (p-1)//(t+1)=7 with t=3
+p=61: min_a maxgcd=7 (a=8), pigeonhole floor(sqrt(p-1))=7, violations of gcd<=(p-1)/lambda1: 0, sharpened bound (p-1)//(t+1)=10 with t=5
+p=101: min_a maxgcd=10 (a=10), pigeonhole floor(sqrt(p-1))=10, violations of gcd<=(p-1)/lambda1: 0, sharpened bound (p-1)//(t+1)=14 with t=6
+p=127: min_a maxgcd=11 (a=11), pigeonhole floor(sqrt(p-1))=11, violations of gcd<=(p-1)/lambda1: 0, sharpened bound (p-1)//(t+1)=15 with t=7

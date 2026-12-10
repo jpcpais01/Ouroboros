@@ -1,0 +1,9 @@
+kappa=0.25: n, #configs tried, k, surplus with random K (iters=0), max surplus annealed K (per config)
+n= 36 cfg=3 k=  9 randomK=[1, 0, 2]  annealedK max= 10 all=[10, 9, 10]  surplus/n=0.278
+n= 37 cfg=3 k=  9 randomK=[0, 1, 0]  annealedK max= 10 all=[9, 9, 10]  surplus/n=0.270
+n= 38 cfg=3 k=  9 randomK=[0, 0, 2]  annealedK max= 10 all=[10, 8, 8]  surplus/n=0.263
+n= 39 cfg=3 k=  9 randomK=[2, 1, 0]  annealedK max= 10 all=[10, 9, 9]  surplus/n=0.256
+n= 40 cfg=3 k= 10 randomK=[1, 0, 2]  annealedK max= 14 all=[11, 11, 14]  surplus/n=0.350
+n= 41 cfg=1 k= 10 randomK=[0]  annealedK max=  9 all=[9]  surplus/n=0.220
+n= 42 cfg=3 k= 10 randomK=[0, 2, 0]  annealedK max= 11 all=[11, 10, 9]  surplus/n=0.262
+n= 43 cfg=1 k= 10 randomK=[1]  annealedK max= 11 all=[11]  surplus/n=0.256

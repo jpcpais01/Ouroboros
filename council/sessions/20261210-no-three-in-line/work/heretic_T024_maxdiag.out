@@ -1,0 +1,6 @@
+geom=ag p=3 K=4 clauses=2232 SAT=True time=0.0s
+verify violations: 0 | max points of S on a line: 2
+geom=ag p=3 K=5 clauses=2232 SAT=False time=0.0s
+geom=ag p=5 K=6 clauses=87000 SAT=True time=0.1s
+verify violations: 0 | max points of S on a line: 2
+geom=ag p=5 K=7 clauses=87000 SAT=False time=0.2s

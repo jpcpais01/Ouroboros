@@ -1,0 +1,31 @@
+kappa=0.5: n, #configs tried, k, surplus with random K (iters=0), max surplus annealed K (per config)
+n= 20 cfg=2 k= 10 randomK=[2, 7]  annealedK max= 26 all=[26, 26]  surplus/n=1.300
+n= 21 cfg=2 k= 10 randomK=[5, 8]  annealedK max= 24 all=[22, 24]  surplus/n=1.143
+n= 22 cfg=2 k= 11 randomK=[7, 5]  annealedK max= 26 all=[26, 23]  surplus/n=1.182
+n= 23 cfg=2 k= 11 randomK=[2, 5]  annealedK max= 27 all=[22, 27]  surplus/n=1.174
+n= 24 cfg=2 k= 12 randomK=[5, 5]  annealedK max= 33 all=[30, 33]  surplus/n=1.375
+n= 25 cfg=2 k= 12 randomK=[5, 4]  annealedK max= 34 all=[34, 27]  surplus/n=1.360
+n= 26 cfg=2 k= 13 randomK=[4, 7]  annealedK max= 33 all=[31, 33]  surplus/n=1.269
+n= 27 cfg=2 k= 13 randomK=[5, 9]  annealedK max= 34 all=[28, 34]  surplus/n=1.259
+n= 28 cfg=2 k= 14 randomK=[6, 5]  annealedK max= 36 all=[31, 36]  surplus/n=1.286
+n= 29 cfg=2 k= 14 randomK=[4, 8]  annealedK max= 41 all=[34, 41]  surplus/n=1.414
+n= 30 cfg=2 k= 15 randomK=[7, 3]  annealedK max= 35 all=[34, 35]  surplus/n=1.167
+n= 31 cfg=2 k= 15 randomK=[3, 4]  annealedK max= 35 all=[35, 32]  surplus/n=1.129
+n= 32 cfg=2 k= 16 randomK=[5, 12]  annealedK max= 41 all=[41, 39]  surplus/n=1.281
+n= 33 cfg=2 k= 16 randomK=[2, 12]  annealedK max= 48 all=[32, 48]  surplus/n=1.455
+n= 34 cfg=2 k= 17 randomK=[2, 6]  annealedK max= 44 all=[39, 44]  surplus/n=1.294
+n= 35 cfg=2 k= 17 randomK=[6, 7]  annealedK max= 42 all=[42, 40]  surplus/n=1.200
+n= 36 cfg=2 k= 18 randomK=[9, 8]  annealedK max= 45 all=[35, 45]  surplus/n=1.250
+n= 37 cfg=2 k= 18 randomK=[3, 4]  annealedK max= 55 all=[43, 55]  surplus/n=1.486
+n= 38 cfg=2 k= 19 randomK=[6, 10]  annealedK max= 48 all=[46, 48]  surplus/n=1.263
+n= 39 cfg=2 k= 19 randomK=[8, 5]  annealedK max= 50 all=[45, 50]  surplus/n=1.282
+n= 40 cfg=2 k= 20 randomK=[7, 13]  annealedK max= 59 all=[48, 59]  surplus/n=1.475
+n= 41 cfg=1 k= 20 randomK=[4]  annealedK max= 55 all=[55]  surplus/n=1.341
+n= 42 cfg=2 k= 21 randomK=[3, 14]  annealedK max= 63 all=[63, 59]  surplus/n=1.500
+n= 43 cfg=1 k= 21 randomK=[13]  annealedK max= 76 all=[76]  surplus/n=1.767
+n= 44 cfg=2 k= 22 randomK=[6, 7]  annealedK max= 56 all=[56, 53]  surplus/n=1.273
+n= 45 cfg=1 k= 22 randomK=[2]  annealedK max= 56 all=[56]  surplus/n=1.244
+n= 46 cfg=1 k= 23 randomK=[13]  annealedK max= 62 all=[62]  surplus/n=1.348
+n= 48 cfg=1 k= 24 randomK=[4]  annealedK max= 67 all=[67]  surplus/n=1.396
+n= 50 cfg=2 k= 25 randomK=[16, 9]  annealedK max= 76 all=[74, 76]  surplus/n=1.520
+n= 52 cfg=1 k= 26 randomK=[8]  annealedK max= 66 all=[66]  surplus/n=1.269

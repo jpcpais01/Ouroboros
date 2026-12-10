@@ -1,0 +1,17 @@
+p=13 Xmin=5 (0.385 p, 0.987 p/ln p) at a=2 c=12  sqrt(p)=3.6
+p=17 Xmin=6 (0.353 p, 1.000 p/ln p) at a=3 c=13  sqrt(p)=4.1
+p=23 Xmin=9 (0.391 p, 1.227 p/ln p) at a=5 c=11  sqrt(p)=4.8
+p=31 Xmin=9 (0.290 p, 0.997 p/ln p) at a=3 c=27  sqrt(p)=5.6
+p=41 Xmin=10 (0.244 p, 0.906 p/ln p) at a=13 c=27  sqrt(p)=6.4
+p=53 Xmin=17 (0.321 p, 1.273 p/ln p) at a=15 c=11  sqrt(p)=7.3
+p=61 Xmin=17 (0.279 p, 1.146 p/ln p) at a=9 c=21  sqrt(p)=7.8
+p=71 Xmin=18 (0.254 p, 1.081 p/ln p) at a=23 c=47  sqrt(p)=8.4
+p=83 Xmin=25 (0.301 p, 1.331 p/ln p) at a=9 c=43  sqrt(p)=9.1
+p=101 Xmin=24 (0.238 p, 1.097 p/ln p) at a=14 c=75  sqrt(p)=10.0
+p=151 Xmin=42 (0.278 p, 1.396 p/ln p) at a=52 c=98  sqrt(p)=12.3
+p=211 Xmin=60 (0.284 p, 1.522 p/ln p) at a=22 c=169  sqrt(p)=14.5
+p=307 Xmin=74 (0.241 p, 1.380 p/ln p) at a=42 c=184  sqrt(p)=17.5
+p=401 Xmin=74 (0.185 p, 1.106 p/ln p) at a=29 c=289  sqrt(p)=20.0
+p=503 Xmin=127 (0.252 p, 1.571 p/ln p) at a=76 c=159  sqrt(p)=22.4
+p=701 Xmin=155 (0.221 p, 1.449 p/ln p) at a=119 c=347  sqrt(p)=26.5
+p=809 Xmin=165 (0.204 p, 1.366 p/ln p) at a=179 c=631  sqrt(p)=28.4

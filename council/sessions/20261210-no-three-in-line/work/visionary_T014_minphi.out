@@ -1,0 +1,6 @@
+n=11 best_Phi=101 floor=96 best/floor=1.052 best/(n^2 ln n)=0.348 floor/(n^2 ln n)=0.331
+n=20 best_Phi=478 floor=452 best/floor=1.058 best/(n^2 ln n)=0.399 floor/(n^2 ln n)=0.377
+n=40 best_Phi=2790 floor=2426 best/floor=1.150 best/(n^2 ln n)=0.473 floor/(n^2 ln n)=0.411
+n=80 best_Phi=14458 floor=12342 best/floor=1.171 best/(n^2 ln n)=0.516 floor/(n^2 ln n)=0.440
+40 non-axis Phi of witness 2402  E Phi (uniform, Craftsman P1) 3612.6  ratio 0.665
+80 non-axis Phi of witness 13084  E Phi (uniform, Craftsman P1) 19482.6  ratio 0.672

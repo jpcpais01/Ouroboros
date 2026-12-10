@@ -1,0 +1,21 @@
+p=7 one parallel class, #lines (A,B,C)=(0,0,0) cost=0: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,0,1) cost=7: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,0,2) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,0,3) cost=21: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,1,0) cost=7: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,1,1) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,1,2) cost=21: feasible=True ((), (0,), (0, 1))
+p=7 one parallel class, #lines (A,B,C)=(0,2,0) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(0,2,1) cost=21: feasible=True ((), (0, 1), (0,))
+p=7 one parallel class, #lines (A,B,C)=(0,3,0) cost=21: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(1,0,0) cost=7: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(1,0,1) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(1,0,2) cost=21: feasible=True ((0,), (), (0, 1))
+p=7 one parallel class, #lines (A,B,C)=(1,1,0) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(1,1,1) cost=21: feasible=True ((0,), (0,), (0,))
+p=7 one parallel class, #lines (A,B,C)=(1,2,0) cost=21: feasible=True ((0,), (0, 1), ())
+p=7 one parallel class, #lines (A,B,C)=(2,0,0) cost=14: feasible=False 
+p=7 one parallel class, #lines (A,B,C)=(2,0,1) cost=21: feasible=True ((0, 1), (), (0,))
+p=7 one parallel class, #lines (A,B,C)=(2,1,0) cost=21: feasible=True ((0, 1), (0,), ())
+p=7 one parallel class, #lines (A,B,C)=(3,0,0) cost=21: feasible=False 
+p=7 two non-parallel lines (cost 2p-1 or 2p): any feasible = False

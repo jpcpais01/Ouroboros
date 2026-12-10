@@ -1,0 +1,6 @@
+n=7 B_Phi=4 SA min Phi over 2-regular=7 OK
+n=8 B_Phi=8 SA min Phi over 2-regular=8 OK
+n=9 B_Phi=14 SA min Phi over 2-regular=17 OK
+n=10 B_Phi=20 SA min Phi over 2-regular=32 OK
+n=11 B_Phi=28 SA min Phi over 2-regular=49 OK
+n=12 B_Phi=36 SA min Phi over 2-regular=62 OK

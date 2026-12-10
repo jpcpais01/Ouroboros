@@ -1,0 +1,86 @@
+SURVIVOR p=5 k1=1 k2=3
+SURVIVOR p=5 k1=2 k2=3
+SURVIVOR p=5 k1=2 k2=4
+p=5 pairs=6 survivors=3 needed_diagonals=1 mean_scan=6.50
+SURVIVOR p=7 k1=1 k2=6
+SURVIVOR p=7 k1=2 k2=3
+SURVIVOR p=7 k1=4 k2=5
+p=7 pairs=15 survivors=3 needed_diagonals=4 mean_scan=6.07
+SURVIVOR p=11 k1=5 k2=6
+p=11 pairs=45 survivors=1 needed_diagonals=10 mean_scan=5.31
+SURVIVOR p=13 k1=3 k2=5
+SURVIVOR p=13 k1=8 k2=10
+p=13 pairs=66 survivors=2 needed_diagonals=10 mean_scan=5.24
+SURVIVOR p=17 k1=6 k2=9
+SURVIVOR p=17 k1=8 k2=11
+p=17 pairs=120 survivors=2 needed_diagonals=11 mean_scan=4.95
+SURVIVOR p=19 k1=6 k2=13
+p=19 pairs=153 survivors=1 needed_diagonals=9 mean_scan=4.26
+p=23 pairs=231 survivors=0 needed_diagonals=13 mean_scan=4.45
+p=29 pairs=378 survivors=0 needed_diagonals=3 mean_scan=3.66
+p=31 pairs=435 survivors=0 needed_diagonals=6 mean_scan=3.77
+p=37 pairs=630 survivors=0 needed_diagonals=5 mean_scan=3.72
+p=41 pairs=780 survivors=0 needed_diagonals=1 mean_scan=3.54
+p=43 pairs=861 survivors=0 needed_diagonals=0 mean_scan=3.51
+p=47 pairs=1035 survivors=0 needed_diagonals=1 mean_scan=3.47
+p=53 pairs=1326 survivors=0 needed_diagonals=0 mean_scan=3.48
+p=59 pairs=1653 survivors=0 needed_diagonals=0 mean_scan=3.49
+p=61 pairs=1770 survivors=0 needed_diagonals=0 mean_scan=3.49
+p=67 pairs=2145 survivors=0 needed_diagonals=0 mean_scan=3.42
+p=71 pairs=2415 survivors=0 needed_diagonals=0 mean_scan=3.51
+p=73 pairs=2556 survivors=0 needed_diagonals=1 mean_scan=3.51
+p=79 pairs=3003 survivors=0 needed_diagonals=0 mean_scan=3.49
+p=83 pairs=3321 survivors=0 needed_diagonals=0 mean_scan=3.47
+p=89 pairs=3828 survivors=0 needed_diagonals=0 mean_scan=3.45
+p=97 pairs=4560 survivors=0 needed_diagonals=0 mean_scan=3.51
+p=101 pairs=4950 survivors=0 needed_diagonals=0 mean_scan=3.49
+p=103 pairs=5151 survivors=0 needed_diagonals=0 mean_scan=3.50
+p=107 pairs=5565 survivors=0 needed_diagonals=0 mean_scan=3.54
+p=109 pairs=5778 survivors=0 needed_diagonals=0 mean_scan=3.47
+p=113 pairs=6216 survivors=0 needed_diagonals=0 mean_scan=3.49
+p=127 pairs=7875 survivors=0 needed_diagonals=0 mean_scan=3.50
+p=131 pairs=8385 survivors=0 needed_diagonals=0 mean_scan=3.48
+p=137 pairs=9180 survivors=0 needed_diagonals=0 mean_scan=3.52
+p=139 pairs=9453 survivors=0 needed_diagonals=0 mean_scan=3.50
+p=149 pairs=10878 survivors=0 needed_diagonals=0 mean_scan=3.53
+p=151 pairs=11175 survivors=0 needed_diagonals=0 mean_scan=3.55
+p=157 pairs=12090 survivors=0 needed_diagonals=0 mean_scan=3.50
+p=163 pairs=13041 survivors=0 needed_diagonals=0 mean_scan=3.52
+p=167 pairs=13695 survivors=0 needed_diagonals=0 mean_scan=3.54
+p=173 pairs=14706 survivors=0 needed_diagonals=0 mean_scan=3.52
+p=179 pairs=15753 survivors=0 needed_diagonals=0 mean_scan=3.53
+p=181 pairs=16110 survivors=0 needed_diagonals=0 mean_scan=3.52
+p=191 pairs=17955 survivors=0 needed_diagonals=0 mean_scan=3.53
+p=193 pairs=18336 survivors=0 needed_diagonals=0 mean_scan=3.52
+p=197 pairs=19110 survivors=0 needed_diagonals=0 mean_scan=3.53
+p=199 pairs=19503 survivors=0 needed_diagonals=0 mean_scan=3.53
+p=503 pairs=125751 survivors=0 needed_diagonals=0 mean_scan=3.55
+p=509 pairs=128778 survivors=0 needed_diagonals=0 mean_scan=3.55
+p=1009 pairs=507528 survivors=0 needed_diagonals=0 mean_scan=3.56
+p=2003 pairs=2003001 survivors=0 needed_diagonals=0 mean_scan=3.57
+p=2503 pairs=3128751 survivors=0 needed_diagonals=0 mean_scan=3.57
+p=3001 pairs=4498500 survivors=0 needed_diagonals=0 mean_scan=3.57
+p=4001 pairs=7998000 survivors=0 needed_diagonals=0 mean_scan=3.57
+p=4003 pairs=8006001 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=4007 pairs=8022015 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=4507 pairs=10149765 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=5003 pairs=12507501 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=5009 pairs=12537528 survivors=0 needed_diagonals=0 mean_scan=3.57
+p=5501 pairs=15122250 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=5503 pairs=15133251 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=5507 pairs=15155265 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=6007 pairs=18033015 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=7001 pairs=24496500 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=7507 pairs=28166265 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=8009 pairs=32060028 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=8501 pairs=36120750 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9001 pairs=40495500 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9007 pairs=40549515 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9643 pairs=46479261 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9649 pairs=46537128 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9661 pairs=46652970 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9677 pairs=46807650 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9679 pairs=46827003 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9689 pairs=46923828 survivors=0 needed_diagonals=0 mean_scan=3.58
+p=9697 pairs=47001360 survivors=0 needed_diagonals=0 mean_scan=3.58
+TOTAL primes in [5,9700]: pairs=17215958520 survivors=12

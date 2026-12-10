@@ -1,0 +1,24 @@
+== (1),(2): sizes of E* and max |S*_h| / sqrt p (all h != 0) ==
+p=31 k=(5,19) |E*|=20 (Hasse floor 16.9) max|S_h|=19.19 = 3.446 sqrt p (bound 8)
+p=31 k=(28,26) |E*|=28 (Hasse floor 16.9) max|S_h|=22.15 = 3.978 sqrt p (bound 8)
+p=53 k=(49,5) |E*|=44 (Hasse floor 35.4) max|S_h|=31.92 = 4.385 sqrt p (bound 8)
+p=53 k=(17,8) |E*|=44 (Hasse floor 35.4) max|S_h|=28.38 = 3.898 sqrt p (bound 8)
+p=79 k=(64,58) |E*|=80 (Hasse floor 58.2) max|S_h|=41.84 = 4.708 sqrt p (bound 8)
+p=79 k=(61,49) |E*|=84 (Hasse floor 58.2) max|S_h|=41.14 = 4.629 sqrt p (bound 8)
+p=101 k=(27,13) |E*|=100 (Hasse floor 77.9) max|S_h|=50.30 = 5.005 sqrt p (bound 8)
+p=101 k=(63,4) |E*|=112 (Hasse floor 77.9) max|S_h|=52.81 = 5.254 sqrt p (bound 8)
+== (3): exact Q vs explicit lower bound ==
+p=101 |A|/p^3=0.07614 Q=72 (2/3)|E*|=67 lower bound=-68.3
+p=1009 |A|/p^3=0.08259 Q=664 (2/3)|E*|=651 lower bound=-155.3
+p=10007 |A|/p^3=0.08331 Q=6720 (2/3)|E*|=6624 lower bound=83.1
+p=20011 |A|/p^3=0.08332 Q=13648 (2/3)|E*|=13475 lower bound=606.1
+== (4): explicit p0 ==
+first prime with explicit bound Q > 2: 8167 bound 2.28
+primes in [p, p+4000] where it fails again: []
+p~9000: bound on Q = 37.7;  bad antidiagonals >= (Q-2)/4 = 8.9; ratio to p/48 = 0.048
+p~9500: bound on Q = 59.9;  bad antidiagonals >= (Q-2)/4 = 14.5; ratio to p/48 = 0.073
+p~10000: bound on Q = 82.6;  bad antidiagonals >= (Q-2)/4 = 20.1; ratio to p/48 = 0.097
+p~12000: bound on Q = 177.6;  bad antidiagonals >= (Q-2)/4 = 43.9; ratio to p/48 = 0.176
+p~20000: bound on Q = 605.2;  bad antidiagonals >= (Q-2)/4 = 150.8; ratio to p/48 = 0.362
+p~50000: bound on Q = 2488.9;  bad antidiagonals >= (Q-2)/4 = 621.7; ratio to p/48 = 0.597
+p~1000000: bound on Q = 75832.6;  bad antidiagonals >= (Q-2)/4 = 18957.6; ratio to p/48 = 0.910
