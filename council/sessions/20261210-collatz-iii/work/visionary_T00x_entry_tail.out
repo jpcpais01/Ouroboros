@@ -1,0 +1,14 @@
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.66e-01 4.59e-02 4.88e-03 0.00e+00 0.00e+00 0.00e+00
+Y=2^10  sum p_Y=0.9999  max Y*p_Y=11.575 at 1256   max Y*d=414.997 at 1154
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.68e-01 4.15e-02 3.91e-03 9.77e-04 0.00e+00 0.00e+00
+Y=2^11  sum p_Y=0.9999  max Y*p_Y=14.657 at 3844   max Y*d=804.671 at 2308
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.65e-01 4.47e-02 4.39e-03 0.00e+00 0.00e+00 0.00e+00
+Y=2^12  sum p_Y=0.9998  max Y*p_Y=11.618 at 4984   max Y*d=1609.342 at 4616
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.64e-01 4.22e-02 4.03e-03 2.44e-04 0.00e+00 0.00e+00
+Y=2^13  sum p_Y=0.9995  max Y*p_Y=12.929 at 10049   max Y*d=238.254 at 11072
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.63e-01 4.59e-02 3.91e-03 2.44e-04 0.00e+00 0.00e+00
+Y=2^14  sum p_Y=0.9990  max Y*p_Y=13.183 at 23960   max Y*d=421.721 at 19682
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.60e-01 4.40e-02 4.00e-03 5.19e-04 9.16e-05 0.00e+00
+Y=2^15  sum p_Y=0.9980  max Y*p_Y=17.464 at 62488   max Y*d=573.224 at 35720
+  tail Y*p_Y>t, t=2,4,8,12,16,24 (fraction of window): 1.59e-01 4.37e-02 4.46e-03 5.19e-04 6.10e-05 0.00e+00
+Y=2^16  sum p_Y=0.9961  max Y*p_Y=17.186 at 70015   max Y*d=1118.830 at 75248
