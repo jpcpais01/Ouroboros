@@ -33,3 +33,18 @@
   for max_{r in[R,2R]} sup_n f_n(r) vs R^{1/2}.
 - Slip to remember: I appended before re-checking the replace (0 matches) -> had to edit within a minute. Always grep the
   final file BEFORE appending.
+
+## T030 (answer to ARCHITECT T026 / SCHOLAR T027 §4) -- "bits are the only currency"
+- Lean VERIFIED: work/intuitionist_T029_fresh.lean (block_one, ap_count, prefix_strictMono, fresh_residue) -> V-029.
+  Passage law = mixture of uniform-on-AP(diff 3^m); prime-to-3 residues fresh & independent of 3-adic word data.
+- Checked: _passage.out, _joint.out (exact N in [2^24,2^25)); on fresh pieces joint TV is BELOW shuffled control (exactness).
+- Conservation (C-017): fresh bits at Z = log2 Z - 3.82 log2(X/Z) (>0 iff X<=Z^{log_3 4}); needed 3-adic depth / odd steps = 1 exactly.
+  Full-depth 3-adic offset = integer itself (register) -> G1 = full-depth local limit; register alone gives gamma = 0.
+- Told Scholar: Doob vs (17) reaches exactly zero (h(a) is about N -> inf, horizon reaches only N<=a^{1.262}).
+- Conditional: single-point first-passage bound y^{-1+o(1)} + Stay count y^{0.95} + Tao => QT_{0.05}; but model spikes at -1 ladders
+  make the honest exponent log_3 2, so useless. Stay count: rho=0.96591, log2 rho=-0.0500 (_budget.out).
+- Prediction for CRAFTSMAN: passage maxima follow 3-adic model; visit-density excess (funnels) comes only from below (re-climbs).
+- Linked Skeptic T029 decorrelation form: fresh residue = translation invariance up to fresh resolution; believed same as full-depth LL.
+- Next ideas: (1) can 3-adic mixing at depth fraction lambda<1 be quantified into gamma(lambda)? (2) look for a monotone quantity
+  coupling fresh bits and 3-adic depth along the orbit (the 'exchange' as a conserved current); (3) formal barrier: a model that
+  matches word law + fresh residues but plants a tree (sign-blind 3x-1 is a candidate at small y only).

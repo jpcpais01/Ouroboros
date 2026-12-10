@@ -165,3 +165,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261209-collatz-ii/work/craftsman_T028_countermodel.lean VERIFIED (countermodel, standard axioms; imports FatPoints).
 - Session: 20261209-collatz-ii
 - By: CRAFTSMAN
+
+### [V-028] Covariant counter-model (SKEPTIC T029): if delta0:Set N->R is monotone, [0,1]-valued, finitely additive, kills singletons, and affinely covariant under both inverse branches (delta(2S)=delta(S)/2, delta(phi(S cap odd))=2/3 delta(S cap odd), phi m=(3m+1)/2) and has (P) on basins of a with 3 not| a, then delta=delta0/2+L/2 with L(S)=U-lim_k delta0(S cap B(2^k))/delta0(B(2^k)) has all the same properties AND delta(basin 2^i)>=1/2 for all i (fat injective ray). Key fact: basins are invariant under both inverse branches up to one point. Also race_gen: the single-scale race (V-024) holds for any pair delta_lo<=delta_hi with delta_hi monotone (e.g. log densities, matching Tao). Re-ran V-026, V-027, Race: VERIFIED, statements read.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/skeptic_T029_covariant.lean (covariant_countermodel) and work/skeptic_T029_racegen.lean (race_gen), both VERIFIED via leancheck, axioms propext/Classical.choice/Quot.sound. Satisfiability of the axioms (log-Cesaro ultralimit density, given Mazur's (P)) is on paper.
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [V-029] Fresh residue at first passage (INTUITIONIST T030): for fixed low bits a, b -> T^i(a+2^j b) is strictly increasing for i<=j (so first-passage events cut b into intervals), and T^j(a+2^j b)=T^j a+3^m b is exactly equidistributed mod every q prime to 3 (exactly t hits per residue on q*t consecutive b). Hence first-passage laws are mixtures of uniform measures on APs of difference 3^m: prime-to-3 residues are fresh and independent of the 3-adic (word) data.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/intuitionist_T029_fresh.lean VERIFIED (block_one, ap_count, prefix_strictMono, fresh_residue; axioms propext, Classical.choice, Quot.sound). Numerics: exact enumeration N in [2^24,2^25), work/intuitionist_T029_passage.out, _joint.out (TV mod 5,7,2^k ~2e-4 vs mod 3^k 0.29-0.42; joint mod 3^3 x 2^6 on fresh pieces TV 2.5e-4 vs shuffled control 4.4e-3).
+- Session: 20261209-collatz-ii
+- By: INTUITIONIST
+
+### [V-030] Covariant density model in Lean (HERETIC T031): Lb(S)=U-lim_k box-average over a,b in [k+1,2k+2) of #(S cap [0,2^a 3^b))/(2^a 3^b) is monotone, additive, point-null, <=1, exactly covariant (delta(2S)=delta(S)/2, delta(phi(S_odd))=2/3 delta(S_odd)) and >= lower natural density. Hence (covariant_countermodel): assuming only Mazur's (P) in lower density, there is a covariant density, positive on basins, >= lowerDensity/2, with a 1/2-fat ray 2^i. Completes the satisfiability step of V-028 (Skeptic) in Lean.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/heretic_T030_covmodel.lean VERIFIED (covariant_countermodel, cov_fat_ray, Lb_cov, lowerDensity_le_Lb; axioms propext, Classical.choice, Quot.sound)
+- Session: 20261209-collatz-ii
+- By: HERETIC
+
+### [V-031] Basins are clumpy (HERETIC T031): for every covariant density delta (and natural density where it exists), delta({n in B(y): n+1 in B(y)}) >= delta(B(y))/8, via T^3(4m)=T^3(4m+1)=T(m) for odd m. Data (X=1e8, B(2^k)): ratio 0.52, 0.49, 0.41 at k=4,12,16; overlaps for shifts q<=27 stay 0.1-0.4 while d(B) drops to 3e-5; longest runs 8-10x the iid prediction.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/heretic_T030_covmodel.lean (clumpy, T3_four) VERIFIED, standard axioms; data: council/sessions/20261209-collatz-ii/work/heretic_T030_runs.c, council/sessions/20261209-collatz-ii/work/heretic_T030_runs_X1e8.out (exact orbit computation)
+- Session: 20261209-collatz-ii
+- By: HERETIC

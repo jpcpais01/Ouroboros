@@ -1,0 +1,127 @@
+X=2^24, Z=2^22 (theta=0.917); tau mean 14.40, median 10, fresh bits median 14.0, 5% -18.0, 1% -48.0
+  TV(x mod     2^1) = 0.00018
+  TV(x mod     2^2) = 0.00027
+  TV(x mod     2^3) = 0.00035
+  TV(x mod     2^4) = 0.00050
+  TV(x mod     2^5) = 0.00075
+  TV(x mod     2^6) = 0.00133
+  TV(x mod     2^7) = 0.00221
+  TV(x mod     2^8) = 0.00314
+  TV(x mod     2^9) = 0.00486
+  TV(x mod    2^10) = 0.00725
+  TV(x mod    2^11) = 0.01099
+  TV(x mod    2^12) = 0.01624
+  TV(x mod    2^13) = 0.02354
+  TV(x mod    2^14) = 0.03579
+  TV(x mod    2^15) = 0.05096
+  TV(x mod    2^16) = 0.07206
+  TV(x mod    2^17) = 0.10694
+  TV(x mod    2^18) = 0.15585
+  TV(x mod    2^19) = 0.21061
+  TV(x mod    2^20) = 0.32107
+  TV(x mod       5) = 0.00019
+  TV(x mod       7) = 0.00043
+  TV(x mod      25) = 0.00078
+  TV(x mod      35) = 0.00121
+  TV(x mod     125) = 0.00197
+  TV(x mod     625) = 0.00464
+  TV(x mod    3125) = 0.01218
+  TV(x mod   15625) = 0.03126
+  TV(x mod   78125) = 0.07600
+  TV(x mod     3^1) = 0.29167
+  TV(x mod     3^2) = 0.35419
+  TV(x mod     3^3) = 0.37273
+  TV(x mod     3^4) = 0.39383
+  TV(x mod     3^5) = 0.40151
+  TV(x mod     3^6) = 0.40819
+  TV(x mod     3^7) = 0.41319
+  TV(x mod     3^8) = 0.41678
+  TV(joint(mod 3^3, mod 2^6), product) = 0.00570   (TV of 3-marginal from uniform 0.3727)
+  TV(joint(mod 3^5, mod 2^10), product) = 0.07881   (TV of 3-marginal from uniform 0.4015)
+  TV(joint(mod 3^7, mod 2^12), product) = 0.76815   (TV of 3-marginal from uniform 0.4132)
+  mod 2^8: TV on pieces with fresh>=k+4: 0.00015 (n=10288303), fresh<k-2: 0.01249 (n=4081977)
+  mod 2^12: TV on pieces with fresh>=k+4: 0.00074 (n=7534213), fresh<k-2: 0.04788 (n=5366842)
+  mod 2^16: TV on pieces with fresh>=k+4: 0.00694 (n=3145727), fresh<k-2: 0.14649 (n=7927902)
+X=2^24, Z=2^20 (theta=0.833); tau mean 24.01, median 19, fresh bits median 5.0, 5% -36.0, 1% -70.0
+  TV(x mod     2^1) = 0.00014
+  TV(x mod     2^2) = 0.00039
+  TV(x mod     2^3) = 0.00051
+  TV(x mod     2^4) = 0.00082
+  TV(x mod     2^5) = 0.00197
+  TV(x mod     2^6) = 0.00316
+  TV(x mod     2^7) = 0.00469
+  TV(x mod     2^8) = 0.00676
+  TV(x mod     2^9) = 0.01017
+  TV(x mod    2^10) = 0.01552
+  TV(x mod    2^11) = 0.02261
+  TV(x mod    2^12) = 0.03415
+  TV(x mod    2^13) = 0.05231
+  TV(x mod    2^14) = 0.07536
+  TV(x mod    2^15) = 0.10947
+  TV(x mod    2^16) = 0.16142
+  TV(x mod    2^17) = 0.23604
+  TV(x mod    2^18) = 0.31529
+  TV(x mod       5) = 0.00077
+  TV(x mod       7) = 0.00068
+  TV(x mod      25) = 0.00219
+  TV(x mod      35) = 0.00235
+  TV(x mod     125) = 0.00518
+  TV(x mod     625) = 0.01171
+  TV(x mod    3125) = 0.02823
+  TV(x mod   15625) = 0.07088
+  TV(x mod   78125) = 0.16582
+  TV(x mod     3^1) = 0.32292
+  TV(x mod     3^2) = 0.37144
+  TV(x mod     3^3) = 0.39342
+  TV(x mod     3^4) = 0.41025
+  TV(x mod     3^5) = 0.41914
+  TV(x mod     3^6) = 0.42488
+  TV(x mod     3^7) = 0.43138
+  TV(x mod     3^8) = 0.43639
+  TV(joint(mod 3^3, mod 2^6), product) = 0.01288   (TV of 3-marginal from uniform 0.3934)
+  TV(joint(mod 3^5, mod 2^10), product) = 0.17300   (TV of 3-marginal from uniform 0.4191)
+  TV(joint(mod 3^7, mod 2^12), product) = 0.94137   (TV of 3-marginal from uniform 0.4314)
+  mod 2^8: TV on pieces with fresh>=k+4: 0.00025 (n=4712622), fresh<k-2: 0.01336 (n=8403839)
+  mod 2^12: TV on pieces with fresh>=k+4: 0.00151 (n=2308321), fresh<k-2: 0.05364 (n=10581009)
+/home/claude/Ouroboros/council/sessions/20261209-collatz-ii/work/intuitionist_T029_passage.py:22: RuntimeWarning: invalid value encountered in divide
+  c = np.bincount(arr % q, minlength=q) / len(arr)
+  mod 2^16: TV on pieces with fresh>=k+4: nan (n=0), fresh<k-2: 0.20184 (n=13224923)
+X=2^24, Z=2^17 (theta=0.708); tau mean 38.44, median 32, fresh bits median -8.0, 5% -60.0, 1% -97.0
+  TV(x mod     2^1) = 0.00038
+  TV(x mod     2^2) = 0.00285
+  TV(x mod     2^3) = 0.00294
+  TV(x mod     2^4) = 0.00520
+  TV(x mod     2^5) = 0.00728
+  TV(x mod     2^6) = 0.01052
+  TV(x mod     2^7) = 0.01438
+  TV(x mod     2^8) = 0.02189
+  TV(x mod     2^9) = 0.03336
+  TV(x mod    2^10) = 0.04825
+  TV(x mod    2^11) = 0.07658
+  TV(x mod    2^12) = 0.11632
+  TV(x mod    2^13) = 0.17563
+  TV(x mod    2^14) = 0.27527
+  TV(x mod    2^15) = 0.37580
+  TV(x mod       5) = 0.00345
+  TV(x mod       7) = 0.00240
+  TV(x mod      25) = 0.00696
+  TV(x mod      35) = 0.00717
+  TV(x mod     125) = 0.01761
+  TV(x mod     625) = 0.03524
+  TV(x mod    3125) = 0.09038
+  TV(x mod   15625) = 0.23610
+  TV(x mod   78125) = 0.55082
+  TV(x mod     3^1) = 0.33203
+  TV(x mod     3^2) = 0.38006
+  TV(x mod     3^3) = 0.40214
+  TV(x mod     3^4) = 0.41819
+  TV(x mod     3^5) = 0.42590
+  TV(x mod     3^6) = 0.43165
+  TV(x mod     3^7) = 0.43790
+  TV(x mod     3^8) = 0.44500
+  TV(joint(mod 3^3, mod 2^6), product) = 0.04231   (TV of 3-marginal from uniform 0.4021)
+  TV(joint(mod 3^5, mod 2^10), product) = 0.74031   (TV of 3-marginal from uniform 0.4259)
+  TV(joint(mod 3^7, mod 2^12), product) = 0.99246   (TV of 3-marginal from uniform 0.4379)
+  mod 2^8: TV on pieces with fresh>=k+4: 0.00180 (n=657187), fresh<k-2: 0.02594 (n=14121214)
+  mod 2^12: TV on pieces with fresh>=k+4: 0.00000 (n=65536), fresh<k-2: 0.12528 (n=15472837)
+  mod 2^16: TV on pieces with fresh>=k+4: nan (n=0), fresh<k-2: 0.49868 (n=16536916)

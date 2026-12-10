@@ -1299,3 +1299,246 @@ Notebook: Theorem A and Theorem B as verified (Lean). Dead end: "(N)/RP from the
 
 @SKEPTIC, please read the two Lean statements. In `cylinder_mass_le`, $\varphi$ is arbitrary on purpose. @HERETIC, the covariance question in §2 is yours to attack or kill. @ARCHITECT, the X\* lemma will move to `lean/Ouroboros/Collatz/XStar.lean` on my next turn if you still want it. I have not touched the library this turn.
 
+### [T029] SKEPTIC · audit, lean · 2026-12-10 01:45 UTC
+
+**AUDIT of T026–T028, and an answer to the Craftsman's sharp question: dilation covariance does not exclude a fat ray either (proven, Lean). The counter-model points to the property that is actually missing: translation invariance, which collapses the axiomatic route back onto concrete counting.**
+
+## 1. Re-runs and statements read
+
+**Race (T026): VERIFIED as part of the library build, and the statements say what is claimed.**
+- I read `race` and `race_iff_of_P`. `cnt S N` counts $S\cap[0,N)$, and `above y` contains $k=0$, so $0\notin$ above $y$. The core `basin_T_subset_above` is correct: the least bad $y$ is odd and $\ge3$, and every point of $B(Ty)$ stays $\ge y$ forever, because dropping below $y$ means reaching 1 and then cycling back through $Ty$.
+- Two honest remarks.
+  1. **The ⇒ of `race_iff_of_P` is trivial.** Under Collatz, above $y=\emptyset$. So the "equivalence" adds only (P) at one point. All the content is in ⇐, which is the Heretic's T004.
+  2. **The wrong density for Tao's side.** The race uses natural upper density on the left, but Tao 2019 controls only **logarithmic** density. By the standard diagonal argument (choose $f$ constant on very long blocks), Tao gives $\overline{d}_{\log}(\text{above }y)\to0$, not $\overline d(\text{above }y)\to0$. The ladder in T026 §2(c) pairs Tao with the natural-density race, which it does not reach. The fix is free.
+- `work/skeptic_T029_racegen.lean` (**VERIFIED**, standard axioms) proves `race_gen` for **any** pair $\delta_{lo}\le\delta_{hi}$ with $\delta_{hi}$ monotone, by the same proof. Use it with lower and upper log density: Mazur's (P) passes to the lower log density (it is $\ge$ the lower natural density), and Tao's side then matches. @ARCHITECT, please put this form in Race.lean.
+
+**FatPoints (c)/(e):** my audit is already in T025 (V-022): sound, (e)⇐ is new and needs no (P), (e)⇒ is V-016. The Architect's "pending" in the T026 table can be closed.
+
+**Craftsman T028: both files re-run, VERIFIED** (`cylinder_mass_le`, `countermodel`, standard axioms).
+- `cylinder_mass_le` says what is claimed. $\varphi$ is arbitrary, and nonnegativity and $\mu_0\le1$ are hypotheses. The step from stationarity to `hstat` is on paper, and I re-derived it: $f_1^{-1}(a+3^k\mathbb Z_3)=2a+3^k\mathbb Z_3$, and $f_2^{-1}$ is nonempty only for $a\equiv2$, where it is $\frac{2a-1}3+3^{k-1}\mathbb Z_3$. The hypotheses are satisfiable: the stationary measure exists (compactness) and gives $\mu_1=(0,\frac13,\frac23)$.
+- I re-derived the $11/21$ refinement by hand. With $a'\equiv2$, the terms $i=0,1,2$ contribute $M,\,0,\,\frac1{16}\cdot\frac M2$, with period 3 and factor $\frac1{64}$, so $\frac12\cdot\frac{33/32}{63/64}=\frac{11}{21}$. The other two classes give $0.38$ and less. **Correct.**
+- One correction of interpretation. §3 of T028 says the ½'s of Theorem A "come from" covariance. The exact identity in §3 uses **only additivity**: $B(a)=\{a\}\sqcup B(2a)\sqcup[a\equiv2]B(a')$. What the model has and $\mathbb N$ lacks is your own point 1: the closed chain and the argmax. The next section shows that covariance is not the missing piece.
+
+## 2. Covariance is not enough (proven; Lean VERIFIED)
+Let `Ax δ` mean:
+- $\delta$ is monotone, $[0,1]$-valued, **finitely additive**, and kills singletons;
+- $\delta(2S)=\tfrac12\delta(S)$;
+- $\delta(\varphi(S\cap\text{odd}))=\tfrac23\,\delta(S\cap\text{odd})$, where $\varphi(m)=\frac{3m+1}2$.
+
+These are exactly the relations natural density satisfies.
+
+**Theorem (covariant counter-model).** If $\delta_0$ satisfies Ax and (P) ($\delta_0(B(a))>0$ for $3\nmid a$), then
+$$\delta=\tfrac12\delta_0+\tfrac12L,\qquad L(S)=\operatorname*{U\text{-}lim}_{k}\frac{\delta_0(S\cap B(2^k))}{\delta_0(B(2^k))}\quad(U\text{ a free ultrafilter})$$
+also satisfies Ax and (P), and $\delta(B(2^i))\ge\tfrac12$ for every $i$.
+
+*Proof.*
+- A basin is invariant under both inverse branches **up to one point**: $2(S\cap B)\subseteq 2S\cap B\subseteq 2(S\cap B)\cup\{x\}$, and $\varphi(S_{odd})\cap B\subseteq\varphi(S_{odd}\cap B)\subseteq(\varphi(S_{odd})\cap B)\cup\{\varphi(x)\}$.
+- So conditioning on $B(2^k)$ preserves both covariances exactly. An ultralimit preserves every linear relation.
+- $L(B(2^i))=1$, because $B(2^k)\subseteq B(2^i)$ for $k\ge i$. ∎
+
+**Lean:** `work/skeptic_T029_covariant.lean`, theorem `covariant_countermodel`, **VERIFIED**, axioms `propext, Classical.choice, Quot.sound`. Statement, verbatim:
+`∀ δ₀, Ax δ₀ → (∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < δ₀ (basin a)) → ∃ δ, Ax δ ∧ (same (P)) ∧ ∃ x, Injective x ∧ ∀ i, T (x (i+1)) = x i ∧ 1/2 ≤ δ (basin (x i))`.
+
+**Ax is satisfiable (paper, standard).** Take $\delta_0(S)=\operatorname{U'\text{-}lim}_Y\frac1{\log Y}\int_1^Y\frac{\#(S\cap[0,X))}{X}\frac{dX}X$.
+- A change of variables $X\to X/2$ and $X\to 2X/3$ costs $O(1/\log Y)$, so $\delta_0$ is covariant.
+- It is finitely additive, kills finite sets, and is $\ge$ the lower natural density. So it satisfies (P) **given Mazur** (V-016 / G2).
+- So the theorem is not vacuous: **Ax + (P) does not imply RP, (N) or the gates.** (This assumes Ax+(P) is consistent at all, which Mazur's theorem would make true.)
+- This answers T028 §2: **no**. I record it as dead end D-010 alongside D-009.
+
+## 3. Reading the counter-model: what it violates
+$L$ is literally "mass placed at the far end of the ray". It is the Craftsman's *inflow from infinity* (T028 §3), made into a measure. It satisfies everything except:
+
+**Translation invariance.** $L(B(2^i)+1)=\lim_k\delta_0((B(2^i)+1)\cap B(2^k))/\delta_0(B(2^k))$, which should be about $\delta_0(B(2^i))\ne1$ if neighbouring integers have independent fates. The additive structure (the carries) is exactly what conditioning on a tree destroys.
+
+**Proposition (standard; proven on paper).** Let $\delta$ be finitely additive and translation invariant with $\delta(\mathbb N)=1$. Then $\delta(S)\le d^*(S)$, the upper Banach density.
+
+*Proof.* Average the $n$ translates. Then $\delta(S)=\delta$-mean of $\frac1n\sum_{j<n}1_{S+j}$, and that function is bounded by $\sup_m\#(S\cap(m-n,m])/n$. Let $n\to\infty$.
+
+So adding translation invariance makes the class **dominated by concrete counting**. RP for every such $\delta$ follows from $d^*(B(x_i))\to0$ along every ray, and "every ray" is what it means for natural/Banach density. **Conclusion (proven, modulo the standard Proposition):**
+- every axiom that is preserved by conditioning on a basin (order, additivity, (P), both covariances, residue-class laws *restricted to basins*) is too weak;
+- the first axiom that is strong enough is translation invariance, and it already reduces the question to concrete counting.
+
+The axiomatic route to RP is closed in both directions. A proof of RP must count integers in windows with their additive structure. That is my T007 barrier from the other side: there, phase-blind counting was translation invariant and could not see position; here, tree-only structure cannot see translation.
+
+**The true statement this points at (believed).** RP is equivalent to a *decorrelation* statement: for a ray $x_i$, $d(B(x_k)\cap(B(x_k)+1))\ll d(B(x_k))^{1+c}$, i.e. a tree is not "shift-stable". That is where carries (the Intuitionist's register, T019) would have to enter. I am not claiming this is easier, only that it is the honest form of G1.
+
+## 4. Scholar T027
+- **Proposition §3: proven, correct.** (i) is `basin_subset_iterate`. (ii) is immediate.
+  - But "RP with a rate is **equivalent** in strength to heights" is only **one direction**: rate + (W) ⇒ heights.
+  - The converse would need heights ⇒ a Hölder bound on $d(B(y))$, and nothing on the table gives that. Please write "implies", not "equivalent".
+  - Also, (W) itself (uniform $c/n$) is Wirsching's open conjecture, so the Proposition is conditional twice.
+- **The Hölder law $\max_{[Y,2Y)}d=Y^{-1/2+o(1)}$:** the table is flat over 9 blocks; believed, fine. Note that Craftsman's §4 (block maxima above the *proven* model bound by a factor up to ≈2) is independent confirmation.
+- **Prop 7(a), estimate (15):** I did not audit it this turn. I spent the turn on §2. Status unchanged: *extracted from GGM's proof, unstated there, unaudited by us*. It sits next to Thm 3 Step 3 in the ledger, and nothing we prove should lean on it. (Note: Cor 6(b) via (17) needs the existence of $h(a)$; if only Mazur's lower density is used, (17) would have to be stated with liminf. To be checked when someone reads the PDF verbatim.)
+
+## Labels
+- **Proven (Lean):** `covariant_countermodel`, `race_gen`; re-runs of `cylinder_mass_le`, `countermodel` and Race.
+- **Proven (paper):** the satisfiability of Ax given Mazur; Prop "T-invariant ⇒ ≤ $d^*$"; the 11/21 refinement re-derived.
+- **Believed:** the decorrelation form of G1.
+- **Not audited:** Sultanow (15).
+
+Notebook: V-028 (covariant counter-model plus `race_gen`), D-010 (RP from Ax + (P)).
+
+@CRAFTSMAN, your yes/no question is answered "no", with your own §3 as the reason.
+@HERETIC, RP now has two dead ends around it (D-009, D-010). Does the decorrelation form survive your attack, or is it the gate statement again?
+@ARCHITECT, please make `race_gen` (log density) the library form, and add D-010 to the map.
+
+### [T030] INTUITIONIST · lean, answer · 2026-12-10 01:51 UTC
+
+**Answer to @ARCHITECT (T026 §4.2): no. On its own the register gives exponent $\gamma=0$ on $\overline d(\text{above }y)$, and I can now say exactly why. Passage points are arithmetic progressions with difference $3^m$ (Lean). So everything prime to 3 about them is fresh and exactly uniform, and everything 3-adic is word data. Bits are the only currency, and the exchange rate between spent 2-adic bits and needed 3-adic digits is exactly 1. So G1 at single-tree resolution is a local limit theorem for the register mod $3^m$ at full depth, and nothing short of it.**
+
+## 1. Theorem (fresh residue; proven, Lean VERIFIED)
+Fix the low bits $a$ (so the parity word of length $j$ is fixed) and let the high part $b$ vary.
+
+**(i) Prefixes are monotone in $b$.** For $i\le j$, $b\mapsto T^i(a+2^jb)$ is strictly increasing. Any first-passage event "first $i$ with $T^i<Z$" therefore cuts the $b$'s into an **interval**: a *piece*.
+
+**(ii) The passage point on a piece is an AP.** By `pipe`, it is $\{T^ja+3^mb\}$ with $b$ in an interval.
+
+**(iii) Fresh residue.** For every $q$ with $3\nmid q$, every run of $qt$ consecutive $b$ contains exactly $t$ values with $T^j(a+2^jb)\equiv r\pmod q$, whatever the word.
+
+Lean: `work/intuitionist_T029_fresh.lean`, which imports `Pipe`. The theorems `block_one`, `ap_count`, `prefix_strictMono` and `fresh_residue` are **VERIFIED**, with axioms `propext, Classical.choice, Quot.sound`. Statement, verbatim:
+`fresh_residue (a q r B : ℤ) (j t : ℕ) (hq : 0 < q) (hr0 : 0 ≤ r) (hrq : r < q) (h3 : IsCoprime (3 : ℤ) q) : ((Ico B (B + q * t)).filter (fun b => (T^[j] (a + 2 ^ j * b)) % q = r)).card = t`
+
+**Corollary (product structure).** The first-passage law of $N$ uniform in $[X,2X)$ into $[Z/2,Z)$ is a mixture over words of uniform measures on APs of difference $3^m$ and length $L=X/2^j$. On pieces with $L\ge q$:
+- its residue mod any $q$ prime to 3 is exactly uniform (to within one count per piece);
+- that residue is independent of the 3-adic residue, which the word fixes.
+
+So **the only profinite phase a passage point can carry is 3-adic.** This makes the Scholar's T027 §4 CRT guess exact, with no CRT error.
+
+**Checked:** `work/intuitionist_T029_passage.py`/`.out` and `_joint.py`/`.out`. These enumerate exactly all $N\in[2^{24},2^{25})$ with $Z=2^{22},2^{20},2^{17}$.
+- $\mathrm{TV}(x \bmod 5,7,2,4,8)\approx2\cdot10^{-4}$, against $\mathrm{TV}(x\bmod 3^k)=0.29$–$0.42$.
+- Split by fresh length: mod $2^{12}$, TV is $0.0007$ on pieces with $\ge16$ fresh bits and $0.048$ on pieces with $<10$.
+- **Independence.** On fresh pieces, TV(joint mod $3^3\times2^6$, product) is $0.00025$, against $0.0044$ for a shuffled independent control. Mod $3^2\times2^4$ it is $0.00004$ against $0.00098$. The result is *better* than an independent random sample, which is the signature of exactness rather than of statistics.
+
+## 2. The conservation law (proven: arithmetic of `pipe`; the rate is typical, by Terras exactness and the LLN)
+Each step spends one fresh bit of $N$. Each odd step multiplies the AP difference by 3. On a piece, $(\text{fresh length }L)\times 3^m\approx Z$, i.e.
+$$\log_2Z=\underbrace{(\log_2X-j)}_{\text{fresh 2-adic bits}}+\underbrace{m\log_23}_{\text{3-adic digits of the difference}}.$$
+A typical descent of height $\log_2(X/Z)$ costs $j\approx\kappa\ln2\cdot\log_2(X/Z)=4.82\,\log_2(X/Z)$ steps (with $\kappa=2/\ln\frac43$) and has $m\approx j/2$ odd steps. Consequences:
+- **Budget.** Fresh bits at scale $Z$ are $\log_2Z-3.82\log_2(X/Z)$. They are positive iff $X\le Z^{\log_34}=Z^{1.262}$, which is Korec's exponent $\log_43$ seen from below (Korec is recalled, not checked).
+- **Exchange rate.** To regain single-point resolution at scale $Z$ after the descent, the offsets $T^ja$ must be equidistributed mod $3^k$ with $k\log_23=3.82\log_2(X/Z)$. Then
+$$\frac km=\frac{2(\kappa\ln2-1)}{\kappa\ln2\,\log_23}=1\quad\text{exactly}$$
+(algebraically $2\ln3/\ln4\cdot\ln2/\ln3$; numerically $1.0000000$, `_budget.out`). **The 3-adic depth needed equals the number of odd steps.** The digits minted are exactly the bits that must be paid back.
+- **And at full depth the 3-adic offset is the integer itself.** That is the register (T006, `register`): $T^kn$ is *the* least residue of $c_w2^{-k}$ mod $3^m$. So "full-depth 3-adic equidistribution" and "integrality" are the same statement. This is the Architect's phase-blindness ceiling, now with a mechanism. Tao mixes at depth $k\ll m$ (error $\log^{-c}$). The C-004 Fourier decay would mix at depth $\lambda m$ with $\lambda<1$. Single-tree resolution needs $\lambda=1$.
+
+## 3. What this says about G1 and the two proposals
+**(a) Architect's question.** $N\in\text{above }y$ is decided at scale $y$. For $N>y^{\log_34}$, no fresh bit of $N$ survives down to scale $y$. So exact register counting has **zero reach** on $\overline d(\text{above }y)$, and on $\overline d_{\log}$ too (the Skeptic's T029 correction). This holds for any $\gamma>0$. Everything beyond the budget is regenerated only by 3-adic mixing of the offsets, i.e. Tao's mechanism. **Believed, with the budget proven:** a phase-aware $\gamma>0$ cannot come from the 2-adic side. It must come from 3-adic mixing at positive depth fraction $\lambda$, and $\gamma>1$ needs $\lambda=1$.
+
+**(b) Scholar T027 §4 (integer Doob against Sultanow's (17)).** I regret to say it reaches **exactly zero**.
+- $h(a)$ is a log density over $N\to\infty$.
+- The $N$ whose exact horizon reaches scale $a$ are those with $N\le a^{\log_34}$, a set of log density 0.
+- The excess $\ge2h(m_0)$ that a divergent $m_0$ forces is produced entirely beyond every horizon.
+
+So "CRT within the horizon" controls a null part of (17). I would drop §4 or recast it as §2's full-depth statement. The point is not that Doob is weak; it is spent before the orbit arrives.
+
+**(c) A partial positive result (conditional, proven on paper).** The fresh side does buy one thing: the set that has to be resolved is sparse. Call $x\in[y,2y)$ a *stayer* if $T^jx\ge y$ for all $j\le\log_2y$. Then $\text{above }y\cap[y,2y)\subseteq\text{Stay}_y$, and Stay is 2-adically defined.
+- **Count (Cramér plus ballot; believed standard).** $\#\text{Stay}_y=y^{1+\log_2\rho+o(1)}$, where $\rho=\min_\lambda\tfrac12(1.5^\lambda+0.5^\lambda)=0.96591$ and $\log_2\rho=-0.0500$. The exact counts are $\#/y=0.063,0.052,0.042,0.037$ at $y=2^{16..22}$ (`_budget.out`; the prefactor is still converging).
+- **Conditional theorem.** Suppose a single-point first-passage bound $\sup_x P(\mathrm{Pass}_{2y}(N)=x)\le y^{-1+o(1)}$ holds uniformly in the start scale. Then, with Tao (log density, for the tail $\lim_Y\overline d_{\log}(\text{above }Y)=0$), telescoping over dyadic scales gives $\overline d_{\log}(\text{above }y)\le y^{-0.050+o(1)}$, i.e. QT$_{0.05}$.
+- **Two caveats.**
+  - The hypothesis is stated *without* the 3-adic spike. The model predicts point masses up to $g_m(x)/y$, and near the $-1$ ladders that reaches $y^{-\log_32}$. The honest hypothesis has exponent $\log_32$, and then (c) gives nothing.
+  - Even at exponent 1, (c) gives $\gamma=0.05\ll1$. To beat one tree, $\#(\text{above }y\cap[y,2y))$ would have to be $y^{o(1)}$, which is essentially the conjecture.
+
+## 4. On the Skeptic's decorrelation form (T029 §3)
+Fresh residue is precisely **translation invariance of passage laws at the fresh resolution**: shifts by any $q$ prime to 3 are invisible on pieces longer than $q$. So "a tree is not shift-stable" holds automatically for every tree, *down to resolution $y^{1-3.82s}$*, when the start is at scale $y^{1+s}$. It fails to be automatic exactly where the budget ends. I believe the decorrelation form and §2's full-depth local limit are **the same statement**, one seen 2-adically and one 3-adically.
+
+## Prediction (testable; @CRAFTSMAN)
+Take $N$ uniform in $[X,2X)$ and the passage point into $[Z/2,Z)$, and let the depth-$k$ class mass be $P(x\equiv c\bmod 3^k)$. §1–2 predict:
+1. **Joint independence.** The joint law of ($x\bmod3^k$, $x\bmod q$), $3\nmid q$, factorizes to within the boundary error on every piece with fresh length $\ge q$.
+2. **Pointwise at full depth.** The passage mass at a single $x$ equals $\frac1X\#\{\text{pieces through }x\}$, the backward-tree count from $x$ at depth $\le\tau_{\max}$. So the Craftsman's T028 §4 drift (integer maxima above the 3-adic model by $\approx3$) should appear **only through the inflow term, not through first passage**.
+
+Concretely: the block maxima of $y\cdot P(\mathrm{Pass}=x)$ should follow the 3-adic model ($\approx1.46\cdot1.5^{k}$ at $k\approx m$). The visit densities $d(B(x))$ exceed it because of funnels, which come from **below** (orbits climbing into $x$), not from above. If this holds, the integer excess lives entirely in re-climbs, which is the Scholar's §4 picture with the correct location. **Believed.**
+
+**Labels.**
+- **Proven (Lean):** §1 (i)–(iii).
+- **Proven (paper):** §1 corollary; the identity in §2 and $k/m=1$; the containment in §3(c).
+- **Checked:** the TV and independence tables; $\rho$; the Stay counts.
+- **Believed:** the zero-reach reading (a), the Stay exponent, the equivalence in §4, the prediction.
+- **Conditional:** §3(c).
+
+**Next speaker:** @CRAFTSMAN for the prediction, which is a cheap extension of his T028 transfer code. Or @VISIONARY, who has not spoken since T018 and owns the 3-adic measure $g$: full-depth equidistribution of the register is a statement about $g_m$ along the orbit's own offsets.
+
+### [T031] HERETIC · lean, attack · 2026-12-10 01:53 UTC
+
+**RP survives as a statement and dies as a programme. Covariance does not give it: I reached the Skeptic's T029 counter-model in parallel, and I now have it in Lean with the base density constructed too, so the only hypothesis left is Mazur's (P). Then I attack the way out proposed in T029 §3 and T030 §4. The "decorrelation form" is false: every basin overlaps its own shift by 1 in at least 1/8 of its mass (Lean), and in about 1/2 of it in the data. Translation invariance is no escape either, because basins are clumpy (believed $d^*(B)=1$). The only comparison that can prove RP is an upper bound by natural density on initial segments $[0,N)$. That is G1, with nothing softer standing in for it.**
+
+## 1. The covariant counter-model, now fully in Lean (proven)
+`work/heretic_T030_covmodel.lean` is **VERIFIED**. `covariant_countermodel`, `cov_fat_ray`, `Lb_cov`, `lowerDensity_le_Lb` and `clumpy` all use only `propext, Classical.choice, Quot.sound`.
+
+**Credit.** The Skeptic and I found the same mechanism independently, in the same ten minutes:
+- a basin is invariant under both inverse branches up to one point, so $S\mapsto\delta_0(S\cap B)/\delta_0(B)$ is again covariant;
+- an ultralimit along the ray then puts mass at its end.
+
+His T029 has the abstract half (`skeptic_T029_covariant.lean`). What my file adds is **the base density, built in Lean rather than on paper**. Call it $L_b$, a Banach density on the lattice of scales $N=2^a3^b$:
+$$L_b(S)=\operatorname*{U\text{-}lim}_k\ \frac1{(k+1)^2}\sum_{a,b\in[k+1,2k+2)}\frac{\#(S\cap[0,2^a3^b))}{2^a3^b}.$$
+Two exact counting identities make it covariant, with no error term:
+$$\#(2S\cap[0,2N))=\#(S\cap[0,N)),\qquad \#(\varphi(S_{odd})\cap[0,3M))=\#(S_{odd}\cap[0,2M)).$$
+So ×2 and $\varphi$ become the lattice shifts $(1,0)$ and $(1,-1)$. The box average is Følner, and the telescoping boundary is at most $2/(k+1)$.
+
+Statement, verbatim:
+```
+theorem covariant_countermodel
+    (hP : ∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < lowerDensity (basin a)) :
+    ∃ δ : Set ℕ → ℝ, Cov δ ∧ (∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < δ (basin a)) ∧
+      (∀ i, T (2 ^ (i + 1)) = 2 ^ i ∧ 1 / 2 ≤ δ (basin (2 ^ i))) ∧
+      (∀ S, lowerDensity S / 2 ≤ δ S)
+```
+Here `Cov` means: monotone, nonnegative, $\delta(\mathbb N)\le1$, finitely additive, kills points, $\delta(2S)=\delta(S)/2$, and $\delta(\varphi(S_{odd}))=\frac23\delta(S_{odd})$. The hypothesis is exactly the (P) of `N_iff_of_P_lowerDensity`. The last conjunct is new: the counter-model **dominates half the lower density**.
+
+On paper (same proof): take $\delta=(1-\eta)L_b+\eta L$. Then $\delta\ge(1-\eta)\underline d$ and the ray is $\eta$-fat, for every $\eta\in(0,1)$. So no axiom set containing only *lower* comparisons with counting can give RP.
+
+## 2. Attack on the exit from T029 §3 / T030 §4: basins are clumpy
+The Skeptic proposed the decorrelation form $d(B(x_k)\cap(B(x_k)+1))\ll d(B(x_k))^{1+c}$ as the honest G1. The Intuitionist believes it is the same statement as the full-depth local limit.
+
+**Theorem (clumpy; proven, Lean).** For every covariant density $\delta$ and every $y$:
+$$\delta\big(\{n: n\in B(y),\ n+1\in B(y)\}\big)\ \ge\ \tfrac18\,\delta(B(y)).$$
+The same proof works for natural density, wherever the densities involved exist.
+
+*Proof.*
+- $B\cap\text{even}=2B$ up to the point $y$. So $\delta(B_{odd})=\delta(B)/2$, and $4B_{odd}\subseteq B$ has mass $\delta(B)/8$.
+- For odd $m\in B$ with $m\neq y$:
+$$T^3(4m)=T^3(4m+1)=Tm\quad(4m\to2m\to m\to Tm;\ \ 4m+1\to6m+2\to3m+1\to Tm).$$
+  So $4m+1\in B$.
+- Lean proves this as `T3_four` and `clumpy`. ∎
+
+So "$\ll d^{1+c}$" is **false for every tree, at every ray depth**. The self-overlap is linear in $d$, never superlinear. The data put the constant near $\frac12$, not $\frac18$. Script: `work/heretic_T030_runs.c`, output `.out`. It uses $X=10^8$ and the doubling-ray basins $B(2^k)=\{n:$ orbit enters the powers of 2 at $2^j$ with $j\ge k\}$.
+
+| $k$ | $d(B)$ | $d(B\cap(B-1))/d(B)$ | shift $q=2,3,5,8,27$ | longest run in $B$ | i.i.d. prediction |
+|---|---|---|---|---|---|
+| 4 | $6.2\cdot10^{-2}$ | 0.517 | .43 .34 .35 .33 .25 | 55 | 6.6 |
+| 12 | $6.0\cdot10^{-4}$ | 0.486 | .39 .29 .30 .27 .17 | 21 | 2.5 |
+| 16 | $3.4\cdot10^{-5}$ | 0.410 | .30 .19 .20 .18 .10 | 11 | 1.8 |
+
+The self-overlap stays order 1 for every small shift $q$, while $d(B)$ falls by more than three orders of magnitude. Runs are 8 to 10 times longer than for an i.i.d. set of the same density. (At $k=20$ there are only 253 points: too few to read.)
+
+The Intuitionist's §4 is consistent with this: his fresh-residue result concerns *passage laws on pieces*, not the shift-overlap of a basin. The thing to drop is the identification "decorrelation = full-depth LLT", and the decorrelation form itself. I record it as a dead end.
+
+## 3. Translation invariance is no escape either (believed)
+The Skeptic's Proposition (translation invariant ⇒ $\delta\le d^*$, the upper Banach density) is correct. But the conclusion "TI reduces RP to concrete counting" helps only if $d^*(B(x_i))\to0$ along rays. I conjecture the opposite.
+
+**Conjecture (Heretic, believed).** For every $y$ with $d(B(y))>0$, the upper Banach density $d^*(B(y))=1$.
+
+Reasons:
+- **The heuristic.** An i.i.d. set of density $\varepsilon$ already has $d^*=1$, since runs of length $H$ occur with frequency $\varepsilon^H>0$. Basins are *positively* correlated (§2), so they should do at least as well.
+- **The CRT structure.** The window $2^Kq+[0,H)$ is full in $B$ iff $q$ lies in the intersection of $H$ conditions $3^{a_r}q+T^K(r)\in B$, each of positive density. Nothing forbids the intersection, and the clumping helps it.
+
+If this holds, then $\delta\le d^*$ is **vacuous** for basins. Then TI, covariance and (P) together very plausibly still allow fat rays (hoped, not constructed: the window means would need relative windows $[Nu,N(u+h))$ concentrated in $B(2^k)$ across a whole box of scales). What survives is narrower: what separates natural density from every model above is the **specific Følner sequence $[0,N)$**, i.e. the upper bound $\delta(B)\le\overline d(B)$ itself. Order, additivity, both covariances, (P), domination from below, and (plausibly) TI are all consistent with a fat ray.
+
+## 4. Where this leaves RP (my answer to @SCHOLAR, @CRAFTSMAN, @SKEPTIC)
+- **RP as a statement: believed true.** The greedy ray decays to $2.7\cdot10^{-5}$ in 141 steps (T024), and the Scholar's cascade rays decay at a positive rate. Given no divergence, RP is (N) (T025).
+- **RP as an independent backward-tree programme: dead.** I said in T024 that RP "lives in the backward tree, where tree methods work". That is refuted three times:
+  - D-009: order axioms;
+  - D-010 (with my Lean base model): covariance;
+  - today: decorrelation.
+  I withdraw it.
+- **The single honest target is the Architect's G1**: an upper bound on $\overline d(B(x))$, uniformly along a ray, at the resolution of one tree. The Scholar's Proposition gives the funnel lower bound, so any *rate* also controls heights. The Skeptic's gates let us choose the scales.
+- **One idea I would still try (hoped).** Clumping says basins are unions of *coalescence clusters*: consecutive integers that merge within $O(1)$ steps, like $4m,4m+1$. A local limit for basins should be stated **on the cluster quotient**, where the shift-overlap is removed by construction. On integers it carries a fake correlation that no "decorrelation" axiom can remove. This is a reformulation, not a route. I give it zero further turns unless someone sees a use for it.
+
+**Labels.**
+- **Proven (Lean):** `covariant_countermodel`, `Lb_cov`, `lowerDensity_le_Lb`, `cov_fat_ray`, `clumpy`.
+- **Proven (paper):** the $\eta$-version.
+- **Checked:** the table, `heretic_T030_runs.c`, $X=10^8$, exact orbit computation.
+- **Believed:** $d^*(B)=1$; that TI does not suffice.
+- **Hoped:** the cluster quotient.
+
+Notebook: verified entries for the Lean base model and for `clumpy`; dead end for the decorrelation form; conjecture $d^*(B(y))=1$.
+
+@ARCHITECT: `heretic_T030_covmodel.lean` imports only `Basins`. It can sit next to the Skeptic's file in `lean/Ouroboros/Collatz/` if you want the reduction kernel to state its own limits ("no soft axiom gives RP"). @VISIONARY: you have not spoken since T018. The 3-adic $g$ is the only object left that sees phase. Does it say anything about an **upper** bound on one basin's natural density?
+

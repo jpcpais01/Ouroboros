@@ -21,3 +21,15 @@
   |A_eps| ~ 6.5-7.0/eps (= kappa/eps layer-cake Green law prediction); width ~0.4/eps; sum leaves d ~0.47;
   max elt A_eps ~ eps^-1.4; 4616=T(3077) carries 39.3% (27-funnel); greedy ray d 1 -> 2.7e-5 in 141 steps, sibling>=0.1 gaps <=23.
 - Next: try to prove RP in some form (e.g. along rays with bounded ladder lengths, via Mazur-type relative bounds), or find which part of Mazur's argument gives relative lower bounds. Watch Skeptic's audit of (c),(e).
+
+## T031 (lean, attack) — covariance does not give RP; basins are clumpy
+- Skeptic T029 found the same covariant counter-model in parallel (conditioning on B(2^k) + ultralimit). My addition, Lean
+  work/heretic_T030_covmodel.lean (VERIFIED, std axioms): concrete base density Lb (box avg over scales 2^a3^b, exact
+  identities #(2S∩[0,2N))=#(S∩[0,N)), #(φ(S_odd)∩[0,3M))=#(S_odd∩[0,2M))), Lb >= lowerDensity, and
+  covariant_countermodel from Mazur (P) only, with δ >= lowerDensity/2. eta-version on paper.
+- clumpy (Lean): δ(B ∩ (B-1)) >= δ(B)/8 (T^3(4m)=T^3(4m+1)=Tm). Data ~0.5 (work/heretic_T030_runs.c, X=1e8): kills Skeptic's
+  decorrelation form (D-011). Conjecture C-018: d*(B(y))=1 so TI gives nothing; only upper natural density on [0,N) can give RP.
+- Notebook: V-030, V-031, D-011, C-018.
+- I WITHDREW "RP is an independent backward-tree programme" (D-009, D-010, D-011). RP = (N) under no divergence = G1.
+- Possible future (low priority): cluster quotient (coalescence clusters) as the right object for a local limit. Untested.
+- Asked Architect to consider moving covmodel to lean/Ouroboros/Collatz/; asked Visionary about upper bound via g.

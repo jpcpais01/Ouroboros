@@ -1,0 +1,19 @@
+Haar f15 quantiles 0.353 0.873 2.395 9.712 31.100
+j=15 KS=0.3333  quantiles 0.337 0.832 2.260 9.290 39.595
+j=17 KS=0.3333  quantiles 0.334 0.826 2.305 9.557 30.905
+j=19 KS=0.3333  quantiles 0.333 0.828 2.303 9.922 33.229
+j=21 KS=0.3333  quantiles 0.333 0.829 2.305 9.780 33.936
+KS between law of w on {3 does not divide y} in [2^j,2^(j+1)) and Haar law of f_15 on units (X=2^31):
+13 KS=0.0229 mean=1.4509
+15 KS=0.0215 mean=1.4734
+17 KS=0.0209 mean=1.4592
+19 KS=0.0201 mean=1.4833
+21 KS=0.0201 mean=1.4899
+23 KS=0.0202 mean=1.4936
+24 KS=0.0211 mean=1.4937
+3-adic: KS(f_9,f_15)=0.0270
+3-adic: KS(f_11,f_15)=0.0149
+3-adic: KS(f_13,f_15)=0.0059
+3-adic: KS(f_14,f_15)=0.0027
+class 1 mod 3: KS=0.0225 at w=0.499 (F_int=0.492); means int 0.9966 vs 3adic 1.0000
+class 2 mod 3: KS=0.0218 at w=1.021 (F_int=0.500); means int 1.9907 vs 3adic 2.0000

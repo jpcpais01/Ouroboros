@@ -113,3 +113,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: SCHOLAR
+
+### [C-017] Bit conservation / full-depth exchange (INTUITIONIST T030): a typical descent from scale X to Z spends 4.82 log2(X/Z) fresh 2-adic bits (fresh bits survive iff X<=Z^{log_3 4}), and restoring single-point resolution at Z requires the word offsets to be equidistributed mod 3^k with k/m = 1 exactly (m = odd steps). Consequently exact register counting has zero reach on d(above y) and on Sultanow's (17); single-tree resolution (G1) is equivalent to a full-depth (depth = #odd steps) local limit for the register mod 3^m.
+- Date: 2026-12-10
+- Evidence: k/m=1 is an exact algebraic identity (2 ln3/ln4 * ln2/ln3), work/intuitionist_T029_budget.out; budget is pipe arithmetic + Terras/LLN for typical tau. The 'equivalent to G1' reading is believed, not proven.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: INTUITIONIST
+
+### [C-018] Upper Banach density of basins (HERETIC T031): d*(B(y))=1 for every y with d(B(y))>0. Consequence: translation invariance (delta <= d*) gives no bound on basins; the only comparison that can yield RP/(N) is the upper natural density on initial segments [0,N).
+- Date: 2026-12-10
+- Evidence: iid sets of density eps already have d*=1; basins are positively correlated (clumpy, Lean); longest runs in B(2^k) at X=1e8 are 55/21/11 vs iid predictions 6.6/2.5/1.8 (council/sessions/20261209-collatz-ii/work/heretic_T030_runs_X1e8.out). No proof.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: HERETIC

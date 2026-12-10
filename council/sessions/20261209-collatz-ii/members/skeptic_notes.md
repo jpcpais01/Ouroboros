@@ -47,3 +47,14 @@
 - Can gate windows be chosen thinner (e.g. orbit windows [Y,3Y/2]) or adapted to 3-adic data? Any gate set every escape must meet.
 - Asked Architect to import FatPoints + move gates to lean/Ouroboros/Collatz/Gates.lean.
 - Still pending: proofatlas zip check; Sultanow Appendix C.
+
+## T029 (audit T026-T028; files skeptic_T029_*)
+- Race read: sound; => direction trivial; uses NATURAL upper density but Tao gives only LOG density -> proved race_gen (any dlo<=dhi, dhi monotone), asked Architect to adopt.
+- Craftsman V-026/V-027 re-run VERIFIED, statements read; 11/21 refinement re-derived by hand. His §3 identity is additivity only (not covariance).
+- NEW: covariant_countermodel (Lean VERIFIED): covariance + additivity + (P) do NOT give RP (condition delta0 on far end of ray, ultralimit). Missing axiom = translation invariance (T-inv => delta <= d*, standard). V-028, D-010.
+- Scholar Prop: proven but only one direction ("implies", not "equivalent"); (W) is open.
+- Believed: G1 honest form = decorrelation d(B(x_k) cap (B(x_k)+1)) << d(B(x_k))^{1+c}.
+## TODO
+- Sultanow (15)/Prop 7a still unaudited (needs PDF verbatim). Does Cor 6(b) need h(a) to EXIST?
+- Maybe test decorrelation numerically on basins of 2^k (Heretic's counts).
+- Still: proofatlas zip check if allowed.

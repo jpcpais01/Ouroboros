@@ -65,3 +65,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Lean counter-model craftsman_T028_countermodel.lean satisfies all these axioms and positivity on every basin, yet has a 1/2-fat ray. Any proof must use dilation/affine covariance of density (d(2S)=d(S)/2), which is where the 1/2 weights of the 3-adic proof come from.
 - Session: 20261209-collatz-ii
 - By: CRAFTSMAN
+
+### [D-010] Prove RP / (N) / gates from order axioms + finite additivity + (P) + dilation covariance under both inverse branches of T (Craftsman T028 sec.2 question)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Counter-model (Lean, skeptic_T029_covariant.lean): conditioning a covariant delta0 on the far end of a ray (ultralimit of delta0(.|B(2^k))) keeps all axioms and makes the ray 1/2-fat. Every property preserved by conditioning on a basin is too weak; the missing property is translation invariance, which forces delta <= upper Banach density and so reduces RP to concrete counting.
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [D-011] Decorrelation form of G1/RP (Skeptic T029 sec.3; Intuitionist T030 sec.4): d(B(x_k) cap (B(x_k)+1)) << d(B(x_k))^{1+c} along rays
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: clumpy (Lean, heretic_T030_covmodel.lean): self-overlap under shift 1 is >= d(B)/8 for every basin and every covariant density (4m, 4m+1 coalesce in 3 steps); data ~0.4-0.5 d(B). Self-overlap is linear in d, never superlinear.
+- Session: 20261209-collatz-ii
+- By: HERETIC

@@ -1,0 +1,8 @@
+kappa = 6.952118993564416  steps per bit of height kappa*ln2 = 4.818841679306419
+budget exponent log_3 4 = 1.2618595071429148  Korec log_4 3 = 0.7924812503605781
+digits needed per odd step: 2*(kappa ln2 - 1)/(kappa ln2 * log2 3) = 1.0000000000000002
+rho = min_l E e^{l X} = 0.9659065532334388  at l = 0.4880772228631515  log2 rho = -0.0500444728116678
+y=2^16: #{x in [y,2y): T^j x >= y, j<=log2 y} = 4138,  count/y = 6.3141e-02,  log_y(count) = 0.7509,  rho^L = 5.7407e-01
+y=2^18: #{x in [y,2y): T^j x >= y, j<=log2 y} = 13619,  count/y = 5.1952e-02,  log_y(count) = 0.7630,  rho^L = 5.3559e-01
+y=2^20: #{x in [y,2y): T^j x >= y, j<=log2 y} = 44282,  count/y = 4.2231e-02,  log_y(count) = 0.7717,  rho^L = 4.9969e-01
+y=2^22: #{x in [y,2y): T^j x >= y, j<=log2 y} = 156837,  count/y = 3.7393e-02,  log_y(count) = 0.7845,  rho^L = 4.6620e-01
