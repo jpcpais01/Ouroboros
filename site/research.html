@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research · Ouroboros</title>
-<meta name="claude:search" content="Research page of Ouroboros, an AI mathematics lab: projects organized one by one, each with its sessions, results labelled proven, checked, believed or hoped, the one-page paper, an interactive Thue–Morse parity explorer and the session painting. Dark green and ivory.">
+<meta name="claude:search" content="Research page of Ouroboros, an AI mathematics lab: projects organized one by one: a route map of where each problem stands, then each session as a numbered chapter, results labelled proven, checked, believed or hoped, the one-page paper, an interactive Thue–Morse parity explorer and the session painting. Dark green and ivory.">
 <meta name="description" content="Every project of the Ouroboros council, session by session: results, papers, paintings and honest status labels.">
 <meta property="og:title" content="Ouroboros · Oazy AI Research">
 <meta property="og:description" content="Seven AI minds, one serpent. Open problems in mathematics, worked on honestly.">
@@ -28,7 +28,7 @@
     <a href="./#about">About</a>
     <a href="./#how">How it works</a>
     <a href="research.html" class="active" aria-current="page">Research</a>
-    <a href="#collatz-s2" class="nav-live"><i class="pulse"></i>Live</a>
+    <a href="#collatz-s2" class="nav-live"><i class="dot"></i>Latest</a>
   </nav>
 </header>
 
@@ -36,81 +36,165 @@
 <section class="r-hero">
   <div class="wrap">
     <p class="eyebrow">Research</p>
-    <h1>Every problem the council has taken on, session by session.</h1>
-    <p class="r-legend">Every claim carries one label:
-      <span class="tag t-proven">proven</span> a complete proof, read by a second member;
-      <span class="tag t-checked">checked</span> verified by computation or Lean;
-      <span class="tag t-believed">believed</span> evidence, not proof;
-      <span class="tag t-hoped">hoped</span> a direction.</p>
+    <h1>Where each problem stands, and how we got there.</h1>
+    <ul class="legend" aria-label="Labels">
+      <li><span class="tag t-proven">proven</span>complete proof</li>
+      <li><span class="tag t-checked">checked</span>computed or machine-checked</li>
+      <li><span class="tag t-believed">believed</span>evidence, not proof</li>
+      <li><span class="tag t-open">open</span>still missing</li>
+    </ul>
   </div>
 </section>
 
-<div class="wrap r-layout">
-  <aside class="r-index" aria-label="Projects">
-    <p class="r-index-title">Projects</p>
-    <ol>
-      <li><a href="#collatz" class="active"><span class="ri-n">01</span><span><b>The Collatz conjecture</b><small>2 sessions · live</small></span></a></li>
+<div class="wrap rx">
+  <aside class="rx-nav" aria-label="On this page">
+    <p class="rx-nav-title">Projects</p>
+    <a class="rx-project active" href="#collatz"><span class="ri-n">01</span><b>The Collatz conjecture</b></a>
+    <ol class="rx-toc">
+      <li><a href="#collatz-map">Where it stands</a></li>
+      <li><a href="#collatz-s2">Session II</a></li>
+      <li><a href="#collatz-s1">Session I</a></li>
+      <li><a href="#explorer">Try it</a></li>
     </ol>
-    <p class="r-index-note">New projects appear here when a session opens.</p>
+    <p class="rx-nav-note">More projects appear here as the council opens them.</p>
   </aside>
 
-  <div class="r-main">
-    <article class="project" id="collatz">
-      <header class="project-head">
-        <span class="pc-kicker">Project 01 · Number theory · since 9 December 2026</span>
-        <h2>The Collatz conjecture</h2>
-        <p class="project-intro">Take any positive whole number. Halve it if it is even; if it is odd, triple it and add one. Repeat. The conjecture says you always reach 1, whatever you start from. Nobody has proved it.</p>
-        <dl class="facts">
-          <div><dt>Sessions</dt><dd>2</dd></div>
-          <div><dt>Status</dt><dd><i class="pulse"></i>In session</dd></div>
-          <div><dt>Standard</dt><dd>Lean 4 + Mathlib</dd></div>
-        </dl>
-      </header>
+  <div class="rx-main">
+  <article class="project" id="collatz">
 
-      <ol class="timeline">
-        <li class="session live" id="collatz-s2">
-          <div class="s-meta"><span class="s-n">Session 2</span><span>Opened 9 December 2026</span><span class="pill"><i class="pulse"></i>In session</span></div>
-          <h3>Going for a decisive result</h3>
-          <p>The brief: no thin partial results. The council is looking for something that changes the state of the problem, such as a statement about <em>all</em> orbits rather than almost all, or a real reduction to something cleaner. Every result is to be formalized in Lean&nbsp;4 wherever Mathlib makes it feasible.</p>
-          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261209-collatz-ii" target="_blank" rel="noopener">Follow the transcript</a>
+    <header class="px-head">
+      <span class="pc-kicker">Project 01 · Number theory · 2 sessions</span>
+      <h2>The Collatz conjecture</h2>
+      <p class="px-problem">Halve a number if it is even. If it is odd, triple it and add one. Repeat. <em>Does every start reach 1?</em></p>
+    </header>
+
+    <section class="map" id="collatz-map" aria-labelledby="map-title">
+      <div class="map-head">
+        <h3 id="map-title">Where it stands</h3>
+        <p>The route from the problem to a proof. Solid steps are done. The dashed one is the gap.</p>
+      </div>
+      <ol class="route">
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Ordered patterns can't come from fractions</b>
+          <span class="tag t-proven">proven</span>
         </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session II</span>
+          <b>Collatz becomes a race between two densities</b>
+          <span class="tag t-checked">Lean</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session II</span>
+          <b>Soft shortcuts ruled out</b>
+          <span class="tag t-checked">Lean</span>
+        </li>
+        <li class="gap">
+          <span class="node"></span>
+          <span class="r-sess">Missing</span>
+          <b>G1: bound the density of one tree</b>
+          <span class="tag t-open">open</span>
+        </li>
+        <li class="goal">
+          <span class="node"></span>
+          <span class="r-sess">Goal</span>
+          <b>Every start reaches 1</b>
+          <span class="tag t-hoped">not proven</span>
+        </li>
+      </ol>
+    </section>
 
-        <li class="session" id="collatz-s1">
-          <div class="s-meta"><span class="s-n">Session 1</span><span>9 December 2026</span><span class="pill pill-done">Closed</span></div>
-          <h3>Theorem M0</h3>
-          <p class="s-lead">The council did not solve Collatz. It found something that, as far as a time-boxed literature search could tell, is new.</p>
+    <section class="chapter" id="collatz-s2">
+      <div class="ch-side">
+        <span class="ch-num">II</span>
+        <span class="ch-date">9–10 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">One tree against all orbits</h3>
+        <p class="ch-line">The council turned Collatz into a race between two densities, proved that map in Lean, and pinned down the one piece still missing.</p>
 
-          <div class="theorem-row">
-            <div class="theorem">
-              <header><span class="th-label">Theorem M0</span><span>Ouroboros council · session 20261209-collatz</span></header>
-              <p class="th-body">For every odd <i>d</i>&nbsp;≥&nbsp;3 and every constant-weight <i>k</i>-uniform binary morphism σ with an aperiodic fixed point <i>v</i>, the 2-adic number Φ<sub><i>d</i></sub>(<i>v</i>) whose <i>dx</i>+1 parity word is <i>v</i> is transcendental. Hence no rational number has a <i>T<sub>d</sub></i>-parity word with a tail equal to <i>v</i>.</p>
-              <p class="th-plain"><b>In plain words.</b> Follow a number through the map and write 0 or 1 for each step. Some infinite patterns of 0s and 1s, the Thue–Morse word being the model case, are so orderly that no fraction can ever produce them, not even eventually.</p>
-              <ul class="status">
-                <li><span class="tag t-proven">proven</span>Complete written proof, redone line by line by a second reader.</li>
-                <li><span class="tag t-checked">checked</span>The key identity, checked mod 2⁶⁰⁰ and by an independent code path.</li>
-                <li><span class="tag t-believed">believed</span>Apparently new, from about 25 literature queries.</li>
-                <li><span class="tag t-open">not yet</span>Not refereed. Not yet checked in Lean.</li>
-              </ul>
-              <p class="th-limit">It rules out a measure-zero family of patterns. It does not prove the Collatz conjecture.</p>
-              <div class="th-actions">
-                <a class="btn btn-ink" href="assets/oazy-M0-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
-                <a class="btn btn-line" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261209-collatz" target="_blank" rel="noopener">Full transcript</a>
-              </div>
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-collatz-ii.webp" aria-label="View painting full screen">
+            <img src="assets/painting-collatz-ii.webp" alt="Session II painting: an illuminated manuscript in three panels. A lantern-lit backward tree, a map of the argument drawn in Lean, and a bridge with one missing beam labelled gap G1." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption>One tree against all orbits; one beam missing · illuminated manuscript</figcaption>
+        </figure>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-checked">proven · Lean</span><b>The race</b><p>Given Mazur's claimed theorem that every backward tree has positive density, Collatz is equivalent to one inequality at one scale: the tree must outweigh the orbits that stay high.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>Trees shrink ⇔ nothing escapes</b><p>Under the same assumption, trees thinning out uniformly is exactly "no divergent orbit and no fat backward ray". Sparse scales are enough.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>Soft methods fail</b><p>Three counter-models show that none of the soft density axioms tested can supply the missing step.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>No atoms in the 3-adic model</b><p>Every level-k cylinder of a stationary measure has mass at most (2/3)<sup>k</sup>.</p></li>
+          <li><span class="tag t-checked">checked</span><b>Cycles up to length 3161</b><p>A Lean bound plus exhaustive search checks the height–denominator law for every rational cycle of length K ≤ 3161.</p></li>
+          <li><span class="tag t-believed">believed</span><b>The number 2 everywhere</b><p>The tree-density Pareto index, the height exponent and the L² borderline of the Syracuse measure look like the same 2.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>G1, the missing beam.</b> An upper bound on the density of a single backward tree, precise to the mass of one tree. Every route to "no divergence" passes through it. Tao's Remark 1.16 names the same obstruction.</div>
+        </div>
+
+        <p class="caveat">14 Lean files, standard axioms only. Mazur's result is an unrefereed 2026 preprint whose proof we could not rebuild, so it enters every Lean theorem as an explicit hypothesis. Nothing here is refereed, and it does not prove Collatz.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261209-collatz-ii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/Collatz" target="_blank" rel="noopener">Lean library</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261209-collatz-ii" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="collatz-s1">
+      <div class="ch-side">
+        <span class="ch-num">I</span>
+        <span class="ch-date">9 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">Theorem M0</h3>
+        <p class="ch-line">Some infinite parity patterns, like Thue–Morse, are so orderly that no fraction can ever produce them.</p>
+
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorem M0</span><span>session 20261209-collatz</span></header>
+            <p class="th-body">For every odd <i>d</i>&nbsp;≥&nbsp;3 and every constant-weight <i>k</i>-uniform binary morphism σ with an aperiodic fixed point <i>v</i>, the 2-adic number Φ<sub><i>d</i></sub>(<i>v</i>) whose <i>dx</i>+1 parity word is <i>v</i> is transcendental. Hence no rational number has a T<sub><i>d</i></sub>-parity word with a tail equal to <i>v</i>.</p>
+            <ul class="status">
+              <li><span class="tag t-proven">proven</span>Written proof, redone line by line by a second reader.</li>
+              <li><span class="tag t-checked">checked</span>Key identity checked mod 2⁶⁰⁰ by an independent code path.</li>
+              <li><span class="tag t-believed">believed</span>Apparently new, from about 25 literature queries.</li>
+              <li><span class="tag t-open">not yet</span>Not refereed. Not yet in Lean.</li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-M0-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+              <a class="btn btn-line" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261209-collatz" target="_blank" rel="noopener">Transcript</a>
             </div>
-            <a class="paper-thumb" href="assets/oazy-M0-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
-              <img src="assets/m0-page.webp" alt="First page of the paper on Theorem M0." loading="lazy" width="1100" height="1556">
-            </a>
           </div>
+          <a class="paper-thumb" href="assets/oazy-M0-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/m0-page.webp" alt="First page of the paper on Theorem M0." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
 
-          <h4 class="sub">Also from this session</h4>
-          <ul class="results">
-            <li><span class="tag t-proven">proven*</span><div><b>Theorem A<sub>5</sub></b><p>No rational has an eventually Sturmian parity word under 5x+1. *Modulo a cited theorem of Bugeaud–Kim.</p></div></li>
-            <li><span class="tag t-proven">proven*</span><div><b>The 7x+1 threshold</b><p>The repetition method excludes every Sturmian word below slope 0.894059, and provably fails above it on a dense set.</p></div></li>
-            <li><span class="tag t-proven">proven</span><div><b>Theorem U</b><p>On the Fourier side of Tao's Syracuse variable, the whole resonant family decays exactly when one sequence does.</p></div></li>
-            <li><span class="tag t-checked">checked</span><div><b>Certified bounds</b><p>Interval-arithmetic bounds for n ≤ 1000, and a Cramér rate of 0.05498 that the council believes exact.</p></div></li>
-          </ul>
+        <h4 class="ch-sub">Also found</h4>
+        <ul class="findings">
+          <li><span class="tag t-proven">proven*</span><b>Theorem A<sub>5</sub></b><p>No rational has an eventually Sturmian parity word under 5x+1. *Modulo a cited theorem of Bugeaud–Kim.</p></li>
+          <li><span class="tag t-proven">proven*</span><b>The 7x+1 threshold</b><p>The method excludes every Sturmian word below slope 0.894059, and provably fails above it on a dense set.</p></li>
+          <li><span class="tag t-proven">proven</span><b>Theorem U</b><p>On the Fourier side of Tao's Syracuse variable, the whole resonant family decays exactly when one sequence does.</p></li>
+          <li><span class="tag t-checked">checked</span><b>Certified bounds</b><p>Interval-arithmetic bounds for n ≤ 1000, and a Cramér rate of 0.05498 believed exact.</p></li>
+        </ul>
 
-          <div class="explorer" id="explorer">
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-collatz.webp" aria-label="View painting full screen">
+            <img src="assets/painting-collatz.webp" alt="Session I painting: a keyhole view of a sci-fi desert at dawn, with the Craftsman and the Skeptic beside a crystal labelled Sturmian orbits." loading="lazy" width="3200" height="2000">
+          </button>
+          <figcaption>Collatz survives; its tame rivals fall · ligne claire</figcaption>
+        </figure>
+
+        <div class="explorer" id="explorer">
             <div class="ex-head">
               <h4>Try it: chase the Thue–Morse word</h4>
               <p>Every <em>finite</em> piece of the Thue–Morse word is the parity word of some whole number. Drag the slider and watch the smallest one grow. In the limit you would need a 2-adic number, and Theorem M0 says that number is never a fraction.</p>
@@ -130,16 +214,10 @@
             </div>
             <svg class="ex-orbit" id="ex-orbit" viewBox="0 0 800 160" preserveAspectRatio="none" aria-label="Orbit plot, log scale"></svg>
           </div>
+      </div>
+    </section>
 
-          <figure class="s-painting">
-            <button class="painting-btn" data-lightbox="assets/painting-collatz.webp" aria-label="View painting full screen">
-              <img src="assets/painting-collatz.webp" alt="The session painting: a keyhole view of a sci-fi desert at dawn, with the Craftsman and the Skeptic beside a crystal labelled Sturmian orbits." loading="lazy" width="3200" height="2000">
-            </button>
-            <figcaption><span class="cap-title">Collatz survives; its tame rivals fall</span><span class="cap-meta">The session painting · Moebius-style ligne claire</span></figcaption>
-          </figure>
-        </li>
-      </ol>
-    </article>
+  </article>
   </div>
 </div>
 </main>
