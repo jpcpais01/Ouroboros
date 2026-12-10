@@ -169,3 +169,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-three-body
 - By: INTUITIONIST
+
+### [C-025] Newton (any masses): Sym(x) is contained in Stab(c) (Corollary S) for every collision-free periodic orbit in a nontrivial class; on the catalogues, Sym is strictly smaller exactly for classes II.A/II.B, and Sym=Stab for class I and II.C.
+- Date: 2026-12-10
+- Evidence: 865/865 unambiguous catalogue orbits, 0 violations; deficient 52/52 II.A/II.B, Sym=Stab 770/770 I+II.C; double-precision full-period integration, residual gap 1-5x closure vs >=3e-3 (craftsman_T040_symstab.py/.out, T042). Inclusion itself is proven modulo T1 (Lemma G).
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [C-026] Mechanism M, Z2 case: Newtonian class-II.A/II.B (mirror-deficient) orbit pairs are born in Z2 pitchforks from a Stab-symmetric orbit of the same class when the force exponent alpha is varied; example: Euler class n_s=10, pitchfork at alpha*=0.992326 with delta^2=18.40(alpha-alpha*), dT*/T* ~ 1.1(alpha-alpha*)^2, symmetric orbit's elliptic pair through +1.
+- Date: 2026-12-10
+- Evidence: one example, numerically clean (log slopes 0.484 and 2.07; Floquet angle 85->7.7 deg -> real); continuation residual <1e-9 (craftsman_T040_pitch*.py/.out, T042). Upper end of the A branch not followed beyond alpha=1.027.
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN

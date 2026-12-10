@@ -82,3 +82,21 @@
 ## TODO
 - Galan et al PRL 88 (2002) 241101 (Moore/Simo eight relation) — recalled, unverified.
 - Test my class-spread conjecture (spread within nu_8^k linear in k) if Craftsman doesn't.
+
+## T040 (literature on T031–T033 after recall T034–T039) — what I did
+- alpha*=0.9966 bifurcation KNOWN: Munoz-Almaraz-Vanderbauwhede 2005 (AUTO; Zenodo 10.5281/zenodo.1500051), Fukuda-Fujiwara-Ozaki
+  JPA 52 (2019) 185201 = 1901.00115 §3.1 (Delta Morse=-2, three congruent D_xy both sides, D_xy at a=1 = Simo H);
+  Fukuda-Ozaki JPA 58 (2025) 025203 = 2406.07717 (three-fold type, S=S(q)+2k^3/(3A3'^2), Table 12 folds 0.8156, 1.0272);
+  Fukuda-Ozaki 2601.19547 (fold mechanism). Galan et al PRL 2002 = continuation in MASSES (less symmetric orbits same class).
+  Only other Morse change for a>=0: a=1.3424 (six-fold, Dx/D2 right side) -> test of Conjecture M.
+- Sarnak Thm 2: all x^2/(2log x); phi_R 3/8 x; phi_A 97/(8pi^2) x log^2 x; phi_w x/(2log x); G (21/8pi) x^{1/2} log x.
+  Erlandsson-Souto 2204.09956 Thm1.1 dihedral ~ C/|chi| e^{L}, L=l/2. Basmajian-Suzzi Valli GGD 16 (2022) 683 (2008.04089):
+  reciprocal word length<=2t ~2^{floor(t/2)}, all ~2^{t+1}/t (= n_s grading).
+- Exact count work/scholar_T040_rootlaw_exact.{py,out}: model root law exponents 1/|H| confirmed to digit sum 22 (|H|=6: .170/.157, 12: .084).
+- Euler pts = harmonic lambda (j=1728) = order-2 cone pts; Lagrange j=0. Sigma/S3 = (2,3,inf) orbifold conformally. 1603.09018.
+- SD 2013 class II = only central symmetry (geometric) vs algebraic A/B -> N-II true by definition.
+- MM 1412.2263: L!=0 only (L=0 open; isosceles invariant). Per reduced letter ~ Euler homothetic period T*=5pi/2=7.85
+  (Lagrange homothetic 3pi/sqrt2). => no threat to pi/4 reduced floor; raw floor -> 0; E8' (reduced) FALSE at small L!=0: must say L=0.
+- Lit dumps: /tmp/sch_lit/t40 (2406.07717, 1901.00115, 2601.19547, 2204.09956, 2008.04089, 2002.03496, sd2013).
+## TODO
+- If asked: check whether 1.3424 Dx/D2 branches reach alpha=2 (Conjecture M test); Moore 1993 exponent range unverified.

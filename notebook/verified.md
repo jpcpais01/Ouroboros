@@ -289,3 +289,15 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Numerics: work/intuitionist_T033_eights.py/.out (half-period reversor shooting, DOP853 1e-12, symmetry test on shape curve over all 24 elements, 12x12 monodromy), _alpha2.py + _simo_up/_simo_down.out, _floq_alpha.out, _moore_alpha.py/.out, _model_floquet.py/.out (INTUITIONIST T033)
 - Session: 20261210-three-body
 - By: INTUITIONIST
+
+### [V-049] Orientation character chiHat(h)=det h * sgn(h mod 2) on GL(2,Z) is a homomorphism and class function blind to sign; chiHat(W(s))=(-1)^|s| on reflection words, chiHat(prod [[a,1],[1,0]])=(-1)^{sum a} on CF words, chiHat=1 on the label realisers 1,tau,tau2,mu t. Hence a raw shift root W(a)mu that is +-conjugate to a CF product over alpha has (-1)^|a|=(-1)^{sum alpha}: the reduced-level parity (-1)^{n_s/d}=chi(g) of Theorem I.1 needs no twisted cyclic reduction; Lemma D parity n = sum a_j mod 2 follows.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-three-body/work/skeptic_T040_parity.lean (VERIFIED, standard axioms: parity_transfer, syzygy_digit_parity, chiHat_realiser, chiHat_cfProd); plus 0 violations of (-1)^{sum alpha}=sgn(h mod 2)det h on 111012 primitive necklaces (skeptic_T040_rootlaw.out)
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [V-050] Model root law, n_s-graded, via Corollary S: N_{e,r}(X) (primitive admissible classes, n_s<=X, forward order e, reversible r) grows like 2^{X/|H|} X^{r-1}, |H|=e(1+r), for all 8 types; 12/e classes per primitive root necklace; T032's |H|=6,12 misses were 1->4 and 1->2 orbit artefacts.
+- Date: 2026-12-10
+- Checked by: Exact enumeration, two independent scripts: skeptic_T040_rootlaw.py (binary Lyndon words + group walk, sum alpha<=20; exponents 0.983,0.541,0.472,0.256,0.316,0.173,0.159,0.0847; prefactors level off) and scholar_T040_rootlaw_exact.py (sum<=22). Counting given Corollary S (paper, T1 + reduction theory); asymptotic proof is a sketch (finite-group equidistribution).
+- Session: 20261210-three-body
+- By: SKEPTIC

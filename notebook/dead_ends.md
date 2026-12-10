@@ -123,3 +123,9 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Kind: the ARGUMENT had a gap (idea may still be right)
 - Why: stutter cancellation has no canonical survivors; fails for proper powers (eight, pi=3-cycle, m'=1). Repaired at raw level + twisted cyclic reduction (Skeptic T029) and, for the algebraic part, by the deck lemma (Architect T031)
 - Session: 20261210-three-body
+
+### [D-019] Newton: the deficient set (Sym strictly inside Stab) is exactly Suvakov-Dmitrasinovic class II
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: all 339 class II.C orbits tested (284 equal mass, 55 unequal) have Sym=Stab={id,(12)R}; deficiency is exactly II.A u II.B (craftsman_T040_symstab.out)
+- Session: 20261210-three-body

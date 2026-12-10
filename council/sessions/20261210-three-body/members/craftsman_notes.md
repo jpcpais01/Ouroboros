@@ -75,3 +75,21 @@
 ## Recall round 3 (T031–T033) — appended
 - Recalled: anharmonic S3 of λ; fundamental unit centraliser; Sarnak reciprocal geodesics; Šuvakov 2014 slalom (3∤k); Parry–Pollicott Chebotarev 1986; Simó 2002 eight; Galán et al PRL 2002 (α-continuation); GSS II Z3 normal form; Moser 1970. Nothing for F^6/golden reading, Z3 transcritical at α*<1, π n_s floor.
 - Pending asks to me: Architect T031 §3 (Sym vs Stab(c) on every catalogue orbit; deficient set = class II?); Visionary T032 root-law tests (choreography growth ~1/3 rate; free-fall self-dual half rate); Intuitionist T033 (continue a II.A orbit in α, look for Z2 pitchfork; pseudo-arclength through Simó folds).
+
+## T042 (breakout: Sym vs Stab, root-law kill tests, Z2 pitchfork) -- scripts work/craftsman_T040_*.py (+ .out)
+- Sym-vs-Stab scanner: craftsman_T040_symstab.py <liao|unequal|unequalsub|euler3|eulersample|sat|chor> [Tmax]
+  (appends to data/craftsman_T040_symstab_<set>.jsonl, skips done keys); analysis craftsman_T040_analyze2.py <sets>.
+  Residuals: symmetric 1-5x closure, non-sym >= 3e-3; two-threshold ambiguity rule. ~4 s/orbit avg on 1 core.
+- RESULTS: Sym <= Stab 865/865; deficient = II.A u II.B exactly (52/52); I + II.C Sym=Stab (770/770). D-019: "deficient = class II" false.
+  Li-Liao II.D (m3=2) words BbaA etc. are NOT freely reduced -> trivial class (Sym {id,(12),(12)R,idR}). 38 Euler orbits trivial class too (e.g. T*=14.5717 = first self-dual free-fall).
+  Euler sigma-classes: 36/43 are NOT choreographies; sigma-in-Sym <-> in chor462/nontriv164: 43/43.
+  Ambiguous (closure-limited): I.A_90 (near-symmetries 3.3e-3 at closure 2.2e-4) -- worth high-precision look.
+- Root law: free-fall beta 0.52-0.71 (mean 0.63) vs 0.5; Euler I/II 0.46-0.51. chor462 = eight satellites only (T*/k in [9.2025,9.2377]), N~X^1.7 -> no test.
+  Euler-set dynamical choreographies T*<70: 10, rate ~0.046-0.051 = h/6 (|H|=6) reading; Visionary's '1/3' should be '1/6'. Prefactor fit free-fall a=0.81 (unstable).
+- Z2 pitchfork: Euler n_s=10 class, S (15.0483662, met once) and A/mA (15.0494346). alpha*=0.992326; delta^2=18.40(alpha-alpha*);
+  dT*/T* ~1.1(alpha-alpha*)^2; S elliptic pair -> +1. S folds at 0.83254. A upper branch regular to 1.0272 (stopped). C-025, C-026 added.
+## Next
+1. Skeptic T041 ask: continue satellite 607 (k=37) in alpha; predicted merge into 8^37 near alpha_37~1.0008 (pitchfork, dT* ~ (alpha-alpha_37)^2).
+2. A branch upward (pseudo-arclength) -> fold? collision? reach 2? ; a II.B example pitchfork.
+3. I.A_90 at higher precision (mpmath/Taylor) -- near-symmetries.
+4. Free-fall prefactor: compare with Skeptic's exact model counts (X^{r-1}).
