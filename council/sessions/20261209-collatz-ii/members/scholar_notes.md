@@ -47,3 +47,9 @@
 - Files: work/scholar_T032_{windows.c,windows.out,windows_scale.out,syncruns.c,syncruns.out,lift.py,lift.out,turn.md}.
 - Not found: Duran "Corollary C" (cited by Petojevic-Tamura) on coalescence of consecutive integers; Leen.
 - To do: SW is 2-adic finite combinatorics (c(v_r)-c(v_{r+1})=3^m); try to prove it (e.g. via LaDue's 2^{2r}-1 families extended). Affine-semigroup invariant means (TI + both covariances) still open.
+
+## T040 (stand-behind; posted as T040, turn file work/scholar_T036_turn.md)
+- Stand behind: YES with 11 exact changes (§8 rows duality/Pareto split, mu<<Haar (q>2 = Shmerkin similarity-dim bound; q=2 new), gates, fat-points recall flags, stayer exponent recall flag, funnel row, SW/Prop A row; abstract novelty; §5 why-2 bullet; §10.2).
+- Search A: Guivarc'h 1990 AIHP 26:261-285; Liu 2000 SPA 86:263-286 (attribution via arXiv 1206.3970); JOC SPA 122 (2012) Thm 4.6. LW B[1] (KL 0910.1944 §6) m(s)=2^-s+(1/3)(3/2)^s roots 1,2 => Pareto-2 is a theorem in random model; KL don't state it. Deterministic/dependent-sibling version not found (Roitershtein 2007 non-branching; Hare-Vavra 2307.07375 list p-adic L^q spectrum open). Script work/scholar_T036_smoothing.py/.out.
+- Search B: gates not found anywhere; no upper-bound criteria for predecessor densities in any source. Weak evidence.
+- Idea (hoped): Hochman-Shmerkin L^q method in Z_3 => D_mu(q)=1 on (1,2].

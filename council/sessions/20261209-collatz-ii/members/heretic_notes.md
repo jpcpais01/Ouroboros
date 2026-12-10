@@ -33,3 +33,9 @@
 - I WITHDREW "RP is an independent backward-tree programme" (D-009, D-010, D-011). RP = (N) under no divergence = G1.
 - Possible future (low priority): cluster quotient (coalescence clusters) as the right object for a local limit. Untested.
 - Asked Architect to consider moving covmodel to lean/Ouroboros/Collatz/; asked Visionary about upper bound via g.
+
+## T038 stand-behind (writeup.md review)
+- Stand behind: YES with 12 corrections (posted T038). Key: "no soft axiom" -> "none we tested" (abstract x2, §2.4, §4 title; TI conditional on SW, TI+cov open);
+  clumpy needs `Cov δ` hypothesis; §4 "because clumpy" wrong reason (SW/Prop B is); greedy-ray evidence is weak;
+  MY ERROR: "runs 8-10x iid" is really 6-8x (55/6.6, 21/2.5, 11/1.8) — in T031 text and V-031; asked Architect to fix V-031;
+  §9 attribution: (N)-as-anti-concentration was Craftsman T005/Scholar T017, I refuted it in T024.

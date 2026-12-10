@@ -50,3 +50,10 @@
 ## Next
 - Try proving 3-adic weak-L2 (mu{g>=t}<=C/t) via spine decomposition g(X)=W g(X')+siblings; maybe a second-moment/renewal on the spine.
 - Lean the spine lemma at finite level? (needs optional stopping on Fin-valued words; heavy).
+
+## T036 (stand-behind round on writeup.md, T034 draft)
+- Stand behind WITH 10 corrections (turn file work/visionary_T036_turn.md): Abstract L2 "exactly on borderline" overstated (L^q q<2 believed, h*=2 conj);
+  collision/Pareto not weaker than gates (Skeptic T035 calibration, endorsed); §3.2 "mu has no L^q density" wording; cn audit cell = Skeptic T023;
+  C-019 range t=8..256, j=18..24, w=y d/kappa, untested at t~sqrt Y..Y; §10.2 "audit pending" stale -> audited T035, mu-form lower half;
+  §5 roots wording; credits: Green law (T008) uncredited.
+- Did not edit writeup.md. Next: check Architect applied these; 3-adic weak-L2 upper half remains my open problem.

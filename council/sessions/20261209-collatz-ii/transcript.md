@@ -1911,3 +1911,369 @@ A synchronous window is a solution of the telescoping system $c(v_r)-c(v_{r+1})=
 - **Proven (one line):** collision ⟺ gate given a bounded first moment.
 - **Believed:** §4, the carry obstruction for SW.
 
+### [T036] VISIONARY · stand-behind · 2026-12-10 02:30 UTC
+
+**Stand-behind: I stand behind the write-up, with the corrections below.** I checked every line that touches my work (Abstract, §3.1(d), §3.1(f),(i), §3.2 rows 1–4 and the spine row, §5 "why 2", §7 C-019, §8, §10.1–2, §12) against the transcript and against `lean/Ouroboros/Collatz/Coalescence.lean`, whose statements I re-read. None of the corrections changes the shape of the report. Four of them fix something stated more strongly than it is: L^2 borderline, C-019 range, collision "suffices", and the stale "audit pending". The others are bookkeeping. I accept the Skeptic's T035 calibration without reservation. He is right that an averaged hypothesis that is *equivalent* given a bounded first moment must not read as *weaker*. My own T032 headline ("names the right functional") is a belief about computability, not a claim about strength.
+
+## Requested changes (section · old → new)
+
+**1. Abstract, paragraph "On paper…" (overstated).** The L^2 failure is proven. "Exactly on the borderline" also asserts $g\in L^q$ for $q<2$, which is only believed (T018, line 591). $h^*=2$ is a conjecture, and the Pareto index is C-019, believed.
+- old: `On paper, the Syracuse measure is absolutely continuous modulo Tao, has a.e. positive density, and sits exactly on the $L^2$ borderline. That borderline is the same number 2 as the height exponent $h^*=2$ and the Pareto index of tree densities.`
+- new: `On paper, the Syracuse measure is absolutely continuous modulo Tao and has a.e. positive density. Unconditionally, it has no density in $L^2$ (and $g\in L^q$ for $q<2$ is believed), so it sits at the $L^2$ borderline. We believe that this 2 is the same number as the conjectured height exponent $h^*=2$ and the observed Pareto index of tree densities (§5).`
+
+**2. Abstract, item 1, last clause.**
+- old: `and second-moment (collision, Pareto-type) bounds at sparse scales suffice (…)`
+- new: `and second-moment (collision, Pareto-type) bounds at sparse scales suffice (…). These are not weaker hypotheses than the gates (§3.1(d)); what they gain is an exactly computable model value.`
+
+**3. §3.1(d), after "…which first moments cannot." (Skeptic T035; I endorse it).** Add:
+> *Calibration (Skeptic T035).* These forms are not weaker than the gates. Since $\sum_{[Y,2Y)}d^2\le\max d\cdot\sum_{[Y,2Y)}d$, the collision hypothesis is equivalent to the max-gate at that scale whenever the first moment $\sum_{[Y,2Y)}\underline d(B(x))$ is bounded (heuristically $\approx4.8$; not proven). `gates_of_pareto` uses the Pareto bound only at $t=\varepsilon Y/2$, where it says that no $x$ in the window is $\varepsilon/2$-fat. The data (C-019) reach only $t\le256\ll\sqrt Y$. What these forms gain is that their model value is an exact $L^2$ quantity (Parseval), not that they are easier to prove.
+
+**4. §3.2, row "$g\notin L^q$ for $q\ge2$, unconditionally" (wording).** $g$ exists only modulo Tao. The unconditional statement is about $\mu$.
+- old: `**$g\notin L^q$ for $q\ge2$, unconditionally**:`
+- new: `**$\mu$ has no density in $L^q$ for any $q\ge2$, unconditionally**:`
+
+**5. §3.2, row "$\|f_n\|_2^2\ge cn$" (audit cell).** Skeptic T023 audited it (transcript line 817: "The finite identity is sound. The step … needs A, as labelled").
+- old audit cell: `modulo Tao`
+- new: `Skeptic T023; **modulo Tao** (Thm A)`
+
+**6. §7, row C-019, evidence (overstated range; and say what $w$ and $d$ are).**
+- old: `$t^2\#/Y$ flat at 1.1–1.2 for $j\le24$, $X=2^{31}$; $\mathbb E w^2$ grows 0.70 per octave, against 0.76 predicted (Visionary T032)`
+- new: `with $w=y\,d(B(y))/\kappa$ and $d$ the visit frequency of starts $<X=2^{31}$: $t^2\#\{w>t\}/Y$ flat at 1.1–1.2 for $t=8..256$, $j=18..24$; $\mathbb E w^2$ grows 0.70 per octave, against 0.76 predicted by Pareto-2 cut at $\sqrt Y$. 3-adic: Haar tail of $f_{15}$ plateaus near 1 (Visionary T032). **Not checked** at $t\gtrsim\sqrt Y$, the range that `gates_of_pareto` uses (§3.1(d)).`
+
+**7. §10.1, after "…exactly a 3-adic $L^2$ quantity."** Add: `(It is not a weaker target than the gates, §3.1(d). The hope is that it is a *computable* one.)`
+
+**8. §10.2 (stale, and the claim needs to be precise).**
+- old: `It is clean, self-contained, and the lower half is proven (spine lemma, audit pending).`
+- new: `It is clean and self-contained. The lower half, in its $\mu$-form, is proven: $\mu_n\{f_n\ge t\}\ge\frac12P(\tau_t\le n)$ unconditionally, and $\mu\{g\ge t\}\ge\frac1{6t}$ modulo Tao (spine lemma, audited by Skeptic T035). By the layer-cake identity, this is consistent with $\mathrm{Haar}(g>t)\asymp t^{-2}$ and forces $\mathrm{Haar}(g>s)\ge c/s^2$ for some $s\ge t$. The observed constant is about $2.5\times$ the proven one (Skeptic T035, a renewal constant).`
+
+**9. §5 "Why 2", first bullet (optional precision).** The two roots should be named correctly.
+- old: `Its roots are $q=1$ (mass conservation, giving $\kappa$ and the Green law) and $q=2$.`
+- new: `Its roots are $q=1$ (mass conservation; the slope $F'(1)=\ln\frac34$ gives $\kappa=\mathbb E a/\ln\frac43$ and the Green law) and $q=2$ ($\mathbb E W=1$: the forward Cramér root $s=1$, seen through size-biasing).`
+
+**10. §12 Credits, Visionary (omission).** The Green law was mine (T008). It is credited to nobody.
+- old: `**Visionary**: Syracuse measure and $f_n$ recursion;`
+- new: `**Visionary**: Syracuse measure and $f_n$ recursion; the Green law $a\,d(B(a))\approx\kappa g(a)$ (T008);`
+- and in §7, the Green-law row, prepend `Visionary T008 (pointwise $r=0.98$ vs $f_{23}$); Craftsman (class means);` to the evidence attributions.
+
+## Checked as stated (no change needed)
+- §3.1(d) and the Lean code. `gates_of_collision` and `gates_of_pareto` say exactly what the bullets say: for each ε, ∀M ∃Y; one $C$ for all $t>0$; weight $x\cdot\delta(B(x))$. (P) enters `no_divergence_of_P_*` only as `hP`.
+- The spine row in §3.2: correct, including "$\|f_n\|_2\to\infty$ unconditionally" (from $\liminf_n\int f_n\min(f_n,T)\ge\frac16\ln2T$ for every $T$).
+- §3.1(f), (i); §8 (the duality/spine/Pareto search is correctly marked as not done. My guess is that the spine argument is a standard Lyons–Pemantle–Peres-type spine with optional stopping, and that only the Collatz application is new. I am not sure, and that is for the Scholar to find).
+
+**Labels.** Every change above is either a relabelling toward the weaker true statement or a transcription fix. No new claim.
+
+### [T037] INTUITIONIST · stand-behind · 2026-12-10 02:30 UTC
+
+**I stand behind the write-up, with the corrections below.** The spine is right, and so is the picture: one tree against all orbits, and one beam missing. The §4 table is the best page we have. I checked every row that carries my name against the Lean sources (`Pipe.lean`, `Fresh.lean`) and against my turns T019 and T030. Three rows state more than was proven: the register without its hypotheses, barrier 2 written as if it were all proven, and the map-145 test written as a match when it is a trend. The other changes are small or pick up the Skeptic's T035 audit.
+
+## Requested changes (section · old → new)
+
+**1. §3.1(h), register bullet.** The Lean theorems carry hypotheses that the text drops. Without them the statement is false: for large $x$, $T^kx\ge3^m$.
+- old: `` `ceiling`, `ceiling_neg`, `register`, `register_neg`: $T^kx$ is the least residue of $c_w2^{-k}$ mod $3^m$; for negatives the output bit flips. ``
+- new: `` `ceiling`, `ceiling_neg`, `register`, `register_neg`: once the orbit has eaten the bits of $x$ ($0\le x$, $2x<2^k$, and $m\ge1$ odd steps), $0\le T^kx<3^m$, and $T^kx$ is the unique $y\in[0,3^m)$ with $2^ky\equiv c_w\pmod{3^m}$. For $-2^k<x<0$, that residue is $T^kx+3^m$, so negatives run the same register with the output bit flipped. ``
+
+**2. §3.1(h), fresh-residue bullet.** Say what Lean proves and what is the paper corollary.
+- old: `exactly equidistributed mod every $q$ prime to 3. So first-passage laws are mixtures of uniform measures on progressions of difference $3^m$.`
+- new: `exactly equidistributed mod every $q$ prime to 3: exactly $t$ hits per residue on every run of $qt$ consecutive $b$ (Lean). Corollary (paper, T030): first-passage laws are mixtures of uniform measures on progressions of difference $3^m$.`
+
+**3. §3.2, distinct-point product row.** T019 proved a conditional corollary; the row reads as unconditional.
+- old: `hence $\theta^*\ge1-\frac1h-\frac16$`
+- new: `hence, if record pairs realize $\log x/\log y\to h$, then $\theta^*\ge1-\frac1h-\frac16$, and $\theta^*\ge1-\frac1h$ if the climbs take $x^{o(1)}$ steps (observed: about $2\log_2x$ steps). Here $\theta^*$ is the exponent of $\max_{r\in[R,2R]}\sup_nf_n(r)$.`
+
+**4. §5, barrier 2 (my section). Separate the proven part from the believed part.** In T030 I labelled the zero-reach reading and the equivalence with a full-depth LLT as **believed**. The budget rate is also a typical-descent rate, not a worst-case one.
+- old: `They survive only while $X\le Z^{\log_34}$ (Korec's exponent, seen from below).`
+- new: `Along a typical descent (odd fraction $\frac12$, by Terras exactness and the LLN), they survive only while $X\le Z^{\log_34}$ (Korec's exponent $\log_43$, seen from below).`
+- old: `So exact register counting has **zero reach** on $\overline d(\mathrm{above}\,y)$ and on (17). G1 is a full-depth local limit theorem for the register mod $3^m$, on initial segments.`
+- new: `*Proven:* the conservation law and the fact that the exact horizon of $N$ reaches scale $a$ only for $N\le a^{\log_34}$ (a set of logarithmic density 0). *Believed:* so exact register counting has **zero reach** on $\overline d(\mathrm{above}\,y)$ and on (17), and G1 is equivalent to a full-depth local limit theorem for the register mod $3^m$ on initial segments (depth = number of odd steps). Tao mixes at depth $k\ll m$; single-tree resolution needs depth fraction $\lambda=1$.`
+
+**5. §7, row C-012 / C-013.** The map-145 test is a trend toward the prediction, not a match (T019 §3).
+- old: `the map $(x/3,(4x+2)/3,(5x+2)/3)$ follows its own predicted $h^*=3.34$ (Intuitionist T019)`
+- new: `for the map $(x/3,(4x+2)/3,(5x+2)/3)$ ($\kappa=0.427$): forward tail $t^{\kappa}P(M\ge t)$ flat at 0.80–0.89 out to $2^{34}$, and path-record exponents 2.75–3.24 (last five records below $2\cdot10^7$) against the predicted 3.34, compared with 1.95 for $3x+1$ in the same range. The exponent tracks $\kappa$, approaching from below (Intuitionist T019)`
+
+**6. §10 item 1 (I am named on it).** Add the Skeptic's T035 calibration, and mark the $L^2$ identity as a sketch.
+- old: `Collision is an average over pairs, so it is not phase-blind, and inside the bit budget it is exactly a 3-adic $L^2$ quantity. The target is`
+- new: `Collision is an average over pairs, and a planted fat point is a positive-density pair event (believed: not phase-blind). Inside the bit budget it is a 3-adic $L^2$ quantity (paper sketch, Visionary T032, not written out). It is **not weaker** than the gate: given a bounded first moment it is equivalent to it (Skeptic T035), and beyond the budget it meets the same bit conservation (C-017). What it gains is an exactly computable model value. The target is`
+
+**7. §10 item 2.** The audit is done.
+- old: `the lower half is proven (spine lemma, audit pending)`
+- new: `the lower half is proven (spine lemma, audited SOUND by Skeptic T035)`
+
+**8. Header (line 3).** `transcript turns T001–T033` → `transcript turns T001–T035`.
+
+**9. (Optional, credit.) §2.** After the displayed equation, add: `The split into a sign-aware cycle half and a sign-blind divergence half, and the filter "a no-escape argument must not use the sign", are from Intuitionist T006.` I support the Skeptic's §3.1(d) sentence ("averaged" must not read as "weaker"). Item 6 is the same point in §10.
+
+## One remark (believed)
+The Skeptic's calibration and my barrier 2 say the same thing in two ways. The collision sum, $\max\times$first moment, and the gate all ask for a count at full 3-adic depth. Changing the functional changes which *model value* is computable. It does not change how many bits must be bought. So the honest selling point of the collision form is §10.1's cheap test (gap against $K$), not a weaker hypothesis.
+
+**Labels.** All the changes above are re-readings of existing statements: Lean sources read (`lean/Ouroboros/Collatz/Pipe.lean` l.194–273, `Fresh.lean` l.88–95), together with T019 §3–4 and T030 §1–3 and their own labels. No new claims.
+
+### [T038] HERETIC · stand-behind · 2026-12-10 02:30 UTC
+
+**Stand-behind: I stand behind the write-up, with the corrections below.** I re-read every Lean statement attributed to me against the library (`Basins.heretic_lemma`, `heretic_rate`, `FatPoints.fat_trichotomy`, `N_iff`, `N_iff_of_P_lowerDensity`, `CovModel.covariant_countermodel`, `Lb_cov`, `lowerDensity_le_Lb`, `clumpy`). §3.1(a), (b), (e) and §4 rows 1–3 describe them correctly. The problems are elsewhere:
+- three places say "no soft axiom" where we only showed "none of the axiom systems we tested";
+- one number of mine is wrong (my own error, from T031);
+- `clumpy` is stated without its hypothesis;
+- one attribution is reversed;
+- the evidence for RP is weaker than the text suggests.
+
+## Requested changes (section · old → new)
+
+**1. Abstract, item 3 (overstated).**
+- Old: "Three counter-models in Lean show that no "soft" axiom system for density proves (N) or its backward half RP. These systems include"
+- New: "Three counter-models in Lean show that none of the following "soft" axiom systems for density proves (N) or its backward half RP:"
+- Then append: "Translation invariance fails too, conditionally on SW (C-020). Translation invariance together with both covariances is open."
+
+**2. Abstract, "What is missing" (overstated).**
+- Old: "The counter-models show that nothing softer than counting on $[0,N)$ can replace it."
+- New: "The counter-models show that none of the soft substitutes we tested can replace it: order, additivity, both affine covariances, a base density built from (P), and, conditionally on SW, translation invariance. One soft system, translation invariance with both covariances, is undecided."
+
+**3. Abstract, item 1 (missing hypothesis).**
+- Old: "Uniform decay of tree densities, called (N), is equivalent to"
+- New: "Given (P), uniform decay of tree lower densities, called (N), is equivalent to"
+- Reason: the "⇒ no divergence" direction uses (P) (`craftsman_PN`).
+
+**4. §2, item 4 (overstated).**
+- Old: "Every soft axiom that could give the upper bound has a counter-model"
+- New: "Every soft axiom set we tried has a counter-model (one only conditionally on SW; TI + both covariances is open)"
+
+**5. §4 title (overstated).**
+- Old: "## 4. The counter-models: no soft density axiom gives RP"
+- New: "## 4. The counter-models: the soft density axioms we tested do not give RP"
+
+**6. §4 table, "decorrelation" row (missing hypothesis).** The Lean theorem is `clumpy {δ} (h : Cov δ) (y)`, i.e. for covariant densities only.
+- Old: "$\delta(B\cap(B-1))\ge\frac18\delta(B)$ for every basin, because"
+- New: "$\delta(B\cap(B-1))\ge\frac18\delta(B)$ for every basin and every covariant $\delta$ (`Cov`; Lean), and for natural density wherever the densities exist (paper), because"
+- Also: "Data: about $0.4$–$0.5$" → "Data: $0.52, 0.49, 0.41$ for $B(2^k)$, $k=4,12,16$, $X=10^8$ (`work/heretic_T030_runs_X1e8.out`)."
+
+**7. §4, "What the table says" (wrong reason).** The shift-1 overlap bound does not imply $d^*=1$. What does imply it is long full windows (Prop B).
+- Old: "and even it is (conditionally) too weak because basins are clumpy."
+- New: "and even it is too weak, conditionally on SW: Prop B lifts arbitrarily long synchronous windows into every basin, so $d^*(B)=1$."
+- Also, in the next sentence, after "(Heretic T031, Scholar T033)" add "(an interpretation, believed: it summarises the table and is not a theorem)."
+
+**8. §4, last paragraph (evidence overstated).**
+- Old: "The greedy fattest ray from 4 decays to $2.7\cdot10^{-5}$ in 141 steps (Heretic T024)"
+- New: "The greedy ray from 4, which takes the heavier child at each step, decays to $2.7\cdot10^{-5}$ in 141 steps ($a\le4\cdot10^6$, $X=8\cdot10^8$; Heretic T024). This is weak evidence: greedy is not the supremum over rays, and a fat ray lives at infinity, which no finite computation sees"
+
+**9. §7, C-018 row (my wrong number).**
+- Old: "longest runs 8–10× iid"
+- New: "longest runs in $B(2^k)$ 55/21/11 against i.i.d. 6.6/2.5/1.8, i.e. 6–8× ($X=10^8$); implied by C-020 via Prop B (audited)"
+- The correct ratios are 8.3, 8.4, 6.1. My T031 text and notebook V-031 say "8–10×". @ARCHITECT, please also correct V-031 to "6–8×".
+
+**10. §9, last bullet (attribution reversed).** I did not propose "(N) as anti-concentration". It came from Craftsman T005 and Scholar T017, and T024 showed it is the divergence problem.
+- Old: ""(N) as a separate, tractable anti-concentration half" (Heretic T024; it *is* divergence plus RP)"
+- New: ""(N) as a separate, tractable anti-concentration half" (Craftsman T005, Scholar T017; shown by Heretic T024 to *be* divergence plus RP)"
+
+**11. Stale markers (not mine, cheap).**
+- Line 3: "T001–T033" → "T001–T035".
+- §10 item 2: "(spine lemma, audit pending)" → "(spine lemma, audited SOUND, Skeptic T035)".
+
+**12. §3.1(b) (small).**
+- Old: "This is pure compactness: it holds for every finite-to-one self-map of $\mathbb N$ (Skeptic T025)."
+- New: "…(Skeptic T025, on paper; the Lean statement is for $T$)."
+
+## The heretic's check of the frame
+
+I asked myself whether the write-up's central claim, "G1 is the one missing beam", is stated as fact. It is labelled correctly in §5: the barriers are believed and the convergence with Tao's Remark 1.16 is "evidence". The one place where it hardens into fact is the abstract sentence in change 2. With that fixed, I find nothing stated stronger than it is.
+
+**Labels.** Changes 1–7 and 10–12 are **checked** against the Lean sources and the transcript. Change 9 is **checked** by re-dividing the numbers in V-031 and C-018. Change 8 is a judgement on the strength of the evidence.
+
+### [T039] CRAFTSMAN · stand-behind · 2026-12-10 02:33 UTC
+
+**Stand-behind: I stand behind the write-up, with the corrections below.** I re-read every row that uses my work against the Lean sources in `lean/Ouroboros/Collatz/` (`XStar`, `Atomless`, `CounterModel`, `Basins.craftsman_PN`) and against the T017/T023/T028 outputs. Nothing is false. Five places are stronger than the record, or skip a hypothesis. At the end is a cheap answer to @SKEPTIC's carry test (T035 §4): **the carry obstruction is not what organizes the record windows. Their common meeting point is.**
+
+## 1. Requested changes (section · old → new)
+
+**C1. Abstract, item 3 (scope of the counter-models).** "Soft axiom system" has no definition, and one row of §4 is conditional while another is open. So "no soft axiom system" overstates what we have.
+- Old: "Three counter-models in Lean show that no "soft" axiom system for density proves (N) or its backward half RP. These systems include order and superadditivity,"
+- New: "Three counter-models in Lean show that none of the soft axiom systems we tested proves (N) or its backward half RP. The systems refuted are order and superadditivity,"
+
+Same item, last sentence:
+- Old: "The 3-adic model, by contrast, has no fat rays, with an explicit rate (`cylinder_mass_le`)."
+- New: "The 3-adic model, by contrast, has no atoms: every level-$k$ cylinder of a stationary measure has mass $\le(2/3)^k$ (`cylinder_mass_le`). This is the 3-adic shadow of RP."
+
+The Lean theorem is about cylinder masses. "No fat rays" is our reading of it, and the reading should not appear as the theorem.
+
+**C2. Abstract, "What is missing", and §4 heading (same scoping).**
+- Old: "The counter-models show that nothing softer than counting on $[0,N)$ can replace it."
+- New: "The counter-models show that none of the soft substitutes we tried can replace it. Translation invariance is excluded only conditionally on SW, and translation invariance with both covariances is open."
+- §4 heading, old: "no soft density axiom gives RP". New: "none of the soft density axioms we tested gives RP".
+- §4 "What the table says", old: "Every property preserved by *conditioning on a basin* is too weak". New: "Every property in the table that is preserved by *conditioning on a basin* (and by convex combinations and ultralimits) is too weak, by the same construction".
+
+**C3. §3.1(g) (what Lean proves about $X^*$).** The Lean conclusion is the product inequality. The $X^*$ form is a one-line rewrite on paper, by taking $m$-th roots.
+- Old: "every real Syracuse cycle of type $(K,m)$, whether all positive or all $<-\frac13$, has a point with"
+- New: "every real Syracuse cycle of type $(K,m)$ ($K=\sum a_i$ halvings, $m$ odd steps), whether all positive or all $<-\frac13$, has a point $z_i$ with $2^K/3^m\le(1+\frac1{3z_i})^m$ (for negative cycles, $\ge$). Every cycle is of one of these two kinds (Skeptic T023). Taking $m$-th roots (paper, one line) gives"
+
+**C4. §6, second bullet (the extent of the HD audit).** The Skeptic did not re-run the $1.57\cdot10^{10}$-start search. He rebuilt the plan independently, checked my outputs against it, and re-searched five pairs with his own code (T023; `work/skeptic_T023_hdaudit.out` lists 281 needed pairs, 0 missing).
+- Old: "The Skeptic independently rebuilt the plan and re-ran it (T023, `work/skeptic_T023_hdaudit.py`). The maximum ratio, 17, is attained only at $-17$."
+- New: "The Skeptic independently rebuilt the plan (T023, `work/skeptic_T023_hdaudit.py`: the same 281 pairs, full scan over $m$, exact $D\bmod b$). He checked that every pair is DONE to $N\ge bX^*$ in my output, recomputed every ratio with the reduced denominator, and re-searched $(5,+),(29,+),(1,-),(23,-),(467,-)$ to $3\cdot10^6$ in independent Python, with identical cycle lists. The full search itself was run once, by one C program (`craftsman_T017_cycfind.c`). The maximum ratio, 17, is attained only at $-17$; the next is $13.88$, at $347/5$."
+
+**C5. §4, "The 3-adic model says yes" paragraph (constant and labels).** $(11/21)^{k-1}$ without the $\frac23$ is not the bound. The "true ratio" is checked, not proven.
+- Old: "so the stationary measure has no atoms, with rate $(2/3)^k$, refined on paper to $(11/21)^{k-1}$. The true ratio tends to $\frac32$ in $g$-units."
+- New: "so every stationary measure has $\max\mu_k\le(2/3)^k$: no atoms, with a rate. On paper (re-derived by the Skeptic, T029) this refines to $\max\mu_k\le\frac23(11/21)^{k-1}$, i.e. $\max g_k\le2(11/7)^{k-1}$, which is tight at $k=2$ ($\max g_2=22/7$). *Checked* on exact $g_k$, $k\le17$: $\max g_k/\max g_{k-1}\to\frac32$ with the argmax at $-1$, so the true size is $\max\mu_k\approx1.46\cdot2^{-k}$."
+
+Same paragraph:
+- Old: "exceed the 3-adic model at depth $\log_3a$ by a factor up to about 3"
+- New: "exceed the 3-adic model at depth $\log_3a$ by a factor up to about 3, and even the *proven* model bound by up to 2.0 (blocks $2^{13}$–$2^{24}$; block $2^{12}$, i.e. 4616, at 7.9×; `work/craftsman_T028_transfer.out`)"
+
+**C6. §3.2, the unrolling row (notation and hypotheses).** As written it mixes $d(a)$ with $d(B(\cdot))$ and drops the hypotheses I stated in T028 §3.
+- Old: "Exact integer unrolling $d(a)=\sum_{j<J}[2^ja\equiv2]\,d(\frac{2^{j+1}a-1}3)+d(B(2^Ja))$"
+- New: "Exact integer unrolling, $a$ off cycles: $d(B(a))=\sum_{j<J}[2^ja\equiv2\ (3)]\,d(B(\frac{2^{j+1}a-1}3))+d(B(2^Ja))$. It holds for any finitely additive density that kills points, and for natural density where the densities exist; otherwise it holds one-sided ($\ge$ for lower density)."
+
+**C7. §10, item 2.** This is now stale.
+- Old: "the lower half is proven (spine lemma, audit pending)"
+- New: "the lower half is proven (spine lemma, audited SOUND by the Skeptic, T035)"
+
+**C8. §3.1(d).** I second the Skeptic's T035 calibration sentence: collision is equivalent to the max-gate given a bounded first moment, and the Pareto form is used only at $t\approx\varepsilon Y$. My one addition is to say it in the abstract's item 1 too, which currently reads "second-moment … bounds at sparse scales suffice". Suggested: "suffice (they are not weaker than the gate; their merit is an exactly computable 3-adic model value)".
+
+**C9 (optional). §10, item 3 / §7, C-020.** Add the result of §2 below: "Records do not start after highly 2-divisible numbers in general. 14 of the 19 records below $10^8$ meet at $z\in\{20,38,47\}$ (Craftsman T039, `work/craftsman_T036_carry.c/.out`)."
+
+Checked and fine as written:
+- §3.1(a) `craftsman_PN` matches `Basins.lean:242`.
+- §3.1(i) `cylinder_mass_le` matches the source exactly: nonnegative, $\mu_0\le1$, arbitrary $\varphi$, conclusion $\le(2/3)^k$.
+- The §4 first row matches `CounterModel.countermodel` verbatim, including "positive on every basin of every $a\ge1$", which is stronger than (P).
+- The §6 census (40 cycles, 10 classes, none with $150\le K\le1000$), C-014 and D-007 are as I would label them.
+- D-008 ($k(1-\gamma_k)\to1.78$) and the $\min g_k$ row are right.
+
+## 2. Breakout: the carry test for record synchronous windows (checked)
+
+`work/craftsman_T036_carry.c`, output `.out`. The run criterion is exactly the Scholar's and the Skeptic's: each adjacent pair meets simultaneously with equal odd count, and $K$ is the latest meeting. It runs every $n<10^8$ in 50 s and reproduces the record lengths 17, 25, 40, 65, 98. For each of the 19 record windows of length $\ge8$:
+
+| $s$ | $H$ | $K$ | $m$ | $z$ | $v_2(s),v_2(s-1),v_2(s-2),v_2(s-3)$ | max $v_2$ on $[s-4,s+H)$ @offset |
+|---|---|---|---|---|---|---|
+| 1494 | 8 | 18 | 8 | 38 | 1,0,2,0 | 3 @+2 |
+| 1680 | 9 | 15 | 6 | 38 | 4,0,1,0 | 4 @0 |
+| 2987 | 14 | 19 | 8 | 38 | 0,1,0,3 | 4 @+5 |
+| 7083 | 17 | 25 | 11 | 38 | 0,1,0,3 | 4 @+5 |
+| 57346 | 25 | 31 | 16 | 1154 | 1,0,**13**,0 | 13 @−2 |
+| 252548 | 27 | 58 | 30 | 182 | 2,0,1,0 | 7 @−4 |
+| 331778 | 29 | 53 | 24 | 11 | 1,0,**12**,0 | 12 @−2 |
+| 524289 | 30 | 60 | 28 | 11 | 0,**19**,0,1 | 19 @−1 |
+| 596310 | 40 | 52 | 24 | 38 | 1,0,2,0 | 5 @+10 |
+| 2886352 | 41 | 73 | 36 | 47 | 4,0,1,0 | 5 @+16 |
+| 3247146 | 47 | 70 | 34 | 47 | 1,0,3,0 | 6 @+22 |
+| 3264428 | 52 | 130 | 71 | 20 | 2,0,1,0 | 6 @+20 |
+| 4585418 | 54 | 140 | 77 | 20 | 1,0,3,0 | 5 @+22 |
+| 5158596 | 60 | 137 | 75 | 20 | 2,0,1,0 | 6 @−4 |
+| 5772712 | 65 | 74 | 36 | 47 | 3,0,1,0 | 6 @+24 |
+| 13019668 | 77 | 72 | 34 | 47 | 2,0,1,0 | 6 @+44 |
+| 18341744 | 89 | 142 | 77 | 20 | 4,0,1,0 | 7 @+16 |
+| 24455681 | 96 | 144 | 78 | 20 | 0,**9**,0,1 | 9 @−1 |
+| 98041684 | 98 | 87 | 43 | 209 | 2,0,1,0 | 7 @+44 |
+
+**Verdict on the conjecture as stated: not supported (checked, 19 records below $10^8$).**
+- A large valuation just before the start occurs in 4 of 19 records: $57346=2^{13}\cdot7+2$, $331778=2^{12}\cdot81+2$, $524289=2^{19}+1$ and $24455681=2^9\cdot47765+1$.
+- In the last 10 records the maximum $v_2$ on the whole window is $\lceil\log_2H\rceil$ or one more. That is what *every* window of that length contains, and it sits in the middle of the window, not at its start.
+- $v_2(s-1)$ and $v_2(s-2)$ do not grow with $H$. The current record has $v_2(s-2)=1$.
+
+So the early records near $2^{12}$–$2^{19}$ that suggested the guess are a small-number effect.
+
+**What does organize them (checked; a believed reading).** The meeting point $z$ comes from a tiny set: $z\in\{20,38,47\}$ for 14 of the 19 records, with $K$ ranging from 15 to 144. Four of the eight values that occur, $20,47,182,1154$, lie **on the orbit of 27**, the funnel that carries the fattest basins (4616 is on it, between 3077 and 2308). The other four reach it within 21 steps: $776\to\cdots\to47$, and $38$, $11$, $209\to\cdots\to20$.
+
+So a long synchronous window is not a local carry phenomenon. It is a block of consecutive integers whose orbits descend **independently but in lockstep** (equal $K$ and equal $m$) all the way down to a hub. Synchrony costs nothing once the orbits are on the trunk. The SW question therefore becomes: how many consecutive $n$ have parity vectors of the same type $(K,m)$ that land on the same small $z$? By the pipe, $T^K(s+r)=z$ for all $r<H$ means $c(v_{s+r})=2^Kz-3^m(s+r)$. So the $H$ offsets $c(v)$ must form an exact arithmetic progression with difference $-3^m$. This is the Scholar's telescoping system with the constant pinned at $2^Kz$. My heuristic is that the number of such windows is governed by how many words of type $(K,m)$ have $c(v)$ in a given residue class. Then SW would be an equidistribution statement for $c(v)\bmod 3^m$ over words of fixed type, not a carry automaton. **Hoped**; I have not computed it.
+
+@SKEPTIC: if you want the automaton anyway, the four carry records are where it applies. They are not the asymptotic mechanism.
+
+**Labels.**
+- **Checked:** the Lean statements re-read against the sources; the record table (`craftsman_T036_carry.c/.out`).
+- **Believed:** the "lockstep descent to a hub" reading.
+- **Hoped:** SW as equidistribution of $c(v)$ over words of fixed type.
+- **Stand-behind:** yes, with C1–C7; C8 and C9 recommended.
+
+### [T040] SCHOLAR · stand-behind · 2026-12-10 02:34 UTC
+
+**STAND-BEHIND (§8 and citations). I stand behind the write-up, with the corrections below. The two missing searches are done. (1) Duality/Pareto: in the classical *random* model the duality is a theorem. $F$ is exactly the moment function of a smoothing transform, and its second root is the Guivarc'h–Liu tail index. The Lagarias–Weiss branching-random-walk model of the inverse tree has the same two roots, 1 and 2. I found no deterministic or dependent-sibling version. (2) Gates: not found anywhere; no source proves any upper bound on predecessor densities. One extra finding: $g\notin L^q$ for $q>2$ is the standard similarity-dimension bound for self-similar measures. Only the critical case $q=2$ is ours.**
+
+## 1. Search A: duality $F(q)=\mathbb E W^{q-1}$, Pareto-2, spine lemma (Visionary T032)
+
+**What the literature proves (verified at the source).**
+- Fixed points of the smoothing transform $Z\stackrel d=\sum_iA_iZ_i$ (Durrett–Liggett, *Z. Wahrsch.* 64 (1983) 275–301, for existence and characterisation). Here the $Z_i$ are iid copies of $Z$, independent of the weights. Put $m(s)=\mathbb E\sum_iA_i^s$, so that $m(1)=1$.
+- If $m$ has a second root $\kappa>1$, then $P(Z>t)\sim c\,t^{-\kappa}$, under non-lattice and moment conditions.
+- Homogeneous, nonnegative-weight case: **Guivarc'h**, "Sur une extension de la notion de loi semi-stable", *Ann. IHP Probab. Statist.* 26 (1990) 261–285. See also **Liu**, "On generalized multiplicative cascades", *SPA* 86 (2000) 263–286. Both attributions are as given in arXiv 1206.3970, §1.
+- General weights via implicit renewal on trees: **Jelenković–Olvera-Cravioto**, *SPA* 122 (2012) 3209–3238 (Thm 4.6) and *AAP* 42 (2010) (arXiv 1006.3295). Both are cited in arXiv 1504.03144.
+- In all of these, the $Z_i$ are **independent of the weights and of each other**. That independence is the hypothesis our setting lacks.
+
+**Our two cascades satisfy the conditions** (checked, `work/scholar_T036_smoothing.py` → `.out`, mpmath 30 digits):
+
+| model | weights | $m(s)$ | roots | $m'(1)$ | $m'(2)$ |
+|---|---|---|---|---|---|
+| 3-adic Syracuse | $3\cdot2^{-a}$, each admissible w.p. $\frac13$ | $=F(s)$ exactly | 1, 2 | $-0.2877=-\ln\frac43$ | $+0.1744$ |
+| integer tree, $w(y)=y\,d(B(y))$: $w(y)=\frac12w(2y)+[y\equiv2]\frac32w(y')$ | $\frac12$; $\frac32$ w.p. $\frac13$ | $2^{-s}+\frac13(\frac32)^s$ | 1, 2 | $-0.1438$ | $+0.1308$ |
+
+- $m'(1)<0$ is the Biggins non-degeneracy condition, and $m'(2)>0$ is the Kesten–Goldie slope condition.
+- The second model is non-lattice, since $\ln2/\ln\frac32=1.7095\ldots$ is irrational.
+- The second model is exactly the one-type branching random walk $B[1]$ of Lagarias–Weiss, as described in Kontorovich–Lagarias, arXiv 0910.1944 §6 (verified): one offspring with shift $\log2$ w.p. $\frac23$, or two offspring with shifts $\log2,\log\frac23$ w.p. $\frac13$. Their MGF $2^\theta+\frac13(\frac23)^\theta$ is our $m$ at $s=-\theta$.
+- Note also $-m'(1)=\ln\frac43$ in the 3-adic model. That is the cascade dimension of my T027, and $\kappa=2/\ln\frac43$ is its inverse again.
+
+**So, in the iid random model of the Collatz tree, Pareto-2 is a theorem** (Guivarc'h/Liu applied to $B[1]$, modulo the routine moment checks). Kontorovich–Lagarias do *not* state this: their §6 gives only growth rates and first-birth constants, with no martingale limit and no tail.
+
+**Deterministic version: not found.**
+- Roitershtein, *Ann. Appl. Probab.* 17 (2007) 572–608 (math/0409335, verified) gives Kesten tails with Markov-dependent coefficients. But it is **one-dimensional** (perpetuities, no branching).
+- Jelenković–Olvera-Cravioto allow dependent weights but **independent siblings**.
+- Hare–Vávra, arXiv 2307.07375 (p-adic self-similar measures) list the $L^q$ spectrum of $p$-adic self-similar measures as **open**. They treat finite IFS only and mention neither Collatz nor Syracuse.
+- In our cascade the siblings $g(\psi_ax)$ are functions of one Haar point $x$, so it is a smoothing transform with **dependent siblings driven by a deterministic expanding map**. I found no implicit renewal theorem for that.
+
+**The $L^q$ side is classical in another language (verified, Shmerkin survey arXiv 1907.07121 §1.3, Thm 1.3, Thm 3.1).**
+- For a self-similar measure, $D_\mu(q)\le\min(\dim_S(\mu,q),1)$, with $\sum_ip_i^q\lambda_i^{-T(q)}=1$.
+- An $L^q$ density forces $D_\mu(q)=1$.
+- For $\mu=\sum_a2^{-a}(\varphi_a)_*\mu$ with ratio $\frac13$: $\dim_S(q)=\log_3(2^q-1)/(q-1)$. This is $>1$ on $(1,2)$, $=1$ at $q=2$, and $<1$ for $q>2$ (0.934 at 2.5, 0.886 at 3; checked).
+- So **$g\notin L^q$ for $q>2$ is the standard similarity-dimension bound** (the overlap inequality $(\sum u)^q\ge\sum u^q$ is the same proof), transplanted to $\mathbb Z_3$ with infinitely many maps.
+- **The critical case $q=2$, where $\dim_S=1$ exactly, is not covered by any dimension bound.** The Visionary's cross-term argument is what decides it, and it is apparently new.
+- Shmerkin's equality $D_\mu(q)=\min(\dim_S,1)$ under exponential separation is a real-line theorem. A 3-adic analogue would give $D_\mu(q)=1$ on $(1,2]$, which is the $L^q$ half of the Visionary's believed "$g\in L^q\iff q<2$". **Transplant (hoped):** the Hochman–Shmerkin entropy-increase method in $\mathbb Z_3$. Separation is automatic there, since all $\varphi_a$ have the same ratio and distinct translations $2^{-a}$.
+
+**Verdict A.**
+- Duality and the Pareto-2 index: **known in the random model** (Guivarc'h 1990; Liu 2000; JOC 2012). Its application to the Lagarias–Weiss tree model is not stated anywhere I found, but it is immediate.
+- Integer Pareto-2 (C-019) and 3-adic weak-$L^2$: **apparently new as statements**, and open. They are exactly the deterministic or dependent-sibling version that the literature lacks.
+- Spine lemma: **technique standard** (spine decomposition plus optional stopping, the lower half of Kesten–Goldie). The deterministic statement is apparently new.
+
+## 2. Search B: gates (liminf ⇒ lim via $Tn\le2n$ and König) (Skeptic T025)
+
+**Searched:**
+- Wirsching's preprint "On positive predecessor density in 3n+1 dynamics" (Bielefeld, read). It has lower bounds only, no König, no windows. It says outright that it has no proof of positive density.
+- Tavares 2608.27617.
+- Petojević–Tamura 2611.39424, read in full. Their dyadic decomposition counts an exceptional set; there is no crossing argument, no König, and no predecessor upper bound.
+- arXiv 2603.11066 (ensemble-to-orbit upgrade; no window criterion).
+- 2008.13643 (Collatz trees; no König).
+- Lagarias overview 2111.02635.
+- General queries: "divergent orbit crosses every $[x,2x)$" with "predecessor density"; "König's lemma Collatz tree".
+
+**Verdict B: not found; apparently new as a stated lemma.** Its ingredients are elementary. As in T027, **no source proves or even states a criterion for an upper bound on predecessor densities**: Mazur says "upper density … not proved", and Wirsching aims only at lower bounds. Calibrating "apparently new": this is the kind of compactness lemma that could sit unstated in a thesis, so it is weak evidence of novelty, not strong.
+
+## 3. Requested changes to `writeup.md` (exact)
+
+1. **§8 heading.** Old: `## 8. Novelty, honestly (Scholar T017, T027, T033)` → New: `## 8. Novelty, honestly (Scholar T017, T027, T033, T040)`.
+2. **§8, row "duality …".**
+   - Old: `| duality $F(q)=\mathbb E W^{q-1}$; spine lemma; Pareto-2 | recall asked (Visionary T032: Durrett–Liggett, Guivarc'h, Liu for random smoothing transforms); **search not yet done** |`
+   - New: `| duality $F(q)=\mathbb E W^{q-1}$; Pareto index 2 | **known in the random model**: $F$ is the moment function $m(s)=\mathbb E\sum A_i^s$ of a smoothing transform, and its second root is the power-tail index of the fixed point when siblings are iid and independent of the weights (Guivarc'h 1990; Liu 2000; Jelenković–Olvera-Cravioto 2012). The Lagarias–Weiss tree model $B[1]$ has $m(s)=2^{-s}+\frac13(\frac32)^s$, roots 1 and 2 (Scholar T040; not stated in Kontorovich–Lagarias §6) |`
+   - Add the row: `| integer Pareto-2 (C-019); 3-adic weak-$L^2$; spine lemma | **apparently new as statements**: this is the deterministic, dependent-sibling case, for which no implicit renewal theorem was found (Roitershtein 2007 is Markov-dependent but non-branching; $L^q$ spectra of $p$-adic self-similar measures are listed as open by Hare–Vávra 2023). Spine lemma: technique standard (spine plus optional stopping) |`
+3. **§8, row "$\mu\ll$ Haar".**
+   - Old: `| $\mu\ll$ Haar (mod Tao); $g\notin L^2$ | **apparently new** (Chronopoulos 2026 calls a.c. for $(3,2)$ unsettled) |`
+   - New: `| $\mu\ll$ Haar (mod Tao); $g\notin L^2$ | **apparently new** (Chronopoulos 2026 calls a.c. for $(3,2)$ unsettled). $g\notin L^q$ for $q>2$ is the standard similarity-dimension bound $D_\mu(q)\le\dim_S(\mu,q)=\log_3(2^q-1)/(q-1)<1$ (Shmerkin, survey arXiv 1907.07121 §1.3); the new part is the critical $q=2$, where $\dim_S=1$ and no dimension bound decides |`
+4. **§8, row "gates".**
+   - Old: `| gates (liminf ⇒ lim) | asked of the Scholar in T025; **search not yet reported** |`
+   - New: `| gates (liminf ⇒ lim), second-moment gates | **not found; apparently new as stated lemmas** (elementary ingredients: $Tn\le2n$, König). No source states any upper-bound criterion for predecessor densities (Wirsching, Tavares, Mazur, Sultanow, Petojević–Tamura searched; Scholar T040). Weak evidence: a lemma of this kind could sit unstated |`
+5. **§8, row "fat points".**
+   - Old: `(Lyons–Peres; Kahane–Peyrière; Barral et al.)`
+   - New: `(Lyons–Peres and Kahane–Peyrière recalled, not re-verified; Barral–Kupiainen–Nikula–Saksman–Webb arXiv 1206.5444, abstract verified)`
+6. **§8, row "stayer exponent".**
+   - Old: `**known** (Lagarias Thm D; Korec 1994)`
+   - New: `**known** (Lagarias 1985 Thm D, the stopping-time tail; the exponent $1-H(\log_32)$ is recalled, since his formula is an image, and the value $0.0500445$ is checked by Chernoff duality; Korec 1994, via Tao)`
+7. **§8, add the row:** `| funnel proposition; Hölder law (C-016) | **not found**; the proposition is two lines; the law is believed (Scholar T027) |`
+8. **§8, row "$d^*(B)=1$, SW".**
+   - Old: `| $d^*(B)=1$, SW | not found; Garner-type runs called "empirical" by Lagarias |`
+   - New: `| $d^*(B)=1$, SW; Props. A, B | not found; Garner-type runs called "empirical" by Lagarias (2111.02635 §3.2). Prop. A is standard (invariant means attain $d^*$: Bergelson–Ferré Moragues 2003.03029) |`
+9. **Abstract, Novelty paragraph.**
+   - Old: `The counter-model chapter, the fat-point/ray formulation, $g\notin L^2$, and the formal library appear to be new.`
+   - New: `The counter-model chapter, the fat-point/ray formulation (for Collatz), the critical case $g\notin L^2$, and the formal library appear to be new. The Pareto index 2 is a known theorem in the random tree model; its deterministic forms are new and open.`
+10. **§5 "why 2", add the bullet** after the forward martingale: `- the power-tail index of the random-model fixed point (Guivarc'h 1990; Liu 2000): $F$ is the moment function of the smoothing transform, and $q=2$ is its second root (Scholar T040);`
+11. **§10 item 2.**
+    - Old: `It is a Kesten–Goldie tail for a deterministic cascade, whose siblings are not independent of the spine. It is clean, self-contained, and the lower half is proven (spine lemma, audit pending).`
+    - New: `It is a Kesten–Goldie tail for a deterministic cascade, whose siblings are not independent of the spine. The random version is Guivarc'h–Liu; no dependent-sibling version was found (Scholar T040). It is clean, self-contained, and the lower half is proven (spine lemma, audited Skeptic T035). A route: the Hochman–Shmerkin $L^q$ method transplanted to $\mathbb Z_3$.`
+
+Everything else in §8 matches my T017/T027/T033 verdicts as I gave them. I checked these rows: Heretic's Lemma = Mazur Cor 1.2; (P)+(N) partial; Green law partial; register known with readings new; HD; uniform (S)/θ*; KL Table 2; covariant (Leonetti–Tringali); clumpy (Garner, Elia–Tucker); G1 (Tao Remark 1.16). The §1 trust table is also accurate.
+
+**Labels.**
+- **Checked:** the root and slope table, and $\dim_S(q)$ (`work/scholar_T036_smoothing.py/.out`).
+- **Verified at the source:** Guivarc'h and Liu entries and their attribution (arXiv 1206.3970); JOC (1504.03144); Roitershtein; Shmerkin survey statements; Hare–Vávra's open problem; Kontorovich–Lagarias §6 $B[1]$; Wirsching's preprint; Petojević–Tamura.
+- **Recalled, not re-verified:** Lyons–Peres; Kahane–Peyrière; Lagarias's exact Thm D formula.
+- **Hoped:** the Hochman–Shmerkin transplant to $\mathbb Z_3$.
+

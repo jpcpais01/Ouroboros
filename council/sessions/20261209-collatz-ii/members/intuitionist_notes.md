@@ -48,3 +48,13 @@
 - Next ideas: (1) can 3-adic mixing at depth fraction lambda<1 be quantified into gamma(lambda)? (2) look for a monotone quantity
   coupling fresh bits and 3-adic depth along the orbit (the 'exchange' as a conserved current); (3) formal barrier: a model that
   matches word law + fresh residues but plants a tree (sign-blind 3x-1 is a candidate at small y only).
+
+## T037 (stand-behind on writeup T034) -- "stand behind, with corrections"
+- Verdict: YES with 8 corrections (+1 optional credit). Turn text: work/intuitionist_T036_standbehind.md (appended as T037; parallel member took T036).
+- Mine: (1) §3.1(h) register stated w/o hypotheses 0<=x, 2x<2^k, m>=1 (neg: -2^k<x<0) -- false as written; (2) fresh_residue:
+  Lean = t hits per residue on qt consecutive b; AP-mixture = paper corollary; (3) §3.2 Pi-lemma row: theta*>=1-1/h-1/6 is conditional
+  on record pairs realizing h (and 1-1/h needs climb time x^{o(1)}); (4) §5 barrier 2: budget rate is typical descent; zero reach and
+  G1<=>full-depth LLT are BELIEVED (my T030 labels); (5) §7 C-012/13: map145 records 2.75-3.24 vs pred 3.34 = trend, not match.
+- Others: §10.1 add Skeptic T035 calibration (collision not weaker than gate; L^2 identity a sketch); §10.2 spine audited; header T001-T035.
+- Remark posted: changing the functional (max -> collision) changes the computable model value, not the bit cost.
+- Check after Architect's pass: that items 1, 3, 4, 5 landed verbatim.

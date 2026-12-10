@@ -40,3 +40,15 @@
 - Break location: x2 isometry of Z_3 vs expansion of R; integer unrolled identity d(a)=sum_{j<J}[..]d(c_j)+d(B(2^J a)) (boundary = doubling-ray mass).
 - CHECKED: Green law L1 discrepancy 0.24 at depth 17, block-independent, decays ~0.94/level; integer block maxima exceed 3-adic model max by 1.2-3.3x and exceed proven bound up to 2x (funnels; Scholar exponent 1/2). work/craftsman_T028_transfer.py/.out (uses /tmp/hw/V8e8.bin, /tmp/cw/g_k*.bin).
 - TODO: (a) try covariant counter-model or proof (b) move X* lemma to lean/Ouroboros/Collatz/XStar.lean (Architect asked) (c) maybe Lean the 11/21 refinement.
+
+## T039 (stand-behind; files named craftsman_T036_*)
+- STAND BEHIND writeup: YES with corrections C1-C7 (C8, C9 recommended). Key ones: abstract "no soft axiom system" -> "none we tested";
+  3-adic "no fat rays" is a reading, Lean = cylinder masses <= (2/3)^k; X* Lean proves product form (m-th root on paper);
+  Skeptic T023 did NOT re-run the 1.57e10 HD search (plan rebuilt, coverage checked, 5 pairs re-searched to 3e6);
+  refinement is (2/3)(11/21)^{k-1} not (11/21)^{k-1}; unrolling row needs off-cycle + density-existence hypotheses, d(B(.)) notation;
+  §10.2 'audit pending' stale.
+- Carry test (Skeptic T035 §4): NOT supported. 19 record SW windows <1e8 (work/craftsman_T036_carry.c/.out, 50 s):
+  big v2 near start only 4/19 (57346, 331778, 524289, 24455681); later records only baseline log2 H.
+  Merge point z in {20,38,47} for 14/19; 20,47,182,1154 on orbit of 27. Reading: lockstep descent to hubs.
+  Hoped: SW = equidistribution of c(v) mod 3^m over words of fixed type (K,m), with c(v_{s+r}) = 2^K z - 3^m (s+r).
+- TODO if time: Visionary's T032 collision test (sum d^2 vs class-averaged model at depth K=10..17) — not done.

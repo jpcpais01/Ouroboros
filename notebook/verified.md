@@ -219,3 +219,7 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proofs transcript T033 sec.2, audited line by line by SKEPTIC T035 (simpler mod-3 step; positive-density rays avoid multiples of 3). Lift checks: council/sessions/20261209-collatz-ii/work/scholar_T032_lift.py (.out) (14/14 into B(7)) and independent council/sessions/20261209-collatz-ii/work/skeptic_T034_sync.py (.out) (window [4152,+5) into B(1),B(5),B(11),B(13),B(17),B(23): 5/5 each); 0 cases of T^K n = 0 mod 3 with m>=1 (n<1e5, K<=30). Prop A standard (Bergelson-Ferre Moragues). SW itself remains open (C-020).
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [V-037] Classical smoothing-transform moment function for Collatz cascades: 3-adic m(s)=F(s)=3^{s-1}/(2^s-1) and Lagarias-Weiss tree model m(s)=2^{-s}+(1/3)(3/2)^s both have roots s=1,2 with m'(1)<0, m'(2)>0 (non-lattice for LW); so in the iid random model the Guivarc'h (1990)/Liu (2000) theorem gives Pareto tail index 2. Also dim_S(q)=log_3(2^q-1)/(q-1) <1 for q>2 (Shmerkin survey 1907.07121 bound => g not in L^q, q>2, is standard; q=2 is critical).
+- Date: 2026-12-10
+- Checked by: mpmath 30 digits, council/sessions/20261209-collatz-ii/work/scholar_T036_smoothing.py/.out; theorem attributions verified in arXiv 1206.3970 §1 and 1907.07121 §1.3 (Scholar T040)
