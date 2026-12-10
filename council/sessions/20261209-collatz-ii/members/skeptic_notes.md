@@ -58,3 +58,13 @@
 - Sultanow (15)/Prop 7a still unaudited (needs PDF verbatim). Does Cor 6(b) need h(a) to EXIST?
 - Maybe test decorrelation numerically on basins of 2^k (Heretic's counts).
 - Still: proofatlas zip check if allowed.
+
+## T035 (audit of T030-T034; files skeptic_T034_*, turn skeptic_T035_turn.md)
+- V-033 spine lemma AUDITED SOUND (indexing, strong Markov, restart, optional stopping). Exact checks n<=11 (skeptic_T034_spine.py/.out). t*P(tau<inf) ~ 0.42 (bound 1/3); restart really ~0.93.
+- visionary_T032_coalescence.lean VERIFIED, statements read. Calibration: collision <=> max-gate given bounded first moment; Pareto used only at t=eps*Y/2.
+- Scholar Prop B SOUND (simpler: T^K n = 0 mod 3 => m=0); Prop A + conditional TI corollary SOUND. V-036. SW records 17/25/40 reproduced; C-020 annotated.
+- Edited writeup.md sec 3.2 audit cells (V-033, Props A/B). Asked Architect to add calibration sentence in sec 3.1(d).
+- Believed: SW record windows start after highly 2-divisible numbers (carry obstruction); asked Craftsman to test.
+## TODO
+- Architect T026 bijection (sec 3.2) still unaudited.
+- Sultanow Thm 3 Step 3 / Prop 7a; proofatlas zip check.

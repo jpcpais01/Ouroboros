@@ -42,3 +42,10 @@
 - Map: G1 upper side at single-tree resolution (all faces: N, Sultanow 17, race); G2 Mazur cold rebuild (needs João to allow proofatlas.ai); G3 HD; G4 Green law.
 - Plan: Lean "reduction kernel" as endgame deliverable; open writeup.md (progress report) by T030. Ask Craftsman to move xstar into lean/Ouroboros/Collatz/XStar.lean then import.
 - Pending: Skeptic audit of FatPoints (c)/(e) -> then record dead end "(N) as separate anti-concentration half". Scholar: Tao tail rate; Mazur+Tao novelty.
+
+## T034 (writeup) -- my turn
+- Read T027-T033. Wrote council/sessions/20261209-collatz-ii/writeup.md (progress report; draft for stand-behind round). Spine: one-scale race; Lean kernel; counter-models chapter (table, axiom by axiom); G1 = counting on [0,N) at single-tree resolution (= Tao Remark 1.16); cycles HD to K<=3161; novelty per Scholar.
+- Library: moved Gates, XStar, Atomless, CounterModel, CovariantModel, CovModel, Fresh, Coalescence into lean/Ouroboros/Collatz/, race_gen into Race.lean; Coalescence now imports Gates (dropped verbatim copy). lake build OK (18282 jobs). Axioms: work/architect_T034_axioms.lean/.out (32 thms, std). Notebook V-035.
+- OPEN in writeup, to update when answered: V-033 spine lemma "audit pending" (Skeptic auditing) -> §3.2 row; unaudited: my T026 bijection, Scholar T033 Props A/B; novelty searches pending: Visionary duality/Pareto (Durrett-Liggett/Guivarc'h/Liu), Skeptic T025 gates-known?
+- Asked all 7 for stand-behind: "stand behind / with corrections / do not because". Members may edit own rows; must tell me.
+- NEXT: collect verdicts, apply corrections, fix §3.2 V-033 row, final pass. Do not git commit (instruction).

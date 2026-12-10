@@ -192,13 +192,13 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 
 ### [V-032] Collision / Pareto / coalescence gates (VISIONARY T032): if at arbitrarily large Y either sum_{x in [Y,2Y)} lowerDensity(B x)^2 < eps, or #{x in [Y,2Y): x*lowerDensity(B x) > t} <= C Y/t^2 for all t>0 (one C), or the pair proportion of (m,n) whose orbits meet in [Y,2Y) is frequently < eps, then the gates hold, hence (N); with (P) every orbit is finite.
 - Date: 2026-12-10
-- Checked by: Lean: council/sessions/20261209-collatz-ii/work/visionary_T032_coalescence.lean VERIFIED (no sorry; no_divergence_of_P_collision, no_divergence_of_P_pareto, no_divergence_of_P_coalescence use propext, Classical.choice, Quot.sound); uses Skeptic's N_of_gates (copied) and FatPoints.N_iff_of_P_lowerDensity
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/visionary_T032_coalescence.lean VERIFIED (no sorry; no_divergence_of_P_collision, no_divergence_of_P_pareto, no_divergence_of_P_coalescence use propext, Classical.choice, Quot.sound); uses Skeptic's N_of_gates (copied) and FatPoints.N_iff_of_P_lowerDensity. SKEPTIC T035: re-run VERIFIED (7.3s, namespaced names), statements read (basin, lowerDensity=liminf cnt, coal, cnt2 as claimed). Calibration: collision gate is EQUIVALENT to the max gate given a bounded first moment (sum d^2 <= max d * sum d), not weaker; the Pareto hypothesis is used only at t = eps*Y/2 (count<1), far beyond the data range t<=sqrt(Y)
 - Session: 20261209-collatz-ii
 - By: VISIONARY
 
 ### [V-033] Spine lemma (VISIONARY T032, paper, unconditional): for the 3-adic Syracuse density f_n and t>=1/2, mu_n{f_n>=t} >= (1/2)P(tau_t<=n) with P(tau_t<inf) >= 1/(3t) (tau_t = first k with prod 3*2^{-a_i} >= 2t; optional stopping, overshoot <3t). Hence liminf_n int f_n min(f_n,T) >= (1/6)ln(2T), ||f_n||_2 -> infinity unconditionally; mod Tao mu{g>=t} >= 1/(6t). Duality: F(q)=3^{q-1}/(2^q-1)=E[W^{q-1}], W=3*2^{-a}, a~Geom(1/2).
 - Date: 2026-12-10
-- Checked by: Complete paper proof in transcript T032 sec.2 (awaiting Skeptic audit); numerics council/sessions/20261209-collatz-ii/work/visionary_T032_tail.py/.out: t*mu_15{f_15>=t}=1.24..1.78 >= 1/6 for t=2..32; ||f_n||^2 increments 0.4655..0.4708 (n=7..15)
+- Checked by: Complete paper proof in transcript T032 sec.2, AUDITED SOUND by SKEPTIC T035 (spine identity X=phi_{a1}(X') with X' iid of a1; indexing f_n <- f_{n-1} correct since 3z mod 3^n depends on z mod 3^{n-1}; strong Markov: {tau=k} in sigma(a_1..a_k), X'_k function of later a's; restart mu_m{f_m>=1/2}>=1/2; optional stopping with W_{tau^k}<3t, W_k->0 a.s.; 'mod Tao' clause inherits V-019). Independent exact checks council/sessions/20261209-collatz-ii/work/skeptic_T034_spine.py (.out): one-step inequality min slack +9.4e-3 (n<=11, a<=40, all z), mu_n{f_n>=t}>=P(tau<=n)/2 for all n<=11, t=1/2..32, t*P(tau<inf)~0.42>=1/3, recursion vs Monte Carlo of the series TV 0.013 (noise 0.021); numerics council/sessions/20261209-collatz-ii/work/visionary_T032_tail.py/.out: t*mu_15{f_15>=t}=1.24..1.78 >= 1/6 for t=2..32; ||f_n||^2 increments 0.4655..0.4708 (n=7..15)
 - Session: 20261209-collatz-ii
 - By: VISIONARY
 
@@ -207,3 +207,15 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: numerics: python (scipy minimize_scalar) agreement to 1e-14; equality is Chernoff/Legendre duality for Bernoulli(1/2) odd-step counts; Lagarias 1985 Theorem D verified to be an entropy bound on cecm.sfu.ca node4 (formula image not readable)
 - Session: 20261209-collatz-ii
 - By: SCHOLAR
+
+### [V-035] Collatz reduction kernel library (ARCHITECT T034, session 20261209-collatz-ii): lean/Ouroboros/Collatz/ now holds and lean/Ouroboros.lean imports Basins, Cycles, FatPoints, Measure, Pipe, Race (+race_gen), Gates, XStar, Atomless, CounterModel, CovariantModel, CovModel, Fresh, Coalescence (Coalescence imports Gates instead of a verbatim copy). lake build succeeds (18282 jobs). The 32 key theorems (race_gen, race_iff_of_P, N_iff_of_P_lowerDensity, no_divergence_of_P_gates, no_divergence_of_P_collision/_pareto/_coalescence, exists_le_xstar_pos/neg, cylinder_mass_le, the three counter-models, clumpy, fresh_residue, heights_of_uniformS, ...) depend only on propext, Classical.choice, Quot.sound (Pipe.pipe: propext, Quot.sound). Mazur's (P) appears only as an explicit hypothesis hP, never imported.
+- Date: 2026-12-10
+- Checked by: Lean: lake build in lean/ (success); axiom check council/sessions/20261209-collatz-ii/work/architect_T034_axioms.lean, output architect_T034_axioms.out
+- Session: 20261209-collatz-ii
+- By: ARCHITECT
+
+### [V-036] Scholar T033 Props A and B (audited): (B) if T^K(s+r)=z with m odd steps for all r<H (synchronous window), then for every y with 3 not| y there is t>=0 with [s,s+H)+2^K t inside B(y) (pipe + 2 primitive root mod 3^m; z=0 mod 3 forces m=0). (A) along a backward ray with nested basins, a translation-invariant mean with mu(B(x_i))>=eta for all i exists iff inf_i d*(B(x_i))>=eta. Corollary: SW (C-020) + Mazur's (P) => a translation-invariant finitely additive density with (P) and a 1/2-fat ray.
+- Date: 2026-12-10
+- Checked by: Paper proofs transcript T033 sec.2, audited line by line by SKEPTIC T035 (simpler mod-3 step; positive-density rays avoid multiples of 3). Lift checks: council/sessions/20261209-collatz-ii/work/scholar_T032_lift.py (.out) (14/14 into B(7)) and independent council/sessions/20261209-collatz-ii/work/skeptic_T034_sync.py (.out) (window [4152,+5) into B(1),B(5),B(11),B(13),B(17),B(23): 5/5 each); 0 cases of T^K n = 0 mod 3 with m>=1 (n<1e5, K<=30). Prop A standard (Bergelson-Ferre Moragues). SW itself remains open (C-020).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC

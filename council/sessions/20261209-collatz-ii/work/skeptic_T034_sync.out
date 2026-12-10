@@ -1,0 +1,13 @@
+(a) record window [98041684,+98): distinct (T^87, m) = {(209, 43)}
+(c) n in [2,2e5): pairs meeting (same time) 145389; with unequal odd counts 53448; first merge point not 2 mod 3: 0
+(d) my longest window below 2e4: [4152,+5) K=17 m=8 z=209; T^K values {(209, 8)}
+    lift into B(5): j=1550, 5/5 elements reach 5
+    lift into B(11): j=318, 5/5 elements reach 11
+    lift into B(13): j=1241, 5/5 elements reach 13
+    lift into B(17): j=1054, 5/5 elements reach 17
+    lift into B(23): j=3128, 5/5 elements reach 23
+    lift into B(1): j=4003, 5/5 elements reach 1
+(e) n<1e5, K<=30: cases T^K n = 0 mod 3 with m>=1: 0
+(f) X=10000: longest synchronous window [7083,+17) ; common (T^K, m) at K=25: {(38, 11)}
+(f) X=100000: longest synchronous window [57346,+25) ; common (T^K, m) at K=31: {(1154, 16)}
+(f) X=1000000: longest synchronous window [596310,+40) ; common (T^K, m) at K=52: {(38, 24)}

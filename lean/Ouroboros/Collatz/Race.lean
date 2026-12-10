@@ -14,6 +14,8 @@ Session 20261209-collatz-ii, ARCHITECT (T025).
 * `race` : if all `1 ≤ n < V` reach `1`, and for every odd `y ≥ V`
   `upperDensity (above y) < lowerDensity (basin (T y))`, then every `n ≥ 1` reaches `1`
   (no nontrivial cycle AND no divergent orbit).
+* `race_gen` (SKEPTIC T029) : the same for any pair `δlo ≤ δhi` with `δhi` monotone,
+  e.g. lower/upper logarithmic density (the form that matches Tao's theorem).
 * `race_iff_of_P` : given Mazur's (P) (positive lower density of the tree of every `a`
   with `3 ∤ a`), the Collatz conjecture is EQUIVALENT to that family of inequalities.
 
@@ -137,5 +139,30 @@ theorem race_iff_of_P
   · intro h
     exact race 0 (fun n _ hn => absurd hn (Nat.not_lt_zero _))
       (fun y _ hy3 hodd => h y hy3 hodd)
+
+/-- SKEPTIC T029: the race for ANY pair `δlo ≤ δhi` with `δhi` monotone. Use it with lower and
+upper LOGARITHMIC density, which is what Tao 2019 controls (Tao's theorem is a log-density
+statement; it does not reach the natural-density `race`). Mazur's (P) passes to the lower log
+density, since it dominates the lower natural density. -/
+theorem race_gen (δlo δhi : Set ℕ → ℝ) (hle : ∀ S, δlo S ≤ δhi S) (hmono : Monotone δhi)
+    (V : ℕ) (hV : ∀ n, 1 ≤ n → n < V → ∃ k, T^[k] n = 1)
+    (hrace : ∀ y, V ≤ y → 3 ≤ y → y % 2 = 1 → δhi (above y) < δlo (basin (T y))) :
+    ∀ n, 1 ≤ n → ∃ k, T^[k] n = 1 := by
+  classical
+  by_contra hcon
+  push_neg at hcon
+  have hex : ∃ n, 1 ≤ n ∧ ∀ k, T^[k] n ≠ 1 := hcon
+  obtain ⟨hy1, hyb⟩ := Nat.find_spec hex
+  have hmin : ∀ m, 1 ≤ m → (∀ k, T^[k] m ≠ 1) → Nat.find hex ≤ m :=
+    fun m h1 h2 => Nat.find_min' hex ⟨h1, h2⟩
+  obtain ⟨hy3, hodd, hsub⟩ := basin_T_subset_above hy1 hyb hmin
+  have hVy : V ≤ Nat.find hex := by
+    by_contra h
+    obtain ⟨k, hk⟩ := hV _ hy1 (by omega)
+    exact hyb k hk
+  have h1 := hrace _ hVy hy3 hodd
+  have h2 := hle (basin (T (Nat.find hex)))
+  have h3 := hmono hsub
+  linarith
 
 end Ouroboros.Collatz

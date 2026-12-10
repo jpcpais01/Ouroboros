@@ -5,3 +5,11 @@ import Ouroboros.Collatz.FatPoints
 import Ouroboros.Collatz.Measure
 import Ouroboros.Collatz.Pipe
 import Ouroboros.Collatz.Race
+import Ouroboros.Collatz.Gates
+import Ouroboros.Collatz.XStar
+import Ouroboros.Collatz.Atomless
+import Ouroboros.Collatz.CounterModel
+import Ouroboros.Collatz.CovariantModel
+import Ouroboros.Collatz.CovModel
+import Ouroboros.Collatz.Fresh
+import Ouroboros.Collatz.Coalescence
