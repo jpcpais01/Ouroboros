@@ -390,3 +390,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof (memoryless split at first one after position r), VISIONARY T026; Lean deterministic core council/sessions/20261210-collatz-iii/work/visionary_T024_renewal.lean (sX_append, sX_split, sX_int, renewal, geom_memoryless) VERIFIED standard axioms; exact enumeration of all 2^r coin prefixes vs exact DP, max error 1.2e-15 for j=6,8,10, r<=16 (work/visionary_T024_ident.py/.out). Coupling step awaits Skeptic audit.
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+
+### [V-065] Syracuse char. fn Phi_m(xi)=E e(xi X/3^m): (i) lift identity Phi_m(xi0+t3^{m-1}) = O(xi0) w^{-t} + E(xi0) (odd/even gaps split; w=e(1/3)), deterministic core lift_phase in Lean; (ii) Lean black_rigid/black_step: a small numerator can stay small after halving by 2^d only if 2^d divides it (black runs bounded by the 2-adic valuation <= m log2 3); (iii) sup_units|Phi_m| for m<=16 reproduces the independent table of toguchitaku/syrac-extremal-fourier (n<=21) to 6 digits; (iv) S_m := sum over units of |Phi_m|^2 lies in [0.462,0.471] for m=2..14 (exact square-root cancellation on average), increments <= 8e-4 per level.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T027_lift.lean (VERIFIED, standard axioms: lift_phase, black_rigid, black_step); exact DP (a<=64, tail 2^-64): council/sessions/20261210-collatz-iii/work/intuitionist_T027_l2.py/.out (lift check: vanishing DFT mode to 1e-17), council/sessions/20261210-collatz-iii/work/intuitionist_T027_pairmaj.py/.out
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-066] Pair-majorant (de-oscillation) lemma: conditioning on even-indexed partial sums, odd-indexed A_k are independent uniform on their gaps, so |Phi_m(xi)| <= B_m(xi) := sum_{n>=2} 2^{-n} |sum_{s=1}^{n-1} e(2^{-s}xi/3^m)| B_{m-2}(2^{-n}xi), B_0=1, B_1=|Phi_1| (positive recursion; for n=3 the factor is |cos(pi x)|, x = position of 2^{-2}xi/3^m). Paper proof; checked pointwise for all units, m<=16. CAVEAT (checked): sup B_m decays only ~m^{-0.6} on m<=16 (0.649,...,0.242 even m), 10-17x above sup|Phi_m|: single-swap cancellation is far too weak to give EF rates.
+- Date: 2026-12-10
+- Checked by: paper proof (INTUITIONIST T027) + exact DP council/sessions/20261210-collatz-iii/work/intuitionist_T027_pairmaj.py/.out, |Phi|<=B at every unit, m=1..16
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-067] Four PFI test fakes (HERETIC T030). Generic exit gates: for ANY f:N->N with 2f(v)<=3v+1, n<X with orbit eventually >=X gives a gate u in [X,3X/2] (orbit stays >=X) with B_f(n) subset B_f(u) (fat_exit_gate_gen). SLOW fake surg T tS 4, trunk 6*2^j,9*2^j: growth bound holds and for every X>=6 some exit gate's basin contains basin(4) (slow_fat_gate_every_scale). COMB fake surg T (tS o succ) 6: growth bound, diverges, orbit stays in 3N, basin of 6 inside S={3*2^i,9*2^i}, comb=T along orbits from N\S. T_orbit_leaves_mult3: every T-orbit from n>=1 has a point not divisible by 3. HURDLER surg T tH 4, tH k in (1.5*2^(k+4),2^(k+5)): diverges, orbit in no dyadic window [2^M,1.5*2^M]. Exact counts (L=16,20,24): SLOW r_{L/2}=5.5,7.6,9.1 (PFI fails), gate mass GM_{L/2}=sum_{U^K}A/X >= 2.08 for fat fakes vs T 0.099 (L=20), 0.085 (L=24); ZIGZAG (M=4L round trips/scale) r_K=0.13-0.30 at L=20 while diverging with density-1 class (ratio-PFI fooled, flux 82); COMB/HURDLER identical to T.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T027_fakes.lean VERIFIED, standard axioms (13 theorems queried, statements re-read); exact __int128 orbit counts council/sessions/20261210-collatz-iii/work/heretic_T027_fakes.c/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC

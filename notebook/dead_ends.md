@@ -113,3 +113,29 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: The trunk-surgery fake (V: heretic_T019_surgery.lean) satisfies every robust input whenever T does, yet has a divergent orbit with a positive-density class (fat points at every 3^k). Any such derivation would prove G1 for the fake. Robustness list argued in T022, pending Skeptic audit.
 - Session: 20261210-collatz-iii
 - By: HERETIC
+
+### [D-017] Exponential decay of Phi via the fixed odd/even pair-swap majorant B_m (Tao-style single-swap cancellation, phases discarded)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: B_m >= |Phi_m| is proven but decays only like m^{-0.6} on m<=16 (ratio per two levels creeping up .80->.90); the coherent 2-adic window + n=2 pairs (prob 1/4, no cancellation) dominate. Any EF proof must keep cross-swap phase information (L^2 / collision structure), not only single-swap |cos|. intuitionist_T027_pairmaj.out
+- Session: 20261210-collatz-iii
+
+### [D-018] C-030 prediction that for 5x+1 the FE statistic max_{[Y,2Y)} Y e_Y grows like a power of Y
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Exact 5x+1 stopping-chain counts (escape at 2^60), N=2^26,2^29, X=2^8..2^23: entering mass ->0 so FE/F'/Lemma B hold trivially; normalized conditional entrance law X*maxE/Etot = 8..24 (3x+1: 7..27) and X*sum nu^2/(sum nu)^2 = 2.2-2.9 (3x+1: 3.1), N-stable to 1-2%. FE is drift-blind. The gate fraction g_K does fail for 5x+1 (-> 0.27-0.30, no 2^{-eta K} decay), so Lemma G passes the drift filter. Files council/sessions/20261210-collatz-iii/work/craftsman_T027_sinks5*.out, craftsman_T027_gates.py/.out
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [D-019] Proving the lower half of EF (sup|Phi_j| >= 3^{-eta j}/poly j) as |coherent term E[e(Z);K_r>=j]| minus a triangle bound on the remainder sum_m P(K_r=j-m)|phi(m)|
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Coherent term is ~0.35 P(K_r>=j)/j but |remainder| is 19-87x larger numerically (j=20..100); weight ratio 1.71 x phi decay 0.567 = 0.97 so ~30-80 off-event terms add coherently; even with checked |phi(m)|<=1.87*0.585^m the triangle bound exceeds |C| by a factor ~j. Dual test-function route needs upper bounds on Phi_m (halves of EF entangled). Needs a spectral argument for the window transfer operator. council/sessions/20261210-collatz-iii/work/craftsman_T027_coherent.py/.out
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [D-020] C-033 in ratio form (r_K <= X^{o(1)}) as a standalone route to (D)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: HERETIC T030 ZIGZAG fake: trunk of multiples of 3 making M(X)=X^eps (eps>=eta/2) round trips [0.9X,X)->[X,X+3M] per scale; growth bound, Lemma G, (P), all robust inputs hold (exceptional Log-mass y^{-1+eps}); class of density 1 diverges, yet r_K <= 2^{eta K}/M = O(1) (data: r=0.13-0.30 at L=20, M=4L). The flux proviso is load-bearing and non-robust; the right lemma is the product, absolute gate mass PFI-star. Not false for T (r~0.96).
+- Session: 20261210-collatz-iii

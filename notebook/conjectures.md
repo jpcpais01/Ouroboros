@@ -248,3 +248,45 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+
+### [C-036] Literature record for EF/C-035 (SCHOLAR, after T026): EF's rate and extremal frequency are already conjectured by WakauraH (github collatz-barrier-repro, 2026, delta_m=Theta(2^{-I0 m} m^{-c})) and observed by egbenedict/collatz-research I-007 (exact n<=17, banded recursion n<=1200; max|Phi_n| ~ C e^{-I0 n} n^{-c}, c~1-1.3, xi=2^k, k~floor(n log2 3)-7; e^{-sqrt n} fit retracted as transient). I0=I(log2 3)=eta ln 3 exactly, so identical to 3^{-eta j}. Tao 1909.03562 §1.4 remark: Prop 1.17 'could be improved, perhaps to as far as O(exp(-cn))'. Tao's (1.20) log^{-c} has 4 sources (5.12 valuation deviations, 5.16 and #I_y edge trimming log^{0.8}x, Prop 1.14 at m0~log x); EF only removes the last, so an edge-free Prop 1.11 is independently needed. Renewal identity + Terras-event mechanism: apparently new.
+- Date: 2026-12-10
+- Evidence: WebFetch of arXiv 1909.03562v7 (§1.4, §5), github egbenedict/collatz-research README and ideas/log.md; python check I(log2 3)=eta*ln3 to 17 digits. WakauraH repo not opened.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-037] Literature record for the surgery no-go and related (SCHOLAR, after T026): Vasilyev arXiv:2611.20344 (maps T_S, U=ceil(3x/2) on S, D=ceil(x/2) off S) Thm 6.2: adding < log_{3/2}N+1 even numbers below N makes the orbit of 1 divergent (log-thin surgery, partially anticipates Heretic T022 trunk fake); Lemma 2.4 finite changes preserve boundedness; no robustness list / proof-strategy filter. Kurtz-Simon TAMC 2007 LNCS 4484:542-553 (generalized Collatz mortality Pi^0_2-complete); Chang arXiv:2603.11066 'Paradigm Exhaustion' is a survey meta-argument without counter-model. P-T 2611.39424 Prop 4.2 is a free-range parity count (theta in (log3/log4,1], delta=1-H(theta log2/log3), delta(1)=eta), cannot give power saving for d above(y). No rigorous stopping-time count beyond log2 n known (Kontorovich-Lagarias 0910.1944 remark: rigorous lambda<=log2 n). Barina J. Supercomput. 81 (2025) art. 810: 2^71. Exit gates/PFI, Kirchhoff identity, Lemma A: apparently new (one search round).
+- Date: 2026-12-10
+- Evidence: WebFetch of the cited abs/html/pdf pages and Crossref; P-T ref [17] (power saving for every theta>0) unidentified; Lagarias 1985 Thm D (F(k)<=2^{-eta k}) recalled, not verified in text.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-038] Two-rate principle for Syracuse Fourier decay: (G) generic frequencies have square-root cancellation |Phi_m(u)| ~ 3^{-m/2}; (E) every unit xi has some r <= m log2 3 with u=2^{-r}xi generic at all levels. By the renewal identity (|Phi_j(xi)| <= E|Phi_{j-K_r}(2^{-r}xi)|, proven) (G)+(E) with any rate rho < log2(3)-1 = 0.58496 give sup|Phi_j| <= j^{O(1)} 3^{-eta j}: the sup exponent saturates at eta for every rho <= 0.585 and drops below eta for rho > 0.585. Observed generic rate 3^{-1/2}=0.57735 sits 1.3% below the threshold (near-resonance), predicting a long pre-asymptotic window (generic/coherent mass ratio still growing at j=3000 in the absolute-value majorant).
+- Date: 2026-12-10
+- Evidence: conditional implication proven on paper (T027); RMS law S_m~0.47 checked m<=14; 3^{m/2}|Phi_m(1)| in [0.1,1.34] m<=14; variational exponent table council/sessions/20261210-collatz-iii/work/intuitionist_T027_tworate.py/.out
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-039] EF numerics (refines C-035): sup_{3 not| xi}|Phi_j(xi)| = 3^{-eta j} j^{-beta+o(1)}, beta~1 (0.8-1.1), constant sup*j*3^{eta j} = 0.30-0.33 on j in [200,1000]; argmax xi=2^r, r-j log2 3 in [-7,-6]; e^{-sqrt j} excluded (-ln sup/sqrt j climbs 1.10->1.99 from j=100 to 1000). phi(m)=Phi_m(1) decays ~0.567^m, with |phi(m)| <= 1.87 (log2 3 -1)^m for all m<=1000. The coherent event {K_r>=j} carries only 1-5% of Phi_j(2^r) (|R|/|C| = 19..87, j=20..100): the coefficient is carried by the near-horizon family K_r >= j-O(50); so coherent-minus-remainder cannot prove the lower half. 5x+1 analogue: sup ~ 0.104/sqrt j (j<=300), argmax r ~ 1.97 j.
+- Date: 2026-12-10
+- Evidence: Banded exact recursion (Python bigint phases) council/sessions/20261210-collatz-iii/work/craftsman_T027_window.py,_phi.py,_long.py (_phi3.out,_long1000.out); full DP over all units k<=18 council/sessions/20261210-collatz-iii/work/craftsman_T027_full.c/.out agrees to 10 digits and puts the global sup inside the band; mpmath 40-digit rerun to J=300 (council/sessions/20261210-collatz-iii/work/craftsman_T027_mpcheck.py, _mpcheck300.out): rel err phi 6.8e-5, sup 4e-7; C/R split by importance sampling council/sessions/20261210-collatz-iii/work/craftsman_T027_coherent.py/.out; 5x+1 council/sessions/20261210-collatz-iii/work/craftsman_T027_phi5.out (band only). Agrees with egbenedict I-007 (C-036).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-040] FE2 (L^2 flatness of the record-low law; robust): with nu(a) = d pruned(a+1)a (= density of n having a as a strict running minimum of their orbit, for ANY a), sum_{a in [X,2X)} nu(a)^2 <= C/X (data C~6), i.e. Architect's Lemma B hypothesis with eps=0 and no sink restriction. Also sum_{a in [X,2X)} nu(a) = 1.375 (renewal constant; random-walk model 1.3792). On H-sinks (T^i a>=a, i<=H) nu is typical (ratio 0.98-0.99 at X=2^24, H=2L,4L).
+- Date: 2026-12-10
+- Evidence: Exact stopping-chain counts N=2^31, X=2^8..2^24: X*sum nu^2 = 5.07..6.01, flat (council/sessions/20261210-collatz-iii/work/craftsman_T027_sinks.c, _sinks3.out, _sinks3_K28.out); model MC council/sessions/20261210-collatz-iii/work/craftsman_T027_ladder.py/.out. Natural-density proxy at finite N; true sinks absent below 2^71 so H-sinks are proxies.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-041] PFI-star (HERETIC T030, amending C-033): absolute gate mass GM_K(X)=(1/X) sum_{u in U^K_X} A_X(u) -> 0 along some X_j (rate form: GM_{L/2}(2^L) <= X^{-c}). Proven (Lean core fat_exit_gate_gen + one line): for any f with 2f(v)<=3v+1, an infinite orbit through n0 with lower density d B_f(n0)=delta>0 forces GM_K(X)>=delta-o(1) for all K, X>n0; for T with (P) and T_orbit_leaves_mult3: PFI-star + (P) => no divergent orbit. Each pointwise input necessary: HURDLER (growth bound fails) satisfies PFI-star at dyadic X and diverges fatly; COMB (orbit stays in 3N) satisfies it and diverges thinly; ZIGZAG satisfies ratio-PFI and diverges fatly. Non-robust in the right way (SLOW violates it at every X>=6).
+- Date: 2026-12-10
+- Evidence: T: GM_{L/2}=0.119,0.099,0.085 at L=18,20,24 (exact, work/heretic_T027_fakes.out); all fat fakes >= 2.08. Believed GM^T ~ X^{-eta/2}; NFG (max over gates = o(X)) suffices and is (D) restated mod (P).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: HERETIC

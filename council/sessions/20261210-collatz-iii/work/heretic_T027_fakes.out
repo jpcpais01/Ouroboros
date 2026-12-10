@@ -1,0 +1,70 @@
+L=16 map=T m=1 trunk-pts-in-W=0 flux=1.252 maxA/X=0.0169
+   K= 4 g_K=0.20834 r_K=   0.962 gatemass=sum_U A/X=0.2508  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11892 r_K=   0.868 gatemass=sum_U A/X=0.1292  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11892 r_K=   0.868 gatemass=sum_U A/X=0.1292  [X^(eta/2)=1.320]
+L=16 map=SLOW m=1 trunk-pts-in-W=2 flux=3.252 maxA/X=1.0000
+   K= 4 g_K=0.20840 r_K=   3.321 gatemass=sum_U A/X=2.2507  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11898 r_K=   5.503 gatemass=sum_U A/X=2.1291  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11898 r_K=   5.503 gatemass=sum_U A/X=2.1291  [X^(eta/2)=1.320]
+L=16 map=COMB m=1 trunk-pts-in-W=2 flux=1.252 maxA/X=0.0169
+   K= 4 g_K=0.20840 r_K=   0.964 gatemass=sum_U A/X=0.2516  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11898 r_K=   0.872 gatemass=sum_U A/X=0.1300  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11898 r_K=   0.872 gatemass=sum_U A/X=0.1300  [X^(eta/2)=1.320]
+L=16 map=HURDLER m=1 trunk-pts-in-W=0 flux=1.252 maxA/X=0.0169
+   K= 4 g_K=0.20834 r_K=   0.962 gatemass=sum_U A/X=0.2508  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11892 r_K=   0.868 gatemass=sum_U A/X=0.1292  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11892 r_K=   0.868 gatemass=sum_U A/X=0.1292  [X^(eta/2)=1.320]
+L=16 map=ZIGZAG m=1 trunk-pts-in-W=17 flux=18.248 maxA/X=1.0000
+   K= 4 g_K=0.20831 r_K=   0.592 gatemass=sum_U A/X=2.2505  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11895 r_K=   0.981 gatemass=sum_U A/X=2.1290  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11895 r_K=   0.981 gatemass=sum_U A/X=2.1290  [X^(eta/2)=1.320]
+L=16 map=ZIGZAG m=4 trunk-pts-in-W=65 flux=66.210 maxA/X=1.0000
+   K= 4 g_K=0.20803 r_K=   0.163 gatemass=sum_U A/X=2.2494  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11883 r_K=   0.271 gatemass=sum_U A/X=2.1285  [X^(eta/2)=1.320]
+   K= 8 g_K=0.11883 r_K=   0.271 gatemass=sum_U A/X=2.1285  [X^(eta/2)=1.320]
+L=20 map=T m=1 trunk-pts-in-W=0 flux=1.237 maxA/X=0.0028
+   K= 4 g_K=0.20833 r_K=   0.971 gatemass=sum_U A/X=0.2503  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11889 r_K=   0.934 gatemass=sum_U A/X=0.1374  [X^(eta/2)=1.414]
+   K=10 g_K=0.08530 r_K=   0.941 gatemass=sum_U A/X=0.0993  [X^(eta/2)=1.414]
+L=20 map=SLOW m=1 trunk-pts-in-W=2 flux=3.237 maxA/X=1.0000
+   K= 4 g_K=0.20834 r_K=   3.337 gatemass=sum_U A/X=2.2503  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11890 r_K=   5.553 gatemass=sum_U A/X=2.1374  [X^(eta/2)=1.414]
+   K=10 g_K=0.08530 r_K=   7.602 gatemass=sum_U A/X=2.0993  [X^(eta/2)=1.414]
+L=20 map=COMB m=1 trunk-pts-in-W=2 flux=1.237 maxA/X=0.0028
+   K= 4 g_K=0.20834 r_K=   0.971 gatemass=sum_U A/X=0.2504  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11890 r_K=   0.934 gatemass=sum_U A/X=0.1375  [X^(eta/2)=1.414]
+   K=10 g_K=0.08530 r_K=   0.942 gatemass=sum_U A/X=0.0994  [X^(eta/2)=1.414]
+L=20 map=HURDLER m=1 trunk-pts-in-W=0 flux=1.237 maxA/X=0.0028
+   K= 4 g_K=0.20833 r_K=   0.971 gatemass=sum_U A/X=0.2503  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11889 r_K=   0.934 gatemass=sum_U A/X=0.1374  [X^(eta/2)=1.414]
+   K=10 g_K=0.08530 r_K=   0.941 gatemass=sum_U A/X=0.0993  [X^(eta/2)=1.414]
+L=20 map=ZIGZAG m=1 trunk-pts-in-W=21 flux=22.237 maxA/X=1.0000
+   K= 4 g_K=0.20833 r_K=   0.486 gatemass=sum_U A/X=2.2503  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11890 r_K=   0.808 gatemass=sum_U A/X=2.1374  [X^(eta/2)=1.414]
+   K=10 g_K=0.08530 r_K=   1.107 gatemass=sum_U A/X=2.0993  [X^(eta/2)=1.414]
+L=20 map=ZIGZAG m=4 trunk-pts-in-W=81 flux=82.233 maxA/X=1.0000
+   K= 4 g_K=0.20831 r_K=   0.131 gatemass=sum_U A/X=2.2501  [X^(eta/2)=1.414]
+   K= 8 g_K=0.11889 r_K=   0.219 gatemass=sum_U A/X=2.1373  [X^(eta/2)=1.414]
+   K=10 g_K=0.08529 r_K=   0.299 gatemass=sum_U A/X=2.0992  [X^(eta/2)=1.414]
+L=24 map=T m=1 trunk-pts-in-W=0 flux=1.250 maxA/X=0.0006
+   K= 4 g_K=0.20833 r_K=   0.982 gatemass=sum_U A/X=0.2556  [X^(eta/2)=1.516]
+   K= 8 g_K=0.11889 r_K=   0.959 gatemass=sum_U A/X=0.1425  [X^(eta/2)=1.516]
+   K=12 g_K=0.07036 r_K=   0.963 gatemass=sum_U A/X=0.0847  [X^(eta/2)=1.516]
+L=24 map=SLOW m=1 trunk-pts-in-W=2 flux=3.250 maxA/X=1.0000
+   K= 4 g_K=0.20833 r_K=   3.331 gatemass=sum_U A/X=2.2556  [X^(eta/2)=1.516]
+   K= 8 g_K=0.11889 r_K=   5.545 gatemass=sum_U A/X=2.1425  [X^(eta/2)=1.516]
+   K=12 g_K=0.07036 r_K=   9.117 gatemass=sum_U A/X=2.0847  [X^(eta/2)=1.516]
+L=24 map=COMB m=1 trunk-pts-in-W=2 flux=1.250 maxA/X=0.0006
+   K= 4 g_K=0.20833 r_K=   0.982 gatemass=sum_U A/X=0.2556  [X^(eta/2)=1.516]
+   K= 8 g_K=0.11889 r_K=   0.959 gatemass=sum_U A/X=0.1425  [X^(eta/2)=1.516]
+   K=12 g_K=0.07036 r_K=   0.963 gatemass=sum_U A/X=0.0847  [X^(eta/2)=1.516]
+L=24 map=HURDLER m=1 trunk-pts-in-W=0 flux=1.250 maxA/X=0.0006
+   K= 4 g_K=0.20833 r_K=   0.982 gatemass=sum_U A/X=0.2556  [X^(eta/2)=1.516]
+   K= 8 g_K=0.11889 r_K=   0.959 gatemass=sum_U A/X=0.1425  [X^(eta/2)=1.516]
+   K=12 g_K=0.07036 r_K=   0.963 gatemass=sum_U A/X=0.0847  [X^(eta/2)=1.516]
+L=24 map=ZIGZAG m=1 trunk-pts-in-W=25 flux=26.250 maxA/X=1.0000
+   K= 4 g_K=0.20833 r_K=   0.412 gatemass=sum_U A/X=2.2556  [X^(eta/2)=1.516]
+   K= 8 g_K=0.11889 r_K=   0.687 gatemass=sum_U A/X=2.1425  [X^(eta/2)=1.516]
+   K=12 g_K=0.07036 r_K=   1.129 gatemass=sum_U A/X=2.0847  [X^(eta/2)=1.516]
+# (L=24 ZIGZAG m=4 not run to completion: >15 min, every orbit walks the whole zigzag trunk; stopped by HERETIC)
+# compile: gcc -O2 heretic_T027_fakes.c -lm ; run: ./a.out L map [m]  (map 0 T,1 SLOW,2 COMB,3 ZIGZAG,4 HURDLER)

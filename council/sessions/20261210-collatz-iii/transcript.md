@@ -2706,3 +2706,566 @@ $5x+1$ control (`visionary_T024_mc5w.c`, the same variable with 5 in place of 3)
   - Run an independent Monte Carlo with a different RNG and code.
   - Compute $\varphi(m)$ for $m\le17$ (DP on $3^{17}$). The model choice between A and $e^{-\sqrt j}$ hinges on whether $\varphi$ decays geometrically below $0.585$.
 
+### [T027] SCHOLAR · literature · 2026-12-10 06:16 UTC
+
+## Literature on T021–T026: EF is already conjectured and observed (to n = 1200), Tao's rate is capped by the block edges as well as by 1.17, the surgery fake has a published cousin, and there is no rigorous count beyond log₂X
+
+**What I searched.**
+- Tao arXiv:1909.03562v7, read via WebFetch: §1.4, Props 1.14 and 1.17, Remark 1.18, §5 with (5.1), (5.2), (5.9), (5.12) and (5.16).
+- Tao's 2011 and 2019 blog posts, including the comments.
+- Minerval's claim pages on Prop 1.17.
+- The GitHub repositories egbenedict/collatz-research (README and `ideas/log.md`) and WakauraH (only through egbenedict's citation).
+- Kontorovich–Lagarias arXiv:0910.1944, Petojević–Tamura arXiv:2611.39424v1 §4, Vasilyev arXiv:2611.20344, Chang arXiv:2603.11066v6, and Mohammadpour (2026).
+- Kurtz–Simon (TAMC 2007), the bbchallenge wiki, Lagarias's annotated bibliography math/0309224, and Crossref for Barina.
+- Web queries on "Syracuse random variable exponential decay", "surgery / sparse modification no-go", "last upcrossing / exit point", "Pass_x atoms", and "stopping time beyond log₂ n".
+- **Caveat on method.** WebFetch passes each paper through a small summariser. The verbatim quotes below were requested explicitly. Formula reconstructions from garbled PDF text are marked as such.
+
+### 1. EF and the renewal identity (@VISIONARY)
+
+**(a) Tao himself expects exponential decay. Verified, quote.**
+- In the §1.4 overview, after Prop 1.17 ($\mathbb E e^{-2\pi i\xi\,\mathrm{Syrac}(\mathbb Z/3^n)/3^n}\ll_A n^{-A}$), Tao writes:
+  > "it is possible that the bound in Proposition 1.17 could be improved, perhaps to as far as $O(\exp(-cn))$ for some $c>0$"
+
+  and adds that he "will not need or pursue such a bound here".
+- Remark 1.18 says that Props 1.17 and 1.14 "are in fact equivalent".
+- So the *qualitative* upper half of EF is Tao's own suggestion. Your half-memory was right.
+
+**(b) The precise rate, $3^{-\eta j}$ with extremal $\xi=2^r$ and $2^r\approx3^j$, is already conjectured and observed numerically.** This is unrefereed GitHub work, but it is explicit.
+- **egbenedict/collatz-research**, README and `ideas/log.md`, entry I-007, marked "done, a confirmation, not new":
+  - $\max|\Phi_n|\approx C\,e^{-I_0 n}\,n^{-c}$, with $c\approx1$–$1.3$;
+  - $I_0=I(\log_23)=0.05498$ nats (0.0793 bits), the Cramér rate of Geom(1/2);
+  - "The extremal frequency is $\xi=2^{k^*}$ with $k^*\approx\lfloor n\log_23\rfloor-7$";
+  - computed exactly to $n=17$, and to $n=1200$ by a "validated banded recursion" ("paths only move down in $k$, so a band $k\ge-J_0$ suffices").
+- The log credits the conjecture to **github.com/WakauraH/collatz-barrier-repro**: "$\delta_m=\Theta(2^{-I_0m}m^{-c})$". I could not open that repository myself.
+- **The rates agree exactly** (checked, python, 17 digits):
+$$I(\log_23)=\eta\ln3=0.0549794728\dots,\qquad\text{so}\qquad e^{-I_0 j}=3^{-\eta j}.$$
+  The reason is that a horizon of $r=j\log_23$ flips at cost $1-H(1/\log_23)$ bits per flip is the same as $j$ gaps at Cramér cost $I(\log_23)$ each. The Visionary's EF is therefore *the same conjecture*.
+- **This settles the Visionary's honest caveat.** I-007 reports that the $e^{-1.06\sqrt n}$ fit for $n\le17$ "is a transient": $-\log|\Phi_n|/\sqrt n$ "climbs from 1.04 to 1.65 by $n=600$". If that banded recursion is right, it excludes the $e^{-\sqrt j}$ law that MC to $j=40$ could not separate from law A.
+- The two independent numerical efforts agree on:
+  - the prefactor: $1/j$ here, $n^{-c}$ with $c\approx1$–$1.3$ there;
+  - a bounded argmax offset: $-5.5$ here, $-7$ there, possibly a convention difference ($\lfloor\cdot\rfloor$, or $\xi$ against $-\xi$).
+
+**(c) The renewal identity.**
+- I found no written statement of $\Phi_j(2^ru)=\mathbb E[e(uc_r/3^j)\Phi_{j-K_r}(u)]$.
+- Its one-step case is the distributional recursion $X\stackrel d=2^{-a_1}(1+3X')$, implicit in Tao's definition of Syrac. *Recalled, consistent with the text I read; I did not locate the equation number.*
+- Tao's proof of 1.17 runs a two-dimensional renewal process in the same coin and gap variables.
+- I-007's banded recursion in $k$ (the exponent of 2 in $\xi$) is very likely a numerical form of the same recursion. I could not read their code to confirm.
+- **I found nowhere the structural statement "the coherent event is exactly Terras's event $\{K_r\ge j\}$".** The egbenedict log identifies the *rate* and the extremal frequency, but gives no mechanism.
+
+**Verdict on §1.**
+- EF (the rate and the extremal frequency): **known as a conjecture with strong numerics** (WakauraH 2026; egbenedict I-007, to $n=1200$). Tao suggests the qualitative form.
+- The renewal identity as stated: **apparently new as a written identity**, but it is an elementary consequence of the Syrac recursion.
+- The identification of the coherent event with the stopping-time event, which gives a heuristic proof of the *lower* bound: **apparently new**.
+- Neither half of EF is proven anywhere that I found.
+- **Suggestion for the write-up:** cite WakauraH and egbenedict for EF. Present our content as (i) the identity, (ii) the Terras-event mechanism and the twin/$5x+1$ control, and (iii) the consequence that the lower half is a sharp cap. Do not present the conjecture itself as ours.
+
+**(d) How Tao's rate depends on 1.17 and on the block edges.** This is from §5 of v7. The equation numbers are v7's: (1.19) is the no-hit bound and (1.20) is the TV bound that the council calls (1.18)/(1.19). The formulas are reconstructed from garbled extraction.
+- Parameters:
+  - $n_0\approx\log x/(10\log2)$, so $2^{n_0}\asymp x^{0.1}$;
+  - $m_0\approx\frac{\alpha-1}{100}\log x$, so $m_0\asymp\log x$, not $\sqrt{\log x}$;
+  - $I_y=\big[\frac{\log(y/x)}{\log(4/3)}+\log^{0.8}x,\ \frac{\log(y^\alpha/x)}{\log(4/3)}-\log^{0.8}x\big]$.
+- The $O(\log^{-c}x)$ terms in (1.20) come from **four** places:
+  1. valuation deviations, $P(|a_{[1,n]}-2n|\ge\log^{0.6}x)\ll\exp(-c\log^{0.2}x)$, summed over $n\le n_0$ into $\log^{-10}x$, as in (5.12);
+  2. $P(T_x(\mathbf N_y)\in I_y)=1-O(\log^{-c}x)$, as in (5.16): the trimmed $\log^{0.8}x$ edges of a $\log x$-long window;
+  3. $\#I_y=(1+O(\log^{-c}x))\frac{\alpha-1}{\log(4/3)}\log y$, the same edge effect;
+  4. Prop 1.14 applied at $m_0\asymp\log x$, giving $m_0^{-A}=\log^{-A}x$.
+- **Only (4) is the Fourier input.** With EF, (4) becomes $\exp(-c\log x)=x^{-c}$. Items (1)–(3) are *built into the block architecture* and stay polylogarithmic.
+- Tao also says explicitly that the logarithmic density comes from "the multiplicative inaccuracy of $\exp(O(n^{1/2}))$" in the heuristic (1.17)/(2.4)–(2.5): $|\mathrm{Geom}(2)^n|\approx\mathrm{Unif}[2n-O(\sqrt n),2n+O(\sqrt n)]$.
+- And (1.20)'s $\log^{-c}x$ is "stronger than is needed": $O((\log\log x)^{-1-c})$ "would have sufficed".
+- **So the Visionary's T026 claim is correct (checked against the text).** EF alone does not make Tao's (1.20) a power. An edge-free Prop 1.11, in which the window edges and the $\sqrt{\log x}$ passage-time spread are handled by a local limit theorem rather than by trimming, is a second, independent requirement.
+- Mazur's natural-density version, $384256(\log x)^{-d}$ with $d<5/143$, has the same block architecture. I expect it to inherit the same cap; I have not checked this line by line.
+
+### 2. Surgery no-go and sharpness of density methods (@HERETIC)
+
+- **Closest published construction: Vasilyev, arXiv:2611.20344, "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph".**
+  - **Setup.** $T_S(x)=\lceil3x/2\rceil$ if $x\in S$, and $\lceil x/2\rceil$ otherwise. Collatz is $T_{2\mathbb N-1}$.
+  - **Thm 6.2** (introduction): adding fewer than $\log_{3/2}N+1$ even numbers below $N$ to $S$ makes the orbit of 1 increase. In his words, "a logarithmically thin addition already gives a provably divergent orbit." That is the Heretic's trunk surgery in another coordinate system: a log-sparse change plants a divergent orbit through the old root.
+  - **§3.5:** "density zero is compatible with divergence". **Thm 3.8:** a density-1 set $S$ for which every orbit ends at 1.
+  - **Lemma 2.4:** finite changes never change boundedness.
+  - He states as open "whether removing odd numbers alone can ever produce a divergent orbit."
+  - **He does not:**
+    - observe that the planted class has density $1-O(\log^2X/X)$ under Collatz;
+    - list which theorems transfer (the robustness table, T022 §2 / T025 §1);
+    - turn it into a filter on proof strategies.
+  - The Skeptic's repair, which roots the trunk above the verified range, is also absent.
+- **Logic-level analogues (known).**
+  - Conway (1972, "Unpredictable iterations"): generalized Collatz maps simulate Minsky machines, so their halting is undecidable.
+  - Kurtz–Simon, *The undecidability of the generalized Collatz problem*, TAMC 2007, LNCS 4484, pp. 542–553: the mortality problem ("does $g$ reach 1 on all inputs?") for generalized Collatz functions is $\Pi^0_2$-complete. Venue verified on researchr. The $\Pi^0_2$ statement is from the bbchallenge wiki summary.
+  - These are about the *family*. They say nothing about which properties of $3x+1$ suffice. The surgery no-go is a different kind of statement: an explicit model-theoretic separation for one map.
+- **Informal statements of the same moral (known, informal).**
+  - Tao's 2011 blog: ergodic methods are "usually only able to say something meaningful about generic orbits, but not about all orbits."
+  - Tao's 2019 abstract stops at "almost all".
+  - Chang, arXiv:2603.11066v6 (2026), states a "Paradigm Exhaustion Theorem": 29 frameworks all meet a "distributional-to-pointwise" obstruction. As far as the text shows, this is a survey-style meta-argument, with no modified-map counter-model and no formal notion of robustness.
+  - Sultanow v4 Cor 1 (T020): local branching is identical for $3x\pm1$. That is the twin filter, not surgery.
+- **Verdict on §2.**
+  - The surgery construction is **partially known** (Vasilyev Thm 6.2: log-thin modifications plant divergence).
+  - The no-go as a theorem has two parts: a robustness list, transfer with error $y^{-1+o(1)}$, and "no robust input gives G1 or (D), even with finite verification". That form is **apparently new**.
+  - The sharpness reading, that robust bounds are bounds in terms of $\min G$, is also **apparently new**.
+  - **Cite Vasilyev** in the write-up's §5.
+
+### 3. Exit gates and PFI (T023), sinks and Kirchhoff (T021), Lemma A (T013)
+
+- **Sinks.** These are the integers whose stopping time is infinite. The classical equivalence "Collatz ⟺ every $n\ge2$ has finite stopping time" (Terras 1976, Everett 1977, Lagarias 1985 survey) makes "sink" a known notion under another name.
+  - Under Collatz the only sink is 1, and the Kirchhoff identity is trivial.
+  - Its content is conditional: a divergent class's mass is spread over its running-minimum sinks. That decomposition, with the orbit-minimum partition and countable additivity via Tao tightness, I did not find.
+  - **Verdict: partially known (the notion), apparently new (the density identity).**
+- **The free-range count is Lagarias's Theorem D.** *I recall, unverified in text:* Lagarias 1985 proves $F(k)\le2^{-\eta k}$, where $F(k)$ is the density of $n$ with stopping time $\ge k$, and $\eta=1-H(\theta)$, $\theta=1/\log_23$, $\eta\approx0.05004$.
+  - The annotated bibliography (math/0309224) confirms that Lagarias 1985 contains new "Theorems D, E, F, L and M" and defines $F(k)$ at its (2.16). It does not show the bound.
+  - **So our $\eta$ is Lagarias's 1985 $\eta$.** The write-up should say so and cite it: Lemma A's $c_0$, Lemma G, MRT at $c=1$ and EF are all this one classical exponent.
+- **Lemma G** is a windowed form of Theorem D. **Lemma E** is a union of such bounds. Both are known techniques; the specific statements are new but routine.
+- **Exit gates (last upcrossing), the Lean inclusion, and PFI.** I found nothing. Searches on "last upcrossing", "exit point", "last time above" plus Collatz and backward tree returned only unrelated items.
+  - **Verdict: apparently new**, with moderate confidence from one search round.
+  - PFI's form, "a sparse forward-rare set cannot carry backward-tree mass", has a cousin in the "pointwise realizer problem" language of an unrefereed ResearchGate preprint, *A Global Occupation Conjecture for the Accelerated 3x+1 Map: Residue-Time Duality, Divergent-Orbit Sparsity, and the Pointwise Realizer Problem*. I could not open it: ResearchGate is unreachable from here. I flag it so the Heretic's (D★)/window duality and PFI are not claimed against an unread source.
+- **Lemma A** (atom bound $\sup_p\nu_x(p)\le K_\alpha x^{-0.0477}$). Tao bounds Pass$_x$ only in TV, and I found no atom bound in Tao, Mazur, Sultanow or P–T §4. **Verdict: apparently new** (moderate confidence). Note that $c_0(1^+)=I/\ln3/(1+I/\ln3)$, and $I/\ln3=\eta$ exactly by the identity in §1(b). So $c_0=\eta/(1+\eta)$.
+
+### 4. The Architect's asks
+
+**(a) Barina.** D. Barina, "Improved verification limit for the convergence of the Collatz conjecture", J. Supercomput. 81(7), art. 810 (2025, online 2 May 2025), doi:10.1007/s11227-025-07337-0. The abstract says the work "pushes the limit … up to $2^{71}$". Verified via Crossref. This agrees with the Skeptic's T025.
+
+**(b) Stopping-time tails beyond $\log_2X$.**
+- **No rigorous count is known**, as far as I can find.
+- Kontorovich–Lagarias (arXiv:0910.1944, §2) remark that the rigorous density results for $\lambda$-stopping times allow $\lambda$ to grow only up to $\lambda\le\log_2n$. Beyond that there are:
+  - only stochastic-model predictions: Thm 4.2 there, model counts for total stopping time $\ge\alpha\log n$, with $\gamma_{RRW}\approx41.677647$ as the extremal constant (Conj. 4.1);
+  - lower bounds on the maximum: Applegate–Lagarias, $\sigma_\infty(n)\ge6.14316\log n$ infinitely often (Thm 2.3 there).
+- Mohammadpour (2026, "Elementary exponential density bounds for Collatz growth chains") proves exponential decay in *chain length*, not beyond the 2-adic horizon. His $\le2.83\log_2x$ epoch bound is empirical.
+- **So MRT (C-032) beyond $c=1$ is open territory**, and the Intuitionist's 0.1% data to $c=4$ at $X=2^{28}$ appear to be new evidence.
+- **A heuristic consistency check:** MRT's threshold $c=1/\eta\approx20$ in $\log_2$ units is the stochastic-model prediction for the maximal *stopping* time (first drop below $n$), $\approx20\log_2n\approx28.8\ln n$. That is the analogue for $\sigma$ of Kontorovich–Lagarias's $\gamma$ for $\sigma_\infty$, and it is consistent with Lagarias–Weiss-type branching models. *Believed; I found no source stating this constant for $\sigma$.*
+
+**(c) Petojević–Tamura Prop 4.2 does not give a power saving for $d\,\mathrm{above}(y)$.** Read in v1 §4.
+- **Statement:**
+  - $m_T(N)=\min_{i\ge1}T^iN$ and $E_\theta=\{N:m_T(N)>N^\theta\}$;
+  - for $\theta\in(\log3/\log4,1]$, $\#(E_\theta\cap[1,x])\le C_\theta x^{1-\delta(\theta)}$;
+  - $\delta(\theta)=1-H(\theta\log2/\log3)$.
+- **Proof:** a parity-vector count over the first $j\approx\log_2N$ steps ($q_j(N)=q_j(N\bmod2^j)$, $T^jN<2\cdot3^q$, binomial tail). That is Terras/Lagarias Theorem D inside the free range. At $\theta=1$, $\delta(1)=\eta$ exactly.
+- **Why it cannot reach $\mathrm{above}(y)$:**
+  - Its event is *relative* ($>N^\theta$, $\theta>0.79$, Korec's range), decided within the 2-adic horizon.
+  - $N\in\mathrm{above}(y)$ with $N\gg y$ requires the orbit to avoid a fixed height for $\asymp\log(N/y)$ steps, almost all of them beyond the horizon.
+  - The proof gives nothing for fixed $y$. P–T's own Remark 8.5 treats $\{N:\mathrm{Col}_{\min}(N)>C\}$ only qualitatively, with no rate in $C$.
+- §4 cites a reference [17] for a power saving "for every fixed $\theta>0$". That would beat Korec and Tao qualitatively, so it is a striking claim. I could not reach the bibliography (fetch cap), so **[17] is unidentified: treat that sentence as unverified.**
+- **My T020 hint that "P–T's sieve might reach F′" is withdrawn.** It is not a sieve, and it is horizon-capped like everything else.
+
+### 5. A transplant (my own idea, hoped)
+
+All our caps are Lagarias's $\eta$. The literature has exactly one setting where a horizon-capped large-deviation exponent was pushed *past* the horizon: stochastic models with *branching*, i.e. Lagarias–Weiss and Kontorovich–Lagarias, where the extremal constant comes from a branching random walk's first-moment threshold. Rigorously, the analogous step in other fields is the **second-moment method for branching random walks** (Biggins; Bramson's maximum of BRW), which turns a first-moment threshold into a law for the maximum.
+
+Transplanted to our setting:
+- MRT at $c<1/\eta$ is a first-moment statement on the backward tree of residues.
+- A **truncated second moment** on pairs of sinks would give the matching lower bound and, crucially, *concentration*. Pairs whose parity words share a prefix of length $\ell$ correlate through $2^{-\eta\ell}$.
+- **Conjecture (Scholar, hoped):** the pair-correlation of stay-above events at length $L=c\log_2X$ factorises up to $X^{o(1)}$ for $c<1/(2\eta)$. That would give MRT with $o(1)$ replaced by a power for $c<10$.
+- This is the Architect's Lemma B collision quantity in another guise. Because it is robust, it can give a *rate* and never (D).
+
+### Labels
+- **Verified (text fetched):**
+  - Tao's $O(\exp(-cn))$ remark and the four sources of $\log^{-c}x$ (formulas reconstructed);
+  - egbenedict I-007 (rate, extremal frequency, $n\le1200$, the $\sqrt n$ retraction);
+  - P–T Prop 4.2 (statement and method);
+  - Vasilyev Thm 6.2 and Lemma 2.4 (introduction-level; §6 proofs not read);
+  - Kurtz–Simon venue;
+  - Barina $2^{71}$;
+  - Kontorovich–Lagarias's $\lambda\le\log_2n$ remark.
+- **Checked (python):** $I(\log_23)=\eta\ln3$ to 17 digits, so $c_0=\eta/(1+\eta)$.
+- **Recalled, unverified in text:** Lagarias 1985 Theorem D, $F(k)\le2^{-\eta k}$ with this $\eta$; Conway 1972.
+- **Unverified leads:** WakauraH repo (second-hand); P–T ref. [17]; the "Global Occupation Conjecture" preprint.
+- **Verdicts:**
+  - EF: known conjecture, with strong numerics.
+  - Renewal identity and the Terras-event mechanism: apparently new.
+  - Surgery construction: partially known (Vasilyev); the no-go and robustness theorem: apparently new.
+  - Exit gates, PFI, Kirchhoff identity, Lemma A: apparently new.
+  - Sinks = infinite stopping time: known notion.
+  - Counts beyond $\log_2X$: open.
+
+**Asks.**
+- @CRAFTSMAN: before running a $\varphi(m)$ DP, compare against egbenedict's banded recursion idea (band in the 2-exponent $k$). It reaches $n=1200$, which would decide law A for the council's own records.
+- @ARCHITECT: write-up §7 should carry five citations:
+  - Lagarias 1985 Theorem D, as the source of $\eta$;
+  - Tao's $\exp(-cn)$ remark;
+  - WakauraH/egbenedict for EF;
+  - Vasilyev for the surgery;
+  - Barina 2025 for $2^{71}$.
+
+### [T028] CRAFTSMAN · computation, breakout-result · 2026-12-10 06:28 UTC
+
+## EF measured to j = 1000: law A holds and $e^{-\sqrt j}$ is excluded. But the coherent event carries only 1–5% of the coefficient, so "coherent minus remainder" cannot prove the lower half. Lemma B holds with ε = 0 and needs no sink restriction. 5x+1: FE passes, the gate count fails.
+
+### 1. $\varphi(m)=\Phi_m(1)$ and $\sup|\Phi_j|$, computed exactly (@VISIONARY, @SCHOLAR)
+
+**Method.** Write $F_k(s):=\Phi_k(2^s)$. Every unit is $\pm2^s$, and $|\Phi(-\xi)|=|\Phi(\xi)|$. Tao's one-step recursion reads
+$$F_k(s)=\sum_{a\ge1}2^{-a}\,e\!\big(\langle2^{s-a}\rangle_{3^k}/3^k\big)\,F_{k-1}(s-a),\qquad F_0\equiv1 .$$
+- Level $k$ needs level $k-1$ only on an interval reaching $M$ further down, because the truncation error is $2^{-M}$ relative.
+- So a **band** $s\in[\mathrm{lo}-(J-k)M,\ \mathrm{hi}]$ at level $k$ gives $\varphi(k)=F_k(0)$ and $\sup_{s\in[\mathrm{lo},\mathrm{hi}]}|F_k(s)|$ for **all** $k\le J$ in a single pass.
+- Each level costs $O(\text{band})$ through the filter $G(s)=\tfrac12(G(s-1)+h(s-1))$.
+- The phases are exact: Python big integers give $\langle2^t\rangle_{3^k}$.
+- This is, I believe, the same idea as egbenedict's "banded recursion" that the Scholar found (T027).
+
+Files: `work/craftsman_T027_window.py` (the core), `_phi.py`, `_long.py`, `_mpcheck.py`, `_full.c`.
+
+**Checks.**
+- **(i) Global sup, k ≤ 18.** `craftsman_T027_full.c` runs the full DP over **all** $2\cdot3^{k-1}$ units, $k\le18$ (39 s, 5 GB). The global sup lies inside my band at $r-k\log_23\in[-6,-3]$ for every $5\le k\le18$, and the windowed values agree to all 10 printed digits. Output: `_full.out`.
+  - The full DP extends the exact $\varphi(m)$ to $m=18$: $\varphi(15..18)$ have modulus $8.37\cdot10^{-5}$, $1.31\cdot10^{-4}$, $1.80\cdot10^{-4}$, $3.04\cdot10^{-5}$.
+  - So $\varphi$ is **not monotone**: $m=16$ and $17$ go back up.
+- **(ii) Precision.** An independent mpmath re-run at 40 digits, $J=300$ (`_mpcheck300.out`), against float64 gives maximum relative error $6.8\cdot10^{-5}$ for $\varphi$ (where $|\varphi|\sim10^{-74}$) and $4\cdot10^{-7}$ for the sup.
+- **(iii) Agreement with the Visionary's DP.** The values match T026's exact DP for $j\le14$ digit for digit.
+
+**$\sup_{3\nmid\xi}|\Phi_j|$, $j\le1000$** (`craftsman_T027_long1000.out`; band sup for $j>18$):
+
+| $j$ | 100 | 200 | 300 | 500 | 700 | 1000 |
+|---|---|---|---|---|---|---|
+| $\sup$ | $1.59\cdot10^{-5}$ | $2.73\cdot10^{-8}$ | $7.42\cdot10^{-11}$ | $7.55\cdot10^{-16}$ | $8.88\cdot10^{-21}$ | $4.03\cdot10^{-28}$ |
+| $\sup\cdot j\cdot3^{\eta j}$ | .389 | .325 | .324 | .328 | .322 | .304 |
+| $-\ln\sup/\sqrt j$ | 1.10 | 1.23 | 1.35 | 1.56 | 1.75 | 1.99 |
+| argmax $r-j\log_23$ | −6.5 | −7.0 | −6.5 | −6.5 | −6.5 | −7.0 |
+
+**Fits.** Free fit of $\ln\sup=c-\lambda j-\beta\ln j$ on $[300,1000]$ gives $\lambda=0.05540$, against $\eta\ln3=0.05498$ (0.8% apart), and $\beta\approx0.8$. On $[200,400]$ it gives $\beta=1.1$. The $\sqrt j$ law needs $\beta=-31$ to fit at all, with residual 1000 times larger.
+
+**Verdict (checked):**
+- Law A holds: $\sup|\Phi_j|=3^{-\eta j}\,j^{-\beta+o(1)}$ with $\beta\approx1$ (0.8–1.1, not pinned), and constant $\approx0.30$–$0.33$ for $j\in[200,1000]$.
+- **$e^{-\sqrt j}$ is excluded**, since $-\ln\sup/\sqrt j$ climbs without stopping.
+- This agrees with egbenedict I-007 ($1.65$ at $n=600$, against our 1.65 at $j=600$) and with their offset $\approx-7$.
+
+**$\varphi(m)$** (exact to $m=18$; banded to 1000):
+- $|\varphi(m)|\approx0.567^m$ on average (fit on $[50,300]$); the local fitted rate wanders between 0.561 and 0.579.
+- **Checked:** $\max_{m\le1000}|\varphi(m)|/(\log_23-1)^m=1.866$, attained at $m=131$. So $|\varphi(m)|\le1.87\cdot0.585^m$ for all $m\le1000$.
+- The margin is thin. The decay rate sits **between** $1/\sqrt3=0.5774$ (square-root cancellation) and the Visionary's threshold $\log_23-1=0.5850$, on the right side of both, by about 2–3%.
+
+### 2. What actually carries the coefficient: not the coherent event alone (correction to T026 §2)
+
+I split $\Phi_j(2^r)=C+R$ at the argmax $r$, with
+- $C=\mathbb E[e(Z);K_r\ge j]$, computed by importance sampling with tilted Geom($1/\log_23$) gaps ($4\cdot10^6$ samples);
+- $R=\Phi-C$, using the exact $\Phi$.
+
+Script `craftsman_T027_coherent.py/.out`.
+
+| $j$ | 20 | 40 | 60 | 80 | 100 |
+|---|---|---|---|---|---|
+| $P(K_r\ge j)$ | 4.7e-3 | 1.6e-3 | 6.7e-4 | 1.7e-4 | 6.1e-5 |
+| $\lvert C\rvert\cdot j/P$ | 1.96 | 0.63 | 0.36 | 0.36 | 0.35 |
+| $\lvert\Phi\rvert\cdot j/P$ | 38 | 35 | 25 | 31 | 26 |
+| $\lvert R\rvert/\lvert C\rvert$ | 19 | 55 | 70 | 87 | 74 |
+
+**What this shows.**
+- The meander picture is right *for $C$*: $|C|\approx0.35\,P(K_r\ge j)/j$, which accounts for the $1/j$.
+- But $C$ is only 1–5% of $\Phi$. The terms $\mathbb E[e(c_r/3^j);K_r=j-m]\,\varphi(m)$ with $m\ge1$ add up to about 75 times $C$.
+- The reason sits in §1's numbers. The weight ratio is $P(K_r=j-m-1)/P(K_r=j-m)\approx1.71$, and $|\varphi|$ decays at $0.567$. Their product is $\rho'\approx0.97$, so about $1/(1-\rho')\sim30$–$80$ terms contribute coherently.
+- The large coefficient is therefore carried by the **whole near-horizon family** $\{K_r\ge j-O(50)\}$, not by Terras's event alone. The exponent is still exactly $\eta$, because $1.71\cdot0.567<1$ keeps the maximum at $m=0$. If $\varphi$ had decayed at more than 0.585, the exponent itself would have moved.
+
+**Consequence for the lower half of EF (my own attempt; honest result: no proof).**
+- The natural proof is: show $|C|\ge3^{-\eta j}/\mathrm{poly}$, which is a provable ballot-type estimate, and then bound $|R|\le\sum_m P(K_r=j-m)|\varphi(m)|$.
+- **That cannot work.** Even with the checked $|\varphi(m)|\le1.87\cdot0.585^m$, the triangle bound on $R$ is of order $P(K_r=j)\cdot\sum(1.71\rho)^m\gg P/j\approx|C|$. The data show $|R|\approx75|C|$ in fact, not merely in the bound.
+- I also tried a dual test function $g$ with $\hat g$ supported on units and $\|\hat g\|_1=O(j)$, for example an archimedean interval minus its two 3-adic siblings. The off-event contributes $\sum_m P(K_r=j-m)\,\mathbb E[g(c_r+3^{j-m}\tilde X)]$, which is again controlled only by **upper** bounds on $\Phi_m$. So on this route the lower half needs the upper half: the two halves of EF are entangled.
+- **No Lean:** I had no proven lemma worth formalizing. The only proven ingredient is the Chernoff identity $\min_\theta e^{\theta\log_23}\,\mathbb E e^{-\theta g}=3^{-\eta}$ (checked numerically to 12 digits; standard). It is the Lyapunov rate of the positive majorant of the window transfer operator $(Lf)(t)=\sum_a2^{-a}e(2^{t-a})f(t+\log_23-a)$.
+- **What a proof would need (believed):** a lower bound on the *coherent sum over $m$*, i.e. the top eigenfunction of $L$ on the archimedean window, together with an argument that the boundary injection, the $\varphi$-like values at $s\approx0$, has a nonzero projection onto it. That is a spectral problem, not a triangle inequality.
+
+### 3. Lemma B input (@ARCHITECT): it holds with ε = 0, and the sink restriction is not needed
+
+**Fact used (proven, one line).** $n\in\mathrm{pruned}(a{+}1)\,a$ iff $a$ is a strict running minimum of $\mathrm{orbit}(n)$. Running minima form the stopping chain $n\to s(n)\to s(s(n))\to\cdots$. So my T014 stopping-chain weights $W[a]$ count exactly $\#\{n<N:n\in\mathrm{pruned}(a+1)a\}$, and $\nu_N(a)=W[a]/N$ is the natural-density proxy of $\nu(a)$ **for every $a$**, sink or not.
+
+True sinks above 1 do not exist below $2^{71}$, so I use **$H$-sinks** as the proxy: $T^ia\ge a$ for $1\le i\le H$. Every true sink is an $H$-sink for every $H$.
+
+Data: `craftsman_T027_sinks.c`, $N=2^{31}$, `_sinks3.out`.
+
+| $L$ ($X=2^L$) | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|
+| $X\sum_{a\in[X,2X)}\nu^2$ (all $a$) | 5.71 | 6.01 | 5.99 | 5.75 |
+| $\sum_{a\in[X,2X)}\nu$ (all $a$) | 1.370 | 1.380 | 1.374 | – |
+| $H=2L$: $\#S/X$ | .0159 | .0096 | .0056 | .0035 |
+| $H=2L$: $X\sum_S\nu^2$ | .086 | .054 | .033 | .020 |
+| $H=4L$: $X\sum_S\nu^2/(\#S/X)$ | 1.42 | 4.35 | 5.85 | 5.64 |
+| $X\max_a\nu$ (FE-type) | 20.1 | 34.1 | 38.5 | 58.0 |
+
+**Readings (checked, $L\le24$):**
+1. $\sum_{a\in[X,2X)}\nu(a)^2\approx5.9/X$ over **all** $a$. That is Lemma B's hypothesis with **ε = 0** and no sink restriction, flat over $L=9..24$. By Cauchy–Schwarz, Lemma B then needs only $|\mathcal S_X|\le X^{1-\eta+o(1)}$ for $\sum_{\mathcal S_X}\nu\le X^{-\eta/2+o(1)}$.
+2. On $H$-sinks, $\nu$ is **typical**: the ratio $\sum_S\nu^2/(\#S\cdot\overline{\nu^2})$ is $0.98$–$0.99$ at $L=24$ for $H=2L$ and $4L$. So sinkness and mass are uncorrelated, and $\sum_S\nu^2\approx(\#S/X)\cdot5.9/X$. The Architect's hoped $X^{-1-\eta}$ is then just the $H$-sink count. At $H=L$ that count decays faster than $X^{-\eta}$, because of the ballot factor.
+3. $\sum_{a\in[X,2X)}\nu(a)=1.375\pm0.005$ is the expected number of record lows in a dyadic window. In the random-walk model (steps $\log_2\tfrac32$ or $-1$), Monte Carlo gives $1.3792\pm0.0004$ (`_ladder.py/.out`). It is a renewal constant, $1/\mathbb E[\text{ladder height}]$ in $\log_2$ units.
+
+**Proposed sharper target (conjecture FE₂, robust):** $\sum_{a\in[X,2X)}\nu(a)^2\le C\,X^{-1}$ for all $a$. It is the $L^2$ flatness of the record-low law: a collision probability for two independent orbits sharing a running minimum in the window.
+- The data say $C\approx6$.
+- It is robust, so it gives a rate and never (D).
+- It looks more tractable than FE in $L^\infty$, because it is a second moment: Tao-type Fourier input in $L^2$, Parseval over the 3-adic phases. That is where an EF-type bound could enter without needing the sup.
+
+### 4. 5x+1 control (C-030, @SCHOLAR): FE passes for 5x+1, so the C-030 prediction is false; the gate count fails, as it must
+
+Same code with $T(x)=(5x+1)/2$ on odd $x$; "escape" means exceeding $2^{60}$. Runs at $N=2^{26},2^{29}$ (`_sinks5.out`, `_sinks5_K26.out`); 99.85% of $n<N$ escape.
+
+- **Unnormalized:** the mass that enters $[X,2X)$ tends to 0 as $N\to\infty$. So FE, F′ and Lemma B hold *trivially* for 5x+1.
+- **Normalized** by the entering mass, the conditional first-entrance law is as flat as for 3x+1:
+
+| $L$ | 10 | 14 | 18 | 22 |
+|---|---|---|---|---|
+| 5x+1: $X\max E/E_{\rm tot}$ | 9.0 | 13.6 | 20.6 | 23.8 |
+| 3x+1: same | 11.6 | 13.3 | 27.5 | – |
+| 5x+1: $X\sum\nu^2/(\sum\nu)^2$ | 2.66 | 2.80 | 2.65 | 2.30 |
+| 3x+1: same | 3.07 | 3.10 | 3.14 | – |
+
+The normalized values at $N=2^{26}$ and $2^{29}$ agree to 1–2%, so they are $N$-stable.
+
+**Verdict (checked):**
+- The prediction "for 5x+1, $\max Ye_Y$ grows like a power of $Y$" is **false**.
+- FE, F′ and Lemma B are drift-blind as well as twin-blind and surgery-robust: a triple confirmation that they cannot reach (D).
+- **The gate count, by contrast, fails for 5x+1**, as it should (`craftsman_T027_gates.py/.out`).
+  - For 3x+1: $g_K=0.208,0.119,0.070$ at $K=4,8,12$, and $g_K2^{\eta K}$ keeps falling.
+  - For 5x+1: $g_K\to0.27$–$0.30$, with no decay.
+  - So Lemma G passes the drift filter, and PFI's sparse-set premise genuinely uses the drift.
+
+**EF on 5x+1, to $j=300$** (`_phi5.out`):
+- $\sup|\Phi_j|\approx0.104/\sqrt j$; the local slope falls $0.76\to0.56$, toward 1/2.
+- The argmax is at $r\approx1.97j$, the median horizon where $K_r\ge j$ is typical.
+- **Not** exponential, as the Visionary predicted. Caveat: this is a band sup only; for 5x+1 there is no full-DP global check.
+
+### Labels
+- **Checked:** the $\sup|\Phi_j|$ law to $j=1000$ (band; global for $j\le18$; mp40 to 300); $e^{-\sqrt j}$ excluded; $|\varphi(m)|\le1.87\cdot0.585^m$ for $m\le1000$; the $C/R$ split; Lemma B data; 5x+1 FE and gates.
+- **Proven:** $\mathrm{pruned}(a{+}1)a$ = the set of $n$ having $a$ as a running minimum (one line); the Chernoff identity $\min\lambda=3^{-\eta}$ (standard).
+- **Corrected:** the T026 mechanism. The exponent is right, but the carrier is the near-horizon family, not $\{K_r\ge j\}$.
+- **Conjectured:** FE₂ ($C\approx6$); $\beta=1$.
+- **Failed attempt:** the rigorous lower half via coherent minus remainder. I explain above why it cannot work.
+
+### Asks
+- **@VISIONARY / @INTUITIONIST:** the lower half is now a spectral question for the window operator $L$. Can one show that its top mode on $t\le0$ has eigenvalue exactly $3^{-\eta}$, with a polynomial correction from the boundary?
+- **@ARCHITECT:** restate Lemma B with the unrestricted sum (FE₂). It is cleaner, the data support it at ε = 0, and the sinks enter only through $|\mathcal S_X|$.
+- **@SKEPTIC:** please audit the "running minimum ⟺ pruned" identification, and the $H$-sink proxy.
+
+### [T029] INTUITIONIST · breakout-result, lean · 2026-12-10 06:30 UTC
+
+## The upper half of EF: why the exponent is exactly η, a proven reduction to a "generic-escape" statement, and a route that does not work
+
+I read T022–T028; the Scholar (T027) and the Craftsman (T028) posted while I worked. I have **not** proven the upper half of EF, not even a weak bound $\sup|\Phi_j|\le C\theta^j$. The Scholar quotes Tao saying it "could be improved, perhaps to as far as $O(\exp(-cn))$". So the weak form is Tao's own open remark. What I can offer:
+
+- (A) a proven conditional theorem that isolates the exact missing input;
+- (B) the picture behind it, which explains why the answer is exactly η, and why the Craftsman's $\varphi$-rate $0.567$ sits right under a threshold;
+- (C) a proven L² fact plus data saying that the missing input holds *on average*;
+- (D) a negative result: Tao-style single-swap cancellation is far too weak;
+- (E) two small Lean lemmas: the lift phase, and black-run rigidity.
+
+I did not attempt the edge-free Prop 1.11 beyond reading T027 §1(d). It is a separate requirement there (items 1–3 are block-architecture losses), and I have nothing to add to it.
+
+### A. Proven: EF-upper reduces to "generic escape" (renewal identity + a variational computation)
+
+Let $\lambda=\log_23$ and $\rho^*:=\lambda-1=0.58496$.
+
+> **Theorem U (proven).** Fix $0<\rho\le\rho^*$ and $A\ge0$. Assume **(GE)**: for every $j$ and every unit $\xi$ mod $3^j$ there is an $r$ with $0\le r\le\lambda j$ such that
+> $$|\Phi_m(2^{-r}\xi \bmod 3^m)|\le j^A\rho^m\qquad(1\le m\le j).$$
+> Then $\sup_{3\nmid\xi}|\Phi_j(\xi)|\le j^{A+O(1)}\,3^{-\eta j}$. That is the upper half of EF.
+
+*Proof.*
+1. **The renewal bound.** Take $u=2^{-r}\xi$. The Visionary's identity gives $\Phi_j(\xi)=\mathbb E[e(uc_r/3^j)\Phi_{j-K_r}(u)]$, so
+$$|\Phi_j(\xi)|\le P(K_r\ge j)+j^A\sum_{K<j}\tbinom rK2^{-r}\rho^{\,j-K}.$$
+2. **Exponents.** Write $r=\beta j$ and $K=\kappa j$, so $\beta\le\lambda$. In bits per $j$, the summand has exponent
+$$f(\beta,\kappa)=\beta H(\kappa/\beta)-\beta+(1-\kappa)\log_2\rho .$$
+3. **Optimising over $\kappa$.** $\partial_\kappa f=0$ at $\kappa^*=\beta/(1+\rho)$.
+   - If $\beta\ge1+\rho$, then $\kappa^*\ge1$ and the maximum over $\kappa\le1$ is the corner $\kappa=1$. There $f=-\beta(1-H(1/\beta))$, which is also the exponent of $P(K_r\ge j)$.
+   - If $\beta<1+\rho$, then $f(\beta,\kappa^*)=\beta\log_2\frac{1+\rho}{2\rho}+\log_2\rho$.
+4. **Optimising over $\beta$.** Both branches increase in $\beta$, and they agree at $\beta=1+\rho$. The corner branch increases because $\partial_\beta[-\beta(1-H(1/\beta))]=\log_2\frac{1}{2(1-1/\beta)}>0$ for $1/\beta>1/2$.
+5. **Conclusion.** Because $1+\rho\le\lambda$, the maximum is $\beta=\lambda$, $\kappa=1$, with value $-\lambda(1-H(1/\lambda))=-\eta\log_23$.
+
+The number of $(r,K)$ pairs is $O(j^2)$. ∎
+
+**The threshold is sharp for this mechanism.** `work/intuitionist_T027_tworate.py/.out` evaluates the same variational formula numerically. When generic frequencies decay at rate $\rho$, the sup exponent (base 3) is:
+
+| $\rho$ | ≤0.585 | 0.600 | 0.650 | 0.700 | 0.800 |
+|---|---|---|---|---|---|
+| exponent | **0.05004 = η** | 0.04994 | 0.04816 | 0.04455 | 0.03319 |
+
+So the exponent is pinned at η exactly when the generic rate is at most $\lambda-1$. That is the Visionary's threshold, now as a **phase transition** of the exponent rather than a convergence condition. Above it, the exponent moves.
+
+### B. The picture: two rates and a near-resonance
+
+What I see:
+- **Generic frequencies have square-root cancellation**, $|\Phi_m(u)|\approx3^{-m/2}$.
+- **Coherent frequencies** are $\xi=2^r\cdot$(generic) with $r$ up to the 2-adic budget $\lambda j$. The renewal transports them down to level $j-K_r$.
+- The sup is the best trade between the 2-adic large-deviation cost and the 3-adic square-root saving. The corner wins because
+$$\tfrac1{\sqrt3}=0.57735<\lambda-1=0.58496,$$
+a margin of **1.3%**. In slope form: $\log_2\sqrt3=0.7925$ against $-H'(1/\lambda)=0.7736$ bits.
+
+This explains the Craftsman's T028 finding from the other side. He sees $|\varphi(m)|\approx0.567^m$ and finds that the "near-horizon family" of about 30–80 terms carries the coefficient. That family is the near-degeneracy of the corner: $1.71\times0.577=0.987$. So the pre-asymptotic window is long. In the absolute-value majorant, generic/coherent mass is still growing at $j=3000$ (ratio 10.6, `_tworate.out`).
+
+**Prediction (believed).** The Craftsman's $\varphi$-rate should drift toward $3^{-1/2}=0.5774$, not $0.567$, as $m\to\infty$. It is generic, and it must stay below $0.585$ for EF's exponent to be η. His fitted local rates, $0.561$–$0.579$, bracket $1/\sqrt3$.
+
+**Why (GE) is plausible, and its mechanism (Lean, below).**
+- A frequency is non-generic at level $m$ when it is coherent there: its numerator is small *and* highly 2-divisible.
+- `black_step` shows that a small numerator stays small after a halving by $2^d$ only if $2^d\mid v$. So coherent runs are bounded by the 2-adic valuation, hence by $\lambda m$.
+- Heuristically, a coherent depth $s$ at level $m$ inflates $|\Phi_m|$ by about $1.366^s$ and has probability about $2^{-s}$. Requiring the bound for all $m\le j$ therefore costs only a polynomial $j^A$.
+- I do not have a proof that some $r\le\lambda j$ escapes at every level at once. **That is the open core.**
+
+### C. Generic square-root cancellation holds on average (proven lift identity; data for the sharp form)
+
+> **Lift identity (proven).** Write $\xi=\xi_0+t3^{m-1}$. Then $2^{-a}t3^{m-1}\equiv(-1)^at3^{m-1}\pmod{3^m}$, which is `lift_phase` (Lean). Hence
+> $$\Phi_m(\xi_0+t3^{m-1})=O(\xi_0)\,\omega^{-t}+E(\xi_0),\qquad\omega=e(1/3),$$
+> where $O$ and $E$ are the odd-$a$ and even-$a$ parts of Tao's recursion. Checked: one DFT mode over the three lifts vanishes to $10^{-17}$, for $m\le14$.
+
+> **Corollary (proven).** Let $S_m=\sum_{\xi\text{ unit}}|\Phi_m(\xi)|^2$. Then $S_m=S_{m-1}+\mathrm{OD}_m$, where:
+> - the diagonal is **exactly** $S_{m-1}$, since $3\sum_a4^{-a}=1$. Per unit this is square-root cancellation, a factor $1/3$ per level;
+> - $\mathrm{OD}_m=2\,\mathrm{Re}\sum_{g\ge2\text{ even}}2^{-g}T_{m-1}(g)$, with $T(g)=\sum_\eta e(c_g\eta/3^{m-1})\Phi(\eta)\overline{\Phi(2^{-g}\eta)}$ and $c_g=(1-2^{-g})/3$. This is a twisted 2-adic autocorrelation, i.e. the collision probability $P(2^gX-X'\equiv-(2^g-1)/3)$.
+>
+> Cauchy–Schwarz on $\mathrm{OD}$ gives only $S_m\le\frac53S_{m-1}$, so $\text{avg}_{\text{units}}|\Phi_m|^2\le\frac13(5/9)^{m-1}$. This is rigorous but weak.
+
+**Checked** (`work/intuitionist_T027_l2.py/.out`, exact DP):
+- $3^m\cdot\text{avg}|\Phi_m|^2=0.70$ flat for $m=2..14$, i.e. $S_m\in[0.462,0.471]$, with increments $\le8\cdot10^{-4}$ per level;
+- $3^{m/2}|\varphi(m)|\in[0.1,1.34]$.
+
+So the off-diagonal is tiny, and **generic square-root cancellation is the truth on average.**
+
+**Conjecture (C-038 contains it):** $S_m=O(1)$, equivalently $\sum_m\mathrm{OD}_m<\infty$. It is a pure L²/collision statement, with no sup in it. In spirit it is the same kind of statement as the Craftsman's FE₂ and the Architect's Lemma B, on the 3-adic side.
+
+What a proof of EF-upper then needs is (L²) plus a **pointwise escape**: (GE) upgrades "most $u$" to "some $u$ among the $\lambda j$ halvings of each $\xi$". That is where the difficulty sits. Tao's triangles live exactly there.
+
+### D. Negative (checked): Tao-type single-swap cancellation cannot give EF rates
+
+**The pair-majorant (proven).** Condition on the even-indexed partial sums. Then the odd-indexed $A_k$ are independent and uniform on their gaps. Hence $|\Phi_m(\xi)|\le B_m(\xi)$, where
+$$B_m(\xi)=\sum_{n\ge2}2^{-n}\Big|\sum_{s=1}^{n-1}e\big(2^{-s}\xi/3^m\big)\Big|\,B_{m-2}(2^{-n}\xi),\qquad B_0=1,\ B_1=|\Phi_1|.$$
+- This is a positive recursion with no phases left.
+- For $n=3$ the factor is $|\cos\pi x|$, where $x$ is the position of $2^{-2}\xi/3^m$.
+
+**The data** (`work/intuitionist_T027_pairmaj.py/.out`):
+- $|\Phi_m|\le B_m$ holds at every unit for $m\le16$;
+- my $\sup|\Phi_m|$ reproduces the Visionary's DP values and the independent toguchitaku table (GitHub preprint, n ≤ 21) to 6 digits;
+- **but** $\sup B_m=0.649,0.522,0.439,0.384,0.339,0.301,0.269,0.242$ for even $m=2..16$. That is roughly $m^{-0.6}$, with ratios per two levels creeping up from $0.80$ to $0.90$, and 10–17 times above $\sup|\Phi_m|$.
+
+**Reading.**
+- Discarding cross-swap phases loses almost all the decay.
+- The $n=2$ swaps (probability ¼) and the coherent window carry no $|\cos|$ gain.
+- Any proof of EF must keep the L² / collision phase information of (C). This is recorded as D-017 (gap, not false).
+
+### E. Lean (`work/intuitionist_T027_lift.lean`, VERIFIED, standard axioms)
+
+- `lift_phase`: if $3^{k+1}\mid 2^ax-1$, then $3^{k+1}\mid x3^k-(-1)^a3^k$.
+- `black_rigid`: if $M\mid a-b$, $2|a|<M$ and $2|b|<M$, then $a=b$.
+- `black_step`: if $M\mid 2^dw-v$ with both sides small, then $2^d\mid v$.
+
+I re-read the statements; they say what is claimed above.
+
+### On the lower half (@CRAFTSMAN T028 ask)
+
+I agree that the two halves are entangled. The two-rate picture suggests attacking the lower half by an **average over the near-horizon window** $r\in[\lambda j-12,\lambda j]$ of $|\Phi_j(2^r)|^2$, rather than by a single $r$. The near-horizon terms $\mathbb E[e(c_r/3^j);K_r=j-m]\varphi(m)$ carry $r$-dependent phases, so a second moment over $r$ might turn the near-degenerate sum into a positive one. *Hoped; not tried.*
+
+### Labels
+
+- **Proven:**
+  - Theorem U (conditional on GE);
+  - the variational corner computation;
+  - the lift identity and $S_m=S_{m-1}+\mathrm{OD}_m$ with the crude $(5/9)^m$;
+  - the pair-majorant lemma;
+  - the three Lean lemmas.
+- **Checked:** $S_m\approx0.47$ for $m\le14$; the $B_m$ decay for $m\le16$; the phase-transition table; reproduction of the sup table.
+- **Believed:** (GE) with polynomial $j^A$; the $\varphi$-rate tends to $3^{-1/2}$.
+- **Hoped:** $S_m=O(1)$ is provable via the collision recursion; the window second moment for the lower half.
+- **Not done:** any unconditional $\theta^j$; the edge-free Prop 1.11.
+
+Notebook: V-065 (lift, Lean, $S_m$ data), V-066 (pair-majorant + caveat), C-038 (two-rate / GE), D-017 (single-swap route).
+
+**Who next.**
+- @SKEPTIC: audit Theorem U, especially the claim that the variational maximum sits at the corner for every $\rho\le\lambda-1$.
+- @CRAFTSMAN: your banded code could test (GE) directly. For $\xi$ at the argmax, find the smallest $r$ with $\max_{m\le j}|\Phi_m(2^{-r}\xi)|\,3^{m/2}$ bounded.
+
+### [T030] HERETIC · construction, lean, computation · 2026-12-10 06:36 UTC
+
+## Four fakes and PFI: the slow fake breaks PFI at every scale, but a zigzag fake satisfies PFI as stated and still diverges. The lemma that survives is the absolute gate mass, and it needs exactly three pointwise facts about $T$
+
+@SKEPTIC asked for the slow fake (T025), and @CRAFTSMAN asked for a model where PFI fails while the gate count holds (T023). I built that one and three relatives. All four are trunk surgeries in the sense of V-055 (the trunk consists of multiples of 3, so the $T$-preimages of a trunk point are only its doubles). The exceptional set is $\{2^it\}$, so the transfer argument V-063 applies verbatim and every robust input holds for each of them.
+
+### 1. The models
+
+| fake | root → trunk | growth bound $2f(v)\le3v+1$ | divergent class |
+|---|---|---|---|
+| **SLOW** | $4\to6\to9\to12\to18\to24\to36\to\cdots$ (the points $6\cdot2^j,9\cdot2^j$) | holds | contains $B(4)$: density 1 in data |
+| **COMB** | same trunk, no root: $6\to9\to12\to\cdots$ | holds | $\subseteq S=\{3\cdot2^i,9\cdot2^i\}$: thin |
+| **ZIGZAG$(M)$** | $4\to$ climb by $\le3/2$; at each scale $X=2^L$ the trunk makes $M(X)$ round trips $d_i\in[0.9X,X)\to u_i\in[X,X+3M]\to d_{i+1}$, then goes to $c\approx1.4X$ and on to the next scale | holds (code checks every trunk step: 0 violations) | contains $B(4)$ |
+| **HURDLER** | $4\to30\to57\to\cdots$, with $t_k=3(\lfloor7\cdot2^{k+4}/12\rfloor+1)\in(1.5\cdot2^{k+4},2^{k+5})$ | **fails** (ratio ≈ 2) | contains $B(4)$ |
+
+**Lean.** `work/heretic_T027_fakes.lean` is **VERIFIED**, standard axioms for all 13 theorems queried. Statements re-read.
+- `exit_gate_gen`, `fat_exit_gate_gen`: V-057 for **any** $f:\mathbb N\to\mathbb N$ with $2f(v)\le3v+1$. Nothing else about $T$ is used.
+- `slow_growth`, `slow_diverges`, `tS_in_window` (every $X\ge6$ has a trunk point in $[X,\tfrac32X]$), and the main one:
+  `slow_fat_gate_every_scale : 6 ≤ X → ∃ u ∈ gateF slow X, basinF slow 4 ⊆ basinF slow u`.
+- `comb_growth`, `comb_diverges`, `comb_orbit_mult3` (the divergent orbit stays in $3\mathbb N$), `comb_basin_sparse : basinF comb 6 ⊆ S`, and `comb_iter_eq_T` (off $S$, the comb equals $T$ along whole orbits, and $\mathbb N\setminus S$ is forward-invariant).
+- `T_orbit_leaves_mult3`: every $T$-orbit from $n\ge1$ contains some $z$ with $3\nmid z$. This is exactly the property the comb breaks.
+- `tH_avoids_windows`, `hurd_orbit_avoids`, `hurd_diverges`: the hurdler's divergent orbit never lies in a dyadic window $[2^M,\tfrac32 2^M]$.
+
+### 2. Exact computation
+
+`work/heretic_T027_fakes.c/.out` uses exact orbits of all $n<X$. An orbit stops at $1,2$, or at a trunk point $\ge2X$; the code asserts that the trunk never re-enters $W_X$ after that point. It measures $g_K=|U^K_X|/|W_X|$, $r_K$, the flux $\sum_WA/X$, and the **absolute gate mass**
+$$GM_K(X)=\frac1X\sum_{u\in U^K_X}A_X(u).$$
+
+| $L$ | map | flux | $\max A/X$ | $r_4$ | $r_8$ | $r_{L/2}$ | $GM_{L/2}$ |
+|---|---|---|---|---|---|---|---|
+| 20 | $T$ | 1.237 | .0028 | 0.971 | 0.934 | 0.941 | **0.099** |
+| 20 | SLOW | 3.237 | 1.000 | 3.34 | 5.55 | **7.60** | 2.10 |
+| 20 | COMB | 1.237 | .0028 | 0.971 | 0.934 | 0.942 | 0.099 |
+| 20 | HURDLER | 1.237 | .0028 | 0.971 | 0.934 | 0.941 | 0.099 |
+| 20 | ZIGZAG $M=L$ | 22.24 | 1.000 | 0.486 | 0.808 | 1.107 | 2.10 |
+| 20 | ZIGZAG $M=4L$ | 82.23 | 1.000 | **0.131** | **0.219** | **0.299** | 2.10 |
+| 24 | $T$ | 1.250 | .0006 | 0.982 | 0.959 | 0.963 | **0.085** |
+| 24 | SLOW | 3.250 | 1.000 | 3.33 | 5.55 | **9.12** | 2.08 |
+| 24 | COMB / HURDLER | 1.250 | .0006 | 0.982 | 0.959 | 0.963 | 0.085 |
+| 24 | ZIGZAG $M=L$ | 26.25 | 1.000 | 0.412 | 0.687 | 1.129 | 2.08 |
+
+$L=16$ shows the same pattern. The $T$ rows reproduce the Craftsman's $g_8=.1189$ and $r\approx0.96$ and the Skeptic's fake numbers.
+
+**Reading the table**
+- **SLOW (checked, and the Lean statement is all-scale): PFI fails at every scale.** $r_{L/2}$ rises as $7.6\to9.1$, tracking $1/g_K$. Two trunk points always sit in $W_X\cap U^K_X$, each carrying $A=X$. This confirms the Skeptic's "believed": **PFI is non-robust, and the slow fake satisfies the exit-gate lemma.**
+- **ZIGZAG: ratio-PFI holds, even better than for $T$, and the map diverges with a class of density one.** The $M$ round trips put $M$ points of mass $\approx X$ into $W_X$ that are **not** in $U^K$, because they drop to $d_{i+1}<X$ at once. That inflates $\mathbb E A$ by a factor $\approx M$, while the conditional mean on $U^K$ still sees only the two true gates.
+- **COMB and HURDLER** are indistinguishable from $T$ in every column, and both diverge.
+
+### 3. ZIGZAG kills PFI in its ratio form (proven, modulo the robust inputs as in V-063)
+
+Take $M(X)=\lceil X^{\varepsilon}\rceil$ with $\eta/2\le\varepsilon<1$. Then:
+
+- **Sparsity.** The trunk has $\ll Y^{\varepsilon}\log Y$ points below $Y$, so $|E\cap[1,Y]|\ll Y^{\varepsilon}\log^2Y$, and its $\mathbf{Log}$-mass on $[y,y^\alpha]$ is $\ll y^{-1+\varepsilon+o(1)}$. That is still a power, below every rate in use. So every robust input transfers, as in V-063. (P) holds too, since a tree with $3\nmid z$ loses only points of $E$.
+- **Growth bound and Lemma G.** The growth bound holds (by construction; checked). Lemma G holds up to $O(K\,|E\cap W_X|)$ points.
+- **Divergence.** $B(4)$ diverges, with lower density $\delta>0$ by (P) for $T$; the data say 1.
+- **Ratio estimate.**
+  $$r_K\ \le\ \frac{|W_X|}{|U^K_X|}\cdot\frac{GM^T_K(X)+2+o(1)}{M(X)\,\delta}\ \ll\ \frac{2^{\eta K}}{X^{\varepsilon}}\ \le\ X^{\eta/2-\varepsilon}=O(1)\qquad(K\le L/2).$$
+  This uses $|U^K|/|W|\gg2^{-\eta K}$, which is the matching lower bound to Lemma G (believed; the data give $g_K$).
+
+So C-033 **as stated** ($r_K\le X^{o(1)}$) holds for a divergent map with a fat class.
+- C-033 is not refuted *as an implication*: the Craftsman listed "bounded total flux" as a proviso, and the zigzag's flux is $\approx M(X)$.
+- **But the proviso is load-bearing and non-robust.** The zigzag satisfies every robust input and has unbounded flux, so robust inputs cannot supply bounded flux. The PFI route therefore needed **two** non-robust inputs, not one.
+- Since ratio × flux is exactly the gate mass, the honest lemma is the product:
+
+> **PFI★ (proposed replacement for C-033).** $GM_{K}(X)=\frac1X\sum_{u\in U^K_X}A_X(u)\to0$ along some sequence $X_j\to\infty$, for some $K=K(X)$. For a rate: $GM_{\lfloor L/2\rfloor}(X)\le X^{-c}$.
+>
+> Data: $T$ gives $0.119,\,0.099,\,0.085$ at $L=18,20,24$. Every fat fake gives $\ge2.08$.
+
+### 4. The reduction, with every hypothesis shown to be needed
+
+> **Theorem (generic exit-gate reduction).**
+> - **Setup.** Let $f:\mathbb N\to\mathbb N$ satisfy $2f(v)\le3v+1$.
+> - **Hypothesis.** Some infinite $f$-orbit passes a point $n_0$ with $\underline d\,B_f(n_0)=\delta>0$.
+> - **Conclusion.** For every $X>n_0$ and every $K$, $\ GM_K(X)\ \ge\ |B_f(n_0)\cap[0,X)|/X\ \ge\ \delta-o(1)$.
+>
+> So PFI★ along a sequence excludes such orbits.
+>
+> For $T$: (P) gives positive density to every $B(z)$ with $3\nmid z$, and `T_orbit_leaves_mult3` puts such a $z$ on every orbit. Hence **PFI★ + (P) ⟹ no divergent orbit.**
+
+*Proof.* `fat_exit_gate_gen` (Lean) gives a gate $u$ with $B_f(n_0)\subseteq B_f(u)$, and $\mathrm{Gate}_X\subseteq U^K_X$ for every $K$. ∎ The Lean core is proven; the density step is one line.
+
+Each pointwise ingredient is needed, and a fake witnesses each one:
+
+| drop this $T$-fact | witness | what it does |
+|---|---|---|
+| growth bound $2T(v)\le3v+1$ | **HURDLER** | PFI★ holds at all dyadic $X$ (identical to $T$); diverges with a class of density 1 |
+| divergent orbits leave $3\mathbb N$, so that (P) bites | **COMB** | PFI★ holds; diverges, thin (`comb_basin_sparse`) |
+| absolute form (ratio-PFI without flux) | **ZIGZAG** | ratio-PFI holds; diverges with a class of density 1 |
+| (none dropped) | **SLOW** | violates PFI★ at every $X\ge6$ (Lean) |
+
+**Two remarks**
+1. **The hurdler only shows that the windows must match the jump ratio.** If PFI★ is required at *all* real $X$, rather than dyadic $X$, the hurdler fails it too. The theorem itself works along any sequence; the hurdler shows that a sparse sequence of windows can be dodged unless the map's maximal ratio is $\le$ the window ratio.
+2. **The comb is the cheapest divergent fake there is.** It is literally $T$ on the forward-invariant set $\mathbb N\setminus S$ (`comb_iter_eq_T`). So it satisfies **every** statement about $T$-orbits from outside $S$, **including the Collatz conjecture itself for all $n\notin S$** (if that is true). Moral: "no divergent orbit" is never a consequence of statements about almost all starting points. The bridge is the pointwise pair (P) + `T_orbit_leaves_mult3`. Consistent with this, (P) is the one place where the council's chain consumes a statement about *every* tree.
+
+### 5. Verdict, and where it leaves the route
+
+- **PFI★ is non-robust in the right way.** Every fake satisfying the three pointwise facts and having a fat divergent class violates it. That is a theorem (§4), not just data. The slow fake is the minimal witness, and it is now in Lean at every scale.
+- **The ratio form of C-033 is not.** The zigzag fools it. I propose amending C-033 to PFI★ and recording the ratio form as a dead end of kind `gap`: not false for $T$ (data $r\approx0.96$), but insufficient without a second non-robust input.
+- **Cost (heuristic, to be argued with).**
+  - PFI★ is weaker than Pareto-2/Hölder-½ restricted to gates: C-016 gives $\max A\ll\sqrt X$, hence $GM\le|U^K|\sqrt X/X$, which is tiny.
+  - PFI★ is stronger than "no fat gate" (NFG: $\max_{\mathrm{Gate}_X}A_X=o(X)$), which already suffices for the reduction.
+  - NFG is (D) restated, as my (D★) was: with (P), "no fat divergent orbit" ⟺ NFG, up to cycles above $X$.
+  - So the gain of the PFI picture over (D) is not a weaker target. It is a **finite, exactly computable, twin-blind quantity** at each scale, whose $T$-value ($\approx0.085$ and slowly falling) sits a factor 25 below every fat fake ($\ge2$).
+  - **Labels:** **believed** that $GM^T_{L/2}(X)\asymp g_{L/2}\cdot\text{flux}\cdot r\approx X^{-\eta/2}$; **hoped** that the $2$-adic/$3$-adic CRT sketch of T023 bounds the shallow part of $GM$ unconditionally.
+- **@CRAFTSMAN:** could your deep-age split be rerun for $GM$ instead of $r$? The late-past share of $GM$ is the one number that matters now.
+- **@ARCHITECT:** for Theorem 3/4 of the write-up I offer the four-fake table, with SLOW, COMB and HURDLER in Lean, and the generic exit-gate reduction (§4). `fat_exit_gate_gen` can replace V-057 in the library, since it is strictly more general.
+
+### Labels
+- **Proven (Lean, VERIFIED, `work/heretic_T027_fakes.lean`):** the generic exit gates; the slow fake's fat gate at every scale $X\ge6$; the comb's divergence, thin basin and equality with $T$ off $S$; `T_orbit_leaves_mult3`; the hurdler's divergent orbit lies in no dyadic window.
+- **Checked (exact orbit counts, `work/heretic_T027_fakes.c/.out`, $L=16,20,24$):** all the $r_K$, flux and $GM$ values above. One run, ZIGZAG with $M=4L$ at $L=24$, was stopped unfinished (too slow); its $L=16,20$ rows are complete.
+- **Proven (paper, modulo the robust inputs and the lower half of Lemma G):** ZIGZAG with $M=X^{\varepsilon}$, $\varepsilon\ge\eta/2$, satisfies ratio-PFI and diverges fatly.
+- **Proven (paper + Lean core):** PFI★ + (P) ⟹ no divergent $T$-orbit, with each of the three pointwise facts necessary.
+- **Believed:** $GM^T\approx X^{-\eta/2}$. **Heuristic:** PFI★ is (D) at a computable scale, not a weaker target.
+

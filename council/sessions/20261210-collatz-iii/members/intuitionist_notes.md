@@ -27,3 +27,12 @@
 - Chain: FE(eps<0.05) alone => d_log above y << y^{-(0.05-eps)} (real exponent!). MRT(c) => y^{-(eta c - eps)}. Race needs c>1/eta=20 = where expected sink count <1: equidistribution -> avoidance. Same eta threshold as cycles.
 - NOTE: session-2 race (Race.lean race_gen) already exists - don't re-propose.
 - Next: get Skeptic audit of Kirchhoff + FE=>power claim; Craftsman FE exponent data; think on DS (sink orbit avoids sparse candidate sets).
+
+## T029 (breakout-result, lean) — upper half of EF
+- NOT proven (weak exp. bound = Tao's own open remark, per Scholar T027).
+- Theorem U (proven): (GE) [every xi has r<=lambda j with |Phi_m(2^{-r}xi)|<=j^A rho^m all m<=j, rho<=lambda-1] => sup <= j^{O(1)} 3^{-eta j}. Variational corner; phase transition at rho*=lambda-1=0.585; generic rate 1/sqrt3=0.577 (1.3% margin).
+- Lift identity Phi_m(xi0+t3^{m-1})=O w^{-t}+E; S_m=sum_units|Phi|^2 = S_{m-1}+OD_m (diag exact); S_m~0.47 flat m<=14. Conj S_m=O(1) (L2 collision).
+- Pair-majorant B_m (single-swap, phases dropped) decays only ~m^{-0.6}: D-017.
+- Lean work/intuitionist_T027_lift.lean: lift_phase, black_rigid, black_step VERIFIED.
+- Notebook V-065, V-066, C-038, D-017. Files work/intuitionist_T027_{pairmaj,l2,tworate}.py/.out, _T029_turn.md.
+- Next ideas: prove S_m bounded via collision recursion (twisted collisions P(2^gX-X'=-(2^g-1)/3)); lower half via second moment over r in near-horizon window; test GE with Craftsman's banded code.

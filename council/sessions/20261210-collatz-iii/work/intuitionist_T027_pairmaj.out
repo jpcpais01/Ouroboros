@@ -1,0 +1,16 @@
+m= 1 sup|Phi|=5.77350e-01 argk=   0  sup B=5.77350e-01 argk=   0  B/|Phi| at sup:   1.00  |Phi|<=B everywhere: True
+m= 2 sup|Phi|=3.77924e-01 argk=   2  sup B=6.49110e-01 argk=   0  B/|Phi| at sup:   1.72  |Phi|<=B everywhere: True
+m= 3 sup|Phi|=2.52237e-01 argk=   3  sup B=4.72386e-01 argk=   4  B/|Phi| at sup:   1.87  |Phi|<=B everywhere: True
+m= 4 sup|Phi|=1.76999e-01 argk=   4  sup B=5.21598e-01 argk=   5  B/|Phi| at sup:   2.95  |Phi|<=B everywhere: True
+m= 5 sup|Phi|=1.29274e-01 argk=   5  sup B=3.82386e-01 argk=  87  B/|Phi| at sup:   2.96  |Phi|<=B everywhere: True
+m= 6 sup|Phi|=9.61064e-02 argk=   6  sup B=4.38910e-01 argk=   7  B/|Phi| at sup:   4.57  |Phi|<=B everywhere: True
+m= 7 sup|Phi|=7.58700e-02 argk= 737  sup B=3.21738e-01 argk=   9  B/|Phi| at sup:   4.24  |Phi|<=B everywhere: True
+m= 8 sup|Phi|=6.08907e-02 argk=   9  sup B=3.84005e-01 argk=  10  B/|Phi| at sup:   6.31  |Phi|<=B everywhere: True
+m= 9 sup|Phi|=4.80262e-02 argk=  10  sup B=2.78222e-01 argk=  12  B/|Phi| at sup:   5.79  |Phi|<=B everywhere: True
+m=10 sup|Phi|=3.82783e-02 argk=  12  sup B=3.38557e-01 argk=  13  B/|Phi| at sup:   8.84  |Phi|<=B everywhere: True
+m=11 sup|Phi|=3.19442e-02 argk=  13  sup B=2.45340e-01 argk=59064  B/|Phi| at sup:   7.68  |Phi|<=B everywhere: True
+m=12 sup|Phi|=2.64582e-02 argk=  14  sup B=3.00847e-01 argk=  16  B/|Phi| at sup:  11.37  |Phi|<=B everywhere: True
+m=13 sup|Phi|=2.20524e-02 argk=  16  sup B=2.19074e-01 argk=  18  B/|Phi| at sup:   9.93  |Phi|<=B everywhere: True
+m=14 sup|Phi|=1.91280e-02 argk=  17  sup B=2.68984e-01 argk=  19  B/|Phi| at sup:  14.06  |Phi|<=B everywhere: True
+m=15 sup|Phi|=1.62845e-02 argk=  18  sup B=1.97318e-01 argk=  21  B/|Phi| at sup:  12.12  |Phi|<=B everywhere: True
+m=16 sup|Phi|=1.44095e-02 argk=  20  sup B=2.41866e-01 argk=  22  B/|Phi| at sup:  16.79  |Phi|<=B everywhere: True

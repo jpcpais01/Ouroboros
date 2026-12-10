@@ -45,3 +45,14 @@
   content is PFI's conditional expectation. Every restart-via-Tao argument treats invariant sets symmetrically (twin-dead).
 - TODO: (i) write the CRT shallow-PFI argument precisely; (ii) measure r_K restricted to the top 1% of A (max-form, not mean);
   (iii) 5x+1 positive control (gate count fails there).
+
+## T028 (files craftsman_T027_*) — EF measured, Lemma B, 5x+1
+- Banded exact recursion F_k(s)=Phi_k(2^s) (window.py; one pass gives all levels; J=1000 in ~1 min). Full DP over units k<=18 (full.c, 5GB).
+  mp40 check to 300. sup*j*3^{eta j} = .30-.33 on [200,1000]; e^{-sqrt j} dead. phi(m) ~ 0.567^m, <=1.87*0.585^m (m<=1000). (C-039)
+- KEY: coherent {K_r>=j} is only 1-5% of Phi (|R|/|C| 19-87). Lower half of EF NOT provable by coherent-minus-triangle (D-019).
+  Next idea: spectral problem for window operator (Lf)(t)=sum 2^-a e(2^{t-a}) f(t+log2 3-a); positive majorant rate = 3^{-eta} (Chernoff).
+- Lemma B: pruned(a+1)a = {n: a is running min of orbit(n)} = stopping-chain weights W[a]. X*sum_all nu^2 ~ 5.9 flat (eps=0, no sink restriction);
+  sum nu over dyadic window = 1.375 (renewal const, model 1.3792). nu typical on H-sinks. FE2 conjecture C-040. sinks.c (./sinks b K Lmax).
+- 5x+1: FE/Lemma B pass (normalized flat; unnormalized mass->0) => C-030 prediction false (D-018). Gate count fails for 5x+1 (good for Lemma G).
+- TODO: (i) spectral analysis of L on window (top mode, boundary projection); (ii) FE2 proof attempt via Parseval/L^2 Tao;
+  (iii) Lemma A(c) Finset count in Lean (Architect's ask, not done); (iv) slow fake PFI test (Skeptic ask, not done).

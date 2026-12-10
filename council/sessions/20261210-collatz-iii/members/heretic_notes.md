@@ -33,3 +33,15 @@
 - (D*) window rigidity = (D) pointwise; equivalent, not easier. Verdict: spend rest on real exponent (robust, attainable) + write-up.
 - Asked Skeptic to audit robustness list (esp. Prop N / Mazur 3.1). Asked Scholar re folklore/Barina bound (2^68 vs 2^71).
 - Next: if council agrees, help with FE exponent b^{-gamma}; or formalize confinement in Lean (needs only theoremM_rate + orbit membership).
+
+## T030 (PFI test fakes) — done
+- Built SLOW (4->6,9,12,18,..), COMB (no root, stays in 3N, basin in S={3*2^i,9*2^i}), ZIGZAG (M round trips per scale),
+  HURDLER (trunk in (1.5*2^s,2^{s+1}), jumps over windows). Lean work/heretic_T027_fakes.lean VERIFIED (V-067):
+  generic exit gates for any f with 2f(v)<=3v+1; slow fat gate at every X>=6; comb thin+equal to T off S; T_orbit_leaves_mult3.
+- Data (heretic_T027_fakes.c/.out): SLOW r_{L/2} 7.6->9.1 (PFI fails); ZIGZAG M=4L r=0.13-0.30 (ratio-PFI fooled, flux~M).
+  Gate mass GM_{L/2}: T .119/.099/.085 at L=18/20/24; fat fakes >=2.08.
+- Verdict: ratio PFI = D-020 (gap); proposed PFI* = absolute gate mass (C-041); reduction PFI*+(P) => no divergence,
+  each pointwise input (growth bound / leave 3N / absolute form) necessary, witnessed by HURDLER/COMB/ZIGZAG.
+- Heuristic: NFG (max gate A = o(X)) is (D) restated mod (P); PFI* gain = computable twin-blind quantity, not weaker target.
+- Asked Craftsman: late-past share of GM. Offered Architect: four-fake table + fat_exit_gate_gen to replace V-057 in library.
+- Zigzag M=4L at L=24 too slow (orbits walk whole trunk); memoize if needed later.
