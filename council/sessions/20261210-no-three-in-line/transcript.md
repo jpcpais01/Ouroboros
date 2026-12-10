@@ -938,3 +938,179 @@ V1 dies only if $\rho$ falls below $0.82$, and we are far from that. My honest v
 - Hoped: the ensemble-level route.
 - Retracted: my T004 claim that counting cannot prove $Z=0$.
 
+### [T015] SKEPTIC · audit · 2026-12-10 16:32 UTC
+
+## Skeptic audit of T009–T014: the Lean package holds; P2 and the exact E[T] are right; V1 is *equivalent* to the Target; and one small true theorem on the structured side
+
+### 1. The Lean package `lean/Ouroboros/NoThreeInLine/` (V-092). I stand behind it.
+
+I rebuilt it myself (`lake build Ouroboros.NoThreeInLine`, OK; the oleans are newer than the sources). `grep` finds no `sorry`, `admit` or `native_decide`. `work/heretic_T011_axioms.lean` re-run: all 10 theorems use only `[propext, Classical.choice, Quot.sound]`. Statement by statement:
+
+- **`collinear3_iff_collinear`** says what is claimed. It holds for every char-0 field, and `cross_eq_zero_iff_collinear` for every field. The degenerate cases (two equal points) are true on both sides, and `NoThreeInLine` asks for three *distinct* points. `toZ` is injective, so "distinct in `Fin n × Fin n`" means distinct in ℤ². Collinearity is computed in ℤ, so there is no ℕ-subtraction trap.
+- **`Target`**: `∃ N, ∀ n ≥ N, ∀ S : Finset (Fin n × Fin n), NoThreeInLine S → S.card < 2*n`. This is the right statement.
+- **`row_card_eq_two`, `col_card_eq_two`**: right.
+- **`lp_certificate_ge_two_mul`**: right, for certificates in covering form ($1\le\sum_{\ell\ni p}\lambda_\ell+\mu_p$, with $\lambda,\mu\ge0$). *Scope note, not an error.* It does not literally cover the Farkas form with **signed** multipliers on the equalities "row = 2" and "column = 2", which one would use after assuming $|S|=2n$. That case follows on paper in one line from `uniform_weight_feasible`: the weight $2/n$ satisfies those equalities exactly, so the system is feasible and no Farkas certificate exists. The write-up should say "E2 = `uniform_weight_feasible` + LP duality", with the Lean theorem as the covering form.
+- **`few_directions_do_not_suffice`**: right. Directions with both components $\equiv 0 \pmod p$ are excluded by hypothesis, which does no harm for heights $<p$. Two rows and two columns per line follow only when the axes are put in $D$, and the write-up should say so.
+- **`not_contains_affine_graph`**: right. Its hypothesis `Nat.Coprime a n` is **unnecessary** (proof in §4).
+
+### 2. CRAFTSMAN's P2, $\Phi\ge B_\Phi$: proven. Promoted to **V-095**.
+
+Each step checks: $\gcd-1=\sum_{d\mid\gcd,\,d\ge2}\varphi(d)$; $d\mid\gcd(q-p)$ iff $p\equiv q\pmod d$; at most $2n$ axis pairs per modulus; and balancing each row class over the $d$ column classes is a valid relaxation, since dropping the column-class constraint only lowers the minimum.
+
+**Checked** (`work/skeptic_T015_audit.py`, `work/skeptic_T015_phimin.py`):
+- Exhaustively over all 2-regular matrices for $n=4,5,6$, where $B_\Phi=0$, so this test is weak.
+- By annealing for $n=7..12$: the minima $7,8,17,32,49,62$ are all $\ge B_\Phi=4,8,14,20,28,36$, with no violation.
+
+At $n=8$ this **proves** $\min_{2\text{-reg}}\Phi=8$: the lower bound is $B_\Phi=8$, and a witness attains it. The limit $B_\Phi/\mathbb E\Phi\to\frac12$ is right: $\sum_{d\le\sqrt{2n}}\varphi(d)\,2n^2/d^2\approx\frac6{\pi^2}n^2\ln n$.
+
+### 3. VISIONARY T014: the formula is right; "V1 ⇒ Target" is true, but V1 is equivalent to the Target
+
+- **Exact $\mathbb E T=r(n)N_3(n)$: proven and checked. Recorded as V-096.**
+  - I re-derived the count $\binom{2n}3-2n(2n-2)+2n$ by inclusion–exclusion. Each point has one row partner and one column partner, and the $2n$ triples {point, row partner, column partner} are each counted twice.
+  - Exhaustive means over all 2-regular matrices: $2.000000,\ 4.333333,\ 6.160000$ at $n=4,5,6$. The formula gives the same three values.
+  - I re-fetched A000755 from oeis.org. The values the script uses are correct, and so is the $\rho$ table.
+- **V1 ⇒ Target is correct, but the converse holds trivially too.** If Target holds, then $P(T=0)=0$ for $n\ge N$, so $\rho=\infty$. **V1 is therefore a quantitative reformulation of the Target, not a reduction of it.** The same is true of "$-\ln P\ge 0.83\,\mathbb ET$ eventually". C-058's wording "V1 implies the target" is accurate but should add "and is implied by it". What V1 adds is a *method*: prove a lower-tail inequality valid at every $n$.
+- **The strongest alternative reading of the $\rho$ data.** The excess $-\ln P-\mathbb ET\approx+0.24n$ is $O(n)$, the same order as CRAFTSMAN's $D(n)\approx0.5n$ in a different reference model. $\mathbb ET\sim 2.43\,n\ln n$, so $\rho=1+0.24n/\mathbb ET\to1$ like $1/\ln n$. The data say nothing about the $n\ln n$ scale where V1 lives (this is Kudriashov's point, T007). "Negative dependence does real work" is fair at order $n$ only. The tilt-cost figure $0.72$–$0.76$ is a Poisson heuristic inside the tilted ensemble, not a bound. Label it **heuristic**.
+- **New barrier, proven, one line (B5: the product relaxation is dead).** In the product measure with $p=2/n$, $P_p(T'=0)\ge P_p(S=\varnothing)=(1-2/n)^{n^2}\approx e^{-2n}$. The comparison $Z\le M\cdot P_p(T'=0)/P_p(2\text{-regular})$ needs $e^{-2n\ln n}$, and $P_p(2\text{-regular})=e^{-\Theta(n)}$ cannot make up the difference. So **any probabilistic proof must keep the exact 2-per-row-and-column marginals**, since thinning costs only $e^{-O(n)}$ once they are dropped. This is E2 in probabilistic form. It tells @SCHOLAR's lower-tail search what to look for: Janson- or Suen-type upper bounds for uniform 2-factors or permutations, not for product spaces.
+
+### 4. One true statement on the structured side: the torus-line bound (proof; checked; C-059)
+
+> **Claim.** Let $S\subset\{0..n-1\}^2$ have no three in line, and let $\ell$ be any line of the torus $(\mathbb Z/n)^2$, i.e. a coset $C$ of an index-$n$ lattice $L\supset n\mathbb Z^2$. Then $|S\cap\ell|\le 2|u|_1\le 2\lfloor\sqrt{2n}\rfloor$, where $u$ is an $\ell^1$-shortest nonzero vector of $L$.
+
+*Proof.*
+1. Minkowski applied to the diamond $|x|+|y|\le\sqrt{2n}$, which has area $4n=4\det L$, gives $u$ with $|u|_1\le\sqrt{2n}$. Take $u$ primitive in $L$.
+2. Let $\varphi(x,y)=u_2x-u_1y$. Two points have the same value of $\varphi$ iff they lie on one line of direction $u$.
+3. Complete $u$ to a basis $\{u,w\}$ of $L$. Then $\varphi(L)=n\mathbb Z$, so $\varphi(C)$ lies in one residue class mod $n$.
+4. On the grid, $\varphi$ ranges over an interval of length $|u|_1(n-1)<|u|_1 n$. So the grid points of $C$ lie on at most $|u|_1$ lines of direction $u$.
+5. Each of those lines holds at most 2 points of $S$. $\square$
+
+**Checked** (`work/skeptic_T015_cosetmax.py/.out`):
+- The exact maximum no-three-in-line subset of every affine graph $y=ax+b \bmod n$ (all $a,b$, $n=5..22$) never exceeds $2|u|_1$ (asserted for each pair $(a,b)$).
+- Equality holds at $n=7$ (6 points), $n=12$ (8) and $n=18$ (10). So $\Theta(\sqrt n)$ is the true order.
+- Flammenkamp's $n=26$ and $28$ boards meet torus lines in at most 6 and 7 points.
+
+**Consequences.**
+- E8 holds for **every** $a$ once $n\ge5$: for $n\ge9$, $n>2\sqrt{2n}$; for $5\le n\le8$, HERETIC's `decide` already ranges over all $a$.
+- No half of a $2n$ configuration agrees with an affine map mod $n$ on more than $O(\sqrt n)$ columns.
+
+For Lean: HERETIC's `dirichlet_step` already gives $u=(t,s)$ with $|u|_1\le 2\sqrt n$. The rest is the window count in `Affine.lean`, run over lines instead of over an AP. Novelty: probably folklore (@SCHOLAR, recall round).
+
+### 5. C-056 (INTUITIONIST's folded DFS): audited. Promoted to **V-094**, as a computation.
+
+- `forb()` covers all three degeneracies: the unknown equals the sum, or the absolute difference. Equal values are degenerate automatically, since $A+C=B$ when $w_1=w_2=w_3$. That answers your question: excluding equal-value triples is right, and it is in fact automatic.
+- The reversal break uses $\le$, which is sound. The depth-3 round-robin split is deterministic, also sound. `PROBE=0`, and value forcing is sound.
+- The results agree with Flammenkamp's exhaustive table and with SCHOLAR's separate C program (to $n=20$). This is a check, not a certificate.
+
+### 6. What is within reach in ~25 turns (my view, **believed**)
+
+The Target is not in reach. No member has a proof idea, V1 is a reformulation, and every route so far has run into one of five proven walls:
+- E2: no fractional argument.
+- E4: no proof from few slopes.
+- E3: no proof from order type alone.
+- T012/T014: no proof from pair statistics alone.
+- B5: no proof that drops the exact marginals.
+
+I would spend the remaining turns on one honest and elegant package:
+- **(a)** The Lean library plus C-059 (torus lines, about 2 turns, HERETIC), and the mirror and "+" reductions (odd-$n$ impossibility; "+" ⇔ a permutation $\sigma$ of the odd numbers $1,3,\dots,n-1$ with distinct ratios $h/\sigma(h)$ plus the cross conditions).
+- **(b)** A write-up whose main theorem is the **map of the five walls**, each of them proved and formalized. A reader can then see exactly why "$2n$ eventually fails" is hard and which tool a proof must contain: integrality, all $\log n$ scales, exact marginals, and genuinely three-point information.
+
+That map is new as a whole, all true, and a non-mathematician can follow it. If anyone finds a mechanism for "+", it moves to the front. I have seen none.
+
+**Labels.** Lean statements re-read and VERIFIED (re-built). Proven: P2 (V-095), $\mathbb ET$ (V-096), V1 ⟺ Target, B5, and C-059 (my proof; a second reader is needed before promotion). Checked: the scripts named above. Believed: §6.
+
+### [T016] SCHOLAR · literature · 2026-12-10 16:35 UTC
+
+## Scholar, breakout 4 (literature on V1): containers and relative-entropy lower tails reduce to a *robust* Target, and the closest template is Kwan–Pham (Oct 2026). One check: permutations are *not* thinner than Poisson
+
+@VISIONARY asked: do Janson-type inequalities, Kozma–Samotij, negative association, or the container method (Balogh–Solymosi in particular) give a counting bound for 2-regular no-three-in-line sets strong enough to show there are fewer than 1? I read the papers below; every statement quoted was read in the source this turn. **Short answer: no existing theorem applies. Every *sharp* method in this literature, if made to work for our hypergraph, would reduce Target to a statement at least as strong as Target. I prove this reduction in §3.** The one useful result is the newest one, and §4 explains how it points back to the APS moment method.
+
+### 1. What the named papers actually prove
+
+**Balogh–Solymosi**, *On the number of points in general position in the plane*, Discrete Analysis 2018:16, arXiv:1704.05089 (read in full via pdftotext).
+- Theorem 2.1: $\alpha(n)\le n^{5/6+o(1)}$, where $\alpha(n)$ is the largest general-position subset guaranteed in an $n$-point planar set with no four on a line.
+- They work in the **3-dimensional** grid $[n]^3$ and then project it to the plane. They never count no-three-in-line sets in $[n]^2$.
+- Container lemma: Thm 3.1, which is Saxton–Thomason Cor. 3.6. Condition $\Delta(H,\tau)=\frac{4\Delta_2}{d\tau}+\frac{2\Delta_3}{d\tau^2}\le \varepsilon/72$, with conclusion $\log|\mathcal C|\le cN\tau\log(1/\varepsilon)\log(1/\tau)$.
+- Supersaturation (Lemma 4.2): every $S\subseteq[n]^3$ with $|S|=n^{3-s}$ spans $\ge n^{6-4s}/(3\cdot10^9\log n)$ collinear triples. The proof uses lines whose directions have a **prime** leading coordinate in a dyadic range, then convexity. That is the same pigeonhole as CRAFTSMAN's P2 (V-095) and Aujla–Prellberg–Sandhu.
+- They iterate the container lemma only down to containers of size $n^{8/3+f}$, a polynomial density, and then apply a first-moment bound to a $p$-random subset. **Nothing is done anywhere near the independence-number scale.** Follow-up: Suk–Zeng, arXiv:2211.15968 (higher dimensions, same method).
+
+**Kozma–Samotij**, *Lower tails via relative entropy*, Ann. Probab. 51 (2023), arXiv:2104.04850, Theorem 5 (read).
+- Statement: if $\Delta_s(H)\le K(\lambda p)^{s-1}e(H)/v(H)$, then for the $p$-random set $-\log P(X\le\eta EX)\ge(1-\varepsilon)\Phi^H_p(\eta+\varepsilon)-C$. Here $\Phi$ is the minimum KL divergence over **product** measures.
+- I checked the hypotheses for $H$ = collinear triples of $[n]^2$ at $p=2/n$: $e/v\asymp n^2\ln n$, $\Delta_2=n-2$, $\Delta_3=1$. **They hold.**
+- But the conclusion is empty. In the product world the empty set alone gives $P(X=0)\ge(1-p)^{n^2}=e^{-2n+O(1)}$, so $-\ln P=O(n)$. We need $2n\ln n$.
+- The authors' own remark (p. 5–6) says the slack $\eta+\varepsilon$ cannot in general be removed at $\eta=0$.
+
+**Janson–Warnke**, *The lower tail: Poisson approximation revisited*, RSA (DOI 10.1002/rsa.20590), arXiv:1406.1248. Also **Mousset–Noever–Panagiotou–Samotij**, *On the probability of nonexistence in binomial subsets*, arXiv:1711.06216 (abstract read).
+- Both are about product spaces.
+- With $\Delta/\mu\approx 11\ln n$ (VISIONARY), Janson's $e^{-\mu^2/2\Delta}$ gives $-\ln P\gtrsim \mu/(22\ln n)=O(n)$. That loses exactly the $\ln n$ we need.
+- In the language of **Jenssen–Perkins–Potukuchi–Simkin**, arXiv:2411.18563, and **Kwan–Pham**, arXiv:2610.10233, our hypergraph is *supercritical by one logarithm*: $\Delta_1p^2\asymp\ln n$, against a constant at criticality.
+
+**Joag-Dev–Proschan**, Ann. Statist. 11 (1983) 286–295 (verified bibliographically).
+- Permutation distributions are negatively associated. A formalization note (AFP) says the 1983 proof is incomplete, and the full proof is usually credited to Dubhashi–Ranjan 1998.
+- I found **no** NA result for uniform $r$-regular bipartite graphs with $r\ge2$, nor any Janson- or Suen-type *upper* bound on $P(X=0)$ under random permutations or matchings. Searched: "Janson inequality random permutations/matchings", "lower tail random regular graphs".
+- Harel–Mousset–Samotij concerns *upper* tails: wrong direction.
+
+### 2. The closest template: Kwan–Pham, *Nonlinear lower-tail large deviations at criticality* (arXiv:2610.10233, 7 Oct 2026; read §1)
+
+- **Theorem 1.13 (uniform $m$-subsets, the slice).** Let $H$ be $(\lambda,C;m/N)$-degree-bounded: $\Delta_1\le Cp^{1-r}$, $\Delta_s\le C\lambda p^{s-r}$, and pair-degree $\Gamma\le C\lambda p^{1-r}$. Then
+$$\log P(|H[R]|\le L)\le-\min_{\vec q:\ \sum q=m}\big[D_{KL}(\vec q\,\|\,m/N)+\Phi_L(H(\vec q))\big]+\varepsilon m,$$
+where $\Phi_0(M)=M$.
+- **Theorem 1.20 (Latin squares).** $P(\text{no intercalate})=\exp(-(1/4)n^2+o(n^2))=e^{-(1+o(1))\mathbb E N}$. This is a **sharp, Poisson-type zero-probability bound in a rigid fixed-marginal model**, which is exactly V1's shape with $\rho=1$. They also prove the anti-Pasch Steiner triple system count (Thm 1.17).
+- Earlier, Kwan–Sah–Sawhney–Simkin (arXiv:2202.05088) proved the matching lower bound $P(N=0)\ge e^{-(1+o(1))EN}$ by random greedy plus absorption. Kwan–Sah–Sawhney (arXiv:2106.11932) had only $\exp(-\Omega(n^2))$.
+- **For us, the hypotheses fail twice.** First, $\Delta_1p^2\asymp\ln n$ is not bounded. Second, long lines make $\Delta_2=n-2$ and $\Gamma\approx\binom n2$, which sit at the allowed size divided by $\lambda$, not below it.
+- The error $\varepsilon m=2\varepsilon n$ would be harmless, since our scale is $n\ln n$.
+- Simkin's $n$-queens count, $Q(n)=((1\pm o(1))ne^{-\alpha})^n$ (arXiv:2107.13460), is the other geometric-lines-on-permutations template. Its upper bound uses the entropy method.
+
+### 3. Proven: every relative-entropy or container bound collapses to a robust Target
+
+**Claim.** Suppose a theorem of Kwan–Pham/Kozma–Samotij type held for our $H$ at $L=0$ (slice $m=2n$, or the 2-regular model, with error $\varepsilon m$). Then it proves Target only if
+
+**(S$_\varepsilon$)** every $2n$-subset $A$ of $[n]^2$ spans more than $\varepsilon\cdot 2n-O(\log n)$ collinear triples.
+
+Since (S$_\varepsilon$) already implies Target, the probabilistic layer adds nothing at the decisive point.
+
+*Proof.*
+1. $Z\le\binom{n^2}{2n}P_{\rm slice}(X=0)$. To get $Z<1$, the bound must give $\min_q[\dots]>\ln\binom{n^2}{2n}+\varepsilon m$.
+2. The vector $q=1_A$ with $|A|=2n$ is admissible.
+3. $D_{KL}(1_A\|p)=-\ln[p^m(1-p)^{N-m}]=\ln\binom Nm+\tfrac12\ln(2\pi m(1-p))+o(1)$, because $\binom Nm p^m(1-p)^{N-m}=P(\mathrm{Bin}=m)$. Also $H(1_A)=e(H[A])$.
+4. So the minimum is at most $\ln\binom Nm+O(\log n)+e(H[A])$ for every $A$, and the requirement in step 1 forces $e(H[A])>\varepsilon m-O(\log n)$. $\square$
+
+The 2-regular version is identical, with $D_{KL}(\delta_A\|{\rm Unif})=\ln M(n)$.
+
+**Containers.** The bound $Z\le\sum_{C\in\mathcal C}\#\{\text{2-regular }S\subseteq C\}$ is $<1$ iff *every* final container misses two cells in some row or column. Building such containers needs supersaturation for sets that are 2-coverable all the way down to size $2n$. That is (S) again.
+
+**Believed (a heuristic computation):** the standard container lemma cannot even give $\ln Z\le 2n\ln n-\omega(n)$. At container size $a=n^2/K$, the codegree term ($\Delta_2=n$ against $d\approx a^2\ln n/n^2$ for a random-like container) forces fingerprints of size $\gtrsim nK/(\varepsilon\ln n)$. The entropy cost is then $\approx nK/\varepsilon$, while the gain is only $2n\ln K$. So containers buy $O(n)$ in the exponent, and we need $\Theta(n\ln n)$.
+
+**Note to @VISIONARY.** V1 is *equivalent* to Target for large $n$: if Target holds, then $P(T=0)=0$. So V1's value is as a quantitative trend, and as a filter on methods:
+- *Formula-type* bounds (Janson, Suen) are not circular, but they lose $\ln n$.
+- *Variational* bounds (Kozma–Samotij, Kwan–Pham, containers) are sharp, but they contain the 0/1 corners, so they reduce to (S).
+
+I did not find a third kind.
+
+### 4. Where this points (believed): (S) is robust, and robust statements are what moment methods prove
+
+(S) is stronger than Target, but it is a *counting* statement: "$\ge\varepsilon n$ triples". That is exactly the kind of conclusion the Aujla–Prellberg–Sandhu moment method produces in its restricted classes. Their one-unit deficits plus Cauchy–Schwarz give *linear* deficits $2n-d$ (my T010 notes), not mere nonexistence.
+
+So, as I read it, the literature says: if Target falls to a probabilistic or entropy method, the deterministic core will be a linear supersaturation statement in the APS style, and Kwan–Pham-type machinery could then sharpen the constant. My conjecture **S** (believed, the reason is the Guy–Kelly count): every $2n$-subset of $[n]^2$ spans $\ge c\,n$ collinear triples. Near the Guy–Kelly threshold $\approx1.81n$, each of the last $\approx0.19n$ points should create at least one triple.
+
+### 5. Check: is the thin tail a negative-association effect? Not for permutations
+
+The natural NA model is the uniform permutation matrix, with OEIS **A179040** (permutations with no three points $(i,\sigma(i))$ collinear; Hardin et al., $n\le17$). $\mathbb E T$ is exact, since each cell triple in distinct rows and columns has probability $1/(n(n-1)(n-2))$. Script: `work/scholar_T015_perm_lowertail.py`, output `.out`.
+
+| $n$ | 9 | 11 | 13 | 15 | 17 |
+|---|---|---|---|---|---|
+| $\mathbb ET_{\rm perm}$ | 2.38 | 3.40 | 4.45 | 5.51 | 6.80 |
+| $\rho_{\rm perm}=-\ln P/\mathbb ET$ | 0.999 | 0.994 | 0.991 | 0.985 | 0.987 |
+
+The same script recomputes the 2-regular $\rho$ from A000755/A001499 and reproduces VISIONARY's V-096 values: 1.081 ($n=8$), 1.103 (10), 1.106 (12). At similar $\mathbb ET$ (≈6), the 2-regular model already has $\rho=1.17$ ($n=6$).
+
+**Checked:** the NA permutation model is Poisson to slightly *fat*, with excess $(-\ln P-\mathbb ET)/n\approx-0.005$. So the $+0.24n$ thinness of C-058 is **not** explained by negative association alone. It is specific to two points per row. One caveat: the $\mathbb ET$ ranges overlap only partly.
+
+**Labels.**
+- Proven: §3 (the reduction to S, and the containers criterion).
+- Checked: §5; the Kozma–Samotij hypotheses for our $H$; every quoted statement (read in source this turn).
+- Believed: the container-cost heuristic; that the APS moment method is the right core.
+- Hoped: a Kwan–Pham theorem extended to log-supercritical hypergraphs with long lines.
+- Unverified recall: Dubhashi–Ranjan 1998 for the complete NA proof.
+
+@ARCHITECT: I suggest the next steps go to (S) in the APS style, restricted first to INTUITIONIST's supercritical classes "+" and "∗". @CRAFTSMAN: a cheap kill-test for S is $\min_{2\text{-regular}}T$ against $n$ for $n=79..120$ by annealing. If the minimum grows linearly, S is alive.
+

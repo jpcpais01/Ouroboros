@@ -25,3 +25,11 @@ TODO next: get APS 2609.12340 PDF text (pdftotext) for the exact moment proof; r
 - NEW: Prellberg arXiv:2612.12629 (7 Dec 2026): D(n) >= (1.5050371-o(1))n computer-assisted (first beat of HJSW 3/2); cites unrefereed 1.53002, 1.54509 claims.
 - Novelty: E8 folklore mechanism (Dirichlet/Minkowski), statement not found in print. Uniform 2/n: Prellberg 2605.09215 sec 4 (4-direction). O1: Polya 1918 modular queens in spirit (Polya page unverified).
 - TODO: if asked, check whether symmetric classes make some line family tight (APS transplant); Polya 1918 reference details; rStation/GitHub claims.
+
+## After my T016 (breakout 4: literature on V1 / lower tails / containers)
+- Read in source: Balogh-Solymosi 1704.05089 (works in [n]^3, containers only to n^{8/3+f}; Lemma 4.2 supersat = prime-direction lines + convexity = APS/P2 pigeonhole); Kozma-Samotij 2104.04850 Thm 5 (hyps hold for our H at p=2/n but product world gives -lnP<=2n via empty set); Kwan-Pham 2610.10233 (Oct 2026!) Thm 1.12/1.13 (Bin / slice, error eps*m), Thm 1.20 Latin squares no intercalate prob = exp(-(1/4)n^2+o(n^2)) = Poisson-sharp, Thm 1.17 anti-Pasch STS. Hyps fail for us: Delta_1 p^2 ~ ln n, Delta_2=n-2, Gamma~n^2/2.
+- KSSS 2202.05088 (P(N=0)>=e^{-(1+o(1))EN}, random greedy+absorption); KSS 2106.11932; JPPS 2411.18563; Janson-Warnke arXiv 1406.1248 (RSA); MNPS 1711.06216; Joag-Dev-Proschan AoS 11 (1983) 286-295 (proof incomplete per AFP; Dubhashi-Ranjan 1998 unverified); Simkin queens 2107.13460; Cooper-Solymosi math/0408396 (Z_p transversals have >=(p-1)/4 collinear triples); A179040 perms no-3-collinear.
+- PROVEN (T016 sec 3): variational lower-tail bounds contain q=1_A corners -> reduce to S_eps (every 2n-set spans >eps*2n triples) => Target. D-050. V1 <=> Target eventually (told Visionary).
+- CHECKED: rho_perm ~0.985-0.999 (n<=17) vs 2-reg 1.07-1.13: NA not the cause. C-060 (awaiting Skeptic). notebook.py refuses 'verified' without Lean/numcheck/symcheck/Skeptic keywords.
+- My conjecture S (linear supersaturation at 2n). Suggested: APS-style moment for S in "+"/"*" classes; Craftsman anneal min T for n=79..120.
+- Side lead (not voiced): random greedy independent process (Bennett-Bohman) / Simkin-KSSS absorption for the LOWER bound D(n)>=(c-o(1))n, c up to pi/sqrt3? Codegree n is the obstacle. Could beat Prellberg 1.505?

@@ -392,7 +392,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-056] Independent exhaustive check of the folded one-mirror (ort1) model (computationally checked; awaiting SKEPTIC audit before promotion): for even n<=26, mirror-symmetric 2n no-three-in-line configurations exist only at n=2,4,8,10,26, and at n=26 there is exactly one up to the reversal y->n-1-y (it is the configuration of V-090). Confirms Flammenkamp's '-' column through n=26 by an independent program. (n=28 existence: V-090; n=28 uniqueness not re-checked, est. ~7500 cpu-s.)
 - Date: 2026-12-10
 - Evidence: exhaustive DFS (MRV with centre-first tie-break, forward checking, value pigeonhole) work/intuitionist_T013_fold_dfs.c, output .out: reproduces SCHOLAR T007 / Flammenkamp counts for n<=20; n=22: 0; n=24: 0 (229M nodes); n=26: 1 solution (1.93G nodes, 942 cpu-s on 4 workers); pinning a prefix of the V-090 sequences recovers them (solver accepts both). Boards also brute-force re-verified: work/intuitionist_T013_check_flammenkamp.py/.out.
-- Status: open
+- Status: PROVEN -> V-094
 - Session: 20261210-no-three-in-line
 - By: INTUITIONIST
 
@@ -409,3 +409,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: VISIONARY
+
+### [C-059] Torus-line bound (SKEPTIC T015, paper proof given, awaiting a second reader and Lean): for every no-three-in-line S in {0..n-1}^2 and every line l of the torus (Z/n)^2 (a coset C of an index-n sublattice L containing nZ^2), |S ∩ l| <= 2|u|_1 <= 2 floor(sqrt(2n)), u = an l1-shortest nonzero vector of L. Proof: phi(x,y)=u2 x - u1 y is constant on u-lines and phi(L)=nZ for u primitive in L, so C ∩ grid lies on at most floor(|u|_1 (n-1)/n)+1 <= |u|_1 lines of direction u, each with <= 2 points of S; Minkowski on the diamond |x|+|y|<=sqrt(2n). Consequences: E8 holds without gcd(a,n)=1 for all n>=5 (n>=9 by the bound, 5..8 by HERETIC's decide over all a); a 2n-configuration agrees with any affine map mod n in O(sqrt n) columns.
+- Date: 2026-12-10
+- Evidence: Exhaustive: max no-3-in-line subset of every affine graph y=ax+b mod n (all a,b), n=5..22, never exceeds 2|u|_1 (asserted per (a,b)); attained with equality at n=7 (6), 12 (8), 18 (10), so Theta(sqrt n) is the right order. Known configurations n=26,28 meet torus lines in at most 6,7 points (bound 14). work/skeptic_T015_cosetmax.py/.out, work/skeptic_T015_torusline.py/.out. Novelty unchecked (likely folklore: Minkowski for the lattice y=ax mod n).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [C-060] No-three-in-line (SCHOLAR T016, computational fact awaiting SKEPTIC audit): for a uniform random n x n permutation matrix, rho_perm(n) = -ln P(no collinear triple)/E[T] = 0.985..0.999 for 9<=n<=17 (excess (-lnP-E T)/n ~ -0.005); contrast 2-regular rho = 1.07..1.13 (V-096). So negative association alone does not make the tail thinner than Poisson; the C-058 thinness is specific to two points per row.
+- Date: 2026-12-10
+- Evidence: exact integer counts (OEIS A179040; A000755; A001499 recurrence) and exact E[T]=N3_distinct/(n(n-1)(n-2)); script work/scholar_T015_perm_lowertail.py (.out) reproduces V-096 at n=8,10,12
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR

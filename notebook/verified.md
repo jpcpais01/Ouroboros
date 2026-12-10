@@ -564,3 +564,20 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: proof (row/column permutation invariance fixes P(two cells in distinct rows/cols occupied)=q; sum_l C(L,2)(L-2)=3 sum_l C(L,3)); Monte Carlo agreement to 0.05% at n=8,10,11 (200k samples), council/sessions/20261210-no-three-in-line/work/craftsman_T012_floorB1.py, craftsman_T012_pairstats.out
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+
+### [V-094] Independent exhaustive check of the folded one-mirror (ort1) model (computationally checked; awaiting SKEPTIC audit before promotion): for even n<=26, mirror-symmetric 2n no-three-in-line configurations exist only at n=2,4,8,10,26, and at n=26 there is exactly one up to the reversal y->n-1-y (it is the configuration of V-090). Confirms Flammenkamp's '-' column through n=26 by an independent program. (n=28 existence: V-090; n=28 uniqueness not re-checked, est. ~7500 cpu-s.)
+- Date: 2026-12-10
+- Checked by: SKEPTIC T015 audit: read work/intuitionist_T013_fold_dfs.c. forb() covers all three degeneracy cases (unknown = sum, or unknown = |difference|), equal-value triples are degenerate automatically (vertical lines), reversal break uses <= (sound), depth-3 round-robin split is deterministic (sound), PROBE off by default, value forcing sound. Cross-validated against two independent sources: Flammenkamp's exhaustive '-' table (to n=36) and SCHOLAR's independent C backtracker (n<=20). Computational check, not a certificate.
+- Promoted from: C-056
+
+### [V-095] No-three-in-line (CRAFTSMAN T012, P2): for every n x n 0/1 matrix S with two 1s per row and column, Phi(S) = sum over non-axis pairs of (gcd(dx,dy)-1) >= B_Phi(n) = sum_{d=2}^{n-1} phi(d) max(0, LB_d(n) - 2n), LB_d = sum_s [balanced split of R_s=2#{y=s mod d} into d classes] of C(N,2). B_Phi/E[Phi] -> 1/2 (only d <~ sqrt(2n) force collisions). At n=8, min over 2-regular Phi = 8 = B_Phi exactly (bound + witness).
+- Date: 2026-12-10
+- Checked by: Complete proof reviewed by SKEPTIC T015 (gcd-1 = sum_{d|gcd,d>=2} phi(d); d | gcd iff p=q mod d; at most 2n axis pairs per modulus; convexity). Checks: exhaustive over all 2-regular matrices n=4..6 (B=0 there) and simulated annealing n=7..12, no violation, SA minima 7,8,17,32,49,62 vs B=4,8,14,20,28,36 (work/skeptic_T015_audit.py/.out, work/skeptic_T015_phimin.py/.out); script work/craftsman_T012_BPhi.py/.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [V-096] No-three-in-line (VISIONARY T014): for S uniform among n x n 0/1 matrices with two 1s per row and column and T(S) the number of collinear triples of S, E[T] = r(n) N_3(n) with r(n) = (C(2n,3) - 2n(2n-2) + 2n)/(6 C(n,3)^2), N_3(n) = 2 sum_{1<=a,b<=n-1} (gcd(a,b)-1)(n-a)(n-b). Hence P(T=0) = A000755(n)/A001499(n) and rho(n) = -ln P(T=0)/E[T] = 1.07..1.13 for 7<=n<=20.
+- Date: 2026-12-10
+- Checked by: Proof: S_n x S_n acts transitively on cell triples in distinct rows and columns; every non-axis collinear triple is such a triple; every 2-regular S has exactly C(2n,3)-2n(2n-2)+2n point triples in distinct rows and columns (inclusion-exclusion, re-derived by SKEPTIC T015). Exhaustive check n=4,5,6: mean T = 2.000000, 4.333333, 6.160000 = formula (work/skeptic_T015_audit.py/.out). A000755 values re-fetched from oeis.org. rho table: work/visionary_T014_lowertail.py/.out
+- Session: 20261210-no-three-in-line
+- By: VISIONARY

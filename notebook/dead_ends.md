@@ -337,3 +337,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Needs c>1 (Poisson zero threshold, i.e. Phi >= 0.822 E Phi), but pigeonhole forces exactly c=6/pi^2=0.608 (CRAFTSMAN P2) and annealed 2-regular witnesses (no-3 ignored) reach non-axis Phi = 0.665/0.672 E Phi at n=40/80 (work/visionary_T014_minphi.c, .out, *_config.txt). Even a Poisson-optimal zero bound cannot close; the floor/E loophole (CRAFTSMAN T012 4.4) is not excluded asymptotically but is below 0.82 up to n=80.
 - Session: 20261210-no-three-in-line
 - By: VISIONARY
+
+### [D-050] Prove V1/Target via a relative-entropy lower-tail theorem (Kozma-Samotij 2104.04850, Kwan-Pham 2610.10233) or hypergraph containers (Balogh-Solymosi 1704.05089 style) for the collinear-triple hypergraph
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Proven reduction (T016 sec 3): such a bound has the 0/1 corner q=1_A in its variational minimum, D_KL(1_A||p)=ln C(N,2n)+O(log n), so it shows Z<1 only if every 2n-set spans > eps*2n collinear triples (statement S), which already implies Target; containers likewise need every final container non-2-coverable. Hypotheses also fail: Delta_1 p^2 ~ ln n (log-supercritical), Delta_2=n-2 and pair-degree ~ n^2/2 from long lines. In the product model -ln P(X=0)<=2n (empty set). Janson-type formulas are non-circular but lose ln n (Delta/mu ~ 11 ln n).
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
