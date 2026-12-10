@@ -17,7 +17,7 @@
       links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  const darkSecs = $$(".council, .gallery");
+  const darkSecs = $$(".hero, .council, .gallery, .explorer");
   const onDark = () => nav.classList.toggle("on-dark", darkSecs.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 30 && r.bottom >= 30; }));
   addEventListener("scroll", onDark, { passive: true });
   onDark();
@@ -29,40 +29,7 @@
   }, { threshold: 0.2 });
   $$(".reveal").forEach((el) => rev.observe(el));
 
-  /* ---------------- hero lemniscate ribbon ---------------- */
   const thueMorse = (n) => { let s = ""; for (let i = 0; i < n; i++) { let c = 0, x = i; while (x) { c ^= x & 1; x >>= 1; } s += c; } return s; };
-  (function ribbon() {
-    const a = 520, pts = [];
-    const N = 720;
-    for (let i = 0; i <= N * 2; i++) {
-      const t = (i / N) * Math.PI * 2;
-      const den = 1 + Math.sin(t) ** 2;
-      pts.push([(a * Math.cos(t)) / den, (a * 1.25 * Math.sin(t) * Math.cos(t)) / den]);
-    }
-    const d = "M" + pts.slice(0, N + 1).map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
-    $("#lem").setAttribute("d", d);
-    $("#lem-line").setAttribute("d", d);
-    const L = $("#lem").getTotalLength();
-    const chunk = thueMorse(32) + "  ·  Φ(v) ∉ ℚ  ·  proven · checked · believed · hoped  ·  ";
-    let text = "";
-    while ((text + chunk).length * 11.4 < L) text += chunk;
-    const tps = [$("#lem-tp"), $("#lem-tp2")];
-    tps.forEach((tp) => { tp.textContent = text; tp.setAttribute("textLength", L.toFixed(1)); tp.setAttribute("lengthAdjust", "spacing"); });
-    tps[1].setAttribute("startOffset", (-L).toFixed(1));
-    if (reduced) return;
-    let off = 0, last = performance.now(), visible = true;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($(".hero"));
-    const tick = (now) => {
-      const dt = Math.min(64, now - last); last = now;
-      if (visible) {
-        off = (off + dt * 0.03) % L;
-        tps[0].setAttribute("startOffset", off.toFixed(1));
-        tps[1].setAttribute("startOffset", (off - L).toFixed(1));
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  })();
 
   /* ---------------- council round table ---------------- */
   const members = [
