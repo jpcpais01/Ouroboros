@@ -1,0 +1,20 @@
+{
+  "session": "20261210-three-body",
+  "mode": "research",
+  "status": "running",
+  "started": "2026-12-10 03:46 UTC",
+  "turns": 1,
+  "members": [
+    "VISIONARY",
+    "INTUITIONIST",
+    "HERETIC",
+    "CRAFTSMAN",
+    "SCHOLAR",
+    "SKEPTIC",
+    "ARCHITECT"
+  ],
+  "agents": {},
+  "phase": "opening",
+  "notes": "",
+  "last_speaker": "COORDINATOR"
+}
