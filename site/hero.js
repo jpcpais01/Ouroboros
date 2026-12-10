@@ -167,12 +167,14 @@
       float eyeCore = 0.0, eyeHalo = 0.0;
       for (int k = 0; k < 2; k++) {
         float side = k == 0 ? 1.0 : -1.0;
-        float ac = (vU.y - (0.25 + side * 0.14)) * 6.2831;           // across, in radii
+        float ac = (vU.y - (0.25 + side * 0.2)) * 6.2831;           // across, in radii
         float al = d - 2.35;                                          // along, in radii
         float r = length(vec2(al / 1.25, ac));
         eyeCore += 1.0 - smoothstep(0.07, 0.12, r);
         eyeHalo += exp(-r * r / 0.05);
       }
+      float eyeVis = smoothstep(0.25, 0.55, ndv);                    // an eye turned away from us fades out
+      eyeCore *= eyeVis; eyeHalo *= eyeVis;
       vec3 eyeCol = vec3(0.78, 1.0, 0.9);
       col += eyeCol * (eyeCore * 1.2 + eyeHalo * 0.35);
       a = max(a, clamp(eyeCore + eyeHalo * 0.35, 0.0, 1.0));
