@@ -48,3 +48,11 @@
 - Kirchhoff sound mod C+Tao. FE(eps<eta) => power rate; proven atom bounds (Lemma A 0.048 block; FE0 log-rate for nu(a)) give none. Lambda=X P(L) should be <<.
 - Notebook V-059..V-063.
 - TODO: Lean the slow fake + exit gates; watch PFI claims of "shallow CRT half" (sketch only); check Architect T024.
+
+## T032 (audit of T026-T030; files skeptic_T032_*)
+- Renewal identity PROVEN (coupling ok; own enumeration j=20 r=26 diff 8e-18). Wording: {K_r>=j} = endpoint event, not stopping time>r (ballot). V-069.
+- Theorem U PROVEN (paper) cond. on GE; corner re-derived; exact bound to j=3000 sharp at rho*=0.585 (0.40 bounded; 0.6 grows). L2 (S_m=O(1)) => GE for all but ~57 S j^-2A fraction; core is pointwise.
+- LIFT FORMULA WRONG in T029/V-065/writeup 5.5: correct = E w^t + O w^-t; constant mode vanishes (X != 0 mod 3). L2 corollary fine. V-070.
+- PFI*+(P) => no divergence PROVEN mod (P); needs step "unbounded => eventually >=X" and A_X = all visits (not first entrance). Fakes Lean VERIFIED. ZIGZAG paper ok, g_K lower bound provable (ballot), r_K<=polylog at eps=eta/2. V-071.
+- Craftsman: running-min=pruned ok; FE2 C~6 for L<=21; top rows finite-N bias; 2^60 cut catches n=1410123943 (negligible). EF table = band sup for j>18 (rival u<=47 families 2.2-14x smaller); my band code reproduces all numbers.
+- Write-up fixes asked: 5.5 lift formula, 5.2 endpoint wording, 5.3 'band sup', 3.4 add unbounded=>eventually>=X step.

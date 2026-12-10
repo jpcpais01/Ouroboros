@@ -1,0 +1,27 @@
+rho=0.5 j=50 B*3^(eta j)=0.4387  B*j*3^(eta j)=21.93 -log3(B)/j=0.065045 argmax r-lam j=-0.25
+rho=0.5 j=200 B*3^(eta j)=0.2302  B*j*3^(eta j)=46.04 -log3(B)/j=0.056729 argmax r-lam j=-0.99
+rho=0.5 j=800 B*3^(eta j)=0.1326  B*j*3^(eta j)=106.1 -log3(B)/j=0.052343 argmax r-lam j=-0.97
+rho=0.5 j=3000 B*3^(eta j)=0.07408  B*j*3^(eta j)=222.2 -log3(B)/j=0.050834 argmax r-lam j=-0.89
+rho=0.57735 j=50 B*3^(eta j)=0.5956  B*j*3^(eta j)=29.78 -log3(B)/j=0.059478 argmax r-lam j=-0.25
+rho=0.57735 j=200 B*3^(eta j)=0.4183  B*j*3^(eta j)=83.66 -log3(B)/j=0.054011 argmax r-lam j=-0.99
+rho=0.57735 j=800 B*3^(eta j)=0.3539  B*j*3^(eta j)=283.1 -log3(B)/j=0.051226 argmax r-lam j=-0.97
+rho=0.57735 j=3000 B*3^(eta j)=0.2986  B*j*3^(eta j)=895.7 -log3(B)/j=0.050411 argmax r-lam j=-0.89
+rho=0.58496 j=50 B*3^(eta j)=0.6165  B*j*3^(eta j)=30.83 -log3(B)/j=0.058850 argmax r-lam j=-0.25
+rho=0.58496 j=200 B*3^(eta j)=0.4521  B*j*3^(eta j)=90.41 -log3(B)/j=0.053658 argmax r-lam j=-0.99
+rho=0.58496 j=800 B*3^(eta j)=0.4148  B*j*3^(eta j)=331.8 -log3(B)/j=0.051046 argmax r-lam j=-0.97
+rho=0.58496 j=3000 B*3^(eta j)=0.404  B*j*3^(eta j)=1212 -log3(B)/j=0.050319 argmax r-lam j=-0.89
+rho=0.6 j=50 B*3^(eta j)=0.6617  B*j*3^(eta j)=33.08 -log3(B)/j=0.057563 argmax r-lam j=-0.25
+rho=0.6 j=200 B*3^(eta j)=0.5335  B*j*3^(eta j)=106.7 -log3(B)/j=0.052904 argmax r-lam j=-0.99
+rho=0.6 j=800 B*3^(eta j)=0.5989  B*j*3^(eta j)=479.1 -log3(B)/j=0.050628 argmax r-lam j=-0.97
+rho=0.6 j=3000 B*3^(eta j)=0.9094  B*j*3^(eta j)=2728 -log3(B)/j=0.050073 argmax r-lam j=-0.89
+rho=0.65 j=50 B*3^(eta j)=0.858  B*j*3^(eta j)=42.9 -log3(B)/j=0.052833 argmax r-lam j=-0.25
+rho=0.65 j=200 B*3^(eta j)=1.059  B*j*3^(eta j)=211.9 -log3(B)/j=0.049782 argmax r-lam j=-0.99
+rho=0.65 j=800 B*3^(eta j)=4.053  B*j*3^(eta j)=3243 -log3(B)/j=0.048452 argmax r-lam j=-0.97
+rho=0.65 j=3000 B*3^(eta j)=401.6  B*j*3^(eta j)=1.205e+06 -log3(B)/j=0.048225 argmax r-lam j=-0.89
+eta= 0.05004447281166957
+rho=0.3: max f = -0.079319 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.050044
+rho=0.5: max f = -0.079319 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.050044
+rho=0.58: max f = -0.079319 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.050044
+rho=0.58496: max f = -0.079319 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.050044
+rho=0.6: max f = -0.079147 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.049936
+rho=0.7: max f = -0.070613 bits/j; corner -eta*lam=-0.079319; base-3 exponent 0.044552

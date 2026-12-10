@@ -21,3 +21,6 @@ import Ouroboros.Collatz.Sinks
 import Ouroboros.Collatz.ExitGates
 import Ouroboros.Collatz.Surgery
 import Ouroboros.Collatz.Confinement
+import Ouroboros.Collatz.Renewal
+import Ouroboros.Collatz.LiftPhase
+import Ouroboros.Collatz.Fakes
