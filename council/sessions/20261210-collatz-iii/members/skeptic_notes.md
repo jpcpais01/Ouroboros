@@ -37,3 +37,14 @@
 - {T_x=inf} NOT null for fixed x; Architect right. My own T017 slip ("null by (1.18)" in rated M) conceded; fix = + d_log(above x) (=hA), rates unchanged. Prop E repaired (V-053), ends need cemetery. Corollary: sum_G d_log G = 1.
 - V-044 citation fixed -> Feeder.lean (re-ran axioms).
 - TODO: get text of Tao (1.18) (need a URL via WebSearch first); watch D_cl/G1 framing on the board; Lemma A(c) Lean; check Architect's D' if it is pushed.
+
+## T025 (audit of T020-T023; files named skeptic_T024_*)
+- Surgery Lean re-run VERIFIED; robustness list correct. Added: FE/F' robust (m-indexed); C-016/C-019 (z-indexed), exit gates V-057, PFI, Barina verification NOT robust. 0-1 law broken by cycle fake only.
+- Computation: shifted-root fake (min B_T(a)>V, trunk above checked values) => (D) unprovable from robust+finite computation: PROVEN. G1 at threshold eta only refuted for eta <~ d B_T(a), a>V.
+- Verification bound is 2^71 (Barina 2025 J Supercomput 81:810), not 2^68. Confinement class bound numerically vacuous (Mazur constant 384256).
+- Tao text obtained: (1.18) P(T_x(N_y)=inf)<<x^-c, y in {x^a,x^a^2}; (1.19) TV log^-c. Mazur reading caveat lifted (V-049), still unrefereed.
+- PFI fails for fake (r_K 4-6 vs .96): skeptic_T024_fakepfi.c/.out -> PFI legit candidate. Slow fake (root 4, x3-multiple trunk ratio<=3/2) proposed as PFI test model (believed satisfies exit gates).
+- Lemma G/E sound; T023 'single gate for class density' gap -> repair with tree density of fixed n0. PFI along a sequence suffices.
+- Kirchhoff sound mod C+Tao. FE(eps<eta) => power rate; proven atom bounds (Lemma A 0.048 block; FE0 log-rate for nu(a)) give none. Lambda=X P(L) should be <<.
+- Notebook V-059..V-063.
+- TODO: Lean the slow fake + exit gates; watch PFI claims of "shallow CRT half" (sketch only); check Architect T024.

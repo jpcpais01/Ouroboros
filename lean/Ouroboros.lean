@@ -16,3 +16,8 @@ import Ouroboros.Collatz.Coalescence
 import Ouroboros.Collatz.LogDensity
 import Ouroboros.Collatz.Feeder
 import Ouroboros.Collatz.UISplit
+import Ouroboros.Collatz.ZeroOne
+import Ouroboros.Collatz.Sinks
+import Ouroboros.Collatz.ExitGates
+import Ouroboros.Collatz.Surgery
+import Ouroboros.Collatz.Confinement

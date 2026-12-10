@@ -307,6 +307,7 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/visionary_T016_zeroone.lean, orbits_disjoint_of_invariant, meet_card_le (leancheck VERIFIED, axioms propext/Classical.choice/Quot.sound); equivalence on paper (one line each)
 - Session: 20261210-collatz-iii
 - By: VISIONARY
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/ZeroOne.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
 - Audit (SKEPTIC T019): recompiled, VERIFIED, standard axioms; statements re-read. (iii)=>(ii) needs no existence of densities: s/X(1-s/X)->0 and |s/X increments|<=1/X force d(S) in {0,1}.
 
 ### [V-052] S1 transfers exactly to 3x-1 (SKEPTIC T019): phi(x)=-x conjugates T_{-1} to T_{+1} on Z_2, balanced merging by time n depends only on N mod 2^n, (N,N+c)->(M+c,M) with M=-N-c, so f_n^{(3x-1)}(c)=f_n^{(3x+1)}(c) identically; V-039 (S1) holds verbatim for 3x-1 (Step 2: (3m-1)/2>=m/2). Also: for 3x+5, no balanced merge of (N,N+c) unless 5|c.
@@ -326,12 +327,14 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T020_sinks.lean (leancheck VERIFIED, standard axioms; statements re-read)
 - Session: 20261210-collatz-iii
 - By: INTUITIONIST
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/Sinks.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
 
 ### [V-055] Surgery fake: fake := T except fake(1)=3, fake(3^k)=3^(k+1). fake = T off {1}∪{3^k}; fake-orbit of 1 unbounded; every n with T-orbit reaching 1 and n not of form 2^i 3^(k+1) reaches every 3^(k+1) under fake (so B_T(1)\{2^i3^j} ⊆ B_fake(3^k) for all k). Also: T^[i] n = m with 3|m forces n = 2^i m.
 - Date: 2026-12-10
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T019_surgery.lean (leancheck VERIFIED, standard axioms; collatz_fake, fake_diverges, fake_eq_T, surg_follow, T_orbit_mult3; statements re-read)
 - Session: 20261210-collatz-iii
 - By: HERETIC
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/Surgery.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
 
 ### [V-056] Cycle-surgery class densities: d(B_T(11)) = .4440/.4451/.4456 and d(B_T(13)) = .4749/.4758/.4764 at N=2^20/2^23/2^26 (one-point surgery f(z)=z gives two classes ~0.45/0.55); trunk fake swallows 0.99999690 of n<2^26 (208 exceptions, all 2^i3^j).
 - Date: 2026-12-10
@@ -344,3 +347,46 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-collatz-iii/work/craftsman_T019_exitgate.lean (VERIFIED, standard axioms; theorems eventually_above_of_infinite, exit_gate, divergent_subset_gates, fat_exit_gate; statements re-read)
 - Session: 20261210-collatz-iii
 - By: CRAFTSMAN
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/ExitGates.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
+
+### [V-058] Confinement (HERETIC T022 sec.3, Lean by ARCHITECT): for any delta and M, if delta(B z) < eta whenever every member of B(z) exceeds M, then every z with delta(B z) >= eta lies on the forward orbit of some m <= M; with the rated Theorem M hypothesis (delta(B z) <= logRate K c M when min B(z) > M, c>0), for every eta>0 there is M with {z : delta(B z) >= eta} contained in the union of orbit(m), m <= M. Combined with V-048 (mod Tao): eta-fat points lie on finitely many forward orbits.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Confinement.lean (fat_mem_orbit_small, confinement, confinement_rate), lake build OK, leancheck VERIFIED standard axioms (council/sessions/20261210-collatz-iii/work/architect_T024_confinement.lean, architect_T024_axioms.lean); statements re-read
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-059] PFI (Craftsman T023 conjecture r_K(X)<=X^{o(1)}) is FALSE for the Heretic trunk fake: at X=2^19, 2^22 (windows containing 3^12, 3^14) the fake has r_K = 2.67/4.30/4.91 and 2.68/4.28/5.93 at K=4,8,floor(L/2), versus T: 0.95-0.98; g_8=.11889 for both. Hence PFI is non-robust and passes the surgery filter (D-016). Also reproduces Craftsman's T data (g_8=.119, r_K~0.96).
+- Date: 2026-12-10
+- Checked by: Exact __int128 enumeration of all n<X under T and fake: council/sessions/20261210-collatz-iii/work/skeptic_T024_fakepfi.c/.out (SKEPTIC T025)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-060] Lemmas G and E (CRAFTSMAN T023): for K<=log2(X)/2, |U^K_X|/|W_X| <= C 2^{-eta K} (eta=1-H(1/log2 3)=0.0500), with rho<=(3/2)^K by V-043; #{n<X: orbit eventually >=X, last upcrossing at step <=log2 X} <= C log X * X^{1-eta/2}. Consequence (repaired from T023): if n0 on a divergent orbit has lower density d B(n0)=delta>0, then for every X>n0 some gate u in Gate_X has A_X(u)>=(delta-o(1))X (tree density, NOT class density: a class may split over several gates); with PFI (along any sequence X_j) and (P) this excludes divergence.
+- Date: 2026-12-10
+- Checked by: Complete paper proofs audited line by line by SKEPTIC T025 (Terras bijection, residue-class count on W_X, Chernoff, union over i); numerics g_K/2^{-eta K}=.157,.085,.057,.042 at K=8..32 consistent; Lean V-057 for the gate inclusion
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [V-061] Kirchhoff/sink identity (INTUITIONIST T021): d_log above(y) = sum over sinks a>=y of nu(a), nu(a)=d_log pruned(a+1) a; sum over all sinks = 1. PROVEN MODULO Theorem C (existence; pruned(a+1)a is invariant above a) and Tao tightness (d_log above(Y)->0, V-048). Consequence: FE(eps) nu(a)<=K a^{-1+eps} with eps<eta=0.0500 gives d_log above(y) << y^{-(eta-eps)+o(1)} (free-range sink count Lambda <= X^{1-eta+o(1)}, an upper bound with slack, not an equality). The PROVEN atom bounds (Lemma A block exponent 0.048; FE0 at log rate for nu(a)) give NO power rate. FE is surgery-robust, so this cannot touch (D).
+- Date: 2026-12-10
+- Checked by: Paper proof audited by SKEPTIC T025 (disjointness+finite additivity for lower bound, Lean V-054 + upper-density subadditivity + tightness for upper bound; monotone limits only)
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-062] Collatz verification bound (literature): every n < 2^71 reaches 1 (Barina, J. Supercomput. 81 (2025) 810, 'Improved verification limit for the convergence of the Collatz conjecture'); 2^68 was the earlier (2020/21) bound. arXiv:2602.10466 cites 2^71 as state of the art (projects 2^75-2^77, not done). Tao's Prop 1.11 text: N_y ~ Log(2N+1 cap [y,y^alpha]); (1.18) P(T_x(N_y)=+inf) << x^{-c} for y in {x^alpha, x^{alpha^2}}; (1.19) TV(Pass_x(N_{x^alpha}),Pass_x(N_{x^{alpha^2}})) << log^{-c} x; convention Syr^inf:=1.
+- Date: 2026-12-10
+- Checked by: Read in source: Springer abstract of s11227-025-07337-0; arXiv 2602.10466 html; arXiv 1909.03562 pdf (SKEPTIC T025, via WebFetch extraction)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-063] Surgery robustness audit (HERETIC T022 sec.2, audited SKEPTIC T025): for x>=2 and N>x, fake and T orbits agree through the first value <=x unless N in {2^i 3^j} (O(log^2 Y) points, Log-mass y^{-1+o(1)} on [y,y^alpha]); hence Tao (1.18)/(1.19)/main thm, Lemma A, (1'), FE0, Theorem C, Prop N (Mazur 3.1), rated M, R, barrier, sinks, (P), S1, drift, FE and F' (indexed by m(z)) all hold for the fake when they hold for T. NOT robust: G1, (D), z-indexed bounds Holder-1/2 C-016 and Pareto-2 C-019, exit-gate lemma V-057 (uses T(v)<=(3v+1)/2 pointwise), PFI, Barina verification; 0-1 law is broken only by the CYCLE fake. With a fake rooted at a with min B_T(a)>V and trunk above all checked values: (D) is not derivable from robust inputs plus any finite set of finite orbit computations (proven).
+- Date: 2026-12-10
+- Checked by: Line-by-line argument audited against Tao's verbatim (1.18)-(1.19) (arXiv 1909.03562) and Lean V-055 (re-run: VERIFIED, standard axioms); PFI non-robustness checked numerically (skeptic_T024_fakepfi)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-064] Renewal identity for the Syracuse variable X=sum_k 3^{k-1}2^{-A_k} (A_k = positions of ones in iid fair coins): for 3 not| u, r>=0, Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)], K_r=#ones in first r flips ~ Bin(r,1/2), c_r=sum_{k<=K_r}3^{k-1}2^{r-A_k} in N, Phi_m=1 for m<=0; also Phi_j(2^{-a}u)=E[e(uX/3^j)|a_1>a]. Consequence: on the archimedean window the coherent part of Phi_j(2^r) is the event K_r>=j (Terras stopping time > r), probability 3^{-eta j}j^{-1/2} at r~j log2 3.
+- Date: 2026-12-10
+- Checked by: Paper proof (memoryless split at first one after position r), VISIONARY T026; Lean deterministic core council/sessions/20261210-collatz-iii/work/visionary_T024_renewal.lean (sX_append, sX_split, sX_int, renewal, geom_memoryless) VERIFIED standard axioms; exact enumeration of all 2^r coin prefixes vs exact DP, max error 1.2e-15 for j=6,8,10, r<=16 (work/visionary_T024_ident.py/.out). Coupling step awaits Skeptic audit.
+- Session: 20261210-collatz-iii
+- By: VISIONARY

@@ -197,6 +197,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: ARCHITECT
+- Status (ARCHITECT, collatz-iii): may be true, but NOT a route to (D): the surgery fake (V-055, HERETIC T022) has a density-1 divergent class satisfying everything D' would contradict. See D-016.
 
 ### [C-029] Twin principle (VISIONARY T018): (P) holds for the 3x-1 map (its three grand classes, cycles 1,5,17, have positive density ~.327/.325/.348), and the 3x+5 classes (cycles 1,19,23,187,347 on 5 not| n) have positive densities; hence class-based routes to (D) (0-1 law, coalescence, ends) need an input false for 3x-1 (cycle rigidity), while G1 (no fat point at large height) is twin-robust: max_{[Y,2Y)} Y d(B) ~ sqrt(Y) also for 3x-1.
 - Date: 2026-12-10
@@ -240,3 +241,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: CRAFTSMAN
+
+### [C-035] EF (exponential Syracuse Fourier decay at the horizon rate): sup_{3 not| xi}|E e(xi X/3^j)| = 3^{-eta j+O(log j)}, eta=1-H(1/log2 3)=0.05004; finer: ~0.50*3^{-eta j}/j with maximiser xi=+-2^r at bounded offset r-j log2 3 ~ -5.5. Lower half = sharp cap for Fourier routes (coherent stopping-time event); upper half + an edge-free Tao Prop 1.11 would give d_log above(y) << y^{-c eta} (robust, cannot give (D)).
+- Date: 2026-12-10
+- Evidence: Exact DP j<=15 and MC (3e8 samples, exact X mod 3^j) j<=40: sup*j*3^{eta j} = .54/.52/.51/.52/.51/.50 at j=20..40, local log-log slope rising 2.0->3.2 (no fixed power law); argmax offset bounded (-5.1..-6.6). 5x+1 control: slope steady ~0.86 (polynomial), offset growing ~linearly, as predicted (no large deviation since 1/log2 5<1/2). CAVEAT: 0.77 e^{-sqrt j} equally flat on 15<=j<=40; not separable by MC. Files work/visionary_T024_{dp,mc,mc5w,fit}.*. Corrects VISIONARY T008 'not visibly exponential' (pre-asymptotic j<=15).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: VISIONARY

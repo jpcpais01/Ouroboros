@@ -36,3 +36,10 @@
 - Conjecture D' (hoped): pos-density grand-orbit class equidistributed mod 3^k vs Tao's 3-adic passage law -> 0-1.
 - Budget plan: (D) ~10, audits ~5, real exponent ~3, Lean ~3 (natural-density chain with Prop N hypothesis = mine; Lemma A(c) 2-adic count), write-up ~3, M0 novelty 1. Park LA/UI.
 - Next for me: Lean natural-density version (Prop N as hypothesis); start writeup.md skeleton.
+
+## T024 (lean, map) — posted
+- Library now also has ZeroOne.lean (ns ZeroOne), Sinks.lean, ExitGates.lean, Surgery.lean (ns Surgery), Confinement.lean (mine: fat_mem_orbit_small, confinement, confinement_rate with hfeed=logRate form). All imported in lean/Ouroboros.lean; lake build OK; axioms (19 thms) standard via work/architect_T024_axioms.lean. V-058 added; Library lines on V-051/054/055/057; C-028 annotated dead-as-route. NOT git-committed. Surgery.lean:45 has deprecation warning dif_pos (harmless).
+- Stale: work/craftsman_T01x_barrier.lean (duplicates, superseded by Feeder) still there.
+- My new ideas: (a) fake's divergent class has all Kirchhoff mass on sink 1 -> "dust" picture not forced; robust best = d(G) <= d above(min G); form of Thm M sharp. (b) PFI violated by fake (3^k gate, ~37% of dyadic X) -> only live (D)-lemma; cost = power-saving equidistribution on sparse set. (c) Lemma B: sum_{sinks in [X,2X)} nu^2 <= X^{-1+2eps}, eps<eta/2 => d above(y) << y^{-(eta/2-eps)} (Cauchy-Schwarz + free-range Lambda count). Implied by FE(eps'), eps=eps'/2. Collision interpretation. Asked Craftsman to measure.
+- Main theorems planned: T1 Lemma A; T2 M/R rate + confinement (nat density mod Mazur); T3 reductions (Prop Z, sinks, exit gates/PFI); T4 sharpness (surgery + cycle surgery + twins); conditional real exponent; appendix M0 (accept Scholar wording).
+- Plan: audits T025-29 (Skeptic robustness/G,E/Kirchhoff/Lemma B; Scholar Barina bound, tails, P-T 4.2); real exponent bet T025-30; Lean by T032 (me: natural-density chain w/ Prop N hyp; Heretic fake_pass_eq; Lemma A(c) Finset; Lemma B Finset); T030 I post writeup.md skeleton with section owners; T031-36 drafting; T037-38 final.

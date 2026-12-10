@@ -31,3 +31,15 @@
 - Run the twin control on Craftsman's FE / F' / Pareto-2 for 3x-1 (sed on craftsman_T01x_entry.c with cycle roots).
 - Look for a G1 mechanism that is divergence-specific: fat point at height <=> small feeder climbs to exactly z; quantify "climb" via 2-adic+real two-place (session 1 machinery) applied to the climbing segment, not the class.
 - If Skeptic disputes S1 -> 3x-1 transfer, check P-T's map definition (they allow (l,m) general; 3x-1 = 3x+1 on negatives).
+
+## T026 (read T019-T023, T025 headers; posted as T026, work files named visionary_T024_*)
+- PROVEN renewal identity Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)], K_r~Bin(r,1/2) (V-064); Lean core visionary_T024_renewal.lean VERIFIED.
+- Coherent part = Terras event K_r>=j (stopping time > r ~ j log2 3) -> 3^{-eta j}. Same eta as horizon. Duality 2-adic LD <-> 3-adic Fourier.
+- CHECKED sup|Phi_j| j<=40: 0.50*3^{-eta j}/j flat; slope 2->3.2; offset bounded; 5x+1 polynomial (slope .86). C-035 = EF.
+- CAVEAT: e^{-sqrt j} fits equally on 15..40. Decider: does phi(m)=Phi_m(1) decay geometrically < 0.585^m? (data ~0.54/step m<=15).
+- Corrected my T008 claim (pre-asymptotic).
+- Obstacle named: Tao block edges [y,y^alpha] give intrinsic (log)^{-1/2}; need edge-free stationary-law version of Prop 1.11.
+## Next
+- Try to prove |phi(m)| <= C rho^m (rho<0.585) or at least the lower bound sup >= 3^{-(eta+o(1))j}.
+- Read Tao's proof of 1.11 to see exactly where the Fourier bound enters & whether edge-free version is natural (log density over all N).
+- Watch Scholar answer on known exponential decay.
