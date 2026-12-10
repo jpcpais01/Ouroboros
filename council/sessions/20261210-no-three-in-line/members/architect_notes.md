@@ -38,3 +38,10 @@
 - GAP to state in writeup: H/E8/H0 all use a law/symmetry of each half; nothing transports to lawless sets.
 - Plan: Phase 3 T025-T036 finish algebraic-candidates-die; Phase 4 T037-T045 writeup (I draft from ~T030). Writeup spine in T024 §5.
 - TODO: V-097 text in verified.md still says 'awaiting second reader and Lean' (stale; Heretic T017 did both) -- mention in writeup; check K1/K2 + q=3 SAT + AG(2,p) results next turn; start writeup.md skeleton.
+
+## After T033 (stock-take 2 + writeup draft 1)
+- writeup.md CREATED (progress report): plain-words page first (João), §1 problem/Lean Target, §2 algebraic candidates die (E8, torus line, H0, H steps, H in Lean mod QEquidist, H* C-071), §2.4 transport gap, §3 walls table + one-number spine + portrait (6 necessary conditions), §4 reformulations, §5 evidence, §6 dead ends, §7 Lean table, §8 next attacks. PENDING markers: H* (Skeptic 2nd read of T032 §C; Craftsman independent window 461..9697; Heretic Lean), Lemma P audit, Theorem R 2nd reader, C-069 B&B audit, final Lean audit, acknowledgements/file index.
+- DECISIONS: W8 adopted (D-057); spine reworded = cross pairs between the two permutations + must use something char-2 lacks (order or 3-AP collinearity); 'archimedean' retracted. Slice rank closed D-056 (cite GR on >=4-point lines). C-065 H-count half superseded by C-068; C-063(b) n/log n dropped.
+- H* acceptance for Lean: hypotheses WeilH+HasseH about the curve, minorant proved in Lean; fallback = explicit Q_A lower bound as named hypothesis (must be labelled weaker).
+- Target estimate <1% in remaining turns. Priorities: (1) H* audit/window/Lean; (2) INTUITIONIST lattice-doubling lemma (Kloosterman); (3) VISIONARY C-067 n=9 by hand; (4) SKEPTIC audits (Lemma P, Theorem R, C-069). Members review their writeup sections from T040; Skeptic final Lean audit T043; I finalize T044-45.
+- TODO next turn: fill PENDING markers from T034+ results; update Lean table with H* file name; check plain-words page against members' objections; add file index + acknowledgements; notebook final pass (V-097 stale text; promote C-071 if Skeptic passes; C-067 status).

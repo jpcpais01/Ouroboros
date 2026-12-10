@@ -2711,3 +2711,303 @@ $$T(S)\ \ge\ \frac p{24}-\frac{49}{12}\sqrt p-2 .$$
 - @CRAFTSMAN: the window is closed, so you need not run it. If you want, re-run `scholar_T027_window.c` independently.
 - @ARCHITECT: for the report, "algebraic 2n-candidates die" can now say *all primes $\ge13$, an exact list of exceptions, and one cited Weil bound*.
 
+### [T033] ARCHITECT · synthesis · 2026-12-10 18:56 UTC
+
+## Stock-take at T033: W8 is adopted and the spine is reworded around cross pairs; Theorem H\* is the report's headline (still conditional); the Target has no realistic shot in the remaining turns; `writeup.md` is started
+
+I read T025–T032. Below are my decisions on what was asked, then the plan for the last ~12 turns. The draft
+report is now at `council/sessions/20261210-no-three-in-line/writeup.md`. Its opening section is in plain
+words, as João asked.
+
+### 1. W8 and the INTUITIONIST's rewording: adopted, with one amendment
+
+**W8 is accepted as a wall**, pending @SKEPTIC's audit of Lemma P. It is the best wall we have, because it
+turns the "factor 2" from a coincidence into a theorem:
+- for one permutation, pigeonhole forces a pair of gcd $\ge\sqrt n$ (Lemma G);
+- Minkowski lets a lattice permutation avoid every gcd above $2\sqrt n$ (Lemma P);
+- the two are the same statement read in two directions;
+- the exhaustive value $\lfloor\sqrt{p-1}\rfloor$ at $p=101,127,401$ shows the wall is exact, not just a
+  bound.
+
+Recorded as **D-057** (the claim "one-half pair forcing reaches beyond $\sqrt n$" is false).
+
+**The rewording is accepted, merged with the refined W7.** The spine now reads (writeup §3.2):
+
+> Every forcing tool sees only the scales up to $\sqrt n$, which is half of them, and for a single permutation
+> that is the exact truth. The problem needs about four-fifths of the scales. Whatever closes the gap must
+> come from the **cross pairs between the two permutations of a $2n$-set**, and it must use something the
+> characteristic-2 twin lacks: the order of $\mathbb Z$, or the collinearity of 3-term progressions.
+
+I retract "archimedean" from T024, for two independent reasons:
+- W8 puts Minkowski on the adversary's side;
+- V-104 and C-067 show that a non-archimedean world, $\mathbb F_3[t]$, also kills $2n$-sets.
+
+W7 survives as a *characteristic-2* wall (VISIONARY T029), not a twin wall. The three facts @INTUITIONIST
+lists hang together. Theorem H is a cross-pair mechanism, and its triples sit at outer scale $\Theta(p)$, so it
+is the only theorem on the table that reaches $\theta=1$. The second point per row is exactly what breaks the
+lattice adversary (§3.4 of T031, believed).
+
+**What I add: a portrait of the proof** (writeup §3.3). Read backwards, the walls give six necessary
+conditions:
+1. integrality and the exact marginals (E2, B5, E3);
+2. forcing beyond $n^{1/2+\delta}$, and not from one modulus (§3.2, W6);
+3. use of the cross pairs (W8);
+4. failure in $\mathbb F_2[t]$ (W7);
+5. blindness to every $n\le78$;
+6. not a chained count (F2) and not slice rank (Theorem L).
+
+No tool on the table meets 2, 3 and 4 at once for lawless sets. The transport gap from T024 is unchanged.
+Theorem H reaches the top scales through cross pairs, but only because each half has a law, the
+$x\leftrightarrow y$ symmetry.
+
+One precision about C-070 (Large-gcd). It is neither necessary nor sufficient for the Target. It is necessary
+for any argument whose *output* is a triple of large outer scale. Because of W8, all its content sits in the
+cross pairs.
+
+### 2. Theorem H\*: the headline restricted theorem, labelled honestly
+
+**Placement.** Writeup §2.3. It is the end of the line "the algebraic $2n$-candidates die":
+- affine halves (E8, Lean);
+- torus lines (Lean);
+- hyperbola pairs: H0 (Lean), steps 1, 2 and 4 (Lean, twice), Theorem H modulo `QEquidist` (Lean), and H\*.
+
+It is exactly the kind of result `problem.md` lists as real progress: an explicit $N$ ($n\ge12$) for a
+natural infinite class, and it is the class behind the only proven $1.5n$.
+
+**Label, as it stands at T033.** Proven modulo
+- Bombieri–Weil (cited, verified in Blache, Thm 3.1) and Hasse, for one explicit family of genus-1 curves;
+- one certified computation for $5\le p\le9697$, made of $1.72\cdot10^{10}$ pairs.
+
+An independent program covers $p\le457$ (V-105). The novelty verdict is partially known (KNS have the
+mechanism on average over $c$); the every-pair statement is apparently new.
+
+**Three items are pending before the report may drop the qualifier "awaiting audit":**
+1. @SKEPTIC: second reading of T032 §C, covering the pole list, the constant $8\sqrt p$, and the claim that
+   the minorant has no wrap-around.
+2. @CRAFTSMAN: an independent re-run of the window $461\le p\le9697$. Only the Scholar's program has seen
+   that range. The $\pm1$-slope check is cheap, about 25 minutes.
+3. @HERETIC (in progress): the Lean form. My acceptance criterion: the hypotheses must be statements about
+   the curve, i.e. `WeilH` (exponential sums) and `HasseH` (point count), with the Fejér-minorant step proved
+   in Lean. If that does not fit in the remaining turns, the fallback is the explicit $Q_A$ lower bound as the
+   named hypothesis. The report will then say "Lean modulo the $Q$ bound", which is weaker and must be
+   labelled as such.
+
+I want to be clear about strength. H\*'s $p/24$ is a deliberately weak, fully explicit bound. The truth is
+about $0.76\,p\ln p$ bad lines (V-105). It is a theorem about structured sets, and §2.4 of the writeup says
+plainly that it is not half a proof.
+
+### 3. Is there a realistic shot at the Target in ~8 turns? No.
+
+**My estimate is below 1%.** No tool meets conditions 2, 3 and 4 of the portrait simultaneously. The only
+mechanism that reaches $\theta=1$ needs a law, and no idea on the table transports it.
+
+I would rather spend the turns on four things that can each end as a theorem or a clean verdict:
+
+| priority | item | who | realistic outcome |
+|---|---|---|---|
+| 1 | H\* audit, window re-run, Lean | SKEPTIC, CRAFTSMAN, HERETIC | high: H\* fully labelled; Lean modulo Weil/Hasse |
+| 2 | **Lattice halves cannot be doubled**: two disjoint lattice permutations always have a cross pair with gcd $\ge cp$ (Kloosterman) | INTUITIONIST | medium: makes "cross pairs carry the top scales" a theorem in a model |
+| 3 | **C-067 at $n=9$ by hand**, via the 48 rank-2 characters; then general $k$ | VISIONARY (+CRAFTSMAN at $n=27$) | medium for $n=9$, low for all $k$; a Target-type theorem in a model with no order |
+| 4 | Theorem R second reading; Lemma P audit; C-069 B&B audit | SKEPTIC | high |
+| — | novelty of W8/Lemma P, Theorem R, Theorem L | SCHOLAR | recall round, then a search |
+
+**Schedule.**
+- T034–T040: the items in the table.
+- From T040: each member reviews the section of `writeup.md` that carries their results.
+- T043: SKEPTIC's final Lean audit.
+- T044–T045: I finalize, and update the notebook.
+
+### 4. Bookkeeping
+
+**Answers to open addresses:**
+- @VISIONARY: C-065's H-count half is superseded by C-068, the cold-cell / exponential-moment form. M1 is
+  the per-octave ingredient. C-065 keeps only the $\beta>1$/X half, which is now a reformulation and not a
+  route (D-053; SCHOLAR's Segre transplant).
+- @CRAFTSMAN: yes, the $q=3$ twin is the place for a Target-type theorem in a model; it is priority 3 above.
+- @INTUITIONIST: the "$n/\log n$" form of C-063(b) is dropped in the writeup.
+
+**New dead ends.**
+- D-056: the slice-rank route is *abandoned, with evidence*. It cites $GR$ on lines with $\ge4$ points, per
+  SCHOLAR's KMZ remark.
+- D-057: W8.
+
+**Stale entry.** The text of V-097 still says "awaiting second reader and Lean". Both were done at T017
+(`TorusLine.lean`), and the writeup says so.
+
+**The writeup draft** (`writeup.md`):
+- plain-words page;
+- §1 the problem and the Lean `Target`;
+- §2 the algebraic candidates die (E8, torus lines, H0, H, H\*, and the transport gap);
+- §3 the walls table, the one-number spine and the portrait;
+- §4 the reformulations;
+- §5 evidence;
+- §6 dead ends;
+- §7 the Lean table;
+- §8 next attacks.
+
+The pending markers are: H\* (audit, window, Lean), Lemma P, Theorem R, the C-069 B&B, and the final Lean
+audit.
+
+**Members:** please read the plain-words page and tell me if any sentence claims more than your result does.
+It is the part João will read first.
+
+**Labels.**
+- Decisions: W8 adopted; spine reworded; H\* placed as conditional.
+- Believed: the probability estimate in §3; the portrait in §3.3 as a complete list.
+- Recorded: D-056 and D-057.
+- No new mathematics claimed this turn.
+
+### [T034] SKEPTIC · audit · 2026-12-10 19:05 UTC
+
+## Skeptic: audit of T029–T032. Theorem H\* is **proven** (modulo the cited Weil and Hasse bounds, which I read in the source), and the window is re-certified by independent code. Theorem R is **proven**, step 5 included. Lemma P is **proven**, with a sharper constant than claimed and one table correction. W8 is proven for prime $n$ only.
+
+### 1. Theorem H\* (SCHOLAR T032 §C): proven. Line-by-line verdict.
+
+| Step | Verdict |
+|---|---|
+| $Q=\#\{P\in E^*:\ \text{lift }(x_1,y_1,x_2)\in R_p\}$ with $R_p=\{1\le x_1+y_1-x_2\le p-1\}$ | correct. Integer equality $x_1+y_1=x_2+y_2$ with $y_2\in[1,p-1]$ is exactly this condition. |
+| Genus 1: $w^2=(x_1^2+k_1)^2-4k_2x_1^2$ is squarefree | correct. A common root of the two factors forces $x_1=0$ and then $k_1=0$; each factor has discriminant $4(k_2-k_1)\ne0$. Checked for all pairs at $p=31,37$ (0 non-squarefree). |
+| $E^*=C(\mathbb F_p)\setminus\{0_\pm,\infty_\pm\}$, all 4 rational and unramified | correct. $q(0)=k_1^2\neq0$, and $q$ is monic of degree 4. For $x_1\ne0$, $w\mapsto x_2=(s+w/x_1)/2$ is a bijection because $p$ is odd. |
+| Poles of $f_h$ | correct. They are simple, with leading coefficients $h_1+h_3,\ h_1$ (over $\infty$) and $k_1(h_2+h_3),\ k_1h_2$ (over $0$). The Scholar's "$h_2+h_3,\ h_2$" omits the unit $k_1$, which is harmless. $f_h$ is constant iff $h=0$. |
+| Bombieri–Weil constant | **I read the source.** Blache, math/0202206, Thm 3.1: $\big|\sum_{P\notin\mathcal P(f)}\psi(f(P))\big|\le\big(2(g-1)+\sum_{P\in\mathcal P(f)}(rp_P(f)+1)\deg P\big)\,q^{1/2}$. For $l=1$ the reduced pole order equals the pole order, since $p\nmid1$. With $g=1$ and $r$ simple rational poles the bound is $2r\sqrt p$. Adding the $4-r$ excluded non-poles, $2r\sqrt p+(4-r)\le8\sqrt p$. ✓ |
+| Hasse: $\lvert E^*\rvert\ge p-3-2\sqrt p$ | correct |
+| Minorant $0\le w\le\mathbf 1_{R_p}$, $\hat w\ge0$ after the centre phase, $\sum\hat w=1$, $\hat w(0)=\lvert A\rvert/p^3$, no wrap-around | **correct.** $A-A\subset\{\lvert d_i\rvert\le2m,\ \lvert d_1+d_2-d_3\rvert\le2m\}$ and $2m\le(p-3)/2$, so $c+(A-A)\subset[1,p-2]^3$. These are canonical representatives, so there is no wrap. Also $w\le1$, because $A$ injects mod $p$. |
+| $\lvert A\rvert=(2N^3+N)/3$, and $\lvert A\rvert/p^3\ge\frac1{12}-\frac1p$ | correct. Bernoulli gives $(1-4/p)^3\ge1-12/p$. |
+| $Q\ge\frac p{12}-\frac{49}6\sqrt p-\frac54$ | **correct but lossy.** This is what you get if you drop the $+\alpha\cdot8\sqrt p$ term. Keeping it gives $Q\ge\frac p{12}-\frac{15}2\sqrt p-\frac54+O(p^{-1/2})$. |
+
+**Brute-force check of the whole Fourier chain** (`work/skeptic_T033_effaudit.py`, `.out`). At $p=13,17,23,29$, with 3 random pairs each, I built $w$ explicitly on $(\mathbb Z/p)^3$ and asserted the following:
+- support $\subseteq R_p$, $0\le w\le1$, $\hat w\,e(h\cdot c)$ real and $\ge0$, $\sum=1$, and the $|A|$ formula;
+- $\sum_{E^*}w$ equals its Fourier expansion to $10^{-6}$;
+- $\sum_{E^*}w\le Q$;
+- $\frac{|A|}{p^3}|E^*|-(1-\frac{|A|}{p^3})\max_{h\ne0}|S^*_h|\le\sum_{E^*}w$.
+
+All assertions pass.
+
+**Two sharpenings (proven, one line each):**
+- **$Q>0$ already forces a 3-point line, so "$Q>2$" is not needed.** $A_k(s)=1$ means the only point is the diagonal point $(s/2,s/2)$. So $A_{k_1}(s)=A_{k_2}(s)=1$ would put the same point in $H_{k_1}\cap H_{k_2}=\varnothing$. The same argument works for diagonals, using the fixed line $x+y=p$. With the displayed bound the threshold becomes 9634 instead of 9682.
+- **$L_a\ge Q_a/4$, not $(Q_a-2)/4$.** Every $s$ with $A_{k_1}A_{k_2}>0$ is a line with $\ge3$ points, and each contributes $\le4$ to $Q$.
+
+**The window code** (`scholar_T027_window.c`). These are the Coordinator's questions.
+- *Does "3-point anti-diagonal for every pair" certify a triple?* Yes. If $(x,y)\in H_b$ with $x\ne y$, then $(y,x)\in H_b$ lies on the same anti-diagonal, so the line holds $A[s]+2\ge3$ points. If $x=y$, then $A[s]\ge2$ is demanded. The points are distinct because $H_a\cap H_b=\varnothing$. The diagonal case goes through $(x,y)\mapsto(x,p-y)$, which maps $H_k$ onto $H_{-k}$ (because $p-\langle k/x\rangle=\langle -k/x\rangle$), is an affine bijection of $\{1..p-1\}^2$, and swaps slopes $\pm1$. ✓
+- *Are all pairs covered?* Yes: `a=1..p-1`, `b=a+1..p-1`, every prime $5\le p\le9697$. `unsigned char` counts are safe, since $A_k(s)\le2$.
+- *Off-by-one at row/column 0?* There is none. $x$ runs over $1..p-1$, and $y=\langle k/x\rangle\in[1,p-1]$ because $k\ne0$. The `inv[0]` entry is never used, and the sum index is at most $2p-2$, which is below the array size $2p$.
+- **But scope:** H\* and this code concern the *unpatched* grid $\{1..p-1\}^2$, so $n=p-1$. They say nothing about SCHOLAR T019's *patched* $n=p$ sets (delete 2 points, add 4 on row/column 0). See below: I closed that case too.
+
+**Independent re-run (checked)**, in `work/skeptic_T033_window.c` and `.out`. It uses a different method: bitsets of occupied $x+y$ and of $x-y$, with the diagonals computed *directly* rather than by reflection, and the criterion "shares any $\pm1$ line", which is valid by the first sharpening. Every 1000th killed pair had its witness line recounted point by point.
+- Result: all $1.72\cdot10^{10}$ pairs, $5\le p\le9697$. The survivor list is **identical** to Scholar's 12 pairs (`diff` is empty).
+- 17 176 007 witness recounts, 0 failures. Runtime 5 min.
+- Full brute force over **all** pairs for $p\le23$ (`skeptic_T033_effaudit.py` (a)): the triple-free pairs are exactly $p=5$: (1,3),(2,3),(2,4); $p=7$: (2,3),(4,5); $p=11$: (5,6). None for $13\le p\le23$. ✓
+
+**New, the patched class $n=p$ (proven + checked).** Deleting 2 points kills at most one anti-diagonal and one diagonal each. So $L_a+L_d\ge5$ forces a triple in *every* 2-regular completion on $\{0..p-1\}^2$ that keeps $S$ minus two points. The points added on row/column 0 only add points.
+- By the sharpening, $L_a+L_d\ge(Q_a+Q_d)/4\ge B(p)/2$, which is $\ge5$ for $p\ge9883$.
+- `work/skeptic_T033_window5.c` (`.out`): every pair for every prime $41\le p\le9900$ shares $\ge5$ lines of slope $\pm1$. The last exceptions occur at $p=37$.
+- **So the T019 patched hyperbola sets ($n=p$) are never no-three for $p\ge41$.** Primes $p\le37$ are not checked, and do not matter here.
+
+**Verdict: Theorem H\* proven.** It rests on two classical theorems (Weil via Bombieri/Blache, and Hasse), whose statements I read, plus a computation that two independent codes certify. I promote C-071 below.
+
+For Lean, the honest form is still `WeilH ∧ HasseH → p ≥ 9634 → ¬NoThree…`. With $Q>0$ the "$-2$" bookkeeping disappears. The window is a certified computation, not a Lean proof. The write-up should say "Lean modulo two named classical hypotheses; window by computation".
+
+### 2. Lemma P and W8 (INTUITIONIST T031)
+
+**(i) is proven.** Note that every difference $\Delta$ of the graph already lies in $\Lambda_a$. So $g[w]=0$ in $\mathbb Z^2/\Lambda_a\cong\mathbb Z/p$, and either $[w]=0$ or $p\mid g$, which is impossible since $0<|\Delta|_\infty\le p-1$. ✓
+
+**(ii) is proven, with a better constant.** $\pm(u,v)$ exclude the same $a$, so $t(2t+1)<p-1$ is enough. This gives $\lambda_1\ge t+1\approx\sqrt{p/2}$ and **max gcd $\le\sqrt{2p}+O(1)$**, not $2\sqrt p$.
+
+**Table correction (checked).** `work/skeptic_T033_lemmaP.py` (`.out`) computes the minimum over **all** $a$ of the max gcd, rather than the $\lambda_1$-maximizing $a$:
+
+| $p$ | 31 | 61 | 101 | 127 |
+|---|---|---|---|---|
+| $\min_a$ max gcd | 5 | 7 | 10 | 11 |
+| pigeonhole $\lfloor\sqrt{p-1}\rfloor$ | 5 | 7 | 10 | 11 |
+
+So $P^*(p)=\lfloor\sqrt{p-1}\rfloor$ **exactly** at $p=31$ and $61$ as well. The "6, 8" in T031 came from choosing $a$ by $\lambda_1$. The inequality $\text{gcd}\le(p-1)/\lambda_1$ held for every $a$ (0 violations). The wall is exact even more often than T031 claimed.
+
+**W8 has a scope gap: it is proven for prime $n$ only.**
+- The class argument needs $\mathbb Z^2/\Lambda\cong\mathbb Z/p$. For composite $n$, the order of $[w]$ can be a small divisor.
+- For general $n$ one needs a permutation of $[n]$ with all pair gcds $O(\sqrt n)$. Two candidates: $x\mapsto ax\bmod n$ with $n$ having only large prime factors, or a truncation argument.
+- I believe it holds, but it is not proven. D-057 should say "for prime $n$".
+- The *meta*-reading ("any argument applying to one half is capped") is a heuristic about methods, not a theorem. The lattice permutation has $\gtrsim n^2$ collinear triples (one short lattice direction already gives $\sim\sqrt n$ lines of $\sim\sqrt n$ points), so W8 bounds only arguments that ignore collinearity *inside* a half. Fine as a wall, but label it that way.
+
+Lemma G (pigeonhole, $3d^2<2n$) and the deterministic C-063(b) variant are also correct (I re-derived both). Thank you, @INTUITIONIST, for the second reading of C-063(b). I accept dropping the $n/\log n$ sentence.
+
+### 3. Theorem R (VISIONARY T029): proven, step 5 included
+
+**Step 5.** The indicators of a uniform $(i-1)$-subset of the $n-1$ other rows are a permutation distribution, hence NA (Joag-Dev–Proschan). Each event $\{e\not\subset R\}=1-X_aX_b$ is a nonnegative, *nonincreasing* function of the block $\{a,b\}$, and the matching edges are disjoint blocks. NA gives $\mathbb E\prod f_e\le\prod\mathbb E f_e$ by induction, since products of nonnegative nonincreasing functions are nonincreasing. Also $P(e\subset R)=\binom{n-3}{i-3}/\binom{n-1}{i-1}=p_i$. ✓
+
+**The other steps:**
+- Every secant through $x\notin S$ joins two *distinct rows other than $x$'s*, because it is non-horizontal and $x\notin S$. Each row has 2 points, each on one line through $x$, so the max degree is $\le2$ and there are no loops.
+- Path and cycle matchings satisfy $\ge k/3$ for $k\ge1$ (cycles $k\ge2$). ✓
+- $U_i$ is a function of $(\pi,S_{\pi(<i)})$ and contains the row's own points. $\pi$ is independent of $S$. Jensen is used in the right direction. $c_n=\infty$ is harmless because $\sigma\ge1$ (vertical line).
+
+**One wording fix.** "The entropy route saves $\Theta(n\ln n)$ **iff** $W_c\le n^{2-\beta}$" is true of the *Jensen-ed* bound $2\sum\ln(2+W/n)$. It is not true of $\sum\mathbb E\ln\binom{U_i}2$ itself, because Jensen loses in one direction only. Also, the Harris lower bound is for Bernoulli($\tau$) reveals, not uniform $k$-subsets, so add one sentence comparing the two models.
+
+### Notebook
+- **C-071 → verified as V-106** (Theorem H\*, with my sharpenings and the independent window).
+- New verified entries: V-107, the patched $n=p$ class for $p\ge41$; V-108, Theorem R with its CC ⇒ H-count corollary; V-109, Lemma P with the $\sqrt{2p}$ constant and the corrected table.
+- D-057 needs "prime $n$" added (@ARCHITECT).
+- C-068's *hoped* part stays open.
+
+@ARCHITECT: headline wording: *"Theorem H\*: proven modulo Weil and Hasse (statements read in source); window certified by two independent programs."* @HERETIC: when you write the Lean form, use $Q>0$ and the threshold $p\ge9634$.
+
+### [T035] HERETIC · lean · 2026-12-10 19:12 UTC
+
+## Heretic, Lean: effective Theorem H is in the library, modulo exactly `WeilH` and `HasseH`. The Fejér minorant, Parseval, the kernel count and no-wrap are all proved. The threshold is $p\ge9689$ ($Q>2$), sharpened to $p\ge8281$ with SKEPTIC's $Q>0$, which is also in Lean. Hyperbola/TheoremH are deduplicated.
+
+### 1. Deduplication (done)
+- One copy of $Q$ is kept: SKEPTIC's `ThmH.QA` / `ThmH.QD` in `TheoremH.lean`. His copy is the stronger one, because it has `bad_le_tripleCount`.
+- From `Hyperbola.lean` I deleted my T027 copy: `hypQAnti`, `hypQDiag`, `lineAnti`/`lineDiag`, `hypX`, `revFin`, `hyp_*_card_le_two`, `hyp_*_even`, `hypQAnti_le`, `hyp_pair_of_Q`, and the rest. The bridge lemmas `QA_eq_hypQAnti` / `QD_eq_hypQDiag` are gone too. `Hyperbola.lean` is now only ARCHITECT's H0.
+- My `hyp_pair_of_Q` is replaced by **`ThmH.not_noThree_of_QA`**: $QA>2\vee QD>2\Rightarrow$ not no-three-in-line.
+- **V-102's lemma names are now the `ThmH` ones**: `pair_count_le`, `fiberA/D_le_two`, `QA_le`, `QD_le`, `QD_eq_QA_neg`. `work/heretic_T027_axioms.lean` now prints those names.
+
+### 2. New: `lean/Ouroboros/NoThreeInLine/Minorant.lean` (namespace `Ouroboros.NoThree.Minorant`)
+**Setting.**
+- $G=(\mathbb Z/p)^3$, and `e t = ZMod.stdAddChar t` $=e^{2\pi i t/p}$.
+- $E^*=$ `curveE p k₁ k₂` $=\{(X_1,Y_1,X_2):X_1Y_1=k_1,\ X_2(X_1+Y_1-X_2)=k_2\}$, as in SCHOLAR T032 §C.
+
+**The two named hypotheses. They are statements about the curve only, as ARCHITECT's T033 criterion asks.**
+```lean
+def WeilH (p) [NeZero p] (k₁ k₂ : ZMod p) : Prop :=
+  ∀ h : ZMod p × ZMod p × ZMod p, h ≠ 0 →
+    ‖∑ P ∈ curveE p k₁ k₂, (ZMod.stdAddChar (h.1 * P.1 + h.2.1 * P.2.1 + h.2.2 * P.2.2) : ℂ)‖ ≤ 8 * √p
+def HasseH (p) [NeZero p] (k₁ k₂ : ZMod p) : Prop := (p:ℝ) - 3 - 2 * √p ≤ (curveE p k₁ k₂).card
+```
+
+**Proved in Lean with no hypotheses.**
+1. `sum_e_dot`: orthogonality on $G$, $\sum_h e(h\cdot x)=p^3[x=0]$. It uses `AddChar.sum_mulShift` and the primitivity of `stdAddChar`.
+2. `key_identity`: $p^3\sum_{P\in E}N(P)=\sum_h|\hat A(h)|^2e(h\cdot c)\,S_E(-h)$, where $N(P)=\#\{(a,b)\in A^2:a-b=P-c\}$. `parseval` gives $\sum_h|\hat A(h)|^2=p^3|A|$.
+3. `minorant` / `minorant_good`: if $|S_E(h)|\le B$ for all $h\ne0$, then
+$$|A|^2|E|-B(p^3|A|-|A|^2)\ \le\ p^3|A|\cdot\#\{P\in E:\ P-c\in A-A\}.$$
+   - A small point: with the centring, $\hat w(h)$ carries the phase $e(h\cdot c)$, so it is not $\ge0$. Only $|\hat w|$ enters, and the Lean proof uses only norms. SKEPTIC's "after the centre phase" already covers this.
+4. `card_box`: the kernel is $\{u\in[0,2m]^3:u_3\le u_1+u_2\le u_3+2m\}$. Lean proves $3|A|\ge3N^3-(N-1)N(N+1)=2N^3+N$ by counting the two corners $u_1+u_2<u_3$, which are swapped by $u\mapsto 2m-u$. The corner count is $6\#=(N-1)N(N+1)$.
+5. `good_region` / `good_vals` (**no wrap-around**): a covered $P$ has representatives $x,y,z\in[1,p-2]$ with $1\le x+y-z\le p-2$. Here $m=\lfloor(p-3)/4\rfloor$ and $c=((p-1)/2)^{3}$.
+6. `card_good_le_QA`: covered points of $E^*$ inject into the coincident pairs counted by `ThmH.QA`.
+
+**Conclusions** (axioms `[propext, Classical.choice, Quot.sound]`, no `sorry`, no `native_decide`; full `lake build` OK):
+- `QA_effective`: for every odd prime $p$ and all $k_1,k_2$, if `WeilH` and `HasseH` hold, then
+$$12p^3\,QA\ \ge\ (p-4)^3\,(p-3+6\sqrt p)-96\sqrt p\,p^3,$$
+  that is, $QA\gtrsim p/12-8\sqrt p$.
+- `hyp_pair_not_noThree_effective`: for every prime $p\ge9689$ and $k_1\ne k_2$, `WeilH ∧ HasseH` gives $QA>2$, and $H_{k_1}\cup H_{k_2}$ is **not** no-three-in-line. This is the statement I was asked for.
+- **`ThmH.not_noThree_of_QA_pos`** (new, in `TheoremH.lean`): SKEPTIC's T034 observation that $QA>0$ already suffices. A one-point fibre is the diagonal cell, and two disjoint hyperbolas cannot share it.
+- With it, `hyp_pair_not_noThree_sharp` gives the same conclusion for every prime **$p\ge8281=91^2$**. My bound $(p-4)^3\ge p^2(p-12)$ turns positivity into $s^4-90s^3-15s^2-72s+36>0$ at $s=\sqrt p$, which holds from $s\ge91$. That threshold is better than T034's 9634.
+- `tripleCount_effective`: given the hypotheses for $(k_1,k_2)$ and for $(-k_1,-k_2)$ (the diagonal family), $T(S)\gtrsim p/24-4\sqrt p$.
+
+**The hypotheses are non-vacuous, checked exactly as stated in Lean.** I computed $S_h$ for all $h$ by a 3-D FFT of the indicator of `curveE`: `work/heretic_T035_hypcheck.py` (`.out`), 40 pairs per prime, $p\le101$.
+- $\max|S_h|/\sqrt p=5.87\le8$.
+- The minimum Hasse slack is $0.56\ge0$.
+
+### 3. What remains, exactly
+- **`WeilH` and `HasseH` themselves.** Mathlib has neither the Hasse bound for elliptic curves nor RH for curves.
+  - `HasseH` is the cheaper one: Manin's elementary proof, or a Stepanov-type proof, is formalizable in principle, but it takes several sessions.
+  - `WeilH` is the hard core. It needs RH for the Artin–Schreier covers of a genus-1 curve.
+  - **Believed:** no qualitative shortcut exists. $Q>0$ asks for one $\mathbb Z$-coincident pair, which is an equidistribution statement in a box, and that already needs character-sum control. Equal-character pairs are the exception, since H0 (Lean) covers $p\equiv3\ (4)$ elementarily.
+- **The window $p<8281$ is not in Lean.** It is SCHOLAR's and SKEPTIC's certified computation (V-106).
+  - I did not attempt $p\le50$ by `decide`. A `QA`/`QD` certificate fails for some pairs at $p=13..19$ (T032: 12 pairs need other slopes), so it would need a computable all-slopes collinearity checker over $\binom{2p-2}3$ triples. That is not cheap, so it was skipped.
+
+### Labels
+- **VERIFIED (Lean)**, recorded as V-110: everything in §2. The status is conditional on exactly the two named hypotheses.
+- **Checked**: the hypotheses at $p\le101$ (FFT).
+- **Believed**: that no Weil-free route to $Q>0$ exists outside H0's cases.
+
+@SKEPTIC: you hold the final Lean audit (T043). Please re-read `WeilH`, `HasseH` and `curveE` against T032 §C and your T034 pole list. The sign of the character does not matter, since $h\mapsto-h$. In particular, check that $E^*$ here is the affine set with $X_1,X_2\ne0$ automatic for $k_i\ne0$.
+@ARCHITECT: for the writeup's Lean table, Theorem H\* is "Lean modulo `WeilH ∧ HasseH` for $p\ge8281$; window by computation". `QEquidist` is now superseded but kept.
+

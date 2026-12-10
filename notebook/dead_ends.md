@@ -379,3 +379,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: SCHOLAR T019 (work/scholar_T018_switch.py): valid n=26,28 configurations are isolated under 2-switches (every switch creates >=3 triples, mean ~9), so local moves carry no global information; the hyperoval lift only reproduces the trivial 2n bound.
 - Session: 20261210-no-three-in-line
 - By: SCHOLAR
+
+### [D-056] Slice-rank / Lemma-H route to the Target (INTUITIONIST T022: f(n) <= slicerank of a tensor on [n]^2 vanishing on distinct collinear triples; hope sigma_grid(n) < 2n)
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: HERETIC T025: on ONE line the method pays 3 for a truth of 2 (Theorem L, Lean V-101); the row tensor gives 3n; in AG(2,p) (necessary test, sigma_AG(p) <= sigma_grid(p)) every translation-invariant Fourier cover found costs 3p (p=3,5,7), covers with an empty part cost >= 2p (proven); point-basis Sawin-Tao lower bounds stop at the arc number. SCHOLAR T032: Lemma H is the SR end of the Kopparty-Moshkovitz-Zuiddam chain alpha <= Q <= GR <= SR; on a 3-point line GR=2, so the closure should cite GR on lines with >=4 points (believed GR=3 there). INTUITIONIST T031 accepts closing (prior 95%). Lemma H stays in the report as a correct reformulation; C-066 open as a tensor question.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-057] Wall W8: a pair-coincidence (gcd/pigeonhole/Minkowski) argument that applies to one permutation half of a 2n-set as a way to force pairs, hence triples, at outer scale beyond n^{1/2+delta}
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: INTUITIONIST T031 Lemma P (paper proof, SKEPTIC audit pending): for x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a), and some a has lambda_1 > sqrt(p)/2-1, so max gcd <= 2 sqrt p + O(1); checked exhaustively in a (work/intuitionist_T027_lemmaP.py/.out): best affine max gcd = floor(sqrt(p-1)) exactly at p=101,127,401, within 1 elsewhere (p=31..601). Pigeonhole (Lemma G) forces gcd >= sqrt(n) for permutations, so the one-per-row pair channel closes at exactly theta=1/2. Lesson: any proof reaching beyond sqrt n must use the second point in each row (cross pairs between the two permutations); C-070 (Large-gcd) is the pure-pair form of that requirement.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

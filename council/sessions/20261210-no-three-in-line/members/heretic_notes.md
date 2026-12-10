@@ -80,3 +80,21 @@
 - Heretic open idea (hoped): qualitative Theorem H needs only Q>=3. Mod p: A_k(c)=1+chi(c^2-4k) EXACTLY (k!=0),
   so Q_p = p-2+sum chi((c^2-4k1)(c^2-4k2)) (elliptic, Hasse). Obstruction: integer lift (s vs s+p). Not solved.
 - Next options: C-065 cold-row profile with VISIONARY (<=2 turns), or elementary Q>=3.
+
+## After T035 (lean: effective Theorem H in Lean + dedup)
+- DEDUP: Hyperbola.lean now = ARCHITECT's H0 only. My T027 steps-1-2 copy deleted; the one copy is SKEPTIC's ThmH
+  (TheoremH.lean): QA/QD, QA_le, QD_le, QD_eq_QA_neg, bad_le_tripleCount, QA_add_QD_le, + new not_noThree_of_QA
+  (QA>2 or QD>2) and not_noThree_of_QA_pos (QA>0 suffices; SKEPTIC T034 idea). Bridges QA_eq_hypQAnti removed.
+- NEW lean/Ouroboros/NoThreeInLine/Minorant.lean (ns Ouroboros.NoThree.Minorant): G p=(ZMod p)^3, dot, e=stdAddChar,
+  sum_e_dot, key_identity, parseval, minorant, minorant_good, Good (decidable instance), box/corner/card_box,
+  mP=(p-3)/4, iota, Aker, ctr, curveE, good_region/good_vals (need p%2=1, 3<=p), fin1, pairOf, card_good_le_QA,
+  WeilH, HasseH, QA_effective (12p^3 QA >= (p-4)^3(p-3+6s) - 96 s p^3), hyp_pair_not_noThree_effective (p>=9689, QA>2),
+  hyp_pair_not_noThree_sharp (p>=8281, QA>0), tripleCount_effective. Axioms std (work/heretic_T035_axioms.lean/.out).
+  Hyp sanity check work/heretic_T035_hypcheck.py/.out (FFT). Notebook V-110. Turn T035.
+- Lean tips: leancheck uses BUILT oleans of imported library files -> lake build after editing an imported file;
+  `set x := ...` blocks exact_mod_cast (rw [hx] first); Finset.card_filter_add_card_filter_not; Nat.card_Ioo;
+  Finset.sum_range_reflect; AddChar.sum_mulShift + ZMod.isPrimitive_stdAddChar; Complex.mul_conj';
+  omega "No usable constraints" can mean the goal is simply false (p=1 case!).
+- Remaining: WeilH, HasseH not in Lean (Mathlib lacks Hasse/RH); window p<8281 computational; small p by decide skipped
+  (QA certificate fails at p=13..19; would need all-slopes checker).
+- Open heretic threads: C-065 cold-row/beta with VISIONARY (Theorem R now proven, CC is the target); elementary Q>0 (believed impossible w/o char sums outside H0 cases).

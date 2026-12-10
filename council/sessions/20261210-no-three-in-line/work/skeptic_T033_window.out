@@ -1,0 +1,30 @@
+SURVIVOR p=5 k1=1 k2=3
+SURVIVOR p=5 k1=2 k2=3
+SURVIVOR p=5 k1=2 k2=4
+p=5 survivors=3 recounted=0 recount_fail=0
+SURVIVOR p=7 k1=1 k2=6
+SURVIVOR p=7 k1=2 k2=3
+SURVIVOR p=7 k1=4 k2=5
+p=7 survivors=3 recounted=0 recount_fail=0
+SURVIVOR p=11 k1=5 k2=6
+p=11 survivors=1 recounted=0 recount_fail=0
+SURVIVOR p=13 k1=3 k2=5
+SURVIVOR p=13 k1=8 k2=10
+p=13 survivors=2 recounted=0 recount_fail=0
+SURVIVOR p=17 k1=6 k2=9
+SURVIVOR p=17 k1=8 k2=11
+p=17 survivors=2 recounted=0 recount_fail=0
+SURVIVOR p=19 k1=6 k2=13
+p=19 survivors=1 recounted=0 recount_fail=0
+p=23 survivors=0 recounted=0 recount_fail=0
+p=29 survivors=0 recounted=0 recount_fail=0
+p=9661 survivors=0 recounted=46647 recount_fail=0
+p=9677 survivors=0 recounted=46803 recount_fail=0
+p=9679 survivors=0 recounted=46638 recount_fail=0
+p=9689 survivors=0 recounted=46882 recount_fail=0
+p=9697 survivors=0 recounted=47000 recount_fail=0
+TOTAL [5,9700]: pairs=17215958520 survivors=12 witness_recounts=17176007 recount_failures=0
+
+real	5m9.298s
+user	14m0.423s
+sys	0m10.441s

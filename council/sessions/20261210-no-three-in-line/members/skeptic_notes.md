@@ -42,3 +42,11 @@
 - QEquidist numerics (work/skeptic_T027_QAmin.py): min over all pairs QA/p 0.24..0.54 for p 101..3001; deficit ~7 sqrt p stable -> p0 ~ (7/eps)^2 believed.
 - Audit T026: q=3 twin n=9 UNSAT and n=3 UNSAT confirmed by independent determinant DFS (work/skeptic_T027_twinaudit.py); T017 q=3 solution has 20 triples; bug confirmed. V-104.
 - TODO: effective Bombieri constant (SCHOLAR) -> explicit p0; finite window p<p0 via QA>2 (CRAFTSMAN). Read HERETIC T027. Watch write-up wording: "Theorem H in Lean modulo QEquidist".
+
+## After my T034 (audit of T029-T032)
+- Theorem H* (Scholar T032 §C): PROVEN modulo Weil (read Blache math/0202206 Thm 3.1 in source: |sum| <= (2(g-1)+sum(rp_P+1)degP) sqrt q) + Hasse. Promoted C-071 -> V-106. Sharpenings: Q>0 suffices (A1=A2=1 impossible since H_k1,H_k2 disjoint) -> threshold 9634; L_a >= Q_a/4. Displayed bound drops +alpha*8sqrt p term (true const 15/2 not 49/6).
+- Window independently re-run: work/skeptic_T033_window.c/.out (bitsets, direct diagonals, 17M witness recounts, same 12 survivors, 5 min on 4 cores). No off-by-one; grid {1..p-1}^2 (n=p-1), no row/col 0.
+- NEW: patched n=p class (T019) dies for p>=41: >=5 shared +-1 lines (window5.c to 9900; bound >=5 from 9883). V-107.
+- Theorem R (Visionary T029): proven, V-108. Wording: "iff" only for Jensen-ed bound; Harris is Bernoulli model.
+- Lemma P: proven, sharpened to sqrt(2p); P*(p)=floor(sqrt(p-1)) also at 31,61 (T031 table used lambda1-max a). V-109. W8 proven for PRIME n only; asked Architect to fix D-057 wording. Meta-reading of W8 = heuristic.
+- TODO: check D-057/writeup wording ("prime n"; "Lean modulo Weil+Hasse; window by computation"); Heretic's Lean form of H* should use Q>0 / p>=9634; C-069 B&B audit (Craftsman asked) still pending; C-068 hoped part open.

@@ -706,28 +706,84 @@ theorem QD_eq_QA_neg (k₁ k₂ : ZMod p) : QD p k₁ k₂ = QA p (-k₁) (-k₂
 
 end TheoremH
 
-/-! ### Cross-check with HERETIC's independent formalization of steps 1–2 (`Hyperbola.lean`, T027) -/
-
-/-- The two formalizations define the same `Q`: `QA = hypQAnti` (HERETIC), and `QD = hypQDiag`. -/
-theorem QA_eq_hypQAnti (p : ℕ) (k₁ k₂ : ZMod p) : QA p k₁ k₂ = hypQAnti p k₁ k₂ := by
-  classical
-  unfold QA hypQAnti
-  congr 1
-  apply Finset.filter_congr
-  intro ab _
-  unfold alab lineAnti
+/-- **`Q > 2` kills the pair.** If more than two pairs of `H_{k₁} × H_{k₂}` share an anti-diagonal (or a
+diagonal), some anti-diagonal (diagonal) carries three points of `S`, so `S` is not no-three-in-line.
+(This replaces HERETIC's T027 `hyp_pair_of_Q`, merged here at T035.) -/
+theorem not_noThree_of_QA {p : ℕ} [Fact p.Prime] {k₁ k₂ : ZMod p} (hne : k₁ ≠ k₂)
+    (hQ : 2 < QA p k₁ k₂ ∨ 2 < QD p k₁ k₂) : ¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂) := by
+  intro hS
+  have h0 := (tripleCount_eq_zero_iff _).mpr hS
+  have h1 := QA_le (p := p) hne
+  have h2 := QD_le (p := p) hne
+  have h3 := bad_le_tripleCount (p := p) (hyp p k₁ ∪ hyp p k₂)
   omega
 
-theorem QD_eq_hypQDiag (p : ℕ) (k₁ k₂ : ZMod p) : QD p k₁ k₂ = hypQDiag p k₁ k₂ := by
+/-- **`Q > 0` already kills the pair** (SKEPTIC T034). A one-point anti-diagonal fibre of `H_k` is a fixed point
+of `x ↔ y`, i.e. the diagonal cell of that anti-diagonal; two disjoint hyperbolas cannot both have it. So an
+anti-diagonal meeting both `H_{k₁}` and `H_{k₂}` carries at least `2 + 1 = 3` points. -/
+theorem not_noThree_of_QA_pos {p : ℕ} {k₁ k₂ : ZMod p} (hne : k₁ ≠ k₂) (hQ : 0 < QA p k₁ k₂) :
+    ¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂) := by
   classical
-  unfold QD hypQDiag
-  congr 1
-  apply Finset.filter_congr
-  intro ab _
-  unfold dlab lineDiag
-  have h1 : (ab.1.2 : ℕ) < p - 1 := ab.1.2.2
-  have h2 : (ab.2.2 : ℕ) < p - 1 := ab.2.2.2
-  omega
+  intro hS
+  unfold QA at hQ
+  obtain ⟨⟨a, b⟩, hab⟩ := Finset.card_pos.mp hQ
+  simp only [mem_filter, mem_product] at hab
+  obtain ⟨⟨ha, hb⟩, hs⟩ := hab
+  set s := alab a with hsdef
+  have hswap : ∀ {k : ZMod p} {x : Fin (p - 1) × Fin (p - 1)}, x ∈ hyp p k → x.swap ∈ hyp p k ∧
+      alab x.swap = alab x := by
+    intro k x hx
+    rw [mem_hyp] at hx ⊢
+    refine ⟨by simp only [Prod.fst_swap, Prod.snd_swap]; rw [mul_comm]; exact hx, ?_⟩
+    unfold alab; simp only [Prod.fst_swap, Prod.snd_swap]; ring
+  set F₁ := (hyp p k₁).filter (fun x => alab x = s) with hF₁
+  set F₂ := (hyp p k₂).filter (fun x => alab x = s) with hF₂
+  have haF : a ∈ F₁ := mem_filter.mpr ⟨ha, rfl⟩
+  have hbF : b ∈ F₂ := mem_filter.mpr ⟨hb, hs.symm⟩
+  -- a one-point fibre is a diagonal cell
+  have hdiag : ∀ {F : Finset (Fin (p - 1) × Fin (p - 1))} {k : ZMod p} {x : Fin (p - 1) × Fin (p - 1)},
+      F = (hyp p k).filter (fun y => alab y = s) → x ∈ F → F.card = 1 → x.1 = x.2 := by
+    intro F k x hF hx h1
+    obtain ⟨y, hy⟩ := card_eq_one.mp h1
+    have hxF := hx
+    rw [hy, mem_singleton] at hx
+    subst hx
+    rw [hF, mem_filter] at hxF
+    have hsw : x.swap ∈ F := by
+      rw [hF, mem_filter]; exact ⟨(hswap hxF.1).1, (hswap hxF.1).2.trans hxF.2⟩
+    rw [hy, mem_singleton] at hsw
+    have := congrArg Prod.fst hsw
+    simpa using this.symm
+  have h3 : 3 ≤ F₁.card + F₂.card := by
+    have c1 : 1 ≤ F₁.card := card_pos.mpr ⟨a, haF⟩
+    have c2 : 1 ≤ F₂.card := card_pos.mpr ⟨b, hbF⟩
+    by_contra hlt
+    have e1 : F₁.card = 1 := by omega
+    have e2 : F₂.card = 1 := by omega
+    have da := hdiag hF₁ haF e1
+    have db := hdiag hF₂ hbF e2
+    have hab' : a = b := by
+      have hs' : alab a = alab b := hsdef.symm.trans hs
+      unfold alab at hs'
+      rw [← da, ← db] at hs'
+      have : (a.1 : ℕ) = b.1 := by omega
+      have h1 : a.1 = b.1 := Fin.ext this
+      exact Prod.ext h1 (by rw [← da, ← db, h1])
+    rw [hab'] at ha
+    exact (Finset.disjoint_left.mp (hyp_disjoint hne)) ha hb
+  set U := (hyp p k₁ ∪ hyp p k₂).filter (fun x => alab x = s) with hU
+  have hUc : U.card = F₁.card + F₂.card := by
+    rw [hU, filter_union, card_union_of_disjoint (disjoint_filter_filter (hyp_disjoint hne))]
+  obtain ⟨t, ht, -⟩ := exists_triple_in (S := hyp p k₁ ∪ hyp p k₂) (U := U) (filter_subset _ _) (by omega)
+    (by
+      intro x hx y hy z hz
+      rw [hU, mem_filter] at hx hy hz
+      exact col_of_alab hx.2 hy.2 hz.2)
+  have h0 := (tripleCount_eq_zero_iff _).mpr hS
+  unfold tripleCount at h0
+  rw [card_eq_zero] at h0
+  rw [h0] at ht
+  exact notMem_empty _ ht
 
 /-! ### The named hypothesis and the conditional theorem -/
 

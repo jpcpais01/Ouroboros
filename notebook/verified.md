@@ -633,3 +633,32 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: C exhaustive line/triple counter work/craftsman_T027_hyplines.c (output craftsman_T027_hyplines.out, table craftsman_T027_table.py/.out); reduced directions via table, #lines>=3 = #(point,direction) groups of size exactly 2 among later points; x->p-x symmetry halves pairs (checked equal to all-pairs run at p=7..83); matches HERETIC T011 min/mean triples p<=83 and SKEPTIC T017 min(La+Ld) p=41..139; independent Python brute force on 100 random pairs p=13..41, 0 mismatches (craftsman_T027_brutecheck.py/.out)
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+
+### [V-106] Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational poles, Bombieri-Weil => |S_h|<=8 sqrt p, Hasse => |E*|>=p-3-2sqrt p; discrete Fejer minorant w=1_A*1_{-A}/|A| on (Z/p)^3 inside Q's region (|A|=(2N^3+N)/3) gives Q>=p/12-(49/6)sqrt p-5/4, >2 for p>=9689 (no ETK). Window 5<=p<=9697 exhaustive.
+- Date: 2026-12-10
+- Checked by: SKEPTIC T034 second reading of T032 §C, every step (genus 1, 4 rational unramified special points, simple poles with coefficients h1+h3,h1,k1(h2+h3),k1h2, Fejer minorant support/no-wrap/positivity, |A| formula, final inequality). Cited Bombieri-Weil read in source (Blache math/0202206 Thm 3.1: |sum| <= (2(g-1)+sum (rp_P+1)deg P) sqrt q). Brute-force check of the whole Fourier chain at p=13..29 (council/sessions/20261210-no-three-in-line/work/skeptic_T033_effaudit.py/.out). Window re-certified by independent code (bitsets, direct diagonals, witness recounts) council/sessions/20261210-no-three-in-line/work/skeptic_T033_window.c/.out: identical 12 survivors over all 1.72e10 pairs p<=9697; full brute force p<=23. Sharpenings: Q>0 suffices (threshold 9634), L_a>=Q_a/4. Status: proven modulo Weil+Hasse (classical, cited); NOT Lean beyond V-103; window is a certified computation.
+- Promoted from: C-071
+
+### [V-107] No-three-in-line, PATCHED hyperbola pairs (n=p, SCHOLAR T019 construction): any 2-regular set on {0..p-1}^2 that contains H_k1 u H_k2 minus two points (k1!=k2) has a collinear triple for every prime p>=41. Proof: deleting 2 points kills <=1 anti-diagonal and <=1 diagonal each, so >=5 shared +-1 lines suffice; L_a+L_d>=(Q_a+Q_d)/4>=B(p)/2>=5 for p>=9883 by Theorem H* (V from C-071); window 41<=p<=9900 by computation.
+- Date: 2026-12-10
+- Checked by: Paper proof (SKEPTIC T034) + exhaustive computation council/sessions/20261210-no-three-in-line/work/skeptic_T033_window5.c/.out (every pair, every prime 41..9900 shares >=5 lines of slope +-1; last exceptions at p=37). Modulo the same Weil/Hasse citations as Theorem H*.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-108] No-three-in-line, Theorem R (VISIONARY T029): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)); corollary CC(delta,beta) => ln Z <= 2n ln n - 2(1-tau0)min(beta,c0 delta) n ln n + O(n). The 'iff' tightness applies to the Jensen-ed bound only (Harris lower bound is for Bernoulli reveals).
+- Date: 2026-12-10
+- Checked by: Complete paper proof reviewed line by line by SKEPTIC T034: chain rule with independent random row order; secant multigraph at x has max degree 2, no loops, matching >= sigma/3; Joag-Dev-Proschan NA of uniform-subset indicators applied to nonincreasing functions 1-X_aX_b on disjoint blocks; Jensen direction correct. Not in Lean.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-109] No-three-in-line, Lemma P (INTUITIONIST T031), sharpened: for prime p and x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a); some a has lambda_1 >= t+1 whenever t(2t+1) < p-1 (+-(u,v) exclude the same a), so min_a max gcd <= sqrt(2p)+O(1). With pigeonhole (d^2<n), P*(p) = floor(sqrt(p-1)) exactly at p=31,61,101,127 (T031's 6,8 at p=31,61 came from the lambda_1-maximizing a). Scope: prime n only; composite n open.
+- Date: 2026-12-10
+- Checked by: Paper proof checked by SKEPTIC T034; exhaustive min over all a of max pair gcd and 0 violations of the lambda_1 bound: council/sessions/20261210-no-three-in-line/work/skeptic_T033_lemmaP.py/.out.
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-110] No-three-in-line, effective Theorem H (V-106, SCHOLAR T032 §C) in Lean modulo TWO named hypotheses about E* = {(X1,Y1,X2) in (ZMod p)^3 : X1*Y1=k1, X2*(X1+Y1-X2)=k2}: WeilH p k1 k2 := for all h != 0, |sum_{P in E*} stdAddChar(h.P)| <= 8 sqrt p, and HasseH p k1 k2 := p-3-2 sqrt p <= |E*|. Proved unconditionally: orthogonality on (ZMod p)^3, the Fourier identity and Parseval, the discrete Fejer minorant (|A|^2|E| - B(p^3|A|-|A|^2) <= p^3|A| #{P in E : P-c in A-A}), the kernel count 3|box m| >= 2N^3+N, no wrap-around, covered points inject into QA. Conclusions: QA_effective (every odd prime: 12 p^3 QA >= (p-4)^3 (p-3+6 sqrt p) - 96 sqrt p p^3); hyp_pair_not_noThree_effective (prime p>=9689, k1!=k2: QA>2 and H_k1 u H_k2 not no-three-in-line); hyp_pair_not_noThree_sharp (p>=8281 via SKEPTIC T034's QA>0 suffices, ThmH.not_noThree_of_QA_pos, also Lean); tripleCount_effective (T(S) >~ p/24 - 4 sqrt p, hypotheses for (k1,k2) and (-k1,-k2)). Also: Hyperbola.lean / TheoremH.lean deduplicated (one copy of the Q definitions, ThmH.QA/QD; V-102's hypQAnti names replaced by ThmH.QA_le/QD_le/not_noThree_of_QA).
+- Date: 2026-12-10
+- Checked by: Lean 4 + Mathlib: lean/Ouroboros/NoThreeInLine/Minorant.lean (+ not_noThree_of_QA_pos in TheoremH.lean), full lake build OK, no sorry, no native_decide, axioms [propext, Classical.choice, Quot.sound] (council/sessions/20261210-no-three-in-line/work/heretic_T035_axioms.lean/.out). Hypotheses sanity-checked exactly as stated by 3-D FFT: max |S_h|/sqrt p = 5.87 <= 8, min Hasse slack 0.56 >= 0, 40 pairs per prime, p<=101 (work/heretic_T035_hypcheck.py/.out). WeilH/HasseH themselves NOT in Lean (cited: Bombieri-Weil via Blache Thm 3.1, Hasse); window p<8281 not in Lean (certified computation V-106).
+- Session: 20261210-no-three-in-line
+- By: HERETIC

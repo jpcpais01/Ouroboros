@@ -5,6 +5,7 @@ import Ouroboros.NoThreeInLine.TorusLine
 import Ouroboros.NoThreeInLine.Extension
 import Ouroboros.NoThreeInLine.Hyperbola
 import Ouroboros.NoThreeInLine.TheoremH
+import Ouroboros.NoThreeInLine.Minorant
 import Ouroboros.NoThreeInLine.LineRank
 
 /-!
@@ -30,10 +31,8 @@ import Ouroboros.NoThreeInLine.LineRank
   ARCHITECT T024): two modular hyperbolas `(x+1)(y+1) ≡ k₁, k₂ (mod p)` with `k₁, k₂` both squares
   (`hyp_pair_of_squares`, diagonal), or `-k₁, -k₂` both squares (`hyp_pair_of_neg_squares`, anti-diagonal),
   never form a no-three-in-line set; for `p ≡ 3 (mod 4)` this covers every pair of equal quadratic
-  character (`hyp_pair_same_char_three_mod_four`). Steps 1–2 of Theorem H (HERETIC T027): each `H_k` meets
-  each anti-diagonal / diagonal in 0 or 2 points except at most two lines through `(x,x)` resp. `x + y = p - 2`;
-  `Q ≤ 4 · #(lines with ≥ 3 points) + 2` with `Q` the combinatorial pair count (`hypQAnti_le`, `hypQDiag_le`,
-  `hypQDiag_eq_hypQAnti_neg`), and `Q > 2 ⇒` not no-three-in-line (`hyp_pair_of_Q`).
+  character (`hyp_pair_same_char_three_mod_four`). (Steps 1–2 of Theorem H: one copy, in `TheoremH`; HERETIC's
+  parallel T027 copy was merged there at T035.)
 * `Ouroboros.NoThreeInLine.LineRank` (HERETIC T025, V-101; namespace `Ouroboros.NoThree.LineRank`): Theorem L,
   a tensor with nonzero diagonal vanishing on all two-equal triples of a ≥ 3-point set is not a sum of two
   slices (`not_two_slices`); slice rank 3 is attained in characteristic ≠ 2 (`lineTensor_lineH`,
@@ -43,5 +42,15 @@ import Ouroboros.NoThreeInLine.LineRank
   `linear_gap_implies_S`; Theorem H with the Weil step as the named hypothesis `QEquidist ε p₀`
   (`(2/3 - ε) p ≤ QA p k₁ k₂` for primes `p ≥ p₀`): `QA_add_QD_le` (`QA + QD ≤ 4 T(S) + 4`, unconditional),
   `QD_eq_QA_neg`, `theoremH_of_QEquidist`, `theoremH` (`T(S) ≥ (1/3 - ε) p` for large `p`),
-  `hyp_pair_not_noThree`; `QA_eq_hypQAnti`, `QD_eq_hypQDiag` tie it to HERETIC's `Hyperbola.lean`.
+  `hyp_pair_not_noThree`; `not_noThree_of_QA` (`QA > 2` or `QD > 2` ⇒ not no-three-in-line);
+  `not_noThree_of_QA_pos` (`QA > 0` already suffices: a one-point fibre is the diagonal cell, SKEPTIC T034).
+* `Ouroboros.NoThreeInLine.Minorant` (HERETIC T035, SCHOLAR T032 §C; namespace `Ouroboros.NoThree.Minorant`):
+  effective Theorem H from TWO named hypotheses about the genus-1 curve
+  `E* = {X₁Y₁ = k₁, X₂(X₁+Y₁-X₂) = k₂} ⊆ (ZMod p)³`: `WeilH` (`‖Σ_{E*} e_p(h·P)‖ ≤ 8√p`, `h ≠ 0`) and
+  `HasseH` (`|E*| ≥ p - 3 - 2√p`). Proved unconditionally: orthogonality, Parseval, the discrete Fejér minorant
+  (`minorant_good`), the kernel count (`card_box`), no wrap-around (`good_region`), covered points ⊆ `QA`
+  (`card_good_le_QA`). Conclusions: `QA_effective` (`12p³QA ≥ (p-4)³(p-3+6√p) - 96√p p³`),
+  `hyp_pair_not_noThree_effective` (every prime `p ≥ 9689`, every `k₁ ≠ k₂`: `QA > 2`, not no-three-in-line),
+  `hyp_pair_not_noThree_sharp` (every prime `p ≥ 8281`, via `QA > 0`: `ThmH.not_noThree_of_QA_pos`, SKEPTIC T034),
+  `tripleCount_effective` (`T(S) ≳ p/24 - 4√p`).
 -/

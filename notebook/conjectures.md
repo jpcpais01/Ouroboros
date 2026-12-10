@@ -497,6 +497,6 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-071] Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational poles, Bombieri-Weil => |S_h|<=8 sqrt p, Hasse => |E*|>=p-3-2sqrt p; discrete Fejer minorant w=1_A*1_{-A}/|A| on (Z/p)^3 inside Q's region (|A|=(2N^3+N)/3) gives Q>=p/12-(49/6)sqrt p-5/4, >2 for p>=9689 (no ETK). Window 5<=p<=9697 exhaustive.
 - Date: 2026-12-10
 - Evidence: Paper proof (work/scholar_T027_turn.md = transcript T032 §C) modulo cited Bombieri-Weil (verified as Blache math/0202206 Thm 3.1, l=1) and Hasse; numerics work/scholar_T027_effective.py/.out (max|S_h|<=5.25 sqrt p over all h, p<=101); window work/scholar_T027_window.c/.out (1.72e10 pairs, all primes 5..9697, mechanism finds a 3-point +-1 line except 12 pairs p<=19) + work/scholar_T027_smallp.py/.out (brute force: no-three pairs only at p=5,7,11). Awaiting second reader (SKEPTIC).
-- Status: open
+- Status: PROVEN -> V-106
 - Session: 20261210-no-three-in-line
 - By: SCHOLAR
