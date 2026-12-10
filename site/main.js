@@ -172,9 +172,9 @@
     vals.forEach(([v, odd], i) => {
       const h = Math.max(2, (v / mx) * 150);
       const rct = document.createElementNS(SVGNS, "rect");
-      rct.setAttribute("x", (i * w + w * 0.15).toFixed(2)); rct.setAttribute("width", (w * 0.7).toFixed(2));
-      rct.setAttribute("y", (160 - h).toFixed(2)); rct.setAttribute("height", h.toFixed(2)); rct.setAttribute("rx", Math.min(3, w * 0.2));
-      rct.setAttribute("fill", odd ? "#3cf08a" : "rgba(230,241,239,.22)");
+      rct.setAttribute("x", (i * w + w * 0.3).toFixed(2)); rct.setAttribute("width", (w * 0.4).toFixed(2));
+      rct.setAttribute("y", (160 - h).toFixed(2)); rct.setAttribute("height", h.toFixed(2)); rct.setAttribute("rx", Math.min(4, w * 0.2));
+      rct.setAttribute("fill", odd ? "#5ff0a0" : "rgba(233,236,228,.14)");
       svg.appendChild(rct);
     });
   }

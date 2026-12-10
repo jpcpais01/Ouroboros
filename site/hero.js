@@ -44,10 +44,15 @@
 
   /* ---------- the serpent ---------- */
   const R = 0.074;                 // body radius, model units
-  const GAP = (1.15 * R) / LEN;    // tail tip sits just inside the mouth
+  const GAP = -(0.8 * R) / LEN;    // negative: the tail tip slides under the snout, into the mouth
   let N = 380;                     // discs along the body
+  const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
   const radiusAt = (v) => {
-    if (v < 0.03) return 0.92 + v * 2.6;
+    const d = (v * (1 - GAP) * LEN) / R;           // distance from the snout, in body radii
+    if (d < 0.5) return 0.16 + 0.5 * Math.sqrt(d / 0.5);
+    if (d < 1.8) return 0.66 + 0.64 * sm((d - 0.5) / 1.3);
+    if (d < 3.4) return 1.3 - 0.4 * sm((d - 1.8) / 1.6);
+    if (d < 4.6) return 0.9 + 0.1 * sm((d - 3.4) / 1.2);
     if (v < 0.5) return 1;
     const q = (v - 0.5) / 0.5;
     return 1 - 0.8 * Math.pow(q, 1.25);
@@ -60,13 +65,13 @@
   // lay the glyph strings head-to-tail along the body (in units of R)
   const chars = [];
   {
-    let pos = 3.2, gi = 0;
+    let pos = 6.5, gi = 0;
     const bodyLen = (1 - GAP) * LEN / R;
     while (pos < bodyLen * 0.86) {
       const s = glyphs[gi++ % glyphs.length];
-      for (const ch of s) { if (ch !== " ") chars.push({ ch, v: pos / bodyLen }); pos += ch === " " ? 0.5 : 0.95; }
-      pos += 1.6;
-      chars.push({ ch: "·", v: pos / bodyLen }); pos += 1.8;
+      for (const ch of [...s].reverse()) { if (ch !== " ") chars.push({ ch, v: pos / bodyLen }); pos += ch === " " ? 0.42 : 0.8; }
+      pos += 1.5;
+      chars.push({ ch: "·", v: pos / bodyLen }); pos += 1.5;
     }
   }
 
@@ -79,11 +84,11 @@
     g.scale(dpr, dpr);
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const n = Math.round((w * h) / 16000);
+    const n = Math.round((w * h) / 30000);
     for (let i = 0; i < n; i++) {
       const x = rnd() * w, y = rnd() * h, s = 10 + rnd() * 16;
       g.font = `300 ${s}px Newsreader, Georgia, serif`;
-      g.fillStyle = `rgba(160, 230, 200, ${0.035 + rnd() * 0.07})`;
+      g.fillStyle = `rgba(160, 230, 200, ${0.025 + rnd() * 0.045})`;
       g.fillText(skyGlyphs[Math.floor(rnd() * skyGlyphs.length)], x, y);
     }
   }
@@ -120,9 +125,10 @@
 
   // light comes from the upper left; each short segment is stroked with a gradient across the tube
   const LX = -0.55, LY = -0.84;
-  const rim = (t) => `rgb(${Math.round(8 + 52 * t)},${Math.round(18 + 150 * t)},${Math.round(14 + 104 * t)})`;
-  function strokeRun(run) {
+  const rim = (t) => `rgb(${Math.round(8 + 40 * t)},${Math.round(18 + 110 * t)},${Math.round(14 + 80 * t)})`;
+  function strokeRun(run, wide = 1, alphaFn = null) {
     for (const i of run) {
+      if (alphaFn) { ctx.globalAlpha = alphaFn(i); if (ctx.globalAlpha <= 0.01) continue; }
       const a = pts[i - 1], b = pts[i];
       let dx = b.x - a.x, dy = b.y - a.y; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
       const nx = -dy, ny = dx;                       // fixed side: shading varies smoothly along the body
@@ -131,20 +137,21 @@
       const r = R * scale * b.k * radiusAt(i / N);
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       const g = ctx.createLinearGradient(mx - nx * r, my - ny * r, mx + nx * r, my + ny * r);
-      g.addColorStop(0, rim(0.25 + 0.5 * Math.max(0, sL)));
+      g.addColorStop(0, rim(0.15 + 0.35 * Math.max(0, sL)));
       g.addColorStop(0.07, "#050c0a");
       g.addColorStop(c - 0.24, "#0a1813");
       g.addColorStop(c - 0.1, "#1d3a31");
-      g.addColorStop(c - 0.03, "#5d8c7c");
-      g.addColorStop(c, "#b9e9d4");
-      g.addColorStop(c + 0.04, "#4b7468");
+      g.addColorStop(c - 0.04, "#4c7a6b");
+      g.addColorStop(c, "#a6d8c3");
+      g.addColorStop(c + 0.05, "#3d6559");
       g.addColorStop(c + 0.15, "#14271f");
       g.addColorStop(0.93, "#081410");
-      g.addColorStop(1, rim(0.25 + 0.5 * Math.max(0, -sL)));
-      ctx.strokeStyle = g; ctx.lineWidth = r * 2;
+      g.addColorStop(1, rim(0.15 + 0.35 * Math.max(0, -sL)));
+      ctx.strokeStyle = g; ctx.lineWidth = r * 2 * wide;
       ctx.beginPath();
-      ctx.moveTo(a.x - dx * 0.7, a.y - dy * 0.7);
-      ctx.lineTo(b.x + dx * 0.7, b.y + dy * 0.7);
+      const ext = alphaFn ? 0.15 : wide > 1 ? Math.max(0.7, r * 0.2) : 0.7;
+      ctx.moveTo(a.x - dx * ext, a.y - dy * ext);
+      ctx.lineTo(b.x + dx * ext, b.y + dy * ext);
       ctx.stroke();
     }
   }
@@ -152,53 +159,92 @@
   function drawChar(c, i) {
     const q = pts[i], a = pts[i - 1], b = pts[i + 1];
     const ang = Math.atan2(a.y - b.y, a.x - b.x);
-    const fs = R * scale * q.k * 1.02;
+    const fs = R * scale * q.k * 0.84;
     const fade = Math.max(0.4, Math.min(1, 0.95 - q.z * 0.8));
     ctx.save();
     ctx.translate(q.x, q.y); ctx.rotate(ang);
     ctx.font = `italic 400 ${fs}px Newsreader, Georgia, serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillStyle = `rgba(90,255,160,${0.95 * fade})`;
-    if (!mobile) { ctx.shadowColor = "rgba(60,240,138,.95)"; ctx.shadowBlur = 8 * q.k; }
+    ctx.fillStyle = `rgba(120,245,175,${0.78 * fade})`;
+    if (!mobile) { ctx.shadowColor = "rgba(60,240,138,.7)"; ctx.shadowBlur = 5 * q.k; }
     ctx.fillText(c.ch, 0, 0);
     ctx.restore();
   }
 
-  const SKULL = new Path2D("M-1.7 .84 C-.9 .95 -.3 1.2 -.2 1.25 C.2 1.5 .9 1.8 1.75 1.6 C2.5 1.4 3.05 .9 3.2 .5 C3.28 .3 3.18 .17 2.95 .2 L1.15 .06 C.4 -.08 -.4 -.24 -1.7 -.3 Z");
-  const JAW = new Path2D("M-1.7 -.3 C-.3 -.26 .5 -.16 1.15 -.06 L2.75 -.74 C2.87 -.84 2.77 -1.0 2.5 -1.05 C1.6 -1.3 .2 -1.32 -.4 -1.1 C-.9 -.96 -1.3 -.88 -1.7 -.84 Z");
-  function drawHead(h, fx, fy, k) {
-    const r = R * scale * k * 1.18;
-    const ux = fy, uy = -fx;                   // profile "up": a fixed side, so the head never flips
+  // the head is part of the tube (see radiusAt); here only eyes and nostrils are added on top
+  const idxAt = (d) => Math.max(1, Math.round((d * R) / ((1 - GAP) * LEN) * N));
+  function drawHead() {
+    for (const side of [1, -1]) {
+      const i = idxAt(1.55), q = pts[i], a = pts[i - 1], b = pts[i + 1];
+      let dx = b.x - a.x, dy = b.y - a.y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      const nx = -dy * side, ny = dx * side, r = R * scale * q.k * radiusAt(i / N);
+      const lit = nx * LX + ny * LY > 0;
+      const ex = q.x + nx * r * 0.64, ey = q.y + ny * r * 0.64;
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(Math.atan2(dy, dx));
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 0.2, r * 0.13, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#010302"; ctx.fill();
+      ctx.lineWidth = Math.max(0.6, r * 0.035); ctx.strokeStyle = lit ? "rgba(140,245,190,.5)" : "rgba(140,245,190,.18)"; ctx.stroke();
+      ctx.beginPath(); ctx.arc(-r * 0.05, -r * 0.03 * side, r * 0.04, 0, Math.PI * 2);
+      ctx.fillStyle = lit ? "rgba(255,255,255,.9)" : "rgba(255,255,255,.25)"; ctx.fill();
+      ctx.restore();
+      const j = idxAt(0.42), p2 = pts[j], a2 = pts[j - 1], b2 = pts[j + 1];
+      let dx2 = b2.x - a2.x, dy2 = b2.y - a2.y; const l2 = Math.hypot(dx2, dy2) || 1; dx2 /= l2; dy2 /= l2;
+      const r2 = R * scale * p2.k * radiusAt(j / N);
+      ctx.beginPath(); ctx.arc(p2.x - dy2 * side * r2 * 0.42, p2.y + dx2 * side * r2 * 0.42, Math.max(0.6, r2 * 0.06), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,.65)"; ctx.fill();
+    }
+  }
+
+  // head and neck: a smooth silhouette (clip) filled with the same shading as the body
+  function drawHeadBody(HM) {
+    const L = [], Rt = [];
+    for (let i = 0; i <= HM + 1; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N, i + 1)];
+      let dx = b.x - a.x, dy = b.y - a.y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      const r = R * scale * pts[i].k * radiusAt(i / N);
+      L.push([pts[i].x - dy * r, pts[i].y + dx * r]); Rt.push([pts[i].x + dy * r, pts[i].y - dx * r]);
+    }
+    const q0 = pts[0], q1 = pts[2];
+    let fx = q0.x - q1.x, fy = q0.y - q1.y; const fl = Math.hypot(fx, fy) || 1; fx /= fl; fy /= fl;
+    const r0 = R * scale * q0.k * 0.9;
+    const path = new Path2D();
+    path.moveTo(L[0][0], L[0][1]);
+    for (let i = 1; i < L.length; i++) path.lineTo(L[i][0], L[i][1]);
+    for (let i = Rt.length - 1; i >= 0; i--) path.lineTo(Rt[i][0], Rt[i][1]);
+    path.bezierCurveTo(Rt[0][0] + fx * r0, Rt[0][1] + fy * r0, L[0][0] + fx * r0, L[0][1] + fy * r0, L[0][0], L[0][1]);
+    path.closePath();
     ctx.save();
-    ctx.transform(fx, fy, ux, uy, h.x, h.y);
-    ctx.scale(r, r);
-    // throat, swallowing the tail tip
-    ctx.fillStyle = "#010302";
-    ctx.beginPath(); ctx.moveTo(.6, .08); ctx.lineTo(1.9, .14); ctx.lineTo(1.8, -.5); ctx.lineTo(.6, -.14); ctx.fill();
-    let g = ctx.createLinearGradient(0, 1.6, 0, -.3);
-    g.addColorStop(0, "#6f9e8e"); g.addColorStop(0.08, "#2c5045"); g.addColorStop(0.4, "#12271f"); g.addColorStop(1, "#050c0a");
-    ctx.fillStyle = g; ctx.fill(SKULL);
-    g = ctx.createLinearGradient(0, -.06, 0, -1.3);
-    g.addColorStop(0, "#14271f"); g.addColorStop(0.6, "#081410"); g.addColorStop(1, "#030806");
-    ctx.fillStyle = g; ctx.fill(JAW);
-    ctx.lineWidth = .06; ctx.strokeStyle = "rgba(90,230,165,.42)"; ctx.stroke(SKULL); ctx.stroke(JAW);
-    // crown gloss
-    ctx.beginPath(); ctx.ellipse(1.15, 1.42, 1.0, .12, -.1, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(220,255,240,.45)"; ctx.fill();
-    // lip line, brow, cheek scales
-    ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = .05;
-    ctx.beginPath(); ctx.moveTo(-.9, -.62); ctx.quadraticCurveTo(1, -.7, 2.5, -.82); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(1.4, 1.12); ctx.quadraticCurveTo(1.95, 1.22, 2.45, 1.0); ctx.stroke();
-    // eye
-    ctx.beginPath(); ctx.arc(1.95, .78, .3, 0, Math.PI * 2); ctx.fillStyle = "#010302"; ctx.fill();
-    ctx.lineWidth = .07; ctx.strokeStyle = "rgba(60,240,138,1)";
-    ctx.shadowColor = "rgba(60,240,138,1)"; ctx.shadowBlur = 14;
-    ctx.stroke(); ctx.shadowBlur = 0;
-    ctx.beginPath(); ctx.ellipse(1.95, .78, .06, .22, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(60,240,138,.85)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(1.85, .9, .07, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
-    // nostril
-    ctx.beginPath(); ctx.ellipse(2.88, .52, .09, .045, .4, 0, Math.PI * 2); ctx.fillStyle = "#000"; ctx.fill();
+    ctx.clip(path);
+    // one smooth gradient for the skull ...
+    const ic = idxAt(1.7), qc = pts[ic], qa = pts[ic - 2], qb = pts[ic + 2];
+    let dx = qb.x - qa.x, dy = qb.y - qa.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+    const nx = -dy, ny = dx, sL = nx * LX + ny * LY, c = 0.5 + 0.24 * sL;
+    const rm = R * scale * qc.k * 1.32;
+    const g = ctx.createLinearGradient(qc.x - nx * rm, qc.y - ny * rm, qc.x + nx * rm, qc.y + ny * rm);
+    g.addColorStop(0, rim(0.15 + 0.35 * Math.max(0, sL)));
+    g.addColorStop(0.07, "#050c0a");
+    g.addColorStop(c - 0.24, "#0a1813");
+    g.addColorStop(c - 0.1, "#1d3a31");
+    g.addColorStop(c - 0.04, "#4c7a6b");
+    g.addColorStop(c, "#a6d8c3");
+    g.addColorStop(c + 0.05, "#3d6559");
+    g.addColorStop(c + 0.15, "#14271f");
+    g.addColorStop(0.93, "#081410");
+    g.addColorStop(1, rim(0.15 + 0.35 * Math.max(0, -sL)));
+    ctx.fillStyle = g; ctx.fill(path);
+    // ... blending into the body's own shading along the neck
+    const base = ctx.globalAlpha;
+    const run = []; for (let i = idxAt(1.9); i <= HM + 1; i++) run.push(i);
+    const span = (1 - GAP) * LEN / R;
+    strokeRun(run, 1.12, (i) => base * sm(((i / N) * span - 1.9) / 1.9));
+    ctx.globalAlpha = base;
     ctx.restore();
+    const edge = new Path2D();
+    edge.moveTo(L[L.length - 1][0], L[L.length - 1][1]);
+    for (let i = L.length - 2; i >= 0; i--) edge.lineTo(L[i][0], L[i][1]);
+    edge.bezierCurveTo(L[0][0] + fx * r0, L[0][1] + fy * r0, Rt[0][0] + fx * r0, Rt[0][1] + fy * r0, Rt[0][0], Rt[0][1]);
+    for (let i = 1; i < Rt.length; i++) edge.lineTo(Rt[i][0], Rt[i][1]);
+    ctx.lineWidth = 0.8; ctx.strokeStyle = "rgba(120,220,175,.12)"; ctx.stroke(edge);
   }
 
   function drawTitle() {
@@ -215,14 +261,16 @@
   }
 
   const RUN = 10;
+  let born = performance.now();
   function frame(dt) {
-    phase = (phase + dt / 28000) % 1;
+    phase = (phase + dt / 34000) % 1;
     yaw += (tYaw + Math.sin(performance.now() / 5200) * 0.26 - yaw) * 0.04;
     pitch += (0.6 + tPitch - pitch) * 0.04;
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.globalAlpha = reduced ? 1 : Math.min(1, (performance.now() - born) / 1400);
     ctx.drawImage(sky, 0, 0);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.lineCap = "butt";
@@ -234,15 +282,16 @@
       project(p[0], p[1], p[2], cyw, syw, cp, sp, pts[i]);
     }
     // runs of consecutive segments, sorted back to front
-    const runs = [];
-    for (let s = 1; s <= N; s += RUN) {
+    const runs = [], HM = idxAt(4.8);
+    for (let s = HM + 1; s <= N; s += RUN) {
       const run = []; let z = 0;
       for (let i = s; i < Math.min(N + 1, s + RUN); i++) { run.push(i); z += pts[i].z; }
-      runs.push({ run, z: z / run.length, zmin: Math.min(...run.map((i) => pts[i].z)) });
+      const zz = z / run.length;
+      runs.push({ run, z: zz });
     }
     const h = pts[0], nb = pts[3];
     let fx = h.x - nb.x, fy = h.y - nb.y; const fl = Math.hypot(fx, fy) || 1; fx /= fl; fy /= fl;
-    const headItem = { head: true, z: h.z - R * 2 };
+    const headItem = { head: true, z: h.z - R * 3.5 };
     const charItems = [];
     for (const c of chars) {
       const i = Math.round(c.v * N);
@@ -265,7 +314,7 @@
       if ((headItem.z > 0) === far) items.push(headItem);
       items.sort((a, b) => b.z - a.z);
       for (const it of items) {
-        if (it.head) drawHead(h, fx, fy, h.k);
+        if (it.head) { drawHeadBody(HM); drawHead(); }
         else strokeRun(it.run);
       }
       for (const it of charItems) if ((it.z > 0) === far && !hidden(it)) drawChar(it.c, it.i);
@@ -295,7 +344,7 @@
   const start = () => {
     paintSky(W, H, DPR);
     if (reduced) { yaw = -0.12; frame(0); return; }
-    cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
+    cancelAnimationFrame(raf); last = born = performance.now(); raf = requestAnimationFrame(loop);
   };
   frame(0);
   (document.fonts && document.fonts.load ? Promise.all([
