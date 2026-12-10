@@ -77,3 +77,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Date: 2026-12-09
 - Evidence: Exhaustive over ALL rational cycles of length K<=32 (2.78e8 necklaces, all b, both signs): max min|x|/b = 17 (b=1), next 13.88 (347/5), 9.11 (b=23,K=19), 1.89 (b=13): council/sessions/20261209-collatz-ii/work/skeptic_idea_cycle_law.c (.out, _25_32.out). Forward search |b|<=127, numerators <=1e8: same maxima + 8.39 (b=29,K=65): skeptic_idea_3xk_cycles_k.c (_small.out). Two code paths agree cycle by cycle. Constant 17 is empirical; shape O(b) believed (heuristic count gcd(b,D)binom(K,m)/(K|D|)); could fail at rare resonant (K,m) where D has a medium divisor. Companion finding: cycle length <= C log b is FALSE (low cycles, K=737 at b=1699).
 - Status: open
+
+### [C-012] theta* = 1 - 1/h*: the optimal exponent in uniform (S) (sup_n f_n(r) <= C r^theta for least residues r) equals 1-1/h*, h*=limsup log max O(y)/log y (Collatz height exponent); believed h*=2 so theta*=1/2. In particular theta=log_3(3/2)=0.369 fails (C must be unbounded).
+- Date: 2026-12-10
+- Evidence: Lower bound f_k(S^k y)>=prod 3/2^{a_i} (proven). Required log10 C for theta=0.369 along path records: 0.40 (y~1e4), 0.95 (1.6e5), 2.44 (1.4e9), 3.73 (3.7e12), 5.26 (1.98e18), growing; ladder 2^j-1 -> 3^j-1 gives exactly theta=0.369 (log10 C=-0.111 for all j); no provable family beats 0.369. Upper side proven only as h*<=1/(5/6-theta). work/skeptic_T011_theta.py (.out), SKEPTIC T016.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: SKEPTIC

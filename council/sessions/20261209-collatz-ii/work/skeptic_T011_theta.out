@@ -1,0 +1,37 @@
+theta=0.3691
+y=                  9663 log10x=   6.96 log10 f>=   2.97  D=log10 C needed >=   0.40  theta_needed(C=1)=0.4271
+y=                 20895 log10x=   7.22 log10 f>=   2.90  D=log10 C needed >=   0.24  theta_needed(C=1)=0.4019
+y=                 26623 log10x=   7.55 log10 f>=   3.12  D=log10 C needed >=   0.34  theta_needed(C=1)=0.4138
+y=                 31911 log10x=   7.61 log10 f>=   3.10  D=log10 C needed >=   0.29  theta_needed(C=1)=0.4078
+y=                 60975 log10x=   8.30 log10 f>=   3.51  D=log10 C needed >=   0.45  theta_needed(C=1)=0.4232
+y=                 77671 log10x=   8.72 log10 f>=   3.83  D=log10 C needed >=   0.61  theta_needed(C=1)=0.4391
+y=                113383 log10x=   8.92 log10 f>=   3.86  D=log10 C needed >=   0.57  theta_needed(C=1)=0.4332
+y=                138367 log10x=   8.97 log10 f>=   3.83  D=log10 C needed >=   0.52  theta_needed(C=1)=0.4268
+y=                159487 log10x=   9.76 log10 f>=   4.56  D=log10 C needed >=   0.95  theta_needed(C=1)=0.4668
+y=                270271 log10x=   9.91 log10 f>=   4.48  D=log10 C needed >=   0.82  theta_needed(C=1)=0.4521
+y=                665215 log10x=  10.24 log10 f>=   4.42  D=log10 C needed >=   0.64  theta_needed(C=1)=0.4315
+y=                704511 log10x=  10.28 log10 f>=   4.43  D=log10 C needed >=   0.64  theta_needed(C=1)=0.4311
+y=            1410123943 log10x=  18.38 log10 f>=   9.23  D=log10 C needed >=   2.44  theta_needed(C=1)=0.5021
+y=            8528817511 log10x=  18.78 log10 f>=   8.85  D=log10 C needed >=   1.92  theta_needed(C=1)=0.4712
+y=           12327829503 log10x=  18.84 log10 f>=   8.75  D=log10 C needed >=   1.80  theta_needed(C=1)=0.4644
+y=           23035537407 log10x=  19.36 log10 f>=   9.00  D=log10 C needed >=   1.85  theta_needed(C=1)=0.4648
+y=           45871962271 log10x=  19.44 log10 f>=   8.78  D=log10 C needed >=   1.60  theta_needed(C=1)=0.4515
+y=           51739336447 log10x=  19.58 log10 f>=   8.87  D=log10 C needed >=   1.64  theta_needed(C=1)=0.4529
+y=           59152641055 log10x=  19.70 log10 f>=   8.93  D=log10 C needed >=   1.66  theta_needed(C=1)=0.4533
+y=           70141259775 log10x=  20.15 log10 f>=   9.30  D=log10 C needed >=   1.87  theta_needed(C=1)=0.4617
+y=           77566362559 log10x=  20.49 log10 f>=   9.60  D=log10 C needed >=   2.03  theta_needed(C=1)=0.4684
+y=          110243094271 log10x=  20.66 log10 f>=   9.62  D=log10 C needed >=   1.99  theta_needed(C=1)=0.4655
+y=          204430613247 log10x=  20.67 log10 f>=   9.36  D=log10 C needed >=   1.73  theta_needed(C=1)=0.4529
+y=          231913730799 log10x=  20.86 log10 f>=   9.50  D=log10 C needed >=   1.80  theta_needed(C=1)=0.4553
+y=          272025660543 log10x=  21.86 log10 f>=  10.43  D=log10 C needed >=   2.36  theta_needed(C=1)=0.4770
+y=          446559217279 log10x=  22.12 log10 f>=  10.47  D=log10 C needed >=   2.31  theta_needed(C=1)=0.4733
+y=          567839862631 log10x=  22.53 log10 f>=  10.77  D=log10 C needed >=   2.46  theta_needed(C=1)=0.4782
+y=          871673828443 log10x=  23.13 log10 f>=  11.19  D=log10 C needed >=   2.65  theta_needed(C=1)=0.4837
+y=         2674309547647 log10x=  23.41 log10 f>=  10.98  D=log10 C needed >=   2.34  theta_needed(C=1)=0.4691
+y=         3716509988199 log10x=  25.84 log10 f>=  13.27  D=log10 C needed >=   3.73  theta_needed(C=1)=0.5136
+y=         9016346070511 log10x=  25.92 log10 f>=  12.97  D=log10 C needed >=   3.40  theta_needed(C=1)=0.5003
+y=   1980976057694848447 log10x=  37.33 log10 f>=  19.03  D=log10 C needed >=   5.26  theta_needed(C=1)=0.5099
+ladder j=10: D=-0.111
+ladder j=20: D=-0.111
+ladder j=40: D=-0.111
+ladder j=80: D=-0.111

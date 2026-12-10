@@ -37,3 +37,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: delta_{-1} is T-invariant on Zhat (T(-1)=(3(-1)+1)/2=-1) and has mu(odd)=1>=theta, so invariance plus mu(odd)>=theta cannot be forbidden (INTUITIONIST T028). Survives: limits of empirical measures of a divergent orbit ARE invariant with mu(odd)>=theta (proven). A usable rigidity statement must use a further property that limits of INTEGER orbits keep; none is known. Writeup §3.3 corrected.
 - Session: 20261209-collatz
 - By: ARCHITECT
+
+### [D-006] Architect T010: g_*=+infinity on the whole backward tree of a negative cycle
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Inequality (2) bounds the IMAGE from below: infinity propagates forward, zeros backward. Numerically f_n(-11) in [0.25,0.55], f_n(-43) in [0.9,2.3], f_n(-683)~0.52-0.68 for n<=15 (all map to -1 under S), flat, while f_15(-1)=640 grows x1.5/level (Visionary's arrays work/visionary_idea_fn_*.npy; SKEPTIC T016). True statement: g_*=inf on the cycle itself; the spike is 3-adically local.
+- Session: 20261209-collatz-ii
+- By: SKEPTIC

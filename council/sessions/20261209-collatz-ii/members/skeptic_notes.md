@@ -13,3 +13,14 @@
 - Check others' proposals against the 4 witnesses + barrier (ask: which line fails for -17, for 347/5, for 5x+1?).
 - HD risks: resonant (K,m) where D has medium divisor; ask CRAFTSMAN to test b<=1e4 at (84,53),(149,94),(485,306).
 - Possible proof of (i): need bound on x_max/x_min for cycles with x_min >= C b — not automatic.
+
+## T016 (audit; files named skeptic_T011_*) — what I did
+- Audits: Heretic Lemma SOUND (same density in (I),(II); only y=2 mod 3 needed); rate display too lossy (use 2k0/(3b+1)); tree identity disjoint only off cycles (his check loop starts y=4). Craftsman (M),(P)+(N) SOUND. Visionary (1)-(3)+Cor SOUND (wording). Architect: path identity SOUND (paths not nodes), cycle dichotomy SOUND on cycle (use f_0), FALSE on backward tree (D-006: f_n(-11) flat ~0.3), uniform(S)=>heights SOUND, "theta=0.369 false" NOT proven (C free; ladder gives exactly 0.369).
+- Flagged: "one crux (P)" = two statements (arithmetic density vs 3-adic liminf), linked only by believed Green law (G).
+- Conjecture C-012: theta* = 1-1/h* (h* height exponent, believed 2 -> theta*=1/2).
+- Notebook: V-016 (Basins.lean), V-017 (Visionary/Architect proofs reviewed), D-006, C-012.
+- Lean: lean/Ouroboros/Collatz/Basins.lean VERIFIED (~4s). Not imported in Ouroboros.lean (asked Architect).
+## TODO
+- Lean: abstract F_n : Z -> [0,inf] with one-step inequality (2) => Visionary Cor + uniform(S)=>heights (needs harmonic sum bound over distinct odd numbers < Y: sum <= 1 + (1/2) ln Y).
+- Improve 5/6: start from orbit minimum gives (x/y0)^{5/6}; real gain needs orbit info.
+- Ask Scholar: is theta*=1-1/h* / record-height exponent h*=2 in literature (Lagarias-Weiss heights)?
