@@ -247,3 +247,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof (induction above); exhaustive check k=4..24, max T^k a/3^m -> 1 from below, no a with ratio>=1: council/sessions/20261210-collatz-iii/work/skeptic_T009_ceiling.c/.out
 - Session: 20261210-collatz-iii
 - By: SKEPTIC
+
+### [V-042] Lean (ARCHITECT T011): ray lemma basin_ray_eventually_above (min B(x_i)->inf along injective backward rays); noFatRay_of_feeder (any delta>=0: feeder bound delta(B(z))<=eps(M) when min B(z)>M, eps->0, => delta(B(x_i))->0 on rays); N_iff_finite_of_P_logFeeder ((P) + rate-free Theorem M in upper log density => [(N) in lower density <=> every orbit finite]); log density (weights 1/(n+1)) with exact Abel identity and chain lowerDensity<=lowerLog<=upperLog<=upperDensity; entrance_trace (V-040) and ceiling_nat T^k a<3^m for a<2^k (V-041) formalized.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, lean/Ouroboros/Collatz/LogDensity.lean; tools/leancheck.py VERIFIED, standard axioms only; lake build passes
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-043] Lean (INTUITIONIST T013): drop_bound 2^k T^k N <= 3^m N + 2^k((3/2)^m-1) (m = odd steps among first k; Syracuse form Syr^n N <= 3^n 2^-A_n N + (3/2)^n); stay_above (orbit > x at time k forces 2^k(x+1) <= 3^m N + 2^k(3/2)^m); limit_close_of_subseq (convergent f, subsequence eventually eps-close to nu => |lim - nu| <= eps). Also checked: the set of odd N with given first-n Syracuse valuation vector v is one residue class mod 2^{|v|+1} (exhaustive n=4, N<2^18, 0 failures; 20 classes mod 2^8 for |v|=7).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T011_drop.lean, tools/leancheck.py VERIFIED, standard axioms; residue check council/sessions/20261210-collatz-iii/work/intuitionist_T011_ld.c/.out
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-044] Barrier inclusion (CRAFTSMAN): if every member of B(z) is >= b and z's orbit first goes below b at p, then B(z) ⊆ pruned b p = {n : first orbit value below b is p}; pruned sets at fixed b are disjoint. Hence for any monotone density delta: delta(B(z)) <= max_p delta(pruned b p) when min B(z) >= b (else B(z) ⊆ above b). feeder_of_FE gives the Architect's hfeed from FE + delta(above b)<=eps b; N_iff_finite_of_P_FE_log: (P)+FE0+log-density above(b)->0 => ((N) iff no divergent orbit).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/craftsman_T01x_barrier.lean (leancheck VERIFIED, standard axioms; imports Feeder.lean, Race.lean). Exact finite-N check c(z)<=E_{Y,N}(eps_Y(z)) for all 4,194,295 z<2^22, N=2^31: 0 violations (council/sessions/20261210-collatz-iii/work/craftsman_T01x_incl.py/.out).
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [V-045] Reduction of averaged UI: with rho(x,s)=P(S_m=s|Y_m=x)/P(S_m=s), g_{m,s}=f_m*rho and E_s int_{g_{m,s}>t} g_{m,s} = P(f_m(Y)rho(Y,S)>t) <= int_{f_m>t/M} f_m + P(rho>M). Hence (UI', averaged over s; this suffices for the stopping-time form of the HERETIC transfer) follows from V-019 + (LA): rho tight uniformly in m. Also exact: G_m(x,s)<=G_m(x,s+2) (count of gap sequences; last-gap peeling, 3^{m-1}2^{-s} mod 3^m depends on s mod 2).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T011_UIsplit.lean (tail_mul_le, tail_add_subset; VERIFIED, standard axioms). Monotonicity: paper proof T015 sec.5 + exhaustive check m<=13 in work/heretic_T011_LA.py/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC

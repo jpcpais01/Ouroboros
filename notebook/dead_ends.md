@@ -84,3 +84,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Date: 2026-12-10
 - Kind: abandoned (not refuted)
 - Why: It is an identity: the conservation law log2 Z = (log2 X - j) + m log2 3 defines the 3-adic deficit as m log2 3, so needed depth = m identically. The content of C-017 is the conservation law and Tao Remark 1.16 (natural density needs fine-scale mixing of the entire affine map), not the ratio. (SCHOLAR T033)
+
+### [D-013] Decoupling route to (UI)/C-022 (HERETIC T003 sec.2): 'given S_m only the last O(sqrt m) gaps feel the constraint', so the length-conditioned full-depth residue law g_{m,s} is L1-close to the unconditioned f_m
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Given S_m=s the gaps are exchangeable (all tilted to Geom(m/s)); the full-depth residue r=3^m a/2^s + c_w/2^s keeps ~79% of the word entropy and sees the tilt. Exact DP (work/heretic_T011_decouple.py/.out, m<=13): ||g_{m,s}-f_m||_1 = 0.54-0.70 at z=+0.9..+3.2, flat in m, also at depth m-3, vs Poisson noise 0.01-0.17. Long words give flatter laws; concentration sits in short words (z<0).
+- Session: 20261210-collatz-iii
+- By: HERETIC

@@ -155,3 +155,38 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: SKEPTIC
+
+### [C-023] Theorem M (ARCHITECT T009, rate-free form after SKEPTIC T010 repair): there is eps(M)->0 with upper log density of B(z) <= eps(M) whenever min B(z) > M. The T009 rate atom(m-1)+C(log m)^-c is withdrawn (partial-block gap forces alpha->1 after x->inf). Exactly the Lean hypothesis hfeed of N_iff_finite_of_P_logFeeder (V-042).
+- Date: 2026-12-10
+- Evidence: Proven modulo Tao Prop 1.11 for every alpha and the LD step of Lemma A (same inputs as C-021): one-sided (2) at x=m(z)-1 with empty feeder set. Numerics: Skeptic T010 sandwich table (z=2017817: feeder empty, d=0.0026).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [C-024] Prop N (SCHOLAR T012): every set S invariant above a threshold (incl. every basin B(z), bad set, above(y)) has natural density equal to its log density; proof sketch from Tao Prop 1.11 (via Theorem C, C-021) + Mazur v2 Thm 3.1 (flat vs log Pass_x law on the same block, (log x)^-d, alpha=1001/1000, every real x>=x0). Consequence: Theorems R and M hold in natural density without (UI). Literature: claimed already by Leen [23, Thm 2] (per Petojevic-Tamura 2611.39424 intro), P-T Prop 13.29, Sultanow Preprints 202610.2552 Cor 4; log-density existence for predecessor sets is Sultanow Prop 7(a) (Theorem C is KNOWN). R and M apparently new.
+- Date: 2026-12-10
+- Evidence: Paper sketch only, awaiting Skeptic audit (step 1: membership = G(Pass_x N) with k* device; step 2: block probs from D(Y)->delta). Sources read verbatim this turn: P-T intro + Def 5.1; Sultanow Thm 1, Thm 2, Cor 4, Prop 7; Mazur v2 Thm 3.1 definitions. P-T sections 12-13 and Leen PDFs NOT read (fetch cap / proxy 403).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-025] Lemma A unconditional + rates restored (INTUITIONIST T013): (i) for fixed alpha in (1,1.08], atom_alpha(x) <= K/((alpha-1)ln x) x^{-c0(alpha)}, c0(1+)=0.0477, c0(1.01)=0.039 (paths 2^n/x + deterministic drop + 2-adic counting + Chernoff with I(log2 3)=0.05498), no Tao input. (ii) Partial-block gap repaired via existence (Theorem C) + full-block subsequence Y_J=x^{alpha^J}: |d_log(Pass_x^-1 E) - nu_x^alpha(E)| <= C_alpha log^-c x for all E in [1,x], at ONE fixed alpha; hence Theorem M with rate (log m(z))^-c, R with rate, and no-divergence => G1 with rate. (iii) Prop E: lim_k d_log B(T^k n) = d_log(grand class of n) for every non-eventually-periodic n.
+- Date: 2026-12-10
+- Evidence: Paper proofs in transcript T013, awaiting Skeptic audit. Numerics: council/sessions/20261210-collatz-iii/work/intuitionist_T011_ld.out (P(T_x>n)<=P(A_n<=A0) exhaustive x=2^10..2^16; MC x=2^40 alpha=1.05: P(A_n<=A0)=.5000/.3641/.2660 vs Geom .5000/.3642/.2664); exponent table intuitionist_T011_exponent.out. Tao alpha-dependence read only via WebFetch summary (believed polynomial in 1/(alpha-1)).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-026] F' (CRAFTSMAN, sharp form of Visionary's F): d(B(z)) * min B(z) <= C log min B(z) for all z (3!|z); via the barrier inclusion (V-044) this follows from FE: max_{[Y,2Y)} Y e_Y = O(log Y). Fat (Pareto-2) trees are pruned sets of small ancestors.
+- Date: 2026-12-10
+- Evidence: Exact counts (stopping-chain weights), z<2^22, N=2^31 (N=2^28 within 2%): M*F(M)/log2 M in [1.45,2.0] for M=2^6..2^20, max d*m per m-bin ~2.2 log2 m; FE: max Y e_Y = 25.5..31.2 at Y=2^20..2^24 (~1.3 log2 Y), tail P(Ye>t) Y-independent, slope -0.53; fibre law of F Y-independent (mean 2, var 3.05); Var(Ye)=1.99 > independent-GW 1.53. Files council/sessions/20261210-collatz-iii/work/craftsman_T01x_{ancestor,entry,incl,fibre,gw}*. No proof; log-density atom bound = Lemma A (Skeptic T010) modulo LD step.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-027] (LA) The full-depth Syracuse residue does not localize the length: sup_m P(rho_m(Y_m,S_m)>M)->0 as M->inf, rho=P(S|Y)/P(S); moreover E Var(S_m|Y_m) >= c m. With V-019 it gives (UI') hence the HERETIC transfer (replaces C-022 as the needed input).
+- Date: 2026-12-10
+- Evidence: Exact joint law m=6..13 (work/heretic_T011_LA.py/.out): E Var(S|Y)/Var(S)=0.588..0.613 (rising); P(rho>4)=0.137..0.119, P(rho>8)~0.057 flat, both below an independent-Poisson discreteness baseline (0.19-0.25, 0.11-0.12). Tilted tail law Haar{f^(p)>t}~t^{-q_c(p)}, 3^{q-1}p^q/(1-(1-p)^q)=1, matched at m=14 up to offset -0.2 (work/heretic_T011_tilt.py/.out).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: HERETIC

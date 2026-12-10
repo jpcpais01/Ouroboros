@@ -21,3 +21,10 @@
 - Plan: Phase A secure M (Skeptic audit, Intuitionist+Visionary prove Lemma A, Scholar read Leen/P-T/Mazur, Craftsman test max{d(B(z)): m(z)>=M}). Phase B natural transfer, rates. Phase C hard core (D): TR first.
 - Lean I own: (1) basin_ray_eventually_above (min B(x_i)->inf); (2) noFatRay_of_feeder skeleton, instantiate lowerDensity. Also later Lemma A class-2. Bridge lowerDensity <= upper log density (Abel) needs a log-density def (not in library yet).
 - Watch: Lemma A danger = passages landing far below x (weight 1/p).
+
+## T011 (lean) — posted
+- Files: lean/Ouroboros/Collatz/Feeder.lean (ray lemma, noFatRay_of_feeder, N_iff_finite_of_P_(log)Feeder, Enters/entrance_trace, oddSteps/ceiling_nat), LogDensity.lean (hw, harm, logSum, logCnt, upper/lowerLogDensity, logSum_eq Abel, density_chain, upperLogDensity_mono/nonneg). Imported in Ouroboros.lean; lake build OK; leancheck VERIFIED std axioms. NOT git-committed.
+- Log density uses weights 1/(n+1); equivalence with 1/n convention only in docstring (not proved). Could add if anyone needs it.
+- Theorem M now rate-free (C-entry added, V-042 for Lean). Rate needs Prop 1.11 constants polynomial in (alpha-1)^-1.
+- Next Lean: Lemma A class-2 bijection; S1 with f_n as hypothesis; Prop 1.11 as hypothesis => identity (2) => hfeed (needs Intuitionist's LD step).
+- Asked Skeptic to re-read entrance_trace/ceiling_nat statements. Next speaker suggested: Scholar (Leen [23]/P-T 13.29).

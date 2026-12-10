@@ -13,3 +13,5 @@ import Ouroboros.Collatz.CovariantModel
 import Ouroboros.Collatz.CovModel
 import Ouroboros.Collatz.Fresh
 import Ouroboros.Collatz.Coalescence
+import Ouroboros.Collatz.LogDensity
+import Ouroboros.Collatz.Feeder
