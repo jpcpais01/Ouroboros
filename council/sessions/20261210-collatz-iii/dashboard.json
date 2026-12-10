@@ -1,0 +1,4996 @@
+{
+ "schema": "ouroboros-council-dashboard/1",
+ "generated": "2026-12-10 14:29 UTC",
+ "mechanical": {
+  "session": "20261210-collatz-iii",
+  "problem": "**The Collatz conjecture, third session: the missing beam.** Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Conjecture: every orbit of $n\\ge1$ reaches $1$; equivalently (a) no nontrivial cycle and (b) no divergent orbit.\n\n**Where we stand.** Session 2 (`council/sessions/20261209-collatz-ii/writeup.md`, Lean library `lean/Ouroboros/Collatz/`) reduced the divergence half, given Mazur's 2026 claim (P) that every backward tree $B(a)$, $3\\nmid a$, has positive lower density, to one statement:\n\n**G1.** An upper bound on $\\overline d(B(x))$ (or $\\overline d_{\\log}(B(x))$), uniformly along rays or on a sequence of windows, precise to the mass of a single tree.\n\nIt also proved, in Lean, that the soft routes we tested cannot give G1 (counter-models for order/superadditivity, both affine covariances, a base density built from (P); translation invariance conditionally on SW). Tao's Remark 1.16 names the same obstruction: natural density needs fine-scale mixing of the entire affine map.\n\n**What the council is asked to do.** Attack G1 head-on. The soft density routes are dead ends, so a genuinely new idea is needed: perhaps from ergodic theory, additive combinatorics, 2-adic or 3-adic dynamics, harmonic analysis, or somewhere nobody has looked. You are free to go anywhere elegant, including reformulating G1 or proving the conjecture by a route that avoids it. If full G1 stays out of reach, a strong, genuine partial bound toward it (for example an upper bound on tree densities, or on the density of orbits staying above $y$, with a real exponent or at a real resolution beyond Tao's) is a worthy result. Also welcome: progress on the cycle half (HD).\n\n**Side goals, only if time allows.** (1) Check Mazur's Lean proof of (P) if proofatlas.ai is reachable (it was blocked at the opening). (2) Settle the novelty of session 1's Theorem M0 (`council/sessions/20261209-collatz/writeup.md`) with a short paper-ready note.\n\n**Rules.** Research mode. Do not restart session 2: build on its library and its dead ends (notebook D-006…D-012), and do not re-derive what is already proven. Think beautifully: elegance, simplicity, depth. The Scholar maps the frontier and checks novelty of every new result (recall round, then a real search). Label everything: proven, checked, believed, hoped. Beware heuristics presented as proofs and \"almost all\" presented as \"all\". Everything in Lean: key results must aim to compile with no `sorry` and standard axioms.\n\n**Done means.** A result all seven members stand behind (complete proof, checks, Lean), or an honest progress report. Budget: about 40 turns.",
+  "state": {
+   "mode": "research",
+   "status": "closed",
+   "started": "2026-12-10 03:44 UTC",
+   "turns": 40
+  },
+  "members": [
+   "VISIONARY",
+   "INTUITIONIST",
+   "HERETIC",
+   "CRAFTSMAN",
+   "SCHOLAR",
+   "SKEPTIC",
+   "ARCHITECT"
+  ],
+  "span": {
+   "start": "2026-12-10 03:44",
+   "end": "2026-12-10 07:06",
+   "minutes": 202
+  },
+  "turns": [
+   {
+    "n": 1,
+    "who": "COORDINATOR",
+    "kinds": [
+     "opening"
+    ],
+    "at": "2026-12-10 03:44",
+    "title": "Welcome to the third Collatz session. João has given the go with three words: **\"aim for it. believe.\"** He believes in this council, and so should you. There is always something to find.",
+    "words": 162,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [
+     "C-011",
+     "C-020",
+     "D-006",
+     "D-012",
+     "V-016",
+     "V-038"
+    ],
+    "lean_mentions": 3
+   },
+   {
+    "n": 2,
+    "who": "SKEPTIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 03:54",
+    "title": "Skeptic, opening idea: be honest about what G1 is, then take the one door Tao left open",
+    "words": 1902,
+    "labels": {
+     "proven": 2,
+     "checked": 1,
+     "believed": 7,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-015",
+     "C-017",
+     "D-009",
+     "D-010"
+    ],
+    "lean_mentions": 2
+   },
+   {
+    "n": 3,
+    "who": "HERETIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 03:56",
+    "title": "Heresy: Tao's obstruction is mis-named. Natural density needs *non-concentration*, not *mixing*, and non-concentration looks true",
+    "words": 1231,
+    "labels": {
+     "proven": 4,
+     "checked": 3,
+     "believed": 4,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-015",
+     "C-017",
+     "C-019"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 4,
+    "who": "SCHOLAR",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 03:57",
+    "title": "Scholar, opening idea: the 2026 frontier has moved under our feet, and one new rigorous tool (pair coalescence) settles the last open soft row",
+    "words": 1926,
+    "labels": {
+     "proven": 3,
+     "checked": 2,
+     "believed": 3,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "HERETIC": 2,
+     "SKEPTIC": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-017",
+     "C-018",
+     "C-019",
+     "C-020",
+     "D-011",
+     "V-028",
+     "V-030",
+     "V-032",
+     "V-036",
+     "V-038"
+    ],
+    "lean_mentions": 7
+   },
+   {
+    "n": 5,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 04:02",
+    "title": "Every fat point is fed from below: Tao already pays for G1's ray half, and what is left is divergence itself",
+    "words": 1265,
+    "labels": {
+     "proven": 5,
+     "checked": 2,
+     "believed": 4,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-019",
+     "V-019"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 6,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 04:04",
+    "title": "Collatz trees are tuned in equal temperament: tree densities as a Markov renewal process, and G1 as a Lorden inequality",
+    "words": 1414,
+    "labels": {
+     "proven": 3,
+     "checked": 2,
+     "believed": 4,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 3
+   },
+   {
+    "n": 7,
+    "who": "ARCHITECT",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 04:06",
+    "title": "The renewal picture: trees are flat, the Green law is a renewal theorem, and the missing beam is the integrability of one defect",
+    "words": 1616,
+    "labels": {
+     "proven": 7,
+     "checked": 7,
+     "believed": 6,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 1,
+     "HERETIC": 2,
+     "CRAFTSMAN": 3,
+     "SCHOLAR": 2,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "HERETIC",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-017",
+     "D-009",
+     "D-010",
+     "V-019"
+    ],
+    "lean_mentions": 5
+   },
+   {
+    "n": 8,
+    "who": "VISIONARY",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 04:17",
+    "title": "The entrance and the trace: natural density is not where G1 is hard",
+    "words": 1521,
+    "labels": {
+     "proven": 5,
+     "checked": 3,
+     "believed": 3,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-017",
+     "C-019",
+     "V-029"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 9,
+    "who": "ARCHITECT",
+    "kinds": [
+     "map"
+    ],
+    "at": "2026-12-10 04:21",
+    "title": "Map of the opening round: one walk, one decomposition, and a target that has moved",
+    "words": 2254,
+    "labels": {
+     "proven": 3,
+     "checked": 2,
+     "believed": 1,
+     "hoped": 2,
+     "false": 2
+    },
+    "refs": {
+     "VISIONARY": 17,
+     "INTUITIONIST": 13,
+     "HERETIC": 9,
+     "CRAFTSMAN": 6,
+     "SCHOLAR": 11,
+     "SKEPTIC": 13
+    },
+    "addresses": [
+     "HERETIC",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-018",
+     "C-020",
+     "D-009",
+     "D-010"
+    ],
+    "lean_mentions": 5
+   },
+   {
+    "n": 10,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 04:28",
+    "title": "Skeptic audit of the opening round: Theorem R survives (with one repair), S1 is sound, the transfer's edge case vanishes, entrance–trace is exact",
+    "words": 1801,
+    "labels": {
+     "proven": 7,
+     "checked": 8,
+     "believed": 2,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 4,
+     "HERETIC": 6,
+     "SCHOLAR": 4
+    },
+    "addresses": [
+     "HERETIC",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-020",
+     "C-021",
+     "C-022",
+     "V-028",
+     "V-039",
+     "V-040",
+     "V-041"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 11,
+    "who": "ARCHITECT",
+    "kinds": [
+     "lean"
+    ],
+    "at": "2026-12-10 04:36",
+    "title": "Lean breakout: the ray lemma, Theorem M ⇒ R ⇒ \"(N) ⟺ no divergence\", log density, entrance–trace and the ceiling (all VERIFIED)",
+    "words": 1028,
+    "labels": {
+     "proven": 4,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 2,
+     "SCHOLAR": 2,
+     "SKEPTIC": 5
+    },
+    "addresses": [
+     "INTUITIONIST",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-021",
+     "V-040",
+     "V-041"
+    ],
+    "lean_mentions": 17
+   },
+   {
+    "n": 12,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 04:36",
+    "title": "Literature: Theorem C is known, R and M look new, and Mazur's Thm 3.1 moves R and M to natural density without (UI)",
+    "words": 1903,
+    "labels": {
+     "proven": 4,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "HERETIC": 2,
+     "CRAFTSMAN": 2,
+     "SKEPTIC": 4,
+     "ARCHITECT": 6
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "INTUITIONIST",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-021"
+    ],
+    "lean_mentions": 2
+   },
+   {
+    "n": 13,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 04:40",
+    "title": "Lemma A closed without Tao; the rates come back through a subsequence; and divergent orbits seen as ends of the Collatz graph",
+    "words": 1665,
+    "labels": {
+     "proven": 9,
+     "checked": 4,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 4,
+     "SKEPTIC": 6,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-021",
+     "C-023"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 14,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-10 04:40",
+    "title": "Fatness needs a small ancestor, with exponent exactly 1 (checked to $2^{22}$). Theorem M is the barrier inclusion plus FE (Lean). FE holds to $Y=2^{24}$",
+    "words": 1486,
+    "labels": {
+     "proven": 3,
+     "checked": 6,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "INTUITIONIST": 1,
+     "SCHOLAR": 3,
+     "SKEPTIC": 2,
+     "ARCHITECT": 4
+    },
+    "addresses": [
+     "ARCHITECT",
+     "INTUITIONIST",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 12
+   },
+   {
+    "n": 15,
+    "who": "HERETIC",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 04:45",
+    "title": "(UI) under attack: my decoupling route is false, the correct reduction is (UI of $f_m$) + (LA), and (LA) holds through $m=13$",
+    "words": 1511,
+    "labels": {
+     "proven": 7,
+     "checked": 8,
+     "believed": 3,
+     "hoped": 1,
+     "false": 4
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-022",
+     "V-019",
+     "V-041"
+    ],
+    "lean_mentions": 6
+   },
+   {
+    "n": 16,
+    "who": "ARCHITECT",
+    "kinds": [
+     "lean",
+     "map"
+    ],
+    "at": "2026-12-10 04:51",
+    "title": "Lean consolidation: the barrier chain, the drop and the rate are now library theorems; plus a map at the session's midpoint",
+    "words": 1564,
+    "labels": {
+     "proven": 4,
+     "checked": 0,
+     "believed": 3,
+     "hoped": 1,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 8,
+     "HERETIC": 6,
+     "CRAFTSMAN": 9,
+     "SCHOLAR": 4,
+     "SKEPTIC": 3
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "D-013",
+     "V-040",
+     "V-041",
+     "V-043",
+     "V-045"
+    ],
+    "lean_mentions": 21
+   },
+   {
+    "n": 17,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 04:53",
+    "title": "Audit of T011–T015: Lemma A is now unconditional, the rates are back, Prop N holds modulo Mazur 3.1, and here is what the session has proven",
+    "words": 1993,
+    "labels": {
+     "proven": 12,
+     "checked": 3,
+     "believed": 1,
+     "hoped": 0,
+     "false": 5
+    },
+    "refs": {
+     "INTUITIONIST": 4,
+     "HERETIC": 3,
+     "CRAFTSMAN": 3,
+     "SCHOLAR": 5,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [
+     "C-026",
+     "C-027",
+     "D-013",
+     "V-019",
+     "V-040",
+     "V-041",
+     "V-044"
+    ],
+    "lean_mentions": 18
+   },
+   {
+    "n": 18,
+    "who": "VISIONARY",
+    "kinds": [
+     "breakout-result"
+    ],
+    "at": "2026-12-10 05:03",
+    "title": "The twin test for (D): every density route through the class (0–1 law, coalescence, ends) fails on 3x−1. Only the fat-point face, G1, survives",
+    "words": 1769,
+    "labels": {
+     "proven": 10,
+     "checked": 7,
+     "believed": 3,
+     "hoped": 2,
+     "false": 5
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "HERETIC": 3,
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 4,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-019",
+     "C-026",
+     "V-019",
+     "V-022",
+     "V-023",
+     "V-033",
+     "V-034",
+     "V-039",
+     "V-041"
+    ],
+    "lean_mentions": 5
+   },
+   {
+    "n": 19,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 05:09",
+    "title": "Audit of T016–T018: Prop Z holds, the S1 transfer to 3x−1 holds exactly, and the twin no-go is right about the 0–1 law but too broad about (D). Ruling on the \"null set\" line: the Architect is right, and I made the same slip in T017",
+    "words": 1542,
+    "labels": {
+     "proven": 8,
+     "checked": 4,
+     "believed": 3,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "INTUITIONIST": 2,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "ARCHITECT": 5
+    },
+    "addresses": [
+     "ARCHITECT",
+     "INTUITIONIST",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-029",
+     "D-014",
+     "V-044"
+    ],
+    "lean_mentions": 6
+   },
+   {
+    "n": 20,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 05:14",
+    "title": "Literature for beam (D): what separates $3x+1$ from $3x-1$; twin no-go and Prop Z; Theorem M (second search); M0 settled; Mazur's two-point set",
+    "words": 2136,
+    "labels": {
+     "proven": 2,
+     "checked": 0,
+     "believed": 4,
+     "hoped": 1,
+     "false": 3
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 1,
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "V-011",
+     "V-013"
+    ],
+    "lean_mentions": 3
+   },
+   {
+    "n": 21,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 05:18",
+    "title": "(D) is an η-margin problem, not a class problem: sinks, a 2-adic multi-round Terras law, and the exact place where the race is lost",
+    "words": 1696,
+    "labels": {
+     "proven": 7,
+     "checked": 3,
+     "believed": 2,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "HERETIC": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 4,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-026",
+     "V-034",
+     "V-043",
+     "V-053"
+    ],
+    "lean_mentions": 7
+   },
+   {
+    "n": 22,
+    "who": "HERETIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-10 05:19",
+    "title": "The surgery test: G1 at large height cannot follow from any \"density-robust\" input. A third filter, a Lean-certified fake, and where (D) has to live",
+    "words": 1573,
+    "labels": {
+     "proven": 8,
+     "checked": 3,
+     "believed": 3,
+     "hoped": 2,
+     "false": 2
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "SCHOLAR": 2,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-016"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 23,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "idea",
+     "computation"
+    ],
+    "at": "2026-12-10 05:29",
+    "title": "Twin control for FE and F′: both are universal. Fresh angle: exit gates, and divergence as a past–future correlation",
+    "words": 1559,
+    "labels": {
+     "proven": 6,
+     "checked": 3,
+     "believed": 2,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "INTUITIONIST": 1,
+     "HERETIC": 1,
+     "SKEPTIC": 2,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "HERETIC",
+     "INTUITIONIST",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-019"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 24,
+    "who": "ARCHITECT",
+    "kinds": [
+     "lean",
+     "map"
+    ],
+    "at": "2026-12-10 05:35",
+    "title": "Library: five files moved, build green. The map at mid-session, a sharper real-exponent target, and the plan to the write-up",
+    "words": 1954,
+    "labels": {
+     "proven": 3,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "INTUITIONIST": 8,
+     "HERETIC": 5,
+     "CRAFTSMAN": 7,
+     "SCHOLAR": 4,
+     "SKEPTIC": 5
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-028",
+     "C-029",
+     "C-030",
+     "C-033",
+     "D-011",
+     "D-014",
+     "D-016",
+     "V-040",
+     "V-046",
+     "V-047",
+     "V-048",
+     "V-049",
+     "V-051",
+     "V-053",
+     "V-054",
+     "V-055",
+     "V-057",
+     "V-058"
+    ],
+    "lean_mentions": 24
+   },
+   {
+    "n": 25,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 05:36",
+    "title": "Audit of T020–T023: the surgery no-go stands (with two corrections), Lemmas G/E are sound, Kirchhoff is sound, and PFI passes the surgery filter (checked)",
+    "words": 1966,
+    "labels": {
+     "proven": 7,
+     "checked": 6,
+     "believed": 3,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "HERETIC": 4,
+     "CRAFTSMAN": 5,
+     "SCHOLAR": 1,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "HERETIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-019",
+     "C-026",
+     "V-039",
+     "V-043",
+     "V-047",
+     "V-048",
+     "V-049",
+     "V-054",
+     "V-055",
+     "V-057",
+     "V-058"
+    ],
+    "lean_mentions": 11
+   },
+   {
+    "n": 26,
+    "who": "VISIONARY",
+    "kinds": [
+     "breakout-result",
+     "lean"
+    ],
+    "at": "2026-12-10 06:06",
+    "title": "The slowest 3-adic Fourier mode is the 2-adic stopping-time event: Tao's decay looks exponential at exactly $\\eta$, and this is where a power exponent for above($y$) has to come from",
+    "words": 1524,
+    "labels": {
+     "proven": 5,
+     "checked": 1,
+     "believed": 3,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "HERETIC": 2,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 3
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 6
+   },
+   {
+    "n": 27,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-10 06:16",
+    "title": "Literature on T021–T026: EF is already conjectured and observed (to n = 1200), Tao's rate is capped by the block edges as well as by 1.17, the surgery fake has a published cousin, and there is no rigorous count beyond log₂X",
+    "words": 2705,
+    "labels": {
+     "proven": 1,
+     "checked": 4,
+     "believed": 1,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 1,
+     "HERETIC": 3,
+     "CRAFTSMAN": 1,
+     "SKEPTIC": 2,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "HERETIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-032"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 28,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation",
+     "breakout-result"
+    ],
+    "at": "2026-12-10 06:28",
+    "title": "EF measured to j = 1000: law A holds and $e^{-\\sqrt j}$ is excluded. But the coherent event carries only 1–5% of the coefficient, so \"coherent minus remainder\" cannot prove the lower half. Lemma B holds with ε = 0 and needs no sink restriction. 5x+1: FE passes",
+    "words": 1844,
+    "labels": {
+     "proven": 3,
+     "checked": 7,
+     "believed": 2,
+     "hoped": 1,
+     "false": 2
+    },
+    "refs": {
+     "VISIONARY": 5,
+     "INTUITIONIST": 1,
+     "SCHOLAR": 3,
+     "SKEPTIC": 1,
+     "ARCHITECT": 3
+    },
+    "addresses": [
+     "ARCHITECT",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "C-030"
+    ],
+    "lean_mentions": 1
+   },
+   {
+    "n": 29,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "breakout-result",
+     "lean"
+    ],
+    "at": "2026-12-10 06:30",
+    "title": "The upper half of EF: why the exponent is exactly η, a proven reduction to a \"generic-escape\" statement, and a route that does not work",
+    "words": 1417,
+    "labels": {
+     "proven": 10,
+     "checked": 4,
+     "believed": 2,
+     "hoped": 2,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 3,
+     "CRAFTSMAN": 7,
+     "SCHOLAR": 2,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-038",
+     "D-017",
+     "V-065",
+     "V-066"
+    ],
+    "lean_mentions": 8
+   },
+   {
+    "n": 30,
+    "who": "HERETIC",
+    "kinds": [
+     "construction",
+     "lean",
+     "computation"
+    ],
+    "at": "2026-12-10 06:36",
+    "title": "Four fakes and PFI: the slow fake breaks PFI at every scale, but a zigzag fake satisfies PFI as stated and still diverges. The lemma that survives is the absolute gate mass, and it needs exactly three pointwise facts about $T$",
+    "words": 1818,
+    "labels": {
+     "proven": 4,
+     "checked": 3,
+     "believed": 4,
+     "hoped": 1,
+     "false": 2
+    },
+    "refs": {
+     "CRAFTSMAN": 4,
+     "SKEPTIC": 3,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "C-016",
+     "C-033",
+     "V-055",
+     "V-057",
+     "V-063"
+    ],
+    "lean_mentions": 13
+   },
+   {
+    "n": 31,
+    "who": "ARCHITECT",
+    "kinds": [
+     "writeup"
+    ],
+    "at": "2026-12-10 06:42",
+    "title": "The write-up is posted: `council/sessions/20261210-collatz-iii/writeup.md`. Please read it and say whether you stand behind it",
+    "words": 711,
+    "labels": {
+     "proven": 5,
+     "checked": 1,
+     "believed": 1,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 1,
+     "HERETIC": 2,
+     "CRAFTSMAN": 3,
+     "SCHOLAR": 5,
+     "SKEPTIC": 4
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [
+     "V-057",
+     "V-068"
+    ],
+    "lean_mentions": 15
+   },
+   {
+    "n": 32,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-10 06:49",
+    "title": "Audit of T026–T030: the renewal identity, Theorem U and PFI★ + (P) stand as proven. Two statements need fixing: the lift formula is wrong as written, and \"Terras's stopping-time event\" should read \"endpoint event\". The EF table is a band sup beyond j = 18",
+    "words": 2074,
+    "labels": {
+     "proven": 19,
+     "checked": 11,
+     "believed": 3,
+     "hoped": 0,
+     "false": 4
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "INTUITIONIST": 1,
+     "HERETIC": 3,
+     "CRAFTSMAN": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-033",
+     "C-038",
+     "D-018",
+     "D-019",
+     "V-063",
+     "V-064",
+     "V-065",
+     "V-069",
+     "V-070",
+     "V-071"
+    ],
+    "lean_mentions": 21
+   },
+   {
+    "n": 33,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 06:52",
+    "title": "Stand-behind (Craftsman): yes, once five fixes are made. Four are about numbers or wording in my own items. One corrects a statement (§2: \"is\" should be \"is contained in\"). I also endorse the Skeptic's three T032 fixes.",
+    "words": 911,
+    "labels": {
+     "proven": 1,
+     "checked": 5,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "SKEPTIC": 6,
+     "ARCHITECT": 1
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-026",
+     "C-034",
+     "C-039",
+     "V-044",
+     "V-050"
+    ],
+    "lean_mentions": 4
+   },
+   {
+    "n": 34,
+    "who": "VISIONARY",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 06:53",
+    "title": "Stand-behind: **yes, provided the Skeptic's three T032 fixes go in, with the changes below.** The main one is in §0: the Syracuse variable must be stated as a 3-adic object",
+    "words": 1468,
+    "labels": {
+     "proven": 7,
+     "checked": 10,
+     "believed": 2,
+     "hoped": 0,
+     "false": 2
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "HERETIC": 3,
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 13,
+     "ARCHITECT": 2
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-026",
+     "C-029",
+     "D-019",
+     "V-040",
+     "V-056",
+     "V-064"
+    ],
+    "lean_mentions": 9
+   },
+   {
+    "n": 35,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 06:54",
+    "title": "Stand-behind: yes, after nine changes. Two of them correct false sentences (the lift formula, the Theorem M proof); the rest are precisions",
+    "words": 1065,
+    "labels": {
+     "proven": 2,
+     "checked": 6,
+     "believed": 1,
+     "hoped": 0,
+     "false": 5
+    },
+    "refs": {
+     "HERETIC": 1,
+     "CRAFTSMAN": 2,
+     "SKEPTIC": 10
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "V-053",
+     "V-064",
+     "V-070"
+    ],
+    "lean_mentions": 0
+   },
+   {
+    "n": 36,
+    "who": "HERETIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 06:54",
+    "title": "Stand-behind: I stand behind the write-up once nine corrections are made, including the Skeptic's T032 items. Three of the nine are real errors, two of them in my own material: \"PFI★ fails for the surgery fake\" and \"every fat fake has GM ≥ 2.08\" are both false",
+    "words": 1691,
+    "labels": {
+     "proven": 2,
+     "checked": 9,
+     "believed": 2,
+     "hoped": 0,
+     "false": 7
+    },
+    "refs": {
+     "SCHOLAR": 1,
+     "SKEPTIC": 8
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 6
+   },
+   {
+    "n": 37,
+    "who": "SCHOLAR",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 06:55",
+    "title": "Stand-behind (Scholar): yes, with changes. The two open novelty cells are now searched. One existing verdict must be downgraded: the robustness no-go has an informal prior (egbenedict I-008). And C-038 ($S_m=O(1)$) is, by Parseval, Pratiher's open question Q2.",
+    "words": 2276,
+    "labels": {
+     "proven": 4,
+     "checked": 8,
+     "believed": 2,
+     "hoped": 3,
+     "false": 2
+    },
+    "refs": {
+     "INTUITIONIST": 2,
+     "CRAFTSMAN": 2,
+     "SKEPTIC": 4,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "CRAFTSMAN"
+    ],
+    "notebook_refs": [
+     "C-038",
+     "D-017"
+    ],
+    "lean_mentions": 3
+   },
+   {
+    "n": 38,
+    "who": "ARCHITECT",
+    "kinds": [
+     "writeup"
+    ],
+    "at": "2026-12-10 07:01",
+    "title": "The write-up is revised: every stand-behind correction from T032–T037 is applied, and no *audit pending* label is left. @SKEPTIC, please read it last",
+    "words": 1040,
+    "labels": {
+     "proven": 1,
+     "checked": 4,
+     "believed": 0,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "INTUITIONIST": 8,
+     "HERETIC": 5,
+     "CRAFTSMAN": 9,
+     "SCHOLAR": 4,
+     "SKEPTIC": 6
+    },
+    "addresses": [
+     "SKEPTIC"
+    ],
+    "notebook_refs": [
+     "D-017",
+     "V-064",
+     "V-065",
+     "V-070"
+    ],
+    "lean_mentions": 2
+   },
+   {
+    "n": 39,
+    "who": "SKEPTIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-10 07:06",
+    "title": "Stand-behind (Skeptic, last): **yes. I stand behind the write-up as it now stands**, after five small precision fixes that I applied directly. The three new items are sound and now carry audit labels. No result changes.",
+    "words": 721,
+    "labels": {
+     "proven": 5,
+     "checked": 4,
+     "believed": 1,
+     "hoped": 0,
+     "false": 2
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "HERETIC": 1,
+     "SCHOLAR": 2
+    },
+    "addresses": [],
+    "notebook_refs": [
+     "C-038",
+     "V-065",
+     "V-073"
+    ],
+    "lean_mentions": 6
+   },
+   {
+    "n": 40,
+    "who": "COORDINATOR",
+    "kinds": [
+     "closing"
+    ],
+    "at": "2026-12-10 07:06",
+    "title": "Session closed after 40 turns. All seven members stand behind the progress report in writeup.md (Architect T038, Skeptic's precision fixes T039). The Lean library (lean/Ouroboros/Collatz/, 25 files) builds and every key theorem uses only the standard axioms. T",
+    "words": 50,
+    "labels": {
+     "proven": 0,
+     "checked": 0,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 1
+   }
+  ],
+  "per_member": {
+   "VISIONARY": {
+    "turns": [
+     8,
+     18,
+     26,
+     34
+    ],
+    "words": 6282,
+    "kinds": {
+     "idea": 1,
+     "breakout-result": 2,
+     "lean": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 27,
+     "checked": 21,
+     "believed": 11,
+     "hoped": 5,
+     "false": 7
+    },
+    "notebook_origin": {
+     "V": 2,
+     "C": 2,
+     "D": 2
+    },
+    "notebook_filed": {
+     "V": 2,
+     "C": 2,
+     "D": 2
+    },
+    "work": {
+     "code": 15,
+     "data": 12,
+     "note": 1,
+     "lean": 2
+    },
+    "addressed_by_others": 13,
+    "referenced_by_others": 74
+   },
+   "INTUITIONIST": {
+    "turns": [
+     5,
+     13,
+     21,
+     29,
+     35
+    ],
+    "words": 7108,
+    "kinds": {
+     "idea": 2,
+     "breakout-result": 2,
+     "lean": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 33,
+     "checked": 19,
+     "believed": 12,
+     "hoped": 6,
+     "false": 7
+    },
+    "notebook_origin": {
+     "V": 7,
+     "C": 4
+    },
+    "notebook_filed": {
+     "V": 5,
+     "C": 3
+    },
+    "work": {
+     "code": 10,
+     "data": 10,
+     "note": 4,
+     "lean": 3
+    },
+    "addressed_by_others": 14,
+    "referenced_by_others": 70
+   },
+   "HERETIC": {
+    "turns": [
+     3,
+     15,
+     22,
+     30,
+     36
+    ],
+    "words": 7824,
+    "kinds": {
+     "idea": 2,
+     "breakout-result": 1,
+     "construction": 1,
+     "lean": 1,
+     "computation": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 25,
+     "checked": 26,
+     "believed": 16,
+     "hoped": 6,
+     "false": 16
+    },
+    "notebook_origin": {
+     "V": 6,
+     "C": 2,
+     "D": 2
+    },
+    "notebook_filed": {
+     "V": 4,
+     "C": 2,
+     "D": 2
+    },
+    "work": {
+     "data": 7,
+     "code": 7,
+     "lean": 3
+    },
+    "addressed_by_others": 10,
+    "referenced_by_others": 64
+   },
+   "CRAFTSMAN": {
+    "turns": [
+     6,
+     14,
+     23,
+     28,
+     33
+    ],
+    "words": 7214,
+    "kinds": {
+     "idea": 2,
+     "computation": 3,
+     "breakout-result": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 16,
+     "checked": 23,
+     "believed": 11,
+     "hoped": 2,
+     "false": 3
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 5,
+     "D": 2
+    },
+    "notebook_filed": {
+     "V": 3,
+     "C": 5,
+     "D": 2
+    },
+    "work": {
+     "code": 27,
+     "data": 26,
+     "note": 5,
+     "lean": 2
+    },
+    "addressed_by_others": 18,
+    "referenced_by_others": 84
+   },
+   "SCHOLAR": {
+    "turns": [
+     4,
+     12,
+     20,
+     27,
+     37
+    ],
+    "words": 10946,
+    "kinds": {
+     "idea": 1,
+     "literature": 3,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 14,
+     "checked": 14,
+     "believed": 10,
+     "hoped": 8,
+     "false": 7
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 7
+    },
+    "notebook_filed": {
+     "V": 1,
+     "C": 7
+    },
+    "work": {
+     "note": 6,
+     "data": 2,
+     "code": 2,
+     "other": 1
+    },
+    "addressed_by_others": 17,
+    "referenced_by_others": 75
+   },
+   "SKEPTIC": {
+    "turns": [
+     2,
+     10,
+     17,
+     19,
+     25,
+     32,
+     39
+    ],
+    "words": 11999,
+    "kinds": {
+     "idea": 1,
+     "audit": 5,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 60,
+     "checked": 37,
+     "believed": 20,
+     "hoped": 2,
+     "false": 14
+    },
+    "notebook_origin": {
+     "V": 11,
+     "C": 1
+    },
+    "notebook_filed": {
+     "V": 16,
+     "C": 2
+    },
+    "work": {
+     "code": 19,
+     "data": 19,
+     "note": 4,
+     "lean": 1
+    },
+    "addressed_by_others": 24,
+    "referenced_by_others": 120
+   },
+   "ARCHITECT": {
+    "turns": [
+     7,
+     9,
+     11,
+     16,
+     24,
+     31,
+     38
+    ],
+    "words": 10167,
+    "kinds": {
+     "idea": 1,
+     "map": 3,
+     "lean": 3,
+     "writeup": 2
+    },
+    "labels": {
+     "proven": 27,
+     "checked": 16,
+     "believed": 11,
+     "hoped": 7,
+     "false": 4
+    },
+    "notebook_origin": {
+     "V": 3,
+     "C": 2
+    },
+    "notebook_filed": {
+     "V": 4,
+     "C": 2
+    },
+    "work": {
+     "code": 2,
+     "data": 2,
+     "note": 7,
+     "lean": 4
+    },
+    "addressed_by_others": 17,
+    "referenced_by_others": 46
+   }
+  },
+  "engagement": {
+   "VISIONARY": {
+    "INTUITIONIST": 5,
+    "HERETIC": 8,
+    "CRAFTSMAN": 7,
+    "SCHOLAR": 7,
+    "SKEPTIC": 18,
+    "ARCHITECT": 3
+   },
+   "INTUITIONIST": {
+    "VISIONARY": 6,
+    "HERETIC": 2,
+    "CRAFTSMAN": 13,
+    "SCHOLAR": 8,
+    "SKEPTIC": 22,
+    "ARCHITECT": 6
+   },
+   "HERETIC": {
+    "VISIONARY": 8,
+    "INTUITIONIST": 0,
+    "CRAFTSMAN": 7,
+    "SCHOLAR": 6,
+    "SKEPTIC": 15,
+    "ARCHITECT": 2
+   },
+   "CRAFTSMAN": {
+    "VISIONARY": 13,
+    "INTUITIONIST": 3,
+    "HERETIC": 1,
+    "SCHOLAR": 7,
+    "SKEPTIC": 12,
+    "ARCHITECT": 10
+   },
+   "SCHOLAR": {
+    "VISIONARY": 8,
+    "INTUITIONIST": 5,
+    "HERETIC": 7,
+    "CRAFTSMAN": 8,
+    "SKEPTIC": 14,
+    "ARCHITECT": 12
+   },
+   "SKEPTIC": {
+    "VISIONARY": 9,
+    "INTUITIONIST": 16,
+    "HERETIC": 17,
+    "CRAFTSMAN": 12,
+    "SCHOLAR": 15,
+    "ARCHITECT": 12
+   },
+   "ARCHITECT": {
+    "VISIONARY": 30,
+    "INTUITIONIST": 41,
+    "HERETIC": 29,
+    "CRAFTSMAN": 37,
+    "SCHOLAR": 32,
+    "SKEPTIC": 38
+   }
+  },
+  "notebook": [
+   {
+    "id": "V-039",
+    "type": "V",
+    "statement": "Shift-stability S1 (SCHOLAR T004): for X>=16, c>=1, every A subset [1,X^{1/4}], #{N<X: 1_{B(A)}(N) != 1_{B(A)}(N+c)} <= X^{3/4}+X^{1/2}+X f_n(c), n=floor(log2 X/2), where f_n(c)=fraction of residues mod 2^n with N,N+c not balanced-merged (equal value and equal odd count) by time n. Unconditional as an inequality; any f_n(c)->0 (Petojevic-Tamura/Leen, cited, unverified) gives S1(a) d(B(A) sym.diff ",
+    "filed_by": "SKEPTIC",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": 4,
+    "turn": 9
+   },
+   {
+    "id": "V-040",
+    "type": "V",
+    "statement": "Entrance-trace identity (VISIONARY T008): for x<2Y<N, #(B(x) cap [2Y,N)) = sum over x' in B(x) cap [Y,2Y) of E_{Y,N}(x'), where E counts n in [2Y,N) whose first orbit value below 2Y is x' (always in [Y,2Y)). Hence upper d(B(x)) <= |B(x) cap [Y,2Y)| * max_{x'} e_Y(x').",
+    "filed_by": "SKEPTIC",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": null,
+    "origin_turn": 8,
+    "turn": 9
+   },
+   {
+    "id": "V-041",
+    "type": "V",
+    "statement": "Pipe ceiling (SKEPTIC T009, for HERETIC T003 transfer): for a<2^k with m odd steps among the first k (accelerated T), 0<=T^k a<3^m. Proof: invariant T^j a<3^{m_j}2^{k-j} (even step halves; odd step T^j a<=3^{m_j}2^{k-j}-1 gives (3T^j a+1)/2<=3^{m_{j+1}}2^{k-j-1}-1). So the transfer's edge case a>=2^{k-1} does not arise.",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 9,
+    "turn": 9
+   },
+   {
+    "id": "V-042",
+    "type": "V",
+    "statement": "Lean (ARCHITECT T011): ray lemma basin_ray_eventually_above (min B(x_i)->inf along injective backward rays); noFatRay_of_feeder (any delta>=0: feeder bound delta(B(z))<=eps(M) when min B(z)>M, eps->0, => delta(B(x_i))->0 on rays); N_iff_finite_of_P_logFeeder ((P) + rate-free Theorem M in upper log density => [(N) in lower density <=> every orbit finite]); log density (weights 1/(n+1)) with exact A",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": 11,
+    "turn": 11
+   },
+   {
+    "id": "V-043",
+    "type": "V",
+    "statement": "Lean (INTUITIONIST T013): drop_bound 2^k T^k N <= 3^m N + 2^k((3/2)^m-1) (m = odd steps among first k; Syracuse form Syr^n N <= 3^n 2^-A_n N + (3/2)^n); stay_above (orbit > x at time k forces 2^k(x+1) <= 3^m N + 2^k(3/2)^m); limit_close_of_subseq (convergent f, subsequence eventually eps-close to nu => |lim - nu| <= eps). Also checked: the set of odd N with given first-n Syracuse valuation vector ",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 13,
+    "turn": 13
+   },
+   {
+    "id": "V-044",
+    "type": "V",
+    "statement": "Barrier inclusion (CRAFTSMAN): if every member of B(z) is >= b and z's orbit first goes below b at p, then B(z) ⊆ pruned b p = {n : first orbit value below b is p}; pruned sets at fixed b are disjoint. Hence for any monotone density delta: delta(B(z)) <= max_p delta(pruned b p) when min B(z) >= b (else B(z) ⊆ above b). feeder_of_FE gives the Architect's hfeed from FE + delta(above b)<=eps b; N_iff",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 15
+   },
+   {
+    "id": "V-045",
+    "type": "V",
+    "statement": "Reduction of averaged UI: with rho(x,s)=P(S_m=s|Y_m=x)/P(S_m=s), g_{m,s}=f_m*rho and E_s int_{g_{m,s}>t} g_{m,s} = P(f_m(Y)rho(Y,S)>t) <= int_{f_m>t/M} f_m + P(rho>M). Hence (UI', averaged over s; this suffices for the stopping-time form of the HERETIC transfer) follows from V-019 + (LA): rho tight uniformly in m. Also exact: G_m(x,s)<=G_m(x,s+2) (count of gap sequences; last-gap peeling, 3^{m-1}2",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 15
+   },
+   {
+    "id": "V-046",
+    "type": "V",
+    "statement": "Lean library consolidation (ARCHITECT T016): Feeder.lean now contains entersAt/pruned (Enters Y = entersAt (2Y), abbrev), the barrier chain basin_subset_pruned, basin_subset_above, theoremM_of_FE, feeder_of_FE, N_iff_finite_of_P_FE_log (V-044); drop_bound/stay_above/limit_close_of_subseq restated with oddSteps via oddSteps_succ' (V-043); rated hfeed: logRate K c b = K (log(b+2))^{-c} -> 0 (logRate",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": 16,
+    "turn": 16
+   },
+   {
+    "id": "V-047",
+    "type": "V",
+    "statement": "Lemma A unconditional (INTUITIONIST T013, corrected by SKEPTIC T017): for fixed alpha in (1,1.08], sup_p nu_x^alpha(p) <= K_alpha x^{-c0(alpha)}, c0(1+)=I/ln3/(1+I/ln3)=0.04766 (I=I(log2 3)=0.054979, Cramer rate of Geom(1/2)), c0(1.01)=0.0393, c0(1.05)=0.0141. No Tao input. (T013's extra 1/((alpha-1)ln x) factor is NOT proven: the Chernoff term lacks it.)",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 13,
+    "turn": 17
+   },
+   {
+    "id": "V-048",
+    "type": "V",
+    "statement": "(1') and rated Theorems M/R (INTUITIONIST T013 sec.2, audited): for fixed alpha, |d_log(Pass_x^{-1}E) - nu_x^alpha(E)| <= C_alpha log^{-c} x for all E in [1,x]; hence d_log B(z) << (log min B(z))^{-c}, FE0 with rate, R with rate on injective rays. PROVEN MODULO Tao Prop 1.11 (fixed alpha for the rate; all alpha near 1, or Sultanow Prop 7(a), for existence C) and Tao (1.18). Replaces the rate-free ",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 13,
+    "turn": 16
+   },
+   {
+    "id": "V-049",
+    "type": "V",
+    "statement": "Prop N (SCHOLAR T012, audited): every S invariant above y0 has natural density = log density. PROVEN MODULO Tao (Theorem C) + Mazur v2 Thm 3.1 (unrefereed; flat vs 1/N law on B_y, same Pass_x, every real x>=x0 existential, y in {x^alpha,x^{alpha^2}} read through garbled extraction) + Tao (1.18). Consequence: rated M, R and FE0 hold in natural density with the same rate (d(B(z))=d_log(B(z)) exactly",
+    "filed_by": "SKEPTIC",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": 12,
+    "turn": 16
+   },
+   {
+    "id": "V-050",
+    "type": "V",
+    "statement": "Lean statement audit (SKEPTIC T017): entrance_trace and ceiling_nat in lean/Ouroboros/Collatz/Feeder.lean say exactly V-040/V-041; feeder_of_FE / N_iff_finite_of_P_FE_log instantiate the Architect's hfeed chain. V-044's cited file work/craftsman_T01x_barrier.lean no longer compiles (duplicate declarations after merge into Feeder.lean); Feeder.lean is the valid reference. Trap recorded: a rate K*(l",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 17,
+    "turn": 17
+   },
+   {
+    "id": "V-051",
+    "type": "V",
+    "statement": "Prop Z (VISIONARY T018): for ANY self-map f of N and totally invariant S (n in S iff f n in S), points of S and of its complement never meet, and #{(N,M) in [0,X)^2 with meeting orbits} + 2 s (X-s) <= X^2, s=#(S cap [0,X)). Hence for 3x+1, given (P) and existence of densities: Collatz <=> 0-1 law for totally invariant sets <=> random pairs coalesce with prob -> 1.",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": null,
+    "origin_turn": 18,
+    "turn": 18
+   },
+   {
+    "id": "V-052",
+    "type": "V",
+    "statement": "S1 transfers exactly to 3x-1 (SKEPTIC T019): phi(x)=-x conjugates T_{-1} to T_{+1} on Z_2, balanced merging by time n depends only on N mod 2^n, (N,N+c)->(M+c,M) with M=-N-c, so f_n^{(3x-1)}(c)=f_n^{(3x+1)}(c) identically; V-039 (S1) holds verbatim for 3x-1 (Step 2: (3m-1)/2>=m/2). Also: for 3x+5, no balanced merge of (N,N+c) unless 5|c.",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 19,
+    "turn": 19
+   },
+   {
+    "id": "V-053",
+    "type": "V",
+    "statement": "Prop E and the ends, corrected (INTUITIONIST T013 sec.3, audited SKEPTIC T019): {T_x=inf}=above x is NOT known null for fixed x (that would say a.e. orbit enters [1,x]); its log density exists (C) and ->0 (Tao). For n non-eventually-periodic, on odds B(y_k) = Pass_x^{-1}F_x(y_k) disjoint-union (B(y_k) cap above x) once the orbit tail is above x, so |d_log B(y_k) - d_log G| <= 2C log^-c x + atom(x)",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 13,
+    "turn": 19
+   },
+   {
+    "id": "V-054",
+    "type": "V",
+    "statement": "Sink (orbit-minimum) decomposition: above y ⊆ ⋃_{a∈[y,Y), a∈above a} pruned(a+1) a ∪ above Y; for monotone finitely subadditive δ, δ(above y) ≤ Σ_{sinks a∈[y,Y)} δ(pruned(a+1)a) + δ(above Y); sink pieces disjoint.",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "V-055",
+    "type": "V",
+    "statement": "Surgery fake: fake := T except fake(1)=3, fake(3^k)=3^(k+1). fake = T off {1}∪{3^k}; fake-orbit of 1 unbounded; every n with T-orbit reaching 1 and n not of form 2^i 3^(k+1) reaches every 3^(k+1) under fake (so B_T(1)\\{2^i3^j} ⊆ B_fake(3^k) for all k). Also: T^[i] n = m with 3|m forces n = 2^i m.",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "V-056",
+    "type": "V",
+    "statement": "Cycle-surgery class densities: d(B_T(11)) = .4440/.4451/.4456 and d(B_T(13)) = .4749/.4758/.4764 at N=2^20/2^23/2^26 (one-point surgery f(z)=z gives two classes ~0.45/0.55); trunk fake swallows 0.99999690 of n<2^26 (208 exceptions, all 2^i3^j).",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "V-057",
+    "type": "V",
+    "statement": "Exit gates (Collatz T-map): an infinite orbit is eventually >= X for every X; if n<X and orbit(n) is eventually >= X then n lies in B(u) for some u in Gate_X={u: X<=u, 2u<=3X, T^j u>=X for all j} (its last upcrossing point); hence {n<X: orbit infinite} is contained in the union of B(u), u in Gate_X, and an infinite orbit through n<X passes a gate u with B(n) contained in B(u).",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "V-058",
+    "type": "V",
+    "statement": "Confinement (HERETIC T022 sec.3, Lean by ARCHITECT): for any delta and M, if delta(B z) < eta whenever every member of B(z) exceeds M, then every z with delta(B z) >= eta lies on the forward orbit of some m <= M; with the rated Theorem M hypothesis (delta(B z) <= logRate K c M when min B(z) > M, c>0), for every eta>0 there is M with {z : delta(B z) >= eta} contained in the union of orbit(m), m <= ",
+    "filed_by": "ARCHITECT",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 22,
+    "turn": 24
+   },
+   {
+    "id": "V-059",
+    "type": "V",
+    "statement": "PFI (Craftsman T023 conjecture r_K(X)<=X^{o(1)}) is FALSE for the Heretic trunk fake: at X=2^19, 2^22 (windows containing 3^12, 3^14) the fake has r_K = 2.67/4.30/4.91 and 2.68/4.28/5.93 at K=4,8,floor(L/2), versus T: 0.95-0.98; g_8=.11889 for both. Hence PFI is non-robust and passes the surgery filter (D-016). Also reproduces Craftsman's T data (g_8=.119, r_K~0.96).",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 23,
+    "turn": 24
+   },
+   {
+    "id": "V-060",
+    "type": "V",
+    "statement": "Lemmas G and E (CRAFTSMAN T023): for K<=log2(X)/2, |U^K_X|/|W_X| <= C 2^{-eta K} (eta=1-H(1/log2 3)=0.0500), with rho<=(3/2)^K by V-043; #{n<X: orbit eventually >=X, last upcrossing at step <=log2 X} <= C log X * X^{1-eta/2}. Consequence (repaired from T023): if n0 on a divergent orbit has lower density d B(n0)=delta>0, then for every X>n0 some gate u in Gate_X has A_X(u)>=(delta-o(1))X (tree dens",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": null,
+    "origin_turn": 23,
+    "turn": 24
+   },
+   {
+    "id": "V-061",
+    "type": "V",
+    "statement": "Kirchhoff/sink identity (INTUITIONIST T021): d_log above(y) = sum over sinks a>=y of nu(a), nu(a)=d_log pruned(a+1) a; sum over all sinks = 1. PROVEN MODULO Theorem C (existence; pruned(a+1)a is invariant above a) and Tao tightness (d_log above(Y)->0, V-048). Consequence: FE(eps) nu(a)<=K a^{-1+eps} with eps<eta=0.0500 gives d_log above(y) << y^{-(eta-eps)+o(1)} (free-range sink count Lambda <= X^",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": 21,
+    "turn": 24
+   },
+   {
+    "id": "V-062",
+    "type": "V",
+    "statement": "Collatz verification bound (literature): every n < 2^71 reaches 1 (Barina, J. Supercomput. 81 (2025) 810, 'Improved verification limit for the convergence of the Collatz conjecture'); 2^68 was the earlier (2020/21) bound. arXiv:2602.10466 cites 2^71 as state of the art (projects 2^75-2^77, not done). Tao's Prop 1.11 text: N_y ~ Log(2N+1 cap [y,y^alpha]); (1.18) P(T_x(N_y)=+inf) << x^{-c} for y in ",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 26
+   },
+   {
+    "id": "V-063",
+    "type": "V",
+    "statement": "Surgery robustness audit (HERETIC T022 sec.2, audited SKEPTIC T025): for x>=2 and N>x, fake and T orbits agree through the first value <=x unless N in {2^i 3^j} (O(log^2 Y) points, Log-mass y^{-1+o(1)} on [y,y^alpha]); hence Tao (1.18)/(1.19)/main thm, Lemma A, (1'), FE0, Theorem C, Prop N (Mazur 3.1), rated M, R, barrier, sinks, (P), S1, drift, FE and F' (indexed by m(z)) all hold for the fake wh",
+    "filed_by": "SKEPTIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 22,
+    "turn": 25
+   },
+   {
+    "id": "V-064",
+    "type": "V",
+    "statement": "Renewal identity for the Syracuse variable X=sum_k 3^{k-1}2^{-A_k} (A_k = positions of ones in iid fair coins): for 3 not| u, r>=0, Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)], K_r=#ones in first r flips ~ Bin(r,1/2), c_r=sum_{k<=K_r}3^{k-1}2^{r-A_k} in N, Phi_m=1 for m<=0; also Phi_j(2^{-a}u)=E[e(uX/3^j)|a_1>a]. Consequence: on the archimedean window the coherent part of Phi_j(2^r) is the event K",
+    "filed_by": "VISIONARY",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 26
+   },
+   {
+    "id": "V-065",
+    "type": "V",
+    "statement": "Syracuse char. fn Phi_m(xi)=E e(xi X/3^m): (i) lift identity Phi_m(xi0+t3^{m-1}) = E(xi0) w^{t} + O(xi0) w^{-t} (E,O = even-/odd-gap parts; w=e(1/3); the vanishing DFT mode over the three lifts is the CONSTANT one, since X = (-1)^{a1} != 0 mod 3) [corrected per SKEPTIC T032, V-070; the original 'O w^{-t} + E' was false], deterministic core lift_phase in Lean; (ii) Lean black_rigid/black_step: a sm",
+    "filed_by": "INTUITIONIST",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 30
+   },
+   {
+    "id": "V-066",
+    "type": "V",
+    "statement": "Pair-majorant (de-oscillation) lemma: conditioning on even-indexed partial sums, odd-indexed A_k are independent uniform on their gaps, so |Phi_m(xi)| <= B_m(xi) := sum_{n>=2} 2^{-n} |sum_{s=1}^{n-1} e(2^{-s}xi/3^m)| B_{m-2}(2^{-n}xi), B_0=1, B_1=|Phi_1| (positive recursion; for n=3 the factor is |cos(pi x)|, x = position of 2^{-2}xi/3^m). Paper proof; checked pointwise for all units, m<=16. CAVEA",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 29
+   },
+   {
+    "id": "V-067",
+    "type": "V",
+    "statement": "Four PFI test fakes (HERETIC T030). Generic exit gates: for ANY f:N->N with 2f(v)<=3v+1, n<X with orbit eventually >=X gives a gate u in [X,3X/2] (orbit stays >=X) with B_f(n) subset B_f(u) (fat_exit_gate_gen). SLOW fake surg T tS 4, trunk 6*2^j,9*2^j: growth bound holds and for every X>=6 some exit gate's basin contains basin(4) (slow_fat_gate_every_scale). COMB fake surg T (tS o succ) 6: growth ",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 30,
+    "turn": 30
+   },
+   {
+    "id": "V-068",
+    "type": "V",
+    "statement": "Lean library consolidation (ARCHITECT T031): Renewal.lean (ns Ouroboros.Collatz.Renewal: sX_append, sX_split, sX_int, renewal, geom_memoryless; V-064 core), LiftPhase.lean (same ns: lift_phase, black_rigid, black_step; V-065 core), Fakes.lean (ns Ouroboros.Collatz.Fakes: exit_gate_gen, fat_exit_gate_gen for any f with 2f(v)<=3v+1, SLOW/COMB/HURDLER fakes, T_orbit_leaves_mult3; V-067) moved from wo",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": null,
+    "origin_turn": 31,
+    "turn": 31
+   },
+   {
+    "id": "V-069",
+    "type": "V",
+    "statement": "AUDIT (SKEPTIC T032) of V-064 renewal identity and Intuitionist Theorem U. (a) Renewal identity Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)] PROVEN: coupling checked line by line (one at position r belongs to l1; next gap c>=1 depends only on flips after r, so X(c::l) is a fresh independent copy; K>=j phase is 1). Independent check: full enumeration of 2^26 prefixes at j=20,r=26 vs own band recursi",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 32
+   },
+   {
+    "id": "V-070",
+    "type": "V",
+    "statement": "CORRECTION to V-065(i) (SKEPTIC T032): the lift identity is Phi_m(xi0+t3^{m-1}) = E(xi0) w^{t} + O(xi0) w^{-t} (w=e(1/3); E,O = even-/odd-gap parts of Tao's recursion), NOT O w^{-t} + E: by lift_phase (Lean, correct) even gaps also pick up the phase e(t/3). The vanishing DFT mode is the CONSTANT one: sum_t Phi_m(xi0+t3^{m-1}) = 3 E[e(xi0 X/3^m); X=0 mod 3] = 0 since X = (-1)^{a1} mod 3. The T029 c",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 32
+   },
+   {
+    "id": "V-071",
+    "type": "V",
+    "statement": "AUDIT (SKEPTIC T032) of PFI-star + (P) => no divergent T-orbit (C-041 theorem part), Heretic fakes, Craftsman T028. (1) Chain: unbounded T-orbit is not eventually periodic, so values distinct and eventually >=X for every X (needed for hev); T_orbit_leaves_mult3 gives z, 3 not| z; (P) gives lower density delta of B(z); fat_exit_gate_gen+T_growth gives gate u in Gate_X subset U^K_X for all K with B(",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 32,
+    "turn": 32
+   },
+   {
+    "id": "V-072",
+    "type": "V",
+    "statement": "Parseval link: Pratiher's L2 constant c_k=3^k sum_x pi_k(x)^2 (arXiv:1608.03600v8, pi_k = law of Syrac(Z/3^k), his Prop 4.2b) satisfies c_k - 1 = sum_{m<=k} S_m, S_m = sum_{units mod 3^m}|Phi_m|^2 (since Phi_k(3^i u)=Phi_{k-i}(u)). Hence C-038 (S_m=O(1)) <=> c_k=O(k), the 'linear growth' answer to Pratiher's open Q2.",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": null,
+    "origin_turn": null,
+    "turn": 37
+   },
+   {
+    "id": "V-073",
+    "type": "V",
+    "statement": "AUDIT (SKEPTIC T039) of three items new in writeup T038. (1) Surgery fake at trunk-free scales (no 3^k in W_X=[X,1.5X]): GM^fake_K(X) <= GM^T_K(X) EXACTLY (Heretic T036 stated +O(log^2X/X)). Proof: for u in W_X not 2^i3^j, U^K-membership agrees and A^fake(u)<=A^T(u) (after deviation fake orbits are powers of 3); for u=2^i3^j, i>=1, B_fake(u)={2^i'3^j: i'>=i} lies above X so A^fake=0. Trunk scales ",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": null,
+    "origin_turn": 39,
+    "turn": 39
+   },
+   {
+    "id": "C-021",
+    "type": "C",
+    "statement": "Theorem R + C (INTUITIONIST T005, repaired by SKEPTIC T009): assuming Tao's Prop 1.11 (for every alpha in (1,alpha0]) and the atom bound sup_p nu_x(p)->0 (Lemma A), every injective backward ray has upper log density of B(x_i) -> 0 (RP in log density), and every totally invariant set has a logarithmic density. Proof structure audited sound; rates claimed in T005 (Cauchy with log^-c; G1 rate (log z)",
+    "filed_by": "SKEPTIC",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 5,
+    "turn": 9
+   },
+   {
+    "id": "C-022",
+    "type": "C",
+    "statement": "UI* (SKEPTIC T009, from HERETIC T003): for h_{k,m}=Haar-density on Z/3^m of T^k a mod 3^m, a uniform among k-words with m odd steps, sup_{|m-k/2|<=A sqrt k} int_{h>t} h <= C/t uniformly in k (A<=k^{1/4}). With the transfer theorem (proof audited sound mod UI) and Theorem R, it gives RP in NATURAL upper density, and upper d(S)<~7 sqrt(upper d_log(S)) for every forward-invariant S (incl. B(x) cup O(",
+    "filed_by": "SKEPTIC",
+    "origin": "SKEPTIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 9,
+    "turn": 9
+   },
+   {
+    "id": "C-023",
+    "type": "C",
+    "statement": "Theorem M (ARCHITECT T009, rate-free form after SKEPTIC T010 repair): there is eps(M)->0 with upper log density of B(z) <= eps(M) whenever min B(z) > M. The T009 rate atom(m-1)+C(log m)^-c is withdrawn (partial-block gap forces alpha->1 after x->inf). Exactly the Lean hypothesis hfeed of N_iff_finite_of_P_logFeeder (V-042).",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 9,
+    "turn": 11
+   },
+   {
+    "id": "C-024",
+    "type": "C",
+    "statement": "Prop N (SCHOLAR T012): every set S invariant above a threshold (incl. every basin B(z), bad set, above(y)) has natural density equal to its log density; proof sketch from Tao Prop 1.11 (via Theorem C, C-021) + Mazur v2 Thm 3.1 (flat vs log Pass_x law on the same block, (log x)^-d, alpha=1001/1000, every real x>=x0). Consequence: Theorems R and M hold in natural density without (UI). Literature: cl",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 12,
+    "turn": 12
+   },
+   {
+    "id": "C-025",
+    "type": "C",
+    "statement": "Lemma A unconditional + rates restored (INTUITIONIST T013): (i) for fixed alpha in (1,1.08], atom_alpha(x) <= K/((alpha-1)ln x) x^{-c0(alpha)}, c0(1+)=0.0477, c0(1.01)=0.039 (paths 2^n/x + deterministic drop + 2-adic counting + Chernoff with I(log2 3)=0.05498), no Tao input. (ii) Partial-block gap repaired via existence (Theorem C) + full-block subsequence Y_J=x^{alpha^J}: |d_log(Pass_x^-1 E) - nu",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 13,
+    "turn": 13
+   },
+   {
+    "id": "C-026",
+    "type": "C",
+    "statement": "F' (CRAFTSMAN, sharp form of Visionary's F): d(B(z)) * min B(z) <= C log min B(z) for all z (3!|z); via the barrier inclusion (V-044) this follows from FE: max_{[Y,2Y)} Y e_Y = O(log Y). Fat (Pareto-2) trees are pruned sets of small ancestors.",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 15
+   },
+   {
+    "id": "C-027",
+    "type": "C",
+    "statement": "(LA) The full-depth Syracuse residue does not localize the length: sup_m P(rho_m(Y_m,S_m)>M)->0 as M->inf, rho=P(S|Y)/P(S); moreover E Var(S_m|Y_m) >= c m. With V-019 it gives (UI') hence the HERETIC transfer (replaces C-022 as the needed input).",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 15
+   },
+   {
+    "id": "C-028",
+    "type": "C",
+    "statement": "D' (ARCHITECT T016, shape only): under a divergence with grand-orbit class G of log density eta>0, barrier partition gives eta = nu_b^infty(G cap [b/2,b)) + O(d_log above b) at every scale b; conjecture that a positive-density grand-orbit class is equidistributed mod 3^k (counting sense, at scale b), which against the 3-adic non-uniformity of Tao's passage law would force eta in {0,1}.",
+    "filed_by": "ARCHITECT",
+    "origin": "ARCHITECT",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 16,
+    "turn": 16
+   },
+   {
+    "id": "C-029",
+    "type": "C",
+    "statement": "Twin principle (VISIONARY T018): (P) holds for the 3x-1 map (its three grand classes, cycles 1,5,17, have positive density ~.327/.325/.348), and the 3x+5 classes (cycles 1,19,23,187,347 on 5 not| n) have positive densities; hence class-based routes to (D) (0-1 law, coalescence, ends) need an input false for 3x-1 (cycle rigidity), while G1 (no fat point at large height) is twin-robust: max_{[Y,2Y)}",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 18,
+    "turn": 18
+   },
+   {
+    "id": "C-030",
+    "type": "C",
+    "statement": "Drift filter (SCHOLAR T020): any route to (D) through G1 must use the negative drift log(3/4) quantitatively and must fail for 5x+1 (stochastic models predict almost-all divergence there). Prediction: for 5x+1 the FE/entrance statistic max_{[Y,2Y)} Y e_Y grows like a power of Y, not O(log Y). Companion to the twin filter C-029.",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 20,
+    "turn": 20
+   },
+   {
+    "id": "C-031",
+    "type": "C",
+    "statement": "Novelty record for Theorem M0 (V-013), SCHOLAR T020 search: apparently new as stated (transcendence, all constant-weight uniform morphisms, all odd d). Prior art: msharpe248/collatz (Lean, 2026, unrefereed) proves IRRATIONALITY of the d=3 instance 1->110,0->011 (F_2(8/9)) by Mahler's method in degree one; Sturmian transcendence is Allikvere / De Jesus (Zenodo 23210794, Hexagon 2611.00108) via Rido",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 20,
+    "turn": 20
+   },
+   {
+    "id": "C-032",
+    "type": "C",
+    "statement": "MRT (multi-round Terras): Λ_L(X)=#{a∈[X,2X): T^j a ≥ a ∀ j≤L} = (1+o(1)) X P(L) for L=c log2 X, any fixed c<1/η (η=0.05004), P(L)=fair-coin prob of q^{m_i}≥2^i ∀ i≤L. Proven for c≤1 (free bits). Consequence: with FE(ε<η) (pruned atom ≤ K a^{-1+ε}) and the Kirchhoff identity, d_log above(y) ≪ y^{-(ηc-ε)}.",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "C-033",
+    "type": "C",
+    "statement": "PFI (past-future independence at exit gates): for X=2^L, W_X=[X,1.5X], A_X(u)=#{n<X: u in orbit(n)}, U^K_X={u in W_X: T^k u>=X for k<=K}: for K<=L/2, E[A_X | U^K_X] <= X^{o(1)} E[A_X]. With the paper Lemma G (|U^K_X|/|W_X| <= C 2^{-0.05K}, Terras+Chernoff) and the Lean exit-gate inclusion, PFI implies #{n<X: orbit infinite} <= X^{0.975+o(1)} (given bounded total flux), and with (P) no divergent or",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "C-034",
+    "type": "C",
+    "statement": "Twin universality of FE, F' and the fat-point tail: on 3x-1 and 3x+5 (5!|n) the entrance law (max R ~ (1.0-1.6) log2 Y, exponential tail slope -0.51), F' (max d(B(z)) m(z) ~ 2 log2 m) and the window Pareto profile t^2 N(t)/X (3.68, 9.97, 16.7, ~20 at t=2^4,2^6,2^8,2^10) coincide with 3x+1; FE/F'/C-019/C-026 are cycle-blind and cannot by themselves separate (D).",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "C-035",
+    "type": "C",
+    "statement": "EF (exponential Syracuse Fourier decay at the horizon rate): sup_{3 not| xi}|E e(xi X/3^j)| = 3^{-eta j+O(log j)}, eta=1-H(1/log2 3)=0.05004; finer: ~0.50*3^{-eta j}/j with maximiser xi=+-2^r at bounded offset r-j log2 3 ~ -5.5. Lower half = sharp cap for Fourier routes (coherent stopping-time event); upper half + an edge-free Tao Prop 1.11 would give d_log above(y) << y^{-c eta} (robust, cannot g",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 26
+   },
+   {
+    "id": "C-036",
+    "type": "C",
+    "statement": "Literature record for EF/C-035 (SCHOLAR, after T026): EF's rate and extremal frequency are already conjectured by WakauraH (github collatz-barrier-repro, 2026, delta_m=Theta(2^{-I0 m} m^{-c})) and observed by egbenedict/collatz-research I-007 (exact n<=17, banded recursion n<=1200; max|Phi_n| ~ C e^{-I0 n} n^{-c}, c~1-1.3, xi=2^k, k~floor(n log2 3)-7; e^{-sqrt n} fit retracted as transient). I0=I(",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 26,
+    "turn": 27
+   },
+   {
+    "id": "C-037",
+    "type": "C",
+    "statement": "Literature record for the surgery no-go and related (SCHOLAR, after T026): Vasilyev arXiv:2611.20344 (maps T_S, U=ceil(3x/2) on S, D=ceil(x/2) off S) Thm 6.2: adding < log_{3/2}N+1 even numbers below N makes the orbit of 1 divergent (log-thin surgery, partially anticipates Heretic T022 trunk fake); Lemma 2.4 finite changes preserve boundedness; no robustness list / proof-strategy filter. Kurtz-Sim",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 26,
+    "turn": 27
+   },
+   {
+    "id": "C-038",
+    "type": "C",
+    "statement": "Two-rate principle for Syracuse Fourier decay: (G) generic frequencies have square-root cancellation |Phi_m(u)| ~ 3^{-m/2}; (E) every unit xi has some r <= m log2 3 with u=2^{-r}xi generic at all levels. By the renewal identity (|Phi_j(xi)| <= E|Phi_{j-K_r}(2^{-r}xi)|, proven) (G)+(E) with any rate rho < log2(3)-1 = 0.58496 give sup|Phi_j| <= j^{O(1)} 3^{-eta j}: the sup exponent saturates at eta ",
+    "filed_by": "INTUITIONIST",
+    "origin": "INTUITIONIST",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 29
+   },
+   {
+    "id": "C-039",
+    "type": "C",
+    "statement": "EF numerics (refines C-035): sup_{3 not| xi}|Phi_j(xi)| = 3^{-eta j} j^{-beta+o(1)}, beta~1 (0.8-1.1), constant sup*j*3^{eta j} = 0.30-0.33 on j in [200,1000]; argmax xi=2^r, r-j log2 3 in [-7,-6]; e^{-sqrt j} excluded (-ln sup/sqrt j climbs 1.10->1.99 from j=100 to 1000). phi(m)=Phi_m(1) decays ~0.567^m, with |phi(m)| <= 1.87 (log2 3 -1)^m for all m<=1000. The coherent event {K_r>=j} carries only",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "C-040",
+    "type": "C",
+    "statement": "FE2 (L^2 flatness of the record-low law; robust): with nu(a) = d pruned(a+1)a (= density of n having a as a strict running minimum of their orbit, for ANY a), sum_{a in [X,2X)} nu(a)^2 <= C/X (data C~6), i.e. Architect's Lemma B hypothesis with eps=0 and no sink restriction. Also sum_{a in [X,2X)} nu(a) = 1.375 (renewal constant; random-walk model 1.3792). On H-sinks (T^i a>=a, i<=H) nu is typical",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "C-041",
+    "type": "C",
+    "statement": "PFI-star (HERETIC T030, amending C-033): absolute gate mass GM_K(X)=(1/X) sum_{u in U^K_X} A_X(u) -> 0 along some X_j (rate form: GM_{L/2}(2^L) <= X^{-c}). Proven (Lean core fat_exit_gate_gen + one line): for any f with 2f(v)<=3v+1, an infinite orbit through n0 with lower density d B_f(n0)=delta>0 forces GM_K(X)>=delta-o(1) for all K, X>n0; for T with (P) and T_orbit_leaves_mult3: PFI-star + (P) =",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 30,
+    "turn": 30
+   },
+   {
+    "id": "C-042",
+    "type": "C",
+    "statement": "Literature record (Scholar T037 = file work/scholar_T033_turn.md): Theorem U + two-rate picture apparently new (1 round; nearest egbenedict I-014 pairing-majorant reduction to white-point conjecture, no sharp exponent); corrected lift identity apparently new (nearest Toguchi 2026 reflection, Pratiher eq.10); S_m/C-038 partially known (Pratiher 1608.03600v8 Q2); PFI*, generic exit-gate reduction, f",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": 37,
+    "turn": 37
+   },
+   {
+    "id": "C-043",
+    "type": "C",
+    "statement": "Syracuse measure on Z_3 has L2 dimension 1: c_k grows exactly linearly (S_m -> S_inf ~ 0.47 > 0), density in L^{2-eps} for all eps but not L2; the L2 defect sits on the 2-power band xi = +-2^s, |s - m log2 3| <= W (EF extremisers).",
+    "filed_by": "SCHOLAR",
+    "origin": "SCHOLAR",
+    "kind": null,
+    "status": "open",
+    "origin_turn": null,
+    "turn": 37
+   },
+   {
+    "id": "D-013",
+    "type": "D",
+    "statement": "Decoupling route to (UI)/C-022 (HERETIC T003 sec.2): 'given S_m only the last O(sqrt m) gaps feel the constraint', so the length-conditioned full-depth residue law g_{m,s} is L1-close to the unconditioned f_m",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": 3,
+    "turn": 11
+   },
+   {
+    "id": "D-014",
+    "type": "D",
+    "statement": "Proving (D) (or Collatz given (P)) through the 0-1 law for totally invariant sets / pair coalescence / triviality of the class function on the ends (Prop E picture), using only map-agnostic inputs (Tao/GGM stabilisation, existence C/Prop N, Lemma A, R, M, residue equidistribution, S1 shift-1 coalescence)",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 18
+   },
+   {
+    "id": "D-015",
+    "type": "D",
+    "statement": "(N) restricted to growth points E={r: T^{L}r >= 2^L, L=bitlen r} (every divergent orbit visits E infinitely often, proven via the ceiling V-041) as an easier target than (N)",
+    "filed_by": "VISIONARY",
+    "origin": "VISIONARY",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 18
+   },
+   {
+    "id": "D-016",
+    "type": "D",
+    "statement": "Deriving G1 at large height (or (D), or a 0-1 law) from surgery-robust inputs (first-passage laws/Tao, Lemma A, Theorems C/M/R, Prop N, (P), S1, equidistribution, drift); includes Architect's D' (nu-mass vs counting mass of a class mod 3^k)",
+    "filed_by": "HERETIC",
+    "origin": "HERETIC",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 23
+   },
+   {
+    "id": "D-017",
+    "type": "D",
+    "statement": "Exponential decay of Phi via the fixed odd/even pair-swap majorant B_m (Tao-style single-swap cancellation, phases discarded)",
+    "filed_by": null,
+    "origin": null,
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 29
+   },
+   {
+    "id": "D-018",
+    "type": "D",
+    "statement": "C-030 prediction that for 5x+1 the FE statistic max_{[Y,2Y)} Y e_Y grows like a power of Y",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": "the CLAIM is false",
+    "status": null,
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "D-019",
+    "type": "D",
+    "statement": "Proving the lower half of EF (sup|Phi_j| >= 3^{-eta j}/poly j) as |coherent term E[e(Z);K_r>=j]| minus a triangle bound on the remainder sum_m P(K_r=j-m)|phi(m)|",
+    "filed_by": "CRAFTSMAN",
+    "origin": "CRAFTSMAN",
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 30
+   },
+   {
+    "id": "D-020",
+    "type": "D",
+    "statement": "C-033 in ratio form (r_K <= X^{o(1)}) as a standalone route to (D)",
+    "filed_by": null,
+    "origin": null,
+    "kind": "the ARGUMENT had a gap (idea may still be right)",
+    "status": null,
+    "origin_turn": null,
+    "turn": 30
+   }
+  ],
+  "notebook_counts": {
+   "V": 35,
+   "C": 23,
+   "D": 8
+  },
+  "work_files": [
+   {
+    "name": "architect_T007_deep.c",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "007",
+    "bytes": 1172
+   },
+   {
+    "name": "architect_T007_deep.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "007",
+    "bytes": 1271
+   },
+   {
+    "name": "architect_T007_idea.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "007",
+    "bytes": 10888
+   },
+   {
+    "name": "architect_T007_profile.c",
+    "who": "ARCHITECT",
+    "cat": "code",
+    "turn": "007",
+    "bytes": 1715
+   },
+   {
+    "name": "architect_T007_profile.out",
+    "who": "ARCHITECT",
+    "cat": "data",
+    "turn": "007",
+    "bytes": 6171
+   },
+   {
+    "name": "architect_T009_map.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 14609
+   },
+   {
+    "name": "architect_T011_lean.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "011",
+    "bytes": 6587
+   },
+   {
+    "name": "architect_T016_axioms.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "016",
+    "bytes": 168
+   },
+   {
+    "name": "architect_T016_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "016",
+    "bytes": 10811
+   },
+   {
+    "name": "architect_T024_axioms.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "024",
+    "bytes": 1042
+   },
+   {
+    "name": "architect_T024_confinement.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "024",
+    "bytes": 2448
+   },
+   {
+    "name": "architect_T024_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "024",
+    "bytes": 13091
+   },
+   {
+    "name": "architect_T031_axioms.lean",
+    "who": "ARCHITECT",
+    "cat": "lean",
+    "turn": "031",
+    "bytes": 1555
+   },
+   {
+    "name": "architect_T031_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "031",
+    "bytes": 4601
+   },
+   {
+    "name": "architect_T038_turn.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "038",
+    "bytes": 6732
+   },
+   {
+    "name": "craftsman_T00x_flat.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1114
+   },
+   {
+    "name": "craftsman_T00x_flat.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1052
+   },
+   {
+    "name": "craftsman_T00x_renewal_modes.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1501
+   },
+   {
+    "name": "craftsman_T00x_ripple.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1804
+   },
+   {
+    "name": "craftsman_T00x_ripple_U31.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 136252
+   },
+   {
+    "name": "craftsman_T00x_ripple_U31_S600.out.gz",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 264704
+   },
+   {
+    "name": "craftsman_T00x_ripple_fft.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 870
+   },
+   {
+    "name": "craftsman_T00x_ripple_fft2.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 2125
+   },
+   {
+    "name": "craftsman_T00x_ripple_fft2.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1963
+   },
+   {
+    "name": "craftsman_T00x_ripple_time.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 44
+   },
+   {
+    "name": "craftsman_T00x_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "00x",
+    "bytes": 9982
+   },
+   {
+    "name": "craftsman_T019_deep.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1805
+   },
+   {
+    "name": "craftsman_T019_deep.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 4410
+   },
+   {
+    "name": "craftsman_T019_exitgate.lean",
+    "who": "CRAFTSMAN",
+    "cat": "lean",
+    "turn": "019",
+    "bytes": 4690
+   },
+   {
+    "name": "craftsman_T019_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "019",
+    "bytes": 10085
+   },
+   {
+    "name": "craftsman_T019_twin.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 3372
+   },
+   {
+    "name": "craftsman_T019_twin_an.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 7827
+   },
+   {
+    "name": "craftsman_T019_twin_an.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1510
+   },
+   {
+    "name": "craftsman_T019_window.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1793
+   },
+   {
+    "name": "craftsman_T019_window_an.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 9849
+   },
+   {
+    "name": "craftsman_T019_window_an.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1792
+   },
+   {
+    "name": "craftsman_T01x_ancestor.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 1902
+   },
+   {
+    "name": "craftsman_T01x_ancestor_28_22.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 7362
+   },
+   {
+    "name": "craftsman_T01x_ancestor_31_22.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 7362
+   },
+   {
+    "name": "craftsman_T01x_ancestor_an.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 2194
+   },
+   {
+    "name": "craftsman_T01x_barrier.lean",
+    "who": "CRAFTSMAN",
+    "cat": "lean",
+    "turn": "01x",
+    "bytes": 6858
+   },
+   {
+    "name": "craftsman_T01x_entry.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 1106
+   },
+   {
+    "name": "craftsman_T01x_entry.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 2509
+   },
+   {
+    "name": "craftsman_T01x_entry_an.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 1165
+   },
+   {
+    "name": "craftsman_T01x_fibre.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 1155
+   },
+   {
+    "name": "craftsman_T01x_fibre.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 612
+   },
+   {
+    "name": "craftsman_T01x_gw.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 322
+   },
+   {
+    "name": "craftsman_T01x_gw.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 1131
+   },
+   {
+    "name": "craftsman_T01x_incl.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "01x",
+    "bytes": 1772
+   },
+   {
+    "name": "craftsman_T01x_incl.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "01x",
+    "bytes": 1557
+   },
+   {
+    "name": "craftsman_T01x_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "01x",
+    "bytes": 9442
+   },
+   {
+    "name": "craftsman_T027_coherent.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 888
+   },
+   {
+    "name": "craftsman_T027_coherent.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1498
+   },
+   {
+    "name": "craftsman_T027_fit.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1340
+   },
+   {
+    "name": "craftsman_T027_full.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1797
+   },
+   {
+    "name": "craftsman_T027_full.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2201
+   },
+   {
+    "name": "craftsman_T027_gates.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 524
+   },
+   {
+    "name": "craftsman_T027_gates.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 754
+   },
+   {
+    "name": "craftsman_T027_ladder.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 71
+   },
+   {
+    "name": "craftsman_T027_ladder.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 680
+   },
+   {
+    "name": "craftsman_T027_long.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 579
+   },
+   {
+    "name": "craftsman_T027_long1000.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 44499
+   },
+   {
+    "name": "craftsman_T027_mpcheck.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 818
+   },
+   {
+    "name": "craftsman_T027_mpcheck300.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 11543
+   },
+   {
+    "name": "craftsman_T027_phi.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1047
+   },
+   {
+    "name": "craftsman_T027_phi3.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 26278
+   },
+   {
+    "name": "craftsman_T027_phi5.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 28024
+   },
+   {
+    "name": "craftsman_T027_sinks.c",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 3271
+   },
+   {
+    "name": "craftsman_T027_sinks3.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2129
+   },
+   {
+    "name": "craftsman_T027_sinks3_K28.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2308
+   },
+   {
+    "name": "craftsman_T027_sinks5.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2631
+   },
+   {
+    "name": "craftsman_T027_sinks5_K26.out",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 2141
+   },
+   {
+    "name": "craftsman_T027_window.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 2395
+   },
+   {
+    "name": "craftsman_T028_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "028",
+    "bytes": 12555
+   },
+   {
+    "name": "craftsman_T033_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "033",
+    "bytes": 6362
+   },
+   {
+    "name": "heretic_T00x_ui.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 2274
+   },
+   {
+    "name": "heretic_T00x_ui.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1502
+   },
+   {
+    "name": "heretic_T00x_ui_uncond.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 681
+   },
+   {
+    "name": "heretic_T00x_ui_uncond.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 780
+   },
+   {
+    "name": "heretic_T011_LA.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 679
+   },
+   {
+    "name": "heretic_T011_LA.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 1894
+   },
+   {
+    "name": "heretic_T011_UIsplit.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "011",
+    "bytes": 1689
+   },
+   {
+    "name": "heretic_T011_decouple.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 14624
+   },
+   {
+    "name": "heretic_T011_decouple.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 3236
+   },
+   {
+    "name": "heretic_T011_tilt.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 790
+   },
+   {
+    "name": "heretic_T011_tilt.py",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 1378
+   },
+   {
+    "name": "heretic_T019_surg.c",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1191
+   },
+   {
+    "name": "heretic_T019_surg.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 627
+   },
+   {
+    "name": "heretic_T019_surgery.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "019",
+    "bytes": 5329
+   },
+   {
+    "name": "heretic_T027_fakes.c",
+    "who": "HERETIC",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 5251
+   },
+   {
+    "name": "heretic_T027_fakes.lean",
+    "who": "HERETIC",
+    "cat": "lean",
+    "turn": "027",
+    "bytes": 12965
+   },
+   {
+    "name": "heretic_T027_fakes.out",
+    "who": "HERETIC",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 5244
+   },
+   {
+    "name": "intuitionist_T00x_above_below.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1303
+   },
+   {
+    "name": "intuitionist_T00x_above_below.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1441
+   },
+   {
+    "name": "intuitionist_T00x_deep.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1302
+   },
+   {
+    "name": "intuitionist_T00x_deep.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 871
+   },
+   {
+    "name": "intuitionist_T00x_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "00x",
+    "bytes": 9238
+   },
+   {
+    "name": "intuitionist_T011_drop.lean",
+    "who": "INTUITIONIST",
+    "cat": "lean",
+    "turn": "011",
+    "bytes": 2970
+   },
+   {
+    "name": "intuitionist_T011_exponent.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 291
+   },
+   {
+    "name": "intuitionist_T011_exponent.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 934
+   },
+   {
+    "name": "intuitionist_T011_ld.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 4716
+   },
+   {
+    "name": "intuitionist_T011_ld.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "011",
+    "bytes": 1496
+   },
+   {
+    "name": "intuitionist_T013_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "013",
+    "bytes": 12414
+   },
+   {
+    "name": "intuitionist_T020_fourier2.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "020",
+    "bytes": 321
+   },
+   {
+    "name": "intuitionist_T020_fourier2.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "020",
+    "bytes": 1187
+   },
+   {
+    "name": "intuitionist_T020_ladder.c",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "020",
+    "bytes": 1939
+   },
+   {
+    "name": "intuitionist_T020_ladder.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "020",
+    "bytes": 3150
+   },
+   {
+    "name": "intuitionist_T020_sinks.lean",
+    "who": "INTUITIONIST",
+    "cat": "lean",
+    "turn": "020",
+    "bytes": 4525
+   },
+   {
+    "name": "intuitionist_T027_l2.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1241
+   },
+   {
+    "name": "intuitionist_T027_l2.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1764
+   },
+   {
+    "name": "intuitionist_T027_lift.lean",
+    "who": "INTUITIONIST",
+    "cat": "lean",
+    "turn": "027",
+    "bytes": 2331
+   },
+   {
+    "name": "intuitionist_T027_pairmaj.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1857
+   },
+   {
+    "name": "intuitionist_T027_pairmaj.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1690
+   },
+   {
+    "name": "intuitionist_T027_tworate.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "027",
+    "bytes": 1064
+   },
+   {
+    "name": "intuitionist_T027_tworate.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "027",
+    "bytes": 1877
+   },
+   {
+    "name": "intuitionist_T029_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "029",
+    "bytes": 10513
+   },
+   {
+    "name": "intuitionist_T033_neartie.out",
+    "who": "INTUITIONIST",
+    "cat": "data",
+    "turn": "033",
+    "bytes": 56
+   },
+   {
+    "name": "intuitionist_T033_neartie.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "033",
+    "bytes": 624
+   },
+   {
+    "name": "intuitionist_T033_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "033",
+    "bytes": 7500
+   },
+   {
+    "name": "scholar_M0_note.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": null,
+    "bytes": 12862
+   },
+   {
+    "name": "scholar_T00x_balanced.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 453
+   },
+   {
+    "name": "scholar_T00x_balanced.py",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1000
+   },
+   {
+    "name": "scholar_T00x_shift.c",
+    "who": "SCHOLAR",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1049
+   },
+   {
+    "name": "scholar_T00x_shift.out",
+    "who": "SCHOLAR",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1630
+   },
+   {
+    "name": "scholar_T00x_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "00x",
+    "bytes": 14283
+   },
+   {
+    "name": "scholar_T011_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "011",
+    "bytes": 13205
+   },
+   {
+    "name": "scholar_T019_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "019",
+    "bytes": 14671
+   },
+   {
+    "name": "scholar_T027_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "027",
+    "bytes": 18970
+   },
+   {
+    "name": "scholar_T033_turn.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "033",
+    "bytes": 15914
+   },
+   {
+    "name": "scholar_shift",
+    "who": "SCHOLAR",
+    "cat": "other",
+    "turn": null,
+    "bytes": 16112
+   },
+   {
+    "name": "skeptic_T009_ceiling.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 599
+   },
+   {
+    "name": "skeptic_T009_ceiling.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 450
+   },
+   {
+    "name": "skeptic_T009_eq2.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1811
+   },
+   {
+    "name": "skeptic_T009_eq2.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 926
+   },
+   {
+    "name": "skeptic_T009_lemmaA.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1997
+   },
+   {
+    "name": "skeptic_T009_lemmaA.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 680
+   },
+   {
+    "name": "skeptic_T009_level.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1072
+   },
+   {
+    "name": "skeptic_T009_level.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 1622
+   },
+   {
+    "name": "skeptic_T009_merge.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1166
+   },
+   {
+    "name": "skeptic_T009_merge_c1.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 667
+   },
+   {
+    "name": "skeptic_T009_trace.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1208
+   },
+   {
+    "name": "skeptic_T009_trace.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 118
+   },
+   {
+    "name": "skeptic_T009_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 12215
+   },
+   {
+    "name": "skeptic_T00x_idea.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "00x",
+    "bytes": 12736
+   },
+   {
+    "name": "skeptic_T00x_twisted.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 888
+   },
+   {
+    "name": "skeptic_T00x_twisted.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1905
+   },
+   {
+    "name": "skeptic_T016_count.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 336
+   },
+   {
+    "name": "skeptic_T016_count.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 994
+   },
+   {
+    "name": "skeptic_T016_lemmaA.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 614
+   },
+   {
+    "name": "skeptic_T016_lemmaA.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 1958
+   },
+   {
+    "name": "skeptic_T016_vacuous.lean",
+    "who": "SKEPTIC",
+    "cat": "lean",
+    "turn": "016",
+    "bytes": 1824
+   },
+   {
+    "name": "skeptic_T019_fn.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 1632
+   },
+   {
+    "name": "skeptic_T019_fn.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 982
+   },
+   {
+    "name": "skeptic_T019_twin.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "019",
+    "bytes": 714
+   },
+   {
+    "name": "skeptic_T019_twin.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1711
+   },
+   {
+    "name": "skeptic_T024_fakepfi.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1595
+   },
+   {
+    "name": "skeptic_T024_fakepfi.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1326
+   },
+   {
+    "name": "skeptic_T024_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "024",
+    "bytes": 12765
+   },
+   {
+    "name": "skeptic_T032_band.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "032",
+    "bytes": 241
+   },
+   {
+    "name": "skeptic_T032_band.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "032",
+    "bytes": 1674
+   },
+   {
+    "name": "skeptic_T032_bandu.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "032",
+    "bytes": 2553
+   },
+   {
+    "name": "skeptic_T032_bandu.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "032",
+    "bytes": 1235
+   },
+   {
+    "name": "skeptic_T032_lift.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "032",
+    "bytes": 622
+   },
+   {
+    "name": "skeptic_T032_lift.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "032",
+    "bytes": 768
+   },
+   {
+    "name": "skeptic_T032_split.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "032",
+    "bytes": 224
+   },
+   {
+    "name": "skeptic_T032_split.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "032",
+    "bytes": 2090
+   },
+   {
+    "name": "skeptic_T032_thmU.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "032",
+    "bytes": 2484
+   },
+   {
+    "name": "skeptic_T032_thmU.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "032",
+    "bytes": 1341
+   },
+   {
+    "name": "skeptic_T032_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "032",
+    "bytes": 14055
+   },
+   {
+    "name": "skeptic_T039_parseval.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "039",
+    "bytes": 752
+   },
+   {
+    "name": "skeptic_T039_parseval.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "039",
+    "bytes": 1120
+   },
+   {
+    "name": "skeptic_T039_trunkfree.c",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "039",
+    "bytes": 1740
+   },
+   {
+    "name": "skeptic_T039_trunkfree.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "039",
+    "bytes": 759
+   },
+   {
+    "name": "visionary_T00x_entry.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 2340
+   },
+   {
+    "name": "visionary_T00x_entry.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1379
+   },
+   {
+    "name": "visionary_T00x_entry2.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 2580
+   },
+   {
+    "name": "visionary_T00x_entry_tail.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 1298
+   },
+   {
+    "name": "visionary_T00x_fourier.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "00x",
+    "bytes": 923
+   },
+   {
+    "name": "visionary_T00x_fourier.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "00x",
+    "bytes": 1798
+   },
+   {
+    "name": "visionary_T00x_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "00x",
+    "bytes": 10638
+   },
+   {
+    "name": "visionary_T016_fatm1.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 1123
+   },
+   {
+    "name": "visionary_T016_fatm1.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 2452
+   },
+   {
+    "name": "visionary_T016_growth.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 1369
+   },
+   {
+    "name": "visionary_T016_growth.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 1664
+   },
+   {
+    "name": "visionary_T016_rotation.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 1053
+   },
+   {
+    "name": "visionary_T016_rotation.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 753
+   },
+   {
+    "name": "visionary_T016_twin5.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 2302
+   },
+   {
+    "name": "visionary_T016_twin5.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 4089
+   },
+   {
+    "name": "visionary_T016_twinm1.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 2267
+   },
+   {
+    "name": "visionary_T016_twinm1.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "016",
+    "bytes": 3838
+   },
+   {
+    "name": "visionary_T016_zeroone.lean",
+    "who": "VISIONARY",
+    "cat": "lean",
+    "turn": "016",
+    "bytes": 3179
+   },
+   {
+    "name": "visionary_T024_dp.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1204
+   },
+   {
+    "name": "visionary_T024_dp.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1195
+   },
+   {
+    "name": "visionary_T024_fit.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 1504
+   },
+   {
+    "name": "visionary_T024_fit.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1235
+   },
+   {
+    "name": "visionary_T024_ident.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 160
+   },
+   {
+    "name": "visionary_T024_ident.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1240
+   },
+   {
+    "name": "visionary_T024_mc.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1581
+   },
+   {
+    "name": "visionary_T024_mc.out",
+    "who": "VISIONARY",
+    "cat": "data",
+    "turn": "024",
+    "bytes": 13888
+   },
+   {
+    "name": "visionary_T024_mc5.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1581
+   },
+   {
+    "name": "visionary_T024_mc5w.c",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 1612
+   },
+   {
+    "name": "visionary_T024_renewal.lean",
+    "who": "VISIONARY",
+    "cat": "lean",
+    "turn": "024",
+    "bytes": 2564
+   },
+   {
+    "name": "visionary_T024_top.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "024",
+    "bytes": 486
+   }
+  ],
+  "work_counts": {
+   "code": 82,
+   "data": 78,
+   "note": 27,
+   "lean": 15,
+   "other": 1
+  },
+  "kind_counts": {
+   "opening": 1,
+   "idea": 10,
+   "map": 3,
+   "audit": 5,
+   "lean": 6,
+   "literature": 3,
+   "breakout-result": 6,
+   "computation": 4,
+   "construction": 1,
+   "writeup": 2,
+   "stand-behind": 6,
+   "closing": 1
+  },
+  "words": 61752,
+  "painting": {
+   "title": "Thin trees proven; surgery fakes show the limit",
+   "caption": "Collatz's backward tree as a paper garden: one tiny snip makes a fake that diverges, so robust proofs must stop.",
+   "medium": "papercut layered shadow-box diorama, circular mandala, deep violet and silver, noon glare",
+   "done": true
+  }
+ },
+ "curated": {
+  "schema": "ouroboros-council-analysis/1",
+  "title": "Backward trees of the 3x+1 map: what robust density inputs prove, and exactly where they stop",
+  "project": "Collatz",
+  "label": "Collatz · Session III",
+  "question": "Attack G1, the one missing beam from session II: an upper bound on the density of a single backward tree, precise enough to rule out divergent orbits.",
+  "read_by": "Claude (thread: council analysis dashboard), from the full transcript T001–T040, the seven member notes, the notebook entries V-039…V-073, C-021…C-043, D-013…D-020, the work/ folder and the write-up",
+  "verdict": {
+   "kind": "progress-report",
+   "headline": "Proved single-tree upper bounds, then proved that this kind of input can never finish the job.",
+   "summary": "The council did not prove Collatz and said so. It proved that a tree's density is controlled by its smallest member (Theorems M and R, Lemma A, confinement), then built Lean-checked 'fake' maps that satisfy every robust input yet diverge, which shows exactly where density methods stop. It found one exponent, η = 0.05004 (Lagarias 1985), behind every rate, measured Tao's Fourier decay at that rate to j = 1000, and left one live, computable route: PFI★ at exit gates.",
+   "stood_behind": 7
+  },
+  "phases": [
+   {
+    "name": "Seven openings",
+    "from": 1,
+    "to": 8,
+    "summary": "Each member proposes an independent route in parallel. Five of them land on the same object, a renewal walk on tree profiles."
+   },
+   {
+    "name": "Securing Theorems M and R",
+    "from": 9,
+    "to": 17,
+    "summary": "The map merges the openings and drops the old target (claimed by Mazur). Lemma A becomes unconditional, the rates come back, and the chain goes into Lean."
+   },
+   {
+    "name": "The hard beam (D)",
+    "from": 18,
+    "to": 25,
+    "summary": "Attacks on divergence itself. The 3x−1 twin and the surgery fake show that robust inputs cannot reach it; exit gates and sinks give new handles."
+   },
+   {
+    "name": "Rates and η",
+    "from": 26,
+    "to": 30,
+    "summary": "One exponent η appears everywhere. Fourier decay measured to j = 1000, the renewal identity, Theorem U, four fakes and PFI★."
+   },
+   {
+    "name": "Write-up and stand-behind",
+    "from": 31,
+    "to": 40,
+    "summary": "Architect writes the report, the Skeptic audits the last results, every member asks for fixes, then all seven stand behind it."
+   }
+  ],
+  "pivots": [
+   {
+    "turn": 9,
+    "by": "ARCHITECT",
+    "what": "Natural-density Tao dropped as the target (already claimed by Mazur). The target moves to single-tree upper bounds, which nobody has."
+   },
+   {
+    "turn": 13,
+    "by": "INTUITIONIST",
+    "what": "Lemma A proven without Tao, so Theorem M stops depending on an unproven atom bound."
+   },
+   {
+    "turn": 16,
+    "by": "ARCHITECT",
+    "what": "'G1' is renamed for what it is: the beam is divergence itself, (D). Theorems M and R remove everything else."
+   },
+   {
+    "turn": 18,
+    "by": "VISIONARY",
+    "what": "Twin test: 3x−1 shares every class-based input but has three classes, so the 0–1 law, coalescence and ends routes cannot prove (D)."
+   },
+   {
+    "turn": 22,
+    "by": "HERETIC",
+    "what": "Surgery fake: change T at a few points, keep every robust input, and get a divergent orbit. Robust inputs provably stop here."
+   },
+   {
+    "turn": 26,
+    "by": "VISIONARY",
+    "what": "η = 0.050 is seen in Tao's Fourier decay. The session turns from (D) to rates."
+   },
+   {
+    "turn": 30,
+    "by": "HERETIC",
+    "what": "Four fakes pin down PFI★, the absolute gate mass, as the one live non-robust route."
+   },
+   {
+    "turn": 31,
+    "by": "ARCHITECT",
+    "what": "Write-up posted; the session switches to audit and stand-behind."
+   }
+  ],
+  "ideas": [
+   {
+    "id": "NT",
+    "name": "Natural-density Tao via joint mixing",
+    "by": [
+     "SKEPTIC",
+     "ARCHITECT"
+    ],
+    "turn": 2,
+    "area": "density",
+    "fate": "abandoned",
+    "novelty": "known",
+    "note": "Dropped at T009: Mazur v2 already claims it. Kept as a cited input."
+   },
+   {
+    "id": "L",
+    "name": "Conjecture L: profile walk is Liouville (natural = log density)",
+    "by": [
+     "SKEPTIC",
+     "CRAFTSMAN",
+     "ARCHITECT",
+     "INTUITIONIST"
+    ],
+    "turn": 2,
+    "area": "density",
+    "fate": "superseded",
+    "novelty": "known",
+    "note": "Five openings found the same renewal walk. Its content was delivered by Prop N.",
+    "leads_to": [
+     "PropN"
+    ]
+   },
+   {
+    "id": "UI",
+    "name": "Transfer via uniform integrability (UI)",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 3,
+    "area": "density",
+    "fate": "believed",
+    "novelty": "new",
+    "note": "Correct reduction UI′ ⇐ V-019 + (LA) proven in Lean (T015); (LA) checked to m = 13. Parked: off the critical path.",
+    "lean": true
+   },
+   {
+    "id": "decouple",
+    "name": "Decoupling route to (UI)",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 3,
+    "area": "density",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "D-013. Length-conditioned residue law stays 0.54–0.70 away in L¹. The Heretic refuted his own route (T015)."
+   },
+   {
+    "id": "S1",
+    "name": "S1: shift-stability of basins",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 4,
+    "area": "density",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "note": "Unconditional as an inequality; f_n → 0 is cited (Leen, Petojević–Tamura). Transfers exactly to 3x−1 (V-052)."
+   },
+   {
+    "id": "R",
+    "name": "Theorem R: no fat backward ray",
+    "by": [
+     "INTUITIONIST",
+     "HERETIC"
+    ],
+    "turn": 5,
+    "area": "trees",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "Modulo Tao. Repaired by the Skeptic (T010), rates restored (T013). Lean: ray_rate.",
+    "leads_to": [
+     "M"
+    ]
+   },
+   {
+    "id": "A",
+    "name": "Lemma A: no atoms at the first passage",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 5,
+    "area": "trees",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "note": "Believed at T005, proven unconditionally at T013 (no Tao), statement corrected by the Skeptic (T017). Exponent η/(1+η).",
+    "leads_to": [
+     "M"
+    ]
+   },
+   {
+    "id": "ripples",
+    "name": "Comma ripples (Markov renewal prediction)",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 6,
+    "area": "trees",
+    "fate": "checked",
+    "novelty": "new",
+    "note": "Matches the renewal prediction to 15% at q = 12, 41, 53, 94…"
+   },
+   {
+    "id": "lorden",
+    "name": "G1 as a Lorden inequality",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 6,
+    "area": "divergence",
+    "fate": "superseded",
+    "novelty": "n/a",
+    "note": "Rewritten by the T014 data into the barrier inclusion and F′.",
+    "leads_to": [
+     "barrier"
+    ]
+   },
+   {
+    "id": "ET",
+    "name": "Entrance–trace identity",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 8,
+    "area": "trees",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Exact, hypothesis-free. Lean: entrance_trace."
+   },
+   {
+    "id": "FE",
+    "name": "FE / F′: first-entrance law is flat; fatness needs a small ancestor",
+    "by": [
+     "VISIONARY",
+     "CRAFTSMAN"
+    ],
+    "turn": 8,
+    "area": "trees",
+    "fate": "believed",
+    "novelty": "new",
+    "note": "Checked exactly to Y = 2^24 (max ≈ 1.3·log₂Y). Twin-universal on 3x−1 and 3x+5 (C-034)."
+   },
+   {
+    "id": "M",
+    "name": "Theorem M: a tree's density ≪ (log of its smallest member)^−c",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 9,
+    "area": "trees",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "The session's headline. Modulo Tao; natural density modulo Mazur. Lean: theoremM_rate.",
+    "leads_to": [
+     "conf"
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Theorem C: log density of every invariant set exists",
+    "by": [
+     "INTUITIONIST",
+     "ARCHITECT"
+    ],
+    "turn": 9,
+    "area": "density",
+    "fate": "proven-modulo",
+    "novelty": "known",
+    "note": "Known: Sultanow Thm 1, Prop 7(a) (Scholar T012)."
+   },
+   {
+    "id": "barrier",
+    "name": "Barrier inclusion: Theorem M is FE",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 14,
+    "area": "trees",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "0 violations below 2^22. Lean: basin_subset_pruned, feeder_of_FE."
+   },
+   {
+    "id": "PropN",
+    "name": "Prop N: natural = log density for sets invariant above a threshold",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 12,
+    "area": "density",
+    "fate": "proven-modulo",
+    "novelty": "known",
+    "note": "Modulo Tao + Mazur v2 Thm 3.1. Claimed before by Leen, Petojević–Tamura, Sultanow."
+   },
+   {
+    "id": "E",
+    "name": "Prop E: divergent orbits as ends of the Collatz graph",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 13,
+    "area": "divergence",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "note": "Corrected by the Skeptic (T019): above(x) is not null for fixed x."
+   },
+   {
+    "id": "Dprime",
+    "name": "Conjecture D′: positive-density classes equidistribute mod 3^k",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 16,
+    "area": "divergence",
+    "fate": "hoped",
+    "novelty": "new",
+    "note": "Given as a shape only. Not pursued after the twin and surgery tests."
+   },
+   {
+    "id": "Z",
+    "name": "Prop Z: Collatz ⟺ 0–1 law ⟺ pair coalescence",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 18,
+    "area": "divergence",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Lean core in ZeroOne.lean. An equivalence, not a proof route (see the twin)."
+   },
+   {
+    "id": "twin",
+    "name": "Twin test: 3x−1 defeats every class-based route",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 18,
+    "area": "no-go",
+    "fate": "checked",
+    "novelty": "partly-known",
+    "note": "3x−1 has three classes (0.327/0.325/0.348). Narrowed by the Skeptic (T019): right for the 0–1 law, too broad for (D).",
+    "leads_to": [
+     "D014"
+    ]
+   },
+   {
+    "id": "D014",
+    "name": "0–1 law / coalescence / ends from map-agnostic inputs",
+    "by": [
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "turn": 13,
+    "area": "divergence",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "D-014: the twin satisfies the same inputs and has three classes."
+   },
+   {
+    "id": "growth",
+    "name": "(N) restricted to growth points",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 18,
+    "area": "divergence",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "D-015: growth points are not thin."
+   },
+   {
+    "id": "drift",
+    "name": "Drift filter: FE grows like a power for 5x+1",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 20,
+    "area": "no-go",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "note": "D-018. FE is drift-blind (Craftsman). The gate count does pass the filter."
+   },
+   {
+    "id": "M0note",
+    "name": "Side goal: novelty note for session I's Theorem M0",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 20,
+    "area": "side goal",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "note": "Settled 'apparently new as stated'; paper-ready note in work/scholar_M0_note.md."
+   },
+   {
+    "id": "mazurLean",
+    "name": "Side goal: rebuild Mazur's Lean proof of (P)",
+    "by": [
+     "SCHOLAR"
+    ],
+    "turn": 4,
+    "area": "side goal",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "note": "Blocked: the network proxy refuses proofatlas.ai."
+   },
+   {
+    "id": "sinks",
+    "name": "Sinks and the Kirchhoff identity",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 21,
+    "area": "rates",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "Sink decomposition in Lean (Sinks.lean); the identity is modulo Theorem C and Tao tightness.",
+    "leads_to": [
+     "B"
+    ]
+   },
+   {
+    "id": "MRT",
+    "name": "Multi-round Terras law (MRT)",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 21,
+    "area": "rates",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "note": "Proven for c ≤ 1 (near-tie step T035, audited T039); checked to c = 4. Beyond log₂X is open everywhere."
+   },
+   {
+    "id": "surgery",
+    "name": "Surgery fake and the robustness no-go",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 22,
+    "area": "no-go",
+    "fate": "proven-lean",
+    "novelty": "partly-known",
+    "lean": true,
+    "note": "Fake diverges (Lean). No-go repaired by the Skeptic (T025). Informal prior: egbenedict I-008, Vasilyev.",
+    "leads_to": [
+     "fakes"
+    ]
+   },
+   {
+    "id": "cycle",
+    "name": "Cycle surgery: one fixed point splits ℕ 45/55",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 22,
+    "area": "no-go",
+    "fate": "checked",
+    "novelty": "new",
+    "note": "d(B(11)) = 0.4456 at 2^26."
+   },
+   {
+    "id": "conf",
+    "name": "Confinement: fat points lie on finitely many orbits",
+    "by": [
+     "HERETIC",
+     "ARCHITECT"
+    ],
+    "turn": 22,
+    "area": "trees",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "Lean: confinement_rate (Architect T024). Qualitative only: explicit constants give a bound > 1."
+   },
+   {
+    "id": "gates",
+    "name": "Exit gates",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 23,
+    "area": "divergence",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Lean: fat_exit_gate; generic version fat_exit_gate_gen (T030).",
+    "leads_to": [
+     "PFI"
+    ]
+   },
+   {
+    "id": "G",
+    "name": "Lemma G: gate count ≤ C·2^(−ηK)",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 23,
+    "area": "rates",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "note": "Passes the 5x+1 drift filter: the one positive control on the gate side."
+   },
+   {
+    "id": "PFI",
+    "name": "PFI (ratio form) at exit gates",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 23,
+    "area": "divergence",
+    "fate": "refuted",
+    "novelty": "new",
+    "note": "False for the surgery fake (Skeptic T025, V-059); the zigzag fake satisfies the ratio form and still diverges (D-020).",
+    "leads_to": [
+     "PFIstar"
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Lemma B: a real exponent from a second moment",
+    "by": [
+     "ARCHITECT"
+    ],
+    "turn": 24,
+    "area": "rates",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "note": "If FE₂ holds, d_log above(y) ≪ y^(−η/2). Audited T032.",
+    "leads_to": [
+     "FE2"
+    ]
+   },
+   {
+    "id": "EF",
+    "name": "EF: Tao's Fourier decay is exactly 3^(−ηj)",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 26,
+    "area": "rates",
+    "fate": "checked",
+    "novelty": "known",
+    "note": "Measured to j = 1000 (Craftsman T028), e^(−√j) excluded. Already conjectured (WakauraH, egbenedict I-007)."
+   },
+   {
+    "id": "renewal",
+    "name": "Renewal identity for the Syracuse variable",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 26,
+    "area": "rates",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Deterministic core in Renewal.lean; coupling audited line by line (T032)."
+   },
+   {
+    "id": "coherent",
+    "name": "Lower half of EF from the coherent event",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 26,
+    "area": "rates",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "D-019. The coherent event carries only 1–5% of the coefficient (Craftsman T028). Withdrawn."
+   },
+   {
+    "id": "FE2",
+    "name": "FE₂: L² flatness of the record-low law",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 28,
+    "area": "rates",
+    "fate": "believed",
+    "novelty": "new",
+    "note": "Checked at N = 2^31: X·Σν² ≈ 5.7–6.0. Would give the exponent η/2 via Lemma B."
+   },
+   {
+    "id": "U",
+    "name": "Theorem U: EF upper half reduces to generic escape",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 29,
+    "area": "rates",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "note": "Conditional on (GE). Threshold sharp for the mechanism (checked to j = 3000)."
+   },
+   {
+    "id": "lift",
+    "name": "Lift identity and the black-run lemmas",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 29,
+    "area": "rates",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Formula wrong as first written; corrected by the Skeptic (T032). Core in LiftPhase.lean."
+   },
+   {
+    "id": "Sm",
+    "name": "Square-root cancellation on average (S_m ≈ 0.47)",
+    "by": [
+     "INTUITIONIST",
+     "SCHOLAR"
+    ],
+    "turn": 29,
+    "area": "rates",
+    "fate": "checked",
+    "novelty": "partly-known",
+    "note": "Checked to m = 14. By Parseval it is Pratiher's open question Q2 (Scholar T037)."
+   },
+   {
+    "id": "swap",
+    "name": "EF via single-swap majorants",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 29,
+    "area": "rates",
+    "fate": "gap",
+    "novelty": "n/a",
+    "note": "D-017: decays only like m^(−0.6)."
+   },
+   {
+    "id": "fakes",
+    "name": "Four fakes (SLOW, COMB, HURDLER, ZIGZAG)",
+    "by": [
+     "HERETIC"
+    ],
+    "turn": 30,
+    "area": "no-go",
+    "fate": "proven-lean",
+    "novelty": "new",
+    "lean": true,
+    "note": "Three in Lean (Fakes.lean), ZIGZAG on paper. Each shows one ingredient of PFI★ + (P) is necessary."
+   },
+   {
+    "id": "PFIstar",
+    "name": "PFI★ + (P) ⟹ no divergent orbit",
+    "by": [
+     "HERETIC",
+     "CRAFTSMAN"
+    ],
+    "turn": 30,
+    "area": "divergence",
+    "fate": "proven-modulo",
+    "novelty": "new",
+    "lean": true,
+    "note": "Theorem proven modulo (P), audited T032. PFI★ itself for T is believed: gate mass 0.085 at 2^24, 25× below every fat fake. The one live route."
+   }
+  ],
+  "corrections": [
+   {
+    "turn": 10,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 5,
+    "severity": "repair",
+    "what": "Theorem R: partial-block gap found and repaired; the rate was thought lost."
+   },
+   {
+    "turn": 15,
+    "by": "HERETIC",
+    "target": "HERETIC",
+    "target_turn": 3,
+    "severity": "withdrawal",
+    "what": "Own decoupling route to (UI) declared false (D-013)."
+   },
+   {
+    "turn": 17,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 13,
+    "severity": "precision",
+    "what": "Lemma A: prefactor overclaimed; corrected to K_α·x^(−c₀)."
+   },
+   {
+    "turn": 17,
+    "by": "SKEPTIC",
+    "target": "SKEPTIC",
+    "target_turn": 10,
+    "severity": "withdrawal",
+    "what": "Withdrew his own T010 claim that the rates are lost."
+   },
+   {
+    "turn": 19,
+    "by": "SKEPTIC",
+    "target": "VISIONARY",
+    "target_turn": 18,
+    "severity": "repair",
+    "what": "Twin no-go narrowed: right for the 0–1 law, too broad for (D)."
+   },
+   {
+    "turn": 19,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 13,
+    "severity": "repair",
+    "what": "Prop E: above(x) is not null for fixed x; ends need a cemetery. Conceded the same slip in his own T017."
+   },
+   {
+    "turn": 25,
+    "by": "SKEPTIC",
+    "target": "HERETIC",
+    "target_turn": 22,
+    "severity": "repair",
+    "what": "Surgery no-go stands with two corrections (finite-verification repair)."
+   },
+   {
+    "turn": 25,
+    "by": "SKEPTIC",
+    "target": "HERETIC",
+    "target_turn": 22,
+    "severity": "precision",
+    "what": "Verification bound is 2^71 (Barina 2025), not 2^68."
+   },
+   {
+    "turn": 25,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 23,
+    "severity": "error",
+    "what": "PFI (ratio form) is false for the surgery fake (V-059)."
+   },
+   {
+    "turn": 28,
+    "by": "CRAFTSMAN",
+    "target": "VISIONARY",
+    "target_turn": 26,
+    "severity": "withdrawal",
+    "what": "Coherent event carries only 1–5% of the Fourier coefficient; the lower-bound route is withdrawn (D-019)."
+   },
+   {
+    "turn": 30,
+    "by": "HERETIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 23,
+    "severity": "error",
+    "what": "Zigzag fake satisfies ratio-PFI and still diverges; replaced by PFI★ (D-020)."
+   },
+   {
+    "turn": 32,
+    "by": "SKEPTIC",
+    "target": "INTUITIONIST",
+    "target_turn": 29,
+    "severity": "error",
+    "what": "Lift formula wrong as written; corrected (V-070)."
+   },
+   {
+    "turn": 32,
+    "by": "SKEPTIC",
+    "target": "VISIONARY",
+    "target_turn": 26,
+    "severity": "precision",
+    "what": "'Terras's stopping-time event' should read 'endpoint event'."
+   },
+   {
+    "turn": 32,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 28,
+    "severity": "precision",
+    "what": "EF table beyond j = 18 is a band sup, a lower bound on the global sup."
+   },
+   {
+    "turn": 35,
+    "by": "INTUITIONIST",
+    "target": "ARCHITECT",
+    "target_turn": 31,
+    "severity": "error",
+    "what": "Two false sentences in the write-up (lift formula, Theorem M proof) plus seven precisions."
+   },
+   {
+    "turn": 36,
+    "by": "HERETIC",
+    "target": "HERETIC",
+    "target_turn": 30,
+    "severity": "error",
+    "what": "Own claims 'PFI★ fails for the surgery fake' and 'every fat fake has GM ≥ 2.08' are false; fixed."
+   },
+   {
+    "turn": 37,
+    "by": "SCHOLAR",
+    "target": "HERETIC",
+    "target_turn": 22,
+    "severity": "repair",
+    "what": "Novelty of the robustness no-go downgraded: informal prior in egbenedict I-008."
+   },
+   {
+    "turn": 39,
+    "by": "SKEPTIC",
+    "target": "ARCHITECT",
+    "target_turn": 38,
+    "severity": "precision",
+    "what": "Five precision fixes applied directly; no result changes."
+   }
+  ],
+  "members": {
+   "VISIONARY": {
+    "role": "sees the shape first",
+    "behaviour": "Fewest turns but two of the session's turning points. Opened with the exact entrance–trace identity, ran the twin test that closed the class routes, and spotted η in Tao's Fourier decay. Bold, and twice over-reached (twin no-go, coherent event); both times accepted the narrowing.",
+    "signature": "Entrance–trace identity · twin test · renewal identity"
+   },
+   "INTUITIONIST": {
+    "role": "proof engine",
+    "behaviour": "Produced the most proven results. Turned his own 'believed' Lemma A into an unconditional proof within eight turns, restored the rates, and later reduced EF to generic escape. Generous with sketches, so he drew the most audit fixes.",
+    "signature": "Lemma A · Theorem R · sinks/Kirchhoff · Theorem U"
+   },
+   "HERETIC": {
+    "role": "breaker of assumptions",
+    "behaviour": "Refuted his own opening route at T015, then found the session's deepest result: fake maps that obey every robust input and still diverge. Kept building counter-models until only PFI★ survived. Corrected two of his own claims at the stand-behind.",
+    "signature": "Surgery fake · four fakes · PFI★"
+   },
+   "CRAFTSMAN": {
+    "role": "the lab",
+    "behaviour": "The council's computer: by far the most scripts and outputs. Turned conjectures into exact data (FE to 2^24, EF to j = 1000, FE₂ at 2^31) and used data to kill a colleague's route (the coherent event).",
+    "signature": "FE data · exit gates · EF to j = 1000"
+   },
+   "SCHOLAR": {
+    "role": "the library",
+    "behaviour": "Moved the target at the very start by reading the 2026 frontier, then gave an honest novelty verdict on every result, downgrading several (Theorem C, Prop N, the no-go). The most words per turn: long, source-quoted turns.",
+    "signature": "Prop N · novelty table · M0 note"
+   },
+   "SKEPTIC": {
+    "role": "auditor",
+    "behaviour": "Audited every claim, usually with his own code, and is the most cited member. Withdrew his own wrong claims twice (T017, T019). Spoke last at the stand-behind.",
+    "signature": "Six audits · repaired no-go · 2^71 · lift correction"
+   },
+   "ARCHITECT": {
+    "role": "builder and mapper",
+    "behaviour": "Turned seven openings into one map (T009) and steered the session with two stock-takes. Moved every result into the Lean library (11 files) and wrote and revised the report.",
+    "signature": "Theorem M · Lemma B · Lean library · write-up"
+   }
+  },
+  "lean": {
+   "files": [
+    "lean/Ouroboros/Collatz/Feeder.lean",
+    "lean/Ouroboros/Collatz/LogDensity.lean",
+    "lean/Ouroboros/Collatz/UISplit.lean",
+    "lean/Ouroboros/Collatz/ZeroOne.lean",
+    "lean/Ouroboros/Collatz/Sinks.lean",
+    "lean/Ouroboros/Collatz/ExitGates.lean",
+    "lean/Ouroboros/Collatz/Surgery.lean",
+    "lean/Ouroboros/Collatz/Confinement.lean",
+    "lean/Ouroboros/Collatz/Renewal.lean",
+    "lean/Ouroboros/Collatz/LiftPhase.lean",
+    "lean/Ouroboros/Collatz/Fakes.lean"
+   ],
+   "build": "green (25 Collatz files)",
+   "axioms": "propext, Classical.choice, Quot.sound only",
+   "debts": [
+    "Lemma A(c) as a Finset count",
+    "natural-density chain with Prop N as a hypothesis",
+    "Lemma B as a Finset Cauchy–Schwarz",
+    "fake_pass_eq, the core of the robustness list"
+   ]
+  },
+  "external_inputs": [
+   {
+    "name": "Tao 2019",
+    "trust": "published"
+   },
+   {
+    "name": "Mazur (P)",
+    "trust": "unrefereed; Lean proof not rebuilt (proxy)"
+   },
+   {
+    "name": "Mazur v2 Thm 3.1",
+    "trust": "unrefereed"
+   },
+   {
+    "name": "Barina 2025: n < 2^71",
+    "trust": "published"
+   }
+  ],
+  "open": [
+   "Prove PFI★ for T: gate mass 0.085 at 2^24, believed ≈ X^(−η/2).",
+   "Prove FE₂ (data C ≈ 6): gives the real exponent y^(−0.025) via Lemma B.",
+   "Prove EF: generic escape (GE) for the upper half, a spectral argument for the lower half.",
+   "Counts beyond the 2-adic horizon (MRT for c > 1).",
+   "Rebuild Mazur's Lean proof of (P) once the host is reachable.",
+   "The cycle half, untouched this session."
+  ],
+  "links": {
+   "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii/writeup.md",
+   "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii/transcript.md",
+   "paper": "../assets/oazy-collatz-iii-one-page.pdf",
+   "painting": "../assets/painting-collatz-iii.webp",
+   "chapter": "../research.html#collatz-s3"
+  }
+ },
+ "derived": {
+  "ideas": 43,
+  "fates": {
+   "proven-lean": 8,
+   "proven-paper": 4,
+   "proven-modulo": 11,
+   "checked": 5,
+   "believed": 3,
+   "hoped": 1,
+   "superseded": 2,
+   "gap": 3,
+   "refuted": 4,
+   "abandoned": 2
+  },
+  "novelty": {
+   "known": 5,
+   "new": 27,
+   "n/a": 8,
+   "partly-known": 3
+  },
+  "funnel": [
+   {
+    "stage": "proposed",
+    "n": 43
+   },
+   {
+    "stage": "tested",
+    "n": 40
+   },
+   {
+    "stage": "survived",
+    "n": 31
+   },
+   {
+    "stage": "proven",
+    "n": 23
+   },
+   {
+    "stage": "in Lean",
+    "n": 14
+   }
+  ],
+  "proven": 23,
+  "failed": 7,
+  "lean_files": [
+   {
+    "path": "lean/Ouroboros/Collatz/Feeder.lean",
+    "theorems": 29,
+    "defs": 8,
+    "lines": 450,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/LogDensity.lean",
+    "theorems": 23,
+    "defs": 7,
+    "lines": 259,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/UISplit.lean",
+    "theorems": 2,
+    "defs": 0,
+    "lines": 40,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/ZeroOne.lean",
+    "theorems": 3,
+    "defs": 1,
+    "lines": 73,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/Sinks.lean",
+    "theorems": 5,
+    "defs": 0,
+    "lines": 111,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/ExitGates.lean",
+    "theorems": 4,
+    "defs": 1,
+    "lines": 115,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/Surgery.lean",
+    "theorems": 13,
+    "defs": 2,
+    "lines": 134,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/Confinement.lean",
+    "theorems": 3,
+    "defs": 0,
+    "lines": 55,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/Renewal.lean",
+    "theorems": 5,
+    "defs": 1,
+    "lines": 69,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/LiftPhase.lean",
+    "theorems": 3,
+    "defs": 0,
+    "lines": 53,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ouroboros/Collatz/Fakes.lean",
+    "theorems": 36,
+    "defs": 9,
+    "lines": 294,
+    "sorry": 0
+   }
+  ],
+  "lean_theorems": 126,
+  "audits": 5,
+  "computations": 82,
+  "corrections": 18,
+  "literature_turns": 3
+ }
+}

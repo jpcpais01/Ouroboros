@@ -132,6 +132,8 @@ Then:
    computation.
 3. The notebook is updated (verified / conjectures / dead_ends) with ids cited in the write-up.
 4. Set `"status": "closed"` in `state.json`, append a short COORDINATOR closing turn, commit and push.
+5. The session is not done until it has all of its standard outputs: painting (§5), one-page paper (§5a) and
+   website chapter (§5b).
 
 ## 5. The painter (after the session)
 
@@ -140,19 +142,63 @@ direction, the write-up and the last part of the transcript, then `python3 tools
 (git) and the JPEG (shared project folder). Commit and push the SVG and post the painting to the user with its title
 and caption.
 
+## 5a. The one-page paper (required, every session)
+
+João's standing rule: every council session ships the same set of outputs as Collatz session I. That set is:
+the painting (§5), a **one-page paper** (this section), the write-up and transcript, the website chapter (§5b) and the
+**council analysis dashboard** (§5c).
+The paper is a bite-sized, two-column A4 page about the session's main result, in the Oazy AI Research house style.
+
+1. Copy the newest template, e.g. `papers/20261210-three-body/` (the `.tex` and `ouroboros_logo.png`), to
+   `papers/<session>/oazy-<slug>-one-page.tex`. Keep the preamble and the `\oazyheader{...}{Report 2026-N  <date>}`
+   band (logo left, bold "Oazy" + light "AI Research"); number reports in order (`papers/` lists the ones used).
+2. Write: title, abstract, setting, the main result as a stated theorem with a proof idea, other results in brief,
+   and a **Status and novelty** section that labels what is proven, proven modulo what, checked, believed, and what is
+   known versus apparently new, ending with "Nothing here has been refereed." The footnote "How this was checked" says
+   who proved and audited what, what Lean verified, and what was computed. Take every claim from the write-up; the paper
+   must claim no more than the write-up does.
+3. Build with `pdflatex` twice (TeX Live with newtx, inter, tikz, extsizes, mathtools, tex-gyre). It must be one page.
+   Export `oazy-<slug>-one-page.png` at 400 dpi (`pdftoppm -png -r 400 -singlefile`, 3308 x 4678 px).
+4. Copy the `.tex`, `.pdf` and `.png` to the shared project folder `/mnt/project-files/ouroboros/papers/`.
+5. On the site (§5b): copy the PDF to `site/assets/`, make a 1100 px wide `site/assets/<slug>-page.webp` of the page,
+   and add a `.theorem-row` (theorem card with status labels, "One-page paper" button, `.paper-thumb`) to the session's
+   chapter in `research.html`, plus a "One-page paper" button in its `.ch-actions`.
+6. Post the PNG and PDF to João with the painting.
+
 ## 5b. Update the website (required, every session)
 
 A session is not finished until the site shows it. João's standing rule: "Always update the webpage with all the new
 councils." After the painter, in `site/` (see `site/README.md`):
 1. `research.html`: add a numbered chapter for the session at the top of its project folder (newest first), with the
-   results and their labels, the open gap, the caveat, the painting and links to the write-up and transcript. Add it to
+   results and their labels, the open gap, the caveat, the painting, the one-page paper card (§5a) and links to
+   the write-up and transcript. Add it to
    the folder's tab bar. A new problem gets a new project folder, shelf card and dossier.
 2. Update the project's "Where it stands" route map and its shelf card (route dots, session count, open item).
 3. Convert the painting JPEG to `site/assets/painting-<session>.webp` (2400 px wide) and use it in the chapter, the
    shelf card and the home project card.
 4. `index.html`: update the project card under "Latest from the lab" and put the most recently closed project first.
 5. Nav pill: `title="New: <project> session <N>"` on the dot (or "Live" with pulse while a session runs).
-6. Open a PR into the default branch and merge it yourself (João does not merge).
+6. Add the council analysis (§5c) and its "Council analysis" button to the chapter.
+7. Open a PR into the default branch and merge it yourself (João does not merge).
+
+## 5c. The council analysis dashboard (required, every session)
+
+João wants every council analysed the same way, with the same inputs, stats and layout, so sessions can be compared.
+One tool does it: `tools/council_analysis.py`, with the page template `tools/dashboard/template.html`.
+
+1. **Read the whole session record**: transcript, member notes, the session's notebook entries, `work/`, the write-up.
+2. **Write `council/sessions/<s>/analysis.json`** following `council/ANALYSIS_SCHEMA.md` (copy the newest one, e.g.
+   `council/sessions/20261210-collatz-iii/analysis.json`). It holds what a script cannot know: every idea with who
+   proposed it, the turn, its fate (`proven-lean` … `abandoned`) and novelty; the phases and pivots; every correction;
+   how each member behaved; the verdict; what is left open; the Lean files the session added. Take every claim from the
+   write-up and the transcript, never stronger than they are.
+3. `python3 tools/council_analysis.py check <s>` until it prints OK, then `python3 tools/council_analysis.py build <s>`.
+   This writes `council/sessions/<s>/dashboard.json` and `site/councils/<s>.html`. Everything else on the page
+   (turns, words, timing, status words, references between members, notebook entries, work files, Lean theorem counts)
+   is extracted automatically.
+4. Open the page (`cd site && python3 -m http.server`), check it, and add a `Council analysis` button
+   (`href="councils/<s>.html"`) to the session's `.ch-actions` in `research.html`.
+5. Publish a private Artifact preview of the page and post the link to João with the painting and the paper.
 
 ## 6. Resuming after an interruption
 
