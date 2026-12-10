@@ -218,7 +218,7 @@
       // a fine, crisp dot grid that fades away from the figure
       vec2 cell = fract(px / (22.0 * uRes.y / 900.0)) - 0.5;
       float dotg = 1.0 - smoothstep(0.035, 0.075, length(cell));
-      bg += vec3(0.25, 0.9, 0.6) * dotg * 0.05 * exp(-r * r * 2.2);
+      bg += vec3(0.45, 0.85, 0.72) * dotg * 0.05 * exp(-r * r * 2.2);
       // (contour lines removed)
       bg *= 1.0 - 0.6 * smoothstep(0.35, 1.2, length((vQ - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
       bg += (hash(px + fract(uT)) - 0.5) / 255.0 * 2.0;    // dither, no banding
