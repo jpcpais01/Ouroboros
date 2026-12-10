@@ -127,7 +127,7 @@
       vec3 teal = vec3(0.16, 0.62, 0.66);
 
       // thin-film shift along the body and across the rim
-      float film = 0.5 + 0.5 * sin(6.2831 * (vU.x * 2.0 + ndv * 0.9) - uT * 0.35);
+      float film = 0.5 + 0.5 * sin(6.2831 * (vU.x * 1.2 + ndv * 0.7) - uT * 0.3);
       vec3 rim = mix(teal, jade, film);
 
       // studio reflection: a soft top light and a long horizon line
@@ -135,6 +135,7 @@
       float line = exp(-pow((Rf.y + 0.08) * 14.0, 2.0)) * smoothstep(-0.2, 0.6, Rf.z);
       vec3 L1 = normalize(vec3(-0.45, 0.75, 0.55));
       float s1 = pow(max(dot(Rf, L1), 0.0), 90.0);
+      s1 *= mix(0.15, 1.0, smoothstep(1.0, 4.0, vU.x * ${(LEN / R).toFixed(3)}));   // no glint on the nose to rival the eyes
       vec3 L2 = normalize(vec3(0.75, -0.25, 0.6));
       float s2 = pow(max(dot(Rf, L2), 0.0), 24.0);
 
@@ -157,9 +158,26 @@
         eqGlow = texture2D(uEq, tuv, 3.0).a;
       }
       float d = vU.x * ${(LEN / R).toFixed(3)};
-      float eqMask = smoothstep(7.0, 11.0, d) * (1.0 - smoothstep(0.72, 0.9, vU.x)) * (1.0 - fr);
-      col += (mint * eq * 0.95 + jade * eqGlow * 0.55) * eqMask;
+      float eqMask = smoothstep(8.0, 13.0, d) * (1.0 - smoothstep(0.72, 0.9, vU.x)) * (1.0 - fr);
+      col += (mint * eq * 0.8 + jade * eqGlow * 0.45) * eqMask;
       float a = clamp(0.30 * (1.0 - fr) + fr * 0.9 + s1 + core * 0.5 + (eq * 0.7 + eqGlow * 0.3) * eqMask, 0.0, 1.0);
+      // eyes: almond shapes set into the glass on both sides of the head,
+      // a dark socket, a glowing iris and a thin vertical pupil
+      // eyes: two small points of light set into the glass, nothing more
+      float eyeCore = 0.0, eyeHalo = 0.0;
+      for (int k = 0; k < 2; k++) {
+        float side = k == 0 ? 1.0 : -1.0;
+        float ac = (vU.y - (0.25 + side * 0.2)) * 6.2831;           // across, in radii
+        float al = d - 2.35;                                          // along, in radii
+        float r = length(vec2(al / 1.25, ac));
+        eyeCore += 1.0 - smoothstep(0.07, 0.12, r);
+        eyeHalo += exp(-r * r / 0.05);
+      }
+      float eyeVis = smoothstep(0.25, 0.55, ndv);                    // an eye turned away from us fades out
+      eyeCore *= eyeVis; eyeHalo *= eyeVis;
+      vec3 eyeCol = vec3(0.78, 1.0, 0.9);
+      col += eyeCol * (eyeCore * 1.2 + eyeHalo * 0.35);
+      a = max(a, clamp(eyeCore + eyeHalo * 0.35, 0.0, 1.0));
       // fade the far tail tip so the swallow stays soft
       a *= 1.0 - smoothstep(1.0, 1.0 + ${(OV).toFixed(6)}, vU.x) * 0.6;
       gl_FragColor = vec4(col, a) * uFade;

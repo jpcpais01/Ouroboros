@@ -331,3 +331,12 @@ sub, sup { line-height: 0; }
   .scroll-cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .eq-track, .orbit-spin, .orbit-spin span > i, .scroll-cue i { animation: none; } }
+
+/* scrollbar */
+html { scrollbar-width: thin; scrollbar-color: rgba(60, 240, 138, .45) var(--bg); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { border: 3px solid var(--bg); border-radius: 10px; background: linear-gradient(180deg, rgba(134, 243, 187, .55), rgba(60, 240, 138, .28)); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #86f3bb, #3cf08a); }
+::-webkit-scrollbar-corner { background: var(--bg); }
+::selection { background: rgba(60, 240, 138, .28); color: #fff; }
