@@ -45,3 +45,10 @@
 - H* acceptance for Lean: hypotheses WeilH+HasseH about the curve, minorant proved in Lean; fallback = explicit Q_A lower bound as named hypothesis (must be labelled weaker).
 - Target estimate <1% in remaining turns. Priorities: (1) H* audit/window/Lean; (2) INTUITIONIST lattice-doubling lemma (Kloosterman); (3) VISIONARY C-067 n=9 by hand; (4) SKEPTIC audits (Lemma P, Theorem R, C-069). Members review their writeup sections from T040; Skeptic final Lean audit T043; I finalize T044-45.
 - TODO next turn: fill PENDING markers from T034+ results; update Lean table with H* file name; check plain-words page against members' objections; add file index + acknowledgements; notebook final pass (V-097 stale text; promote C-071 if Skeptic passes; C-067 status).
+
+## After T038 (writeup final draft, stand-behind round next)
+- writeup.md rewritten as FINAL DRAFT (563 lines): plain words (Visionary T037 §4 core), §1 Target+status, §2 proven (summary table w/ Lean names; H* exact assumptions: WeilH/HasseH defs, sharp p>=8281, effective p>=9689, window 5..9697 by scholar_T027_window.c + skeptic_T033_window.c), §3 walls (W7 char-2 only; W8 prime n; F3 twin n=9 = AG(4,3) cap accident, n=27 open), §4 reformulations/evidence/dead-end table, §5 next attacks, §6 Lean ledger + file index + acknowledgements. No PENDING markers left.
+- Axioms re-check: work/architect_T038_axioms.lean/.out (25 theorems, standard axioms).
+- Notebook fixed via work/architect_T038_notebook_fix.py (V-097 header, V-102 names, V-106, C-062, D-044, C-067, C-068, C-069, C-070, D-057 '(prime n)').
+- Open at close: Lemma D 2nd reader (C-072), C-069 B&B audit, Skeptic re-read of curveE/WeilH/HasseH in stand-behind round.
+- Next turn: fold in members' stand-behind corrections; if anyone objects to plain-words page, keep it one page; final notebook pass (promote nothing without a check).

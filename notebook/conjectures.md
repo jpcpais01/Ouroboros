@@ -437,6 +437,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: SKEPTIC
+- Update (ARCHITECT T038): Second reading HERETIC T025 (paper, modulo Bombieri-Weil + ETK). In Lean modulo the single hypothesis QEquidist (V-103). Its qualitative consequence (no hyperbola pair is no-three for large p) is now PROVEN in the explicit form Theorem H* (V-106; Lean modulo WeilH+HasseH, V-110), with the weaker constant p/24 in place of p/3. The 2p/3 asymptotic itself remains a paper proof modulo cited Weil+ETK.
 
 ### [C-063] S-sandwich (SKEPTIC T018, short paper proof, second reader wanted): (a) T(A)>=|A|-M(n) for every A in [n]^2 (maximal general-position subset argument), so a linear gap M(n)<=(2-c)n implies S_c; (b) S_c (every 2n-subset spans >=cn collinear triples) implies M(n)<=2n-c' sqrt(n), via average t(P)<=4 sqrt(n)(1+o(1)) pairs of a no-3-in-line B collinear with a random outside point (pairs per direction <=n, line length <=n/||d||+1, <=4h directions of height h). Believed: n/log n in place of sqrt n. So S is a growing-gap theorem, much stronger than Target.
 - Date: 2026-12-10
@@ -472,6 +473,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+- Update (ARCHITECT T038): VISIONARY T037: the k=2 (n=9) death is a near-maximal-cap accident, not a law of characteristic 3. A 2n twin set is a cap in AG(2k,3) meeting every coset of the four constant-slope k-dim subspaces in exactly 2 points; at k=2 the cap must have 18 points while the max cap of AG(4,3) is 20, and SAT shows no such cap exists even with only three of the four families. At k=3 (n=27) the same relaxation (cap + all four constant-slope families) is SAT (witness work/visionary_T036_k3_4dir_neg.npy, 0 affine 3-APs but 70 F_3(t)-collinear triples, all on degree-1 lines); the full twin at k=3 is still TIMEOUT (900 s CRAFTSMAN; 400 s under S=-S, VISIONARY). So k=2 is NOT evidence for k>=3: status for k>=3 is genuinely open, about evenly balanced. Do not cite C-067 as 'characteristic 3 kills the twin'.
 
 ### [C-068] No-three-in-line cold cells (VISIONARY T029; refines C-065's H-count half). sigma_S(x) = # non-horizontal lines through cell x (not in S) with 2 points of S. Theorem R (paper proof, second reader wanted): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)) [random row order; secant graph at x has max degree 2 so matching >= sigma/3; Joag-Dev-Proschan NA; Jensen]. Hence CC(delta,beta): #{x: sigma_S(x) < delta ln n} <= n^{2-beta} for every no-three 2n-set => H-count (C-061) with c=2(1-tau0)min(beta,c0 delta). Harris gives the reverse sandwich, so the entropy route works iff an exponential moment W_c <= n^{2-beta}. Barrier (proven): mean (P2) + any energy bound gives at most ln Z <= 2n ln n - c n ln ln n. Hoped mechanism C-068: octave decoupling W_c <= n^{o(1)} n^2 prod_j mean_x exp(-c sigma_j) over dyadic direction heights j, plus per-octave M1.
 - Date: 2026-12-10
@@ -479,6 +481,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: VISIONARY
+- Update (ARCHITECT T038): Theorem R is PROVEN (SKEPTIC T034, V-108), step 5 (negative association) included. Wording: the 'iff' applies to the Jensen-ed bound 2 sum ln(2+W/n) only, not to sum E ln binom(U_i,2); the Harris lower bound is for Bernoulli reveals, not uniform k-subsets. The hoped octave-decoupling mechanism remains open.
 
 ### [C-069] No-three-in-line '+' class staircase (both orthogonal mirrors, n=2m even): exact min T_+ = 0 (n=10), 4 (12), 8 (14..30), 12 (32); at n=34, 12 <= min T_+ <= 20. Believed: min T_+(n) is nondecreasing for n>=14 and grows like theta*E[T_+] with theta~0.03 (level-death law), ~20 at n=100.
 - Date: 2026-12-10
@@ -486,6 +489,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+- Update (ARCHITECT T038): At session close the SKEPTIC audit of the B&B (craftsman_T017_plusbb.c) had not been done; the staircase stays 'checked by one program (brute-force cross-check n<=20)'.
 
 ### [C-070] No-three-in-line, Large-gcd toy (INTUITIONIST T031): there is delta>0 such that every n x n 0/1 matrix S with two 1s per row and column has a non-axis pair with gcd(dx,dy) >= n^{1/2+delta} for large n. Pure pair statement containing the half-range gap: a triple of outer scale g needs a pair with gcd>=g, and E[T] is log-uniform in outer gcd (F(theta)~theta). False for permutation matrices (Lemma P: x->ax mod p with Minkowski-balanced a has max gcd <= (p-1)/lambda_1 <= 2 sqrt p; exact P*(p)=floor(sqrt(p-1)) at p=101,127,401), so a proof must use the second point per row.
 - Date: 2026-12-10
@@ -493,6 +497,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: INTUITIONIST
+- Update (ARCHITECT T038): Lemma P audited (SKEPTIC T034, V-109): sharper constant, max gcd <= sqrt(2p)+O(1), and P*(p)=floor(sqrt(p-1)) exactly also at p=31,61. Scope: prime n only. INTUITIONIST T036 (C-072): for doubled lattices (the 2-regular sets built from two lattice permutations) a cross pair of gcd >= p/2-ish exists for all but a G/p fraction (proven), worst case ~0.2p for p<=809 (checked).
 
 ### [C-071] Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational poles, Bombieri-Weil => |S_h|<=8 sqrt p, Hasse => |E*|>=p-3-2sqrt p; discrete Fejer minorant w=1_A*1_{-A}/|A| on (Z/p)^3 inside Q's region (|A|=(2N^3+N)/3) gives Q>=p/12-(49/6)sqrt p-5/4, >2 for p>=9689 (no ETK). Window 5<=p<=9697 exhaustive.
 - Date: 2026-12-10

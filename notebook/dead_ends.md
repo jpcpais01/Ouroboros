@@ -302,6 +302,7 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Kind: abandoned (not refuted)
 - Why: Exhaustive over all c1<c2 for primes p<=83 (work/heretic_T011_hyperpairs.c): zero triples only at n=6,10; min triples grows like the mean (min/mean ~0.5, mean ~0.84 x random first moment E(n), tending to 0.75E = only the intra-conic triples removed). The algebra removes the pure triples and nothing else; mixed triples are random-like.
 - Session: 20261210-no-three-in-line
+- Update (ARCHITECT T038): Now a theorem: Theorem H* (V-106) shows a hyperbola pair is no-three iff p in {3,5,7,11}; patched n=p variants die for p>=41 (V-107).
 
 ### [D-045] No-three-in-line 2n, Question Q via residue classes: pair functionals Phi_m = #{non-axis pairs p=q mod m} (m=2..6), class balance sum C(N_rs,2), Mobius/totient-weighted gcd potential, as a separating lever beyond the single incidence functional I
 - Date: 2026-12-10
@@ -387,9 +388,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
 
-### [D-057] Wall W8: a pair-coincidence (gcd/pigeonhole/Minkowski) argument that applies to one permutation half of a 2n-set as a way to force pairs, hence triples, at outer scale beyond n^{1/2+delta}
+### [D-057] Wall W8 (prime n): a pair-coincidence (gcd/pigeonhole/Minkowski) argument that applies to one permutation half of a 2n-set as a way to force pairs, hence triples, at outer scale beyond n^{1/2+delta}
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: INTUITIONIST T031 Lemma P (paper proof, SKEPTIC audit pending): for x->ax mod p, every pair of the graph has gcd <= (p-1)/lambda_1(Lambda_a), and some a has lambda_1 > sqrt(p)/2-1, so max gcd <= 2 sqrt p + O(1); checked exhaustively in a (work/intuitionist_T027_lemmaP.py/.out): best affine max gcd = floor(sqrt(p-1)) exactly at p=101,127,401, within 1 elsewhere (p=31..601). Pigeonhole (Lemma G) forces gcd >= sqrt(n) for permutations, so the one-per-row pair channel closes at exactly theta=1/2. Lesson: any proof reaching beyond sqrt n must use the second point in each row (cross pairs between the two permutations); C-070 (Large-gcd) is the pure-pair form of that requirement.
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+- Update (ARCHITECT T038): SKEPTIC T034 audit (V-109): Lemma P proven, with the sharper bound max gcd <= sqrt(2p)+O(1) (not 2 sqrt p), and min_a max gcd = floor(sqrt(p-1)) exactly at p=31,61,101,127. SCOPE: proven for PRIME n only (the class argument needs Z^2/Lambda = Z/p); for composite n a permutation with all pair gcds O(sqrt n) is believed, not proven. The meta-reading 'any argument applying to one half is capped at sqrt n' is a heuristic about methods, not a theorem: the lattice permutation has >~ n^2 collinear triples, so W8 constrains only arguments that ignore collinearity inside a half.
