@@ -1,0 +1,9 @@
+Euler set (reversor (12) o point reflection), classes by (reciprocal, phiA-inert, ambiguous):
+   (True, False, False) 5928
+   (True, True, True) 367
+(b) reduced-level rule s_(i+n/d)=pi(s_i), (-1)^(n/d)=chi: 6697 random raw symmetric sequences, 0 violations
+(c) random reversible raw sequences: (det rho, reciprocal, phiA) -> count
+   (-1, False, True) 7354
+   (-1, True, True) 2306
+   (1, True, False) 1702
+   (1, True, True) 6847

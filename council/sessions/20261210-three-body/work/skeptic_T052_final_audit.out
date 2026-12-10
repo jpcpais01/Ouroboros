@@ -1,0 +1,22 @@
+cusp inf j= 1 Stab = [('(ij)(1, 1, 0, 1)', 1), ('(ij)m(1, 1, 0, 1)', -1), ('id', 1), ('m', -1)]
+cusp inf j= 2 Stab = [('(ij)(1, 1, 0, 1)', 1), ('(ij)m(1, 1, 0, 1)', -1), ('id', 1), ('m', -1)]
+cusp inf j= -3 Stab = [('(ij)(1, 1, 0, 1)', 1), ('(ij)m(1, 1, 0, 1)', -1), ('id', 1), ('m', -1)]
+cusp 0 j= 1 Stab = [('(ij)(1, 0, 1, 1)', 1), ('(ij)m(1, 0, 1, 1)', -1), ('id', 1), ('m', -1)]
+cusp 0 j= 2 Stab = [('(ij)(1, 0, 1, 1)', 1), ('(ij)m(1, 0, 1, 1)', -1), ('id', 1), ('m', -1)]
+cusp 0 j= -3 Stab = [('(ij)(1, 0, 1, 1)', 1), ('(ij)m(1, 0, 1, 1)', -1), ('id', 1), ('m', -1)]
+cusp 1 j= 1 Stab = [('(ij)(0, 1, 1, 0)', 1), ('(ij)m(0, 1, 1, 0)', -1), ('id', 1), ('m', -1)]
+cusp 1 j= 2 Stab = [('(ij)(0, 1, 1, 0)', 1), ('(ij)m(0, 1, 1, 0)', -1), ('id', 1), ('m', -1)]
+cusp 1 j= -3 Stab = [('(ij)(0, 1, 1, 0)', 1), ('(ij)m(0, 1, 1, 0)', -1), ('id', 1), ('m', -1)]
+1-dim sgn^0 det^0 : -(z + 1)*(2*z - 1)
+1-dim sgn^0 det^1 : z + 1
+1-dim sgn^1 det^0 : 1 - z
+1-dim sgn^1 det^1 : -(z - 1)*(2*z + 1)
+2-dim std x det^0 : -(z - 1)*(z + 1)**2
+2-dim std x det^1 : (z - 1)**2*(z + 1)
+product over irreps with multiplicity dim: -(z - 1)**8*(z + 1)**8*(2*z - 1)*(2*z + 1)
+matches -(z-1)^8 (z+1)^8 (2z-1)(2z+1): True
+18 states 6 max |count-2^(M-1)/6| = 0.6666666666666666 total True
+19 states 6 max |count-2^(M-1)/6| = 0.6666666666666666 total True
+20 states 6 max |count-2^(M-1)/6| = 0.6666666666666666 total True
+21 states 6 max |count-2^(M-1)/6| = 0.6666666666666666 total True
+22 states 6 max |count-2^(M-1)/6| = 0.6666666666666666 total True

@@ -1,0 +1,23 @@
+reduced law fitted on stutter-free orbits: c1=1.5327 g=0.9995 parity=0.0816
+orbits with stutters: 613;  excess time (T* - reduced law): median 18.48
+excess per stutter syzygy: median 1.4719  mean 1.4764  IQR 1.348-1.574
+law + sigma*n_stutter, sigma=1.4325 (LS): rel rms on stutter orbits 2.96% (median -0.84%), all 1.32%
+stutter block lengths (raw run length of one letter): [(2, 1764), (3, 37)]
+excess = 0.073*#blocks + 1.419*#removed syzygies: rel rms 2.96%
+  removed in [2,4): N=  26 excess/removed median 1.1881  (sd 0.357)
+  removed in [4,10): N= 191 excess/removed median 1.4347  (sd 0.324)
+  removed in [10,20): N= 257 excess/removed median 1.5406  (sd 0.144)
+  removed in [20,40): N= 136 excess/removed median 1.4176  (sd 0.066)
+  removed in [40,200): N=   3 excess/removed median 1.4158  (sd 0.026)
+compare: pass cost c1 = 1.5327;  figure-eight per syzygy 9.2377/6 = 1.5396
+  eight class +  22 stutter syzygies: T*=39.8736  (T*-9.2377)/nst = 1.3925  blocks [2, 2, 2, 2]
+  eight class +  22 stutter syzygies: T*=39.8746  (T*-9.2377)/nst = 1.3926  blocks [2, 2, 2, 2]
+  eight class +  22 stutter syzygies: T*=39.8779  (T*-9.2377)/nst = 1.3927  blocks [2, 2, 2, 2]
+  eight class +  22 stutter syzygies: T*=41.0051  (T*-9.2377)/nst = 1.4440  blocks [2, 2, 2, 2, 3]
+  eight class +  36 stutter syzygies: T*=59.6654  (T*-9.2377)/nst = 1.4008  blocks [2, 2, 2, 2, 2, 2]
+  eight class +  36 stutter syzygies: T*=59.9237  (T*-9.2377)/nst = 1.4079  blocks [2, 2, 2, 2, 2, 2]
+  eight class +  36 stutter syzygies: T*=60.2326  (T*-9.2377)/nst = 1.4165  blocks [2, 2]
+  eight class +  38 stutter syzygies: T*=64.4529  (T*-9.2377)/nst = 1.4530  blocks [2, 2]
+  eight class +  38 stutter syzygies: T*=64.4540  (T*-9.2377)/nst = 1.4531  blocks [2, 2]
+  eight class +  38 stutter syzygies: T*=64.6765  (T*-9.2377)/nst = 1.4589  blocks [2, 2]
+  eight class +  44 stutter syzygies: T*=69.0442  (T*-9.2377)/nst = 1.3592  blocks [2, 2]

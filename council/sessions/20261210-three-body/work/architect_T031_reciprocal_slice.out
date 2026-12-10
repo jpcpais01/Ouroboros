@@ -1,0 +1,7 @@
+primitive admissible classes n_s<=14: 2795
+(odd-shift reversal, has (ij) reversor, even-shift reversal, has mirror-type reversor): count
+   (False, False, False, False) 1814
+   (True, False, False, True) 772
+   (False, True, True, False) 158
+   (True, True, True, True) 51
+phi_R (even shift) <=> holomorphic (ij) reversor [Euler slice]: 2795/2795;  phi_A (odd shift) <=> mirror-type reversor: 2795/2795

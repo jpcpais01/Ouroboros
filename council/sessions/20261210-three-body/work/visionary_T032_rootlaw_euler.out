@@ -1,0 +1,10 @@
+orbits: 6329; met once (type I) 235; twice (type II) 6090; other multiplicities 4
+  T* < 20: N_I =    8  N_II =     2   log N_I / log N_II = 3.000
+  T* < 30: N_I =   14  N_II =    19   log N_I / log N_II = 0.896
+  T* < 40: N_I =   36  N_II =   119   log N_I / log N_II = 0.750
+  T* < 50: N_I =   69  N_II =   453   log N_I / log N_II = 0.692
+  T* < 60: N_I =  129  N_II =  1831   log N_I / log N_II = 0.647
+  T* < 70: N_I =  229  N_II =  5694   log N_I / log N_II = 0.628
+  growth rate d log N / dX on [30,50]: type I 0.0759, type II 0.1610, ratio 0.472
+  growth rate d log N / dX on [40,60]: type I 0.0682, type II 0.1400, ratio 0.487
+  growth rate d log N / dX on [50,70]: type I 0.0601, type II 0.1237, ratio 0.486

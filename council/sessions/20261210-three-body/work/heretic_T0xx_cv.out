@@ -1,0 +1,8 @@
+identity |w| = n_s - m_3 holds for 694 of 695
+c*L_f                          held-out rms 0.0315/0.0391  max 0.125/0.308  coef [2.4602]
+c*n_s                          held-out rms 0.0283/0.0293  max 0.054/0.049  coef [1.4599]
+a*(m1+m2)+b*m3 (labelled)      held-out rms 0.0078/0.0115  max 0.041/0.137  coef [1.9679 0.7202]
+a*P+b*R (S3-invariant)         held-out rms 0.0061/0.0072  max 0.031/0.083  coef [1.5683 1.0868]
+a*P+b*R+c*m3                   held-out rms 0.0062/0.0086  max 0.031/0.114  coef [1.5536 1.0552 0.0455]
+fitted alpha=1.5674 (pass), beta=1.0925 (turn); Kepler floor per turn pi/4=0.7854
+extrapolated T*/L_f for (aB)^k: 1.093 ; for a^k: 2.185 ; figure-eight-like all-pass: 2.351

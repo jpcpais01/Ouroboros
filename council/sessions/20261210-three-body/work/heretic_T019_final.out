@@ -1,0 +1,18 @@
+digit pairs present: [(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3, 4), (4, 4)] (pair counts per column [162312, 58760, 19004, 21368, 9426, 780, 1008, 37, 150, 151] )
+joint fit coefficients:
+   d(1, 1) = 1.5414
+   d(1, 2) = 1.4915
+   d(1, 3) = 1.5699
+   d(1, 4) = 1.5384
+   d(2, 2) = 1.1126
+   d(2, 3) = 1.4676
+   d(2, 4) = 1.9403
+   d(3, 3) = 1.3520
+   d(3, 4) = 2.0245
+   d(4, 4) = 2.1680
+   eps (odd a>=3) = 0.0355   sigma (per removed syzygy) = 1.4280
+  Li-Liao 695                              N=  695  in-sample  0.34%   10-fold CV  0.34%   median|CV err|  0.22%
+  Euler, stutter-free                      N= 5682  in-sample  1.00%   10-fold CV  1.00%   median|CV err|  0.60%
+  Euler, with stutters                     N=  613  in-sample  2.88%   10-fold CV  2.91%   median|CV err|  1.93%
+  Euler, all non-trivial                   N= 6295  in-sample  1.31%   10-fold CV  1.32%   median|CV err|  0.66%
+compare frozen two-cost law (1.5675 P + 1.0911 R) on the same Euler orbits: stutter-free 3.08%, with stutters 39.6% (T018)

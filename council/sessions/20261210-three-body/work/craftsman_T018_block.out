@@ -1,0 +1,4 @@
+r=2 (window 4): residual std of block sums  m=1:0.552  m=2:0.634  m=3:0.726  m=4:0.869  m=6:1.096  m=8:1.355  m=12:1.840  m=16:2.383  m=24:3.476  m=32:4.592  m=64:8.944   | whole-orbit OOS rel rms 11.07%
+r=4 (window 8): residual std of block sums  m=1:0.461  m=2:0.422  m=3:0.448  m=4:0.493  m=6:0.454  m=8:0.542  m=12:0.601  m=16:0.737  m=24:0.982  m=32:1.247  m=64:2.328   | whole-orbit OOS rel rms 3.03%
+r=6 (window 12): residual std of block sums  m=1:0.375  m=2:0.346  m=3:0.391  m=4:0.391  m=6:0.354  m=8:0.411  m=12:0.422  m=16:0.471  m=24:0.601  m=32:0.714  m=64:1.261   | whole-orbit OOS rel rms 1.44%
+lag autocorrelation of edge residuals (r=6), lags 0..5: [ 1.    -0.578  0.188 -0.119 -0.134  0.164]

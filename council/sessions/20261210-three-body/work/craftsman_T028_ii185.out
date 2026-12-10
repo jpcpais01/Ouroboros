@@ -1,0 +1,6 @@
+248 integrated to 0.5*T=54.2262: Fix(R) residual 2.84e-04; normal-form v = (-0.2993215946,0.1590596586)
+   best match to 185 catalogue (0.2992280886,0.1590598797) via (-vx,vy): |dv| = 9.35e-05
+   T*(248) = 274.035188 ; T*(185) = 548.070376; ratio 2.00000000
+185 integrated to 0.25*T=43.2970: Fix(R) residual 1.50e-05; normal-form v = (-0.4548747989,0.0896454840)
+   best match to 248 catalogue (0.4548792495,0.0896454467) via (-vx,vy): |dv| = 4.45e-06
+   T*(185) = 548.070376 ; T*(248) = 274.035188; ratio 0.50000000

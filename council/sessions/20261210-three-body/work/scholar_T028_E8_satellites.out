@@ -1,0 +1,14 @@
+== sat: 821 orbits; stutter-free: 821; above Moore-eight ratio 1.53961354178742: 3
+   #2 k=1 choreo=0 n_s=6 n_raw=6 T*=9.237682750851262  T*/n_s=1.539613791809  rel.excess=1.62e-7
+   #608 k=37 choreo=0 n_s=222 n_raw=222 T*=341.7942523882127  T*/n_s=1.539613749496  rel.excess=1.35e-7
+   #607 k=37 choreo=0 n_s=222 n_raw=222 T*=341.7942523882127  T*/n_s=1.539613749496  rel.excess=1.35e-7
+== chor: 462 orbits; stutter-free: 462; above Moore-eight ratio 1.53961354178742: 9
+   #370 k=142 choreo=1 n_s=852 n_raw=852 T*=1311.750749068121  T*/n_s=1.539613555244  rel.excess=8.74e-9
+   #366 k=139 choreo=1 n_s=834 n_raw=834 T*=1284.037702855868  T*/n_s=1.539613552585  rel.excess=7.01e-9
+   #337 k=136 choreo=1 n_s=816 n_raw=816 T*=1256.324656871166  T*/n_s=1.539613550087  rel.excess=5.39e-9
+   #336 k=136 choreo=1 n_s=816 n_raw=816 T*=1256.324656871166  T*/n_s=1.539613550087  rel.excess=5.39e-9
+   #335 k=133 choreo=1 n_s=798 n_raw=798 T*=1228.611611141786  T*/n_s=1.539613547797  rel.excess=3.9e-9
+   #325 k=127 choreo=1 n_s=762 n_raw=762 T*=1173.185520579741  T*/n_s=1.539613544068  rel.excess=1.48e-9
+   #324 k=127 choreo=1 n_s=762 n_raw=762 T*=1173.185520579741  T*/n_s=1.539613544068  rel.excess=1.48e-9
+   #314 k=124 choreo=1 n_s=744 n_raw=744 T*=1145.472475824208  T*/n_s=1.539613542774  rel.excess=6.41e-10
+   #313 k=121 choreo=1 n_s=726 n_raw=726 T*=1117.759431479811  T*/n_s=1.539613541983  rel.excess=1.27e-10

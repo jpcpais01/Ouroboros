@@ -1,0 +1,23 @@
+
+[sat] integrated 821; reliable (half-period Fix(R) error < 1e-6): 821
+   choreographies by direct test (|q_sigma(i)(T/3)-q_i(0)|+|v..| < 1e-5): 65;  non-choreographies (res > 1e-5): 756; ambiguous res in [1e-5,1e-2]: 0
+   (k mod 3, catalogue choreo flag, our direct test) -> count: [((0, False, False), 239), ((1, False, False), 263), ((1, True, True), 36), ((2, False, False), 254), ((2, True, True), 29)]
+   n_s == 6k for 821 of 821
+   choreographies: (n_s%3==0, syzygy seq invariant under shift n/3 + 3-cycle, tr g odd, |tr w|=t^3-3t) -> {(True, True, True, True): 65}
+   choreography n_s values: [(6, 1), (30, 3), (42, 4), (60, 2), (84, 2), (102, 1), (114, 6), (156, 6), (168, 5), (174, 2), (186, 3), (210, 6), (222, 6), (228, 2), (246, 1), (264, 3), (294, 2), (318, 1), (336, 2), (348, 7)]
+   tr g values (first 12): [3, 123, 843, 15127, 710647, 12752043, 87403803, 73681302247, 505019158607, 1322157322203, 9062201101803, 425730551631123]
+   non-choreographies: (n_s%3==0, shift3) -> {(True, True): 517, (True, False): 239}
+
+[chor] integrated 462; reliable (half-period Fix(R) error < 1e-6): 462
+   choreographies by direct test (|q_sigma(i)(T/3)-q_i(0)|+|v..| < 1e-5): 462;  non-choreographies (res > 1e-5): 0; ambiguous res in [1e-5,1e-2]: 0
+   choreographies: (n_s%3==0, syzygy seq invariant under shift n/3 + 3-cycle, tr g odd, |tr w|=t^3-3t) -> {(True, True, True, True): 462}
+   choreography n_s values: [(6, 1), (30, 3), (42, 4), (60, 2), (84, 2), (102, 1), (114, 6), (156, 7), (168, 6), (174, 2), (186, 3), (204, 2), (210, 7), (222, 6), (228, 6), (246, 1), (258, 2), (264, 7), (282, 1), (294, 6), (312, 2), (318, 5), (336, 3), (348, 18), (372, 2), (390, 23), (402, 3), (420, 9), (426, 2), (438, 3)]
+   tr g values (first 12): [3, 123, 843, 15127, 710647, 12752043, 87403803, 73681302247, 505019158607, 1322157322203, 9062201101803, 162614600673847]
+   non-choreographies: (n_s%3==0, shift3) -> {}
+
+[liao] integrated 695; reliable (half-period Fix(R) error < 1e-6): 458
+   choreographies by direct test (|q_sigma(i)(T/3)-q_i(0)|+|v..| < 1e-5): 1;  non-choreographies (res > 1e-5): 457; ambiguous res in [1e-5,1e-2]: 0
+   choreographies: (n_s%3==0, syzygy seq invariant under shift n/3 + 3-cycle, tr g odd, |tr w|=t^3-3t) -> {(True, True, True, True): 1}
+   choreography n_s values: [(6, 1)]
+   tr g values (first 12): [3]
+   non-choreographies: (n_s%3==0, shift3) -> {(False, None): 289, (True, False): 168}

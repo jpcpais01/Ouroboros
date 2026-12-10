@@ -1,0 +1,24 @@
+stutter-free distinct orbits: 5682;  eight: T*/n_s = 1.539614
+orbits with T*/n_s > eight's: 0
+largest T*/n_s:
+   T*=   9.2377 n_s=   6 T*/n_s=1.53961  syz=213213
+   T*=   9.2377 n_s=   6 T*/n_s=1.53961  syz=213213
+   T*=  64.6620 n_s=  42 T*/n_s=1.53957  syz=213213213213213213213213213213213213213213
+   T*=  64.6554 n_s=  42 T*/n_s=1.53941  syz=213213213213213213213213213213213213213213
+   T*=  64.6517 n_s=  42 T*/n_s=1.53933  syz=213213213213213213213213213213213213213213
+   T*=  64.6487 n_s=  42 T*/n_s=1.53925  syz=213213213213213213213213213213213213213213
+   T*=  64.6482 n_s=  42 T*/n_s=1.53924  syz=213213213213213213213213213213213213213213
+   T*=  36.9400 n_s=  24 T*/n_s=1.53917  syz=213213213213213213213213
+smallest T*/n_s:
+   T*=  67.8784 n_s=  64 T*/n_s=1.06060
+   T*=  65.7440 n_s=  62 T*/n_s=1.06039
+   T*=  69.3148 n_s=  66 T*/n_s=1.05022
+pi/4 = 0.78540
+
+Li-Liao 2017: 695 orbits; largest T*/n_s:
+   I.A    T*=   9.238 n_s=   6 T*/n_s=1.53967  word=BabA
+   II.C   T*= 255.315 n_s= 166 T*/n_s=1.53804  word=BabABabABabABabABabABabABabABa
+   II.C   T*= 236.839 n_s= 154 T*/n_s=1.53792  word=BabABabABabABabABabABabABabaBA
+   II.C   T*= 236.834 n_s= 154 T*/n_s=1.53788  word=BabABabABabABabABabABabABabABa
+   II.C   T*= 199.887 n_s= 130 T*/n_s=1.53759  word=BabABabABabABabABabABabABabaBA
+smallest: 1.38546

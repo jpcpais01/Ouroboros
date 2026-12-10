@@ -1,0 +1,5 @@
+**Recall (no search).**
+
+(1) Tier I. Pieces I recall with fair confidence: shape sphere minus three collision points as a thrice-punctured sphere carrying a hyperbolic pants metric for the strong force (Montgomery, "Fitting hyperbolic pants to a three-body problem", ~2005); syzygy sequences as symbolic dynamics (Montgomery's "infinitely many syzygies"; Tanikawa–Mikkola, less sure); free-group words $a,b,A,B$ on conjugacy classes (Šuvakov–Dmitrašinović 2013); $3\nmid k$ for figure-eight satellite choreographies (Šuvakov, ~70% sure). On the math side, cutting sequence = continued fraction (Series 1985) and reciprocal geodesics (Sarnak 2007). I do **not** recall anyone assembling these into $H/PSL(2,\mathbb Z)$ with the symmetry ⇔ necklace dictionary. Apparently new as a synthesis, but every piece is classical.
+
+(2) Tier II. The crude form is known, I am ~80% sure: Dmitrašinović–Šuvakov–Hudomal, "topological dependence of Kepler's third law" (~2014–15), and Li–Liao found $T|E|^{3/2}$ roughly linear in word length. I recall no pass/turn or per-digit cost law.

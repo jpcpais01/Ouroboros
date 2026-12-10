@@ -1,0 +1,15 @@
+combinatorial identities on 695 orbits: {'n_s even': 695, '#digits == P': 695, 'sum digits == n_s': 695, 'turns == sum(a-1)': 695, 'Lf == n_s - m3': 695}
+primitive CF period parity by class: [(('I.A', 'odd'), 190), (('I.B', 'odd'), 191), (('II.A', 'odd'), 4), (('II.B', 'odd'), 10), (('II.C', 'even'), 300)]
+digit values: Counter({1: 77008, 2: 26660, 4: 26, 3: 10, 6: 2})
+c*Lf                               params= 1 coef=[2.4604]  CV rel rms=3.55%  max=30.8%
+c*n_s (=sum a_i)                   params= 1 coef=[1.4606]  CV rel rms=2.89%  max=5.4%
+kappa*ell_hyp (modular)            params= 1 coef=[1.5928]  CV rel rms=1.36%  max=11.3%
+alpha*P+beta*R (pass/turn)         params= 2 coef=[1.5675 1.0911]  CV rel rms=0.66%  max=8.5%
+free digit costs c(a)              params= 5 coef=[1.5676 2.6583 3.9683 5.1303 7.3106]  CV rel rms=1.06%  max=22.8%
+digit-pair costs c(a_i,a_i+1)      params= 8 coef=[1.5517 2.1607 2.8236 3.3933 4.4502 2.5471 3.4947 3.6775]  CV rel rms=1.29%  max=27.9%
+ell_hyp ~ a*P+b*R: [0.9575 0.7774] ratio pass/turn hyp 1.232
+Newton pass/turn ratio 1.437
+most negative: [(np.float64(-0.085), 'I.A', 10), (np.float64(-0.024), 'II.C', 52), (np.float64(-0.023), 'II.C', 30)]
+most positive: [(np.float64(0.015), 'II.C', 154, '...'), (np.float64(0.015), 'II.C', 154, '...'), (np.float64(0.015), 'II.C', 166, '...'), (np.float64(0.018), 'I.A', 6, [1, 1, 1, 1, 1, 1])]
+digit necklace reversal-symmetric: Counter({('II.C', True): 300, ('I.B', True): 191, ('I.A', True): 190, ('II.B', True): 10, ('II.A', True): 4})
+odd primitive period by A/B/C: Counter({('C', 0): 300, ('B', 1): 201, ('A', 1): 194})

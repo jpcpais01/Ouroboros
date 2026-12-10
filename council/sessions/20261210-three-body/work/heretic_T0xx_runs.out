@@ -1,0 +1,8 @@
+turn-run length histogram: {1: 26656, 2: 11, 3: 26, 5: 2}
+rms 0.0066
+pass   cost   1.5674  per turn 1.5674
+run1   cost   1.0922  per turn 1.0922
+run2   cost   3.2646  per turn 1.6323
+run3   cost   3.5607  per turn 1.1869
+run5   cost   5.7442  per turn 1.1488
+Kepler floor per turn pi/4 = 0.7854

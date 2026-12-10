@@ -1,0 +1,19 @@
+T* ~ c L_f                         coef=[2.4605] rms=0.03551 max=0.3081
+T* ~ c n_s                         coef=[1.4608] rms=0.02884 max=0.0544
+T* ~ a P + b R                     coef=[1.5674 1.0925] rms=0.00667 max=0.0846
+T* ~ a P + b R + d                 coef=[ 1.5685  1.0912 -0.1409] rms=0.00693 max=0.0939
+R/n_s range 0.0 0.43478260869565216
+T* ~ sum over 2-blocks of t/p      coef=[1.5675 1.3298 1.3298 1.259 ] rms=0.00610 max=0.0625
+T* ~ sum over 3-blocks of t/p      coef=[1.5514 1.541  1.2413 1.6062 1.541  1.3064 1.6062 0.6073] rms=0.00370 max=0.0428
+T* ~ sum over 4-blocks of t/p      coef=[ 1.5517  1.977  -3.4758  5.4528  5.395  -3.1619  1.2523  1.1707  1.977
+  5.709  -3.0298 -3.418   5.841   1.1707  1.0649] rms=0.00269 max=0.0376
+I.A 3 T*=15.048 P,R= [6. 4.] rel 0.0846 ppttpppttp
+II.C 298 T*=596.818 P,R= [298. 102.] rel 0.0307 ptpppptpppptptpppptptpppptpppptpppptptpppptpppptptpppptptppp
+II.C 64 T*=74.728 P,R= [34. 18.] rel 0.0237 ptpppptpppptttpppptttpppptptpppptttpppptttpppptppppt
+II.C 190 T*=44.221 P,R= [22.  8.] rel 0.0226 pppptpppptpttpppppttptpppptppp
+I.A 7 T*=59.455 P,R= [26. 16.] rel 0.0206 ptpppptttpppptttpppptptpppptttpppptttppppt
+I.A 1 T*=9.238 P,R= [6. 0.] rel -0.0180 pppppp
+held-out rms, 1-blocks: 0.0061 / 0.0072
+held-out rms, 2-blocks: 0.0058 / 0.0064
+held-out rms, 3-blocks: 0.0028 / 0.0112
+held-out rms, 4-blocks: 0.0045 / 0.0099

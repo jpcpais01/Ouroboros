@@ -1,0 +1,27 @@
+excluded (word not freely reduced): [('II.D', '1', '2', 'BbaA'), ('II.D', '2', '2', 'BAbBababAaBA')]
+m3=0.5: N=565  digit census (corner, a): -1:70730, c122:4028, c123:960, c124:58, c125:32, c126:8, c127:4, c128:4, c129:6, c132:5240, c136:2
+   CV: Lf law 1.89% (long: 0.82%) | n_s law 5.02% (long: 3.38%) | 2-param pass/turn 4.86% (long: 3.30%)   [long = n_s>=40: 523 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [0.7557 1.1247 0.3974]  CV 1.94% (long: 0.87%)   | free digit costs CV 2.08% (long: 0.87%)  (8 params)
+   free costs: -1:0.756, c122:1.878, c123:3.023, c124:4.136, c125:5.203, c132:1.150, c135:2.491, tail>5:1.051
+m3=0.75: N=401  digit census (corner, a): -1:41058, c122:766, c123:12, c124:10, c125:4, c132:10172
+   CV: Lf law 2.96% (long: 1.68%) | n_s law 4.19% (long: 3.62%) | 2-param pass/turn 4.12% (long: 2.62%)   [long = n_s>=40: 369 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [1.1769 1.465  0.6879]  CV 1.20% (long: 0.52%)   | free digit costs CV 3.44% (long: 0.64%)  (6 params)
+   free costs: -1:1.176, c122:2.658, c123:3.819, c124:5.011, c125:7.014, c132:1.867
+m3=1: N=695  digit census (corner, a): -1:77008, c122:8, c123:8, c132:26652, c133:2, c134:26, c136:2
+   CV: Lf law 3.55% (long: 3.15%) | n_s law 2.89% (long: 2.88%) | 2-param pass/turn 0.66% (long: 0.56%)   [long = n_s>=40: 671 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [1.5675 1.1555 1.0911]  CV 0.67% (long: 0.57%)   | free digit costs CV 1.31% (long: 1.04%)  (8 params)
+   free costs: -1:1.568, c122:2.683, c123:3.897, c132:2.658, c133:4.253, c134:5.130, c135:3.655, tail>5:3.655
+m3=2: N=233  digit census (corner, a): -1:14811, c122:2, c132:21696, c133:3, c134:4, c135:2, c137:2
+   CV: Lf law 5.67% (long: 2.97%) | n_s law 1.90% (long: 1.15%) | 2-param pass/turn 3.18% (long: 1.86%)   [long = n_s>=40: 219 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [3.3431 1.906  2.2505]  CV 3.22% (long: 1.86%)   | free digit costs CV 4.38% (long: 1.85%)  (7 params)
+   free costs: -1:3.344, c122:5.249, c132:5.593, c133:9.943, c134:9.678, c135:13.497, tail>5:2.301
+m3=4: N=85  digit census (corner, a): -1:3540, c132:11670
+   CV: Lf law 0.41% (long: 0.09%) | n_s law 0.26% (long: 0.24%) | 2-param pass/turn 0.28% (long: 0.02%)   [long = n_s>=40: 84 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [7.2423 4.4249]  CV 0.28% (long: 0.02%)   | free digit costs CV 0.28% (long: 0.02%)  (2 params)
+   free costs: -1:7.242, c132:11.667
+m3=5: N=35  digit census (corner, a): -1:1560, c132:6772
+   CV: Lf law 0.04% (long: 0.04%) | n_s law 0.15% (long: 0.15%) | 2-param pass/turn 0.01% (long: 0.01%)   [long = n_s>=40: 35 orbits]
+   pass/turn by corner (alpha, beta_c12?, beta_c13): [9.3081 5.4316]  CV 0.01% (long: 0.01%)   | free digit costs CV 0.01% (long: 0.01%)  (2 params)
+   free costs: -1:9.308, c132:14.740
+m3=8: N=17  digit census (corner, a): -1:464, c123:4, c132:3610
+m3=10: N=9  digit census (corner, a): -1:132, c132:1362

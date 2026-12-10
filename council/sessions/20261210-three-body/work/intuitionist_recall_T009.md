@@ -1,0 +1,5 @@
+**Recall on T009's two results.**
+
+**Tier I.** I do not recall it as a single theorem. The pieces are classical, and I am confident about them: the shape sphere minus collisions is a thrice-punctured sphere, so $\Gamma(2)$, the λ-function and the anharmonic $S_3$ give $\mathbb H/PSL(2,\mathbb Z)$. Series's cutting sequences give CF coding of modular geodesics. Sarnak wrote on "reciprocal geodesics". Montgomery's "Fitting hyperbolic pants to a three-body problem" (strong force; one geodesic per class) I am fairly sure of. Šuvakov's figure-eight satellite choreographies have $k\not\equiv0\ (3)$; I am moderately sure, and I do not know if he gave an algebraic reason.
+
+**Tier II.** Close relative, fairly sure: Dmitrašinović–Šuvakov's "topological dependence of Kepler's third law" ($T|E|^{3/2}$ roughly linear in free-group word length), echoed by Li–Liao. I recall no per-digit or pass/turn split. Moeckel's 1989 work on chaos near triple collision bears on the floor question; I am fairly sure of it.

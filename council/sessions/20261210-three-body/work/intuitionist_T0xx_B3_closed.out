@@ -1,0 +1,41 @@
+  newton  0  W = 37.607462604332  |grad_u| = 1.22e+00  t=1s
+  newton  1  W = 36.156852486842  |grad_u| = 8.51e-02  t=30s
+  newton  2  W = 36.151890551322  |grad_u| = 5.12e-04  t=60s
+  newton  3  W = 36.151890361188  |grad_u| = 4.18e-08  t=90s
+  newton  4  W = 36.151890361188  |grad_u| = 3.23e-14  t=117s
+class s = 0101202102, n_s = 10; minimiser found in 118s, success=True (Newton)
+syzygy longitudes: [182.012637 265.186266 215.507062 290.886403  67.453704 150.412597
+  66.080198 299.941796 174.312913  88.258781]
+|grad W| = 6.38e-16   (closed geodesic <=> grad W = 0)
+length l = 36.1518903612;  pi*n_s = 31.415927;  D*n_s = 37.607463;  l/n_s = 3.615189
+segment lengths: [3.592612 3.257787 3.500575 3.946465 3.510179 3.526742 3.829399 3.823497
+ 3.53185  3.632784]  min = 3.2577869303428866 > pi ?
+
+ i  arcs  vertex   length     alpha     beta      A(|K| area)  alpha+beta+A-pi
+ 0  0->1   C2     3.59261   1.00004   1.68425     0.45730    -6.24e-06
+ 1  1->0   C2     3.25779   1.45734   1.47761     0.20663    -5.00e-06
+ 2  0->1   C2     3.50058   1.66398   1.08128     0.39632    -6.11e-06
+ 3  1->2   C0     3.94647   1.08128   1.10903     0.95127    -2.22e-05
+ 4  2->0   C1     3.51018   1.10903   1.56750     0.46505    -1.72e-05
+ 5  0->2   C1     3.52674   1.57409   1.09148     0.47600    -1.81e-05
+ 6  2->1   C0     3.82940   1.09148   1.19417     0.85591    -3.02e-05
+ 7  1->0   C2     3.82350   1.19417   1.09608     0.85127    -6.29e-05
+ 8  0->2   C1     3.53185   1.09608   1.55381     0.49170    -2.31e-06
+ 9  2->0   C1     3.63278   1.58779   1.00004     0.55372    -4.66e-05
+
+junctions:
+  at z_1: turn   alpha_1 - predicted = +3.45e-12
+  at z_2: turn   alpha_2 - predicted = +6.44e-14
+  at z_3: pass   alpha_3 - predicted = +4.39e-12
+  at z_4: pass   alpha_4 - predicted = +6.16e-12
+  at z_5: turn   alpha_5 - predicted = -6.00e-15
+  at z_6: pass   alpha_6 - predicted = +9.10e-12
+  at z_7: pass   alpha_7 - predicted = +1.37e-12
+  at z_8: pass   alpha_8 - predicted = +1.25e-12
+  at z_9: turn   alpha_9 - predicted = -2.31e-14
+  at z_0: pass   alpha_0 - predicted = +9.39e-12
+
+blocks (segments sharing a vertex): [[0, 1, 2], [3], [4, 5], [6], [7], [8, 9]]  digits: [3, 1, 2, 1, 1, 2]
+block areas: [1.060255 0.951267 0.941052 0.85591  0.851275 1.045418]
+sum over odd blocks = 2.852581,  sum over even blocks = 2.852595   (identity: equal)
+total cut-off area 5.705176 < pi * #passes = 18.849556

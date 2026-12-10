@@ -756,3 +756,4 @@ html { scrollbar-width: thin; scrollbar-color: rgba(111, 216, 178, .45) var(--bg
 .f-paper { top: 22px; }
 .folder:hover .f-p1 { transform: translateY(-14px) rotate(-1.6deg); }
 .folder:hover .f-p2 { transform: translateY(-6px) rotate(3deg); }
+.project-card + .project-card { margin-top: 28px; }

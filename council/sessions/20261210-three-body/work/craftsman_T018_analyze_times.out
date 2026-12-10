@@ -1,0 +1,38 @@
+orbits 695; rejected fix_err>1e-4: 53; with stutters: 42; syzygy seq != word image: 0; used: 642
+
+== edge (between consecutive syzygies) scaled times tau = dt |E|^{3/2} ==
+class   count     mean   median     std     p05     p95
+PP      69576   1.1571   0.8587  1.0257  0.0013  2.6456
+PR      44824   1.9650   2.0717  0.5888  0.8649  2.8573
+RR         70   2.7464   2.3194  0.9976  1.7381  4.9212
+
+== vertex times (half of the two adjacent edges) ==
+P       91988 mean 1.3540 median 1.2820 std 0.2950
+R       22482 mean 1.9674 median 1.9849 std 0.1810
+
+== edge times by 4-syzygy context (types of i-1,i,i+1,i+2; reversal-canonical) ==
+PPPP  n= 36768 mean 1.9476 median 2.2041 std 0.7488
+PPPR  n= 32808 mean 0.2713 median 0.1260 std 0.3432
+PPRP  n= 32736 mean 2.1661 median 2.2106 std 0.4570
+PRPR  n= 12012 mean 1.4237 median 1.3994 std 0.5585
+PPRR  n=    72 mean 0.8869 median 0.9237 std 0.5320
+PRRR  n=    56 mean 2.4625 median 2.3072 std 0.5541
+PRRP  n=    10 mean 4.7948 median 4.7351 std 0.2480
+RPRR  n=     4 mean 0.6506 median 0.6506 std 0.6446
+RRRR  n=     4 mean 1.6000 median 1.6000 std 0.1782
+
+implied alpha = e_PP = 1.1571  (pi/2 = 1.5708);  implied beta = 2 e_PR - e_PP = 2.7728
+orbit-level fit on the same 642 orbits: alpha=1.5650 beta=1.1042  rel rms 0.63%
+
+== per-orbit mean PP-edge time, binned by n_s ==
+n_s in [0,19]: orbits    4 mean 0.9768 std 0.4672
+n_s in [20,39]: orbits   20 mean 1.1809 std 0.1629
+n_s in [40,59]: orbits   33 mean 1.2550 std 0.2093
+n_s in [60,79]: orbits   37 mean 1.2539 std 0.1968
+n_s in [80,99]: orbits   50 mean 1.2733 std 0.1897
+n_s in [100,119]: orbits   50 mean 1.2911 std 0.2137
+n_s in [120,139]: orbits   57 mean 1.2718 std 0.1933
+n_s in [140,159]: orbits   54 mean 1.2150 std 0.1909
+n_s in [160,179]: orbits   49 mean 1.2040 std 0.1898
+n_s in [180,199]: orbits   45 mean 1.2013 std 0.1984
+n_s in [200,219]+: orbits  243 mean 1.0299 std 0.1155

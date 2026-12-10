@@ -1,0 +1,38 @@
+free-fall: 24582 i.c.s; self-dual 236; rest 24346 (= 12173 orbits x 2)
+ N(T*<X): [(20, 1, 12), (30, 6, 96), (40, 19, 404), (50, 43, 1302), (60, 91, 3994), (70, 155, 10132), (80, 236, 24346)]
+  [20,40]  self-dual 0.1468+-0.0141  rest 0.1548+-0.0055  ratio 0.948
+  [30,50]  self-dual 0.0878+-0.0035  rest 0.1354+-0.0026  ratio 0.648
+  [40,60]  self-dual 0.0808+-0.0018  rest 0.1141+-0.0022  ratio 0.708
+  [50,70]  self-dual 0.0655+-0.0023  rest 0.1035+-0.0013  ratio 0.632
+  [60,80]  self-dual 0.0471+-0.0010  rest 0.0912+-0.0010  ratio 0.516
+  [30,80]  self-dual 0.0708+-0.0015  rest 0.1116+-0.0014  ratio 0.634
+  log N_sd / log N_rest at X=50,60,70,80: [np.float64(0.581), np.float64(0.594), np.float64(0.591), np.float64(0.581)]
+
+chor462 N(T*<X): [(50, 4), (70, 8), (100, 10), (200, 19), (400, 61), (800, 202), (1700, 462)]
+  local exponent of N ~ X^a, doublings 100->200->400->800: [0.93 1.68 1.73]
+  chor462 d log N/dT* on [100,400]: 0.0067+-0.0002
+  chor462 d log N/dT* on [400,800]: 0.0030+-0.0001
+  chor462 d log N/dT* on [800,1300]: 0.0011+-0.0000
+Euler set (complete T*<70): 6329 orbits, of which dynamical choreographies (in chor462): 8: [ 9.238 46.013 46.016 46.064 64.652 64.652 64.655 64.655]
+  X=50: N_chor=4, N_all=522, log N_chor/log N_all = 0.222
+  X=60: N_chor=4, N_all=1961, log N_chor/log N_all = 0.183
+  X=70: N_chor=8, N_all=5927, log N_chor/log N_all = 0.239
+
+root exponent beta = dlogN_small/dlogN_big in sliding windows (prediction 0.5):
+  window    free-fall sd/rest   Euler I/II
+  [30,50]   0.644             0.455
+  [35,55]   0.627             0.461
+  [40,60]   0.702             0.489
+  [45,65]   0.710             0.507
+  [50,70]   0.632             0.491
+  [55,75]   0.537             0.495
+  [60,80]   0.516             0.479
+
+prefactor test: y = log N_small - 0.5 log N_big vs log X
+  free-fall sd/rest: slope a = 0.81, rms residual 0.089;  local slopes (quadratic fit) at X=35,50,65: 1.26, 0.82, 0.50
+  Euler I/II: slope a = -0.12, rms residual 0.043;  local slopes (quadratic fit) at X=35,50,65: -0.18, -0.10, -0.04
+
+Euler-set choreographies (chor462 u nontriv164, unique, met in the Euler set), T* < 70: [ 9.2377 46.0125 46.0157 46.0639 53.1327 53.2601 60.8858 64.6517 64.6554
+ 66.9237]
+  N_chor(T*<X) at X=50,60,70: {50: 4, 60: 6, 70: 10}
+  crude rates: log(N70/N50)/20 = 0.0458, log(N70/N60)/10 = 0.0511

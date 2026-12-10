@@ -1,0 +1,10 @@
+necklace reversal-symmetric                   6295
+orbits                                        6333
+raw reversible via (12)/(13)/(23)             69
+raw reversible via (13)                       6069
+raw reversible via id/(13)                    195
+reduced empty (trivial class)                 38
+reduced reversible via (12)/(13)/(23)         85
+reduced reversible via (13)                   6022
+reduced reversible via id/(13)                188
+failures: 0

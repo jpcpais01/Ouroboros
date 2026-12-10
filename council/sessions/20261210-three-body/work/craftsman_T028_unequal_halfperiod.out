@@ -1,0 +1,37 @@
+('A', 'dyn:id,det-1,chi-1') 359
+('A', 'dyn:none') 15
+('B', 'dyn:(12),det-1,chi+1') 380
+('B', 'dyn:none') 24
+('C', 'dyn:(12),det+1,chi-1') 1
+('C', 'dyn:id,det+1,chi+1') 3
+('C', 'dyn:none') 563
+('D', 'dyn:(12),det+1,chi-1') 2
+('chi=+1 period parity', 'even') 3
+('chi=+1 period parity', 'odd') 380
+('no dyn sym; word sym', ('(12)',), 'pp odd') 24
+('no dyn sym; word sym', ('id',), 'pp odd') 15
+('no dyn sym; word sym', (), 'pp even') 563
+B2a FAIL 3
+B2a odd period ok 359
+T2 FAIL 5
+T2 ok 740
+sum(a_j) != n_s for 0 orbits
+failures: 5
+   ('I.B_33_2', '(12)', -1, 1, 246, [], 164, np.float64(3.2681269811365646e-06), 2.705689861509249e-05)
+   ('II.C_40_2', '(12)', 1, -1, 234, [], 144, np.float64(0.043224873658634776), 0.0026384043965217542)
+   ('II.C_46_2', 'id', 1, 1, 256, [], 164, np.float64(0.09681078095228035), 0.004851046831073489)
+   ('II.D_1_2', '(12)', 1, -1, 0, [], None, np.float64(4.30432942376156e-09), 1.0666319389865266e-08)
+   ('II.D_2_2', '(12)', 1, -1, 0, [], None, np.float64(3.5941971464598595e-09), 1.790785056333041e-07)
+
+real	37m53.816s
+user	106m58.762s
+sys	0m3.189s
+
+NOTE (added after the run): this run used the WRONG criterion chi=-1 for (B2a); Tier I (B2a) is det(rho)=-1 (det h = det rho).
+The script has been corrected; the counts above read, with the right criterion:
+  det(rho)=-1 half-period symmetries: class A (id, det-1) 359 + class B ((12), det-1) 380 = 739 orbits; primitive CF
+  period odd in 739/739 (the 359 'B2a odd period ok' + the 380 'chi=+1 period parity odd').
+  det(rho)=+1 symmetries (no constraint): C (12) 1, C id 3 (B2c proper squares, period even), D (12) 2 (trivial class, n_s=0).
+  'T2 FAIL' 5 = I.B_33_2 (catalogue word has 137 letters for Lf=138: data defect; dynamics shows the symmetry),
+  II.C_40_2 / II.C_46_2 (residual 4e-2, 1e-1: false acceptances from poor closure 3e-3, 5e-3), II.D_1_2 / II.D_2_2
+  (reduced word empty: trivial class, outside Tier I's hypothesis C1).

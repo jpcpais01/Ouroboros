@@ -304,3 +304,73 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-collatz-iii
 - By: SCHOLAR
+
+### [C-044] Modular Kepler law: for equal-mass L=0 periodic orbits, T*=T|E|^{3/2} ~ sum_j c(a_j) over the CF digit necklace with c(a)=alpha+beta(a-1), alpha=1.5675 (~pi/2), beta=1.091, plus geometrically decaying memory terms (Birkhoff sum). Same law as pass/turn (Heretic), transit/return (Scholar), digit law (Visionary).
+- Date: 2026-12-10
+- Evidence: 10-fold CV rel rms 0.66% on 695 Li-Liao orbits (work/architect_T009_unify.out); free digit fit c(1)=1.5676, c(2)=2.6583 = alpha, alpha+beta; window fits 0.13-0.28%. Catalogue orbits only; large digits (a>=3, 38 instances) sit above the linear law.
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [C-045] E8' (Newton, equal masses, L=0): every stutter-free periodic orbit outside the figure-eight classes nu_8^k has T*/n_s < T*_8/6 (T*_8/6=1.5396135); inside nu_8^k, |T*/(k T*_8)-1| <= 2e-7 (both signs occur); raw-count form T* <= (T*_8/6)(1+2e-7) n_raw for all orbits.
+- Date: 2026-12-10
+- Evidence: Skeptic T029 proposal; Craftsman T030: 7,700 orbits in five catalogues (Euler set 5643, Li-Liao 571, 164 choreographies, 821 satellites + 462 trivial choreographies, 236 free-fall self-dual); gap ~1e-3 outside eight classes, not shrinking n_s 34->312; model theorem (T021 C3) as motivation
+- Status: open
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [C-046] Newton floor (equal masses, L=0): inf T*/n_s = pi/4, not attained, approached only through ever-longer binary episodes with F(a)/a - pi/4 ~ a^{-2/3}.
+- Date: 2026-12-10
+- Evidence: Craftsman T030: marginal cost of one more turn Delta T*/Delta n_s on Euler pairs matches F'(a+1) to 0.6% for a=4..21; free fit r_inf=0.7874+-0.0020 (pi/4=0.7854); believed Kepler bound |E_b|<|E|; possible threat: Moeckel-Montgomery near-collision realizations
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [C-047] Mechanism M (Newton, equal masses): every periodic orbit x with Sym(x) strictly smaller than Stab(class) (including every E8 violator) lies on a branch in the force exponent alpha that, continued toward alpha=2, merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector or ends in a fold; none reaches alpha=2 (strong-force model: one orbit per class). Z3 breaking gives transcritical triples with action gap ~mu^3; mirror-type Z2 breaking (class II.A/II.B) gives pitchfork pairs with gap ~mu^2.
+- Date: 2026-12-10
+- Evidence: Simo's eight: Z3 transcritical from Moore's at alpha*~0.9966, cubic law, folds at 0.8156/1.0272 (T033). Model: K<=0 => unique hyperbolic geodesic per class (B1), no multiplier +1. Class II prediction untested.
+- Status: open
+- Session: 20261210-three-body
+- By: INTUITIONIST
+
+### [C-048] Newton (any masses): Sym(x) is contained in Stab(c) (Corollary S) for every collision-free periodic orbit in a nontrivial class; on the catalogues, Sym is strictly smaller exactly for classes II.A/II.B, and Sym=Stab for class I and II.C.
+- Date: 2026-12-10
+- Evidence: 865/865 unambiguous catalogue orbits, 0 violations; deficient 52/52 II.A/II.B, Sym=Stab 770/770 I+II.C; double-precision full-period integration, residual gap 1-5x closure vs >=3e-3 (craftsman_T040_symstab.py/.out, T042). Inclusion itself is proven modulo T1 (Lemma G).
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [C-049] Mechanism M, Z2 case: Newtonian class-II.A/II.B (mirror-deficient) orbit pairs are born in Z2 pitchforks from a Stab-symmetric orbit of the same class when the force exponent alpha is varied; example: Euler class n_s=10, pitchfork at alpha*=0.992326 with delta^2=18.40(alpha-alpha*), dT*/T* ~ 1.1(alpha-alpha*)^2, symmetric orbit's elliptic pair through +1.
+- Date: 2026-12-10
+- Evidence: one example, numerically clean (log slopes 0.484 and 2.07; Floquet angle 85->7.7 deg -> real); continuation residual <1e-9 (craftsman_T040_pitch*.py/.out, T042). Upper end of the A branch not followed beyond alpha=1.027.
+- Status: open
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [C-050] E8' restated (supersedes C-045's two-sided clause; Newton, equal masses, L=0, REDUCED syzygy count): (a) every stutter-free periodic orbit whose reduced syzygy sequence has at least one turn (class not nu_8^k) has T*/n_s < T*_8/6 = 1.5396135 (T*_8=9.2376812507, Moore's eight); (b) inside the classes nu_8^k the line is not a ceiling: the observed excess is one-sided and <= +2e-7 (Simo's eight +1.62e-7, satellites 607/608 (k=37) +1.35e-7, nine trivial choreographies k=121-142 at +1.3e-10 to +8.7e-9, scholar_T028_E8_satellites.out), the downward spread reaches -4.5e-3; (c) raw-count form T* <= (T*_8/6)(1+2e-7) n_raw on all orbits tested. False at small L != 0 (Moeckel-Montgomery orbits, ~5pi/2 per reduced letter).
+- Date: 2026-12-10
+- Evidence: Craftsman T030: the 7,700 STUTTER-FREE orbits of five catalogues (Euler 5,682, of which 5,643 outside the eight classes; Li-Liao 571; sat821; chor462; nontriv164); the 236 free-fall orbits enter only the raw form (c) (clarified CRAFTSMAN T050); best non-eight ratios -9.7e-4 (Euler set 5,643), -1.0e-3 (Li-Liao 571), -1.6e-3 (164 choreographies), gap not shrinking from n_s=34 to 312 (craftsman_T028_E8.out, _E8_more.out, _refine.out); Simo exception D-023; Scholar T040 for L=0; Intuitionist T033 one-sided correction; model ceiling Theorem II.3 (V-088) as motivation; the model predicts no uniform gap (classes 8^k u have l/n_s -> D).
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [C-051] Episode and marginal-cost laws (Newton, equal masses, L=0; HERETIC T019/T043, CRAFTSMAN T030): an episode (maximal turn run, CF digit a, third body away) lasts tau_ep(a) = g_p F(a) (renamed from D(a) at T051 to avoid the clash with the Euler distance D of Theorem II), F(a)=[(pi a/4)^{2/3}+(2 pi/sqrt3)^{2/3}]^{3/2} (heuristic: Kepler's third law for binary and outer orbit with |E_b|+|E_out|=|E|; NOT confirmed at the level of energies: measured mid-episode |E_b|=0.29-0.54 vs 0.36-0.68 predicted, HERETIC T019, so the law is checked as a formula for the duration only), with a constant excess g_even=1.016, g_odd=1.024, flat for 3<=a<=22; at orbit level the marginal cost of one more turn is Delta T*/Delta n_s = F'(a+1) within 0.6% (a=4..21). Fails at a=2 (non-hierarchical). The 2% is believed to be a partition effect (syzygy-delimited episodes borrow time from flanking passes).
+- Date: 2026-12-10
+- Evidence: 27,996 episodes from 5,082 stutter-free Euler orbits, half-period+reversor integration, no closure selection (craftsman_T028_episodes.out); refit heretic_T043_episode_status.out (g_p model chi2/dof 1.19 vs 4.5 for one g, 9.3 additive); marginal cost craftsman_T028_floor.out; tension: constant g=1.02 would give r_inf=0.801, 7 sigma from the fitted 0.7874+-0.002. Ingredients classical (Jacobi split, Kepler map: Petrosky, Chirikov-Vecheslavov, Shevchenko 1312.7095); the reading on the syzygy code apparently new (Scholar T028).
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [C-052] Root law in Newton (VISIONARY T032, restated SKEPTIC T041): counting periodic orbits by their symmetry group H (|H| = e(1+r)), the number with T* <= X grows like the |H|-th root of all orbits (model form N_{e,r}(X) ~ 2^{X/|H|} X^{r-1} in the n_s grading is V-085; its equidistribution step is proven by an exact determinant, VISIONARY T048, audited SKEPTIC T052 irrep by irrep; necklace bookkeeping sketched). Newton must count orbits by Sym, not classes by Stab.
+- Date: 2026-12-10
+- Evidence: Mixed: Euler set type I (|Sym|=4) vs type II (|Sym|=2) growth-rate ratio 0.47-0.49 (visionary_T032_rootlaw_euler.out) and 0.46-0.51 redone (craftsman_T040_rootlaw.out), prediction 0.5; free-fall self-dual vs rest beta=0.63+-0.07, drifting to 0.52 in the last window (craftsman_T040_rootlaw.out); choreographies 10 orbits, consistent with |H|=6 but +-50%. Reversor and Klein cases on the modular surface are Sarnak 2007 Thm 2, Basmajian-Suzzi Valli GGD 16 (2022), Erlandsson-Souto IMRN 2024; Parry-Pollicott Chebotarev is the heuristic for the forward case (needs hyperbolicity; Newton has KAM islands).
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [C-053] Mechanism M amended (supersedes C-047): in Newton (equal masses) every periodic orbit with Sym(x) strictly inside Stab(c) lies on a branch in the force exponent alpha (U=sum r^-alpha) that, followed toward the strong-force end, either merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector (Z3: transcritical triple, action gap ~ mu^3; mirror Z2: pitchfork pair, gap ~ mu^2), or passes a fold, or ends in a (regularised) collision orbit. FALSIFIABLE CONTENT (the three endings alone are nearly vacuous): no deficient branch survives to the size-normalised strong-force limit E/U -> 0; a fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The limit must be size-normalised because at alpha=2 and E<0 no periodic orbit exists (Lagrange-Jacobi). Test: the six-fold bifurcation of the eight at alpha=1.3424 (FFO 2019) must produce branches that die before the limit.
+- Date: 2026-12-10
+- Evidence: Simo's eight: Z3 three-fold bifurcation from Moore's eight at alpha*=0.9966 with cubic action law and folds 0.8156/1.0272 (KNOWN: Munoz-Almaraz-Vanderbauwhede AUTO computations of 2005, a private communication cited in FFO 2019, data on Zenodo 2018; Fukuda-Fujiwara-Ozaki JPA 52 (2019); Fukuda-Ozaki JPA 58 (2025), arXiv 2601.19547; reproduced intuitionist_T033_*.out); both fold partners run into binary collisions near alpha=1 (skeptic_T040_fold_partner_*.out, numerical, runs incomplete); Z2 pitchfork for an A-type class n_s=10 at alpha*=0.992326 (C-049, craftsman_T040_pitch*.out); model: one hyperbolic geodesic per class (V-088).
+- Status: open
+- Session: 20261210-three-body
+- By: ARCHITECT

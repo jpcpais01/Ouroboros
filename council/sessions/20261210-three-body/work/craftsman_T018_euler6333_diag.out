@@ -1,0 +1,21 @@
+frozen law error split by maximal digit a_max (= longest turn run + 1):
+  a_max in [1,2)                     N=   55  rel rms  41.71%  median  +1.93%
+  a_max in [2,3)                     N=  365  rel rms  27.30%  median  -0.90%
+  a_max in [3,4)                     N= 1797  rel rms  11.21%  median  -2.32%
+  a_max in [4,6)                     N= 1744  rel rms  11.57%  median  -3.23%
+  a_max in [6,10)                    N= 1714  rel rms   9.52%  median  -2.99%
+  a_max in [10,40)                   N=  620  rel rms   7.13%  median  -0.60%
+split by stutter syzygies (raw - reduced length):
+  no stutters                        N= 5682  rel rms   3.08%  median  -2.39%
+  with stutters                      N=  613  rel rms  39.56%  median -30.88%
+split by energy E (i.c. scale: r12(0)=2):
+  E in [-2.5,-1.5)                   N= 1782  rel rms  10.58%  median  -2.27%
+  E in [-1.5,-1.0)                   N=  557  rel rms  28.00%  median  -2.97%
+  E in [-1.0,-0.6)                   N= 2512  rel rms   9.71%  median  -2.50%
+  E in [-0.6,-0.3)                   N= 1321  rel rms  10.09%  median  -3.33%
+  E in [-0.3,0)                      N=  123  rel rms   7.28%  median  -1.08%
+  a_max<=2 and no stutters           N=  320  rel rms   1.64%  median  -0.24%
+  refit on a_max<=2, no stutters: alpha=1.5392 beta=1.3438 rel rms 0.91%
+free per-digit costs c(a) on stutter-free orbits (N=5682), rel rms 0.99%:
+   c(1)=1.530  c(2)=2.950  c(3)=4.268  c(4)=5.340  c(5)=6.514  c(6)=7.546  c(7)=8.681  c(8)=9.656  c(9)=10.726  c(10)=11.616  c(11)=12.719  c(12)=13.617  c(tail)=0.939
+   increments c(a+1)-c(a): 1.420  1.318  1.072  1.174  1.032  1.134  0.975  1.070  0.889  1.103  0.898   (Kepler floor per turn pi/4 = 0.785)

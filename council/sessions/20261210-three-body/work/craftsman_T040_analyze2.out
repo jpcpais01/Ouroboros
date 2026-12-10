@@ -1,0 +1,27 @@
+== liao: 695 orbits; rejected (closure > 1e-3): 23; odd n_s: 0; trivial class: 0; ambiguous: 5
+   I.A                    Sym=Stab   |Sym|= 4 |Stab|= 4: 186
+   I.A                    Sym=Stab   |Sym|=12 |Stab|=12: 1
+   I.B                    Sym=Stab   |Sym|= 4 |Stab|= 4: 182
+   II.A                   Sym<Stab   |Sym|= 2 |Stab|= 4: 4   e.g. ['II.A_4', 'II.A_1', 'II.A_2', 'II.A_3']
+   II.B                   Sym<Stab   |Sym|= 2 |Stab|= 4: 10   e.g. ['II.B_1', 'II.B_7', 'II.B_8', 'II.B_6', 'II.B_2', 'II.B_3']
+   II.C                   Sym=Stab   |Sym|= 2 |Stab|= 2: 284
+   ambiguous: ('I.A_90', 'closure 2.2e-04', ('Sym=Stab', 4, 4), ('NOT SUBSET', 8, 4))
+   ambiguous: ('I.B_32', 'closure 1.1e-04', ('Sym<Stab', 2, 4), ('Sym=Stab', 4, 4))
+   ambiguous: ('I.B_55', 'closure 9.5e-05', ('Sym<Stab', 3, 4), ('Sym=Stab', 4, 4))
+   ambiguous: ('I.B_183', 'closure 3.3e-04', ('Sym<Stab', 2, 4), ('Sym=Stab', 4, 4))
+   ambiguous: ('I.B_185', 'closure 3.9e-04', ('Sym<Stab', 3, 4), ('Sym=Stab', 4, 4))
+== euler3: 58 orbits; rejected (closure > 1e-3): 15; odd n_s: 0; trivial class: 0; ambiguous: 0
+   Euler(sigma in Stab)   Sym<Stab   |Sym|= 2 |Stab|= 6: 9   e.g. ['E_53.209889_s31', 'E_53.197473_s31', 'E_53.241340_s31', 'E_53.245940_s31', 'E_53.210976_s31', 'E_53.250903_s31']
+   Euler(sigma in Stab)   Sym<Stab   |Sym|= 2 |Stab|=12: 17   e.g. ['E_36.908979_s31', 'E_36.940013_s31', 'E_46.045983_s31', 'E_46.054719_s31', 'E_46.084083_s31', 'E_46.084093_s31']
+   Euler(sigma in Stab)   Sym<Stab   |Sym|= 4 |Stab|=12: 8   e.g. ['E_9.237683_s31', 'E_46.140852_s31', 'E_46.142909_s31', 'E_60.833448_s31', 'E_60.894210_s31', 'E_60.895545_s31']
+   Euler(sigma in Stab)   Sym<Stab   |Sym|= 6 |Stab|=12: 2   e.g. ['E_64.651721_s31', 'E_64.655422_s31']
+   Euler(sigma in Stab)   Sym=Stab   |Sym|= 6 |Stab|= 6: 2
+   Euler(sigma in Stab)   Sym=Stab   |Sym|=12 |Stab|=12: 5
+== unequalsub: 164 orbits; rejected (closure > 1e-3): 6; odd n_s: 0; trivial class: 2; ambiguous: 1
+   I.A                    Sym=Stab   |Sym|= 4 |Stab|= 4: 25
+   I.B                    Sym=Stab   |Sym|= 4 |Stab|= 4: 36
+   I.C                    Sym=Stab   |Sym|= 4 |Stab|= 4: 1
+   II.A                   Sym<Stab   |Sym|= 2 |Stab|= 4: 14   e.g. ['II.A_2_m0.5', 'II.A_1_m0.5', 'II.A_3_m0.5', 'II.A_4_m0.5', 'II.A_5_m0.5', 'II.A_7_m0.5']
+   II.B                   Sym<Stab   |Sym|= 2 |Stab|= 4: 24   e.g. ['II.B_1_m0.5', 'II.B_2_m0.5', 'II.B_3_m0.5', 'II.B_1_m0.75', 'II.B_2_m0.75', 'II.B_3_m0.75']
+   II.C                   Sym=Stab   |Sym|= 2 |Stab|= 2: 55
+   ambiguous: ('II.C_125_m0.75', 'closure 1.5e-04', ('Sym<Stab', 1, 2), ('Sym=Stab', 2, 2))

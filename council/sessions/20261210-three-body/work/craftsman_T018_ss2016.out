@@ -1,0 +1,13 @@
+SS#2: T_table=51.3958 T_refined=51.393473 Fix(R) err at T/2=3.0e-05 | fix_err=2.9820145064962608e-05, choreo_res=3.4261246383266345e-05, n_raw=30, n_s=30, trM=1860498, shift3=True, eps_periodic=True, trg=123, trg_odd=True, cube_ok=True
+SS#3: T_table=55.6431 T_refined=55.645785 Fix(R) err at T/2=8.6e-05 | fix_err=8.590420144627761e-05, choreo_res=7.445732700946446e-05, n_raw=30, n_s=30, trM=1860498, shift3=True, eps_periodic=True, trg=123, trg_odd=True, cube_ok=True
+SS#4: T_table=51.9645 T_refined=51.964537 Fix(R) err at T/2=2.4e-08 | fix_err=2.4351150554807218e-08, choreo_res=2.552465733672903e-07, n_raw=30, n_s=30, trM=1860498, shift3=True, eps_periodic=True, trg=123, trg_odd=True, cube_ok=True
+SS#22: T_table=100.846 T_refined=100.845372 Fix(R) err at T/2=8.7e-05 | fix_err=8.749686209439167e-05, choreo_res=7.506125745097427e-05, n_raw=42, n_s=42, trM=86936978, shift3=True, eps_periodic=True, trg=443, trg_odd=True, cube_ok=True
+
+
+
+
+
+SS#2: n_s=30 syzygy seq 312312312312312312312312312312  equals eight-satellite necklace: True  LR word LRLRLRLRLRLRLRLRLRLRLRLRLRLRLR
+SS#3: n_s=30 syzygy seq 312312312312312312312312312312  equals eight-satellite necklace: True  LR word LRLRLRLRLRLRLRLRLRLRLRLRLRLRLR
+SS#4: n_s=30 syzygy seq 312312312312312312312312312312  equals eight-satellite necklace: True  LR word LRLRLRLRLRLRLRLRLRLRLRLRLRLRLR
+SS#22: n_s=42 syzygy seq 312323123121231231312312323123121231231312  equals eight-satellite necklace: False  LR word LRLLLRLRLRRRLRLRLLLRLRLRRRLRLRLLLRLRLRRRLR

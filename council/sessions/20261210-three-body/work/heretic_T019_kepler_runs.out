@@ -1,0 +1,36 @@
+Euler stutter-free with P>0: 5682;  Li-Liao: 695
+two-cost aP+bR                                       fit Li-Liao [1.5675 1.0911]: LL 0.66%  -> Euler held-out 3.09% (median -2.39%)
+   refit on Euler                                    [1.5942 1.135 ]: Euler 2.02%
+Kepler run law c(a) = c1 + F(a+delta) - F(1+delta), Kepler coefficient FIXED = 1 (only c1 fitted):
+  delta=-0.5: fit LL c1=1.4390  LL 3.49% -> Euler held-out 3.08% (med -2.70%) | fit Euler c1=1.5007 Euler 1.20% -> LL 3.53%
+  delta=+0.0: fit LL c1=1.4824  LL 2.27% -> Euler held-out 2.85% (med -2.76%) | fit Euler c1=1.5402 Euler 1.03% -> LL 2.90%
+  delta=+0.5: fit LL c1=1.5074  LL 1.60% -> Euler held-out 2.93% (med -2.73%) | fit Euler c1=1.5651 Euler 1.25% -> LL 2.81%
+  delta=+1.0: fit LL c1=1.5242  LL 1.17% -> Euler held-out 3.10% (med -2.77%) | fit Euler c1=1.5829 Euler 1.53% -> LL 2.90%
+free coefficient on the Kepler term (2 params: c1, g):
+  delta=+0.0: LL fit [1.5674 0.7822] 0.76% -> Euler 6.46% | Euler fit [1.5366 1.0061] 1.02% -> LL 2.87%
+with parity term eps * #(digits a>=2 odd)  [Kepler coefficient fixed = 1]:
+  Euler fit c1=1.5325 eps=+0.0800: Euler 0.99% -> LL 2.61%
+  LL fit c1=1.4824 eps=+0.7451: LL 2.26% -> Euler 2.29%
+free digit costs on Euler (cap 14, 15 params): 0.99%
+  a   c(a) free   c1+F(a)-F(1) [c1 from Euler fit]   incr free   F(a)-F(a-1)   incr-F'   parity
+   1     1.530      1.540            nan        nan   +nan   to odd
+   2     2.950      2.936          1.421      1.395   +0.025   to even
+   3     4.268      4.181          1.317      1.246   +0.072   to odd
+   4     5.340      5.348          1.072      1.167   -0.094   to even
+   5     6.514      6.464          1.174      1.116   +0.058   to odd
+   6     7.546      7.544          1.032      1.080   -0.048   to even
+   7     8.680      8.597          1.134      1.053   +0.081   to odd
+   8     9.656      9.629          0.975      1.031   -0.056   to even
+   9    10.727     10.642          1.071      1.014   +0.057   to odd
+  10    11.616     11.642          0.889      0.999   -0.110   to even
+  11    12.719     12.628          1.103      0.987   +0.117   to odd
+  12    13.550     13.605          0.831      0.976   -0.145   to even
+  13    14.590     14.571          1.041      0.967   +0.074   to odd
+  14    15.499     15.530          0.908      0.958   -0.050   to even
+  tail per unit beyond 14: free 0.938;  F slope at k=19: 0.924;  floor pi/4 = 0.785
+rel rms by a_max band   [two-cost refit on Euler | Kepler run law, 1 param]:
+  a_max in [1,3) N=  320:   2.20%  |   1.08%   mean +1.58% | +0.48%
+  a_max in [3,5) N= 2051:   1.53%  |   0.83%   mean -0.29% | -0.04%
+  a_max in [5,8) N= 2186:   1.81%  |   1.11%   mean -0.81% | -0.10%
+  a_max in [8,12) N=  838:   1.93%  |   1.19%   mean +0.42% | -0.14%
+  a_max in [12,40) N=  287:   4.77%  |   1.07%   mean +4.04% | +0.15%

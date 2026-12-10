@@ -444,3 +444,93 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proofs read line by line; C: council/sessions/20261210-collatz-iii/work/skeptic_T039_trunkfree.c/.out (GM for T and fake, L=12..22, K=L/2: equal or deficit 1.5e-5 at 7 trunk-free L; +1.000 at L=14,17,19,22); council/sessions/20261210-collatz-iii/work/intuitionist_T033_neartie.py/.out re-read (0 failures j<=3000); exact law of X mod 3^k via Tao recursion + FFT: council/sessions/20261210-collatz-iii/work/skeptic_T039_parseval.py/.out (c_k = 1+sum S_m to 1e-10 for k<=8; increments match Pratiher's 0.6667,0.4762,0.4615,0.4642); lake build green (18304 jobs) and architect_T031_axioms.lean: 27 theorems, standard axioms
 - Session: 20261210-collatz-iii
 - By: SKEPTIC
+
+### [V-074] Three-body (equal masses, L=0) Lemma D: for a cyclic reduced syzygy sequence s over {1,2,3}, with Farey cutting letters eps_i=(-1)^i (s_{i+1}-s_i mod 3), turns (s_{i-1}=s_{i+1}) are exactly the non-changes of eps; hence n_s=sum a_j, #passes=#CF digits, #turns=sum(a_j-1)
+- Date: 2026-12-10
+- Checked by: elementary proof in T009; checked 695/695 Li-Liao 2017 words, work/architect_T009_unify.py(.out)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-075] Li-Liao 2017 equal-mass catalogue: every CF digit necklace is reversal-symmetric; primitive CF period is odd for all A and B orbits (395/395, incl. II.A, II.B) and even for all C orbits (300/300)
+- Date: 2026-12-10
+- Checked by: work/architect_T009_unify.py(.out); det rule Lean VERIFIED work/architect_T009_modular.lean (cf_prod_det)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-076] Lean: det of a product of n CF matrices [[a,1],[1,0]] is (-1)^n; for det g=1, tr(g^3)=t^3-3t (Theorem C(a))
+- Date: 2026-12-10
+- Checked by: Lean VERIFIED, standard axioms: work/architect_T009_modular.lean (cf_prod_det, trace_cube)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-077] Three-body Tier I, Lean module lean/Ouroboros/ThreeBody/Letters.lean: with r_j the reflections in the sides of the ideal triangle (0,1,inf), (i) the letter map w_k is a hom from edge paths of the theta graph mod backtracking and a bijection between stutter-free even syzygy sequences and reduced words in x_j^{+-1}, j!=k (pi_1(Theta)=F_2, combinatorial form); w_k cyclically reduced; lift(w_k)=r_{s_0}...r_{s_{n-1}} for every k; (ii) Series coding: W F = +-F prod E(eps_i) (L/R cutting product), so tr W = +-tr prod E; (iii) s=u pi(u) pi^2(u) => W=+-(W_u mu)^3, s=u pi(u) => W=+-(W_u mu)^2; choreography (3-cycle, |u| even) => W=+-g^3, det g=1, tr g odd; antiholomorphic half period => W=+-h^2, det h=-1; holomorphic transposition => det h=1, tr h even; reversal => mu W = +-W^{-1} mu
+- Date: 2026-12-10
+- Checked by: Lean VERIFIED, no sorry, standard axioms (#print axioms on 17 theorems: letters_bijection, series_loop, choreography_cube, antiholomorphic_half_period, holomorphic_half_period, reversible_conj, ...); lake build Ouroboros.ThreeBody green; copy work/architect_T020_letters.lean
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-078] Li-Liao 2017 (695 orbits): half-period symmetries s_{i+n/2}=pi(s_i) of the reduced syzygy sequence are: class A pi=id with n/2 odd (194/194), class B pi=transposition with n/2 even (201/201), class C none (299/300); the exception II.C 185 has a holomorphic pi=id half period because it is listed at twice its minimal period (returns at T/2 with rotation -3.5e-6 deg, err 9e-5); its half-word is the word of II.C 248 and T*(185)=2 T*(248)
+- Date: 2026-12-10
+- Checked by: exhaustive exact check on all 695 words: work/architect_T020_halfperiod_check.py(.out); numerical integration DOP853 rtol=atol=1e-13: work/architect_T020_ii185.py(.out); paper proof of the parity rule in T020 (step T2)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-079] Three-body Theorem C necessary conditions (shift by n_s/3 composed with a 3-cycle, n_s = 0 mod 6, w=g^3, tr g odd, |tr w|=t^3-3t) hold on 528 choreographies: 65 figure-eight satellites (Hristov et al. 2203.02793), 462 trivial choreographies (2210.00594), Suvakov-Shibayama #22 (non-satellite, tr g=443), the Li-Liao eight; 0 of 239 satellites with 3|k are choreographies; 517 satellites with 3 not dividing k are not choreographies (rule necessary, not sufficient). The rule itself is a theorem (Lean: Modular.satellite_rule, Letters.choreography_cube) modulo the topological steps T1/T2.
+- Date: 2026-12-10
+- Checked by: numerical integration + direct choreography test by the Craftsman (T018): work/craftsman_T018_choreo*.py(.out), craftsman_T018_ss2016.py(.out); exact integer traces
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [V-080] Three-body stabiliser formula (ARCHITECT T031, Corollary S): for an admissible class c with matrix W in PGamma(2), Stab(c) in (S3 x mirror) x time-reversal equals {(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); with alpha the primitive period of the CF necklace and h_alpha the CF product, H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, W=h_alpha^e, n_s=e*sum(alpha), reversors iff alpha reversal-symmetric, reversing P are involutions. Figure-eight: alpha=(1), h=Fibonacci F, phi(F)=sigma*m of order 6, W_8=F^6 (tr 18=L_6). All 15 rows of the B5 table occur; new rows <m> alone n_s=18 alpha=(1,3,5), <sigma>+(ij) n_s=18 (1,1,2,2), <sigma> alone n_s=24 (1,1,2,4), <sigma m> alone n_s=42 (1,2,4).
+- Date: 2026-12-10
+- Checked by: Paper proof (deck lemma G, modulo lambda-uniformization T1 and classical reduction theory), not yet audited; combinatorial check against the Intuitionist's stabiliser on all 2795 primitive admissible classes n_s<=14 (0 mismatches) and on the built sequences of every row: work/architect_T031_stabformula.py/.out, architect_T031_rows.py/.out
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-081] Strong-force model, equal masses: a class has a holomorphic reversor ((ij),-1) in Stab (Euler slice) iff it is reciprocal (phi_R: reversed CF necklace matched by an L/R-swapping rotation), and a mirror-type reversor (m or (ij)m) iff it is phi_A-invariant. With Sym=Stab (T021 B) the Euler-ansatz orbits of the model are exactly the reciprocal geodesics, each met twice per period.
+- Date: 2026-12-10
+- Checked by: combinatorial check 2795/2795 primitive classes n_s<=14 (work/architect_T031_reciprocal_slice.py/.out); paper: deck lemma G + T021 B3; Newton inclusion 6295/6295 (Skeptic T029)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-082] Newton, Sym is a proper subgroup of Stab: 14 equal-mass Li-Liao class II.A/II.B orbits and 39 of 41 unequal-mass (Li-Jing-Liao 2018) class II.A/II.B orbits have no half-period symmetry in O(2) x S3 although their free-homotopy class has one (closures 1e-8..1e-6, best symmetry residual 1e-3..4); class I controls have it to 1e-9..1e-11.
+- Date: 2026-12-10
+- Checked by: numerical integration DOP853, Craftsman T030: work/craftsman_T028_equal_classII.py/.out, craftsman_T028_unequal_missing.out
+- Session: 20261210-three-body
+- By: CRAFTSMAN
+
+### [V-083] Simo's figure-eight (Hristov sat #2) has Sym = Z2xZ2 = {e, ((12),-1), (m,T/2), ((12)m,-1,T/2)}, index 3 in Stab(eight) (order 12), so the eight class holds Moore's eight + 3 congruent Simo eights. Moore's eight Floquet: e^{+-0.0168 pi i}, e^{+-0.596 pi i} (elliptic); Simo: 1.0959/0.9125, e^{+-0.595 pi i}. In U=sum r^-alpha, Moore's soft angle vanishes at alpha*~0.9966 where the Simo branch crosses Moore's transcritically (Z3 normal form): dT*/T* changes sign, ~4(alpha-alpha*)^3 (log-log slope 3.1); Simo branch exists for alpha in (0.8156,1.0272) by natural continuation (folds). Moore's eight continued to alpha->2 has hyperbolic multiplier -> 5.74e4 = model eight's Jacobi multiplier.
+- Date: 2026-12-10
+- Checked by: Numerics: work/intuitionist_T033_eights.py/.out (half-period reversor shooting, DOP853 1e-12, symmetry test on shape curve over all 24 elements, 12x12 monodromy), _alpha2.py + _simo_up/_simo_down.out, _floq_alpha.out, _moore_alpha.py/.out, _model_floquet.py/.out (INTUITIONIST T033)
+- Session: 20261210-three-body
+- By: INTUITIONIST
+
+### [V-084] Orientation character chiHat(h)=det h * sgn(h mod 2) on GL(2,Z) is a homomorphism and class function blind to sign; chiHat(W(s))=(-1)^|s| on reflection words, chiHat(prod [[a,1],[1,0]])=(-1)^{sum a} on CF words, chiHat=1 on the label realisers 1,tau,tau2,mu t. Hence a raw shift root W(a)mu that is +-conjugate to a CF product over alpha has (-1)^|a|=(-1)^{sum alpha}: the reduced-level parity (-1)^{n_s/d}=chi(g) of Theorem I.1 needs no twisted cyclic reduction; Lemma D parity n = sum a_j mod 2 follows.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-three-body/work/skeptic_T040_parity.lean (VERIFIED, standard axioms: parity_transfer, syzygy_digit_parity, chiHat_realiser, chiHat_cfProd); plus 0 violations of (-1)^{sum alpha}=sgn(h mod 2)det h on 111012 primitive necklaces (skeptic_T040_rootlaw.out)
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [V-085] Model root law, n_s-graded, via Corollary S: N_{e,r}(X) (primitive admissible classes, n_s<=X, forward order e, reversible r) grows like 2^{X/|H|} X^{r-1}, |H|=e(1+r), for all 8 types; 12/e classes per primitive root necklace; T032's |H|=6,12 misses were 1->4 and 1->2 orbit artefacts.
+- Date: 2026-12-10
+- Checked by: Exact enumeration, two independent scripts: skeptic_T040_rootlaw.py (binary Lyndon words + group walk, sum alpha<=20; exponents 0.983,0.541,0.472,0.256,0.316,0.173,0.159,0.0847; prefactors level off) and scholar_T040_rootlaw_exact.py (sum<=22). Counting given Corollary S (paper, T1 + reduction theory); asymptotic proof is a sketch (finite-group equidistribution).
+- Session: 20261210-three-body
+- By: SKEPTIC
+
+### [V-086] Three-body (B2a) without reduction theory: if a reduced cyclic syzygy sequence has an antiholomorphic half-shift (s_{i+m}=s_i with m odd, class A; or s_{i+m}=(ab)(s_i) with m even, class B), the cutting word is anti-periodic (eps_{i+m}=-eps_i), the CF digit (run-length) sequence read from any letter change has odd primitive period, and det prod[[a,1],[1,0]] over it is -1 (negative Pell). Holomorphic control (pi=id, m even): cutting word periodic.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, std axioms: odd_cf_period, syzygy_odd_cf_period_A/B, negPell_of_odd_period, digits_run); module build green; Parity.lean (Skeptic T041, V-084) moved into lean/Ouroboros/ThreeBody/ and builds
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-087] Three-body Theorem I (Stabiliser Formula; ARCHITECT T031/T044 with SKEPTIC T041 repairs G1-G3): planar three bodies, any masses, any O(2)- and mass-preserving-relabelling-invariant potential, any E, L; x a collision-free relative periodic orbit with NONTRIVIAL shape class c and MINIMAL shape period T. Then Sym(x) embeds in Stab(c)={(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); a shift x(t+T/d)=g x(t) gives W=h^d with phi(h)=g and (-1)^{n_s/d}=chi(g); a reversor gives P W P^-1=W^-1 with phi(P)=g, P^2=1 (det rho=+1: reciprocal/phi_R; det rho=-1: phi_A); for c non-peripheral primitive: centraliser <h_alpha>, W=h_alpha^e, n_s=e*sum(alpha), H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, chi(phi(h_alpha))=(-1)^{sum alpha}, reversors iff alpha reversal-symmetric (then dihedral, reversors involutions); peripheral c: Stab=<((ij),+1)> x <(m,-1)>. Consequences: choreographies n_s=0 mod 6, W=g^3, tr g odd, satellites 3 not| k; classes A/B odd primitive CF period; eight alpha=(1), W_8=F^6, |Stab|=12. Only necessary.
+- Date: 2026-12-10
+- Checked by: Paper: Lemma G (deck lemma) + reduction theory R (classical) + T1 (classical lambda-uniformisation), audited sound by SKEPTIC T041 with G1-G3; peripheral clause proved ARCHITECT T044/T045 (Skeptic check pending). Lean (algebraic/combinatorial core, std axioms, no sorry): lean/Ouroboros/ThreeBody/{Letters,Symmetry,Parity,OddPeriod,Modular,Syzygy}.lean; axiom audit of 63 headline theorems council/sessions/20261210-three-body/work/architect_T045_axioms.lean/.out. Checks: Cor S vs combinatorial stabiliser 2795/2795 (architect_T031_stabformula.out); chiHat parity 111012 necklaces (skeptic_T040_rootlaw.out).
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-088] Three-body Theorem II (strong-force model: equal masses, U=sum r^-2, E=L=0, Montgomery pants metric, length=action): (II.1) every admissible (nontrivial, non-peripheral) class c has exactly one closed geodesic Gamma(c) and Sym(Gamma(c))=Stab(c); all 15 symmetry types of Theorem I.4 occur (new minima: <m> alone n_s=18 alpha=(1,3,5); <sigma>+(ij) 18 (1,1,2,2); <sigma> alone 24 (1,1,2,4); <sigma m>=Z6 alone 42 (1,2,4)); powers are covers (no satellites); no peripheral class has a closed geodesic. (II.2) the Euler slice T^1_{E_k} maps exactly 2-to-1 onto the admissible classes with ((ij),-1) in Stab; over k=0,1,2 the images are exactly the reciprocal classes. (II.3) pi n_s(c) < l(c) <= D n_s(c), D = hemisphere distance between Euler points (=3.7607462604 numerically, two codes; only D>pi used), equality iff c is a power of the figure-eight class; inf l/n_s = pi not attained.
+- Date: 2026-12-10
+- Checked by: Paper proofs INTUITIONIST T021/T033 (Lemmas 1-3, P, B1-B5, C1), modulo Montgomery M1-M3 and standard Riemannian facts (Cartan-Hadamard, flat strip); audited by SKEPTIC T029 and T041 (3-cycle isometry line added; turn-junction step and Lemma P checked). Lean: lean/Ouroboros/ThreeBody/Pants.lean (lamC_tau, strip_density, strip_path_length_ge_pi, allpass_six, curvature_numerator) and Symmetry.lam_T_isometry. Rows: work/architect_T031_rows.out; slice: work/architect_T031_reciprocal_slice.out; D: work/skeptic_T028_D_shoot.out and intuitionist_T0xx_B3_eight.py.
+- Session: 20261210-three-body
+- By: ARCHITECT
