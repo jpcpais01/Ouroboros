@@ -162,21 +162,25 @@ The paper is a bite-sized, two-column A4 page about the session's main result, i
 4. Copy the `.tex`, `.pdf` and `.png` to the shared project folder `/mnt/project-files/ouroboros/papers/`.
 5. On the site (§5b): copy the PDF to `site/assets/`, make a 1100 px wide `site/assets/<slug>-page.webp` of the page,
    and add a `.theorem-row` (theorem card with status labels, "One-page paper" button, `.paper-thumb`) to the session's
-   chapter in `research.html`, plus a "One-page paper" button in its `.ch-actions`.
+   chapter on the project's own page (`site/<project>.html`), plus a "One-page paper" button in its `.ch-actions`.
 6. Post the PNG and PDF to João with the painting.
 
 ## 5b. Update the website (required, every session)
 
 A session is not finished until the site shows it. João's standing rule: "Always update the webpage with all the new
 councils." After the painter, in `site/` (see `site/README.md`):
-1. `research.html`: add a numbered chapter for the session at the top of its project folder (newest first), with the
-   results and their labels, the open gap, the caveat, the painting, the one-page paper card (§5a) and links to
-   the write-up and transcript. Add it to
-   the folder's tab bar. A new problem gets a new project folder, shelf card and dossier.
-2. Update the project's "Where it stands" route map and its shelf card (route dots, session count, open item).
+1. Each project has its own page, `site/<project>.html` (e.g. `collatz.html`, `three-body.html`); `research.html` is
+   only the shelf of folder cards. On the project page, add a numbered chapter for the session at the top of the
+   sessions (newest first), with the results and their labels, the open gap, the caveat, the painting, the one-page
+   paper card (§5a) and links to the write-up and transcript. Add it to the page's pill bar (`.d-toc`).
+   A new problem gets a new page (copy an existing project page, keep `<body class="research project-page">` and the
+   breadcrumb), a folder card on the shelf in `research.html` (`href="<project>.html"`, before the ghost "Sealed"
+   folder) and a card on the home page.
+2. Update the project's "Where it stands" route map (on its page) and its folder card in `research.html` (route dots,
+   session count, open item).
 3. Convert the painting JPEG to `site/assets/painting-<session>.webp` (2400 px wide) and use it in the chapter, the
    shelf card and the home project card.
-4. `index.html`: update the project card under "Latest from the lab" and put the most recently closed project first.
+4. `index.html`: update the project card under "Latest from the lab" (it links to `<project>.html`) and put the most recently closed project first.
 5. Nav pill: `title="New: <project> session <N>"` on the dot (or "Live" with pulse while a session runs).
 6. Add the council analysis (§5c) and its "Council analysis" button to the chapter.
 7. Open a PR into the default branch and merge it yourself (João does not merge).
@@ -197,7 +201,7 @@ One tool does it: `tools/council_analysis.py`, with the page template `tools/das
    (turns, words, timing, status words, references between members, notebook entries, work files, Lean theorem counts)
    is extracted automatically.
 4. Open the page (`cd site && python3 -m http.server`), check it, and add a `Council analysis` button
-   (`href="councils/<s>.html"`) to the session's `.ch-actions` in `research.html`.
+   (`href="councils/<s>.html"`) to the session's `.ch-actions` on the project's page (`site/<project>.html`).
 5. Publish a private Artifact preview of the page and post the link to João with the painting and the paper.
 
 ## 6. Resuming after an interruption
