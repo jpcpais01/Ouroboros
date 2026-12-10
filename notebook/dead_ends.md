@@ -133,7 +133,7 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 ### [D-020] The period T* is a function of the free homotopy class (any exact law on classes)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
-- Why: 38 Euler-set brake orbits (T* from 14.57 to 70.74) all lie in the trivial class (raw words l l^rev; Lean prod_append_reverse_of_involutive, work/heretic_T019_brake.lean); 1,187 stutter-free Euler classes hold >=2 orbits with median T* spread 0.19% (max 2.3%) (heretic_T019_classes); Simo/Moore pair in the eight class. Newton classes are not uniquely realised; only the strong-force model has one orbit per class. (HERETIC T019)
+- Why: 38 Euler-set orbits (T* from 14.57 to 70.74) all lie in the trivial class, 30 of them brake orbits (min K/|E| < 1e-4 over the half period; the other 8 have 5.4e-4 to 9.2e-2; work/craftsman_T046_trivial_brake.out, CRAFTSMAN T050); every periodic brake orbit is null-homotopic (raw words l l^rev; Lean prod_append_reverse_of_involutive, work/heretic_T019_brake.lean; the raw-word form itself is on paper); 1,187 stutter-free Euler classes hold >=2 orbits with median T* spread 0.19% (max 2.3%) (heretic_T019_classes); Simo/Moore pair in the eight class. Newton classes are not uniquely realised; only the strong-force model has one orbit per class. (HERETIC T019)
 - Session: 20261210-three-body
 - By: HERETIC
 
@@ -147,7 +147,7 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 ### [D-022] Two-cost law T* = alpha P + beta R as a universal period law (all masses, stutters allowed)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
-- Why: Equal-mass phenomenon only: CV error 1.2-3.2% at m3=0.5,0.75,2 vs 0.66% at m3=1; stutter orbits off by -30.9% median (Euler set, 613 orbits); it is the a<=2 linearisation of the episode law (C-028); state Tier II as a Livsic class (roof + coboundary), stutter-free, equal masses (craftsman_T018_unequal_models.out, _euler6333.out; CRAFTSMAN T018, HERETIC T019)
+- Why: Equal-mass phenomenon only: two-cost law 10-fold CV error 4.86%, 4.12%, 3.18% at m3=0.5, 0.75, 2 vs 0.66% at m3=1 (craftsman_T018_unequal_models.out; corrected from '1.2-3.2%' by CRAFTSMAN T050); stutter orbits off by -30.9% median (Euler set, 613 orbits; craftsman_T018_euler6333_diag.out); it is the a<=2 linearisation of the episode law (C-028); state Tier II as a Livsic class (roof + coboundary), stutter-free, equal masses (craftsman_T018_unequal_models.out, _euler6333.out; CRAFTSMAN T018, HERETIC T019)
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 

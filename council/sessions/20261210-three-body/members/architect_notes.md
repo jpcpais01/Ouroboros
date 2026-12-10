@@ -112,3 +112,14 @@
 ## Next
 - Read stand-behind replies; fix the write-up TEXT for each objection (do not argue); clear "audit pending" marks once Skeptic signs;
   update the signatures line in the write-up header; Skeptic does the final check of the write-up per HOW_TO_RUN §4.
+
+## T051 (report) — done
+- Read stand-behind T046–T050 (all five "with changes"). Applied every request to writeup.md (now ~1051 lines) via exact-replacement scripts (/tmp/arch_chk/edits1-3.py, not kept).
+- Conflict: Heretic B1 (Theorem R equidistribution "believed") vs Visionary T048 (proven, exact determinant). Resolution: theorem stays "proof sketched/incomplete"; step = "proven (paper + exact computation; audit pending)". Determinant recomputed independently: work/architect_T051_det.py/.out.
+- Merged abstract bullets (Euler slice: primitive + per-Euler-point; time-reversal phi_R/phi_A; Thm I paragraph with G1–G3 + FT/BFT credit + forward part; Newton paragraph 822 labelled orbits, dictionary entry). Title: "the symmetries a periodic orbit can have".
+- II.2 restricted to PRIMITIVE classes (Intuitionist); Lemma 3 tau^{-k}; M1 affine I. tau_ep(a) rename. Refs fixed (Hristov split, Munoz-Almaraz Zenodo 2018, Montgomery ETDS title, +Bonifant–Milnor, Manwadkar, Li–Liao 2026, MMV 2012).
+- Visionary/Scholar cited own turns as T046 -> used real turn ids T048/T049 (script names unchanged).
+- Notebook edited directly (notebook.py has no edit cmd): D-020 (30 of 38 brake), D-022 (3.2–4.9%), C-027 (b violators, 7,700 stutter-free scope), C-028 (tau_ep + energy caveat), C-029 (equidistribution proven T048 audit pending), C-030 (falsifiable clause + escape).
+- Still pending (Skeptic): peripheral clause of (I.4) audit pending marks (§3.5, §3.6); OddPeriod statements; audit of §5 equidistribution; final check. Asked Skeptic for last word in T051.
+## Next
+- After Skeptic: clear audit-pending marks if signed; add Skeptic to Signatures line; close session.
