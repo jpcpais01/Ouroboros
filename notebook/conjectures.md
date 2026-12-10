@@ -374,3 +374,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [C-054] Mirror class: no 2n no-three-in-line configuration invariant under a reflection in an axis parallel to a side exists for n>28 (M'); exceptions n in {2,4,8,10,26,(28)}
+- Date: 2026-12-10
+- Evidence: SAT UNSAT n=12..20 (INTUITIONIST T008), Flammenkamp table shows 1 one-mirror solution at n=26 (fetched by ARCHITECT T009, alignment uncertain), 0 at 22,24; supersedes INTUITIONIST's M (n>=11), which conflicts with n=26
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

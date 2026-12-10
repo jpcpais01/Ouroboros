@@ -268,3 +268,31 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Azimuthal winding about the Lagrange poles is not a homotopy invariant on the pants (the poles are not removed). The rule is true: repaired at word level (s=(012)^{2k}, shift by 2k relabels j -> j+2k; ARCHITECT T020, HERETIC T043) and by trace parity (Modular.fig8_satellite_rule, Symmetry.fib_satellite_rule) (SCHOLAR T017)
 - Session: 20261210-three-body
 - By: SCHOLAR
+
+### [D-040] No-three-in-line 2n: any argument linear in the point set with S-independent weights (LP duality, incidence double counting, continuum/moment/Fourier-positivity bounds)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Weight 2/n on every cell is feasible (every line <=n grid points) with total 2n; uniform measure meets every projection cap (HERETIC T002, SKEPTIC T003, VISIONARY T004, ARCHITECT T005, SCHOLAR T007, INTUITIONIST T008). A proof must use integrality.
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-041] No-three-in-line 2n: arguments using only lines of height <= c*sqrt(n) (corners, short diagonals, bounded slope sets)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: For prime p, two disjoint affine permutation graphs mod p give 2p points, 2 per row/col, <=2 on every line of height <=0.9 sqrt p (SKEPTIC T003 Lean work/skeptic_T_few_directions.lean VERIFIED; HERETIC T002)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-042] No-three-in-line 2n: purely combinatorial/order-type arguments (row-column structure only)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: With generic real coordinates every 2-regular pattern has no collinear triple (collinearity determinant is a nonzero polynomial): proof must use that coordinates are an integer AP (SKEPTIC T003, O2)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT
+
+### [D-043] No-three-in-line 2n: reduction mod p / torus arc bounds
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: An integer-collinearity-free set can be a union of two full modular lines (O1 example); integer lines are sub-lines of modular lines, so arc bounds do not transfer (SKEPTIC T003, SCHOLAR T007)
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

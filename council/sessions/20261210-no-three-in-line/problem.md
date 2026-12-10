@@ -3,9 +3,9 @@
 Place points on the $n\times n$ grid $\{0,\dots,n-1\}^2$ so that no three are collinear (on any line, of any slope).
 Each row holds at most two points, so at most $2n$ fit. Dudeney (1917) asked for the maximum. Configurations with
 exactly $2n$ points are known for every $n$ up to about 46 (Flammenkamp 1998, up to 52 with symmetry searches), and
-recent SAT/CSP work (2025–2026, e.g. arXiv 2605.09215, 2609.25133) pushes this to about $n\approx 60$–$64$.
+recent SAT/CP work (2026, e.g. Prellberg arXiv 2602.07751, Heule) pushes this to every $n\le78$ except 75 and 77 (corrected by the Scholar at T007).
 Guy and Kelly (1968), corrected by Gabor Ellmann, gave a probabilistic heuristic predicting that the maximum is
-asymptotically $c\,n$ with $c=\sqrt[3]{2\pi^2/3}\approx 1.814$, so that $2n$ should fail for all large $n$. The best
+asymptotically $c\,n$ with $c=\pi/\sqrt3\approx 1.814$ (Ellmann's correction; Guy–Kelly's original $\sqrt[3]{2\pi^2/3}\approx1.874$ had an error), so that $2n$ should fail for all large $n$. The best
 proven lower bound is $(3/2-\varepsilon)n$ (Hall, Jackson, Sudbery, Wild 1975, from the modular hyperbola). No upper
 bound below $2n$ is known for any infinite set of $n$: proving that $2n$ points eventually fail is open.
 

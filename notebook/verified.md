@@ -534,3 +534,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proofs INTUITIONIST T021/T033 (Lemmas 1-3, P, B1-B5, C1), modulo Montgomery M1-M3 and standard Riemannian facts (Cartan-Hadamard, flat strip); audited by SKEPTIC T029 and T041 (3-cycle isometry line added; turn-junction step and Lemma P checked). Lean: lean/Ouroboros/ThreeBody/Pants.lean (lamC_tau, strip_density, strip_path_length_ge_pi, allpass_six, curvature_numerator) and Symmetry.lam_T_isometry. Rows: work/architect_T031_rows.out; slice: work/architect_T031_reciprocal_slice.out; D: work/skeptic_T028_D_shoot.out and intuitionist_T0xx_B3_eight.py.
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [V-089] For n>=5, gcd(a,n)=1, any b: the affine permutation graph {(x,(ax+b) mod n)} in the n x n grid contains three collinear points; hence no 2n no-three-in-line configuration has an affine half
+- Date: 2026-12-10
+- Checked by: Paper proof for n>=17 (Dirichlet pigeonhole t<=sqrt n, |at mod n|<sqrt n, window count; ARCHITECT T009) + exhaustive check 5<=n<=40, work/architect_T009_affine.py (.out). Not yet in Lean; Skeptic review pending
+- Session: 20261210-no-three-in-line
+- By: ARCHITECT

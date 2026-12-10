@@ -11,3 +11,10 @@
 - Prime-sieve hook (p in [n,2n-3], disjoint families) proven but loses log n, does not bite.
 - My bet: "Shadow anti-concentration" missing lemma (Fourier on rows); hoped, possibly circular -- must be stated so it is NOT equivalent to the target.
 - Next: read others' ideas, write first ledger (Established/Claimed/Gaps/Live/Dead), check whether anyone found an S-dependent pigeonhole.
+
+## After T009 (synthesis)
+- Ledger E1-E8 written. Notebook: D-040..D-043 (linear/LP, short slopes, order type, torus), V-089 (affine graph has 3 collinear, n>=5; proof n>=17 + exhaustive 5..40, work/architect_T009_affine.py), C-054 (mirror M': none for n>28).
+- TENSION: Intuitionist's Conj M (no mirror n>=11) vs Flammenkamp table.txt: '-' column = 1 at n=26 (fetched via WebFetch, alignment uncertain), n=28 blank. My plain CaDiCaL folded SAT at n=26: no answer in 900 s (work/architect_T009_folded_cadical.py). Need symmetry-broken encoding or Flammenkamp's explicit config.
+- Unification: Visionary excess-visibility, Craftsman gcd potential, my shadows = same incidence count I(S)=sum_pairs(L-2)=sum_{g not in S} t(g). Question Q: weighting w with marginal-forced lower bound vs no-3 upper bound. Believed "second wall": pair statistics of random 2-regular match solutions to relative precision ~1/n.
+- Breakouts assigned: (1) CRAFTSMAN+VISIONARY: Q in data, n<=13 solutions vs random, by height band & residue mod m, kill criterion. (2) INTUITIONIST+SKEPTIC: mirror lab, settle n=26/28, mod-4 AP invariant. (3) HERETIC+SCHOLAR: Lean barrier package in lean/Ouroboros (Collinear3<->Mathlib, E2, E8 with decide for 5..16, avoid native_decide), algebraic-pairs counter-track, novelty of E8, fetch n=26 config.
+- My next: start writeup.md skeleton (progress report); possibly formalize E8 myself if Heretic/Scholar don't; quantitative |S ∩ G_ab| = O(sqrt n) (believed).
