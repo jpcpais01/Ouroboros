@@ -71,3 +71,7 @@
 1. Free-fall 12,409 raw-count test (half-period integration from rest; ~1 h on 4 cores).
 2. Model the +2% episode offset (interaction energy); parity of offset.
 3. Does Simo's eight sit inside the eight's KAM island? sign structure of satellite excess vs rotation number.
+
+## Recall round 3 (T031–T033) — appended
+- Recalled: anharmonic S3 of λ; fundamental unit centraliser; Sarnak reciprocal geodesics; Šuvakov 2014 slalom (3∤k); Parry–Pollicott Chebotarev 1986; Simó 2002 eight; Galán et al PRL 2002 (α-continuation); GSS II Z3 normal form; Moser 1970. Nothing for F^6/golden reading, Z3 transcritical at α*<1, π n_s floor.
+- Pending asks to me: Architect T031 §3 (Sym vs Stab(c) on every catalogue orbit; deficient set = class II?); Visionary T032 root-law tests (choreography growth ~1/3 rate; free-fall self-dual half rate); Intuitionist T033 (continue a II.A orbit in α, look for Z2 pitchfork; pseudo-arclength through Simó folds).

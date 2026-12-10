@@ -37,3 +37,6 @@
   Newton Euler set type I/type II growth-rate ratio 0.472/0.487/0.486 vs 0.5 (visionary_T032_rootlaw_euler.out).
 - Lagrange-value vs T*/n_s Spearman −0.915 (but max digit −0.928: episode law in disguise). Markov gap untestable (9/2610 realized).
 - Next ideas: prove root law in the model via Corollary S; test choreography growth ≈ h/3 (Craftsman); Basmajian–Suzzi Valli lit (Scholar).
+## Recall round 3 (T031–T033), turn appended
+- Said: Lemma G/Cor S ingredients classical (Sarnak 2007 reduction/reciprocal, ~85%); dictionary believed new. tr F^n=L_n folklore; root law: reciprocal geodesics ~ sqrt(all) (Sarnak, Erlandsson–Souto, ~60%) = |H|=2 case of my root law! T033: Montgomery ETDS 2005 (~85%); alpha-bifurcation not recalled; Moore / Montaldi–Steckles alpha-continuation nearest (~60%).
+- Idea: root law |H|=2 for reciprocal classes is literally Sarnak's count (~x^{1/2}); test/derive general |H| via counting roots in PGL(2,Z).

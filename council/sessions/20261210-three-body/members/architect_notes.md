@@ -79,3 +79,14 @@
 ## Doubts
 - Centraliser of hyperbolic W in PGL(2,Z) is infinite cyclic (no reflection has an irrational-endpoint mirror) — I argued this; Skeptic should confirm.
 - Identification of mod-2 image with label perm pi is a fixed iso S3 = GL(2,F2); writeup must fix it via mu_pi (Letters.lean).
+
+## Recall round 3 (T036, on T031–T033) — done
+- Recalled (no search): PSL2Z/PGamma(2)=S3 anharmonic, centraliser=cyclic fundamental unit (sure); Sarnak reciprocal geodesics (fairly sure);
+  Ferrario–Terracini 2004, BFT ~2008 symmetry groups (fairly sure); Parry–Pollicott Chebotarev for flows (fairly sure); Basmajian–Suzzi Valli reciprocal counting (moderately);
+  Galan–Munoz-Almaraz–Freire–Doedel–Vanderbauwhede PRL 2002 eight bifurcations (fairly sure, no alpha* recalled); Z3 transcritical textbook (GSS); Moser Kepler=S^2 (sure).
+  Nothing recalled: eight=F^6, root law as stated, floor/ceiling.
+- New since T031 (read): Visionary T032 Symmetry.lean (L1, L2, L6 DONE: raw_shift_root, reversor_split, fig8_eq_fib_sixth exact SL2 conj, fib_satellite_rule, lam_T_isometry);
+  Conjecture R (|H|-th root law), Euler type I/II growth ratio 0.47-0.49 vs 0.5; Lagrange-spectrum Spearman -0.915 (= episode law in disguise).
+  Intuitionist T033: floor/ceiling PROVEN (model) with Pants.lean (lamC_tau, strip_path_length_ge_pi, allpass_six); Lemma P (no peripheral geodesics);
+  Simo eight Sym = Z2^2 index 3 in Stab(8); Z3 transcritical at alpha*~0.9966, dT ~ 4(alpha-alpha*)^3; conjecture M; C-022 should be one-sided (<= +2e-7).
+- For writeup: fold T032/T033 in; L5 still mine; C-022 correction needs owner (Craftsman?).

@@ -52,3 +52,10 @@ Flagged tension: Chenciner-Montgomery 2000 eight = minimizer in symmetry class v
 Series 1985, Sarnak reciprocal; Suvakov Celest Mech ~2014 slaloming (3∤k). Dmitrasinovic et al topological Kepler law.
 For my brake claim (T019 §1a): check Moeckel-Montgomery-Venturelli "From brake to syzygy" (ARMA ~2012) - ask Scholar to confirm.
 Heretic idea to pursue: try to break E8 (near-eight orbits with stutters excluded; unequal masses; free-fall catalog 2308.16159).
+
+## Recall round on T031-T033 (my turn T038, recall; text in work/heretic_T038_recall.md)
+Said: anharmonic S3 / Montgomery pants / Sarnak phi_R,phi_A / Ferrario-Terracini; nothing on Lemma G/Cor S packaged, eight=F^6, floor/ceiling.
+Galan-Munoz-Freire-Doedel-Vanderbauwhede PRL 2002 (eight continued in exponent) fairly sure; unsure it shows Simo's eight / Z3 transcritical.
+Kepler JM K>0: Moser, Ong 1975. Basmajian-Suzzi Valli unsure.
+Heretic target for final attack: T032 root law fails in its own model table at |H|=6,12 (0.333 vs 0.167; 0.167 vs 0.083), and
+|H|=1 exponent 1.022 ~ fine. Probably the law should be 1/|H_0| (shift order) times 1/2 per reversor; check which H's mismatch.

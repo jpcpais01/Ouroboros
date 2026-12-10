@@ -40,3 +40,7 @@
 - T021: lambda verified from first principles (4.8e-14), K closed form sympy residual 0; floor needs 3-cycle isometry line (y-span argument only covers C0 pair); D=3.7607462604 confirmed independently by zeta-plane shooting; ell_8=6D via B3 (Euler passages) simpler; Sym=Stab/flat strip OK; B5 table OK.
 - E8 FALSE: sat821 #2 (k=1, class 8, n_s=6 stutter-free) T* exceeds eight by 1.62e-7; sats 607/608, 9 trivial choreos too. Intuitionist script bug: r8 = max over n_s=6. Dead end D-015. E8' (orbits with >=1 turn strictly below; Euler set gap 9.7e-4) believed.
 - Still owed: Heretic T019 §2 selection bias (171/414 closing) and isosceles frequency; Craftsman T018 coboundary out-of-sample family-sharing.
+
+## Recall round on T031–T033 (my T035)
+- Said: Gamma(2)/S3 classical; Sarnak 2007 reciprocal (85%); F-T/B-F-T symmetry lists (70%); Parry-Pollicott Chebotarev (80%); Basmajian-Suzzi Valli reciprocal counts (~50%, unverified). No recall of F^6/golden geodesic, Suvakov rule via Lucas traces, cube-root law, floor/ceiling. Alpha-continuation of eight: Moore 1993 (75%), Galan-Munoz-Almaraz-Freire-Doedel-Vanderbauwhede PRL ~2002 (65%), Fukuda-Fujiwara-Ozaki (55%); Z3 bifurcation at alpha*~0.9966 not recalled -> Scholar to check.
+- Still owed: audit Lemma G / Cor S (phi, antiholomorphic lifts, P^2=1), L4, read Symmetry.lean hdir encoding (Visionary T032). Root-law table: |H|=6 exponent 0.333 vs predicted 0.167 is a 2x miss -> challenge it.

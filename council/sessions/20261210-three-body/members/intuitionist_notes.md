@@ -52,3 +52,7 @@
 ## Next ideas
 - Class-II orbit alpha-continuation (Z2 pitchfork prediction, gap ~mu^2). Pseudo-arclength through Simo folds.
 - Rigorous upper bound on D (explicit path) if write-up wants an enclosure.
+
+## Recall round 3 (T031–T033) — appended
+- Recalled: anharmonic S3, fundamental unit/centraliser, Pell, Sarnak 2007, Suvakov 2014 3∤k, Basmajian–Suzzi Valli (low), Parry–Pollicott Chebotarev, Galan et al PRL 2002 + Moore 1993 eight continuation (medium), Ong 1975 Kepler JM curvature (medium).
+- Nothing recalled: CF-root symmetry formula for three-body, eight = golden geodesic cubed, |H|-th root law, pi floor / D ceiling, alpha* Z3 breaking.
