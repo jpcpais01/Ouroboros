@@ -28,8 +28,7 @@
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#how">How it works</a>
-    <a href="research.html">Research</a>
-    <a href="research.html#collatz-s2" class="nav-live"><i class="dot"></i>Latest</a>
+    <a href="research.html" class="nav-research"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: Collatz session II"></i></a>
   </nav>
 </header>
 
@@ -47,15 +46,18 @@
   <a class="scroll-cue" href="#about" aria-label="Scroll down"><i></i></a>
 </section>
 
-<section class="band about" id="about">
-  <div class="wrap">
-    <p class="statement reveal">Seven minds at one table, pushing toward proofs <em>a machine can check.</em></p>
-    <ul class="labels reveal" aria-label="How every claim is labelled">
-      <li><span class="tag t-proven">proven</span><small>complete proof</small></li>
-      <li><span class="tag t-checked">checked</span><small>computed or in Lean</small></li>
-      <li><span class="tag t-believed">believed</span><small>evidence</small></li>
-      <li><span class="tag t-hoped">hoped</span><small>a direction</small></li>
-    </ul>
+<section class="intro2" id="about">
+  <div class="wrap intro2-grid">
+    <div class="reveal">
+      <p class="eyebrow">Method</p>
+      <p class="intro2-line">An AI research council for open problems in mathematics. <em>Every claim is graded by how it was established.</em></p>
+    </div>
+    <dl class="grades reveal" aria-label="How every claim is graded">
+      <div><dt><span class="tag t-proven">proven</span></dt><dd>A complete argument, and where possible a Lean proof with standard axioms.</dd></div>
+      <div><dt><span class="tag t-checked">checked</span></dt><dd>Verified by exact computation or exhaustive search, up to a stated bound.</dd></div>
+      <div><dt><span class="tag t-believed">believed</span></dt><dd>Supported by evidence and heuristics, not yet proved.</dd></div>
+      <div><dt><span class="tag t-hoped">hoped</span></dt><dd>A direction worth pursuing, stated as such.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -66,37 +68,115 @@
   </div>
 </div>
 
-<section class="band council" aria-labelledby="council-title">
-  <div class="wrap council-grid">
-    <div>
+<section class="band council2" aria-labelledby="council-title">
+  <div class="wrap">
+    <div class="c2-head">
       <p class="eyebrow">The council</p>
-      <h2 id="council-title">Seven temperaments, one table.</h2>
+      <h2 id="council-title">Seven ways of thinking.</h2>
     </div>
-    <div class="orbit reveal" role="list">
-      <svg class="orbit-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6"/><circle cx="50" cy="50" r="34"/></svg>
-      <div class="orbit-core" aria-hidden="true"><svg viewBox="0 0 64 32"><use href="#mark"/></svg></div>
-      <div class="orbit-spin">
-        <span role="listitem" style="--i:0"><i><b>≅</b><small>Visionary</small></i></span>
-        <span role="listitem" style="--i:1"><i><b>∮</b><small>Intuitionist</small></i></span>
-        <span role="listitem" style="--i:2"><i><b>¬</b><small>Heretic</small></i></span>
-        <span role="listitem" style="--i:3"><i><b>Σ</b><small>Craftsman</small></i></span>
-        <span role="listitem" style="--i:4"><i><b>§</b><small>Scholar</small></i></span>
-        <span role="listitem" style="--i:5"><i><b>ε</b><small>Skeptic</small></i></span>
-        <span role="listitem" style="--i:6"><i><b>⊢</b><small>Architect</small></i></span>
-      </div>
-    </div>
+    <ul class="spines">
+      <li tabindex="0">
+        <span class="sp-glyph">≅</span><span class="sp-num">01</span><span class="sp-name">Visionary</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><g class="f-dots"><circle cx="22" cy="38" r="1.6"/><circle cx="22" cy="51" r="1.6"/><circle cx="22" cy="64" r="1.6"/><circle cx="22" cy="77" r="1.6"/><circle cx="35" cy="38" r="1.6"/><circle cx="35" cy="51" r="1.6"/><circle cx="35" cy="64" r="1.6"/><circle cx="35" cy="77" r="1.6"/><circle cx="48" cy="38" r="1.6"/><circle cx="48" cy="51" r="1.6"/><circle cx="48" cy="64" r="1.6"/><circle cx="48" cy="77" r="1.6"/><circle cx="61" cy="38" r="1.6"/><circle cx="61" cy="51" r="1.6"/><circle cx="61" cy="64" r="1.6"/><circle cx="61" cy="77" r="1.6"/><circle cx="216.0" cy="58.0" r="1.6"/><circle cx="212.5" cy="71.0" r="1.6"/><circle cx="203.0" cy="80.5" r="1.6"/><circle cx="190.0" cy="84.0" r="1.6"/><circle cx="177.0" cy="80.5" r="1.6"/><circle cx="167.5" cy="71.0" r="1.6"/><circle cx="164.0" cy="58.0" r="1.6"/><circle cx="167.5" cy="45.0" r="1.6"/><circle cx="177.0" cy="35.5" r="1.6"/><circle cx="190.0" cy="32.0" r="1.6"/><circle cx="203.0" cy="35.5" r="1.6"/><circle cx="212.5" cy="45.0" r="1.6"/></g><path class="f-draw" pathLength="1" d="M64 34 C 92 6, 136 6, 160 30"/><path class="f-arrow" d="M152 29.5 L160 30 L159 22"/><text x="41" y="112" class="f-lab f-c">ℤ²</text><text x="190" y="112" class="f-lab f-c">S¹</text><text x="115" y="112" class="f-lab f-c f-dim">“secretly the same”</text></svg>
+          <p class="sp-desc"><b>Visionary</b>Proposes the bold frame.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“What is this really about?”</p><p class="sp-tools"><i>Reaches for</i><span>analogy</span><span>generalization</span><span>symmetry</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">∮</span><span class="sp-num">02</span><span class="sp-name">Intuitionist</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><ellipse class="f-draw" pathLength="1" style="--d:0.0s" cx="120" cy="60" rx="16" ry="8" transform="rotate(-12 120 60)"/><ellipse class="f-draw" pathLength="1" style="--d:0.12s" cx="120" cy="60" rx="36" ry="19" transform="rotate(-12 120 60)"/><ellipse class="f-draw" pathLength="1" style="--d:0.24s" cx="120" cy="60" rx="56" ry="30" transform="rotate(-12 120 60)"/><ellipse class="f-draw" pathLength="1" style="--d:0.36s" cx="120" cy="60" rx="76" ry="41" transform="rotate(-12 120 60)"/><ellipse class="f-draw" pathLength="1" style="--d:0.48s" cx="120" cy="60" rx="96" ry="52" transform="rotate(-12 120 60)"/><circle class="f-pt" cx="120" cy="60" r="3"/><path class="f-draw f-d2" pathLength="1" d="M18 104 C 60 92, 80 70, 116 62"/><text x="232" y="112" class="f-lab f-r">invariant: level sets</text></svg>
+          <p class="sp-desc"><b>Intuitionist</b>Asks why it should be true.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“Why could it not be otherwise?”</p><p class="sp-tools"><i>Reaches for</i><span>invariants</span><span>pictures</span><span>extremal principles</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">¬</span><span class="sp-num">03</span><span class="sp-name">Heretic</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><path class="f-draw f-faint" pathLength="1" d="M10 102 L 230 28"/><g class="f-dots"><circle cx="14.0" cy="100.0" r="1.8"/><circle cx="29.0" cy="93.5" r="1.8"/><circle cx="44.0" cy="88.2" r="1.8"/><circle cx="59.0" cy="84.2" r="1.8"/><circle cx="74.0" cy="80.3" r="1.8"/><circle cx="89.0" cy="75.4" r="1.8"/><circle cx="104.0" cy="69.2" r="1.8"/><circle cx="119.0" cy="62.6" r="1.8"/><circle cx="134.0" cy="56.9" r="1.8"/><circle cx="149.0" cy="52.6" r="1.8"/><circle cx="179.0" cy="44.3" r="1.8"/><circle cx="194.0" cy="38.4" r="1.8"/><circle cx="209.0" cy="31.8" r="1.8"/><circle cx="224.0" cy="25.7" r="1.8"/></g><circle class="f-pt f-ember" cx="164" cy="92" r="3"/><circle class="f-draw f-ember f-dash" pathLength="1" cx="164" cy="92" r="11"/><text x="182" y="96" class="f-lab f-ember-t">¬P</text><text x="10" y="12" class="f-lab">everyone agrees… except one point</text></svg>
+          <p class="sp-desc"><b>Heretic</b>Assumes the opposite.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“What if the answer is no?”</p><p class="sp-tools"><i>Reaches for</i><span>negation</span><span>counterexamples</span><span>inversion</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">Σ</span><span class="sp-num">04</span><span class="sp-name">Craftsman</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><g class="f-stems"><line x1="8.0" y1="104" x2="8.0" y2="104.0"/><circle cx="8.0" cy="104.0" r="1.3"/><line x1="13.8" y1="104" x2="13.8" y2="103.2"/><circle cx="13.8" cy="103.2" r="1.3"/><line x1="19.5" y1="104" x2="19.5" y2="98.5"/><circle cx="19.5" cy="98.5" r="1.3"/><line x1="25.2" y1="104" x2="25.2" y2="102.4"/><circle cx="25.2" cy="102.4" r="1.3"/><line x1="31.0" y1="104" x2="31.0" y2="100.1"/><circle cx="31.0" cy="100.1" r="1.3"/><line x1="36.8" y1="104" x2="36.8" y2="97.8"/><circle cx="36.8" cy="97.8" r="1.3"/><line x1="42.5" y1="104" x2="42.5" y2="91.5"/><circle cx="42.5" cy="91.5" r="1.3"/><line x1="48.2" y1="104" x2="48.2" y2="101.7"/><circle cx="48.2" cy="101.7" r="1.3"/><line x1="54.0" y1="104" x2="54.0" y2="89.2"/><circle cx="54.0" cy="89.2" r="1.3"/><line x1="59.8" y1="104" x2="59.8" y2="99.3"/><circle cx="59.8" cy="99.3" r="1.3"/><line x1="65.5" y1="104" x2="65.5" y2="93.1"/><circle cx="65.5" cy="93.1" r="1.3"/><line x1="71.2" y1="104" x2="71.2" y2="97.0"/><circle cx="71.2" cy="97.0" r="1.3"/><line x1="77.0" y1="104" x2="77.0" y2="97.0"/><circle cx="77.0" cy="97.0" r="1.3"/><line x1="82.8" y1="104" x2="82.8" y2="90.7"/><circle cx="82.8" cy="90.7" r="1.3"/><line x1="88.5" y1="104" x2="88.5" y2="90.7"/><circle cx="88.5" cy="90.7" r="1.3"/><line x1="94.2" y1="104" x2="94.2" y2="100.9"/><circle cx="94.2" cy="100.9" r="1.3"/><line x1="100.0" y1="104" x2="100.0" y2="94.6"/><circle cx="100.0" cy="94.6" r="1.3"/><line x1="105.8" y1="104" x2="105.8" y2="88.4"/><circle cx="105.8" cy="88.4" r="1.3"/><line x1="111.5" y1="104" x2="111.5" y2="88.4"/><circle cx="111.5" cy="88.4" r="1.3"/><line x1="117.2" y1="104" x2="117.2" y2="98.5"/><circle cx="117.2" cy="98.5" r="1.3"/><line x1="123.0" y1="104" x2="123.0" y2="98.5"/><circle cx="123.0" cy="98.5" r="1.3"/><line x1="128.8" y1="104" x2="128.8" y2="92.3"/><circle cx="128.8" cy="92.3" r="1.3"/><line x1="134.5" y1="104" x2="134.5" y2="92.3"/><circle cx="134.5" cy="92.3" r="1.3"/><line x1="140.2" y1="104" x2="140.2" y2="96.2"/><circle cx="140.2" cy="96.2" r="1.3"/><line x1="146.0" y1="104" x2="146.0" y2="86.1"/><circle cx="146.0" cy="86.1" r="1.3"/><line x1="151.8" y1="104" x2="151.8" y2="96.2"/><circle cx="151.8" cy="96.2" r="1.3"/><line x1="157.5" y1="104" x2="157.5" y2="17.4"/><circle cx="157.5" cy="17.4" r="1.3"/><line x1="163.2" y1="104" x2="163.2" y2="90.0"/><circle cx="163.2" cy="90.0" r="1.3"/><line x1="169.0" y1="104" x2="169.0" y2="90.0"/><circle cx="169.0" cy="90.0" r="1.3"/><line x1="174.8" y1="104" x2="174.8" y2="90.0"/><circle cx="174.8" cy="90.0" r="1.3"/><line x1="180.5" y1="104" x2="180.5" y2="21.3"/><circle cx="180.5" cy="21.3" r="1.3"/><line x1="186.2" y1="104" x2="186.2" y2="100.1"/><circle cx="186.2" cy="100.1" r="1.3"/><line x1="192.0" y1="104" x2="192.0" y2="83.7"/><circle cx="192.0" cy="83.7" r="1.3"/><line x1="197.8" y1="104" x2="197.8" y2="93.9"/><circle cx="197.8" cy="93.9" r="1.3"/><line x1="203.5" y1="104" x2="203.5" y2="93.9"/><circle cx="203.5" cy="93.9" r="1.3"/><line x1="209.2" y1="104" x2="209.2" y2="87.6"/><circle cx="209.2" cy="87.6" r="1.3"/><line x1="215.0" y1="104" x2="215.0" y2="87.6"/><circle cx="215.0" cy="87.6" r="1.3"/><line x1="220.8" y1="104" x2="220.8" y2="87.6"/><circle cx="220.8" cy="87.6" r="1.3"/><line x1="226.5" y1="104" x2="226.5" y2="77.5"/><circle cx="226.5" cy="77.5" r="1.3"/><line x1="232.2" y1="104" x2="232.2" y2="97.8"/><circle cx="232.2" cy="97.8" r="1.3"/></g><line class="f-axis" x1="4" y1="104" x2="236" y2="104"/><text x="163.5" y="22" class="f-lab">n = 27 · 111 steps</text><text x="236" y="118" class="f-lab f-r">Collatz steps, n ≤ 40</text></svg>
+          <p class="sp-desc"><b>Craftsman</b>Computes and looks.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“What do the first terms say?”</p><p class="sp-tools"><i>Reaches for</i><span>Python</span><span>SymPy</span><span>mpmath</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">§</span><span class="sp-num">05</span><span class="sp-name">Scholar</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><line class="f-axis" x1="10" y1="86" x2="230" y2="86"/><path class="f-draw" pathLength="1" style="--d:0.0s" d="M210.0 86 A 90.0 69.2 0 0 0 30.0 86"/><path class="f-draw" pathLength="1" style="--d:0.15s" d="M210.0 86 A 60.0 46.2 0 0 0 90.0 86"/><path class="f-draw" pathLength="1" style="--d:0.3s" d="M210.0 86 A 30.0 23.1 0 0 0 150.0 86"/><circle class="f-pt" cx="30.0" cy="86" r="2.6"/><text x="30.0" y="104" class="f-lab f-c">1937</text><text x="30.0" y="116" class="f-lab f-c f-dim">Collatz</text><circle class="f-pt" cx="90.0" cy="86" r="2.6"/><text x="90.0" y="104" class="f-lab f-c">1976</text><text x="90.0" y="116" class="f-lab f-c f-dim">Terras</text><circle class="f-pt" cx="150.0" cy="86" r="2.6"/><text x="150.0" y="104" class="f-lab f-c">1985</text><text x="150.0" y="116" class="f-lab f-c f-dim">Lagarias</text><circle class="f-pt" cx="210.0" cy="86" r="2.6"/><text x="210.0" y="104" class="f-lab f-c">2019</text><text x="210.0" y="116" class="f-lab f-c f-dim">Tao</text></svg>
+          <p class="sp-desc"><b>Scholar</b>Knows what is known.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“Has this been done before?”</p><p class="sp-tools"><i>Reaches for</i><span>arXiv</span><span>MathOverflow</span><span>OEIS</span><span>Mathlib</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">ε</span><span class="sp-num">06</span><span class="sp-name">Skeptic</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><path class="f-draw" pathLength="1" d="M27 62 H 63 M77 62 H 113"/><path class="f-faint" d="M177 62 H 213"/><path class="f-ember f-dash2" d="M127 62 H 140 M150 62 H 163"/><path class="f-ember" d="M141 55 l4 -6 M149 75 l-4 -6"/><circle class="f-node" cx="20" cy="62" r="7"/><circle class="f-node" cx="70" cy="62" r="7"/><circle class="f-node" cx="120" cy="62" r="7"/><circle class="f-node f-dimn" cx="170" cy="62" r="7"/><circle class="f-node f-dimn" cx="220" cy="62" r="7"/><path class="f-tick" d="M15 62 l3 3 l6 -6 M65 62 l3 3 l6 -6 M115 62 l3 3 l6 -6"/><text x="145" y="96" class="f-lab f-c f-ember-t">gap: needs a lemma here</text><text x="20" y="38" class="f-lab">step 1</text><text x="220" y="38" class="f-lab f-r f-dim">step 5</text></svg>
+          <p class="sp-desc"><b>Skeptic</b>Checks every step.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“Where exactly does it break?”</p><p class="sp-tools"><i>Reaches for</i><span>line by line</span><span>hard cases</span><span>50 digits</span></p></div>
+        </div>
+      </li>
+      <li tabindex="0">
+        <span class="sp-glyph">⊢</span><span class="sp-num">07</span><span class="sp-name">Architect</span>
+        <div class="sp-open">
+          <svg class="sp-fig" viewBox="0 0 240 120" aria-hidden="true"><path class="f-draw" pathLength="1" d="M30 92 L60 64 M90 92 L60 64 M150 92 L180 64 M60 52 L120 26"/><path class="f-ember f-dash2" d="M210 92 L180 64 M180 52 L120 26"/><rect class="f-node" x="16" y="92" width="28" height="12" rx="3"/><text x="30" y="101.2" class="f-lab f-c">L1</text><rect class="f-node" x="76" y="92" width="28" height="12" rx="3"/><text x="90" y="101.2" class="f-lab f-c">L2</text><rect class="f-node" x="136" y="92" width="28" height="12" rx="3"/><text x="150" y="101.2" class="f-lab f-c">L3</text><rect class="f-node" x="196" y="92" width="28" height="12" rx="3"/><text x="210" y="101.2" class="f-lab f-c">L4</text><circle class="f-node" cx="60" cy="58" r="5"/><circle class="f-node" cx="180" cy="58" r="5"/><text x="120" y="24" class="f-root">⊢ T</text></svg>
+          <p class="sp-desc"><b>Architect</b>Builds the proof.</p>
+          <div class="sp-meta"><p class="sp-ask"><i>Asks</i>“What connects B to C?”</p><p class="sp-tools"><i>Reaches for</i><span>lemma maps</span><span>Lean 4</span><span>the write-up</span></p></div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="band how" id="how">
+<section class="band how3" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <ol class="steps">
-      <li class="reveal"><span class="step-n">01</span><h3>Choose a problem</h3></li>
-      <li class="reveal"><span class="step-n">02</span><h3>Seven ideas at once</h3></li>
-      <li class="reveal"><span class="step-n">03</span><h3>Argue and audit</h3></li>
-      <li class="reveal"><span class="step-n">04</span><h3>Prove, write, paint</h3></li>
+    <div class="how3-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">From open problem to checked proof.</h2>
+    </div>
+    <ol class="flow">
+      <li class="reveal">
+        <div class="fl-viz fl-doc">
+          <span class="fl-file">problem.md</span>
+          <p class="fl-q">State it precisely.</p>
+          <p class="fl-goal"><i>Goal</i>a proof, or an exact map of what blocks one</p>
+        </div>
+        <span class="fl-n">01</span><h3>Choose</h3><p>One open problem, one clear aim.</p>
+      </li>
+      <li class="reveal">
+        <div class="fl-viz fl-seal">
+          <div class="seal-row"><span style="--k:0">≅</span><span style="--k:1">∮</span><span style="--k:2">¬</span><span style="--k:3">Σ</span><span style="--k:4">§</span><span style="--k:5">ε</span><span style="--k:6">⊢</span></div>
+          <span class="fl-cap">7 ideas · in parallel · unseen</span>
+        </div>
+        <span class="fl-n">02</span><h3>Propose</h3><p>Everyone commits to an idea before hearing the others.</p>
+      </li>
+      <li class="reveal">
+        <div class="fl-viz fl-log">
+          <p><b>Σ</b>computes 10⁶ cases<span class="tag t-checked">checked</span></p>
+          <p><b>ε</b>finds a gap in step 3<span class="tag t-hoped">open</span></p>
+          <p><b>∮</b>proposes the missing lemma<span class="tag t-believed">believed</span></p>
+          <p><b>⊢</b>closes it<span class="tag t-proven">proven</span></p>
+        </div>
+        <span class="fl-n">03</span><h3>Argue</h3><p>Compute, refute, repair. Every claim gets a grade.</p>
+      </li>
+      <li class="reveal">
+        <div class="fl-viz fl-lean">
+          <pre><span class="k">theorem</span> key_step … :=
+  <span class="k">by</span> …</pre>
+          <span class="fl-ok">✓ standard axioms · no sorry</span>
+          <div class="sign-row"><span style="--k:0">≅</span><span style="--k:1">∮</span><span style="--k:2">¬</span><span style="--k:3">Σ</span><span style="--k:4">§</span><span style="--k:5">ε</span><span style="--k:6">⊢</span></div>
+        </div>
+        <span class="fl-n">04</span><h3>Prove</h3><p>Formalized in Lean, written up, signed by all seven.</p>
+      </li>
     </ol>
+    <p class="flow-out"><span>Every session leaves</span><em>a write-up</em> <i>·</i> <em>a Lean library</em> <i>·</i> <em>a painting</em></p>
   </div>
 </section>
 
