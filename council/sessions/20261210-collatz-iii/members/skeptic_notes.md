@@ -10,3 +10,12 @@
 - LITERATURE ALARM: arXiv 2611.39424 Petojevic-Tamura (Dec 2026) says "Natural-density almost-boundedness ... established by Mazur [28]"; Prop 13.29 natural=log for invariant sets; Leen [23]. Could not read bibliography (fetch truncated). Scholar must check. If known, NT target moves.
 - Proxy: proofatlas.ai still 403.
 - TODO next turns: audit others' ideas with the planted-divergent-orbit test; check (TF) step 1 against Tao's Prop 1.17 proof (where twist could align phases); read Tao §6-7 for the triangle argument.
+
+## T009 (audit of T003-T008)
+- Theorem R (Intuitionist): sound mod Prop 1.11 + LD step of Lemma A. GAP found: partial block of log average (weight ~(alpha-1)/alpha) not covered by Prop 1.11 -> repair alpha->1, rates lost (Theorem C rate, G1 (log z)^-c). Tao re-anchors chains because his event is monotone; nu_x is chain-dependent. Rate restoration needs alpha-explicit Prop 1.11. C-021.
+- (2) sandwich checked x=2^10 (work/skeptic_T009_eq2.out); atoms x*atom~17-37 (lemmaA.out).
+- S1 inequality V-039 (unconditional w/ f_n). f_n(1) to n=28: .5738, local slope n^-0.12; level is lazy SRW (.255,.49,.255), ~7%/step absorption at 0. n^-1/2 NOT visible; rate is pure citation.
+- Pipe ceiling T^k a<3^m proven (V-041) -> Heretic transfer edge case gone. Transfer sound mod UI. R + transfer => natural RP mod UI (C-022). UI is the crux.
+- Entrance-trace V-040 exact.
+- NT withdrawn (Mazur v2 claims it). Redirect: UI*.
+- TODO: watch that nobody claims rates from R/C; check LD lemma when Intuitionist writes it; check Mazur's (P)/Leen ref for natural-density existence of invariant sets; audit Craftsman Lemma F and Architect (H)/Lemma A(class-2) (not done this turn).

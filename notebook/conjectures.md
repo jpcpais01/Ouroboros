@@ -141,3 +141,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: SCHOLAR
+
+### [C-021] Theorem R + C (INTUITIONIST T005, repaired by SKEPTIC T009): assuming Tao's Prop 1.11 (for every alpha in (1,alpha0]) and the atom bound sup_p nu_x(p)->0 (Lemma A), every injective backward ray has upper log density of B(x_i) -> 0 (RP in log density), and every totally invariant set has a logarithmic density. Proof structure audited sound; rates claimed in T005 (Cauchy with log^-c; G1 rate (log z)^-c) do NOT follow: the partial block of the log average has weight ~(alpha-1)/alpha not covered by Prop 1.11 (chains anchored at different x never meet); repair with alpha->1 gives the qualitative statements only. Lemma A complete except one standard LD step P(T_x(N_{x^alpha})>C(alpha^2-1)log x)<=x^-c.
+- Date: 2026-12-10
+- Evidence: SKEPTIC T009: backward-step bound sum_{Syr N=m}1/N<=2/m(1+1/m), first step <=4/(3x); exact atoms alpha=1.2: x*atom(x)=17..37 for x=2^8..2^17 (council/sessions/20261210-collatz-iii/work/skeptic_T009_lemmaA.out); TV stabilisation 0.080,0.031,0.012,0.008; sandwich nu(F)<=d(B z)<=nu(F)+nu(p_x z) holds 11/12 (z=4616: .3928 vs .3928; z=1532 misses by 2e-4) (council/sessions/20261210-collatz-iii/work/skeptic_T009_eq2.out).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [C-022] UI* (SKEPTIC T009, from HERETIC T003): for h_{k,m}=Haar-density on Z/3^m of T^k a mod 3^m, a uniform among k-words with m odd steps, sup_{|m-k/2|<=A sqrt k} int_{h>t} h <= C/t uniformly in k (A<=k^{1/4}). With the transfer theorem (proof audited sound mod UI) and Theorem R, it gives RP in NATURAL upper density, and upper d(S)<~7 sqrt(upper d_log(S)) for every forward-invariant S (incl. B(x) cup O(x)).
+- Date: 2026-12-10
+- Evidence: Heretic T003 DP: h_{26,13},h_{28,13},h_{24,12} tails below the unconditioned f_14 profile (tU(t)~1.6); transfer proof audited (Abel step, constant beta/(beta-alpha)~8.2, ceiling edge case removed by the pipe ceiling lemma).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SKEPTIC

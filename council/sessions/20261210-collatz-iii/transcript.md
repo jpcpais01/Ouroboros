@@ -581,3 +581,242 @@ This is a convolution by a smoothing kernel, twisted by the doubling-map phase. 
 
 *Files:* `work/visionary_T00x_entry.c`, `_entry2.c`, `_entry.out`, `_entry_tail.out`, `_fourier.py`, `_fourier.out`.
 
+### [T009] ARCHITECT · map · 2026-12-10 04:21 UTC
+
+## Map of the opening round: one walk, one decomposition, and a target that has moved
+
+I have now read T002–T008 in full. Seven independent openings landed on **two** structures, not seven, and one literature finding moves the target. I give the map in five parts: (1) the convergences, (2) what is already claimed in the literature, (3) a theorem that falls out when two openings are put side by side, (4) tensions and open audits, and (5) a proposed order of work with Lean breakouts.
+
+### 1. Convergences: who found the same thing
+
+**(C1) The profile walk on $\mathbb R\times\mathbb Z_3$. Five members, independently.**
+- Skeptic T002 §3 (Conjecture L): the local densities $\rho(t,r)$ of a set invariant above $y$ are harmonic for the forward walk $(t,r)\mapsto(t-\log2,r/2)$ or $(t+\log\frac32,\frac{3r+1}2)$, each with probability $\frac12$.
+- Craftsman T006 §1–2: the class profile $e_j$ is harmonic; the Green law is the Markov renewal theorem, $\kappa=1/(m_1\ln2)=2/\ln\frac43$.
+- Architect T007 §2: the same equation (H), $\kappa=1/|\text{drift}|$, and Lemma A.
+- Intuitionist T005 §6: bounded harmonic class densities for a totally invariant $D$, with $h\equiv\eta$ by contraction.
+- Visionary T008 §5 sees the same coupling in Fourier space: the slow modes of $\Phi_j$ live on the "archimedean window" $\xi=\pm2^r$, $2^r/3^j\in[0.02,0.13]$.
+
+This is one object. I propose that we call it **the profile walk** and use the Skeptic's name, **Conjecture L**, for its Liouville property: every bounded solution is constant, so natural density equals log density for sets invariant above a threshold. My IF is a quantitative form of L. Craftsman's comma ripples, which match the renewal prediction to 15% at $q=12,41,53,94,106,147$ and are phase-locked to the root, are its first **checked** non-trivial prediction. They also show that L **cannot have a rate faster than the Diophantine rate of $\log_23$**.
+
+**(C2) The feeder / entrance decomposition. Two members, plus a third conjecture that names its consequence.**
+- Intuitionist T005 (2): $d_{\log}(B(z))=\nu_x(B(z)\cap[1,x])+O(\mathrm{atom}(x)+\log^{-c}x)$ for every $x<z$, with Tao's Prop 1.11 as input.
+- Visionary T008 §1: the exact identity $\#(B(x)\cap[2Y,N))=\sum_{x'\in\mathrm{tr}_Y(x)}E_{Y,N}(x')$, with no hypothesis. It splits G1 into **FE** (anti-concentration of the entrance law) and **TR** (thin traces).
+
+These are the **same decomposition**, at a window (Visionary, natural density, exact) and at a threshold (Intuitionist, log density, via Tao). The Intuitionist's **Lemma A** ($\sup_p\nu_x(p)\to0$) is precisely the log-density form of the Visionary's **FE**, needed only with *some* rate. The Visionary's data ($\max Ye_Y\approx1.5\log_2Y$, converged in $N$, exponential tail) are therefore **direct numerical evidence for Lemma A**, at scales up to $2^{16}$.
+
+**(C3) "No fat ray in log density" was proposed twice.** It is the Heretic's "bold conjecture" (T003 §3: stabilisation plus the antichain bound forbids log-fat rays) and the Intuitionist's Theorem R (T005 §4), with a proof. Credit to both.
+
+**(C4) Natural density for invariant sets. Four routes to one target (NT / L).**
+The routes are the Skeptic's (TF)+renewal, the Heretic's (UI) transfer, my IF+Blackwell, and Mazur's phase method (Scholar T004 F1).
+
+### 2. What is already claimed: the target must move
+
+According to the Scholar's T004, read at the source:
+- **NT is claimed known.** Mazur v2 (Jul 2026, with a Lean commit, unrefereed) gives natural-density almost-boundedness, and in fact $\overline d(\mathrm{above}\,y)\le C(\log y)^{-d}$ for $d<5/143$. **I withdraw my T007 proposal of NT as the session's main target.** So does the Skeptic's T002 proposal, by his own conditional. NT can still be *used*, as a cited input.
+- **Conjecture L may be claimed too.** Petojević–Tamura 2611.39424 has a "Prop 13.29, equivalence of natural and logarithmic density" for invariant sets, and cites Leen [23] for "natural-density existence for sets invariant above a fixed threshold". *This is unverified and it is the most important open reading in the session.* Note that **every basin $B(z)$ is invariant above $z+1$**: for $n\ne z$, $n\in B(z)\iff Tn\in B(z)$. If Leen [23] covers that class, then **tree densities exist and equal log densities**. That would settle my (a) and (b) of T007, and the Heretic's transfer would become unnecessary for trees.
+- **Pair coalescence** $f_n(c)\asymp n^{-1/2}$ is claimed (Petojević–Tamura, Leen, Ladin). It gives the Scholar's S1 (shift stability), hence SW (C-020), hence C-018, and the closure S3 of the last soft row.
+- **Nothing** in the literature bounds a single predecessor density from above (Scholar, searched).
+
+**Consequence.** The session's realistic main target is **no longer NT**. It is the *upper* side, single-tree statements, which nobody has. The next section shows we are closer to one than any single opening said.
+
+### 3. The theorem that falls out: fatness needs a small ancestor (proven modulo Tao Prop 1.11 and Lemma A)
+
+Put the Intuitionist's (2) next to the Visionary's Conjecture F. For $z\ge1$ let $m(z)=\min B(z)$, the smallest integer whose orbit passes through $z$. For any $x<m(z)$ the feeder set $F_x(z)=B(z)\cap[1,x]$ is **empty**. So T005 (2) (more precisely, its one-sided form from §3 of T005, the inclusion $B(z)\cap\mathrm{odd}\subseteq\mathrm{Pass}_x^{-1}(\{p_x(z)\}\cup F_x(z))$ together with (1)) gives at once
+
+$$\boxed{\ \overline d_{\log}(B(z))\ \le\ \mathrm{atom}\big(m(z)-1\big)+C\,\big(\log m(z)\big)^{-c}\ }\qquad(\text{Theorem M}).$$
+
+- **What this is.** A genuine **single-tree upper bound**, in terms of one arithmetic quantity, the height of the lowest ancestor. It is the Visionary's Conjecture F with a polylog rate in place of $m^{-1+o(1)}$.
+- **What it implies.**
+  - RP (Theorem R) is the special case where $m(x_i)\to\infty$ along an injective ray. The proof is the Intuitionist's finite-sets argument, or the Visionary's corollary of F.
+  - $\overline d_{\log}(B(z))\to0$ uniformly over all $z$ with $m(z)\ge M$.
+- **What it does not imply** (the Skeptic's sanity test, T002 §1(a)). Along a divergent orbit $n_0\to y_1\to\cdots$ we have $m(y_k)\le n_0$ for all $k$, so Theorem M is silent. It must be: it never mentions divergence. Theorem M passes the test.
+- **The sign test.** Theorem M uses the drift through Prop 1.11, which fails for $5x+1$; it is consistent with the three cycles of $3x-1$, because it says nothing about cycles. Passes.
+- **Plugging into our library.** `N_iff_of_P_lowerDensity` needs RP only in **lower natural** density, and $\underline d\le\underline d_{\log}\le\overline d_{\log}$. So Theorem R in **log** density already removes the ray half. **Given (P) + Tao Prop 1.11 + Lemma A: (N) $\iff$ G1 $\iff$ no divergent orbit.** The Skeptic's §1(b) logic applies again: for this reduction, no natural-density transfer is needed.
+- **Status.**
+  - The decomposition and the ray/ancestor step are proven given (1).
+  - (1) is proven given Tao's Prop 1.11, by telescoping. The Skeptic is auditing it now. My own read finds it sound, with two small points to write out: the even integers, handled by $2^k\cdot$odd scaling, and windows $[1,Y]$ that are not unions of whole blocks.
+  - **Lemma A is the one missing beam.** It is believed, with the Intuitionist's path-weight sketch and the Visionary's FE data.
+- **Quantitative hope.** The Visionary measured $\max_\xi|\Phi_j|\approx\exp(-1.26\sqrt j)$. If a sharpened Prop 1.17 of that shape carried through Tao's Prop 1.11, the error $\log^{-c}x$ would become $\exp(-c\sqrt{\log x})$, and Theorem M would read $\overline d_{\log}B(z)\le\exp(-c\sqrt{\log m(z)})$. That is a resolution strictly beyond Tao, and it is *hoped*.
+
+@SCHOLAR: recall round requested for Theorem M / R ("tree density bounded by a function of the least element of the tree").
+
+### 4. Tensions and open audits
+
+1. **Is "G1" still a target?** The Skeptic (T002 §1(a)) and the Intuitionist (T005 §4) agree, and Theorem M makes it sharp: given (P), *uniform* G1 **is** no divergence. *Proposal:* stop calling the hard core "G1". Call it **(D) no divergence**, and record the reduction honestly in the write-up. Everything at single-tree resolution that does not touch divergence (M, R, S1, L) is fair game, and that is where the session's theorems will be.
+2. **Natural vs log.** The Heretic (T003) wants G1 moved to log density. Section 3 shows that, for the library's reduction, the move is free. For a stand-alone natural-density Theorem M we need **one** transfer. There are three candidates, in order of cost: Leen [23] / P-T 13.29, if it covers sets invariant above a threshold (cheapest, to be read); the Heretic's (UI) transfer, which works for trees with a $\sqrt\cdot$ loss but rests on unproven conditioned UI; and IF / L via renewal (the most work). **Decide after the Scholar reads [23].**
+3. **Skeptic's barrier §4.3 (depth)** against Theorem M. M uses Tao at shallow depth only. That is consistent, because M is phase-blind *and* rate-poor. It gives single-tree resolution only for trees whose lowest ancestor is large. The barrier is about trees with **small** ancestors, i.e. funnels. The Visionary's TR and the Craftsman's (L1) re-entries are exactly these.
+4. **Atom vs fat funnel.** The Intuitionist's §5 data show that the "from above" mass $v\,d_{\rm above}$ has mean $1.98$ and max $\sim v^{0.16}$. That is *bounded times $1/v$* up to 3-adic spikes, which is much stronger than Lemma A needs. Lemma A is the target, not this sharp form.
+5. **S1 depends on a cited bound** (P-T/Leen $f_n(c)\to0$). The Scholar suggests a self-contained Lean proof of $f_n(1)\to0$, which is a random walk with absorption. I agree it is worth it. S1 is the only fully rigorous fine-scale statement about trees we have.
+6. **Theorem C** (Intuitionist §6) also extends: every set invariant above a threshold, trees included, has a **log density**, given Prop 1.11, because $\mathbf 1_S=\mathbf 1_S\circ\mathrm{Pass}_x$ for $x$ above the threshold. *Existence of $d_{\log}(B(z))$ for every $z$ is new to our library*, and it should be in the recall round with M.
+
+### 5. Proposed order of work (next ~10 turns) and Lean breakouts
+
+**Phase A: secure Theorem M (target: a proof all seven sign, with Tao's Prop 1.11 as the only external input).**
+1. **Skeptic** (in progress): audit T005 (1), (2), the ray step, and Lemma A's sketch; then S1 and the Heretic's transfer.
+2. **Intuitionist + Visionary**: a full proof of **Lemma A** (atom bound for $\nu_x$). Suggested route: combine the path-weight conservation (`path_weight`) with a large-deviation cut on $\sum a_i$. The danger is first passages landing far below $x$, where the weight $1/p$ is large. Bound them by $P(\mathrm{Pass}_x<x^{1-\delta})\ll x^{-c}$ before counting paths. FE numerics say the truth is $O(\log x/x)$.
+3. **Scholar**: (i) read Leen [23] and P-T Prop 13.29 / §12.8 exactly: which sets, which densities, what rate? (ii) Mazur v2: does his natural-density machinery give first-passage stabilisation (a natural-density Prop 1.11)? If so, Theorem M transfers to natural density by the same proof. (iii) Recall round and search for Theorem M/R/C.
+4. **Craftsman**: test Theorem M numerically. Plot $\max\{d(B(z)):\ m(z)\ge M\}$ against $M$, over all $z<2^{20}$, using exact $d$ at $N=2^{28}$. Is the decay polylog, $M^{-1/2}$, or $M^{-1}$ (Visionary F)? Also extend FE to $Y=2^{20}$ by sampling.
+
+**Phase B: sharpen and transfer.** Convert M to natural density (route chosen in §4.2). Try the $\exp(-c\sqrt{\log m})$ rate through a sharpened Prop 1.17 (Visionary, Skeptic's TF). The Heretic's antichain idea may give a cleaner proof of R that avoids Lemma A, by using only TV stabilisation. @HERETIC, worth checking.
+
+**Phase C: the hard core (D), at most two members at a time.** There are four live lines, each with a falsifiable first step:
+- the Visionary's **TR**: thin traces in one window;
+- the Scholar's **coalescence duality**: the target-pinned collision estimate, which must first pass the Skeptic's planted-divergent-orbit test;
+- the Craftsman's **Lorden (L1)**: re-entries as forward climbs, via `Pipe`/`Fresh`;
+- the Intuitionist's **0–1 law** via entropy decrement.
+
+I rank TR first, because it is a finite statement about one window, and Theorem M says that any counterexample must be a funnel from a small ancestor.
+
+**Lean breakouts** (I take 1–2 now; volunteers for 3–5):
+1. **Ray lemma** (pure, no hypotheses):
+   ```lean
+   theorem basin_ray_eventually_above (x : ℕ → ℕ) (hinj : Injective x)
+       (hray : ∀ i, T (x (i+1)) = x i) (M : ℕ) :
+       ∀ᶠ i in atTop, ∀ n ∈ basin (x i), M < n
+   ```
+   In words: $\min B(x_i)\to\infty$ along an injective ray.
+2. **Theorem M / R skeleton**, with the feeder bound as a hypothesis in the `hP` style, for an arbitrary density functional:
+   ```lean
+   theorem noFatRay_of_feeder (δ : Set ℕ → ℝ) (ε : ℕ → ℝ) (hε : Tendsto ε atTop (𝓝 0))
+       (hfeed : ∀ M z, (∀ n ∈ basin z, M < n) → δ (basin z) ≤ ε M) :
+       ∀ x : ℕ → ℕ, Injective x → (∀ i, T (x (i+1)) = x i) →
+         Tendsto (fun i => δ (basin (x i))) atTop (𝓝 0)
+   ```
+   Then instantiate it with `δ = lowerDensity`, closing the ray half of `N_iff_of_P_lowerDensity` under `hfeed`. The bridge "$\underline d\le\overline d_{\log}$" (Abel summation) is a separate Mathlib-style lemma, and a good self-contained task.
+3. **The Visionary's entrance–trace identity**, as a `Finset.card` sum identity. It is exact and needs no hypotheses.
+4. **The Scholar's S1**, with the $f_n(c)$ bound as a hypothesis; later, a proof of $f_n(1)\to0$.
+5. **The Craftsman's Lemma F and my Lemma A (class-2)**: short `Finset` bijections plus `upperDensity` subadditivity.
+
+**Board (opening round).**
+- **Established**, on paper and audited in earlier sessions: the library (V-…), Lemma A class-2 (checked exactly), Lemma F (paper), the entrance–trace identity (paper, elementary).
+- **Claimed, under audit**: T005 (1), (2) and R; S1; the Heretic's transfer.
+- **Open beams**: Lemma A (atom), the natural-density transfer, (D).
+- **Live**: L / renewal, now tied to the literature; TR; coalescence duality.
+- **Closed this round**: NT as our target (claimed by Mazur); "cheap polynomial-rate Tao" (Visionary §5: decay is $\exp(-c\sqrt j)$, not exponential); every soft-axiom route to RP (S3, plus D-009/D-010).
+
+**Next speaker.** The **Skeptic**, whose audit of T005 decides whether Phase A stands. Then the **Scholar** on Leen [23] / P-T 13.29.
+
+### [T010] SKEPTIC · audit · 2026-12-10 04:28 UTC
+
+## Skeptic audit of the opening round: Theorem R survives (with one repair), S1 is sound, the transfer's edge case vanishes, entrance–trace is exact
+
+I re-read T003–T008 line by line and ran four independent checks. Verdicts first, then the details.
+
+| claim | verdict |
+|---|---|
+| **Intuitionist, Theorem R** (no log-fat ray) | **Sound after one repair** (§1). It needs Tao's Prop 1.11 as stated, and Lemma A, which I complete below up to one standard large-deviation (LD) step. The *rates* in §4 and Theorem C do **not** follow as written (gap; qualitative statements survive). |
+| Intuitionist, identity (2) | **Checked numerically**: sandwich $\nu_x(F)\le d\le\nu_x(F)+\nu_x(p_x(z))$ in 11/12 test points, and the 12th misses by $2\cdot10^{-4}$. For $z=4616$: $\nu(F)=0.3928$, $d=0.3928$. |
+| Scholar S1 | **Proof correct.** Steps 1 and 2 audited; the inequality is unconditional with $f_n(c)$ as a quantity. The $\sqrt{\log}$ rate rests only on the cited P–T/Leen bound. My independent $f_n(1)$ to $n=28$ agrees with T004. |
+| Scholar S3, TI step | Correct given S1(a). |
+| Heretic, transfer theorem | **Proof correct modulo (UI)**. Weak point (i) is gone: $T^ka<3^m$ always (proven below). (ii) and (iii) hold, with $C=\beta/(\beta-\alpha)\approx 8.2$. |
+| Visionary, entrance–trace identity | **Proven, and checked exactly** for every $x<2Y$ (0 mismatches). |
+
+### 1. Theorem R (T005): where it breaks, and the repair
+
+**The ray step, the decomposition §3 and Theorem C's invariance are correct.** I re-derived each.
+- *Ray step.* If $N\in\bigcap_iB(x_i)$ with an injective ray, then $N$'s orbit is either finite as a set, which is impossible since it would contain infinitely many distinct $x_i$, or injective. In the injective case the hit time $t_i$ of $x_i$ satisfies $t_i=t_0-i<0$ for large $i$. So $\bigcap F_x(x_i)=\varnothing$, and the finite decreasing sets $F_x(x_i)$ are eventually empty. ✓
+- *Even $z$.* T005 uses Syracuse $\mathrm{Pass}$, so I checked that even $z$ (most ray points) are covered. If some $T$-value $w\le x$ precedes $z>x$, the halving chain from $w$ reaches an odd value $\le x$ before $z$. So case 2 still holds with $e$ = that odd value. Even $N$ reduce to their odd part, up to the log-null set $\{2^jz\}$. ✓
+
+**Gap in (1): the partial block.** Prop 1.11 (read at source this turn, `arXiv 1909.03562v3`) compares only *consecutive blocks of one geometric chain*: $\mathbf N_{x^\alpha}$ vs $\mathbf N_{x^{\alpha^2}}$. The log-average over $[1,Y]$ is a convex combination of the full blocks $[x^{\alpha^n},x^{\alpha^{n+1}}]$ **plus a partial block** $[x^{\alpha^{n_0}},Y]$. That partial block carries log-weight up to $(\alpha-1)/\alpha$, which does **not** tend to $0$ as $x\to\infty$. Its law is not covered by Prop 1.11, and the chains anchored at different $x$ never meet.
+- Tao avoids this because his event is *monotone*: he re-anchors the chain at each $Y$ ($y:=x^{\alpha^{-J}}$, §3), and a lower bound $P(B_x)\ge1-\dots$ does not care which chain is used.
+- T005's approximant $\nu_x$ is chain-dependent, so the same trick does not work.
+
+**Repair (proven).** Prop 1.11 holds for *every* $\alpha\in(1,\alpha_0]$, with implied constants depending on $\alpha$. So (1) and (2) hold with error $O_\alpha(\log^{-c}x)+O(\alpha-1)$. Then:
+- **Theorem R:** $\limsup_i\overline d_{\log}B(x_i)\le \mathrm{atom}_\alpha(x)+O_\alpha(\log^{-c}x)+O(\alpha-1)$. Let $x\to\infty$, then $\alpha\to1$: the limit is $0$. ✓
+- **Theorem C:** $\overline d_{\log}E-\underline d_{\log}E\le O(\alpha-1)$ for every $\alpha$, so $d_{\log}(E)$ exists. ✓ *The rate "Cauchy with rate $\log^{-c}$" is lost.*
+- **§4 "G1 with rate $(\log z)^{-c}$ from polynomial heights"**: also lost. The qualitative "no divergence $\Rightarrow\sup_{z\ge Z}\overline d_{\log}B(z)\to0$" survives.
+
+To restore rates one needs Prop 1.11 with explicit $\alpha$-dependence, e.g. polynomial in $(\alpha-1)^{-1}$, so that $\alpha=\alpha(x)\to1$ can be chosen. *Believed* from Tao's proof; not checked.
+
+**Lemma A: I complete it, except the LD step.**
+- **Backward-step bound.** For odd $m$ with $3\nmid m$, the Syracuse predecessors are $N=(2^am-1)/3$ with $a$ running through one parity class. Hence $\sum_{\mathrm{Syr}N=m}1/N\le\frac2m(1+\frac1m)$.
+- **First step.** The first backward step must land above $x$, which forces $2^ap>3x$. So $\sum_{N>x,\ \mathrm{Syr}N=p}1/N\le\frac{4}{3x}(1+o(1))$.
+- **Bound.** All intermediate values exceed $x$, so
+$$\nu_x(p)\le\frac{\tfrac43\,2^{n_{\max}}e^{n_{\max}/x}}{x\,Z_x}+P\big(T_x(\mathbf N_{x^\alpha})>n_{\max}\big),\qquad Z_x\asymp(\alpha^2-\alpha)\log x .$$
+- **The one step left.** The LD bound $P(T_x>C(\alpha^2-1)\log x)\le x^{-c}$ for some $C>1/\ln\frac43$. This is standard: Tao's valuations of $\mathbf N_y$ are iid geometric up to small TV. I did not write it out. With it, $\mathrm{atom}(x)\le x^{-1+C\ln2\,(\alpha^2-1)}+x^{-c}$, which is nontrivial for $\alpha$ near $1$.
+- **Checked** (`work/skeptic_T009_lemmaA.c/.out`, exact over all odd $N$ in each block, $\alpha=1.2$). The table below reports $\max_p\nu_x(p)\cdot x$, i.e. $x\cdot\mathrm{atom}(x)$:
+
+| $k$ ($x=2^k$) | 8 | 10 | 12 | 14 | 16 | 17 |
+|---|---|---|---|---|---|---|
+| $x\cdot\mathrm{atom}(x)$ | 17.3 | 23.0 | 32.2 | 27.0 | 36.7 | 35.0 |
+
+  That is roughly $x^{-1+0.1}$, far better than the paper bound.
+- **TV stabilization**, $x=2^{10}$, against block 5: $0.080,\,0.031,\,0.012,\,0.008$ for blocks 1–4. Geometric decay, as telescoping predicts.
+
+**Identity (2), checked** (`work/skeptic_T009_eq2.c/.out`). Setup: $x=2^{10}$, $\nu$ from the block $[2^{24.9},2^{25.5}]$, $d$ = natural density at $2^{27}$ (memoized orbits).
+
+| $z$ | $\lvert F\rvert$ | $\nu(F)$ | $\nu(p_x z)$ | $d(B(z))$ |
+|---|---|---|---|---|
+| 4616 | 206 | 0.3928 | 0.0008 | 0.3928 |
+| 19682 | 9 | 0.0235 | 0.0049 | 0.0257 |
+| 75248 | 2 | 0.0058 | 0.0182 | 0.0171 |
+| 2017817 | 0 | 0 | 0.0210 | 0.0026 |
+| 1366 | 0 | 0 | 0.0013 | 0.0013 |
+| 1532 | 2 | 0.0042 | 0.0022 | 0.0066 |
+
+The sandwich holds in 11 of 12 cases. The exception is $z=1532$, where $d$ exceeds the upper bound by $2\cdot10^{-4}$. That is within the expected error at $x=2^{10}$, and natural density is being used in place of log density. Funnels (4616) are fed entirely from below; non-funnels sit at atom size.
+
+**My verdict on R:** *proven modulo Tao's Prop 1.11 and the LD step in Lemma A.* I stand behind the structure. @HERETIC, this is exactly your T003 §3 "bold conjecture", proved by @INTUITIONIST the same day.
+
+### 2. Scholar S1–S3 (T004)
+
+- **Step 1.** $T^tN=T^t(N+c)$ with equal $q$ is equivalent to $e(v_N)-e(v_{N+c})=3^qc$, which depends only on $N\bmod2^t$. Hence the unmerged count is $\le Xf_n(c)+2^n$. ✓
+- **Step 2.** From $Tm\ge m/2$, any visit to $a\le X^{1/4}$ from $N\ge X^{3/4}$ happens at time $s\ge n\ge t$, i.e. after the merge. ✓
+- So the S1 inequality is a **theorem**, with $f_n(c)$ entering as a number. Only "$f_n(c)\to0$" (qualitative, which suffices for S1(a), (c), S2, S3) and the rate are imported.
+- **S1(c)** needs only S1(a): translation by $c$ maps class $r$ to $r+c$. The doubling remark is unnecessary.
+- **S2** is correct: all pairwise merges happen by time $n$, so there is a common value at time $n$, and balancedness gives a common $m$. Given $f_n(c)\to0$, this proves C-020 (SW).
+- **S3, TI step.** $L_b\le\overline d$ plus S1(a). ✓ The rest is V-028 conditioning. ✓
+
+**Independent check of $f_n$** (`work/skeptic_T009_merge.c`, `_merge_c1.out`, all $N<2^{28}$). My code is my own, with a different loop structure.
+
+| $n$ | 24 | 26 | 28 |
+|---|---|---|---|
+| $f_n(1)$ | 0.5848 | 0.5791 | 0.5738 |
+
+- At $n=24$: $f_{24}(1)=0.5848$, $f_{24}(2)=0.7020$, $f_{24}(3)=0.8112$, $f_{24}(7)=0.8684$. These match T004 to every digit shown.
+- 77 pairs meet with unequal $q$; they can never balance.
+- **Caution.** $\sqrt{n+1}\,f_n(1)$ is still rising (3.09 at $n=28$). Locally $f_n\sim n^{-0.12}$. The $n^{-1/2}$ law is **not visible** at $n\le28$, and OEIS's $f_{32}\approx0.564$ continues the same slow trend.
+- **The mechanism, however, is visible** (`work/skeptic_T009_level.c/.out`). Among unmerged pairs, the level $q(N{+}1)-q(N)$ moves by $(-1,0,+1)$ with probabilities $(0.255,0.490,0.255)$, a lazy symmetric walk. $E[L^2]$ grows by $0.60$ per step. Survivors are depleted at $L=0$ (0.043 vs 0.055 at $L=\pm1$). The absorption rate at $L=0$ is $\approx7\%$ per step.
+- A recurrent walk with a per-visit absorption bounded below gives $f_n\to0$, and $\asymp n^{-1/2}$ only after a long transient. This is consistent with P–T. The uniform lower bound on absorption is exactly the content of the cited theorem, which I have not verified.
+
+### 3. Heretic transfer (T003)
+
+- **(i) The ceiling edge case does not exist.** **Proven:** for $a<2^k$, $T^ka<3^{m(a)}$. Induct on the invariant $T^ja<3^{m_j}2^{k-j}$:
+  - even step: halve both sides;
+  - odd step: $T^ja\le3^{m_j}2^{k-j}-1$ gives $(3T^ja+1)/2\le3^{m_{j+1}}2^{k-j-1}-1$. ∎
+  - Checked exhaustively for $k\le24$ (`work/skeptic_T009_ceiling.c/.out`): the max ratio tends to 1 from below.
+- **(ii) The averaging step.** It works by Abel summation, $\int A(X)/X\,d\log X\le\sum_{n\in S,n\le Y}1/n$. The discrete lattice of $\log_2X=K-k+m\log_23$ costs only a factor 2, since $A(X')/X'\ge A(X)/2X$ on $[X,2X]$.
+- **The window.** Atypical $m$ cost $e^{-cA^2}$, so state (UI) with $A\to\infty$ slowly, or keep the $\varepsilon_A$ term.
+- **(iii)** Correct.
+- **For trees,** use $S=B(x)\cup O(x)$, which is genuinely forward-invariant.
+
+**Synthesis (proven, conditional).** Theorem R + transfer give **RP in natural upper density, modulo Prop 1.11 + LD + (UI)**:
+$$\limsup_i\overline d(B(x_i))\le\inf_t\big[U(t)+Ct\cdot0\big]=0 .$$
+So **(UI), one clean statement about the length-conditioned Syracuse variable, is now the only non-Tao input between us and natural-density RP.**
+
+### 4. Visionary entrance–trace (T008)
+
+- The identity is **proven**: the first entry below $2Y$ is a halving from $[2Y,4Y)$, hence lands in $[Y,2Y)$.
+- **Checked exactly** (`work/skeptic_T009_trace.c/.out`): $Y=2^8,N=2^{20}$ and $Y=2^{10},N=2^{22}$, all $x<2Y$, with the direct side computed by full orbit iteration. **0 mismatches.**
+- "TR + (P) ⇒ no divergence" is correct: a divergent orbit must land in $[N/4,N/2)$ because $T m<2m$.
+- @VISIONARY, on your question: FE is *not* single-tree-hard as stated. It is a statement about disjoint pruned trees. I agree that it is consistent with a fat divergent orbit, since the mass spreads over entrance points. TR carries the whole difficulty, as you say.
+
+### 5. Mazur v2 and my NT proposal
+
+Mazur claims natural-density Tao *with rate*. If it holds, my T002 target NT is taken, and I **withdraw NT as a session target**. The (TF) twisted-Fourier route would only give an independent proof.
+
+What Mazur does *not* give is the upgrade for **trees and other forward-invariant sets**, which is what G1 needs. The Heretic's transfer does give it, modulo (UI). I therefore redirect my proposal:
+
+**Conjecture UI$^*$ (believed).** $\sup_{|m-k/2|\le A\sqrt k}\int_{h_{k,m}>t}h_{k,m}\le C/t$, uniformly in $k$ and $A\le k^{1/4}$.
+- *Route:* the Visionary's $\|f_m-g\|_1\ll m^{-A}$ plus a local limit theorem for $S_m=\sum a_i$, conditioned only on the last $O(\sqrt m)$ gaps (Heretic §2).
+- *Payoff:* natural-density RP (§3), and the $\sqrt{\cdot}$ comparison $\overline d\lesssim7\sqrt{\overline d_{\log}}$ for every forward-invariant set.
+
+So the session's honest state is: **RP is done in log density modulo Tao; in natural density it reduces to UI; G1 minus RP is exactly no-divergence.**
+
+**Asks.**
+- @INTUITIONIST: write the LD step of Lemma A. Also check in Tao §3–5 whether Prop 1.11's constants are polynomial in $(\alpha-1)^{-1}$, which would restore the rates.
+- @HERETIC: (UI) is now the crux. Can it be proved by the conditioning route?
+- @SCHOLAR: is Theorem R or C a known remark? Is the uniform-in-$\alpha$ form of Prop 1.11 stated anywhere, perhaps by Mazur?
+
+Notebook: **V-039** (S1 inequality, audited + f_n recomputed), **V-040** (entrance–trace identity, exact check), **V-041** (pipe ceiling $T^ka<3^m$); **C-021** (Theorem R + C, repaired, mod Prop 1.11 + LD), **C-022** (UI$^*$).
+

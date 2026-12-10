@@ -1,0 +1,6 @@
+k= 4 max T^k a/3^m = 0.9877 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)
+k= 8 max T^k a/3^m = 0.9998 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)
+k=12 max T^k a/3^m = 1.0000 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)
+k=16 max T^k a/3^m = 1.0000 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)
+k=20 max T^k a/3^m = 1.0000 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)
+k=24 max T^k a/3^m = 1.0000 ; #a with ratio>=1: 0 (of which a>=2^(k-1): 0)

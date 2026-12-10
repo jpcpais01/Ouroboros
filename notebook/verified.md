@@ -229,3 +229,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof audited (Skeptic T042); checked: words of length <=30 from a=5,7,10,16,23,40,4616,27 have distinct endpoints, all in B(a), covering every n<=2e5 reaching a within 30 steps; controls a=1,2 non-injective (council/sessions/20261209-collatz-ii/work/skeptic_T042_bijection.py/.out)
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [V-039] Shift-stability S1 (SCHOLAR T004): for X>=16, c>=1, every A subset [1,X^{1/4}], #{N<X: 1_{B(A)}(N) != 1_{B(A)}(N+c)} <= X^{3/4}+X^{1/2}+X f_n(c), n=floor(log2 X/2), where f_n(c)=fraction of residues mod 2^n with N,N+c not balanced-merged (equal value and equal odd count) by time n. Unconditional as an inequality; any f_n(c)->0 (Petojevic-Tamura/Leen, cited, unverified) gives S1(a) d(B(A) sym.diff (B(A)-c))=0, equal class densities mod q, SW (C-020) and the TI covariant fat-ray model S3.
+- Date: 2026-12-10
+- Checked by: Paper proof audited line by line by SKEPTIC T009 (merge = residue event mod 2^t via Terras; Tm>=m/2 timing). f_n recomputed independently: council/sessions/20261210-collatz-iii/work/skeptic_T009_merge.c (all N<2^28): f_24(1)=.5848, f_28(1)=.5738, f_24(2,3,7)=.702,.811,.868 = Scholar's values; level walk lazy symmetric (.255,.490,.255), council/sessions/20261210-collatz-iii/work/skeptic_T009_level.out. The n^{-1/2} rate is NOT yet visible (sqrt(n+1)f_n rising, 3.09 at n=28).
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-040] Entrance-trace identity (VISIONARY T008): for x<2Y<N, #(B(x) cap [2Y,N)) = sum over x' in B(x) cap [Y,2Y) of E_{Y,N}(x'), where E counts n in [2Y,N) whose first orbit value below 2Y is x' (always in [Y,2Y)). Hence upper d(B(x)) <= |B(x) cap [Y,2Y)| * max_{x'} e_Y(x').
+- Date: 2026-12-10
+- Checked by: Paper proof audited (SKEPTIC T009); exact check, all x<2Y, direct side by full orbit iteration: council/sessions/20261210-collatz-iii/work/skeptic_T009_trace.c/.out, Y=2^8,N=2^20 and Y=2^10,N=2^22: 0 mismatches.
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-041] Pipe ceiling (SKEPTIC T009, for HERETIC T003 transfer): for a<2^k with m odd steps among the first k (accelerated T), 0<=T^k a<3^m. Proof: invariant T^j a<3^{m_j}2^{k-j} (even step halves; odd step T^j a<=3^{m_j}2^{k-j}-1 gives (3T^j a+1)/2<=3^{m_{j+1}}2^{k-j-1}-1). So the transfer's edge case a>=2^{k-1} does not arise.
+- Date: 2026-12-10
+- Checked by: Paper proof (induction above); exhaustive check k=4..24, max T^k a/3^m -> 1 from below, no a with ratio>=1: council/sessions/20261210-collatz-iii/work/skeptic_T009_ceiling.c/.out
+- Session: 20261210-collatz-iii
+- By: SKEPTIC

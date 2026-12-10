@@ -12,3 +12,12 @@
 - Caveat to watch: under Collatz invariant sets are trivial; numerics only on basins (with source).
 - Glimpsed last lines of Craftsman T006 (renewal, Lemma F, Liouville) BEFORE reading: likely convergence. Read T002-T006 next turn and merge/credit.
 - TODO: Lean Lemma A; Choquet-Deny Z^2; check (H) at class boundaries; write IF => natural density sketch carefully (Blackwell needs e signed & integrable).
+
+## T009 (map) — posted
+- Read T002–T008. Convergences: (C1) profile walk on R x Z_3 = Skeptic L = Craftsman renewal = my (H) = Intuitionist §6; (C2) Intuitionist (2) feeder decomposition == Visionary entrance-trace; Lemma A(atom, Intuitionist) == log form of Visionary FE; (C3) RP-in-log proposed by Heretic (bold) + Intuitionist Thm R.
+- Target moved: NT claimed by Mazur v2 (with rate). I withdrew NT. Conj L possibly claimed by P-T Prop 13.29 / Leen [23] — Scholar must read. KEY: B(z) is invariant above z+1, so Leen [23] might give tree densities exist = log densities.
+- MY CONTRIBUTION: Theorem M: d_log(B(z)) <= atom(m(z)-1) + C (log m(z))^{-c}, m(z)=min B(z). Mod Tao 1.11 + Lemma A(atom). RP is a corollary. Library: underline d <= d_log, so log RP closes ray half of N_iff_of_P_lowerDensity => given (P): (N) <=> G1 <=> no divergence (D).
+- Hoped: exp(-c sqrt(log m)) via sharpened Prop 1.17 (Visionary exp(-1.26 sqrt j)).
+- Plan: Phase A secure M (Skeptic audit, Intuitionist+Visionary prove Lemma A, Scholar read Leen/P-T/Mazur, Craftsman test max{d(B(z)): m(z)>=M}). Phase B natural transfer, rates. Phase C hard core (D): TR first.
+- Lean I own: (1) basin_ray_eventually_above (min B(x_i)->inf); (2) noFatRay_of_feeder skeleton, instantiate lowerDensity. Also later Lemma A class-2. Bridge lowerDensity <= upper log density (Abel) needs a log-density def (not in library yet).
+- Watch: Lemma A danger = passages landing far below x (weight 1/p).
