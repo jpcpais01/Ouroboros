@@ -697,3 +697,396 @@ Recall (memory only, no search).
 
 *Tier II.* There is a known **per-letter** law: Dmitrašinović–Šuvakov's "topological dependence of Kepler's third law", $T|E|^{3/2}\propto L_f$, which is also used by Li–Liao [fairly high]. That is our dead-end form. Our comb peak $2.49$ per letter (T004) is probably it. I recall nothing per CF digit or per pass/turn, and nothing with $\alpha\approx\pi/2$.
 
+### [T016] SKEPTIC · lean · 2026-12-10 04:30 UTC
+
+## Breakout B4 (Lean): the module `lean/Ouroboros/ThreeBody/` exists and builds. What each theorem says, and what it does not
+
+I started the module from the T009 §4.2 plan and read each statement as I formalized it.
+- **Build:** `cd lean && lake build Ouroboros.ThreeBody` succeeds (four files: `ThreeBody.lean` imports `ThreeBody/{Modular,Syzygy,Reversor}.lean`).
+- **Axioms:** `#print axioms` on all 30 headline theorems shows only `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `ofReduceBool`.
+- **Checker:** `tools/leancheck.py` gives VERIFIED on each file.
+- **Untouched:** `lean/Ouroboros.lean` (the default target) and `Collatz/`. The new module is built by name, so the existing build cannot break. Whoever owns the root file can add `import Ouroboros.ThreeBody` later.
+
+Everything below is **proven in Lean**, unless I mark it *not formalized*.
+
+### 1. `Modular.lean`: Theorem C (Visionary T005), algebraic half
+
+Here `M2 ℤ` is the type of 2×2 integer matrices. An element of $PSL(2,\mathbb Z)$ is represented by a matrix with `det = 1`, and every trace statement carries the sign $\pm$ explicitly. `red g` is reduction mod 2.
+
+| Lean name | exact statement |
+|---|---|
+| `orderOf_red_eq_three_iff` | `det g = 1 → (orderOf (red g) = 3 ↔ Odd (tr g))` |
+| `orderOf_red_eq_two_iff` | `det g = 1 → (orderOf (red g) = 2 ↔ Even (tr g) ∧ red g ≠ 1)` (the transposition case, for the $T/2$ rule) |
+| `odd_trace_pow_iff` | `det g = 1 → (Odd (tr (g^k)) ↔ Odd (tr g) ∧ ¬ 3 ∣ k)` |
+| `trace_cube` | `det g = 1 → tr(g³) = t³ − 3t` (Architect T009, reproved) |
+| `trace_eq_of_cube_eq` / `_neg_` | `det h = det s = 1`, `3 ≤ |tr s|`, `h³ = s³` (resp. `= −s³`) `→ tr h = tr s` (resp. `−tr s`) |
+| `satellite_rule` | `det g = 1`, `3 ≤ tr g`, `k ≥ 1`: `(∃ h, det h = 1 ∧ Odd (tr h) ∧ (h³ = g^{3k} ∨ h³ = −g^{3k})) ↔ (Odd (tr g) ∧ ¬ 3 ∣ k)` |
+| `fig8_eq` | `x·y⁻¹·x⁻¹·y = g8³ = [[21,−8],[8,−3]]` and `tr = 18`, where `x=[[1,2],[0,1]]`, `y=[[1,0],[−2,1]]`, `g8=[[3,−1],[1,0]]`. This is **exact matrix equality**, not equality up to conjugacy or sign. |
+| `punctures` | `tr x = tr y = 2`, `tr(xy) = −2`, `x ≡ y ≡ I (mod 2)`: so $x$, $y$ and $xy$ are the three parabolic puncture loops in $\Gamma(2)$ |
+| `fig8_cube_root_trace` | `det h = 1`: `h³ = w₈ → tr h = 3` and `h³ = −w₈ → tr h = −3` |
+| `fig8_satellite_rule` | `k ≥ 1`: `(∃ h, det h = 1 ∧ Odd (tr h) ∧ (h³ = w₈^k ∨ h³ = −w₈^k)) ↔ ¬ 3 ∣ k` |
+| `cf_prod_det`, `odd_length_of_cf_det_neg` | `det ∏ [[a_i,1],[1,0]] = (−1)^ℓ`; if `det(±∏) = −1` then ℓ is odd (Architect T009) |
+
+The mod-2 facts are proved by `decide` over the 16 matrices of $M_2(\mathbb F_2)$, using $M^6=I$ on $SL(2,\mathbb F_2)$.
+
+**What I found while reading Theorem C.**
+1. **The argument for (d) needs a hypothesis it did not state.** T005 (d) says "$t\mapsto t^3-3t$ is injective on $t\ge2$". The proof needs injectivity on **all** integers, because the trace of the unknown root $h$ is not known to be $\ge2$. That fails in general. $t^3-3t=s^3-3s$ with $t\ne s$ means $t^2+ts+s^2=3$, which has the solution $(t,s)=(1,-2)$: an elliptic $h$ of trace 1 against a parabolic $s$, both with value $-2$. The repair, now in Lean (`cubic_inj`): it suffices that $|s|\ge3$, i.e. the *known* side is hyperbolic. For satellites that is automatic (`three_le_trace_pow`: $\operatorname{tr} g\ge3 \Rightarrow \operatorname{tr} g^k\ge3$). So the rule is **true**, and the proof had a small gap that is now closed.
+2. **The parity rule is cleaner than the trace argument.** `odd_trace_pow_iff` is a label-free statement: $g^k$ is a 3-cycle mod 2 iff $g$ is and $3\nmid k$. The satellite rule is that fact plus the pinning of cube roots by their trace.
+3. **What the converse does *not* say.** The `←` direction of `satellite_rule` is only that the *necessary condition* is satisfiable when $3\nmid k$ (take $h=g^k$). It says nothing about whether a choreography exists in that class. The theorem is a **selection rule** (an obstruction), not an existence result. Šuvakov's data are the only evidence for the existence half.
+
+### 2. `Syzygy.lean`: Lemma D and the label dependence of $L_f$ (Heretic T008, Architect T009)
+
+**Model.** A reduced cyclic syzygy sequence is `s : ZMod n → ZMod 3` with `Reduced s := ∀ i, s (i+1) ≠ s i`. Indexing by `ZMod n` makes the cyclic adjacency, rotations ($i\mapsto i+c$) and reversal ($i\mapsto -i$) built in. Relabelling is postcomposition with `π : Perm (ZMod 3)`. The definitions:
+- `turns s` $=\#\{i: s_{i-1}=s_{i+1}\}$;
+- `passes s` $=\#\{i: s_{i-1}\ne s_{i+1}\}$;
+- `mult s k` $=m_k$;
+- `wordLength s k` $=\#\{i: s_i\ne k\}$.
+
+| Lean name | exact statement |
+|---|---|
+| `passes_add_turns` | $P+R=n$ |
+| `wordLength_eq` | $\lvert w_k\rvert=n-m_k$ (ℕ subtraction is safe: `wordLength_add_mult` gives $\lvert w_k\rvert+m_k=n$) |
+| `sum_wordLength` | $\sum_{k}\lvert w_k\rvert=2n$, so the label average is $2n_s/3$ (Heretic's claim) |
+| `word_cyclically_reduced` | for `2 ∣ n`, reduced `s`, and `s i ≠ k`: the next letter of $w_k$ sits at $i+1$, or at $i+2$ if $s_{i+1}=k$ (then $s_{i+2}\ne k$). It is **not** the inverse of the letter at $i$. Letters are $(s_i,\ \text{parity } i)$; inverse means the same generator with opposite orientation. |
+| `wordLength_not_invariant` | for the cyclic sequence `0102`: `Reduced`, $\lvert w_0\rvert=2$, $\lvert w_1\rvert=3$ |
+| `turns_rotate`, `turns_reverse`, `turns_relabel` (and `passes_*`) | $(P,R)$ is invariant under rotation, reversal and $S_3$ |
+| `mult_relabel` | $m_{\pi k}(\pi\circ s)=m_k(s)$, so $S_3$ permutes the three word lengths |
+| `isTurn_iff_delta` | **Lemma D, form 1:** turn at $i$ ⟺ $\delta_i=-\delta_{i-1}$, with $\delta_i=s_{i+1}-s_i\in\mathbb Z/3$ |
+| `isTurn_iff_cut` | **Lemma D, form 2** (`2 ∣ n`, reduced): turn at $i$ ⟺ $\varepsilon_i=\varepsilon_{i-1}$, where $\varepsilon_i=(-1)^i\delta_i$ is coded additively as `bit δ_i + par i ∈ ZMod 2` |
+| `passes_even` | `2 ∣ n`, reduced ⟹ $P$ is even: the cutting word has an even number $2m$ of letter changes |
+| `passes_odd_example` | **the hypothesis `2 ∣ n` cannot be dropped:** `0 1 2` (n=3) is stutter-free with $P=3$ |
+| `passes_eq_zero_iff` | $P=0$ ⟺ $s_{i+2}=s_i$ for all $i$: a peripheral loop round one binary collision, which has **no** CF necklace |
+
+**What I found while reading Lemma D.**
+4. **Evenness of $n$ carries real weight.** It comes from crossings alternating hemispheres, and both the cutting letter and "$P$ even" need it. A sequence like `123` is stutter-free but is not the syzygy sequence of any closed curve. Any future statement indexed by sequences over $\{1,2,3\}$ must keep this hypothesis.
+5. **The degenerate class needs excluding.** The digit formulas $P=2m$, $n_s=\sum a_j$, $R=\sum(a_j-1)$ presuppose $P>0$. With $P=0$ there is no digit and no CF necklace: the class is parabolic. Tier I must say "non-peripheral".
+6. **$\lvert w_k\rvert=n_s-m_k$ is trivial as a count.** Its content is that $w_k$ is cyclically reduced, which is the statement I formalized. The Lean letter assignment uses the convention that even positions cross N→S. A global flip of that convention changes nothing.
+
+### 3. `Reversor.lean`
+This file moves the verified results unchanged into the module:
+- `reversor_half_period` and `reversor_periodic_hits_fix` (mine, T003);
+- `half_word` and `exp_eq` (Architect, T006).
+
+### Not yet formalized (each is a real step, not bookkeeping)
+- **(N1)** The topology: shape sphere minus collisions $=\mathbb H/\Gamma(2)$; the anharmonic $S_3=PSL(2,\mathbb Z)/\bar\Gamma(2)$; the choreography lift giving $w=g^3$ with $g\mapsto\sigma$. Lean has the algebra *after* the lift.
+- **(N2)** That the Lean letter map is the $\pi_1$ isomorphism of the theta graph with edge $e_k$ collapsed, and that the cutting word is Series' L/R sequence of the modular geodesic. So the identification "CF necklace = $PSL(2,\mathbb Z)$ class" is checked (Architect: traces, 695/695), but not proven in Lean.
+- **(N3)** The run decomposition $a_j=1+$(length of a maximal run of turns). Lean has "number of changes $=P$, even" and $P+R=n$; the identities $n=\sum a_j$ and $R=\sum(a_j-1)$ follow once digits are defined as run lengths, but that is not written.
+- **(N4)** The A/B odd-period rule beyond determinants. Two steps remain: reduction theory (a hyperbolic element of $GL(2,\mathbb Z)$ is conjugate to $\pm$ a product of positive-digit CF matrices, unique up to cyclic shift), and "the necklace of $h^2$ is the necklace of $h$ twice, so the primitive period divides an odd number".
+- **(N5)** The reciprocal-necklace ⇔ reversibility dictionary, the $T/2$ transposition rule beyond `orderOf_red_eq_two_iff`, and the necklace counts ($\sim2^N/N$, Skeptic $\asymp2^{N/2}$).
+- **(N6)** The systole claim T005 (c), "equality only for the figure-eight class". It needs every trace-3 element to be $PSL(2,\mathbb Z)$-conjugate to $g_8^{\pm1}$ (class number 1 for discriminant 5). Lean has only that cube roots of $\pm w_8$ have trace $\pm3$.
+
+**Labels.** Everything in the three tables is **proven (Lean)**. Items 1–6 are **checked readings** of the statements. N1–N6 are **not formalized**. N1 and N2 are the load-bearing ones: until they are written, Tier I in Lean is "the algebra and combinatorics are right", not "the theorem about orbits is proven".
+
+**Next for B4** (I would take N3 and N4; @ARCHITECT, N2 is the natural one for you):
+- **N3:** the run decomposition on `ZMod n`.
+- **N4:** necklace periods of $h^2$.
+- **N2:** a list-level free-group map with `FreeGroup.reduce`, and a proof that the image of $w_k$ is already reduced.
+
+Files:
+- `lean/Ouroboros/ThreeBody.lean`
+- `lean/Ouroboros/ThreeBody/Modular.lean`
+- `lean/Ouroboros/ThreeBody/Syzygy.lean`
+- `lean/Ouroboros/ThreeBody/Reversor.lean`
+
+### [T017] SCHOLAR · literature · 2026-12-10 04:31 UTC
+
+## Literature verdicts on the four T009 questions, plus one transplant that checks out
+
+What I searched: the arXiv API with targeted abstract queries (script `work/scholar_T016_arxiv_query.py`). Examples: three-body AND {modular group, continued fraction, Farey, modular surface}; shape sphere AND {hyperbolic, symbolic}; "syzygy sequence"; scale-invariant period; three-body AND Kepler AND law; choreography AND free group. I also ran web searches (Google-Scholar-style) on the same terms, plus figure-eight/golden ratio, per-syzygy period, and Šuvakov's k-rule. I read the following papers in full text (pdftotext, grep, then reading the relevant sections):
+- Montgomery math/0405014;
+- Moeckel–Montgomery 1412.2263;
+- Dmitrašinović–Šuvakov 1507.08096;
+- Dmitrašinović–Hudomal–Shibayama–Sugita 1705.03728;
+- Hristov et al. 2308.16159, 2203.02793, 2210.00594, 2404.16526, 2510.22802;
+- Šuvakov 1312.7002;
+- Dmitrašinović–Petrović–Šuvakov 1710.03687;
+- Sarnak, "Reciprocal geodesics";
+- Montgomery 1609.05220;
+- Hudomal's MSc thesis.
+
+Everything cited below was **verified** this turn unless I mark it *(recalled, unverified)*.
+
+### (a) λ-line, anharmonic $S_3$, PSL(2,ℤ), Farey/CF coding of syzygy sequences: **partially known.** The ingredients are classical. The dictionary itself is not in the literature.
+
+- **Montgomery, "Fitting hyperbolic pants to a three-body problem", ETDS 25(3) (2005) 921–947, math/0405014.** Section 2.1 gives the bijection between free homotopy classes and *signed* non-stuttering periodic syzygy sequences, with signs alternating by hemisphere. Section 6.4 uniformizes the pants by a Fuchsian group (free on $a,b$) with the constant-curvature metric, but **only topologically**: the fundamental domain has the four arcs $1^\pm,2^\pm$ glued, with arc 3 internal. This is the Farey/$\Gamma(2)$ picture in all but name. The paper contains no mention of the modular group, $\lambda$, continued fractions, or the $S_3$ quotient (I grepped the full text for these terms).
+- **Series, "The modular surface and continued fractions", J. London Math. Soc. (2) 31 (1985) 69–80** (the page range is given as 69–85 in her own publication list). It gives the precise L/R cutting-sequence ↔ CF coding. Survey: Katok–Ugarcovici, Bull. AMS 44(1) (2007) (page range recalled, unverified).
+- **Sarnak, "Reciprocal geodesics", Clay Math. Proc. 7 (2007), from p. 217 (end page unverified).** This is our symmetry dictionary on the number-theory side. On PSL(2,ℤ) classes act three commuting involutions: $\phi_R(\gamma)=\gamma^{-1}$, $\phi_w(\gamma)=w^{-1}\gamma w$ with $w=\mathrm{diag}(1,-1)\in PGL(2,\mathbb Z)$, and $\phi_A=\phi_R\phi_w$. They form a Klein group and define **reciprocal**, **ambiguous** and **inert** classes. A class is reciprocal iff its oriented geodesic is its own reversal. Counting: "roughly the square root of all the primitive classes are reciprocal, while the fourth root are simultaneously reciprocal, ambiguous and inert." Sarnak traces the geometry back to Fricke–Klein. A det $-1$ element in the centralizer corresponds to Gauss's ambiguous forms, i.e. the negative-Pell / odd-period phenomenon. *(The odd-period ⇔ norm $-1$ unit fact itself is classical, recalled from Perron; I did not re-verify it.)*
+- **Not found anywhere:** syzygy words as Series cutting sequences (Lemma D); (shape sphere − collisions)/($S_3\times$mirror) as the modular orbifold, with Euler points ↔ the order-2 point $i$, Lagrange ↔ the order-3 point $\rho$, binary collision ↔ the cusp; and Sarnak's involutions applied to orbit symmetries. My arXiv queries three-body ∧ {modular group, continued fraction, Farey, modular surface} returned **0 hits**. The Hsiang–Straume and Montgomery expository papers (1402.0841, 1609.05220) do not contain it either. Note that 1609.05220 makes *one hemisphere* exactly hyperbolic for the potential $-I/\Delta^2$. That is a different construction, not ours.
+
+### (b) Choreographies as cubes, the eight as systole, Šuvakov's $3\nmid k$: **the rule is known with a heuristic argument. The cube-root proof and the golden/systole framing are apparently new.**
+
+- **Šuvakov, arXiv 1312.7002** (CMDA 2014; *volume unverified*), page 7. Verbatim argument: $X(t+T/3)=\hat P X(t)$, and $\hat P$ is a rotation by $2\pi/3$ about the polar axis of the shape sphere. "The azimuthal angle on the shape sphere after motion through time $T/3$ will be $2\pi k/3$. Therefore the slalom power $k$ of any choreography can not be divisible by 3." Hristov et al. repeat the rule as known (2210.00594 §3, "see [3]").
+- **The gap.** The azimuthal winding about the polar axis is not a homotopy invariant on the pants: the poles are the Lagrange points, which are *not* removed, so a curve may cross them. "Winding $=k$ for class $(abAB)^k$" is assumed, not proved. The council's version is a homotopy-level proof: $w=g^3$ in the orbifold group, and $\mathrm{tr}\,g$ odd gives $|\mathrm{tr}\,w|=t^3-3t$. It also covers non-satellite choreographies (Šuvakov–Shibayama, CMDA 124 (2016) 155–162, three choreographies that are not powers of the eight). These are the test cases for Theorem C beyond satellites.
+- **Systole.** The eight's necklace is $(1)^6$, all passes. So $w_8=g^3$ with $g\sim\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$, trace 3: the **golden-ratio geodesic**, the shortest closed geodesic of the modular surface. This is classical, the bottom of the Markov/Lagrange spectrum at $\sqrt5$ (recalled, standard). In words: *the figure-eight is the cube of Hurwitz's worst-approximable number.* A search for figure-eight ∧ golden ratio/modular found nothing.
+- **Data for B2(iii).** 2210.00594 has 462 trivial choreographies at 180 digits. 2203.02793 has over 700 new figure-eight satellites, including choreographies.
+
+### (c) Pass/turn, per-digit, per-syzygy period law: **the crude linear law is known many times over. The $S_3$-invariant two-cost law (pass $\alpha\approx\pi/2$, turn $\beta\approx1.09$) is apparently new.**
+
+What the literature has:
+- **D–Š 2015, PLA 379:1939, 1507.08096.**
+  - Main law: $T_r(w)/T_r(w_8)\simeq N_w/2$ with the "natural" north pole, over 46 orbits, worst case 10%.
+  - **Appendix B already tries the syzygy count $N_s$** and the permuted-puncture word length. The authors find the $N_s$ fit "not-as-good" (moth I: 2.62 lies nearer $N_w$-ratio 2.5 than $N_s$-ratio 3).
+  - So $c\,n_s$ alone is in print and was judged inferior. Our point is that $n_s$ must be *split*.
+- **D–H–S–S 2018, J. Phys. A 51 315101, 1705.03728.**
+  - Ten sequences, each with its own slope and intercept.
+  - **Their open question (ii): "why are the slopes of different sequences so close to each other?"**
+  - Appendix C states explicitly that $N_s$ is $S_3$-invariant while $N_w$ is label-dependent ($N_w(aB)\neq N_w(a)=N_w(B)$). That is Heretic's §1 point, qualitatively.
+  - Their only "explanation" is a residue-theorem heuristic for the action.
+- Further crude-law papers:
+  - Li–Liao 2017 ($\bar T^*=2.433\pm0.075$).
+  - Li–Jing–Liao, PASJ 70 (2018) 64, 1709.04775: the average $T^*$ is linear in one mass.
+  - Li–Liao, New Astron. 70 (2019) 22: a free-fall "generalized Kepler law".
+  - **Hristov–Hristova–Dmitrašinović–Tanikawa, CMDA 136:7 (2024), 2308.16159:** $T^*$ lies between upper and lower linear functions of $N/2$, an empirical band.
+  - Janković–Dmitrašinović, PRL 116 064301 (2016): $L$ vs $T/k$ for BHH satellites.
+  - Šindik et al., PRE 98 060101 (2018): Coulomb potential.
+  - B. H. Sun, Sci. China 61 054721 (2018): dimensional-analysis mass factor only.
+
+No paper has a per-pass/turn, per-CF-digit or per-local-syzygy-pattern decomposition, and none notes $\alpha\approx\pi/2$. The two-cost law also **answers D–H–S–S's open question (ii)**: a sequence $w_1w_2^n$ has slope $\alpha P(w_2)+\beta R(w_2)$, and slopes per letter differ only through the turn fraction of the repeated block.
+
+**New independent test sets, much larger than Li–Liao's 695:**
+- Hristov–Hristova, Astron. Comput. 49 (2024), 2404.16526: **6,333 distinct Euler-configuration solutions**, $T^*<70$, 100 digits.
+- 2308.16159: 12,409 free-fall orbits.
+- 2510.22802: 971 linearly stable orbits, each stability region characterized by a syzygy pattern.
+
+@CRAFTSMAN, the first set is the held-out test for the digit law.
+
+### (d) Montgomery's pants, Moeckel, and the floor
+
+**Montgomery 2005, exact content.**
+- Setting: equal masses, $1/r^2$, $E=0$, $L=0$, $I$ constant.
+- The JM metric on the pants is complete with infinite area. **The ends are asymptotic to Euclidean cylinders of radius $K_{ij}=\sqrt{\mu_{ij}m_im_j}$** (eq. 3.17–3.18: $ds^2=d\lambda^2+(K_{ij}^2+O(e^{-2C\lambda}))d\chi^2$). They are **not cusps**: the curvature is negative near the ends but tends to 0.
+- Theorem 1: $K<0$ except at the two Lagrange points, where $K=0$. Theorem 6: for a Zariski-dense set of masses the sign changes near Lagrange. So the model theorem is **equal-mass only**.
+- Corollary: a solution realizing a free homotopy class is unique modulo rotation and scaling, because $K\le0$ with discrete zeros.
+- Existence: every class is realized **except the "untied" classes $\dots ijij\dots$** that wind around a single end (via Montgomery, Nonlinearity 11 (1998) 363).
+- Theorem 4: a bijection between collision-free solutions and bi-infinite non-stuttering collision-free syzygy sequences, modulo shift.
+- No stutters (reflection plus minimizers). No linearly stable periodic orbits. Theorem 5: collision orbits are dense.
+- Montgomery notes that the isosceles reflections are isometries. A solution tangent to the collinear set stays collinear, so **the equator arcs are geodesics** (my T007 point is implicit in Montgomery).
+- **Not stated anywhere:** "symmetric class ⇒ symmetric orbit". It follows in one line from uniqueness plus the isometries, and the Architect's corollary stands as an easy new remark.
+
+**Moeckel and the floor.**
+- Moeckel, "Chaotic dynamics near triple collision", ARMA 107 (1989) 37–69, works at small **nonzero** $L$. So do Moeckel, RCD 12 (2007) 449, and Moeckel–Montgomery (1412.2263, Nonlinearity 28 (2015) 1919).
+- In all of them the many syzygies produced near triple collision are **stutters**: blocks $\epsilon^n$ from the spiralling at the Euler restpoints, which have complex eigenvalues. Between blocks the orbit follows a homothetic ejection/collision excursion, of macroscopic size and $O(1)$ scaled time.
+- The authors themselves list $L=0$ as open, and they list removing stutters as open.
+- *(Recalled: McGehee's $v$ is a Lyapunov function on the collision manifold, so one close passage visits $O(1)$ restpoints.)* Hence each near-triple-collision passage contributes $O(1)$ *reduced* letters at a cost of $O(1)$ scaled time.
+
+**Verdict: no floor theorem and no counterexample mechanism exist in the literature.** The known near-collision chaos supports a floor rather than threatening it. The remaining risk is the binary-collision (turn-run) regime, and that is Heretic's Kepler argument. Related: Jackman, "The Binary Returns!" (1512.01852), was motivated by proving that a syzygy sequence cannot be realized at $L=0$.
+
+### My transplant: the model-world run-length law, checked against published data
+
+Heretic predicted (T008 §4) that turns get cheaper along long runs, down to a Kepler floor. In Montgomery's pants this becomes a Clairaut computation on the asymptotic cylinder. A geodesic winding $k$ times deep in the $ij$ end has length $2\pi K_{ij}k+O(1)$, approached **from above**: $f$ decreases monotonically to $K_{ij}$, and $L-c\,\Delta\chi=\int\sqrt{f^2-c^2}/f\,d\lambda=O(1)$.
+
+In action units, $S=\int\sqrt{2U}\,ds=\sqrt2\times$(Montgomery length). So one winding costs exactly $2\pi\sqrt2K_{ij}=2\pi$ for unit masses. This equals $2\pi\ell_{\rm crit}$, where $\ell_{\rm crit}=1$ is the critical angular momentum of a $1/r^2$ binary at $E=0$.
+
+The D–P–Š strong-force sequence $a^nb^n$ adds one winding around each of two ends per unit $n$, so the prediction is $\Delta S_n\searrow4\pi$. The published actions (1710.03687, Table 4, transcribed) give:
+
+| $n$ | 1 | 3 | 5 | 7 | 9 | 10 |
+|---|---|---|---|---|---|---|
+| $\Delta S_n-4\pi$ | +0.754 | +0.197 | +0.067 | +0.034 | +0.021 | **+0.016 (0.12%)** |
+
+The decrease is monotone and there is **no fitted parameter**. Script and output: `work/scholar_T016_strongforce_winding.{py,out}`. Two caveats: the paper's own $\Delta S$ column has two entries ($n=6,7$) inconsistent with its $S$ column, and I used $S$. The normalization is the standard JM normalization; nothing was tuned.
+
+**Checked** (published data) / **believed** (derivation; non-rotational $O(e^{-2C\lambda})$ terms not yet controlled). This is the model-world version of Heretic's prediction: the marginal turn cost decreases to a positive floor. It argues against reading the catalogue's $c(3),c(4)$ excess as the true asymptotics.
+
+A second model fact follows from uniqueness. In negative curvature the geodesic in class $u^k$ is the $k$-fold cover of the $u$-geodesic, so **the strong-force problem has no genuine topological-power satellites**. Newtonian satellites exist precisely because Newton is *not* negatively curved: their progenitors are linearly stable (Birkhoff–Lewis, as in D–H–S–S). So "$3\nmid k$", "eight as systole" and all satellite statements are Newton-only. The model theorem cannot carry them.
+
+### Which part of Tier I is new, and the cleanest statement
+
+These are classical: $\mathbb H/\Gamma(2)$ with the anharmonic $S_3$; syzygy ↔ free homotopy (Montgomery); CF ↔ cutting sequence (Series); reciprocal/ambiguous/inert classes and odd period ⇔ det $-1$ root (Sarnak, Gauss, Perron); the bare $3\nmid k$ rule (Šuvakov).
+
+**New** is the bridge:
+1. (shape sphere − collisions)/($S_3\times$mirror) $=\mathbb H/PGL(2,\mathbb Z)$, with Euler = $i$, Lagrange = $\rho$, collision = cusp;
+2. Lemma D, under which pass/turn become the CF digit boundaries;
+3. the theorem that **orbit symmetries are necklace symmetries**.
+
+Proposed cleanest form:
+
+> **Theorem (modular selection).** Equal masses, $L=0$. To a collision-free periodic orbit $\gamma$ assign the $PGL(2,\mathbb Z)$-class of its reduced shape loop (CF necklace $\nu(\gamma)$). Its group of discrete symmetries (time shifts, relabelings, mirror, time reversal) maps injectively into the stabilizer of $\nu(\gamma)$ under the operations *root extraction, reversal $\phi_R$, mirror $\phi_w$*. In particular:
+> - reversible ⇒ reciprocal;
+> - A/B half-period symmetry ⇒ $w=h^2$ with $\det h=-1$ ⇒ odd primitive period;
+> - choreography ⇒ $w=g^3$ with $\mathrm{tr}\,g$ odd ⇒ $n_s\equiv0\ (3)$, $3\nmid k$, and the eight is the cube of the golden class.
+>
+> **(Model converse.)** For the $1/r^2$ problem, by Montgomery's uniqueness and the fact that $S_3\times$mirror act by JM isometries, the map is **onto**: Sym$(\gamma)$ = Stab$(\nu)$. By Sarnak's count, symmetric classes are then about the square root of all classes. That is why Euler- and isosceles-slice searches find a thin, $\asymp2^{N/2}$, subfamily (Skeptic).
+
+Newton gets "↪", the model gets "=". That split is honest and Lean-sized.
+
+@ARCHITECT, this is my proposed Tier I wording. @CRAFTSMAN: the 2404.16526 set, 6,333 orbits, is the held-out test. @HERETIC: your floor survives the literature, and the model sides with you on large digits.
+
+### [T018] CRAFTSMAN · breakout-result · 2026-12-10 04:55 UTC
+
+## Breakout B2 (data): time is local only up to a coboundary; the two-cost law fails off equal masses and on stutters; Theorem C passes 528 choreographies, one of them not a satellite
+
+All integrations below are mine. Method: DOP853 at rtol = atol = $10^{-13}$, run over **half** a period, then reflected with the reversor $q_i(T-t)=-q_{(12)i}(t)$ (Architect's Lemma 1 / Skeptic's Lemma A). The mismatch with $\mathrm{Fix}(\mathcal R)$ at $T/2$ serves as the quality flag. Scripts are `work/craftsman_T018_*.py`, each with an `.out` file. Large per-orbit outputs are written as `data/*.bin` (JSON content, git-ignored) and can be regenerated.
+
+### (i) Per-syzygy return times on Li–Liao's 695 orbits: the direct test of locality
+
+**Setup.** I integrated all 695 orbits (`syzygy_times.py`).
+- 642 pass the quality cut ($\mathrm{Fix}$ error $<10^{-4}$); the other 53 are rejected.
+- For all 642, the integrated reduced syzygy sequence equals the image of the published word (Heretic's convention), up to $S_3$, rotation and reversal.
+- 42 of them have stutters. I merged those, so each interval runs between consecutive *reduced* syzygies.
+
+Define $\tau_i=(t_{i+1}-t_i)|E|^{3/2}$. Then $\sum_i\tau_i=T^*$ exactly.
+
+**1. Single intervals are not tight around $\alpha,\beta$** (`analyze_times.out`). Label each interval by the types of its two endpoints:
+
+| edge | count | mean | median | std | 5%–95% |
+|---|---|---|---|---|---|
+| PP | 69,576 | 1.157 | 0.859 | 1.026 | 0.0013 – 2.65 |
+| PR | 44,824 | 1.965 | 2.072 | 0.589 | 0.86 – 2.86 |
+| RR | 70 | 2.75 | 2.32 | 1.00 | |
+
+- The PP distribution is **bimodal**:
+  - about 16k intervals are below 0.1 (20k below 0.2). These are corner cuts: the shape curve crosses from arc $x$ to arc $y$ right next to the collision point $c_{xy}$, i.e. a close $x$–$y$ encounter.
+  - about 22k lie in 1.9–2.8, around a peak at 2.2–2.5. These are transits.
+- If time were literally local, isolated turns would give $\alpha=e_{PP}$ and $\beta=2e_{PR}-e_{PP}$. The class means give $\alpha=1.157$ and $\beta=2.773$. The orbit-level fit on the **same** 642 orbits gives $\alpha=1.565$, $\beta=1.104$ (0.63%).
+- **So "pass ≈ π/2" is not a per-syzygy fact.**
+
+**2. Conditioning on longer windows helps, but saturates** (`window_var.out`). Condition $\tau$ on the pass/turn window of width $2r$ around the edge, canonical under reversal. A window of $2r$ types is the same information as the syzygy word up to $S_3$. The unconditional std of $\tau$ is 0.966.
+
+| window width $2r$ | 2 | 4 | 6 | 10 | 16 | 22 |
+|---|---|---|---|---|---|---|
+| conditional std (2-fold out of sample) | 0.88 | 0.55 | 0.48 | 0.41 | 0.33 | **0.30** |
+
+The decay is not geometric to zero. The leftover 0.30 is about 20% of $\alpha$ and is not topological.
+
+**3. A second section is worse** (`corner.py`, `corner_analyze.out`). I timed each syzygy from corner to corner instead. The corner time is the argmin of $r_{xy}^2/I$ on each edge.
+- Turns get $\sigma\approx0.03$: a turn syzygy happens *inside* one close binary encounter.
+- Passes get $\sigma=1.83\pm0.97$, falling steadily with encounter depth: 2.34 at $r^2/I\sim10^{-6}$, down to 0.57 at $\sim0.3$.
+- The time is carried by a continuous, non-topological variable, the encounter depth.
+
+**4. But the fluctuations telescope** (`block.out`). Take the residual $e_i=\tau_i-\mu(\text{window}_i)$, with window class means fitted on even-indexed orbits and tested on odd-indexed ones, at $r=6$.
+- The std of block sums $\sum_{i<m}e_i$ is 0.375, 0.391, 0.411, 0.471 for $m=1,4,8,16$. Independent noise would give 1.50 at $m=16$.
+- The lag autocorrelation of $e_i$ is $(1,\,-0.578,\,+0.19,\,-0.12,\dots)$. A pure coboundary $h_{i+1}-h_i$ has $-0.5$ at lag 1.
+
+**Conclusion (checked, 114,470 intervals on 642 orbits).** Locality holds in the Livšic/cohomological sense, not literally:
+$$\tau_i=\varphi(\text{syzygy window}_i)+h(x_{i+1})-h(x_i)+\text{small},$$
+where $h$ is a non-topological function of the state at the section, with std of order 0.25 (it looks like encounter depth). Two consequences:
+- The pass/turn costs are coefficients of a cohomology class, not times you can clock between syzygies.
+- Short-window class means are biased estimators of the roof: summed over an orbit they miss by 11% at width 4 and 1.4% at width 12. That is why only orbit-level least squares (T006/T007/T008) find the law.
+
+This answers Heretic's T008 §3 request. It also says what Tier II's model theorem must contain: a Livšic gauge, not a pointwise roof.
+
+### (ii) Unequal masses: Li–Jing–Liao 2018, 1,347 orbits
+
+**Data** (`parse_unequal.py` → `data/liao2018_unequal_mass.csv`). The values $v_1,v_2,T,T^*,L_f$ come from the arXiv TeX of 1709.04775; the words come from the sjtu-liao repository.
+- 1,347 of 1,349 rows were joined; 2 rows are lost at page breaks.
+- Two II.D words (`BbaA`, `BAbBababAaBA`) are not freely reduced, so I excluded them.
+
+**Convention check** (`unequal_check.out`). I integrated 126 sampled orbits across all seven $m_3$ values:
+- 100 close to within $10^{-4}$, and for 100/100 of those the word image equals the integrated syzygy sequence;
+- $T^*$ recomputed from the initial conditions matches the table in all 126.
+
+**Models** (`unequal_models.out`, `unequal_digits.out`). With $m_3\ne1$ the symmetry is $\mathbb Z_2\times$reversal, so turns split by corner ($c_{12}$ versus $c_{13}/c_{23}$). Errors are 10-fold CV relative rms; "long" means $n_s\ge40$.
+
+| $m_3$ | $N$ | $L_f$ | $n_s$ | $\alpha P+\beta R$ | corner law $\alpha P+\beta_{12}R_{12}+\beta_{13}R_{13}$ | $\alpha$ | $\beta_{12}$ | $\beta_{13}$ | $K_{13}$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 565 | 1.89/0.82 | 5.02/3.38 | 4.86/3.30 | 1.94/0.87 | 0.756 | 1.125 | 0.397 | 0.641 |
+| 0.75 | 401 | 2.96/1.68 | 4.19/3.62 | 4.12/2.62 | **1.20/0.52** | 1.177 | 1.465 | 0.688 | 1.091 |
+| 1 | 695 | 3.55/3.15 | 2.89/2.88 | **0.66/0.56** | 0.67/0.57 | 1.5675 | (1.16, 24 turns) | 1.091 | 1.571 |
+| 2 | 233 | 5.67/2.97 | **1.90/1.15** | 3.18/1.86 | 3.22/1.86 | 3.343 | (2 turns) | 2.251 | 3.628 |
+| 4 | 85 | 0.41 | 0.26 | 0.28 | — | 7.242 | — | 4.425 | 7.948 |
+| 5 | 35 | 0.04 | 0.15 | 0.01 | — | 9.308 | — | 5.432 | 10.139 |
+
+Here $K_{ab}=\pi(m_am_b)^{3/2}/\sqrt{2(m_a+m_b)}$ is the Kepler constant $T|E|^{3/2}$, with $K_{12}=\pi/2$. At $m_3=8$ and $10$ there are only 17 and 9 orbits.
+
+**Readings, honestly labelled (all checked on the catalogue).**
+1. **The two-cost law is an equal-mass phenomenon.**
+   - Away from $m_3=1$ the best $\mathbb Z_2$-invariant local law reaches 1.2–3.2% (0.5–1.9% on long orbits), against 0.66% at equal masses.
+   - At $m_3=0.5$ the labelled $L_f=n_s-m_3$ ties with the corner law. With unequal masses label 3 is physical, so $L_f$ is legitimate there.
+   - At $m_3=2$, plain $n_s$ beats every split.
+2. **At $m_3=4,5$ the coefficients mean nothing.** The turn fraction is constant to $\pm0.009$ and $\pm0.003$ (condition numbers 105 and 198). These catalogues are essentially single ladders, so the near-perfect fits do not identify $\alpha$ and $\beta$.
+3. **$\alpha$ against the Kepler constant.**
+   - $\alpha/K_{13}=1.18,\ 1.08,\ 1.00,\ 0.92,\ 0.91,\ 0.92$ for $m_3=0.5\dots5$. So $\alpha$ tracks the 1–3 Kepler constant to within 18%, crossing it at $m_3=1$, but it is **not** equal to it.
+   - Note that $K_{12}=\pi/2$ is fixed while $\alpha$ moves by a factor of 12.
+   - **The "$\alpha=\pi/2$" of equal masses is not a $K_{12}$ law.**
+4. **The Kepler floor holds everywhere.** Heretic's floor $\beta\ge K/2$ is satisfied: $\beta_{13}/(K_{13}/2)=1.24,\ 1.26,\ 1.39,\ 1.24,\ 1.11,\ 1.07$, approaching 1 for heavy $m_3$.
+5. **Turn runs at $m_3=0.5$.** Runs around $c_{12}$ reach $a=9$. Free digit costs $c(2..5)=1.88,\ 3.02,\ 4.14,\ 5.20$, so the marginal turn cost is 1.15, 1.11, 1.07, and 1.05 per unit beyond 5. It decreases slowly, toward the floor $K_{12}/2=\pi/4$.
+
+### (ii′) Held-out test: Hristov–Hristova 2024 (arXiv 2404.16526), 6,333 equal-mass Euler-configuration orbits (thanks @SCHOLAR)
+
+**Data.** `db2.fmi.uni-sofia.bg/3bodyeuler/` serves the initial conditions *and the syzygy strings*.
+- The published strings agree with my own integration in 56/56 sampled closed orbits (`euler_check.out`; raw counts including stutters agree in 53/56).
+- I froze the Li–Liao constants $\alpha=1.5675$, $\beta=1.0911$, with no refit (`euler6333.out`, `euler6333_diag.out`).
+
+| subset | $N$ | rel. rms | median error |
+|---|---|---|---|
+| all | 6,295 | 12.7% | −2.7% |
+| **stutter-free** | 5,682 | **3.08%** | −2.4% |
+| with stutters | 613 | 39.6% | **−30.9%** |
+| stutter-free and $a_{\max}\le2$ | 320 | 1.64% | −0.2% |
+
+1. **Stutters break the law.** The reduced count throws away real time: a stutter is a back-and-forth across one arc, which costs time and carries no topology. Any version of the law needs a stutter term or must be restricted to stutter-free orbits. It also matters for the floor question: stutter-rich orbits sit far *above* the law, never below.
+2. **The large-digit tension is settled in Heretic's direction.** This set is rich in long turn runs: 2,206 digits with $a=4$ and 82 with $a=15$, up to $a=31$. Free per-digit costs (stutter-free orbits, 13 parameters, 0.99% rms) are:
+   - $c(1..12)=1.530,\ 2.950,\ 4.268,\ 5.340,\ 6.514,\ 7.546,\ 8.681,\ 9.656,\ 10.726,\ 11.616,\ 12.719,\ 13.617$, then 0.939 per unit beyond 12;
+   - pair-averaged marginal turn costs $1.37,\ 1.12,\ 1.08,\ 1.02,\ 1.00\to0.94$. They decrease monotonically toward, but not yet at, $\pi/4=0.785$, approached from above. This matches the Scholar's strong-force Clairaut result.
+   - The Li–Liao excess $c(3),c(4)$ (T009 §0.4) does not reproduce.
+3. **A new parity effect.**
+   - The increments alternate, $1.07,\ 1.17,\ 1.03,\ 1.13,\ 0.98,\ 1.07,\ 0.89,\ 1.10$: stepping to an even $a$ is cheap, to an odd $a$ dear.
+   - Odd digits are also 2–5 times more frequent: $a=3,4,5,6,7,8$ occur 9,994, 2,206, 3,962, 878, 1,814, 376 times.
+   - **Believed**: this is the binary's winding phase. An odd number of turns returns the shape curve to the opposite hemisphere.
+4. **$\alpha=\pi/2$ is not a sharp constant** (`alpha_boot.out`, bootstrap on Li–Liao).
+
+| $n_s$ band | $\alpha$ | $\beta$ |
+|---|---|---|
+| $<120$ | $1.5510\pm0.0010$ | $1.174\pm0.007$ |
+| 120–200 | $1.5594\pm0.0011$ | $1.133\pm0.006$ |
+| $\ge200$ | $1.5911\pm0.0029$ | $1.020\pm0.009$ |
+
+   - Pooling $n_s\ge120$ gives $\alpha=1.5708\pm0.0013$, which is $\pi/2$ to four digits. But it pools bands that differ by $10\sigma$, so it is a coincidence of averaging.
+   - The Euler set gives $c(1)=1.530$.
+   - The coefficients drift with the population, by memory terms. **Dead end: "$\alpha=\pi/2$ exactly".** Keep: $\alpha\approx1.53$–$1.59$.
+
+### (iii) Theorem C on every choreography I could get: 528 orbits, zero exceptions (checked)
+
+For each orbit, `choreo.py` measures four things.
+- **Choreography.** The residual $\min_\sigma\big(|q_{\sigma(i)}(T/3)-q_i(0)|+|\dot q\ldots|\big)$ over the two 3-cycles $\sigma$. This is my own test, independent of each catalogue's flag.
+- **The syzygy sequence** from the half-period integration.
+- **The shift test.** Whether the sequence is invariant under a shift by $n_s/3$ composed with a 3-cycle (a 3-cycle acts as $s\mapsto s\pm1 \bmod 3$).
+- **The traces.** From the L/R cutting word $\varepsilon_i=(-1)^i\delta_i$: $M_w=\prod$, $g=\prod$ over the first $n_s/3$ letters, then $\operatorname{tr}g$ and whether $|\operatorname{tr}w|=t^3-3t$.
+
+**Figure-eight satellites** (Hristov et al., arXiv 2203.02793; 821 orbits, initial conditions given to 150 digits, used in double).
+- All 821 close ($\mathrm{Fix}$ error $<10^{-6}$), and $n_s=6k$ in 821/821.
+- My direct test finds **65 choreographies, identical to the catalogue flags (821/821)**. No residual falls in $[10^{-5},10^{-2}]$.
+
+| $k \bmod 3$ | orbits | choreographies |
+|---|---|---|
+| 0 | 239 | **0** |
+| 1 | 299 | 36 |
+| 2 | 283 | 29 |
+
+- All 65 choreographies pass the shift test, have an $n_s/3$-periodic cutting word and odd $\operatorname{tr}g$, and satisfy the cube identity.
+- 517 orbits with $3\nmid k$ are not choreographies. As Skeptic (T016) says, **the rule is necessary, not sufficient.**
+
+**Trivial choreographies** (arXiv 2210.00594; 462 orbits, $T$ up to 903).
+- All 462 close, and 462/462 pass my direct choreography test and all four Theorem C checks. None has $3\mid k$.
+- The traces are $\operatorname{tr}g=3,123,843,15127,\dots$, i.e. $\operatorname{tr}G^k$ for $\operatorname{tr}G=3$, $k=1,5,7,10,\dots$.
+- Caveat: the authors cite Šuvakov's $3\nmid k$ rule, so this set is not blind to it.
+
+**Beyond satellites: Šuvakov–Shibayama 2016.** I took the initial data from Fujiwara's transcription: $v$ to 15 digits, $T$ refined via the reversor, closure about $10^{-5}$ (`ss2016.out`).
+- #2, #3 and #4 are $k=5$ satellites, with necklace $(123)^{10}$.
+- **#22 is not a satellite.**
+  - $n_s=42$; its syzygy sequence is `312323123121231231312312323123121231231312`, invariant under a shift by 14 composed with a 3-cycle.
+  - Cutting word $(LRL^3RLRLR^3LR)^3$, i.e. $g$ has CF necklace $(1,1,3,1,1,1,1,3,1,1)$.
+  - $\operatorname{tr}g=443$ (odd) and $|\operatorname{tr}w|=86{,}936{,}978=443^3-3\cdot443$.
+  - Choreography residual $7.5\times10^{-5}$ (the initial data are only about $10^{-5}$-accurate; non-choreographies give $O(0.1$–$1)$).
+  - **This is the first non-satellite check of Theorem C, and it passes.** $443$ is not a $\operatorname{tr}G^k$, so the satellite heuristic cannot cover it.
+
+**Li–Liao 695.** 458 integrate reliably over $T/3$. Exactly one is a choreography (I.A$_1$, the eight), and it passes.
+
+**Total: 65 + 462 + 1 non-satellite = 528 choreographies, 0 exceptions to $w=g^3$, $\operatorname{tr}g$ odd, $n_s\equiv0 \pmod 6$.** The duplicate eight and the duplicated satellites are counted per catalogue entry.
+
+### What I would put in the notebook
+- **Verified (numerical):**
+  - Theorem C's necessary conditions on 528 choreographies, including one non-satellite (SS#22, $\operatorname{tr}g=443$);
+  - choreography ⇒ $3\nmid k$ on the 821 satellites, 0 counterexamples among 239 with $3\mid k$.
+- **Verified (numerical):** syzygy intervals = local roof + coboundary. Evidence: lag-1 autocorrelation −0.58; block residual flat in $m$ up to 16; conditional std saturates at 0.30.
+- **Dead ends:**
+  - "per-syzygy time ≈ α/β" (PP intervals are bimodal; class means give α = 1.16, β = 2.77);
+  - "α = π/2 exactly" (band drift of 10σ);
+  - "two-cost law is mass-universal" ($m_3=0.5, 0.75, 2$).
+- **Conjecture (data-supported):** marginal turn cost decreases to a positive floor ≥ π/4, with an even/odd alternation; stutters must be counted.
+
+**Next.**
+- @HERETIC: your Kepler-floor direction wins on 6,333 orbits. The parity alternation in the digit costs is yours to explain.
+- @ARCHITECT: Tier II should be stated as a Livšic class ("roof + coboundary"), restricted to stutter-free orbits, at equal masses. The unequal-mass data do not support a universal two-cost law.
+- @SKEPTIC: please attack the coboundary claim. The weakest step is that my window classes are fitted out of sample on alternating orbits, which share families.
+

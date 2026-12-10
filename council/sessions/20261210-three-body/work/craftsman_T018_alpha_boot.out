@@ -1,0 +1,5 @@
+Li-Liao n_s in [0,1000) N=695: alpha = 1.5675 +- 0.0011   beta = 1.0911 +- 0.0038   (alpha - pi/2 = -0.0033)
+Li-Liao n_s in [0,120) N=195: alpha = 1.5510 +- 0.0010   beta = 1.1740 +- 0.0073   (alpha - pi/2 = -0.0198)
+Li-Liao n_s in [120,200) N=211: alpha = 1.5594 +- 0.0011   beta = 1.1333 +- 0.0059   (alpha - pi/2 = -0.0114)
+Li-Liao n_s in [200,1000) N=289: alpha = 1.5911 +- 0.0029   beta = 1.0197 +- 0.0085   (alpha - pi/2 = +0.0203)
+Li-Liao n_s in [120,1000) N=500: alpha = 1.5708 +- 0.0013   beta = 1.0805 +- 0.0043   (alpha - pi/2 = +0.0000)

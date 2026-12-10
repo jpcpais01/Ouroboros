@@ -1,0 +1,12 @@
+i.c.s 12431; syzygy strings not of form (cyclic, closing letter repeated): 0; with stutters: 1257
+distinct T*: 6333
+orbits with P=0 (peripheral, excluded): 38;  n_s range 0..66; turn fraction mean 0.354
+FROZEN Li-Liao law T* = 1.5675 P + 1.0911 R  (held out):
+  all                                    N= 6295  rel rms 12.69%  median|err|  2.69%  mean err -5.48%  >5%: 17.0%
+  n_s in [0,20)                          N=  130  rel rms 63.39%  median|err| 66.07%  mean err -58.18%  >5%: 90.8%
+  n_s in [20,30)                         N=  252  rel rms 28.17%  median|err|  5.39%  mean err -19.80%  >5%: 52.0%
+  n_s in [30,40)                         N= 1167  rel rms 13.49%  median|err|  3.02%  mean err -7.78%  >5%: 27.6%
+  n_s in [40,60)                         N= 4738  rel rms  4.07%  median|err|  2.52%  mean err -2.72%  >5%: 10.4%
+  n_s in [60,200)                        N=    8  rel rms  6.88%  median|err|  6.37%  mean err +6.49%  >5%: 62.5%
+refit on this set: alpha=1.5991 beta=1.1994, rel rms 11.97%   | one-constant c*n_s: c=1.4522, rel rms 12.73%
+digit census a -> count: [(1, 134870), (2, 13040), (3, 9994), (4, 2206), (5, 3962), (6, 878), (7, 1814), (8, 376), (9, 904), (10, 178), (11, 450), (12, 92), (13, 194), (14, 54), (15, 82), (16, 36), (17, 56), (18, 16), (19, 26), (20, 12), (21, 18), (22, 10), (23, 6), (24, 2), (25, 2), (26, 2), (27, 4), (28, 2), (29, 2), (31, 2)]

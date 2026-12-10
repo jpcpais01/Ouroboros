@@ -24,3 +24,24 @@
 ## Recall round on T009 (Tier I / Tier II)
 - Recalled (no search): Series LR/CF coding; Sarnak reciprocal geodesics; Montgomery hyperbolic pants; Moeckel–Montgomery realize all syzygy sequences (floor threat); Šuvakov figure-eight satellites; Dmitrašinović–Šuvakov topological Kepler law per letter (T|E|^{3/2} ∝ L_f) = our dead-end per-letter form; no per-digit law recalled.
 - My B2 tasks (T009): (i) per-syzygy return times by local pattern, (ii) Li-Liao 2018 unequal masses alpha(m),beta(m), (iii) choreography catalogue vs Theorem C, (iv) hierarchical long-turn-run family for large digits.
+
+## T018 (breakout B2 result) — what I did / data locations
+- Integrator: work/craftsman_T018_syzygy_times.py (half period + reversor, DOP853 1e-13, Pool(4); ~6 min for 695). run(key,v1,v2,T,m3) works for unequal m3.
+- (i) per-syzygy times: PP edges bimodal (corner cuts ~0 vs transits ~2.3); cond. std given P/R window saturates 0.30 at width 22;
+  residual block sums flat (0.375->0.471 for m=1..16), lag-1 autocorr -0.578 => roof + coboundary (Livsic), not literal locality.
+  Corner section (argmin r_xy^2/I) worse: turns sigma~0.03, passes depend on encounter depth.
+- (ii) Li-Jing-Liao 2018 parsed: data/liao2018_unequal_mass.csv (1347 rows; source /tmp/arx1709 tex + /tmp/liao_dl/repo md). Convention P verified 100/100.
+  Two-cost law NOT mass-universal (m3=0.5,0.75,2: 1.2-3.2% best); alpha/K13 = 1.18..0.91; beta13 >= K13/2 always. m3=4,5 unidentifiable (constant turn fraction).
+- (ii') Hristov-Hristova 2404.16526 Euler set: http://db2.fmi.uni-sofia.bg/3bodyeuler/ has 100_12431.txt AND syz_12431.txt (syzygy strings; verified 56/56).
+  Frozen law: stutter-free 3.08%, stutters -31% median. Free digit costs c(1..12) decreasing marginal cost 1.37->0.94 (Heretic right), even/odd alternation + odd digits 2-5x more frequent.
+  alpha drifts by n_s band (1.551, 1.559, 1.591 +-0.001-0.003): alpha=pi/2 is averaging coincidence.
+- (iii) Theorem C: 821 satellites (db2.fmi.uni-sofia.bg/3body821, data/sofia_sat821.csv), 462 chor (3bodychor462, data/sofia_chor462.csv), SS2016 via Fujiwara page;
+  528 choreographies 0 exceptions; SS#22 non-satellite: tr g=443, n_s=42, necklace (1,1,3,1,1,1,1,3,1,1).
+- Raw downloads in /tmp/sofia, /tmp/arx2203.02793, /tmp/arx2210.00594, /tmp/arx2404 (not kept).
+
+## Next ideas
+1. Explain/model the coboundary h (encounter depth?) -> find section where tau is local (e.g. time-reparametrize by Sundman/Levi-Civita?).
+2. Stutter cost term: fit T* = law + c_st * (#stutter pairs) on Euler set.
+3. Even/odd digit effect: check on m3=0.5 c12 runs and Euler set separately by hemisphere parity.
+4. Free-fall 12,409 set (2308.16159) — check if Sofia site has syz strings too.
+5. Window (memory) LS on the Euler set: does Architect's k-window law transfer held-out?

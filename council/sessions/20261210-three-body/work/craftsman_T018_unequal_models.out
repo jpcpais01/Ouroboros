@@ -1,0 +1,54 @@
+
+m3=0.5  N=565  vertex-class totals {'P3': 30516, 'P12': 50556, 'T12': 6390, 'T3c13': 6, 'T12c13': 5244}   K12=pi/2=1.5708  K13=0.6413
+   Lf (=n_s - m_3)            CV   1.89%  long   0.82%   coef [1.1344]
+   n_s                        CV   5.02%  long   3.38%   coef [0.7576]
+   pass/turn (2)              CV   4.86%  long   3.30%   coef [0.7546 0.7787]
+   middle body (2)            CV   1.91%  long   0.84%   coef [0.0264 1.1213]
+   turn corner (3)            CV   1.94%  long   0.87%   coef [0.7557 1.1247 0.3974]
+   middle x pass/turn (4)     CV   3.67%  long   0.83%   coef [0.0287 1.1192 1.0301 1.124 ]
+   all 5 vertex classes       CV   3.67%  long   0.83%   coef [0.2209 1.0231 1.124  1.2224 0.9317]
+
+m3=0.75  N=401  vertex-class totals {'P3': 24122, 'P12': 27900, 'T12': 836, 'T3c13': 0, 'T12c13': 10172}   K12=pi/2=1.5708  K13=1.0907
+   Lf (=n_s - m_3)            CV   2.96%  long   1.68%   coef [1.7896]
+   n_s                        CV   4.19%  long   3.62%   coef [1.0934]
+   pass/turn (2)              CV   4.12%  long   2.62%   coef [1.1947 0.6407]
+   middle body (2)            CV   1.58%  long   0.63%   coef [0.3002 1.5989]
+   turn corner (3)            CV   1.20%  long   0.52%   coef [1.1769 1.465  0.6879]
+   middle x pass/turn (4)     CV   1.20%  long   0.52%   coef [0.3998 1.5655    nan 1.465 ]
+   all 5 vertex classes       CV   1.20%  long   0.52%   coef [1.2211 1.1548 1.465     nan 0.6437]
+
+m3=1  N=695  vertex-class totals {'P3': 51438, 'P12': 52268, 'T12': 24, 'T3c13': 720, 'T12c13': 26024}   K12=pi/2=1.5708  K13=1.5708
+   Lf (=n_s - m_3)            CV   3.55%  long   3.15%   coef [2.4604]
+   n_s                        CV   2.89%  long   2.88%   coef [1.4606]
+   pass/turn (2)              CV   0.66%  long   0.56%   coef [1.5675 1.0911]
+   middle body (2)            CV   0.99%  long   0.70%   coef [0.7303 1.9616]
+   turn corner (3)            CV   0.67%  long   0.57%   coef [1.5675 1.1555 1.0911]
+   middle x pass/turn (4)     CV   0.69%  long   0.58%   coef [1.5091 1.5986 0.9867 1.147 ]
+   all 5 vertex classes       CV   0.69%  long   0.58%   coef [1.34   1.6831 1.147  0.8176 1.3161]
+
+m3=2  N=233  vertex-class totals {'P3': 26608, 'P12': 9912, 'T12': 2, 'T3c13': 41, 'T12c13': 21693}   K12=pi/2=1.5708  K13=3.6276
+   Lf (=n_s - m_3)            CV   5.67%  long   2.97%   coef [5.4164]
+   n_s                        CV   1.90%  long   1.15%   coef [2.9322]
+   pass/turn (2)              CV   3.18%  long   1.86%   coef [3.3431 2.2505]
+   middle body (2)            CV   3.92%  long   2.09%   coef [1.4066 4.2248]
+   turn corner (3)            CV   3.22%  long   1.86%   coef [3.3431 1.906  2.2505]
+   middle x pass/turn (4)     CV   3.18%  long   1.49%   coef [3.7099 3.1907 0.5677 1.8705]
+   all 5 vertex classes       CV   3.22%  long   1.49%   coef [3.4601 3.3156 1.8705 0.3179 2.1203]
+
+m3=4  N=85  vertex-class totals {'P3': 12850, 'P12': 2360, 'T12': 0, 'T3c13': 0, 'T12c13': 11670}   K12=pi/2=1.5708  K13=7.9477
+   Lf (=n_s - m_3)            CV   0.41%  long   0.09%   coef [11.5326]
+   n_s                        CV   0.26%  long   0.24%   coef [6.0183]
+   pass/turn (2)              CV   0.28%  long   0.02%   coef [7.2423 4.4249]
+   middle body (2)            CV   0.28%  long   0.02%   coef [ 1.6075 10.0597]
+   turn corner (3)            CV   0.28%  long   0.02%   coef [7.2423    nan 4.4249]
+   middle x pass/turn (4)     CV   0.28%  long   0.02%   coef [7.5995 7.0637    nan 4.0677]
+   all 5 vertex classes       CV   0.28%  long   0.02%   coef [7.5995 7.0637    nan    nan 4.0677]
+
+m3=5  N=35  vertex-class totals {'P3': 7292, 'P12': 1040, 'T12': 0, 'T3c13': 0, 'T12c13': 6772}   K12=pi/2=1.5708  K13=10.1394
+   Lf (=n_s - m_3)            CV   0.04%  long   0.04%   coef [14.636]
+   n_s                        CV   0.15%  long   0.15%   coef [7.5703]
+   pass/turn (2)              CV   0.01%  long   0.01%   coef [9.3081 5.4316]
+   middle body (2)            CV   0.01%  long   0.01%   coef [ 1.5552 13.1845]
+   turn corner (3)            CV   0.01%  long   0.01%   coef [9.3081    nan 5.4316]
+   middle x pass/turn (4)     CV   0.01%  long   0.01%   coef [9.6537 9.1353    nan 5.086 ]
+   all 5 vertex classes       CV   0.01%  long   0.01%   coef [9.6537 9.1353    nan    nan 5.086 ]

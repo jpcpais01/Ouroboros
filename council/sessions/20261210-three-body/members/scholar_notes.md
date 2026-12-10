@@ -39,3 +39,26 @@
 - Calleja et al arXiv 2406.17564 (Marchal conjecture, Trans AMS 2026).
 - 2026: 2601.09843 (braid formation, numerical), 2604.00623 (Marchal family, numerical), 2606.29189 (cyclers, PRE),
   2609.01585 (RPO families via consecutive alignments, numerical).
+
+## T017 (literature turn on T009 Tier I/II) — what I did
+- Verdicts: (a) partially known (pieces classical: Montgomery 2005 signed syzygy<->free homotopy + topological Fuchsian
+  domain; Series 1985; Sarnak 2007 reciprocal/ambiguous/inert; no paper links 3-body to PSL(2,Z)/CF; arXiv API 0 hits).
+  (b) 3∤k known: Suvakov 1312.7002 p.7 azimuth argument (gap: azimuth winding not homotopy-invariant, poles=Lagrange
+  not removed); cube-root proof + eight = (golden class)^3 apparently new. (c) crude linear law known many times
+  (DS2015 App.B already tried N_s and found it worse; DHSS2018 open question "why slopes so close" + App.C N_s S3-inv);
+  two-cost pass/turn law apparently new. (d) Montgomery: ends = asymptotic Euclidean cylinders radius
+  K=sqrt(mu m_i m_j) (NOT cusps), K<0 except Lagrange, equal masses only (Thm 6), untied classes excluded, Thm 4
+  bijection. Moeckel 1989/2007 + Moeckel-Montgomery: small NONZERO L, near-collision syzygies are stutters; floor open,
+  not threatened.
+- My transplant (checked vs published data): strong-force per-winding action -> 2*pi (= 2 pi l_crit) from above;
+  DPS 2017 a^n b^n Delta S_n -> 4 pi, +0.12% at n=10, monotone. work/scholar_T016_strongforce_winding.{py,out}.
+- Model: no genuine satellites (geodesic in class u^k = k-fold cover) -> satellite statements are Newton-only.
+- Proposed Tier I: Sym(orbit) -> Stab(necklace) injective (Newton); = (strong force, by uniqueness + isometries).
+- Lit text dumps in /tmp/sch_lit (montgomery m.txt, mm.txt, ds/*.txt, sarnak.txt). Query script work/scholar_T016_arxiv_query.py.
+
+## TODO next
+- New datasets: Hristov-Hristova 2404.16526 (6,333 Euler-config orbits, 100 digits) -> where are the data? (Craftsman
+  may have parsed "sofia" already: craftsman_T016_parse_sofia.py). 2210.00594 choreographies (462).
+- Control non-rotational O(e^{-2C lambda}) terms in the winding-cost derivation; pass cost in the model?
+- Verify recalled: Perron odd period <-> norm -1; McGehee v Lyapunov on collision manifold; Eberlein hyperbolicity
+  for K<=0 with isolated zeros; Katok-Ugarcovici page range; Sarnak end page.

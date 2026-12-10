@@ -20,3 +20,11 @@
 ## Recall round on T009 (Tier I / Tier II)
 - Said: Tier I ingredients classical (Gamma(2), Series CF, Sarnak reciprocal, Montgomery pants, Moeckel-Montgomery 2015). Tier II: Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" (~2015, ~70% sure) is the closest prior; pass/turn split not recalled. Watch Scholar's search on that paper.
 - B1 (attack Tier I statement) and B4 (Lean module) are my next assignments per T009 plan. Also owe: Moeckel 1989 floor question.
+
+## T016 (B4 Lean breakout) — done
+- Module lean/Ouroboros/ThreeBody/{Modular,Syzygy,Reversor}.lean + ThreeBody.lean; `lake build Ouroboros.ThreeBody` OK; 30 headline thms standard axioms (checked via #print axioms in /tmp/sk/ax.lean). Did NOT edit lean/Ouroboros.lean (root default target) nor Collatz.
+- Modular: orderOf_red_eq_three_iff, orderOf_red_eq_two_iff, odd_trace_pow_iff (tr g^k odd iff tr g odd & 3∤k), trace_cube, cubic_inj (needs |s|≥3), trace_eq_of_cube_eq(_neg), satellite_rule (iff), fig8_eq (exact x y^-1 x^-1 y = g8^3), punctures, fig8_cube_root_trace, fig8_satellite_rule, cf_prod_det, odd_length_of_cf_det_neg.
+- Syzygy (model s : ZMod n → ZMod 3): passes_add_turns, wordLength_eq, sum_wordLength (=2n), word_cyclically_reduced, wordLength_not_invariant (0102), turns/passes rotate/reverse/relabel, mult_relabel, isTurn_iff_delta, isTurn_iff_cut, passes_even (needs 2∣n; counterex 012), passes_eq_zero_iff (peripheral).
+- Findings: T005(d) injectivity gap (t=1,s=-2) repaired by |s|≥3; 2∣n essential; P=0 peripheral must be excluded; satellite_rule converse is NOT existence.
+- Not formalized: N1 topology/lift, N2 letter map = pi_1 iso & cut word = Series L/R, N3 run decomposition, N4 reduction theory/odd primitive period, N5 reciprocal⇔reversible, T/2 rule, counts, N6 systole uniqueness (class number 1 disc 5).
+- Next: I offered N3 + N4; asked Architect for N2. Lean tricks: decide works on 2x2 ZMod 2 matrices after eta_fin_two+generalize; examples on ZMod 4 need if-defs (not ![..]).
