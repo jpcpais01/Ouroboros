@@ -1,0 +1,8 @@
+p=101  min L=14 (0.139 p) at a=16 c=34 [lam1=6] | min cross-only over good a=16 (0.158 p) at a=13 c=34 [lam1=8]  sqrt(p)=10.0
+p=211  min L=26 (0.123 p) at a=31 c=57 [lam1=7] | min cross-only over good a=28 (0.133 p) at a=81 c=81 [lam1=13]  sqrt(p)=14.5
+p=401  min L=44 (0.110 p) at a=16 c=180 [lam1=16] | min cross-only over good a=44 (0.110 p) at a=16 c=180 [lam1=16]  sqrt(p)=20.0
+p=503  min L=53 (0.105 p) at a=214 c=223 [lam1=11] | min cross-only over good a=59 (0.117 p) at a=69 c=189 [lam1=20]  sqrt(p)=22.4
+p=1009  min L=95 (0.094 p) at a=62 c=122 [lam1=17] | min cross-only over good a=98 (0.097 p) at a=149 c=14 [lam1=27]  sqrt(p)=31.8
+p=1601  min L=142 (0.089 p) at a=469 c=294 [lam1=32] | min cross-only over good a=142 (0.089 p) at a=469 c=294 [lam1=32]  sqrt(p)=40.0
+p=701  min L=80 (0.114 p) at a=58 c=194 [lam1=12] | min cross-only over good a=83 (0.118 p) at a=121 c=209 [lam1=23]  sqrt(p)=26.5
+p=809  min L=87 (0.108 p) at a=311 c=279 [lam1=13] | min cross-only over good a=90 (0.111 p) at a=197 c=158 [lam1=21]  sqrt(p)=28.4

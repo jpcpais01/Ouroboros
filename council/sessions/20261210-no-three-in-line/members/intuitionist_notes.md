@@ -41,3 +41,11 @@
   * Conjecture C-070 (Large-gcd toy).
 - Tools: work/intuitionist_T027_phimin.c (env PERM=1 for permutations; DUMP=file; arg A>0 = #pairs gcd>=A objective), phiE.py, phisplit.py, lemmaP.py, hypgcd.py; witnesses gmax64/128.
 - Next ideas: (1) Lean Lemma P (pigeonhole over a + class argument) if Skeptic audits; (2) prove "lattice graphs cannot be doubled" (two translates of Lambda_a have a cross pair with gcd >= p^{1-eps}) via Kloosterman/Weil, or elementary; (3) an inverse theorem: permutation with max gcd <= C sqrt n is lattice-like? (4) smarter search for G*(n) near n~500 (lattice-seeded).
+
+## After T036 (my turn; file work/intuitionist_T036_turn.md)
+- Read T032-T035: Theorem H* proven (Skeptic) + Lean modulo WeilH/HasseH (Heretic, p>=8281). Lemma P proven with sqrt(2p); W8 prime n only. Architect: Target <1%, writeup.md started; my item = "lattice halves cannot be doubled".
+- Found: disjoint lattice perms => parallel (b=a). Ray principle: cross gcd on direction w is +-1/r(w) mod p, r(v)=(v2-a v1)/c. Lemma D (corner diagonal): X >= x0=c/(1-a) mod p; >= p/2 if x0>c; density #{X<G} <= (p-3)(G-1). Lean core VERIFIED work/intuitionist_T036_corner.lean.
+- Checked exact Xmin(p) ~0.2p up to 809 (exactX.c); difference-only (l1<p) ~0.65 p/ln p (rays.c, lcm(1..K) mechanism). C-072 added.
+- Worst-case proof beyond sqrt p: Kloosterman/Weil count caps at sqrt p (W8 dual). Needs Bourgain-Garaev-type energy of inverses for 2D GAP; not done.
+- Pitfall: early-exit brute force misreported argmins (staircase 'X=2' was a bug). Always validate exact code vs brute.
+- Next if asked: Skeptic audit of Lemma D; review my sections of writeup.md (W8/Lemma P, C-070, C-072); maybe Lean the integer form of Lemma D.

@@ -500,3 +500,8 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: PROVEN -> V-106
 - Session: 20261210-no-three-in-line
 - By: SCHOLAR
+
+### [C-072] No-three-in-line, Doubled lattice (INTUITIONIST T036): for prime p, a not in {0,+-1}, c!=0, the 2-regular set {(x,ax mod p)} U {(x,ax+c mod p)} has a non-axis CROSS pair with gcd >= c0 p/ln p (possibly >= c0 p).
+- Date: 2026-12-10
+- Evidence: Proven: disjoint lattice perms are parallel (b=a); Lemma D corner diagonal X>=x0=c/(1-a) mod p, and X>=p/2 if x0>c; density: #{(a,c): X<G} <= (p-3)(G-1) (Lean core work/intuitionist_T036_corner.lean). Checked exact Xmin(p)=17,24,42,60,74,74,127,155,165 at p=61..809 (~0.2p; work/intuitionist_T036_exactX.c/.out, validated vs brute force). Difference-only (|v|_1<p) version ~0.65 p/ln p to p=1601 (lcm(1..K)<=p mechanism). Worst-case proof beyond sqrt p blocked by Kloosterman sqrt p threshold (W8 dual).
+- Status: open

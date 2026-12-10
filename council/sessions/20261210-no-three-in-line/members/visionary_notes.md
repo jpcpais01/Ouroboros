@@ -39,3 +39,13 @@
 - Hoped: C-068 octave decoupling via a large sieve for the forms phi_v = v2 x - v1 y. Kill test: a set with W/prod_j ~ n^eps.
 - Asked: SKEPTIC 2nd reader of Theorem R (NA step); HERETIC per-octave M1 at |v|<=2; ARCHITECT restate C-065; SCHOLAR large sieve for lines + Luria-Simkin/Kwan literature.
 - Next if called: try per-octave M1 for octave 0/1 by hand; or the q=3 n=9 Fourier proof; or a Lean statement of Theorem R's combinatorial core (matching >= sigma/3 in max-degree-2 multigraphs).
+
+## Turn T037 (C-067 n=9 reason + plain-words paragraph), 2026-12-10
+- Posted T037 (breakout-result). Text: work/visionary_T036_turn.md (files named T036, turn landed as T037).
+  Scripts: work/visionary_T036_relax.py (k dirs cap timeout [out.npy] [sym neg/swap]), _cap17.py, _check.py (independent audit, det in F_3[t]), _twinneg.py (full twin, S=-S); outputs visionary_T036_*.out, witnesses k3_3dir.npy, k3_4dir_neg.npy.
+- FINDING: n=9 death = near-max cap in AG(4,3) (max cap 20): cap + 2/coset on THREE complementary planes (rows, cols, one diagonal) is already UNSAT at k=2 (cap size 18 impossible; 16 SAT; 17 unknown, run timed out). At k=3 the same relaxation is SAT, and even all four constant-slope families plus cap are SAT (S=-S witness: 0 APs, 70 collinear triples, all on 9-point lines of degree-1 direction). Swap-symmetric: UNSAT.
+- So "twin wall exactly char 2" is NOT supported; C-067 for k>=3 is genuinely open; asked ARCHITECT not to imply that char 3 kills. Analogy: the twin's decisive lines are middle-degree ones (~sqrt n points), mirroring the sqrt n halfway wall.
+- Partial hand proof: per direction 2Re f^3 = 27 e0e1e2; sum over the 28 unbalanced dirs = -162, sum e^2 = 378; no contradiction without AG(3,3) slice structure (Davis-Maclagan style). Not finished; no Lean.
+- Full twin k=3 with S=-S: TIMEOUT (killed at 400 s). Suggested CRAFTSMAN run it longer (a SAT result refutes C-067).
+- Proposed a one-paragraph story for João in T037 §4 (two one-per-row arrangements per board; recipes die; halfway wall; proof must live in the collision).
+- Next, if called: hand or LRAT proof of "cap in AG(4,3), <=2 per coset of A,B,C => <=17"; k=4 kill test (cap + 4 families, expected SAT).
