@@ -59,7 +59,7 @@ Verified and correct as written:
 
 ### B. Overclaims in the abstract (must fix: they contradict the body or the notebook)
 
-**B1. Abstract, list after Theorem I. "time-reversal symmetry is Sarnak's reciprocity" contradicts D-017 and (I.3).** Mirror-type reversors give $\phi_A$, not $\phi_R$. The Skeptic found 7,354 non-reciprocal examples.
+**B1. Abstract, list after Theorem I. "time-reversal symmetry is Sarnak's reciprocity" contradicts D-025 and (I.3).** Mirror-type reversors give $\phi_A$, not $\phi_R$. The Skeptic found 7,354 non-reciprocal examples.
 - Old: `- time-reversal symmetry is Sarnak's reciprocity;`
 - New: `- a time-reversal symmetry makes the class reciprocal (Sarnak's $\phi_R$) if it preserves the orientation of the plane, and $\phi_A$-invariant (Sarnak's ambiguity) if it reverses it;`
 
@@ -99,8 +99,8 @@ Rows whose $H_0$ contains a nontrivial holomorphic element ($\langle(ij)\rangle$
 - New: `Reduced sequences with positions counted from an $N\to S$ crossing, taken up to rotation by an even number of places (equivalently, Montgomery's signed sequences up to shift), are in bijection with free homotopy classes of loops in $\Sigma$ (Montgomery 2005, §2.1; combinatorial core in Lean, §9). An odd rotation gives the mirror class $m_*c$.`
 
 **C3. The $\mathbb Z_2$ pitchfork: the mechanism type is known, and the example is not found.** Fukuda–Ozaki 2025 (arXiv:2406.07717, §4.1.2 and §5.1.1) classify **two-fold (pitchfork) type** bifurcations in the exponent $a$ for the eight's family. One example is the non-symmetric choreography born at $a=0.8460$. I found no exponent-continuation study of any other class, and a web search on pitchfork / symmetry breaking / $1/r^a$ three-body found only restricted-problem papers.
-- §6.2. Old: `- **The $\mathbb Z_2$ mechanism (new example; CRAFTSMAN T042; C-026).**`
-  New: `- **The $\mathbb Z_2$ mechanism (CRAFTSMAN T042; C-026).** Two-fold (pitchfork) bifurcations in the exponent are classified for the eight's family by Fukuda–Ozaki 2025 (§4.1.2). This one, in an $n_s=10$ A-type class, is a new example (Scholar search, T046).`
+- §6.2. Old: `- **The $\mathbb Z_2$ mechanism (new example; CRAFTSMAN T042; C-049).**`
+  New: `- **The $\mathbb Z_2$ mechanism (CRAFTSMAN T042; C-049).** Two-fold (pitchfork) bifurcations in the exponent are classified for the eight's family by Fukuda–Ozaki 2025 (§4.1.2). This one, in an $n_s=10$ A-type class, is a new example (Scholar search, T046).`
 - §11, row "Stab/Sym reading … $\mathbb Z_2$ pitchfork example". Verdict: `reading apparently new; pitchfork type known for the eight's family (FO 2025 §4.1.2); this example not found`.
 - The Skeptic's "fold partners end in collision orbits": FO 2601.19547 does not mention collisions (full-text grep), so it is not in the literature I read. It can stay "ours (numerical, incomplete)".
 
@@ -119,7 +119,7 @@ Rows whose $H_0$ contains a nontrivial holomorphic element ($\langle(ij)\rangle$
 **C7. Small attributions and numbers.**
 - §4.7 and §11. The Newton figure 6,295/6,295 is by both the Skeptic (T029, the sharper (C′) count) and the Craftsman (T030, `craftsman_T028_euler_reversal.py`). Write `(SKEPTIC T029, CRAFTSMAN T030)`.
 - §5. My code gives the $|H|=12$ exponent as $0.084$ ($\log_2 1.416/6=0.0836$), not $0.0847$. If 0.0847 is the Skeptic's code, say so; otherwise write `0.084`.
-- §12, SCHOLAR T007. Add: `the syzygy-roof (two-cost) conjecture, later refuted (D-021, D-022)`. A refuted idea should keep its author.
+- §12, SCHOLAR T007. Add: `the syzygy-roof (two-cost) conjecture, later refuted (D-029, D-030)`. A refuted idea should keep its author.
 
 ---
 

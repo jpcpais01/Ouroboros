@@ -70,17 +70,17 @@ Proof of the converse: a $\det{+1}$ reversing $P$ has $\varphi(P)$ a holomorphic
 
 | # | statement | status |
 |---|---|---|
-| F1 | Letters/Series/roots: letter map, $\pi_1(\Theta)\cong F_2$ (combinatorial), $WF=\pm F\prod E(\varepsilon)$, $s=u\pi(u)[\pi^2(u)]\Rightarrow W=\pm(W_u\mu)^{2[3]}$, det/mod-2/trace consequences | **Lean** `ThreeBody/Letters.lean`, `Modular.lean`, `Syzygy.lean`, `Reversor.lean` (std axioms; statements read by Skeptic T029; V-042) |
-| F2 | Lemma D (turn ⟺ cutting letter unchanged; $n=\Sigma a_j$) | Lean `Syzygy.isTurn_iff_cut` + paper (V-039) |
+| F1 | Letters/Series/roots: letter map, $\pi_1(\Theta)\cong F_2$ (combinatorial), $WF=\pm F\prod E(\varepsilon)$, $s=u\pi(u)[\pi^2(u)]\Rightarrow W=\pm(W_u\mu)^{2[3]}$, det/mod-2/trace consequences | **Lean** `ThreeBody/Letters.lean`, `Modular.lean`, `Syzygy.lean`, `Reversor.lean` (std axioms; statements read by Skeptic T029; V-077) |
+| F2 | Lemma D (turn ⟺ cutting letter unchanged; $n=\Sigma a_j$) | Lean `Syzygy.isTurn_iff_cut` + paper (V-074) |
 | F3 | Lemma G + Corollary S (Tier I (B), (C′), B5 restrictions, arithmetically) | paper, this turn; S checked 2,795/2,795; **audit wanted** |
 | F4 | T2 sequence level ($s_{i+n/d}=\pi(s_i)$, $(-1)^{n/d}=\chi$) | paper (Skeptic T029 raw level + twisted reduction); 6,697 random raw sequences |
-| F5 | (B2a) odd primitive period | paper; 695/695 equal masses (V-040), 739/739 unequal (Craftsman T030). New: a **reduction-theory-free proof**, §3 L5 |
+| F5 | (B2a) odd primitive period | paper; 695/695 equal masses (V-075), 739/739 unequal (Craftsman T030). New: a **reduction-theory-free proof**, §3 L5 |
 | F6 | Pants metric/curvature closed forms | Lean algebra (`intuitionist_T0xx_B3_pants.lean`), SymPy, two independent numerical constructions (Skeptic, Scholar to $5\times10^{-13}$); *known in substance* (Montgomery eq. 4.10b; Krishnaswami–Senapati) |
 | F7 | Theorem A, B1–B5 (Sym = Stab), B3/B4 Euler slice, C1 | paper modulo M1–M3 (Montgomery); audited T029 |
 | F8 | Floor $\ell>\pi n_s$ | paper + Lean density; the 3-cycle isometry line (Skeptic T029 §4b) completes it |
 | F9 | Ceiling $\ell\le Dn_s$, equality iff powers of the eight | paper; $D=3.7607462604$ by two independent shootings (10 digits); only $\pi<D$ is rigorous |
 | F10 | C4 Gauss–Bonnet cocycle | paper + Lean bookkeeping; numerics on a trivial-stabiliser class |
-| F11 | Data: (B3) 528 + 164 choreographies; (C) 6,295 Euler classes reciprocal; II.C 185 = II.C 248 (two integrations) | checked (V-043, V-044, T030) |
+| F11 | Data: (B3) 528 + 164 choreographies; (C) 6,295 Euler classes reciprocal; II.C 185 = II.C 248 (two integrations) | checked (V-078, V-079, T030) |
 | F12 | **Newton Sym ⊊ Stab**: 14 equal-mass + 39 unequal-mass class-II A/B orbits lack the half-period symmetry their class has | checked (Craftsman T030; closure $10^{-8}$–$10^{-6}$, best symmetry residual $\ge 10^{-3}$) |
 
 **Claimed but unchecked:**
@@ -96,9 +96,9 @@ Proof of the converse: a $\det{+1}$ reversing $P$ has $\varphi(P)$ a holomorphic
 **Live directions** (for the remaining turns only): E8′ and the π/4 floor (Intuitionist); Lean repairs (Visionary); class-II reading (Scholar); final Newton checks of Corollary S (Craftsman, §3).
 
 **Dead ends** (with reasons):
-- D-013: I/II = CF parity.
-- D-014: $T^*=cL_f$.
-- D-015: E8 strict (Simó's eight, $+1.62\times10^{-7}$, two independent computations).
+- D-021: I/II = CF parity.
+- D-022: $T^*=cL_f$.
+- D-023: E8 strict (Simó's eight, $+1.62\times10^{-7}$, two independent computations).
 - New, false: "Sym = Stab in Newton" (class II, F12).
 - New, false: "reversible ⇒ reciprocal" for mirror-type reversors (Skeptic: 7,354 counterexamples).
 - New, false: "$D=F(1+O(1/a))$" (the offset grows 0.24 → 0.5).

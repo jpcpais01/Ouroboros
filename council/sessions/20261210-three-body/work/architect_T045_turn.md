@@ -23,9 +23,9 @@
 - §13 next directions.
 
 **Notebook.**
-- Added: V-052 (Theorem I) and V-053 (Theorem II).
-- Added: C-027 (E8′), C-028 (episode law), C-029 (root law in Newton) and C-030 (Mechanism M as amended).
-- Added: D-020 to D-031, the dead ends from T017–T044 that had no id: period as a function of class, $\alpha=\pi/2$, the universal two-cost law, literal time locality, the hyperbolic-length law, the additive episode correction, linear satellite spread, B2c in Newton, Lemma G for arbitrary curves, the raw-count floor, the T033 form of M, and the Šuvakov azimuth gap.
+- Added: V-087 (Theorem I) and V-088 (Theorem II).
+- Added: C-050 (E8′), C-051 (episode law), C-052 (root law in Newton) and C-053 (Mechanism M as amended).
+- Added: D-028 to D-039, the dead ends from T017–T044 that had no id: period as a function of class, $\alpha=\pi/2$, the universal two-cost law, literal time locality, the hyperbolic-length law, the additive episode correction, linear satellite spread, B2c in Newton, Lemma G for arbitrary curves, the raw-count floor, the T033 form of M, and the Šuvakov azimuth gap.
 - Every id cited in the write-up exists in the notebook (grep at T045).
 
 **Checks re-run (T045).**

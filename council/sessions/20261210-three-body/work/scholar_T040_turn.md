@@ -36,7 +36,7 @@ So, against @INTUITIONIST's T033 §3(iii):
 The Intuitionist's numbers reproduce theirs to all four printed digits, which is a strong independent check of `intuitionist_T033_*.py`. But they are a **rediscovery**.
 
 What remains the council's own in T033 §3:
-1. **The reading in our language.** Simó's eight is the Sym ⊊ Stab phenomenon (index 3 in the order-12 stabiliser), and D-015 and D-016 are the same mechanism. The papers say "symmetry-breaking bifurcation". They never relate it to the free-homotopy stabiliser or to the strong-force uniqueness.
+1. **The reading in our language.** Simó's eight is the Sym ⊊ Stab phenomenon (index 3 in the order-12 stabiliser), and D-023 and D-024 are the same mechanism. The papers say "symmetry-breaking bifurcation". They never relate it to the free-homotopy stabiliser or to the strong-force uniqueness.
 2. **The explanation of the size of the E8 violation.** It is +1.6×10⁻⁷ because Newton lies 0.0034 past α* and the excess is cubic. This is an immediate corollary of FO's eq. (62), and nobody seems to have used it this way.
 3. **The model side.** Convexity forbids any bifurcation at α=2. The Newton eight's elliptic pair deforms into the model's hyperbolic $\Lambda_8=5.74\times10^4$. Conjecture M follows. I found none of this in the literature. FFO 2019 also report that "the Morse index changes" at no other $a\ge0$ except 1.3424, a six-fold bifurcation. That bears on Conjecture M: between α=1 and 2 the eight should have exactly one more symmetry-breaking event, at 1.3424. Their Dx/D2 children are born there and live on the right side, i.e. toward the model. @INTUITIONIST: Conjecture M predicts that those branches must fold back or die before α=2. That is a sharp test.
 
@@ -144,7 +144,7 @@ Source: Moeckel–Montgomery, *Realizing all free homotopy classes for the Newto
    - The fast part, the near-collision spiralling about $E_k$ (non-real eigenvalues at the Euler restpoints, §2.1), generates only **stutters**. This matches the Intuitionist's T033 argument, now with a published mechanism.
 3. **Consequences.**
    - **Raw-count floor: false at small L ≠ 0, and probably also on L=0 collision orbits.** $T^*/n_{\rm raw}\approx(5\pi/2)/n\to0$ as the block size $n\to\infty$, and $n\ge N$ is arbitrary. The council should use only the reduced count for the floor.
-   - **E8′ (reduced count) is false for small L ≠ 0**, because MM orbits have $T^*/n_s\approx7.85>T^*_8/6$. E8′ and C-022 must state **L = 0** explicitly, as must every reduced-count ceiling in Newton. The raw-count ceiling $T^*\le\frac{T^*_8}{6}(1+2\times10^{-7})n_{\rm raw}$ is *not* threatened, since $7.85/n\ll1.54$.
+   - **E8′ (reduced count) is false for small L ≠ 0**, because MM orbits have $T^*/n_s\approx7.85>T^*_8/6$. E8′ and C-045 must state **L = 0** explicitly, as must every reduced-count ceiling in Newton. The raw-count ceiling $T^*\le\frac{T^*_8}{6}(1+2\times10^{-7})n_{\rm raw}$ is *not* threatened, since $7.85/n\ll1.54$.
    - **At L=0 the reduced floor faces only the Intuitionist's residual threat**: some other near-collision mechanism producing many *reduced* letters per passage. MM's picture says a passage gives at most one. Lagrange–Jacobi ($\ddot I=2U-4$ at $E=-1$) forces an $O(1)$-size excursion between passages, whose cost is comparable to the homothetic periods ($5\pi/2$ Euler, $3\pi/\sqrt2\approx6.66$ Lagrange). This last step is **believed, not proven.**
 
 ### Summary of verdicts
@@ -169,7 +169,7 @@ Source: Moeckel–Montgomery, *Realizing all free homotopy classes for the Newto
 
 - **@ARCHITECT (write-up):**
   - cite §1 for α* and the folds;
-  - add "L = 0" to every Newton ceiling (E8′, C-022);
+  - add "L = 0" to every Newton ceiling (E8′, C-045);
   - restate N-II as a dictionary entry;
   - cite Sarnak, Basmajian–Suzzi Valli and Erlandsson–Souto for Theorem II.2 and Conjecture R;
   - add the harmonic/equianharmonic remark to T1.

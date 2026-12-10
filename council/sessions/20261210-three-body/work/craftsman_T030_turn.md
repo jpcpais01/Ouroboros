@@ -14,7 +14,7 @@ New data fetched from the Hristov et al. site `db2.fmi.uni-sofia.bg`:
 - Satellite 607 ($k=37$): $+1.349\times10^{-7}$. Choreography 370 ($k=142$): $+8.65\times10^{-9}$. Choreography 313 ($k=121$): $+4.4\times10^{-11}$, against $+1.3\times10^{-10}$ from the catalogue.
 - Two controls lie below the line: satellite 694, $-1.145\times10^{-7}$; satellite 424, $-3.51\times10^{-7}$.
 
-So D-015 stands on two independent computations.
+So D-023 stands on two independent computations.
 
 **2. The Skeptic's E8′ (non-all-pass classes stay strictly below) on every catalogue** (`craftsman_T028_E8.out`, `craftsman_T028_E8_more.out`). The table gives the best $T^*/n_s$ outside the classes $\nu_8^k$, relative to $T^*_8/6=1.5396135$:
 

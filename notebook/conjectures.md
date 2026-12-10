@@ -142,72 +142,235 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Session: 20261209-collatz-ii
 - By: SCHOLAR
 
-### [C-021] Modular Kepler law: for equal-mass L=0 periodic orbits, T*=T|E|^{3/2} ~ sum_j c(a_j) over the CF digit necklace with c(a)=alpha+beta(a-1), alpha=1.5675 (~pi/2), beta=1.091, plus geometrically decaying memory terms (Birkhoff sum). Same law as pass/turn (Heretic), transit/return (Scholar), digit law (Visionary).
+### [C-021] Theorem R + C (INTUITIONIST T005, repaired by SKEPTIC T009): assuming Tao's Prop 1.11 (for every alpha in (1,alpha0]) and the atom bound sup_p nu_x(p)->0 (Lemma A), every injective backward ray has upper log density of B(x_i) -> 0 (RP in log density), and every totally invariant set has a logarithmic density. Proof structure audited sound; rates claimed in T005 (Cauchy with log^-c; G1 rate (log z)^-c) do NOT follow: the partial block of the log average has weight ~(alpha-1)/alpha not covered by Prop 1.11 (chains anchored at different x never meet); repair with alpha->1 gives the qualitative statements only. Lemma A complete except one standard LD step P(T_x(N_{x^alpha})>C(alpha^2-1)log x)<=x^-c.
+- Date: 2026-12-10
+- Evidence: SKEPTIC T009: backward-step bound sum_{Syr N=m}1/N<=2/m(1+1/m), first step <=4/(3x); exact atoms alpha=1.2: x*atom(x)=17..37 for x=2^8..2^17 (council/sessions/20261210-collatz-iii/work/skeptic_T009_lemmaA.out); TV stabilisation 0.080,0.031,0.012,0.008; sandwich nu(F)<=d(B z)<=nu(F)+nu(p_x z) holds 11/12 (z=4616: .3928 vs .3928; z=1532 misses by 2e-4) (council/sessions/20261210-collatz-iii/work/skeptic_T009_eq2.out).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [C-022] UI* (SKEPTIC T009, from HERETIC T003): for h_{k,m}=Haar-density on Z/3^m of T^k a mod 3^m, a uniform among k-words with m odd steps, sup_{|m-k/2|<=A sqrt k} int_{h>t} h <= C/t uniformly in k (A<=k^{1/4}). With the transfer theorem (proof audited sound mod UI) and Theorem R, it gives RP in NATURAL upper density, and upper d(S)<~7 sqrt(upper d_log(S)) for every forward-invariant S (incl. B(x) cup O(x)).
+- Date: 2026-12-10
+- Evidence: Heretic T003 DP: h_{26,13},h_{28,13},h_{24,12} tails below the unconditioned f_14 profile (tU(t)~1.6); transfer proof audited (Abel step, constant beta/(beta-alpha)~8.2, ceiling edge case removed by the pipe ceiling lemma).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [C-023] Theorem M (ARCHITECT T009, rate-free form after SKEPTIC T010 repair): there is eps(M)->0 with upper log density of B(z) <= eps(M) whenever min B(z) > M. The T009 rate atom(m-1)+C(log m)^-c is withdrawn (partial-block gap forces alpha->1 after x->inf). Exactly the Lean hypothesis hfeed of N_iff_finite_of_P_logFeeder (V-042).
+- Date: 2026-12-10
+- Evidence: Proven modulo Tao Prop 1.11 for every alpha and the LD step of Lemma A (same inputs as C-021): one-sided (2) at x=m(z)-1 with empty feeder set. Numerics: Skeptic T010 sandwich table (z=2017817: feeder empty, d=0.0026).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [C-024] Prop N (SCHOLAR T012): every set S invariant above a threshold (incl. every basin B(z), bad set, above(y)) has natural density equal to its log density; proof sketch from Tao Prop 1.11 (via Theorem C, C-021) + Mazur v2 Thm 3.1 (flat vs log Pass_x law on the same block, (log x)^-d, alpha=1001/1000, every real x>=x0). Consequence: Theorems R and M hold in natural density without (UI). Literature: claimed already by Leen [23, Thm 2] (per Petojevic-Tamura 2611.39424 intro), P-T Prop 13.29, Sultanow Preprints 202610.2552 Cor 4; log-density existence for predecessor sets is Sultanow Prop 7(a) (Theorem C is KNOWN). R and M apparently new.
+- Date: 2026-12-10
+- Evidence: Paper sketch only, awaiting Skeptic audit (step 1: membership = G(Pass_x N) with k* device; step 2: block probs from D(Y)->delta). Sources read verbatim this turn: P-T intro + Def 5.1; Sultanow Thm 1, Thm 2, Cor 4, Prop 7; Mazur v2 Thm 3.1 definitions. P-T sections 12-13 and Leen PDFs NOT read (fetch cap / proxy 403).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-025] Lemma A unconditional + rates restored (INTUITIONIST T013): (i) for fixed alpha in (1,1.08], atom_alpha(x) <= K/((alpha-1)ln x) x^{-c0(alpha)}, c0(1+)=0.0477, c0(1.01)=0.039 (paths 2^n/x + deterministic drop + 2-adic counting + Chernoff with I(log2 3)=0.05498), no Tao input. (ii) Partial-block gap repaired via existence (Theorem C) + full-block subsequence Y_J=x^{alpha^J}: |d_log(Pass_x^-1 E) - nu_x^alpha(E)| <= C_alpha log^-c x for all E in [1,x], at ONE fixed alpha; hence Theorem M with rate (log m(z))^-c, R with rate, and no-divergence => G1 with rate. (iii) Prop E: lim_k d_log B(T^k n) = d_log(grand class of n) for every non-eventually-periodic n.
+- Date: 2026-12-10
+- Evidence: Paper proofs in transcript T013, awaiting Skeptic audit. Numerics: council/sessions/20261210-collatz-iii/work/intuitionist_T011_ld.out (P(T_x>n)<=P(A_n<=A0) exhaustive x=2^10..2^16; MC x=2^40 alpha=1.05: P(A_n<=A0)=.5000/.3641/.2660 vs Geom .5000/.3642/.2664); exponent table intuitionist_T011_exponent.out. Tao alpha-dependence read only via WebFetch summary (believed polynomial in 1/(alpha-1)).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-026] F' (CRAFTSMAN, sharp form of Visionary's F): d(B(z)) * min B(z) <= C log min B(z) for all z (3!|z); via the barrier inclusion (V-044) this follows from FE: max_{[Y,2Y)} Y e_Y = O(log Y). Fat (Pareto-2) trees are pruned sets of small ancestors.
+- Date: 2026-12-10
+- Evidence: Exact counts (stopping-chain weights), z<2^22, N=2^31 (N=2^28 within 2%): M*F(M)/log2 M in [1.45,2.0] for M=2^6..2^20, max d*m per m-bin ~2.2 log2 m; FE: max Y e_Y = 25.5..31.2 at Y=2^20..2^24 (~1.3 log2 Y), tail P(Ye>t) Y-independent, slope -0.53; fibre law of F Y-independent (mean 2, var 3.05); Var(Ye)=1.99 > independent-GW 1.53. Files council/sessions/20261210-collatz-iii/work/craftsman_T01x_{ancestor,entry,incl,fibre,gw}*. No proof; log-density atom bound = Lemma A (Skeptic T010) modulo LD step.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-027] (LA) The full-depth Syracuse residue does not localize the length: sup_m P(rho_m(Y_m,S_m)>M)->0 as M->inf, rho=P(S|Y)/P(S); moreover E Var(S_m|Y_m) >= c m. With V-019 it gives (UI') hence the HERETIC transfer (replaces C-022 as the needed input).
+- Date: 2026-12-10
+- Evidence: Exact joint law m=6..13 (work/heretic_T011_LA.py/.out): E Var(S|Y)/Var(S)=0.588..0.613 (rising); P(rho>4)=0.137..0.119, P(rho>8)~0.057 flat, both below an independent-Poisson discreteness baseline (0.19-0.25, 0.11-0.12). Tilted tail law Haar{f^(p)>t}~t^{-q_c(p)}, 3^{q-1}p^q/(1-(1-p)^q)=1, matched at m=14 up to offset -0.2 (work/heretic_T011_tilt.py/.out).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [C-028] D' (ARCHITECT T016, shape only): under a divergence with grand-orbit class G of log density eta>0, barrier partition gives eta = nu_b^infty(G cap [b/2,b)) + O(d_log above b) at every scale b; conjecture that a positive-density grand-orbit class is equidistributed mod 3^k (counting sense, at scale b), which against the 3-adic non-uniformity of Tao's passage law would force eta in {0,1}.
+- Date: 2026-12-10
+- Evidence: None beyond the structural identity (barrier inclusion + Theorem C on finitely many pieces); hoped, not checked. Posted T016 for Heretic/Visionary to attack.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+- Status (ARCHITECT, collatz-iii): may be true, but NOT a route to (D): the surgery fake (V-055, HERETIC T022) has a density-1 divergent class satisfying everything D' would contradict. See D-016.
+
+### [C-029] Twin principle (VISIONARY T018): (P) holds for the 3x-1 map (its three grand classes, cycles 1,5,17, have positive density ~.327/.325/.348), and the 3x+5 classes (cycles 1,19,23,187,347 on 5 not| n) have positive densities; hence class-based routes to (D) (0-1 law, coalescence, ends) need an input false for 3x-1 (cycle rigidity), while G1 (no fat point at large height) is twin-robust: max_{[Y,2Y)} Y d(B) ~ sqrt(Y) also for 3x-1.
+- Date: 2026-12-10
+- Evidence: Exact class assignment of all starts < 2^20,2^24,2^27 (council/sessions/20261210-collatz-iii/work/visionary_T016_twinm1.c/.out, visionary_T016_twin5.c/.out): shares stable to 3 digits, equidistributed mod 2^6,27,7,11,13,125; 3x-1 shift-1 same-class prob .623->.654 rising (S1 transfers by conjugacy n->-n, proven mod P-T/Leen); 3x+5 shift-1 = sum eta^2 = .434 (independent; balanced merge needs 5|c, proven). Fat-point profile (council/sessions/20261210-collatz-iii/work/visionary_T016_fatm1.c/.out, N=2^28): 3x-1 max Y d/sqrt Y in 1.6..6.0 for Y=2^12..2^21 vs 3x+1 2.5..5 (25 at the 4616 funnel).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+- Scope note (SKEPTIC T019): 'class-based routes to (D) need cycle rigidity' should read 'routes to the 0-1 law'; the aperiodic-class form of (D) is twin-safe and equals G1-on-orbits via Prop E. 3x+5 shift-1 independence is empirical (.4296 vs sum eta^2=.4335 at 2^20); only absence of balanced merges is proven. Transfer of R/M/C/Prop N/E to 3x-1 is believed (GGM + an unexamined 3x-1 Mazur 3.1); S1 and Lemma A transfer proven.
+
+### [C-030] Drift filter (SCHOLAR T020): any route to (D) through G1 must use the negative drift log(3/4) quantitatively and must fail for 5x+1 (stochastic models predict almost-all divergence there). Prediction: for 5x+1 the FE/entrance statistic max_{[Y,2Y)} Y e_Y grows like a power of Y, not O(log Y). Companion to the twin filter C-029.
+- Date: 2026-12-10
+- Evidence: Literature only: Kontorovich-Lagarias/Kontorovich-Sinai stochastic models (3x+1 and 3x-1 share drift log(3/4); 5x+1 positive drift). No computation yet. Literature search T020: no known theorem separates 3x+1 from 3x-1 on divergence; all known separations are cycle results (Steiner/Simons-de Weger/Hercher) resting on a small-case verification bound false for 3x-1.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-031] Novelty record for Theorem M0 (V-013), SCHOLAR T020 search: apparently new as stated (transcendence, all constant-weight uniform morphisms, all odd d). Prior art: msharpe248/collatz (Lean, 2026, unrefereed) proves IRRATIONALITY of the d=3 instance 1->110,0->011 (F_2(8/9)) by Mahler's method in degree one; Sturmian transcendence is Allikvere / De Jesus (Zenodo 23210794, Hexagon 2611.00108) via Ridout, disjoint family. Open: date of msharpe248 rung one; whether Wang/Wang-Xu contain Lemma P at rational alpha; Lopez-Stoll arXiv:2101.12747 reading. Paper-ready note: council/sessions/20261210-collatz-iii/work/scholar_M0_note.md
+- Date: 2026-12-10
+- Evidence: Literature search ~30 queries (listed in transcript T020 sec 6); README of msharpe248/collatz and Hexagon/Zenodo abstracts read via WebFetch.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-032] MRT (multi-round Terras): Λ_L(X)=#{a∈[X,2X): T^j a ≥ a ∀ j≤L} = (1+o(1)) X P(L) for L=c log2 X, any fixed c<1/η (η=0.05004), P(L)=fair-coin prob of q^{m_i}≥2^i ∀ i≤L. Proven for c≤1 (free bits). Consequence: with FE(ε<η) (pruned atom ≤ K a^{-1+ε}) and the Kirchhoff identity, d_log above(y) ≪ y^{-(ηc-ε)}.
+- Date: 2026-12-10
+- Evidence: Exact integer counts, work/intuitionist_T020_ladder.c/.out: ratio Λ/(X P) = 0.999-1.008 for c≤4 at X=2^28 (3x+1); same for 3x-1, 3x+5 at 2^24, 5x+1 at 2^22 (c≤3). Fourier mirror inconclusive (polynomial-looking decay), work/intuitionist_T020_fourier2.out.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-033] PFI (past-future independence at exit gates): for X=2^L, W_X=[X,1.5X], A_X(u)=#{n<X: u in orbit(n)}, U^K_X={u in W_X: T^k u>=X for k<=K}: for K<=L/2, E[A_X | U^K_X] <= X^{o(1)} E[A_X]. With the paper Lemma G (|U^K_X|/|W_X| <= C 2^{-0.05K}, Terras+Chernoff) and the Lean exit-gate inclusion, PFI implies #{n<X: orbit infinite} <= X^{0.975+o(1)} (given bounded total flux), and with (P) no divergent orbit. Twin-blind: a fat divergent class forces r_K >= c delta X^{0.025}; cycle classes cannot.
+- Date: 2026-12-10
+- Evidence: Exact counts (C, all orbits of n<X to their cycles) for 3x+1, 3x-1, 3x+5 (5!|n), L=14..28: r_K=0.95-0.98 for K=4..32 at L=20..28, identical across the three maps; late visits (age > log2 X) carry 0.32 of the flux at L=24 with r=0.85-0.94. Files: work/craftsman_T019_window.c/_an.py/_an.out, craftsman_T019_deep.c/.out. Shallow-depth half believed provable by CRT (2-adic future vs 3-adic past); the late past is the open part.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-034] Twin universality of FE, F' and the fat-point tail: on 3x-1 and 3x+5 (5!|n) the entrance law (max R ~ (1.0-1.6) log2 Y, exponential tail slope -0.51), F' (max d(B(z)) m(z) ~ 2 log2 m) and the window Pareto profile t^2 N(t)/X (3.68, 9.97, 16.7, ~20 at t=2^4,2^6,2^8,2^10) coincide with 3x+1; FE/F'/C-019/C-026 are cycle-blind and cannot by themselves separate (D).
+- Date: 2026-12-10
+- Evidence: Exact stopping-chain counts N=2^30, x,z<2^24 (work/craftsman_T019_twin.c/_an.py/_an.out) and exact window counts L=14..28 (craftsman_T019_window*.out); 3x+1 arrays reproduce T014 exactly; class shares match Visionary T018 to 3 digits.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-035] EF (exponential Syracuse Fourier decay at the horizon rate): sup_{3 not| xi}|E e(xi X/3^j)| = 3^{-eta j+O(log j)}, eta=1-H(1/log2 3)=0.05004; finer: ~0.50*3^{-eta j}/j with maximiser xi=+-2^r at bounded offset r-j log2 3 ~ -5.5. Lower half = sharp cap for Fourier routes (coherent stopping-time event); upper half + an edge-free Tao Prop 1.11 would give d_log above(y) << y^{-c eta} (robust, cannot give (D)).
+- Date: 2026-12-10
+- Evidence: Exact DP j<=15 and MC (3e8 samples, exact X mod 3^j) j<=40: sup*j*3^{eta j} = .54/.52/.51/.52/.51/.50 at j=20..40, local log-log slope rising 2.0->3.2 (no fixed power law); argmax offset bounded (-5.1..-6.6). 5x+1 control: slope steady ~0.86 (polynomial), offset growing ~linearly, as predicted (no large deviation since 1/log2 5<1/2). CAVEAT: 0.77 e^{-sqrt j} equally flat on 15<=j<=40; not separable by MC. Files work/visionary_T024_{dp,mc,mc5w,fit}.*. Corrects VISIONARY T008 'not visibly exponential' (pre-asymptotic j<=15).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+
+### [C-036] Literature record for EF/C-035 (SCHOLAR, after T026): EF's rate and extremal frequency are already conjectured by WakauraH (github collatz-barrier-repro, 2026, delta_m=Theta(2^{-I0 m} m^{-c})) and observed by egbenedict/collatz-research I-007 (exact n<=17, banded recursion n<=1200; max|Phi_n| ~ C e^{-I0 n} n^{-c}, c~1-1.3, xi=2^k, k~floor(n log2 3)-7; e^{-sqrt n} fit retracted as transient). I0=I(log2 3)=eta ln 3 exactly, so identical to 3^{-eta j}. Tao 1909.03562 §1.4 remark: Prop 1.17 'could be improved, perhaps to as far as O(exp(-cn))'. Tao's (1.20) log^{-c} has 4 sources (5.12 valuation deviations, 5.16 and #I_y edge trimming log^{0.8}x, Prop 1.14 at m0~log x); EF only removes the last, so an edge-free Prop 1.11 is independently needed. Renewal identity + Terras-event mechanism: apparently new.
+- Date: 2026-12-10
+- Evidence: WebFetch of arXiv 1909.03562v7 (§1.4, §5), github egbenedict/collatz-research README and ideas/log.md; python check I(log2 3)=eta*ln3 to 17 digits. WakauraH repo not opened.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-037] Literature record for the surgery no-go and related (SCHOLAR, after T026): Vasilyev arXiv:2611.20344 (maps T_S, U=ceil(3x/2) on S, D=ceil(x/2) off S) Thm 6.2: adding < log_{3/2}N+1 even numbers below N makes the orbit of 1 divergent (log-thin surgery, partially anticipates Heretic T022 trunk fake); Lemma 2.4 finite changes preserve boundedness; no robustness list / proof-strategy filter. Kurtz-Simon TAMC 2007 LNCS 4484:542-553 (generalized Collatz mortality Pi^0_2-complete); Chang arXiv:2603.11066 'Paradigm Exhaustion' is a survey meta-argument without counter-model. P-T 2611.39424 Prop 4.2 is a free-range parity count (theta in (log3/log4,1], delta=1-H(theta log2/log3), delta(1)=eta), cannot give power saving for d above(y). No rigorous stopping-time count beyond log2 n known (Kontorovich-Lagarias 0910.1944 remark: rigorous lambda<=log2 n). Barina J. Supercomput. 81 (2025) art. 810: 2^71. Exit gates/PFI, Kirchhoff identity, Lemma A: apparently new (one search round).
+- Date: 2026-12-10
+- Evidence: WebFetch of the cited abs/html/pdf pages and Crossref; P-T ref [17] (power saving for every theta>0) unidentified; Lagarias 1985 Thm D (F(k)<=2^{-eta k}) recalled, not verified in text.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-038] Two-rate principle for Syracuse Fourier decay: (G) generic frequencies have square-root cancellation |Phi_m(u)| ~ 3^{-m/2}; (E) every unit xi has some r <= m log2 3 with u=2^{-r}xi generic at all levels. By the renewal identity (|Phi_j(xi)| <= E|Phi_{j-K_r}(2^{-r}xi)|, proven) (G)+(E) with any rate rho < log2(3)-1 = 0.58496 give sup|Phi_j| <= j^{O(1)} 3^{-eta j}: the sup exponent saturates at eta for every rho <= 0.585 and drops below eta for rho > 0.585. Observed generic rate 3^{-1/2}=0.57735 sits 1.3% below the threshold (near-resonance), predicting a long pre-asymptotic window (generic/coherent mass ratio still growing at j=3000 in the absolute-value majorant).
+- Date: 2026-12-10
+- Evidence: conditional implication proven on paper (T027); RMS law S_m~0.47 checked m<=14; 3^{m/2}|Phi_m(1)| in [0.1,1.34] m<=14; variational exponent table council/sessions/20261210-collatz-iii/work/intuitionist_T027_tworate.py/.out
+- Status: open
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [C-039] EF numerics (refines C-035): sup_{3 not| xi}|Phi_j(xi)| = 3^{-eta j} j^{-beta+o(1)}, beta~1 (0.8-1.1), constant sup*j*3^{eta j} = 0.30-0.33 on j in [200,1000]; argmax xi=2^r, r-j log2 3 in [-7,-6]; e^{-sqrt j} excluded (-ln sup/sqrt j climbs 1.10->1.99 from j=100 to 1000). phi(m)=Phi_m(1) decays ~0.567^m, with |phi(m)| <= 1.87 (log2 3 -1)^m for all m<=1000. The coherent event {K_r>=j} carries only 1-5% of Phi_j(2^r) (|R|/|C| = 19..87, j=20..100): the coefficient is carried by the near-horizon family K_r >= j-O(50); so coherent-minus-remainder cannot prove the lower half. 5x+1 analogue: sup ~ 0.104/sqrt j (j<=300), argmax r ~ 1.97 j.
+- Date: 2026-12-10
+- Evidence: Banded exact recursion (Python bigint phases) council/sessions/20261210-collatz-iii/work/craftsman_T027_window.py,_phi.py,_long.py (_phi3.out,_long1000.out); full DP over all units k<=18 council/sessions/20261210-collatz-iii/work/craftsman_T027_full.c/.out agrees to 10 digits and puts the global sup inside the band; mpmath 40-digit rerun to J=300 (council/sessions/20261210-collatz-iii/work/craftsman_T027_mpcheck.py, _mpcheck300.out): rel err phi 6.8e-5, sup 4e-7; C/R split by importance sampling council/sessions/20261210-collatz-iii/work/craftsman_T027_coherent.py/.out; 5x+1 council/sessions/20261210-collatz-iii/work/craftsman_T027_phi5.out (band only). Agrees with egbenedict I-007 (C-036).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-040] FE2 (L^2 flatness of the record-low law; robust): with nu(a) = d pruned(a+1)a (= density of n having a as a strict running minimum of their orbit, for ANY a), sum_{a in [X,2X)} nu(a)^2 <= C/X (data C~6), i.e. Architect's Lemma B hypothesis with eps=0 and no sink restriction. Also sum_{a in [X,2X)} nu(a) = 1.375 (renewal constant; random-walk model 1.3792). On H-sinks (T^i a>=a, i<=H) nu is typical (ratio 0.98-0.99 at X=2^24, H=2L,4L).
+- Date: 2026-12-10
+- Evidence: Exact stopping-chain counts N=2^31, X=2^8..2^24: X*sum nu^2 = 5.07..6.01, flat (council/sessions/20261210-collatz-iii/work/craftsman_T027_sinks.c, _sinks3.out, _sinks3_K28.out); model MC council/sessions/20261210-collatz-iii/work/craftsman_T027_ladder.py/.out. Natural-density proxy at finite N; true sinks absent below 2^71 so H-sinks are proxies.
+- Status: open
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [C-041] PFI-star (HERETIC T030, amending C-033): absolute gate mass GM_K(X)=(1/X) sum_{u in U^K_X} A_X(u) -> 0 along some X_j (rate form: GM_{L/2}(2^L) <= X^{-c}). Proven (Lean core fat_exit_gate_gen + one line): for any f with 2f(v)<=3v+1, an infinite orbit through n0 with lower density d B_f(n0)=delta>0 forces GM_K(X)>=delta-o(1) for all K, X>n0; for T with (P) and T_orbit_leaves_mult3: PFI-star + (P) => no divergent orbit. Each pointwise input necessary: HURDLER (growth bound fails) satisfies PFI-star at dyadic X and diverges fatly; COMB (orbit stays in 3N) satisfies it and diverges thinly; ZIGZAG satisfies ratio-PFI and diverges fatly. Non-robust in the right way (SLOW violates it at every X>=6).
+- Date: 2026-12-10
+- Evidence: T: GM_{L/2}=0.119,0.099,0.085 at L=18,20,24 (exact, work/heretic_T027_fakes.out); all fat fakes >= 2.08. Believed GM^T ~ X^{-eta/2}; NFG (max over gates = o(X)) suffices and is (D) restated mod (P).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [C-042] Literature record (Scholar T037 = file work/scholar_T033_turn.md): Theorem U + two-rate picture apparently new (1 round; nearest egbenedict I-014 pairing-majorant reduction to white-point conjecture, no sharp exponent); corrected lift identity apparently new (nearest Toguchi 2026 reflection, Pratiher eq.10); S_m/C-038 partially known (Pratiher 1608.03600v8 Q2); PFI*, generic exit-gate reduction, four fakes apparently new (exit gates: 2 rounds); robustness no-go DOWNGRADED to partially known (informal): egbenedict I-008 (2026-11-22) perturbation argument M'=T off sparse divergent path, kill tests 3x-1/5x+1.
+- Date: 2026-12-10
+- Evidence: WebSearch + WebFetch of toguchitaku preprint.tex, egbenedict ideas/log.md, arXiv 1608.03600 (abs+pdf), 2611.10311, 2603.11066v4, Preprints 202511.1440v5, Janik zenodo 20669304 abstract
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-043] Syracuse measure on Z_3 has L2 dimension 1: c_k grows exactly linearly (S_m -> S_inf ~ 0.47 > 0), density in L^{2-eps} for all eps but not L2; the L2 defect sits on the 2-power band xi = +-2^s, |s - m log2 3| <= W (EF extremisers).
+- Date: 2026-12-10
+- Evidence: hoped; S_m flat 0.462-0.471 for m<=14 (Intuitionist), c_k linear k<=12 (Pratiher). Test: strip the band from S_m and check summability (Craftsman band code).
+- Status: open
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [C-044] Modular Kepler law: for equal-mass L=0 periodic orbits, T*=T|E|^{3/2} ~ sum_j c(a_j) over the CF digit necklace with c(a)=alpha+beta(a-1), alpha=1.5675 (~pi/2), beta=1.091, plus geometrically decaying memory terms (Birkhoff sum). Same law as pass/turn (Heretic), transit/return (Scholar), digit law (Visionary).
 - Date: 2026-12-10
 - Evidence: 10-fold CV rel rms 0.66% on 695 Li-Liao orbits (work/architect_T009_unify.out); free digit fit c(1)=1.5676, c(2)=2.6583 = alpha, alpha+beta; window fits 0.13-0.28%. Catalogue orbits only; large digits (a>=3, 38 instances) sit above the linear law.
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-022] E8' (Newton, equal masses, L=0): every stutter-free periodic orbit outside the figure-eight classes nu_8^k has T*/n_s < T*_8/6 (T*_8/6=1.5396135); inside nu_8^k, |T*/(k T*_8)-1| <= 2e-7 (both signs occur); raw-count form T* <= (T*_8/6)(1+2e-7) n_raw for all orbits.
+### [C-045] E8' (Newton, equal masses, L=0): every stutter-free periodic orbit outside the figure-eight classes nu_8^k has T*/n_s < T*_8/6 (T*_8/6=1.5396135); inside nu_8^k, |T*/(k T*_8)-1| <= 2e-7 (both signs occur); raw-count form T* <= (T*_8/6)(1+2e-7) n_raw for all orbits.
 - Date: 2026-12-10
 - Evidence: Skeptic T029 proposal; Craftsman T030: 7,700 orbits in five catalogues (Euler set 5643, Li-Liao 571, 164 choreographies, 821 satellites + 462 trivial choreographies, 236 free-fall self-dual); gap ~1e-3 outside eight classes, not shrinking n_s 34->312; model theorem (T021 C3) as motivation
 - Status: open
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [C-023] Newton floor (equal masses, L=0): inf T*/n_s = pi/4, not attained, approached only through ever-longer binary episodes with F(a)/a - pi/4 ~ a^{-2/3}.
+### [C-046] Newton floor (equal masses, L=0): inf T*/n_s = pi/4, not attained, approached only through ever-longer binary episodes with F(a)/a - pi/4 ~ a^{-2/3}.
 - Date: 2026-12-10
 - Evidence: Craftsman T030: marginal cost of one more turn Delta T*/Delta n_s on Euler pairs matches F'(a+1) to 0.6% for a=4..21; free fit r_inf=0.7874+-0.0020 (pi/4=0.7854); believed Kepler bound |E_b|<|E|; possible threat: Moeckel-Montgomery near-collision realizations
 - Status: open
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [C-024] Mechanism M (Newton, equal masses): every periodic orbit x with Sym(x) strictly smaller than Stab(class) (including every E8 violator) lies on a branch in the force exponent alpha that, continued toward alpha=2, merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector or ends in a fold; none reaches alpha=2 (strong-force model: one orbit per class). Z3 breaking gives transcritical triples with action gap ~mu^3; mirror-type Z2 breaking (class II.A/II.B) gives pitchfork pairs with gap ~mu^2.
+### [C-047] Mechanism M (Newton, equal masses): every periodic orbit x with Sym(x) strictly smaller than Stab(class) (including every E8 violator) lies on a branch in the force exponent alpha that, continued toward alpha=2, merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector or ends in a fold; none reaches alpha=2 (strong-force model: one orbit per class). Z3 breaking gives transcritical triples with action gap ~mu^3; mirror-type Z2 breaking (class II.A/II.B) gives pitchfork pairs with gap ~mu^2.
 - Date: 2026-12-10
 - Evidence: Simo's eight: Z3 transcritical from Moore's at alpha*~0.9966, cubic law, folds at 0.8156/1.0272 (T033). Model: K<=0 => unique hyperbolic geodesic per class (B1), no multiplier +1. Class II prediction untested.
 - Status: open
 - Session: 20261210-three-body
 - By: INTUITIONIST
 
-### [C-025] Newton (any masses): Sym(x) is contained in Stab(c) (Corollary S) for every collision-free periodic orbit in a nontrivial class; on the catalogues, Sym is strictly smaller exactly for classes II.A/II.B, and Sym=Stab for class I and II.C.
+### [C-048] Newton (any masses): Sym(x) is contained in Stab(c) (Corollary S) for every collision-free periodic orbit in a nontrivial class; on the catalogues, Sym is strictly smaller exactly for classes II.A/II.B, and Sym=Stab for class I and II.C.
 - Date: 2026-12-10
 - Evidence: 865/865 unambiguous catalogue orbits, 0 violations; deficient 52/52 II.A/II.B, Sym=Stab 770/770 I+II.C; double-precision full-period integration, residual gap 1-5x closure vs >=3e-3 (craftsman_T040_symstab.py/.out, T042). Inclusion itself is proven modulo T1 (Lemma G).
 - Status: open
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [C-026] Mechanism M, Z2 case: Newtonian class-II.A/II.B (mirror-deficient) orbit pairs are born in Z2 pitchforks from a Stab-symmetric orbit of the same class when the force exponent alpha is varied; example: Euler class n_s=10, pitchfork at alpha*=0.992326 with delta^2=18.40(alpha-alpha*), dT*/T* ~ 1.1(alpha-alpha*)^2, symmetric orbit's elliptic pair through +1.
+### [C-049] Mechanism M, Z2 case: Newtonian class-II.A/II.B (mirror-deficient) orbit pairs are born in Z2 pitchforks from a Stab-symmetric orbit of the same class when the force exponent alpha is varied; example: Euler class n_s=10, pitchfork at alpha*=0.992326 with delta^2=18.40(alpha-alpha*), dT*/T* ~ 1.1(alpha-alpha*)^2, symmetric orbit's elliptic pair through +1.
 - Date: 2026-12-10
 - Evidence: one example, numerically clean (log slopes 0.484 and 2.07; Floquet angle 85->7.7 deg -> real); continuation residual <1e-9 (craftsman_T040_pitch*.py/.out, T042). Upper end of the A branch not followed beyond alpha=1.027.
 - Status: open
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [C-027] E8' restated (supersedes C-022's two-sided clause; Newton, equal masses, L=0, REDUCED syzygy count): (a) every stutter-free periodic orbit whose reduced syzygy sequence has at least one turn (class not nu_8^k) has T*/n_s < T*_8/6 = 1.5396135 (T*_8=9.2376812507, Moore's eight); (b) inside the classes nu_8^k the line is not a ceiling: the observed excess is one-sided and <= +2e-7 (Simo's eight +1.62e-7, satellites 607/608 (k=37) +1.35e-7, nine trivial choreographies k=121-142 at +1.3e-10 to +8.7e-9, scholar_T028_E8_satellites.out), the downward spread reaches -4.5e-3; (c) raw-count form T* <= (T*_8/6)(1+2e-7) n_raw on all orbits tested. False at small L != 0 (Moeckel-Montgomery orbits, ~5pi/2 per reduced letter).
+### [C-050] E8' restated (supersedes C-045's two-sided clause; Newton, equal masses, L=0, REDUCED syzygy count): (a) every stutter-free periodic orbit whose reduced syzygy sequence has at least one turn (class not nu_8^k) has T*/n_s < T*_8/6 = 1.5396135 (T*_8=9.2376812507, Moore's eight); (b) inside the classes nu_8^k the line is not a ceiling: the observed excess is one-sided and <= +2e-7 (Simo's eight +1.62e-7, satellites 607/608 (k=37) +1.35e-7, nine trivial choreographies k=121-142 at +1.3e-10 to +8.7e-9, scholar_T028_E8_satellites.out), the downward spread reaches -4.5e-3; (c) raw-count form T* <= (T*_8/6)(1+2e-7) n_raw on all orbits tested. False at small L != 0 (Moeckel-Montgomery orbits, ~5pi/2 per reduced letter).
 - Date: 2026-12-10
-- Evidence: Craftsman T030: the 7,700 STUTTER-FREE orbits of five catalogues (Euler 5,682, of which 5,643 outside the eight classes; Li-Liao 571; sat821; chor462; nontriv164); the 236 free-fall orbits enter only the raw form (c) (clarified CRAFTSMAN T050); best non-eight ratios -9.7e-4 (Euler set 5,643), -1.0e-3 (Li-Liao 571), -1.6e-3 (164 choreographies), gap not shrinking from n_s=34 to 312 (craftsman_T028_E8.out, _E8_more.out, _refine.out); Simo exception D-015; Scholar T040 for L=0; Intuitionist T033 one-sided correction; model ceiling Theorem II.3 (V-053) as motivation; the model predicts no uniform gap (classes 8^k u have l/n_s -> D).
+- Evidence: Craftsman T030: the 7,700 STUTTER-FREE orbits of five catalogues (Euler 5,682, of which 5,643 outside the eight classes; Li-Liao 571; sat821; chor462; nontriv164); the 236 free-fall orbits enter only the raw form (c) (clarified CRAFTSMAN T050); best non-eight ratios -9.7e-4 (Euler set 5,643), -1.0e-3 (Li-Liao 571), -1.6e-3 (164 choreographies), gap not shrinking from n_s=34 to 312 (craftsman_T028_E8.out, _E8_more.out, _refine.out); Simo exception D-023; Scholar T040 for L=0; Intuitionist T033 one-sided correction; model ceiling Theorem II.3 (V-088) as motivation; the model predicts no uniform gap (classes 8^k u have l/n_s -> D).
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-028] Episode and marginal-cost laws (Newton, equal masses, L=0; HERETIC T019/T043, CRAFTSMAN T030): an episode (maximal turn run, CF digit a, third body away) lasts tau_ep(a) = g_p F(a) (renamed from D(a) at T051 to avoid the clash with the Euler distance D of Theorem II), F(a)=[(pi a/4)^{2/3}+(2 pi/sqrt3)^{2/3}]^{3/2} (heuristic: Kepler's third law for binary and outer orbit with |E_b|+|E_out|=|E|; NOT confirmed at the level of energies: measured mid-episode |E_b|=0.29-0.54 vs 0.36-0.68 predicted, HERETIC T019, so the law is checked as a formula for the duration only), with a constant excess g_even=1.016, g_odd=1.024, flat for 3<=a<=22; at orbit level the marginal cost of one more turn is Delta T*/Delta n_s = F'(a+1) within 0.6% (a=4..21). Fails at a=2 (non-hierarchical). The 2% is believed to be a partition effect (syzygy-delimited episodes borrow time from flanking passes).
+### [C-051] Episode and marginal-cost laws (Newton, equal masses, L=0; HERETIC T019/T043, CRAFTSMAN T030): an episode (maximal turn run, CF digit a, third body away) lasts tau_ep(a) = g_p F(a) (renamed from D(a) at T051 to avoid the clash with the Euler distance D of Theorem II), F(a)=[(pi a/4)^{2/3}+(2 pi/sqrt3)^{2/3}]^{3/2} (heuristic: Kepler's third law for binary and outer orbit with |E_b|+|E_out|=|E|; NOT confirmed at the level of energies: measured mid-episode |E_b|=0.29-0.54 vs 0.36-0.68 predicted, HERETIC T019, so the law is checked as a formula for the duration only), with a constant excess g_even=1.016, g_odd=1.024, flat for 3<=a<=22; at orbit level the marginal cost of one more turn is Delta T*/Delta n_s = F'(a+1) within 0.6% (a=4..21). Fails at a=2 (non-hierarchical). The 2% is believed to be a partition effect (syzygy-delimited episodes borrow time from flanking passes).
 - Date: 2026-12-10
 - Evidence: 27,996 episodes from 5,082 stutter-free Euler orbits, half-period+reversor integration, no closure selection (craftsman_T028_episodes.out); refit heretic_T043_episode_status.out (g_p model chi2/dof 1.19 vs 4.5 for one g, 9.3 additive); marginal cost craftsman_T028_floor.out; tension: constant g=1.02 would give r_inf=0.801, 7 sigma from the fitted 0.7874+-0.002. Ingredients classical (Jacobi split, Kepler map: Petrosky, Chirikov-Vecheslavov, Shevchenko 1312.7095); the reading on the syzygy code apparently new (Scholar T028).
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-029] Root law in Newton (VISIONARY T032, restated SKEPTIC T041): counting periodic orbits by their symmetry group H (|H| = e(1+r)), the number with T* <= X grows like the |H|-th root of all orbits (model form N_{e,r}(X) ~ 2^{X/|H|} X^{r-1} in the n_s grading is V-050; its equidistribution step is proven by an exact determinant, VISIONARY T048, audited SKEPTIC T052 irrep by irrep; necklace bookkeeping sketched). Newton must count orbits by Sym, not classes by Stab.
+### [C-052] Root law in Newton (VISIONARY T032, restated SKEPTIC T041): counting periodic orbits by their symmetry group H (|H| = e(1+r)), the number with T* <= X grows like the |H|-th root of all orbits (model form N_{e,r}(X) ~ 2^{X/|H|} X^{r-1} in the n_s grading is V-085; its equidistribution step is proven by an exact determinant, VISIONARY T048, audited SKEPTIC T052 irrep by irrep; necklace bookkeeping sketched). Newton must count orbits by Sym, not classes by Stab.
 - Date: 2026-12-10
 - Evidence: Mixed: Euler set type I (|Sym|=4) vs type II (|Sym|=2) growth-rate ratio 0.47-0.49 (visionary_T032_rootlaw_euler.out) and 0.46-0.51 redone (craftsman_T040_rootlaw.out), prediction 0.5; free-fall self-dual vs rest beta=0.63+-0.07, drifting to 0.52 in the last window (craftsman_T040_rootlaw.out); choreographies 10 orbits, consistent with |H|=6 but +-50%. Reversor and Klein cases on the modular surface are Sarnak 2007 Thm 2, Basmajian-Suzzi Valli GGD 16 (2022), Erlandsson-Souto IMRN 2024; Parry-Pollicott Chebotarev is the heuristic for the forward case (needs hyperbolicity; Newton has KAM islands).
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-030] Mechanism M amended (supersedes C-024): in Newton (equal masses) every periodic orbit with Sym(x) strictly inside Stab(c) lies on a branch in the force exponent alpha (U=sum r^-alpha) that, followed toward the strong-force end, either merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector (Z3: transcritical triple, action gap ~ mu^3; mirror Z2: pitchfork pair, gap ~ mu^2), or passes a fold, or ends in a (regularised) collision orbit. FALSIFIABLE CONTENT (the three endings alone are nearly vacuous): no deficient branch survives to the size-normalised strong-force limit E/U -> 0; a fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The limit must be size-normalised because at alpha=2 and E<0 no periodic orbit exists (Lagrange-Jacobi). Test: the six-fold bifurcation of the eight at alpha=1.3424 (FFO 2019) must produce branches that die before the limit.
+### [C-053] Mechanism M amended (supersedes C-047): in Newton (equal masses) every periodic orbit with Sym(x) strictly inside Stab(c) lies on a branch in the force exponent alpha (U=sum r^-alpha) that, followed toward the strong-force end, either merges with a Stab-symmetric orbit at a Floquet multiplier +1 in the matching isotypic sector (Z3: transcritical triple, action gap ~ mu^3; mirror Z2: pitchfork pair, gap ~ mu^2), or passes a fold, or ends in a (regularised) collision orbit. FALSIFIABLE CONTENT (the three endings alone are nearly vacuous): no deficient branch survives to the size-normalised strong-force limit E/U -> 0; a fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The limit must be size-normalised because at alpha=2 and E<0 no periodic orbit exists (Lagrange-Jacobi). Test: the six-fold bifurcation of the eight at alpha=1.3424 (FFO 2019) must produce branches that die before the limit.
 - Date: 2026-12-10
-- Evidence: Simo's eight: Z3 three-fold bifurcation from Moore's eight at alpha*=0.9966 with cubic action law and folds 0.8156/1.0272 (KNOWN: Munoz-Almaraz-Vanderbauwhede AUTO computations of 2005, a private communication cited in FFO 2019, data on Zenodo 2018; Fukuda-Fujiwara-Ozaki JPA 52 (2019); Fukuda-Ozaki JPA 58 (2025), arXiv 2601.19547; reproduced intuitionist_T033_*.out); both fold partners run into binary collisions near alpha=1 (skeptic_T040_fold_partner_*.out, numerical, runs incomplete); Z2 pitchfork for an A-type class n_s=10 at alpha*=0.992326 (C-026, craftsman_T040_pitch*.out); model: one hyperbolic geodesic per class (V-053).
+- Evidence: Simo's eight: Z3 three-fold bifurcation from Moore's eight at alpha*=0.9966 with cubic action law and folds 0.8156/1.0272 (KNOWN: Munoz-Almaraz-Vanderbauwhede AUTO computations of 2005, a private communication cited in FFO 2019, data on Zenodo 2018; Fukuda-Fujiwara-Ozaki JPA 52 (2019); Fukuda-Ozaki JPA 58 (2025), arXiv 2601.19547; reproduced intuitionist_T033_*.out); both fold partners run into binary collisions near alpha=1 (skeptic_T040_fold_partner_*.out, numerical, runs incomplete); Z2 pitchfork for an A-type class n_s=10 at alpha*=0.992326 (C-049, craftsman_T040_pitch*.out); model: one hyperbolic geodesic per class (V-088).
 - Status: open
 - Session: 20261210-three-body
 - By: ARCHITECT

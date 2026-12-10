@@ -1,0 +1,11 @@
+j= 4 sup=0.17700 sup_minor=0.13472 (xi=11, xi/q=0.1358) rms_minor*3^(j/2)=0.760 |phi(j)|=0.11802 #major=26
+j= 5 sup=0.12927 sup_minor=0.09791 (xi=194, xi/q=0.7984) rms_minor*3^(j/2)=0.777 |phi(j)|=0.08602 #major=28
+j= 6 sup=0.09611 sup_minor=0.07242 (xi=179, xi/q=0.2455) rms_minor*3^(j/2)=0.797 |phi(j)|=0.01522 #major=32
+j= 7 sup=0.07587 sup_minor=0.05727 (xi=473, xi/q=0.2163) rms_minor*3^(j/2)=0.804 |phi(j)|=0.02124 #major=36
+j= 8 sup=0.06089 sup_minor=0.04606 (xi=4886, xi/q=0.7447) rms_minor*3^(j/2)=0.814 |phi(j)|=0.01098 #major=38
+j= 9 sup=0.04803 sup_minor=0.03621 (xi=14146, xi/q=0.7187) rms_minor*3^(j/2)=0.822 |phi(j)|=0.00389 #major=42
+j=10 sup=0.03828 sup_minor=0.02838 (xi=43462, xi/q=0.7360) rms_minor*3^(j/2)=0.827 |phi(j)|=0.00167 #major=44
+j=11 sup=0.03194 sup_minor=0.02354 (xi=50857, xi/q=0.2871) rms_minor*3^(j/2)=0.830 |phi(j)|=0.00025 #major=48
+j=12 sup=0.02646 sup_minor=0.01922 (xi=160763, xi/q=0.3025) rms_minor*3^(j/2)=0.833 |phi(j)|=0.00083 #major=52
+j=13 sup=0.02205 sup_minor=0.01574 (xi=465905, xi/q=0.2922) rms_minor*3^(j/2)=0.835 |phi(j)|=0.00055 #major=54
+j=14 sup=0.01913 sup_minor=0.01345 (xi=1463251, xi/q=0.3059) rms_minor*3^(j/2)=0.837 |phi(j)|=0.00014 #major=58

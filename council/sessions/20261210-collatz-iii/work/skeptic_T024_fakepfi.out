@@ -1,0 +1,20 @@
+map=T L=19 meanA=2.4747 flux=sum A/X=1.2373 maxA/X=0.0000
+  K= 4 g_K=0.20833 r_K=0.9532 maxA_on_U/X=0.0028  (X^{eta/2}=1.390)
+  K= 8 g_K=0.11889 r_K=0.9753 maxA_on_U/X=0.0028  (X^{eta/2}=1.390)
+  K= 8 g_K=0.11889 r_K=0.9753 maxA_on_U/X=0.0028  (X^{eta/2}=1.390)
+  K= 9 g_K=0.10226 r_K=0.9776 maxA_on_U/X=0.0028  (X^{eta/2}=1.390)
+map=fake L=19 meanA=4.4746 flux=sum A/X=2.2373 maxA/X=0.0000
+  K= 4 g_K=0.20834 r_K=2.6726 maxA_on_U/X=1.0000  (X^{eta/2}=1.390)
+  K= 8 g_K=0.11889 r_K=4.2988 maxA_on_U/X=1.0000  (X^{eta/2}=1.390)
+  K= 8 g_K=0.11889 r_K=4.2988 maxA_on_U/X=1.0000  (X^{eta/2}=1.390)
+  K= 9 g_K=0.10226 r_K=4.9113 maxA_on_U/X=1.0000  (X^{eta/2}=1.390)
+map=T L=22 meanA=2.4844 flux=sum A/X=1.2422 maxA/X=0.0000
+  K= 4 g_K=0.20833 r_K=0.9762 maxA_on_U/X=0.0005  (X^{eta/2}=1.464)
+  K= 8 g_K=0.11889 r_K=0.9576 maxA_on_U/X=0.0005  (X^{eta/2}=1.464)
+  K=10 g_K=0.08529 r_K=0.9483 maxA_on_U/X=0.0005  (X^{eta/2}=1.464)
+  K=11 g_K=0.08250 r_K=0.9549 maxA_on_U/X=0.0005  (X^{eta/2}=1.464)
+map=fake L=22 meanA=4.4844 flux=sum A/X=2.2422 maxA/X=0.0000
+  K= 4 g_K=0.20833 r_K=2.6816 maxA_on_U/X=1.0000  (X^{eta/2}=1.464)
+  K= 8 g_K=0.11889 r_K=4.2818 maxA_on_U/X=1.0000  (X^{eta/2}=1.464)
+  K=10 g_K=0.08530 r_K=5.7542 maxA_on_U/X=1.0000  (X^{eta/2}=1.464)
+  K=11 g_K=0.08250 r_K=5.9348 maxA_on_U/X=1.0000  (X^{eta/2}=1.464)

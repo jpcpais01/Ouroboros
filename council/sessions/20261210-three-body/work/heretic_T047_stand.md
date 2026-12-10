@@ -1,12 +1,12 @@
 ## I STAND BEHIND IT WITH CHANGES
 
-I read the whole of `writeup.md`, together with T043–T045. The mathematics of Theorems I and II is right, and §7 reproduces my T043 list faithfully. The body (§3–§6) mostly honours it too. The **abstract and title** do not: they restate Theorem I in exactly the forms §7 says we do not use. One sentence there repeats a refuted claim (D-017), and one drops the hypotheses (G1)–(G3). I also found three problems in my own material (§6.3 N-episode, §12) and two smaller honesty points (§5, §6.2).
+I read the whole of `writeup.md`, together with T043–T045. The mathematics of Theorems I and II is right, and §7 reproduces my T043 list faithfully. The body (§3–§6) mostly honours it too. The **abstract and title** do not: they restate Theorem I in exactly the forms §7 says we do not use. One sentence there repeats a refuted claim (D-025), and one drops the hypotheses (G1)–(G3). I also found three problems in my own material (§6.3 N-episode, §12) and two smaller honesty points (§5, §6.2).
 
 For every item below I give the section, the old text verbatim, and the new text.
 
 ### A. Required (they break the T043 list or a dead end)
 
-**A1. Abstract, Theorem I bullets: repeats D-017.** The current wording says every time-reversal symmetry gives reciprocity. That is false: reversors with $\det\rho=-1$ give $\phi_A$ instead (D-017, I.3, `Symmetry.reversor_split`).
+**A1. Abstract, Theorem I bullets: repeats D-025.** The current wording says every time-reversal symmetry gives reciprocity. That is false: reversors with $\det\rho=-1$ give $\phi_A$ instead (D-025, I.3, `Symmetry.reversor_split`).
 - Old: `- time-reversal symmetry is Sarnak's reciprocity;`
 - New: `- a time-reversal symmetry without a reflection of the plane makes the class reciprocal in Sarnak's sense; one with a reflection makes it ambiguous ($\phi_A$-fixed);`
 
@@ -32,7 +32,7 @@ For every item below I give the section, the old text verbatim, and the new text
 - Old: `$$D(a)=g_p\,F(a),\qquad`
 - New: `$$\tau_{\rm ep}(a)=g_p\,F(a),\qquad`
 
-  Also adjust C-028 in the notebook, where the same $D(a)$ appears.
+  Also adjust C-051 in the notebook, where the same $D(a)$ appears.
 
 ### B. Honesty of labels (strongly recommended)
 
@@ -44,9 +44,9 @@ For every item below I give the section, the old text verbatim, and the new text
 - §7.9. Old: `It is a model theorem modulo the equidistribution sketch, and a conjecture with mixed evidence in Newton.`
   New: `In the model it has a proof sketch whose equidistribution step is believed, and it is checked by exact enumeration to $\Sigma\alpha\le22$. In Newton it is a conjecture with mixed evidence.`
 
-**B2. §6.2, Conjecture M: the falsifiable clause of C-030 was dropped.** As written, the three alternatives (merge, fold, end in a collision orbit) cover nearly every way a one-parameter branch can end, so the conjecture is close to vacuous. Its content is the negative statement in C-030. One more possible ending is also not excluded: the branch escapes, with period or size unbounded.
+**B2. §6.2, Conjecture M: the falsifiable clause of C-053 was dropped.** As written, the three alternatives (merge, fold, end in a collision orbit) cover nearly every way a one-parameter branch can end, so the conjecture is close to vacuous. Its content is the negative statement in C-053. One more possible ending is also not excluded: the branch escapes, with period or size unbounded.
 - Old: `- ends in a regularised collision orbit.` followed by a blank line and `The strong-force limit must be taken size-normalised`
-- New: `- ends in a regularised collision orbit.` followed by a blank line, then `Its content is the negative statement: **no deficient branch survives to the size-normalised strong-force limit** (C-030). A fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The strong-force limit must be taken size-normalised`
+- New: `- ends in a regularised collision orbit.` followed by a blank line, then `Its content is the negative statement: **no deficient branch survives to the size-normalised strong-force limit** (C-053). A fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The strong-force limit must be taken size-normalised`
 
 **B3. Abstract, Theorem II bullets: "each met twice" is ambiguous.** The eight carries all three transposition reversors, so it is met twice in *each* of the three slices: six times in all. II.2 says 2-to-1 per slice.
 - Old: `- the Euler-ansatz slice is exactly the set of reciprocal classes, each met twice.`
@@ -81,7 +81,7 @@ The parts I contributed are correct as stated:
 - the rational-endpoints argument in §3.5 (I.4);
 - the elementary restrictions in §3.5;
 - the word-level satellite rule;
-- D-014, D-020, D-024 and D-025;
+- D-022, D-028, D-032 and D-033;
 - "no metric floor";
 - the $g_p$ refit numbers. I re-read `work/heretic_T043_episode_status.out`: $g=1.0159$ and $1.0159+0.0077$, $\chi^2/\text{dof}$ of 1.19, 4.53 and 9.33, $r_\infty$ prediction 0.8011. All match the text.
 

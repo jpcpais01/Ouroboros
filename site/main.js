@@ -28,6 +28,20 @@
     addEventListener("scroll", pick, { passive: true }); pick();
   }
 
+  /* council spines: one open by default, the hovered one takes over */
+  const spines = $$(".spines li");
+  if (spines.length) {
+    spines[0].classList.add("open");
+    const pick = (li) => spines.forEach((x) => x.classList.toggle("open", x === li));
+    spines.forEach((li) => { li.addEventListener("mouseenter", () => pick(li)); li.addEventListener("click", () => pick(li)); li.addEventListener("focus", () => pick(li)); });
+  }
+
+  /* session score: switch between sessions */
+  const tabs = $$(".how-tabs button");
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    tabs.forEach((x) => x.classList.toggle("on", x === b));
+    $$(".score-pane").forEach((p) => p.classList.toggle("on", p.dataset.s === b.dataset.s));
+  }));
   /* reveal on scroll */
   const rev = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); }

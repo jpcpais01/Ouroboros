@@ -1,0 +1,24 @@
+inclusion check over 4194295 trees z<2^22 (m(z)>=4): violations of c(z)<=E_Y(eps_Y(z)) = 0
+entry points all in [Y,2Y): True
+ratio c/E quantiles: [0.7755 1.     1.     1.    ]
+
+fattest tree per m-bin: z, m, d*m, Y, eps, Y*e_Y(eps), ratio d/e
+2^ 3: z=      40 m=      15 d*m=  6.92 Y=2^2 eps=       5 Ye=  2.99 ratio=0.618
+2^ 4: z=      46 m=      27 d*m= 11.68 Y=2^3 eps=      10 Ye=  3.69 ratio=0.937
+2^ 5: z=      74 m=      43 d*m=  7.53 Y=2^4 eps=      28 Ye=  3.06 ratio=0.917
+2^ 6: z=     236 m=     123 d*m=  9.38 Y=2^5 eps=      59 Ye=  2.44 ratio=1.000
+2^ 7: z=     380 m=     199 d*m= 10.54 Y=2^6 eps=      95 Ye=  3.39 ratio=1.000
+2^ 8: z=     346 m=     307 d*m= 18.09 Y=2^7 eps=     173 Ye=  7.54 ratio=1.000
+2^ 9: z=    2848 m=     999 d*m= 17.15 Y=2^8 eps=     356 Ye=  4.88 ratio=0.901
+2^10: z=    3152 m=    1659 d*m= 20.05 Y=2^9 eps=     788 Ye=  6.19 ratio=1.000
+2^11: z=    3844 m=    2215 d*m= 20.37 Y=2^10 eps=    1922 Ye=  9.42 ratio=1.000
+2^12: z=   19936 m=    7963 d*m= 23.54 Y=2^11 eps=    2492 Ye=  6.05 ratio=1.000
+2^13: z=   22754 m=   13483 d*m= 25.90 Y=2^12 eps=    6400 Ye=  8.95 ratio=0.879
+2^14: z=   42896 m=   25419 d*m= 24.15 Y=2^13 eps=   10724 Ye=  7.78 ratio=1.000
+2^15: z=  135928 m=   52975 d*m= 35.24 Y=2^14 eps=   16991 Ye= 10.90 ratio=1.000
+2^16: z=  299578 m=   93511 d*m= 30.67 Y=2^15 eps=   56171 Ye= 15.40 ratio=0.698
+2^17: z=  219964 m=  135471 d*m= 35.78 Y=2^16 eps=  109982 Ye= 17.31 ratio=1.000
+2^18: z=  646868 m=  362343 d*m= 44.72 Y=2^17 eps=  161717 Ye= 16.18 ratio=1.000
+2^19: z= 1332472 m=  778983 d*m= 38.54 Y=2^18 eps=  333118 Ye= 12.97 ratio=1.000
+2^20: z= 4171432 m= 1522459 d*m= 47.03 Y=2^19 eps= 1042858 Ye= 17.18 ratio=0.943
+2^21: z= 3647377 m= 3647377 d*m= 47.46 Y=2^20 eps= 2051650 Ye= 14.32 ratio=0.953

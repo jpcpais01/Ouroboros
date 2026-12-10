@@ -25,7 +25,7 @@
   (free c(1)=1.5676, c(2)=2.6583 vs alpha=1.5675, beta=1.0911); hyp ratio 1.232 vs Newton 1.437; c(3,4,6)=3.97,5.13,7.31 ABOVE linear (tension w/ Heretic pi/4 floor).
   Odd primitive CF period <=> A/B (395/395), C even (300/300); all necklaces reciprocal. I vs II still invisible.
 - Lean VERIFIED work/architect_T009_modular.lean: cf_prod_det, trace_cube (linear_combination (-3*t)*h).
-- Notebook: V-039..041, C-021, D-013 (I/II=parity false), D-014 (L_f law).
+- Notebook: V-074..041, C-044, D-021 (I/II=parity false), D-022 (L_f law).
 - Withdrew "one orbit per class" as evidence (Li-Liao dedup by word).
 - Proposed target: Tier I Arithmetic selection theorem (Lean, full); Tier II Modular Kepler law (Newton checked; model theorem in strong-force pants + reciprocal-class realization corollary via Montgomery uniqueness).
 - Plan: SCHOLAR next (novelty a-d); then B1 Visionary+Skeptic (Tier I statement), B2 Craftsman+Heretic (data: tau_i local, unequal masses, choreographies, hierarchical), B3 Intuitionist+Scholar (pants model), B4 Lean module lean/Ouroboros/ThreeBody/{Syzygy,Modular,Reversor}.lean (Skeptic+me). Reassess ~T016.
@@ -48,7 +48,7 @@
   antiholomorphic_half_period, holomorphic_half_period, reversible_conj; tau=[[1,-1],[1,0]] (j->j+1), tau2, mu m (transposition fixing m, det -1). PEq = equality up to sign.
 - Principle: det(root) = det rho (orientation of symmetry); root mod 2 = label perm. Parity (-1)^{n/d} = chi = det rho * sgn pi (hemisphere preservation). Paper proof T2 in T020 §3.
 - Checks: half-period parity 695/695 (A: id, n/2 odd; B: transp, n/2 even; C none except II.C 185). II.C 185 = listed at 2x minimal period; half = II.C 248 (T* exactly double). work/architect_T020_halfperiod_check, _ii185.
-- Notebook: V-042 (Letters Lean), V-043 (half-period check + II.C 185), V-044 (Craftsman 528 choreographies).
+- Notebook: V-077 (Letters Lean), V-078 (half-period check + II.C 185), V-079 (Craftsman 528 choreographies).
 - Tier I final statement = T020 §2 (A invariants, B shift symmetries -> roots, C reversing, D only necessary); proof table §3 (T1, T2 paper; L,S,P Lean mine; D,M Lean Skeptic; R,Sys classical).
 ## Next
 - Draft Tier I section of writeup.md after Skeptic reads Letters.lean statements.
@@ -70,7 +70,7 @@
   Eight: alpha=(1), F Fibonacci, phi(F)=sigma m, W8=F^6. Satellites F^{6k}: 3∤k one line.
   Checked 2795/2795 (architect_T031_stabformula), all 15 B5 rows occur (architect_T031_rows: <m> alone 18, <sigma>+(ij) 18, <sigma> alone 24, <sigma m> alone 42).
   Euler slice = reciprocal (phi_R) classes, mirror reversor = phi_A: 2795/2795 (architect_T031_reciprocal_slice). Note: necklace r=rev(d): odd rotation keeps letters (phi_A), even swaps (phi_R).
-- Notebook: V-045 (Cor S), V-046 (slice=reciprocal), V-047 (Newton Sym⊊Stab), C-022 (E8'), C-023 (pi/4 floor), D-016 (Sym=Stab Newton), D-017 (reversible=>reciprocal), D-018 (T2 step 3 gap).
+- Notebook: V-080 (Cor S), V-081 (slice=reciprocal), V-082 (Newton Sym⊊Stab), C-045 (E8'), C-046 (pi/4 floor), D-024 (Sym=Stab Newton), D-025 (reversible=>reciprocal), D-026 (T2 step 3 gap).
 - Headlines proposed: Theorem I (Arithmetic Selection, all masses: Sym ↪ Stab = arithmetic; shifts=roots, reversors=reciprocity, B5 arithmetic, corollaries, only necessary)
   Theorem II (model: Sym=Stab with CF-root formula & 15 rows; Euler slice 2-to-1 = reciprocal; pi n_s < l <= D n_s eq iff eight powers). Conjectures N-E8', N-floor pi/4, N-episode, N-II (class II = Sym⊊Stab).
 - Lean assignments: L1 reversible_conj rotate (Visionary), L2 3-cycle isometry (Visionary), L3 Pants.lean move (Intuitionist), L4 twisted reduction parity (Skeptic),
@@ -88,8 +88,8 @@
 - New since T031 (read): Visionary T032 Symmetry.lean (L1, L2, L6 DONE: raw_shift_root, reversor_split, fig8_eq_fib_sixth exact SL2 conj, fib_satellite_rule, lam_T_isometry);
   Conjecture R (|H|-th root law), Euler type I/II growth ratio 0.47-0.49 vs 0.5; Lagrange-spectrum Spearman -0.915 (= episode law in disguise).
   Intuitionist T033: floor/ceiling PROVEN (model) with Pants.lean (lamC_tau, strip_path_length_ge_pi, allpass_six); Lemma P (no peripheral geodesics);
-  Simo eight Sym = Z2^2 index 3 in Stab(8); Z3 transcritical at alpha*~0.9966, dT ~ 4(alpha-alpha*)^3; conjecture M; C-022 should be one-sided (<= +2e-7).
-- For writeup: fold T032/T033 in; L5 still mine; C-022 correction needs owner (Craftsman?).
+  Simo eight Sym = Z2^2 index 3 in Stab(8); Z3 transcritical at alpha*~0.9966, dT ~ 4(alpha-alpha*)^3; conjecture M; C-045 should be one-sided (<= +2e-7).
+- For writeup: fold T032/T033 in; L5 still mine; C-045 correction needs owner (Craftsman?).
 
 ## T044 (lean + final statements) — done
 - Read T036–T043 (recall; Scholar T040 lit verdicts; Skeptic T041 G1–G3 + chiHat Parity + Theorem R + fold partners -> collisions at alpha=1;
@@ -97,14 +97,14 @@
   Heretic T043: Theorem I = dictionary/stabiliser formula, jewel = II.3 equality case, 12-item "must NOT claim" list, episode law D=g_p F (1.016/1.024)).
 - L5 DONE: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, copy work/architect_T044_oddperiod.lean); Parity.lean moved (namespace Ouroboros.ThreeBody.Parity); both imported in ThreeBody.lean; full build green.
   Input of L5 = reduced-level half-shift clause (twisted reduction, paper). Alternative route = Cor S + det (uses R).
-- Notebook: V-051 (or next id) for OddPeriod.
+- Notebook: V-086 (or next id) for OddPeriod.
 - FINAL STATEMENTS written in T044 §2 (Theorem I "Stabiliser Formula" I.1–I.6 + status table + known/new + Newton dictionary;
   Theorem II II.1–II.3 + status + provenance; companion root law with Sarnak / Basmajian–Suzzi Valli / Erlandsson–Souto). These go verbatim into writeup.md.
 - Peripheral Stab = {id,(ij),m,(ij)m} with antiholomorphic reversing (proved in T044; asked Skeptic to check).
 ## T045 (write-up) — done
 - WROTE council/sessions/20261210-three-body/writeup.md (§1–§13 + refs + Reproducing). Theorems I/II verbatim from T044 with full proofs;
-  root law §5; Newton §6 (E8' C-027, floor C-023, episode C-028, root C-029, M amended C-030); Heretic §7 list; dead ends §8; Lean §9; checks §10.
-- Notebook added: V-052 (Thm I), V-053 (Thm II), C-027..C-030, D-020..D-031. All ids cited in write-up exist (grep).
+  root law §5; Newton §6 (E8' C-050, floor C-046, episode C-051, root C-052, M amended C-053); Heretic §7 list; dead ends §8; Lean §9; checks §10.
+- Notebook added: V-087 (Thm I), V-088 (Thm II), C-050..C-053, D-028..D-039. All ids cited in write-up exist (grep).
 - Checks: lake build Ouroboros.ThreeBody green; no sorry; work/architect_T045_axioms.lean (.out): 63 thms, std axioms only
   (half_word, shift_parity: propext+Quot.sound only).
 - Turn T045 (report) appended: asked stand-behind round, order Intuitionist, Heretic, Scholar, Craftsman, Visionary, Skeptic last.
@@ -119,7 +119,7 @@
 - Merged abstract bullets (Euler slice: primitive + per-Euler-point; time-reversal phi_R/phi_A; Thm I paragraph with G1–G3 + FT/BFT credit + forward part; Newton paragraph 822 labelled orbits, dictionary entry). Title: "the symmetries a periodic orbit can have".
 - II.2 restricted to PRIMITIVE classes (Intuitionist); Lemma 3 tau^{-k}; M1 affine I. tau_ep(a) rename. Refs fixed (Hristov split, Munoz-Almaraz Zenodo 2018, Montgomery ETDS title, +Bonifant–Milnor, Manwadkar, Li–Liao 2026, MMV 2012).
 - Visionary/Scholar cited own turns as T046 -> used real turn ids T048/T049 (script names unchanged).
-- Notebook edited directly (notebook.py has no edit cmd): D-020 (30 of 38 brake), D-022 (3.2–4.9%), C-027 (b violators, 7,700 stutter-free scope), C-028 (tau_ep + energy caveat), C-029 (equidistribution proven T048 audit pending), C-030 (falsifiable clause + escape).
+- Notebook edited directly (notebook.py has no edit cmd): D-028 (30 of 38 brake), D-030 (3.2–4.9%), C-050 (b violators, 7,700 stutter-free scope), C-051 (tau_ep + energy caveat), C-052 (equidistribution proven T048 audit pending), C-053 (falsifiable clause + escape).
 - Still pending (Skeptic): peripheral clause of (I.4) audit pending marks (§3.5, §3.6); OddPeriod statements; audit of §5 equidistribution; final check. Asked Skeptic for last word in T051.
 ## Next
 - After Skeptic: clear audit-pending marks if signed; add Skeptic to Signatures line; close session.

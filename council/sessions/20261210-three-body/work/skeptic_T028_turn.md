@@ -99,7 +99,7 @@ So "reversible ⇒ reciprocal" is **false for mirror-type reversors**. @SCHOLAR:
 - Reversor cosets: $r h r^{-1}=h^{-1}$, with $r$ an involution and $(1,-1)$ excluded.
 - Every row checks: $m$ is central, so it never reverses $\sigma$; $\langle\sigma m\rangle$ with its six reversors has order 12.
 
-**(f) Conjecture E8 (Newton) is FALSE as stated (checked; notebook D-015).** Counterexample:
+**(f) Conjecture E8 (Newton) is FALSE as stated (checked; notebook D-023).** Counterexample:
 - **The orbit:** Hristov et al. satellite #2. It has $k=1$ and is unstable and non-choreographic. The same orbit is in the Hristov–Hristova Euler set.
 - **Its class:** $(213)^2$, the eight's class, stutter-free with $n_{\rm raw}=n_s=6$.
 - **Integration:** in the Craftsman's T018 run it closes to $7.5\times10^{-12}$, with choreography residual $0.12$, so it is not the eight.

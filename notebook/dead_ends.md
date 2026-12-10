@@ -85,129 +85,184 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Kind: abandoned (not refuted)
 - Why: It is an identity: the conservation law log2 Z = (log2 X - j) + m log2 3 defines the 3-adic deficit as m log2 3, so needed depth = m identically. The content of C-017 is the conservation law and Tao Remark 1.16 (natural density needs fine-scale mixing of the entire affine map), not the ratio. (SCHOLAR T033)
 
-### [D-013] Class I vs II of Suvakov-Dmitrasinovic = parity of the primitive CF period (Sarnak type / negative Pell)
+### [D-013] Decoupling route to (UI)/C-022 (HERETIC T003 sec.2): 'given S_m only the last O(sqrt m) gaps feel the constraint', so the length-conditioned full-depth residue law g_{m,s} is L1-close to the unconditioned f_m
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Given S_m=s the gaps are exchangeable (all tilted to Geom(m/s)); the full-depth residue r=3^m a/2^s + c_w/2^s keeps ~79% of the word entropy and sees the tilt. Exact DP (work/heretic_T011_decouple.py/.out, m<=13): ||g_{m,s}-f_m||_1 = 0.54-0.70 at z=+0.9..+3.2, flat in m, also at depth m-3, vs Poisson noise 0.01-0.17. Long words give flatter laws; concentration sits in short words (z<0).
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [D-014] Proving (D) (or Collatz given (P)) through the 0-1 law for totally invariant sets / pair coalescence / triviality of the class function on the ends (Prop E picture), using only map-agnostic inputs (Tao/GGM stabilisation, existence C/Prop N, Lemma A, R, M, residue equidistribution, S1 shift-1 coalescence)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: 3x-1 twin (VISIONARY T018): n->-n conjugates 3x-1 on N to 3x+1 on -N in Z_2, so S1 (a Z_2 statement, Step 2 uses Tm>=m/2) transfers verbatim mod P-T/Leen; C via Sultanow Thm 1 (c>=-1, GGM); yet 3x-1 has 3 classes of density ~1/3 each (checked to 2^27). Any such argument would prove (P) false for 3x-1. Soft weakening also fails: S_q={frac(q log2 n)<1/2}, q convergent of log2 3, is x2-invariant, shift-stable, T-invariant up to ||q log2 3|| (checked, council/sessions/20261210-collatz-iii/work/visionary_T016_rotation.out). A class-based route needs cycle-rigidity; the cycle-blind face is G1 (fat points at large height), which survives the twin.
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+- Scope note (SKEPTIC T019): the no-go applies to routes to the 0-1 law / full Collatz (all classes), which imply no nontrivial cycles. It does NOT apply to the aperiodic-class form of (D): d_log(G)=0 for every grand class without a cycle (twin-safe, conjecturally true for 3x-1 too), which by Prop E equals 'no fat point along a forward orbit to infinity' (G1 on orbits).
+
+### [D-015] (N) restricted to growth points E={r: T^{L}r >= 2^L, L=bitlen r} (every divergent orbit visits E infinitely often, proven via the ceiling V-041) as an easier target than (N)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Growth points are not thin: max over E cap [Y,2Y) of Y d(B(r)) = 994 at Y=2^21 (overall 5406), growing ~sqrt(Y) like all points; |E cap [2^{L-1},2^L)|/2^{L-1} = .086 at L=22 matching the binomial prediction (VISIONARY T018, council/sessions/20261210-collatz-iii/work/visionary_T016_growth.py/.out, N=2^28).
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+
+### [D-016] Deriving G1 at large height (or (D), or a 0-1 law) from surgery-robust inputs (first-passage laws/Tao, Lemma A, Theorems C/M/R, Prop N, (P), S1, equidistribution, drift); includes Architect's D' (nu-mass vs counting mass of a class mod 3^k)
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: The trunk-surgery fake (V: heretic_T019_surgery.lean) satisfies every robust input whenever T does, yet has a divergent orbit with a positive-density class (fat points at every 3^k). Any such derivation would prove G1 for the fake. Robustness list argued in T022, pending Skeptic audit.
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [D-017] Exponential decay of Phi via the fixed odd/even pair-swap majorant B_m (Tao-style single-swap cancellation, phases discarded)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: B_m >= |Phi_m| is proven but decays only like m^{-0.6} on m<=16 (ratio per two levels creeping up .80->.90); the coherent 2-adic window + n=2 pairs (prob 1/4, no cancellation) dominate. Any EF proof must keep cross-swap phase information (L^2 / collision structure), not only single-swap |cos|. intuitionist_T027_pairmaj.out
+- Session: 20261210-collatz-iii
+
+### [D-018] C-030 prediction that for 5x+1 the FE statistic max_{[Y,2Y)} Y e_Y grows like a power of Y
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Exact 5x+1 stopping-chain counts (escape at 2^60), N=2^26,2^29, X=2^8..2^23: entering mass ->0 so FE/F'/Lemma B hold trivially; normalized conditional entrance law X*maxE/Etot = 8..24 (3x+1: 7..27) and X*sum nu^2/(sum nu)^2 = 2.2-2.9 (3x+1: 3.1), N-stable to 1-2%. FE is drift-blind. The gate fraction g_K does fail for 5x+1 (-> 0.27-0.30, no 2^{-eta K} decay), so Lemma G passes the drift filter. Files council/sessions/20261210-collatz-iii/work/craftsman_T027_sinks5*.out, craftsman_T027_gates.py/.out
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [D-019] Proving the lower half of EF (sup|Phi_j| >= 3^{-eta j}/poly j) as |coherent term E[e(Z);K_r>=j]| minus a triangle bound on the remainder sum_m P(K_r=j-m)|phi(m)|
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Coherent term is ~0.35 P(K_r>=j)/j but |remainder| is 19-87x larger numerically (j=20..100); weight ratio 1.71 x phi decay 0.567 = 0.97 so ~30-80 off-event terms add coherently; even with checked |phi(m)|<=1.87*0.585^m the triangle bound exceeds |C| by a factor ~j. Dual test-function route needs upper bounds on Phi_m (halves of EF entangled). Needs a spectral argument for the window transfer operator. council/sessions/20261210-collatz-iii/work/craftsman_T027_coherent.py/.out
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [D-020] C-033 in ratio form (r_K <= X^{o(1)}) as a standalone route to (D)
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: HERETIC T030 ZIGZAG fake: trunk of multiples of 3 making M(X)=X^eps (eps>=eta/2) round trips [0.9X,X)->[X,X+3M] per scale; growth bound, Lemma G, (P), all robust inputs hold (exceptional Log-mass y^{-1+eps}); class of density 1 diverges, yet r_K <= 2^{eta K}/M = O(1) (data: r=0.13-0.30 at L=20, M=4L). The flux proviso is load-bearing and non-robust; the right lemma is the product, absolute gate mass PFI-star. Not false for T (r~0.96).
+- Session: 20261210-collatz-iii
+
+### [D-021] Class I vs II of Suvakov-Dmitrasinovic = parity of the primitive CF period (Sarnak type / negative Pell)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: II.A (4) and II.B (10) orbits have odd primitive period like class I; the true split is A,B (odd, 395/395) vs C (even, 300/300). work/architect_T009_unify.out
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [D-014] T*=c*L_f (free-group word length) as a law of orbits
+### [D-022] T*=c*L_f (free-group word length) as a law of orbits
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: L_f depends on the labelling: |w_k|=n_s-m_k (Heretic T008, Scholar T007); max error 30.8% on 695 orbits vs 8.5% for the S3-invariant pass/turn law
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [D-015] Conjecture E8 (T021) as stated: every stutter-free equal-mass L=0 Newton orbit has T*/n_s <= T*_8/6, with equality only for the figure-eight
+### [D-023] Conjecture E8 (T021) as stated: every stutter-free equal-mass L=0 Newton orbit has T*/n_s <= T*_8/6, with equality only for the figure-eight
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Counterexample: Hristov et al. satellite #2 (k=1, unstable, non-choreographic; also in the Hristov-Hristova Euler set), class (123)^2, stutter-free n_raw=n_s=6, closure 7.5e-12 (Craftsman T018 integration), choreography residual 0.12: T*=9.23768275085126 > T*_8=9.23768125072455 (+1.62e-7 rel). Also sats 607/608 (8^37, +1.35e-7) and 9 trivial choreographies k=121..142 (<=+8.7e-9). The T021 check defined the eight's value as the MAX over n_s=6 orbits (circular) plus a 1e-7 tolerance. Lesson: Newton classes are not uniquely realized (the eight class has >=2 orbits), so model equality cases do not transplant. Surviving form: orbits with >=1 turn stay below by >=9.7e-4 (Euler set). Script work/skeptic_T028_E8_counterexample.py
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [D-016] Sym = Stab for Newtonian orbits (transplanting T021 Theorem B)
+### [D-024] Sym = Stab for Newtonian orbits (transplanting T021 Theorem B)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: class II.A/II.B orbits: the class has a mirror half-period symmetry the orbit lacks (53 orbits, Craftsman T030); Newtonian classes can carry several congruent orbits, same root as the E8 failure
 - Session: 20261210-three-body
 
-### [D-017] reversible => reciprocal for every reversor (T017)
+### [D-025] reversible => reciprocal for every reversor (T017)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: only holomorphic reversors (det rho=+1) force phi_R; mirror-type reversors give phi_A classes, 7354 random examples not reciprocal (Skeptic T029); deck lemma G: det P = det rho
 - Session: 20261210-three-body
 
-### [D-018] T2 step 3 of T020 (reduced sequence carries an automorphism with d m' = 0 mod n)
+### [D-026] T2 step 3 of T020 (reduced sequence carries an automorphism with d m' = 0 mod n)
 - Date: 2026-12-10
 - Kind: the ARGUMENT had a gap (idea may still be right)
 - Why: stutter cancellation has no canonical survivors; fails for proper powers (eight, pi=3-cycle, m'=1). Repaired at raw level + twisted cyclic reduction (Skeptic T029) and, for the algebraic part, by the deck lemma (Architect T031)
 - Session: 20261210-three-body
 
-### [D-019] Newton: the deficient set (Sym strictly inside Stab) is exactly Suvakov-Dmitrasinovic class II
+### [D-027] Newton: the deficient set (Sym strictly inside Stab) is exactly Suvakov-Dmitrasinovic class II
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: all 339 class II.C orbits tested (284 equal mass, 55 unequal) have Sym=Stab={id,(12)R}; deficiency is exactly II.A u II.B (craftsman_T040_symstab.out)
 - Session: 20261210-three-body
 
-### [D-020] The period T* is a function of the free homotopy class (any exact law on classes)
+### [D-028] The period T* is a function of the free homotopy class (any exact law on classes)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: 38 Euler-set orbits (T* from 14.57 to 70.74) all lie in the trivial class, 30 of them brake orbits (min K/|E| < 1e-4 over the half period; the other 8 have 5.4e-4 to 9.2e-2; work/craftsman_T046_trivial_brake.out, CRAFTSMAN T050); every periodic brake orbit is null-homotopic (raw words l l^rev; Lean prod_append_reverse_of_involutive, work/heretic_T019_brake.lean; the raw-word form itself is on paper); 1,187 stutter-free Euler classes hold >=2 orbits with median T* spread 0.19% (max 2.3%) (heretic_T019_classes); Simo/Moore pair in the eight class. Newton classes are not uniquely realised; only the strong-force model has one orbit per class. (HERETIC T019)
 - Session: 20261210-three-body
 - By: HERETIC
 
-### [D-021] Pass cost alpha = pi/2 exactly in the two-cost law T* ~ alpha P + beta R
+### [D-029] Pass cost alpha = pi/2 exactly in the two-cost law T* ~ alpha P + beta R
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Bootstrap on Li-Liao n_s bands gives alpha=1.5510, 1.5594, 1.5911 (+-0.001-0.003), drifting by 10 sigma; the pooled pi/2 to 4 digits is an averaging coincidence; Euler set gives c(1)=1.530; unequal masses: alpha tracks K_13, not K_12=pi/2 (craftsman_T018_alpha_boot.out, _unequal_models.out; CRAFTSMAN T018)
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [D-022] Two-cost law T* = alpha P + beta R as a universal period law (all masses, stutters allowed)
+### [D-030] Two-cost law T* = alpha P + beta R as a universal period law (all masses, stutters allowed)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
-- Why: Equal-mass phenomenon only: two-cost law 10-fold CV error 4.86%, 4.12%, 3.18% at m3=0.5, 0.75, 2 vs 0.66% at m3=1 (craftsman_T018_unequal_models.out; corrected from '1.2-3.2%' by CRAFTSMAN T050); stutter orbits off by -30.9% median (Euler set, 613 orbits; craftsman_T018_euler6333_diag.out); it is the a<=2 linearisation of the episode law (C-028); state Tier II as a Livsic class (roof + coboundary), stutter-free, equal masses (craftsman_T018_unequal_models.out, _euler6333.out; CRAFTSMAN T018, HERETIC T019)
+- Why: Equal-mass phenomenon only: two-cost law 10-fold CV error 4.86%, 4.12%, 3.18% at m3=0.5, 0.75, 2 vs 0.66% at m3=1 (craftsman_T018_unequal_models.out; corrected from '1.2-3.2%' by CRAFTSMAN T050); stutter orbits off by -30.9% median (Euler set, 613 orbits; craftsman_T018_euler6333_diag.out); it is the a<=2 linearisation of the episode law (C-051); state Tier II as a Livsic class (roof + coboundary), stutter-free, equal masses (craftsman_T018_unequal_models.out, _euler6333.out; CRAFTSMAN T018, HERETIC T019)
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [D-023] Literal locality of time: each syzygy interval costs alpha (pass) or beta (turn)
+### [D-031] Literal locality of time: each syzygy interval costs alpha (pass) or beta (turn)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: PP intervals bimodal (corner cuts <0.1 vs transits 1.9-2.8); class means give alpha=1.157, beta=2.773 vs orbit fit 1.565, 1.104; conditional std saturates at 0.30; residuals telescope (lag-1 autocorrelation -0.58): time is local only up to a coboundary in a non-topological variable (encounter depth) (craftsman_T018_analyze_times.out, _window_var.out, _block.out; CRAFTSMAN T018)
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [D-024] Period = hyperbolic length: T* = kappa * l_hyp(W) on the Gamma(2) pants (or any S3-symmetric hyperbolic pants)
+### [D-032] Period = hyperbolic length: T* = kappa * l_hyp(W) on the Gamma(2) pants (or any S3-symmetric hyperbolic pants)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Beats free-group word length (1.36-1.9% rms on small sets) but loses to pass/turn; hyperbolic pass/turn cost ratio 1.23 vs Newtonian 1.43; at large digits l_hyp grows like 2 log a while T* grows linearly in a (Kepler episodes) (heretic_T0xx_pants.py, HERETIC T008 sec.5; VISIONARY T005 predicted the failure; CRAFTSMAN T018 large digits)
 - Session: 20261210-three-body
 - By: HERETIC
 
-### [D-025] Episode law with an additive correction, D(a) = F(a)(1+O(1/a)) or D = F + delta(a)
+### [D-033] Episode law with an additive correction, D(a) = F(a)(1+O(1/a)) or D = F + delta(a)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
-- Why: Additive constant chi2/dof 9.3, F + c a chi2/dof 12.5; the data prefer a constant multiplicative excess g_p F with g_even=1.016, g_odd=1.024 (chi2/dof 1.19), flat for 3<=a<=22 (heretic_T043_episode_status.out; CRAFTSMAN T030, HERETIC T043). Replaced by C-028.
+- Why: Additive constant chi2/dof 9.3, F + c a chi2/dof 12.5; the data prefer a constant multiplicative excess g_p F with g_even=1.016, g_odd=1.024 (chi2/dof 1.19), flat for 3<=a<=22 (heretic_T043_episode_status.out; CRAFTSMAN T030, HERETIC T043). Replaced by C-051.
 - Session: 20261210-three-body
 - By: HERETIC
 
-### [D-026] Within the eight-satellite classes nu_8^k the T* spread grows linearly in k
+### [D-034] Within the eight-satellite classes nu_8^k the T* spread grows linearly in k
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Spread erratic, 0.002 to 1.0 (largest at k=83), not linear in k; the right quantity is the one-sided excess over k T*_8, <= +2e-7 on all data (craftsman_T028_satspread.out; SCHOLAR T028 conjecture, CRAFTSMAN T030)
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [D-027] (B2c) in Newton: if the class W is a proper square then T is not the minimal shape period
+### [D-035] (B2c) in Newton: if the class W is a proper square then T is not the minimal shape period
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Newton has satellites in square (indeed power) classes with minimal period; the correct statement is the immediate one: a holomorphic pi=id half-period symmetry means shape period T/2 (SKEPTIC T029)
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [D-028] Lemma G part 1 for any continuous closed curve (no nontriviality hypothesis)
+### [D-036] Lemma G part 1 for any continuous closed curve (no nontriviality hypothesis)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Constant curve at a Lagrange point L+ with g=sigma, d=1: W=1 has no root h with phi(h)=sigma; isosceles brake orbits fail the same way with (ij)m. The proof silently used phi(h^d)=g^d=id. Repair G1: class nontrivial, then g^d=id because fixed sets of nontrivial elements of G carry only null-homotopic loops (SKEPTIC T041)
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [D-029] Raw-count floor: inf T*/n_raw > 0 (counting stutters)
+### [D-037] Raw-count floor: inf T*/n_raw > 0 (counting stutters)
 - Date: 2026-12-10
 - Kind: the CLAIM is false
 - Why: Moeckel-Montgomery orbits at small L != 0 spend ~5pi/2 per reduced letter while a near-collision passage adds arbitrarily many stutters, so T*/n_raw -> 0; use the reduced count for floors and the raw count only for ceilings (SCHOLAR T040, from Nonlinearity 28 (2015), arXiv 1412.2263)
 - Session: 20261210-three-body
 - By: SCHOLAR
 
-### [D-030] Conjecture M (C-024) in its T033 form: every deficient branch, continued in alpha toward 2, merges or folds
+### [D-038] Conjecture M (C-047) in its T033 form: every deficient branch, continued in alpha toward 2, merges or folds
 - Date: 2026-12-10
 - Kind: abandoned (not refuted)
-- Why: Superseded by C-030: both fold partners of the Simo branch appear to end in binary-collision orbits near alpha=1 (skeptic_T040_fold_partner_*.out, runs incomplete), and alpha=2 at E<0 is singular (Lagrange-Jacobi: no periodic orbit), so the limit must be size-normalised (SKEPTIC T041, HERETIC T043)
+- Why: Superseded by C-053: both fold partners of the Simo branch appear to end in binary-collision orbits near alpha=1 (skeptic_T040_fold_partner_*.out, runs incomplete), and alpha=2 at E<0 is singular (Lagrange-Jacobi: no periodic orbit), so the limit must be size-normalised (SKEPTIC T041, HERETIC T043)
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [D-031] Suvakov's azimuth argument for the satellite rule 3 not| k (CMDA 2014)
+### [D-039] Suvakov's azimuth argument for the satellite rule 3 not| k (CMDA 2014)
 - Date: 2026-12-10
 - Kind: the ARGUMENT had a gap (idea may still be right)
 - Why: Azimuthal winding about the Lagrange poles is not a homotopy invariant on the pants (the poles are not removed). The rule is true: repaired at word level (s=(012)^{2k}, shift by 2k relabels j -> j+2k; ARCHITECT T020, HERETIC T043) and by trace parity (Modular.fig8_satellite_rule, Symmetry.fib_satellite_rule) (SCHOLAR T017)

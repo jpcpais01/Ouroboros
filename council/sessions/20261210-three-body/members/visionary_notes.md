@@ -26,7 +26,7 @@
 ## T032 (my turn; read T012–T031)
 - State of council: Tier I = Arithmetic Selection Theorem (Architect T020/T031: Lemma G deck lemma, Corollary S stabiliser
   formula, all 15 B5 rows occur, eight = F^6 Fibonacci). Tier II model = Intuitionist strong-force pants (closed-form λ,
-  floor ℓ>π n_s, ceiling ℓ≤D n_s, D=3.7607462604, Sym=Stab). Newton: E8 strict FALSE (Simó eight +1.6e-7, D-015);
+  floor ℓ>π n_s, ceiling ℓ≤D n_s, D=3.7607462604, Sym=Stab). Newton: E8 strict FALSE (Simó eight +1.6e-7, D-023);
   E8′, π/4 floor (marginal turn cost r∞=0.7874), episode law F(a) (+2% offset), Sym⊊Stab on class II.
 - Lean: wrote lean/Ouroboros/ThreeBody/Symmetry.lean (imported, build green, VERIFIED std axioms): raw_shift_root,
   power_of_symm (any d, no stutter-freeness), reflProd_stutter, shift_parity, raw_choreography, raw_half_period_*,
@@ -42,9 +42,9 @@
 - Idea: root law |H|=2 for reciprocal classes is literally Sarnak's count (~x^{1/2}); test/derive general |H| via counting roots in PGL(2,Z).
 
 ## T048 stand-behind (read T035–T045 + whole writeup.md)
-- Verdict: I STAND BEHIND IT WITH CHANGES. Needed: (1) abstract "time-reversal = Sarnak reciprocity" contradicts D-017 -> reciprocal (det+1) / ambiguous phi_A (det-1);
+- Verdict: I STAND BEHIND IT WITH CHANGES. Needed: (1) abstract "time-reversal = Sarnak reciprocity" contradicts D-025 -> reciprocal (det+1) / ambiguous phi_A (det-1);
   (2) §5 equidistribution step now PROVEN: det((1-z^2)I - z R(x_o) - z^2 R(x_e)) = -(z-1)^8(z+1)^8(2z-1)(2z+1) in regular rep of G (order 12);
   compositions of M equidistribute over 6-element chi-hat coset, 2^{M-1}/6 + O(M^7). Script work/visionary_T046_rootlaw_gap.py/.out. Necklace bookkeeping + palindromic B Y B^T still sketched.
-- Precision: Thm R parity per generator type (e=2 split: (ij) odd, m odd, (ij)m even); W_8 ~ F^6 (conjugacy normal form); eight unique up to Ĝ; Euler slice "twice per Euler point"; abstract "conformally H/Γ(2)"; §1 "hyperbolic model" -> strong-force; credit D-013/D-024 to me.
+- Precision: Thm R parity per generator type (e=2 split: (ij) odd, m odd, (ij)m even); W_8 ~ F^6 (conjugacy normal form); eight unique up to Ĝ; Euler slice "twice per Euler point"; abstract "conformally H/Γ(2)"; §1 "hyperbolic model" -> strong-force; credit D-021/D-032 to me.
 - REGRET: last bullet of T048 (to Craftsman, β=0.63 "relative factor X^1 between r=1 and r=0") is speculative and probably wrong — free-fall orbits likely all reversible (start at rest), so prefactors cancel. Tried to edit transcript in place: denied. Retract it next turn if asked.
 - Next: write the necklace bookkeeping for Theorem R properly (bivariate GF with u marking parts; palindromic half-walk).

@@ -139,7 +139,7 @@ Changes from T031:
 - On every orbit tested, $\mathrm{Sym}\subseteq\mathrm{Stab}$: 865 unambiguous orbits from three catalogues (T042).
 - **$\mathrm{Sym}\subsetneq\mathrm{Stab}$ exactly on Šuvakov–Dmitrašinović's classes II.A ∪ II.B**: 52/52 deficient (14 equal-mass, 38 unequal-mass).
 - **$\mathrm{Sym}=\mathrm{Stab}$** on class I (431/431) and on **class II.C** (339/339). There $|\mathrm{Stab}|=2$ is the reversor alone, so a II.C orbit cannot be deficient.
-- This is SD 2013's own definition of class II read in our language, a dictionary entry rather than a discovery (D-019 records the false "class II" version).
+- This is SD 2013's own definition of class II read in our language, a dictionary entry rather than a discovery (D-027 records the false "class II" version).
 - In choreography classes, deficiency is the rule: 36 of 43 Euler-set orbits whose class has $\sigma\in\mathrm{Stab}$ are not choreographies.
 - **Two mechanisms of deficiency, seen in the force exponent α:**
   - *The $\mathbb Z_3$ three-fold bifurcation of the eight at $\alpha^*=0.9966$.* Simó's eight is its child; the action law is cubic, and there are folds at 0.8156 and 1.0272. This is **known**: Muñoz-Almaraz–Vanderbauwhede 2005 (AUTO); Fukuda–Fujiwara–Ozaki, J. Phys. A 52 (2019); Fukuda–Ozaki, J. Phys. A 58 (2025) and arXiv:2601.19547 (2026). Ours are only the reading "$[\mathrm{Stab}:\mathrm{Sym}]=3$" and the observation that both fold partners end in collision orbits near $\alpha=1$ (Skeptic T041, numerical, runs incomplete).

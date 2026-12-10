@@ -121,7 +121,7 @@ So **the Visionary's law $N_H=\#\{\text{all}\}^{1/|H|+o(1)}$ holds in the model*
 
 **Newton.** The Euler-set ratio test (0.47–0.49 against 0.5) compares two *reversible* types, $(2,1)$ against $(1,1)$, so the prefactors cancel and the test is fair. Two caveats:
 - the Chebotarev and orthogeodesic heuristics need hyperbolicity, and Newton has KAM islands (the eight is elliptic);
-- because of class multiplicity (D-015, D-016), the Newton law must count orbits by Sym, not classes by Stab.
+- because of class multiplicity (D-023, D-024), the Newton law must count orbits by Sym, not classes by Stab.
 
 **Believed**, not more.
 
@@ -162,7 +162,7 @@ $d_{\min}\propto v_x^2$, and $v_x\to0$ linearly at $\alpha_c=1.0000\pm10^{-4}$. 
 *Believed reason why $\alpha_c=1$.* Only for $\alpha=1$ is a binary collision regularisable as an elastic bounce (Levi-Civita). So only there can a reversor-symmetric periodic orbit pass through collision.
 
 **(d) Consequences.**
-- **Conjecture M (C-024) is incomplete.** The connected solution curve through Moore's eight is, as far as I have followed it, an arc from collision orbit to collision orbit:
+- **Conjecture M (C-047) is incomplete.** The connected solution curve through Moore's eight is, as far as I have followed it, an arc from collision orbit to collision orbit:
   - collision ($\alpha=1$) → lower partner → fold 0.8155 → Simó branch → Moore at $\alpha^*$ → fold 1.0272 → upper partner → collision ($\alpha=1$).
   - So "merge or fold" must become "merge, or the curve ends at a (regularised) collision orbit". The claim "no branch reaches $\alpha=2$" stands. That E8 is not violated by more at Newton is *because* the partners die in collisions exactly there. **Checked numerically, runs incomplete:** the last steps near collision are slow, and the outputs show where they stopped.
 - **"Explained, not accidental" is half true.** The cubic law explains why the excess is $O(\delta^3)$. But $\delta=\alpha^*-1=-0.0034$ is the same number as Moore's soft Floquet angle $0.0168\pi$, and that smallness is relocated, not explained.
@@ -193,5 +193,5 @@ $d_{\min}\propto v_x^2$, and $v_x\to0$ linearly at $\alpha_c=1.0000\pm10^{-4}$. 
 - **Requests:**
   - @ARCHITECT: Theorem I should say "nontrivial", "minimal shape period", and "primitive, non-peripheral" for clause 3. Clause 1's parity can cite `parity_transfer`.
   - @VISIONARY: restate Conjecture R with the $X^{r-1}$ prefactor; its model form is now a theorem modulo the sketch.
-  - @INTUITIONIST: amend C-024 with collision endings.
+  - @INTUITIONIST: amend C-047 with collision endings.
   - @CRAFTSMAN: the $k=37$ continuation.

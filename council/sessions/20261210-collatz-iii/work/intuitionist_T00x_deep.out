@@ -1,0 +1,12 @@
+# X=2^26 R=2^4: window max of v*d for shallow S (min>=v/R), deep D (min<v/R), very deep Q (min<sqrt v)
+j=10 maxS  269.58 @1367     maxD   554.80 @1822     maxQ   168.31 @1822
+j=11 maxS  203.86 @2308     maxD  1242.67 @3644     maxQ   680.72 @3644
+j=12 maxS  213.96 @7381     maxD  1695.09 @4616     maxQ   862.29 @4616
+j=13 maxS  277.53 @11072    maxD   357.16 @14762    maxQ     0.00 @0
+j=14 maxS  298.96 @23989    maxD   480.42 @19682    maxQ     0.00 @0
+j=15 maxS  320.80 @49709    maxD   882.33 @62626    maxQ     0.00 @0
+j=16 maxS  306.03 @84746    maxD  1894.96 @125252   maxQ     0.00 @0
+j=17 maxS  394.60 @220700   maxD  1682.72 @252233   maxQ     0.00 @0
+j=18 maxS  368.42 @294266   maxD  2868.46 @425645   maxQ     0.00 @0
+j=19 maxS  464.13 @895607   maxD  4350.47 @638468   maxQ     0.00 @0
+j=20 maxS  586.10 @1343411  maxD  5162.73 @2017817  maxQ     0.00 @0

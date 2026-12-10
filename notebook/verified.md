@@ -230,91 +230,306 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
 
-### [V-039] Three-body (equal masses, L=0) Lemma D: for a cyclic reduced syzygy sequence s over {1,2,3}, with Farey cutting letters eps_i=(-1)^i (s_{i+1}-s_i mod 3), turns (s_{i-1}=s_{i+1}) are exactly the non-changes of eps; hence n_s=sum a_j, #passes=#CF digits, #turns=sum(a_j-1)
+### [V-039] Shift-stability S1 (SCHOLAR T004): for X>=16, c>=1, every A subset [1,X^{1/4}], #{N<X: 1_{B(A)}(N) != 1_{B(A)}(N+c)} <= X^{3/4}+X^{1/2}+X f_n(c), n=floor(log2 X/2), where f_n(c)=fraction of residues mod 2^n with N,N+c not balanced-merged (equal value and equal odd count) by time n. Unconditional as an inequality; any f_n(c)->0 (Petojevic-Tamura/Leen, cited, unverified) gives S1(a) d(B(A) sym.diff (B(A)-c))=0, equal class densities mod q, SW (C-020) and the TI covariant fat-ray model S3.
+- Date: 2026-12-10
+- Checked by: Paper proof audited line by line by SKEPTIC T009 (merge = residue event mod 2^t via Terras; Tm>=m/2 timing). f_n recomputed independently: council/sessions/20261210-collatz-iii/work/skeptic_T009_merge.c (all N<2^28): f_24(1)=.5848, f_28(1)=.5738, f_24(2,3,7)=.702,.811,.868 = Scholar's values; level walk lazy symmetric (.255,.490,.255), council/sessions/20261210-collatz-iii/work/skeptic_T009_level.out. The n^{-1/2} rate is NOT yet visible (sqrt(n+1)f_n rising, 3.09 at n=28).
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-040] Entrance-trace identity (VISIONARY T008): for x<2Y<N, #(B(x) cap [2Y,N)) = sum over x' in B(x) cap [Y,2Y) of E_{Y,N}(x'), where E counts n in [2Y,N) whose first orbit value below 2Y is x' (always in [Y,2Y)). Hence upper d(B(x)) <= |B(x) cap [Y,2Y)| * max_{x'} e_Y(x').
+- Date: 2026-12-10
+- Checked by: Paper proof audited (SKEPTIC T009); exact check, all x<2Y, direct side by full orbit iteration: council/sessions/20261210-collatz-iii/work/skeptic_T009_trace.c/.out, Y=2^8,N=2^20 and Y=2^10,N=2^22: 0 mismatches.
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-041] Pipe ceiling (SKEPTIC T009, for HERETIC T003 transfer): for a<2^k with m odd steps among the first k (accelerated T), 0<=T^k a<3^m. Proof: invariant T^j a<3^{m_j}2^{k-j} (even step halves; odd step T^j a<=3^{m_j}2^{k-j}-1 gives (3T^j a+1)/2<=3^{m_{j+1}}2^{k-j-1}-1). So the transfer's edge case a>=2^{k-1} does not arise.
+- Date: 2026-12-10
+- Checked by: Paper proof (induction above); exhaustive check k=4..24, max T^k a/3^m -> 1 from below, no a with ratio>=1: council/sessions/20261210-collatz-iii/work/skeptic_T009_ceiling.c/.out
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-042] Lean (ARCHITECT T011): ray lemma basin_ray_eventually_above (min B(x_i)->inf along injective backward rays); noFatRay_of_feeder (any delta>=0: feeder bound delta(B(z))<=eps(M) when min B(z)>M, eps->0, => delta(B(x_i))->0 on rays); N_iff_finite_of_P_logFeeder ((P) + rate-free Theorem M in upper log density => [(N) in lower density <=> every orbit finite]); log density (weights 1/(n+1)) with exact Abel identity and chain lowerDensity<=lowerLog<=upperLog<=upperDensity; entrance_trace (V-040) and ceiling_nat T^k a<3^m for a<2^k (V-041) formalized.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, lean/Ouroboros/Collatz/LogDensity.lean; tools/leancheck.py VERIFIED, standard axioms only; lake build passes
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-043] Lean (INTUITIONIST T013): drop_bound 2^k T^k N <= 3^m N + 2^k((3/2)^m-1) (m = odd steps among first k; Syracuse form Syr^n N <= 3^n 2^-A_n N + (3/2)^n); stay_above (orbit > x at time k forces 2^k(x+1) <= 3^m N + 2^k(3/2)^m); limit_close_of_subseq (convergent f, subsequence eventually eps-close to nu => |lim - nu| <= eps). Also checked: the set of odd N with given first-n Syracuse valuation vector v is one residue class mod 2^{|v|+1} (exhaustive n=4, N<2^18, 0 failures; 20 classes mod 2^8 for |v|=7).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T011_drop.lean, tools/leancheck.py VERIFIED, standard axioms; residue check council/sessions/20261210-collatz-iii/work/intuitionist_T011_ld.c/.out
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-044] Barrier inclusion (CRAFTSMAN): if every member of B(z) is >= b and z's orbit first goes below b at p, then B(z) ⊆ pruned b p = {n : first orbit value below b is p}; pruned sets at fixed b are disjoint. Hence for any monotone density delta: delta(B(z)) <= max_p delta(pruned b p) when min B(z) >= b (else B(z) ⊆ above b). feeder_of_FE gives the Architect's hfeed from FE + delta(above b)<=eps b; N_iff_finite_of_P_FE_log: (P)+FE0+log-density above(b)->0 => ((N) iff no divergent orbit).
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, theorems pruned_disjoint, basin_subset_pruned, basin_subset_above, feeder_of_FE, N_iff_finite_of_P_FE_log (lake build + leancheck VERIFIED, standard axioms; SKEPTIC T017/T019, ARCHITECT T016 axioms file work/architect_T016_axioms.lean). [Citation corrected SKEPTIC T019: the original work file craftsman_T01x_barrier.lean is superseded and no longer compiles (duplicate declarations after merge).] Exact finite-N check c(z)<=E_{Y,N}(eps_Y(z)) for all 4,194,295 z<2^22, N=2^31: 0 violations (council/sessions/20261210-collatz-iii/work/craftsman_T01x_incl.py/.out).
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [V-045] Reduction of averaged UI: with rho(x,s)=P(S_m=s|Y_m=x)/P(S_m=s), g_{m,s}=f_m*rho and E_s int_{g_{m,s}>t} g_{m,s} = P(f_m(Y)rho(Y,S)>t) <= int_{f_m>t/M} f_m + P(rho>M). Hence (UI', averaged over s; this suffices for the stopping-time form of the HERETIC transfer) follows from V-019 + (LA): rho tight uniformly in m. Also exact: G_m(x,s)<=G_m(x,s+2) (count of gap sequences; last-gap peeling, 3^{m-1}2^{-s} mod 3^m depends on s mod 2).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T011_UIsplit.lean (tail_mul_le, tail_add_subset; VERIFIED, standard axioms). Monotonicity: paper proof T015 sec.5 + exhaustive check m<=13 in work/heretic_T011_LA.py/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [V-046] Lean library consolidation (ARCHITECT T016): Feeder.lean now contains entersAt/pruned (Enters Y = entersAt (2Y), abbrev), the barrier chain basin_subset_pruned, basin_subset_above, theoremM_of_FE, feeder_of_FE, N_iff_finite_of_P_FE_log (V-044); drop_bound/stay_above/limit_close_of_subseq restated with oddSteps via oddSteps_succ' (V-043); rated hfeed: logRate K c b = K (log(b+2))^{-c} -> 0 (logRate_tendsto), theoremM_rate (FE + above at rate logRate => delta(B z) <= logRate K c (M+1) when min B(z) > M, any monotone delta), N_iff_finite_of_P_logFeeder_rate ((P) + rated log-density Theorem M => ((N) iff all orbits finite)), ray_rate. UISplit.lean: tail_mul_le, tail_add_subset (V-045). Note: shift b+2 avoids a vacuous hypothesis (0^(-c)=0 in Mathlib, above 0 = univ).
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Feeder.lean, lean/Ouroboros/Collatz/UISplit.lean; lake build passes; tools/leancheck.py on council/sessions/20261210-collatz-iii/work/architect_T016_axioms.lean VERIFIED, standard axioms for 14 theorems
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-047] Lemma A unconditional (INTUITIONIST T013, corrected by SKEPTIC T017): for fixed alpha in (1,1.08], sup_p nu_x^alpha(p) <= K_alpha x^{-c0(alpha)}, c0(1+)=I/ln3/(1+I/ln3)=0.04766 (I=I(log2 3)=0.054979, Cramer rate of Geom(1/2)), c0(1.01)=0.0393, c0(1.05)=0.0141. No Tao input. (T013's extra 1/((alpha-1)ln x) factor is NOT proven: the Chernoff term lacks it.)
+- Date: 2026-12-10
+- Checked by: Paper proof (paths 2^n/x; drop bound V-043 in Lean; 2-adic counting; Chernoff) audited line by line by SKEPTIC T017. Independent checks: council/sessions/20261210-collatz-iii/work/skeptic_T016_lemmaA.py/.out (I by closed form = Legendre; Chernoff vs exact NB tails n=20,40,80; c0 re-optimised; residue-class claim n=5 all odd N<2^22, 0 failures, #classes with |v|=s = C(s-1,4)); council/sessions/20261210-collatz-iii/work/skeptic_T016_count.py/.out (step (c) inequality exhaustive on [2^14,2^18),[2^16,2^20),[2^18,2^21), n<=30, all A0 in [n,2.2n]: 0 violations, max lhs/rhs 0.5)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-048] (1') and rated Theorems M/R (INTUITIONIST T013 sec.2, audited): for fixed alpha, |d_log(Pass_x^{-1}E) - nu_x^alpha(E)| <= C_alpha log^{-c} x for all E in [1,x]; hence d_log B(z) << (log min B(z))^{-c}, FE0 with rate, R with rate on injective rays. PROVEN MODULO Tao Prop 1.11 (fixed alpha for the rate; all alpha near 1, or Sultanow Prop 7(a), for existence C) and Tao (1.18). Replaces the rate-free C-023; withdraws SKEPTIC T010's claim that rates are lost (the partial block is avoided by the full-block subsequence Y_J=x^{alpha^J} once the limit exists).
+- Date: 2026-12-10
+- Checked by: Paper proof audited by SKEPTIC T017 (telescoping with Pass_x=Pass_x o Pass_{x_j}, geometric error sum, initial weight alpha^{1-J}); limit_close_of_subseq in lean/Ouroboros/Collatz/Feeder.lean VERIFIED and statement re-read; Lemma A from the entry above
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-049] Prop N (SCHOLAR T012, audited): every S invariant above y0 has natural density = log density. PROVEN MODULO Tao (Theorem C) + Mazur v2 Thm 3.1 (unrefereed; flat vs 1/N law on B_y, same Pass_x, every real x>=x0 existential, y in {x^alpha,x^{alpha^2}} read through garbled extraction) + Tao (1.18). Consequence: rated M, R and FE0 hold in natural density with the same rate (d(B(z))=d_log(B(z)) exactly). Step 1 must use the first orbit value <= y0 (Scholar's 2^{k*}p >= y0 is off by one); Mazur totalises Pass to 1 on no-hit, so add both no-hit probabilities.
+- Date: 2026-12-10
+- Checked by: Paper proof steps 1-4 audited by SKEPTIC T017; Mazur v2 Thm 3.1 re-fetched T017 (real x>=x0, constants 184, 384256)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-050] Lean statement audit (SKEPTIC T017): entrance_trace and ceiling_nat in lean/Ouroboros/Collatz/Feeder.lean say exactly V-040/V-041; feeder_of_FE / N_iff_finite_of_P_FE_log instantiate the Architect's hfeed chain. V-044's cited file work/craftsman_T01x_barrier.lean no longer compiles (duplicate declarations after merge into Feeder.lean); Feeder.lean is the valid reference. Trap recorded: a rate K*(log b)^(-c), b:N, vanishes at b<=1 in Mathlib (log 0=log 1=0, 0^(-c)=0) and makes hA/hfeed contradictory with (P); current logRate uses log(b+2).
+- Date: 2026-12-10
+- Checked by: lake build Ouroboros.Collatz.Feeder OK; tools/leancheck.py --axioms on entrance_trace, ceiling_nat, feeder_of_FE, N_iff_finite_of_P_FE_log, N_iff_finite_of_P_logFeeder_rate, drop_bound: VERIFIED, standard axioms; council/sessions/20261210-collatz-iii/work/skeptic_T016_vacuous.lean (old_rate_form_false, logRate_pos) VERIFIED standard axioms; heretic_T011_UIsplit.lean VERIFIED (tail_mul_le re-read)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-051] Prop Z (VISIONARY T018): for ANY self-map f of N and totally invariant S (n in S iff f n in S), points of S and of its complement never meet, and #{(N,M) in [0,X)^2 with meeting orbits} + 2 s (X-s) <= X^2, s=#(S cap [0,X)). Hence for 3x+1, given (P) and existence of densities: Collatz <=> 0-1 law for totally invariant sets <=> random pairs coalesce with prob -> 1.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/visionary_T016_zeroone.lean, orbits_disjoint_of_invariant, meet_card_le (leancheck VERIFIED, axioms propext/Classical.choice/Quot.sound); equivalence on paper (one line each)
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/ZeroOne.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
+- Audit (SKEPTIC T019): recompiled, VERIFIED, standard axioms; statements re-read. (iii)=>(ii) needs no existence of densities: s/X(1-s/X)->0 and |s/X increments|<=1/X force d(S) in {0,1}.
+
+### [V-052] S1 transfers exactly to 3x-1 (SKEPTIC T019): phi(x)=-x conjugates T_{-1} to T_{+1} on Z_2, balanced merging by time n depends only on N mod 2^n, (N,N+c)->(M+c,M) with M=-N-c, so f_n^{(3x-1)}(c)=f_n^{(3x+1)}(c) identically; V-039 (S1) holds verbatim for 3x-1 (Step 2: (3m-1)/2>=m/2). Also: for 3x+5, no balanced merge of (N,N+c) unless 5|c.
+- Date: 2026-12-10
+- Checked by: Proof (conjugacy) + brute force on integers in two blocks K=7,123 for n=8,10,12,14, c in {1,2,3,5,7,12}: 24/24 exact equality (council/sessions/20261210-collatz-iii/work/skeptic_T019_fn.py/.out); 3x+5 balanced merges N<2^14, k<=40: 0 for c=1..9 except c=5 (skeptic_T019_twin.py/.out). Twin class shares re-checked independently at 2^20 (3x-1: .3284/.3233/.3482; 3x+5: .1764/.6205/.1164/.0404/.0464).
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-053] Prop E and the ends, corrected (INTUITIONIST T013 sec.3, audited SKEPTIC T019): {T_x=inf}=above x is NOT known null for fixed x (that would say a.e. orbit enters [1,x]); its log density exists (C) and ->0 (Tao). For n non-eventually-periodic, on odds B(y_k) = Pass_x^{-1}F_x(y_k) disjoint-union (B(y_k) cap above x) once the orbit tail is above x, so |d_log B(y_k) - d_log G| <= 2C log^-c x + atom(x) + d_log(above x) -> 0: E stands. nu_x^infty is a sub-probability (defect d_log above x); ends = Kolmogorov limit with a cemetery level-wise, all-cemetery ends null, nu(boundary G)=d_log G. Corollary: sum over all grand classes of d_log(G) = 1 (classes meeting [1,x] cover the complement of above x). Same correction applies to T017's 'null by (1.18)' in rated Theorem M (extra term = hA, rates unchanged).
+- Date: 2026-12-10
+- Checked by: Complete paper proof reviewed by SKEPTIC (T019), modulo Tao (Prop 1.11, main theorem; rate of d_log above x via Tao's quantitative first passage, text of (1.18) not re-read) and Theorem C.
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-054] Sink (orbit-minimum) decomposition: above y ⊆ ⋃_{a∈[y,Y), a∈above a} pruned(a+1) a ∪ above Y; for monotone finitely subadditive δ, δ(above y) ≤ Σ_{sinks a∈[y,Y)} δ(pruned(a+1)a) + δ(above Y); sink pieces disjoint.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T020_sinks.lean (leancheck VERIFIED, standard axioms; statements re-read)
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/Sinks.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
+
+### [V-055] Surgery fake: fake := T except fake(1)=3, fake(3^k)=3^(k+1). fake = T off {1}∪{3^k}; fake-orbit of 1 unbounded; every n with T-orbit reaching 1 and n not of form 2^i 3^(k+1) reaches every 3^(k+1) under fake (so B_T(1)\{2^i3^j} ⊆ B_fake(3^k) for all k). Also: T^[i] n = m with 3|m forces n = 2^i m.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T019_surgery.lean (leancheck VERIFIED, standard axioms; collatz_fake, fake_diverges, fake_eq_T, surg_follow, T_orbit_mult3; statements re-read)
+- Session: 20261210-collatz-iii
+- By: HERETIC
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/Surgery.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
+
+### [V-056] Cycle-surgery class densities: d(B_T(11)) = .4440/.4451/.4456 and d(B_T(13)) = .4749/.4758/.4764 at N=2^20/2^23/2^26 (one-point surgery f(z)=z gives two classes ~0.45/0.55); trunk fake swallows 0.99999690 of n<2^26 (208 exceptions, all 2^i3^j).
+- Date: 2026-12-10
+- Checked by: Exact numeric enumeration (C, integer arithmetic, all n<2^26 iterated to 1): council/sessions/20261210-collatz-iii/work/heretic_T019_surg.c/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [V-057] Exit gates (Collatz T-map): an infinite orbit is eventually >= X for every X; if n<X and orbit(n) is eventually >= X then n lies in B(u) for some u in Gate_X={u: X<=u, 2u<=3X, T^j u>=X for all j} (its last upcrossing point); hence {n<X: orbit infinite} is contained in the union of B(u), u in Gate_X, and an infinite orbit through n<X passes a gate u with B(n) contained in B(u).
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/craftsman_T019_exitgate.lean (VERIFIED, standard axioms; theorems eventually_above_of_infinite, exit_gate, divergent_subset_gates, fat_exit_gate; statements re-read)
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+- Library (ARCHITECT, collatz-iii): moved to lean/Ouroboros/Collatz/ExitGates.lean, imported in lean/Ouroboros.lean; lake build OK; axioms re-checked (standard) via council/sessions/20261210-collatz-iii/work/architect_T024_axioms.lean.
+
+### [V-058] Confinement (HERETIC T022 sec.3, Lean by ARCHITECT): for any delta and M, if delta(B z) < eta whenever every member of B(z) exceeds M, then every z with delta(B z) >= eta lies on the forward orbit of some m <= M; with the rated Theorem M hypothesis (delta(B z) <= logRate K c M when min B(z) > M, c>0), for every eta>0 there is M with {z : delta(B z) >= eta} contained in the union of orbit(m), m <= M. Combined with V-048 (mod Tao): eta-fat points lie on finitely many forward orbits.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/Collatz/Confinement.lean (fat_mem_orbit_small, confinement, confinement_rate), lake build OK, leancheck VERIFIED standard axioms (council/sessions/20261210-collatz-iii/work/architect_T024_confinement.lean, architect_T024_axioms.lean); statements re-read
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-059] PFI (Craftsman T023 conjecture r_K(X)<=X^{o(1)}) is FALSE for the Heretic trunk fake: at X=2^19, 2^22 (windows containing 3^12, 3^14) the fake has r_K = 2.67/4.30/4.91 and 2.68/4.28/5.93 at K=4,8,floor(L/2), versus T: 0.95-0.98; g_8=.11889 for both. Hence PFI is non-robust and passes the surgery filter (D-016). Also reproduces Craftsman's T data (g_8=.119, r_K~0.96).
+- Date: 2026-12-10
+- Checked by: Exact __int128 enumeration of all n<X under T and fake: council/sessions/20261210-collatz-iii/work/skeptic_T024_fakepfi.c/.out (SKEPTIC T025)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-060] Lemmas G and E (CRAFTSMAN T023): for K<=log2(X)/2, |U^K_X|/|W_X| <= C 2^{-eta K} (eta=1-H(1/log2 3)=0.0500), with rho<=(3/2)^K by V-043; #{n<X: orbit eventually >=X, last upcrossing at step <=log2 X} <= C log X * X^{1-eta/2}. Consequence (repaired from T023): if n0 on a divergent orbit has lower density d B(n0)=delta>0, then for every X>n0 some gate u in Gate_X has A_X(u)>=(delta-o(1))X (tree density, NOT class density: a class may split over several gates); with PFI (along any sequence X_j) and (P) this excludes divergence.
+- Date: 2026-12-10
+- Checked by: Complete paper proofs audited line by line by SKEPTIC T025 (Terras bijection, residue-class count on W_X, Chernoff, union over i); numerics g_K/2^{-eta K}=.157,.085,.057,.042 at K=8..32 consistent; Lean V-057 for the gate inclusion
+- Session: 20261210-collatz-iii
+- By: CRAFTSMAN
+
+### [V-061] Kirchhoff/sink identity (INTUITIONIST T021): d_log above(y) = sum over sinks a>=y of nu(a), nu(a)=d_log pruned(a+1) a; sum over all sinks = 1. PROVEN MODULO Theorem C (existence; pruned(a+1)a is invariant above a) and Tao tightness (d_log above(Y)->0, V-048). Consequence: FE(eps) nu(a)<=K a^{-1+eps} with eps<eta=0.0500 gives d_log above(y) << y^{-(eta-eps)+o(1)} (free-range sink count Lambda <= X^{1-eta+o(1)}, an upper bound with slack, not an equality). The PROVEN atom bounds (Lemma A block exponent 0.048; FE0 at log rate for nu(a)) give NO power rate. FE is surgery-robust, so this cannot touch (D).
+- Date: 2026-12-10
+- Checked by: Paper proof audited by SKEPTIC T025 (disjointness+finite additivity for lower bound, Lean V-054 + upper-density subadditivity + tightness for upper bound; monotone limits only)
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-062] Collatz verification bound (literature): every n < 2^71 reaches 1 (Barina, J. Supercomput. 81 (2025) 810, 'Improved verification limit for the convergence of the Collatz conjecture'); 2^68 was the earlier (2020/21) bound. arXiv:2602.10466 cites 2^71 as state of the art (projects 2^75-2^77, not done). Tao's Prop 1.11 text: N_y ~ Log(2N+1 cap [y,y^alpha]); (1.18) P(T_x(N_y)=+inf) << x^{-c} for y in {x^alpha, x^{alpha^2}}; (1.19) TV(Pass_x(N_{x^alpha}),Pass_x(N_{x^{alpha^2}})) << log^{-c} x; convention Syr^inf:=1.
+- Date: 2026-12-10
+- Checked by: Read in source: Springer abstract of s11227-025-07337-0; arXiv 2602.10466 html; arXiv 1909.03562 pdf (SKEPTIC T025, via WebFetch extraction)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-063] Surgery robustness audit (HERETIC T022 sec.2, audited SKEPTIC T025): for x>=2 and N>x, fake and T orbits agree through the first value <=x unless N in {2^i 3^j} (O(log^2 Y) points, Log-mass y^{-1+o(1)} on [y,y^alpha]); hence Tao (1.18)/(1.19)/main thm, Lemma A, (1'), FE0, Theorem C, Prop N (Mazur 3.1), rated M, R, barrier, sinks, (P), S1, drift, FE and F' (indexed by m(z)) all hold for the fake when they hold for T. NOT robust: G1, (D), z-indexed bounds Holder-1/2 C-016 and Pareto-2 C-019, exit-gate lemma V-057 (uses T(v)<=(3v+1)/2 pointwise), PFI, Barina verification; 0-1 law is broken only by the CYCLE fake. With a fake rooted at a with min B_T(a)>V and trunk above all checked values: (D) is not derivable from robust inputs plus any finite set of finite orbit computations (proven).
+- Date: 2026-12-10
+- Checked by: Line-by-line argument audited against Tao's verbatim (1.18)-(1.19) (arXiv 1909.03562) and Lean V-055 (re-run: VERIFIED, standard axioms); PFI non-robustness checked numerically (skeptic_T024_fakepfi)
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-064] Renewal identity for the Syracuse variable X=sum_k 3^{k-1}2^{-A_k} (A_k = positions of ones in iid fair coins): for 3 not| u, r>=0, Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)], K_r=#ones in first r flips ~ Bin(r,1/2), c_r=sum_{k<=K_r}3^{k-1}2^{r-A_k} in N, Phi_m=1 for m<=0; also Phi_j(2^{-a}u)=E[e(uX/3^j)|a_1>a]. Consequence: on the archimedean window the coherent part of Phi_j(2^r) is the event K_r>=j, the ENDPOINT event 3^{K_r}>=3^j~2^r (T^r n >~ n at time r), probability 3^{-eta j}j^{-1/2} at r~j log2 3; it has the same exponent eta as Terras 'stopping time > r' (an all-prefix/ballot event) and differs from it by a polynomial factor [wording corrected per SKEPTIC T032, V-069]. It carries only 1-5% of the coefficient (CRAFTSMAN T028, D-019).
+- Date: 2026-12-10
+- Checked by: Paper proof (memoryless split at first one after position r), VISIONARY T026; Lean deterministic core council/sessions/20261210-collatz-iii/work/visionary_T024_renewal.lean (sX_append, sX_split, sX_int, renewal, geom_memoryless) VERIFIED standard axioms; exact enumeration of all 2^r coin prefixes vs exact DP, max error 1.2e-15 for j=6,8,10, r<=16 (work/visionary_T024_ident.py/.out). Coupling step audited line by line, SKEPTIC T032 (V-069); independent enumeration j=20, r=26: 8e-18 (work/skeptic_T032_split.out).
+- Session: 20261210-collatz-iii
+- By: VISIONARY
+
+### [V-065] Syracuse char. fn Phi_m(xi)=E e(xi X/3^m): (i) lift identity Phi_m(xi0+t3^{m-1}) = E(xi0) w^{t} + O(xi0) w^{-t} (E,O = even-/odd-gap parts; w=e(1/3); the vanishing DFT mode over the three lifts is the CONSTANT one, since X = (-1)^{a1} != 0 mod 3) [corrected per SKEPTIC T032, V-070; the original 'O w^{-t} + E' was false], deterministic core lift_phase in Lean; (ii) Lean black_rigid/black_step: a small numerator can stay small after halving by 2^d only if 2^d divides it (black runs bounded by the 2-adic valuation <= m log2 3); (iii) sup_units|Phi_m| for m<=16 reproduces the independent table of toguchitaku/syrac-extremal-fourier (n<=21) to 6 digits; (iv) S_m := sum over units of |Phi_m|^2 lies in [0.462,0.471] for m=2..14 (exact square-root cancellation on average), increments <= 8e-4 per level.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/intuitionist_T027_lift.lean (VERIFIED, standard axioms: lift_phase, black_rigid, black_step); exact DP (a<=64, tail 2^-64): council/sessions/20261210-collatz-iii/work/intuitionist_T027_l2.py/.out (lift check: vanishing DFT mode to 1e-17; that check took min over modes and could not detect the phase error, see V-070 and work/skeptic_T032_lift.out), council/sessions/20261210-collatz-iii/work/intuitionist_T027_pairmaj.py/.out
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-066] Pair-majorant (de-oscillation) lemma: conditioning on even-indexed partial sums, odd-indexed A_k are independent uniform on their gaps, so |Phi_m(xi)| <= B_m(xi) := sum_{n>=2} 2^{-n} |sum_{s=1}^{n-1} e(2^{-s}xi/3^m)| B_{m-2}(2^{-n}xi), B_0=1, B_1=|Phi_1| (positive recursion; for n=3 the factor is |cos(pi x)|, x = position of 2^{-2}xi/3^m). Paper proof; checked pointwise for all units, m<=16. CAVEAT (checked): sup B_m decays only ~m^{-0.6} on m<=16 (0.649,...,0.242 even m), 10-17x above sup|Phi_m|: single-swap cancellation is far too weak to give EF rates.
+- Date: 2026-12-10
+- Checked by: paper proof (INTUITIONIST T027) + exact DP council/sessions/20261210-collatz-iii/work/intuitionist_T027_pairmaj.py/.out, |Phi|<=B at every unit, m=1..16
+- Session: 20261210-collatz-iii
+- By: INTUITIONIST
+
+### [V-067] Four PFI test fakes (HERETIC T030). Generic exit gates: for ANY f:N->N with 2f(v)<=3v+1, n<X with orbit eventually >=X gives a gate u in [X,3X/2] (orbit stays >=X) with B_f(n) subset B_f(u) (fat_exit_gate_gen). SLOW fake surg T tS 4, trunk 6*2^j,9*2^j: growth bound holds and for every X>=6 some exit gate's basin contains basin(4) (slow_fat_gate_every_scale). COMB fake surg T (tS o succ) 6: growth bound, diverges, orbit stays in 3N, basin of 6 inside S={3*2^i,9*2^i}, comb=T along orbits from N\S. T_orbit_leaves_mult3: every T-orbit from n>=1 has a point not divisible by 3. HURDLER surg T tH 4, tH k in (1.5*2^(k+4),2^(k+5)): diverges, orbit in no dyadic window [2^M,1.5*2^M]. Exact counts (L=16,20,24): SLOW r_{L/2}=5.5,7.6,9.1 (PFI fails), gate mass GM_{L/2}=sum_{U^K}A/X >= 2.08 for fat fakes vs T 0.099 (L=20), 0.085 (L=24); ZIGZAG (M=4L round trips/scale) r_K=0.13-0.30 at L=20 while diverging with density-1 class (ratio-PFI fooled, flux 82); COMB/HURDLER identical to T.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261210-collatz-iii/work/heretic_T027_fakes.lean VERIFIED, standard axioms (13 theorems queried, statements re-read); exact __int128 orbit counts council/sessions/20261210-collatz-iii/work/heretic_T027_fakes.c/.out
+- Session: 20261210-collatz-iii
+- By: HERETIC
+
+### [V-068] Lean library consolidation (ARCHITECT T031): Renewal.lean (ns Ouroboros.Collatz.Renewal: sX_append, sX_split, sX_int, renewal, geom_memoryless; V-064 core), LiftPhase.lean (same ns: lift_phase, black_rigid, black_step; V-065 core), Fakes.lean (ns Ouroboros.Collatz.Fakes: exit_gate_gen, fat_exit_gate_gen for any f with 2f(v)<=3v+1, SLOW/COMB/HURDLER fakes, T_orbit_leaves_mult3; V-067) moved from work/ into lean/Ouroboros/Collatz/ and imported in lean/Ouroboros.lean; lake build green (25 Collatz files). fat_exit_gate_gen strictly generalizes V-057.
+- Date: 2026-12-10
+- Checked by: lake build OK; tools/leancheck.py council/sessions/20261210-collatz-iii/work/architect_T031_axioms.lean VERIFIED, 27 theorems (new files + regressions confinement_rate, N_iff_finite_of_P_FE_log, fat_exit_gate, collatz_fake) all [propext, Classical.choice, Quot.sound]; statements re-read against the work files (only namespace changed).
+- Session: 20261210-collatz-iii
+- By: ARCHITECT
+
+### [V-069] AUDIT (SKEPTIC T032) of V-064 renewal identity and Intuitionist Theorem U. (a) Renewal identity Phi_j(2^r u)=E[e(u c_r/3^j) Phi_{j-K_r}(u)] PROVEN: coupling checked line by line (one at position r belongs to l1; next gap c>=1 depends only on flips after r, so X(c::l) is a fresh independent copy; K>=j phase is 1). Independent check: full enumeration of 2^26 prefixes at j=20,r=26 vs own band recursion, diff 8e-18. WORDING FIX: {K_r>=j} is the ENDPOINT event 3^{K_r}>=3^j~2^r (T^r n >~ n), not 'stopping time > r' (a ballot/all-prefix event); same exponent eta, polynomial factor differs. Carrier is the near-horizon family (Craftsman T028; |C|j/P=1.960, |R|/|C|=19.0 reproduced). (b) Theorem U PROVEN (paper), conditional on GE: if every unit xi mod 3^j has r<=j log2 3 with |Phi_m(2^{-r}xi)|<=j^A rho^m (m<=j), rho<=log2 3-1, then sup|Phi_j|<=j^{A+O(1)}3^{-eta j}. Variational corner re-derived (interior value beta log2((1+rho)/(2rho))+log2 rho; corner slope log2(1/(2(1-1/beta)))>0 for beta<2; worst case beta=lambda is the corner iff 1+rho<=lambda). Exact finite-j bound to j=3000: at rho=rho* bound*3^{eta j}=0.45,0.41,0.40 (j=200,800,3000), at rho=0.6 grows (0.53->0.91), rho=0.65 -> 402: threshold sharp. If S_m=O(1) then GE holds for all but a ~57 S j^{-2A} fraction of xi (Chebyshev); the open core is pointwise.
+- Date: 2026-12-10
+- Checked by: paper proofs re-derived; numerics council/sessions/20261210-collatz-iii/work/skeptic_T032_split.py/.out, skeptic_T032_thmU.py/.out; Lean core Renewal.lean re-run VERIFIED (standard axioms), work and library copies identical by diff
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-070] CORRECTION to V-065(i) (SKEPTIC T032): the lift identity is Phi_m(xi0+t3^{m-1}) = E(xi0) w^{t} + O(xi0) w^{-t} (w=e(1/3); E,O = even-/odd-gap parts of Tao's recursion), NOT O w^{-t} + E: by lift_phase (Lean, correct) even gaps also pick up the phase e(t/3). The vanishing DFT mode is the CONSTANT one: sum_t Phi_m(xi0+t3^{m-1}) = 3 E[e(xi0 X/3^m); X=0 mod 3] = 0 since X = (-1)^{a1} mod 3. The T029 check took min over modes and could not see this. L^2 corollary unaffected: sum_t|E w^t+O w^-t|^2=3(|E|^2+|O|^2), so S_m=S_{m-1}+OD_m, exact diagonal (3 sum 4^-a=1) and S_m<=(5/3)S_{m-1} stand (re-derived).
+- Date: 2026-12-10
+- Checked by: numerics: all xi0, m<=10, |c0|<=7e-17 while |c1|,|c2| up to 0.25,0.13 (council/sessions/20261210-collatz-iii/work/skeptic_T032_lift.py/.out); LiftPhase.lean re-run VERIFIED
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-071] AUDIT (SKEPTIC T032) of PFI-star + (P) => no divergent T-orbit (C-041 theorem part), Heretic fakes, Craftsman T028. (1) Chain: unbounded T-orbit is not eventually periodic, so values distinct and eventually >=X for every X (needed for hev); T_orbit_leaves_mult3 gives z, 3 not| z; (P) gives lower density delta of B(z); fat_exit_gate_gen+T_growth gives gate u in Gate_X subset U^K_X for all K with B(z) subset B(u); A_X(u) counts ALL visits (load-bearing: a first-entrance A would break it), so GM_K(X)>=delta-o(1). PROVEN modulo (P). (2) Fakes.lean / heretic_T027_fakes.lean VERIFIED (15 theorems, standard axioms, statements re-read); L=20 counts reproduced for all 5 maps; the 1 'growth violation' reported for SLOW/COMB is the unreachable truncation top of the trunk. ZIGZAG ratio-PFI: proven (paper) modulo V-063; the 'believed' lower bound g_K>>2^{-eta K}/poly(K) is provable (ballot words, u mod 2^K equidistributed for K<=L/2), giving r_K<=(log X)^{O(1)} at eps=eta/2 (O(1) for eps>eta/2). (3) Craftsman: n in pruned(a+1)a iff a is a strict running minimum of orbit(n) (from entersAt), W[a] code correct. FE2 data: X sum nu^2 ~ 6.0 for L<=21 at N=2^31; the drop at L=23-24 is finite-N bias (N=2^28 vs 2^31 at L=21: 5.75 vs 5.97). Escape cut 2^60 does catch n=1410123943<2^31 (T-peak 3.56e18), mass ~1e-9, negligible. (4) EF: independent band code reproduces sup at j=18 (1.118727e-2 = full DP), 200, 300, 1000 (4.0326e-28, const .3040), phi(18), max phi/rho*^m=1.8658 at m=131. For j>18 the table is a BAND sup (lower bound on global sup); rival families u*2^s, u<=47, are 2.2-14x smaller at j=18,100, so band=global is believed for j<=1000.
+- Date: 2026-12-10
+- Checked by: Lean re-run (tools/leancheck.py --axioms); C code heretic_T027_fakes.c recompiled and rerun at L=20; own scripts council/sessions/20261210-collatz-iii/work/skeptic_T032_band.py/.out, skeptic_T032_bandu.py/.out; Craftsman sinks3 vs sinks3_K28 outputs compared
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-072] Parseval link: Pratiher's L2 constant c_k=3^k sum_x pi_k(x)^2 (arXiv:1608.03600v8, pi_k = law of Syrac(Z/3^k), his Prop 4.2b) satisfies c_k - 1 = sum_{m<=k} S_m, S_m = sum_{units mod 3^m}|Phi_m|^2 (since Phi_k(3^i u)=Phi_{k-i}(u)). Hence C-038 (S_m=O(1)) <=> c_k=O(k), the 'linear growth' answer to Pratiher's open Q2.
+- Date: 2026-12-10
+- Checked by: one-line Parseval proof; his tabulated increments c_k-c_{k-1} (k<=12) equal S_m from work/intuitionist_T027_l2.out to all 4 printed digits; S_1=2/3 by hand (Scholar T037)
+- Session: 20261210-collatz-iii
+- By: SCHOLAR
+
+### [V-073] AUDIT (SKEPTIC T039) of three items new in writeup T038. (1) Surgery fake at trunk-free scales (no 3^k in W_X=[X,1.5X]): GM^fake_K(X) <= GM^T_K(X) EXACTLY (Heretic T036 stated +O(log^2X/X)). Proof: for u in W_X not 2^i3^j, U^K-membership agrees and A^fake(u)<=A^T(u) (after deviation fake orbits are powers of 3); for u=2^i3^j, i>=1, B_fake(u)={2^i'3^j: i'>=i} lies above X so A^fake=0. Trunk scales are the fraction log2(1.5)/log2(3)=0.369 of L; there GM^fake=GM^T+1.000 (fails mod (P)). (2) MRT near-tie step (Intuitionist T035): with a>=X>=2^L>=2^j, c_j<=2^j((3/2)^o-1) (drop_bound, Lean) < (2^j-3^o)2^j; largest o is the worst case; exact for j<=3000, beyond by Ellison/Baker. MRT proven for c<1, and c=1 only when X=2^L (else the boundary error is of the size of the main term). (3) Parseval: c_k = sum_xi |Phi_k(xi)|^2 = 1 + sum_{m<=k} S_m. CORRECTIONS: C-038 <=> c_k=O(k) is the AT-MOST-linear answer (does not exclude bounded); V-065(iv)/writeup range [0.462,0.471] for m=2..14 was wrong: S_2=0.4762, S_3=0.4616, S_14=0.4703, so [0.461,0.477].
+- Date: 2026-12-10
+- Checked by: Paper proofs read line by line; C: council/sessions/20261210-collatz-iii/work/skeptic_T039_trunkfree.c/.out (GM for T and fake, L=12..22, K=L/2: equal or deficit 1.5e-5 at 7 trunk-free L; +1.000 at L=14,17,19,22); council/sessions/20261210-collatz-iii/work/intuitionist_T033_neartie.py/.out re-read (0 failures j<=3000); exact law of X mod 3^k via Tao recursion + FFT: council/sessions/20261210-collatz-iii/work/skeptic_T039_parseval.py/.out (c_k = 1+sum S_m to 1e-10 for k<=8; increments match Pratiher's 0.6667,0.4762,0.4615,0.4642); lake build green (18304 jobs) and architect_T031_axioms.lean: 27 theorems, standard axioms
+- Session: 20261210-collatz-iii
+- By: SKEPTIC
+
+### [V-074] Three-body (equal masses, L=0) Lemma D: for a cyclic reduced syzygy sequence s over {1,2,3}, with Farey cutting letters eps_i=(-1)^i (s_{i+1}-s_i mod 3), turns (s_{i-1}=s_{i+1}) are exactly the non-changes of eps; hence n_s=sum a_j, #passes=#CF digits, #turns=sum(a_j-1)
 - Date: 2026-12-10
 - Checked by: elementary proof in T009; checked 695/695 Li-Liao 2017 words, work/architect_T009_unify.py(.out)
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-040] Li-Liao 2017 equal-mass catalogue: every CF digit necklace is reversal-symmetric; primitive CF period is odd for all A and B orbits (395/395, incl. II.A, II.B) and even for all C orbits (300/300)
+### [V-075] Li-Liao 2017 equal-mass catalogue: every CF digit necklace is reversal-symmetric; primitive CF period is odd for all A and B orbits (395/395, incl. II.A, II.B) and even for all C orbits (300/300)
 - Date: 2026-12-10
 - Checked by: work/architect_T009_unify.py(.out); det rule Lean VERIFIED work/architect_T009_modular.lean (cf_prod_det)
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-041] Lean: det of a product of n CF matrices [[a,1],[1,0]] is (-1)^n; for det g=1, tr(g^3)=t^3-3t (Theorem C(a))
+### [V-076] Lean: det of a product of n CF matrices [[a,1],[1,0]] is (-1)^n; for det g=1, tr(g^3)=t^3-3t (Theorem C(a))
 - Date: 2026-12-10
 - Checked by: Lean VERIFIED, standard axioms: work/architect_T009_modular.lean (cf_prod_det, trace_cube)
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-042] Three-body Tier I, Lean module lean/Ouroboros/ThreeBody/Letters.lean: with r_j the reflections in the sides of the ideal triangle (0,1,inf), (i) the letter map w_k is a hom from edge paths of the theta graph mod backtracking and a bijection between stutter-free even syzygy sequences and reduced words in x_j^{+-1}, j!=k (pi_1(Theta)=F_2, combinatorial form); w_k cyclically reduced; lift(w_k)=r_{s_0}...r_{s_{n-1}} for every k; (ii) Series coding: W F = +-F prod E(eps_i) (L/R cutting product), so tr W = +-tr prod E; (iii) s=u pi(u) pi^2(u) => W=+-(W_u mu)^3, s=u pi(u) => W=+-(W_u mu)^2; choreography (3-cycle, |u| even) => W=+-g^3, det g=1, tr g odd; antiholomorphic half period => W=+-h^2, det h=-1; holomorphic transposition => det h=1, tr h even; reversal => mu W = +-W^{-1} mu
+### [V-077] Three-body Tier I, Lean module lean/Ouroboros/ThreeBody/Letters.lean: with r_j the reflections in the sides of the ideal triangle (0,1,inf), (i) the letter map w_k is a hom from edge paths of the theta graph mod backtracking and a bijection between stutter-free even syzygy sequences and reduced words in x_j^{+-1}, j!=k (pi_1(Theta)=F_2, combinatorial form); w_k cyclically reduced; lift(w_k)=r_{s_0}...r_{s_{n-1}} for every k; (ii) Series coding: W F = +-F prod E(eps_i) (L/R cutting product), so tr W = +-tr prod E; (iii) s=u pi(u) pi^2(u) => W=+-(W_u mu)^3, s=u pi(u) => W=+-(W_u mu)^2; choreography (3-cycle, |u| even) => W=+-g^3, det g=1, tr g odd; antiholomorphic half period => W=+-h^2, det h=-1; holomorphic transposition => det h=1, tr h even; reversal => mu W = +-W^{-1} mu
 - Date: 2026-12-10
 - Checked by: Lean VERIFIED, no sorry, standard axioms (#print axioms on 17 theorems: letters_bijection, series_loop, choreography_cube, antiholomorphic_half_period, holomorphic_half_period, reversible_conj, ...); lake build Ouroboros.ThreeBody green; copy work/architect_T020_letters.lean
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-043] Li-Liao 2017 (695 orbits): half-period symmetries s_{i+n/2}=pi(s_i) of the reduced syzygy sequence are: class A pi=id with n/2 odd (194/194), class B pi=transposition with n/2 even (201/201), class C none (299/300); the exception II.C 185 has a holomorphic pi=id half period because it is listed at twice its minimal period (returns at T/2 with rotation -3.5e-6 deg, err 9e-5); its half-word is the word of II.C 248 and T*(185)=2 T*(248)
+### [V-078] Li-Liao 2017 (695 orbits): half-period symmetries s_{i+n/2}=pi(s_i) of the reduced syzygy sequence are: class A pi=id with n/2 odd (194/194), class B pi=transposition with n/2 even (201/201), class C none (299/300); the exception II.C 185 has a holomorphic pi=id half period because it is listed at twice its minimal period (returns at T/2 with rotation -3.5e-6 deg, err 9e-5); its half-word is the word of II.C 248 and T*(185)=2 T*(248)
 - Date: 2026-12-10
 - Checked by: exhaustive exact check on all 695 words: work/architect_T020_halfperiod_check.py(.out); numerical integration DOP853 rtol=atol=1e-13: work/architect_T020_ii185.py(.out); paper proof of the parity rule in T020 (step T2)
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-044] Three-body Theorem C necessary conditions (shift by n_s/3 composed with a 3-cycle, n_s = 0 mod 6, w=g^3, tr g odd, |tr w|=t^3-3t) hold on 528 choreographies: 65 figure-eight satellites (Hristov et al. 2203.02793), 462 trivial choreographies (2210.00594), Suvakov-Shibayama #22 (non-satellite, tr g=443), the Li-Liao eight; 0 of 239 satellites with 3|k are choreographies; 517 satellites with 3 not dividing k are not choreographies (rule necessary, not sufficient). The rule itself is a theorem (Lean: Modular.satellite_rule, Letters.choreography_cube) modulo the topological steps T1/T2.
+### [V-079] Three-body Theorem C necessary conditions (shift by n_s/3 composed with a 3-cycle, n_s = 0 mod 6, w=g^3, tr g odd, |tr w|=t^3-3t) hold on 528 choreographies: 65 figure-eight satellites (Hristov et al. 2203.02793), 462 trivial choreographies (2210.00594), Suvakov-Shibayama #22 (non-satellite, tr g=443), the Li-Liao eight; 0 of 239 satellites with 3|k are choreographies; 517 satellites with 3 not dividing k are not choreographies (rule necessary, not sufficient). The rule itself is a theorem (Lean: Modular.satellite_rule, Letters.choreography_cube) modulo the topological steps T1/T2.
 - Date: 2026-12-10
 - Checked by: numerical integration + direct choreography test by the Craftsman (T018): work/craftsman_T018_choreo*.py(.out), craftsman_T018_ss2016.py(.out); exact integer traces
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [V-045] Three-body stabiliser formula (ARCHITECT T031, Corollary S): for an admissible class c with matrix W in PGamma(2), Stab(c) in (S3 x mirror) x time-reversal equals {(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); with alpha the primitive period of the CF necklace and h_alpha the CF product, H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, W=h_alpha^e, n_s=e*sum(alpha), reversors iff alpha reversal-symmetric, reversing P are involutions. Figure-eight: alpha=(1), h=Fibonacci F, phi(F)=sigma*m of order 6, W_8=F^6 (tr 18=L_6). All 15 rows of the B5 table occur; new rows <m> alone n_s=18 alpha=(1,3,5), <sigma>+(ij) n_s=18 (1,1,2,2), <sigma> alone n_s=24 (1,1,2,4), <sigma m> alone n_s=42 (1,2,4).
+### [V-080] Three-body stabiliser formula (ARCHITECT T031, Corollary S): for an admissible class c with matrix W in PGamma(2), Stab(c) in (S3 x mirror) x time-reversal equals {(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); with alpha the primitive period of the CF necklace and h_alpha the CF product, H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, W=h_alpha^e, n_s=e*sum(alpha), reversors iff alpha reversal-symmetric, reversing P are involutions. Figure-eight: alpha=(1), h=Fibonacci F, phi(F)=sigma*m of order 6, W_8=F^6 (tr 18=L_6). All 15 rows of the B5 table occur; new rows <m> alone n_s=18 alpha=(1,3,5), <sigma>+(ij) n_s=18 (1,1,2,2), <sigma> alone n_s=24 (1,1,2,4), <sigma m> alone n_s=42 (1,2,4).
 - Date: 2026-12-10
 - Checked by: Paper proof (deck lemma G, modulo lambda-uniformization T1 and classical reduction theory), not yet audited; combinatorial check against the Intuitionist's stabiliser on all 2795 primitive admissible classes n_s<=14 (0 mismatches) and on the built sequences of every row: work/architect_T031_stabformula.py/.out, architect_T031_rows.py/.out
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-046] Strong-force model, equal masses: a class has a holomorphic reversor ((ij),-1) in Stab (Euler slice) iff it is reciprocal (phi_R: reversed CF necklace matched by an L/R-swapping rotation), and a mirror-type reversor (m or (ij)m) iff it is phi_A-invariant. With Sym=Stab (T021 B) the Euler-ansatz orbits of the model are exactly the reciprocal geodesics, each met twice per period.
+### [V-081] Strong-force model, equal masses: a class has a holomorphic reversor ((ij),-1) in Stab (Euler slice) iff it is reciprocal (phi_R: reversed CF necklace matched by an L/R-swapping rotation), and a mirror-type reversor (m or (ij)m) iff it is phi_A-invariant. With Sym=Stab (T021 B) the Euler-ansatz orbits of the model are exactly the reciprocal geodesics, each met twice per period.
 - Date: 2026-12-10
 - Checked by: combinatorial check 2795/2795 primitive classes n_s<=14 (work/architect_T031_reciprocal_slice.py/.out); paper: deck lemma G + T021 B3; Newton inclusion 6295/6295 (Skeptic T029)
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-047] Newton, Sym is a proper subgroup of Stab: 14 equal-mass Li-Liao class II.A/II.B orbits and 39 of 41 unequal-mass (Li-Jing-Liao 2018) class II.A/II.B orbits have no half-period symmetry in O(2) x S3 although their free-homotopy class has one (closures 1e-8..1e-6, best symmetry residual 1e-3..4); class I controls have it to 1e-9..1e-11.
+### [V-082] Newton, Sym is a proper subgroup of Stab: 14 equal-mass Li-Liao class II.A/II.B orbits and 39 of 41 unequal-mass (Li-Jing-Liao 2018) class II.A/II.B orbits have no half-period symmetry in O(2) x S3 although their free-homotopy class has one (closures 1e-8..1e-6, best symmetry residual 1e-3..4); class I controls have it to 1e-9..1e-11.
 - Date: 2026-12-10
 - Checked by: numerical integration DOP853, Craftsman T030: work/craftsman_T028_equal_classII.py/.out, craftsman_T028_unequal_missing.out
 - Session: 20261210-three-body
 - By: CRAFTSMAN
 
-### [V-048] Simo's figure-eight (Hristov sat #2) has Sym = Z2xZ2 = {e, ((12),-1), (m,T/2), ((12)m,-1,T/2)}, index 3 in Stab(eight) (order 12), so the eight class holds Moore's eight + 3 congruent Simo eights. Moore's eight Floquet: e^{+-0.0168 pi i}, e^{+-0.596 pi i} (elliptic); Simo: 1.0959/0.9125, e^{+-0.595 pi i}. In U=sum r^-alpha, Moore's soft angle vanishes at alpha*~0.9966 where the Simo branch crosses Moore's transcritically (Z3 normal form): dT*/T* changes sign, ~4(alpha-alpha*)^3 (log-log slope 3.1); Simo branch exists for alpha in (0.8156,1.0272) by natural continuation (folds). Moore's eight continued to alpha->2 has hyperbolic multiplier -> 5.74e4 = model eight's Jacobi multiplier.
+### [V-083] Simo's figure-eight (Hristov sat #2) has Sym = Z2xZ2 = {e, ((12),-1), (m,T/2), ((12)m,-1,T/2)}, index 3 in Stab(eight) (order 12), so the eight class holds Moore's eight + 3 congruent Simo eights. Moore's eight Floquet: e^{+-0.0168 pi i}, e^{+-0.596 pi i} (elliptic); Simo: 1.0959/0.9125, e^{+-0.595 pi i}. In U=sum r^-alpha, Moore's soft angle vanishes at alpha*~0.9966 where the Simo branch crosses Moore's transcritically (Z3 normal form): dT*/T* changes sign, ~4(alpha-alpha*)^3 (log-log slope 3.1); Simo branch exists for alpha in (0.8156,1.0272) by natural continuation (folds). Moore's eight continued to alpha->2 has hyperbolic multiplier -> 5.74e4 = model eight's Jacobi multiplier.
 - Date: 2026-12-10
 - Checked by: Numerics: work/intuitionist_T033_eights.py/.out (half-period reversor shooting, DOP853 1e-12, symmetry test on shape curve over all 24 elements, 12x12 monodromy), _alpha2.py + _simo_up/_simo_down.out, _floq_alpha.out, _moore_alpha.py/.out, _model_floquet.py/.out (INTUITIONIST T033)
 - Session: 20261210-three-body
 - By: INTUITIONIST
 
-### [V-049] Orientation character chiHat(h)=det h * sgn(h mod 2) on GL(2,Z) is a homomorphism and class function blind to sign; chiHat(W(s))=(-1)^|s| on reflection words, chiHat(prod [[a,1],[1,0]])=(-1)^{sum a} on CF words, chiHat=1 on the label realisers 1,tau,tau2,mu t. Hence a raw shift root W(a)mu that is +-conjugate to a CF product over alpha has (-1)^|a|=(-1)^{sum alpha}: the reduced-level parity (-1)^{n_s/d}=chi(g) of Theorem I.1 needs no twisted cyclic reduction; Lemma D parity n = sum a_j mod 2 follows.
+### [V-084] Orientation character chiHat(h)=det h * sgn(h mod 2) on GL(2,Z) is a homomorphism and class function blind to sign; chiHat(W(s))=(-1)^|s| on reflection words, chiHat(prod [[a,1],[1,0]])=(-1)^{sum a} on CF words, chiHat=1 on the label realisers 1,tau,tau2,mu t. Hence a raw shift root W(a)mu that is +-conjugate to a CF product over alpha has (-1)^|a|=(-1)^{sum alpha}: the reduced-level parity (-1)^{n_s/d}=chi(g) of Theorem I.1 needs no twisted cyclic reduction; Lemma D parity n = sum a_j mod 2 follows.
 - Date: 2026-12-10
 - Checked by: Lean: council/sessions/20261210-three-body/work/skeptic_T040_parity.lean (VERIFIED, standard axioms: parity_transfer, syzygy_digit_parity, chiHat_realiser, chiHat_cfProd); plus 0 violations of (-1)^{sum alpha}=sgn(h mod 2)det h on 111012 primitive necklaces (skeptic_T040_rootlaw.out)
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [V-050] Model root law, n_s-graded, via Corollary S: N_{e,r}(X) (primitive admissible classes, n_s<=X, forward order e, reversible r) grows like 2^{X/|H|} X^{r-1}, |H|=e(1+r), for all 8 types; 12/e classes per primitive root necklace; T032's |H|=6,12 misses were 1->4 and 1->2 orbit artefacts.
+### [V-085] Model root law, n_s-graded, via Corollary S: N_{e,r}(X) (primitive admissible classes, n_s<=X, forward order e, reversible r) grows like 2^{X/|H|} X^{r-1}, |H|=e(1+r), for all 8 types; 12/e classes per primitive root necklace; T032's |H|=6,12 misses were 1->4 and 1->2 orbit artefacts.
 - Date: 2026-12-10
 - Checked by: Exact enumeration, two independent scripts: skeptic_T040_rootlaw.py (binary Lyndon words + group walk, sum alpha<=20; exponents 0.983,0.541,0.472,0.256,0.316,0.173,0.159,0.0847; prefactors level off) and scholar_T040_rootlaw_exact.py (sum<=22). Counting given Corollary S (paper, T1 + reduction theory); asymptotic proof is a sketch (finite-group equidistribution).
 - Session: 20261210-three-body
 - By: SKEPTIC
 
-### [V-051] Three-body (B2a) without reduction theory: if a reduced cyclic syzygy sequence has an antiholomorphic half-shift (s_{i+m}=s_i with m odd, class A; or s_{i+m}=(ab)(s_i) with m even, class B), the cutting word is anti-periodic (eps_{i+m}=-eps_i), the CF digit (run-length) sequence read from any letter change has odd primitive period, and det prod[[a,1],[1,0]] over it is -1 (negative Pell). Holomorphic control (pi=id, m even): cutting word periodic.
+### [V-086] Three-body (B2a) without reduction theory: if a reduced cyclic syzygy sequence has an antiholomorphic half-shift (s_{i+m}=s_i with m odd, class A; or s_{i+m}=(ab)(s_i) with m even, class B), the cutting word is anti-periodic (eps_{i+m}=-eps_i), the CF digit (run-length) sequence read from any letter change has odd primitive period, and det prod[[a,1],[1,0]] over it is -1 (negative Pell). Holomorphic control (pi=id, m even): cutting word periodic.
 - Date: 2026-12-10
-- Checked by: Lean: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, std axioms: odd_cf_period, syzygy_odd_cf_period_A/B, negPell_of_odd_period, digits_run); module build green; Parity.lean (Skeptic T041, V-049) moved into lean/Ouroboros/ThreeBody/ and builds
+- Checked by: Lean: lean/Ouroboros/ThreeBody/OddPeriod.lean (VERIFIED, std axioms: odd_cf_period, syzygy_odd_cf_period_A/B, negPell_of_odd_period, digits_run); module build green; Parity.lean (Skeptic T041, V-084) moved into lean/Ouroboros/ThreeBody/ and builds
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-052] Three-body Theorem I (Stabiliser Formula; ARCHITECT T031/T044 with SKEPTIC T041 repairs G1-G3): planar three bodies, any masses, any O(2)- and mass-preserving-relabelling-invariant potential, any E, L; x a collision-free relative periodic orbit with NONTRIVIAL shape class c and MINIMAL shape period T. Then Sym(x) embeds in Stab(c)={(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); a shift x(t+T/d)=g x(t) gives W=h^d with phi(h)=g and (-1)^{n_s/d}=chi(g); a reversor gives P W P^-1=W^-1 with phi(P)=g, P^2=1 (det rho=+1: reciprocal/phi_R; det rho=-1: phi_A); for c non-peripheral primitive: centraliser <h_alpha>, W=h_alpha^e, n_s=e*sum(alpha), H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, chi(phi(h_alpha))=(-1)^{sum alpha}, reversors iff alpha reversal-symmetric (then dihedral, reversors involutions); peripheral c: Stab=<((ij),+1)> x <(m,-1)>. Consequences: choreographies n_s=0 mod 6, W=g^3, tr g odd, satellites 3 not| k; classes A/B odd primitive CF period; eight alpha=(1), W_8=F^6, |Stab|=12. Only necessary.
+### [V-087] Three-body Theorem I (Stabiliser Formula; ARCHITECT T031/T044 with SKEPTIC T041 repairs G1-G3): planar three bodies, any masses, any O(2)- and mass-preserving-relabelling-invariant potential, any E, L; x a collision-free relative periodic orbit with NONTRIVIAL shape class c and MINIMAL shape period T. Then Sym(x) embeds in Stab(c)={(phi(P),eps): P in PGL(2,Z), P W P^-1 = W^eps}, phi=(mod 2, det); a shift x(t+T/d)=g x(t) gives W=h^d with phi(h)=g and (-1)^{n_s/d}=chi(g); a reversor gives P W P^-1=W^-1 with phi(P)=g, P^2=1 (det rho=+1: reciprocal/phi_R; det rho=-1: phi_A); for c non-peripheral primitive: centraliser <h_alpha>, W=h_alpha^e, n_s=e*sum(alpha), H0=<phi(h_alpha)> cyclic of order e in {1,2,3,6}, chi(phi(h_alpha))=(-1)^{sum alpha}, reversors iff alpha reversal-symmetric (then dihedral, reversors involutions); peripheral c: Stab=<((ij),+1)> x <(m,-1)>. Consequences: choreographies n_s=0 mod 6, W=g^3, tr g odd, satellites 3 not| k; classes A/B odd primitive CF period; eight alpha=(1), W_8=F^6, |Stab|=12. Only necessary.
 - Date: 2026-12-10
 - Checked by: Paper: Lemma G (deck lemma) + reduction theory R (classical) + T1 (classical lambda-uniformisation), audited sound by SKEPTIC T041 with G1-G3; peripheral clause proved ARCHITECT T044/T045 (Skeptic check pending). Lean (algebraic/combinatorial core, std axioms, no sorry): lean/Ouroboros/ThreeBody/{Letters,Symmetry,Parity,OddPeriod,Modular,Syzygy}.lean; axiom audit of 63 headline theorems council/sessions/20261210-three-body/work/architect_T045_axioms.lean/.out. Checks: Cor S vs combinatorial stabiliser 2795/2795 (architect_T031_stabformula.out); chiHat parity 111012 necklaces (skeptic_T040_rootlaw.out).
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [V-053] Three-body Theorem II (strong-force model: equal masses, U=sum r^-2, E=L=0, Montgomery pants metric, length=action): (II.1) every admissible (nontrivial, non-peripheral) class c has exactly one closed geodesic Gamma(c) and Sym(Gamma(c))=Stab(c); all 15 symmetry types of Theorem I.4 occur (new minima: <m> alone n_s=18 alpha=(1,3,5); <sigma>+(ij) 18 (1,1,2,2); <sigma> alone 24 (1,1,2,4); <sigma m>=Z6 alone 42 (1,2,4)); powers are covers (no satellites); no peripheral class has a closed geodesic. (II.2) the Euler slice T^1_{E_k} maps exactly 2-to-1 onto the admissible classes with ((ij),-1) in Stab; over k=0,1,2 the images are exactly the reciprocal classes. (II.3) pi n_s(c) < l(c) <= D n_s(c), D = hemisphere distance between Euler points (=3.7607462604 numerically, two codes; only D>pi used), equality iff c is a power of the figure-eight class; inf l/n_s = pi not attained.
+### [V-088] Three-body Theorem II (strong-force model: equal masses, U=sum r^-2, E=L=0, Montgomery pants metric, length=action): (II.1) every admissible (nontrivial, non-peripheral) class c has exactly one closed geodesic Gamma(c) and Sym(Gamma(c))=Stab(c); all 15 symmetry types of Theorem I.4 occur (new minima: <m> alone n_s=18 alpha=(1,3,5); <sigma>+(ij) 18 (1,1,2,2); <sigma> alone 24 (1,1,2,4); <sigma m>=Z6 alone 42 (1,2,4)); powers are covers (no satellites); no peripheral class has a closed geodesic. (II.2) the Euler slice T^1_{E_k} maps exactly 2-to-1 onto the admissible classes with ((ij),-1) in Stab; over k=0,1,2 the images are exactly the reciprocal classes. (II.3) pi n_s(c) < l(c) <= D n_s(c), D = hemisphere distance between Euler points (=3.7607462604 numerically, two codes; only D>pi used), equality iff c is a power of the figure-eight class; inf l/n_s = pi not attained.
 - Date: 2026-12-10
 - Checked by: Paper proofs INTUITIONIST T021/T033 (Lemmas 1-3, P, B1-B5, C1), modulo Montgomery M1-M3 and standard Riemannian facts (Cartan-Hadamard, flat strip); audited by SKEPTIC T029 and T041 (3-cycle isometry line added; turn-junction step and Lemma P checked). Lean: lean/Ouroboros/ThreeBody/Pants.lean (lamC_tau, strip_density, strip_path_length_ge_pi, allpass_six, curvature_numerator) and Symmetry.lam_T_isometry. Rows: work/architect_T031_rows.out; slice: work/architect_T031_reciprocal_slice.out; D: work/skeptic_T028_D_shoot.out and intuitionist_T0xx_B3_eight.py.
 - Session: 20261210-three-body

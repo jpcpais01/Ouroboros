@@ -1,0 +1,6 @@
+N=2^20  d(B_T(z)) for z= 5:0.9378 7:0.1916 9:0.0000 11:0.4440 13:0.4749 17:0.4598 27:0.0000 31:0.0933 41:0.0579
+   fake: fraction of n<N swallowed by the divergent class = 0.99988365  (#2^i3^j exceptions=122)
+N=2^23  d(B_T(z)) for z= 5:0.9381 7:0.1915 9:0.0000 11:0.4451 13:0.4758 17:0.4608 27:0.0000 31:0.0928 41:0.0571
+   fake: fraction of n<N swallowed by the divergent class = 0.99998069  (#2^i3^j exceptions=162)
+N=2^26  d(B_T(z)) for z= 5:0.9381 7:0.1913 9:0.0000 11:0.4456 13:0.4764 17:0.4613 27:0.0000 31:0.0924 41:0.0568
+   fake: fraction of n<N swallowed by the divergent class = 0.99999690  (#2^i3^j exceptions=208)

@@ -41,13 +41,13 @@ Source: `craftsman_T040_analyze2.out`. Rejected 23+6+15 = 44, ambiguous 5+1 = 6,
 - The Heretic's own `heretic_T019_brake.out` already showed the spread: median $\min K/|E|=5\times10^{-8}$, but the 90th percentile was $2.7\times10^{-2}$.
 - New check: `work/craftsman_T046_trivial_brake.py/.out`, which reuses the Heretic's integrator unchanged and prints per-orbit $\min K/|E|$ over the half period.
 - Result: 30 of the 38 have $\min K/|E|<10^{-4}$ (brake, within grid resolution). 8 do not: $5.4\times10^{-4}$ to $9.2\times10^{-2}$.
-- "Brake ⇒ trivial" (Lean) and D-020 itself still stand.
+- "Brake ⇒ trivial" (Lean) and D-028 itself still stand.
 - Three places to change:
-  - **§8, D-020 row.** Old: "38 brake orbits in the trivial class; 0.19% median class spread (HERETIC T019)". New: "38 orbits in the trivial class, 30 of them brake orbits (`craftsman_T046_trivial_brake.out`); 0.19% median class spread (HERETIC T019)".
+  - **§8, D-028 row.** Old: "38 brake orbits in the trivial class; 0.19% median class spread (HERETIC T019)". New: "38 orbits in the trivial class, 30 of them brake orbits (`craftsman_T046_trivial_brake.out`); 0.19% median class spread (HERETIC T019)".
   - **§6.3 (N-E8′) evidence.** Old: "The raw form holds with a $\ge0.7\%$ margin on stutter and brake orbits and on the 236 free-fall self-dual orbits." New: "The raw form holds with a $\ge0.7\%$ margin on the stutter orbits, on the 38 trivial-class Euler orbits, and on the 236 free-fall self-dual orbits."
   - **§10, the heretic_T019 row.** Old result: "38/38". New result: "brake words trivial (Lean); 38 trivial-class Euler orbits, 30 of them brake". Add `craftsman_T046_trivial_brake.py` to the script column.
 
-**6. §8, D-022 row: the unequal-mass numbers.**
+**6. §8, D-030 row: the unequal-mass numbers.**
 - "1.2–3.2%" mixed two quantities in my T018.
 - What `craftsman_T018_unequal_models.out` actually shows: the two-cost law's 10-fold CV error is 4.86%, 4.12% and 3.18% at $m_3=0.5$, $0.75$ and $2$, against 0.66% at $m_3=1$.
 - The stutter figure comes from `craftsman_T018_euler6333_diag.out`.
@@ -72,9 +72,9 @@ Source: `craftsman_T040_analyze2.out`. Rejected 23+6+15 = 44, ambiguous 5+1 = 6,
 ### Optional (one line each)
 - **§6.3 (N-E8′)(c):** add "(the eight itself at its refined $T^*$)". Li–Liao list the eight as I.A_1 with $T^*=9.2380$, which is $3.5\times10^{-5}$ over the line by rounding alone (`craftsman_T028_E8.out`).
 - **Notebook (for whoever closes it), same fixes:**
-  - D-020: 30 of the 38, not "38 brake orbits".
-  - D-022: 3.2–4.9%.
-  - C-027: the 7,700 orbits are the **stutter-free** orbits of five catalogues: Euler 5,682 (5,643 outside the eight classes), Li–Liao 571, sat821, chor462, nontriv164. The 236 free-fall orbits enter only the raw form.
+  - D-028: 30 of the 38, not "38 brake orbits".
+  - D-030: 3.2–4.9%.
+  - C-050: the 7,700 orbits are the **stutter-free** orbits of five catalogues: Euler 5,682 (5,643 outside the eight classes), Li–Liao 571, sat821, chor462, nontriv164. The 236 free-fall orbits enter only the raw form.
 
 ### Checked and correct as written
 Each item below matches its `.out` file.

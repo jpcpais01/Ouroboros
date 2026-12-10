@@ -118,23 +118,24 @@
       vec3 V = normalize(-vP);
       if (dot(N, V) < 0.0) N = -N;
       float ndv = clamp(dot(N, V), 0.0, 1.0);
-      float fr = pow(1.0 - ndv, 2.4);
+      float fr = pow(1.0 - ndv, 3.0);
+      float edge = pow(1.0 - ndv, 9.0);                                // a thin, crisp rim line
       vec3 Rf = reflect(-V, N);
 
-      vec3 deep = vec3(0.012, 0.055, 0.045);
+      vec3 deep = vec3(0.006, 0.034, 0.028);
       vec3 jade = vec3(0.23, 0.94, 0.58);
       vec3 mint = vec3(0.62, 1.0, 0.86);
       vec3 teal = vec3(0.16, 0.62, 0.66);
 
       // thin-film shift along the body and across the rim
       float film = 0.5 + 0.5 * sin(6.2831 * (vU.x * 1.2 + ndv * 0.7) - uT * 0.3);
-      vec3 rim = mix(teal, jade, film);
+      vec3 rim = mix(mix(teal, jade, film), mix(vec3(0.35, 0.85, 1.0), jade, 0.5 + 0.5 * N.x), 0.35);   // a touch of dispersion across the rim
 
       // studio reflection: a soft top light and a long horizon line
       float top  = smoothstep(0.25, 0.95, Rf.y);
-      float line = exp(-pow((Rf.y + 0.08) * 14.0, 2.0)) * smoothstep(-0.2, 0.6, Rf.z);
+      float line = exp(-pow((Rf.y + 0.08) * 22.0, 2.0)) * smoothstep(-0.2, 0.6, Rf.z);
       vec3 L1 = normalize(vec3(-0.45, 0.75, 0.55));
-      float s1 = pow(max(dot(Rf, L1), 0.0), 90.0);
+      float s1 = pow(max(dot(Rf, L1), 0.0), 160.0) * 1.3;
       s1 *= mix(0.15, 1.0, smoothstep(1.0, 4.0, vU.x * ${(LEN / R).toFixed(3)}));   // no glint on the nose to rival the eyes
       vec3 L2 = normalize(vec3(0.75, -0.25, 0.6));
       float s2 = pow(max(dot(Rf, L2), 0.0), 24.0);
@@ -142,12 +143,13 @@
       // light that travels through the core of the body
       float x = fract(vU.x * 1.0 - uT * 0.045);
       float pulse = exp(-pow((x - 0.5) * 7.0, 2.0));
-      float core = pow(ndv, 5.0) * (0.06 + 0.42 * pulse);
+      float core = pow(ndv, 5.0) * (0.04 + 0.3 * pulse);
 
       vec3 col = deep * (1.0 - fr)
-               + rim * fr * 1.05
+               + rim * fr * 0.95
+               + mint * edge * 0.9
                + jade * core
-               + mint * (s1 * 1.1 + line * 0.35 + top * 0.10 * fr)
+               + mint * (s1 * 1.1 + line * 0.45 + top * 0.06 * fr)
                + teal * s2 * 0.35;
       // equations written inside the glass, on the band that faces the viewer
       float band = (vU.y - 0.25) / 0.17 + 0.5;
@@ -159,8 +161,8 @@
       }
       float d = vU.x * ${(LEN / R).toFixed(3)};
       float eqMask = smoothstep(8.0, 13.0, d) * (1.0 - smoothstep(0.72, 0.9, vU.x)) * (1.0 - fr);
-      col += (mint * eq * 0.8 + jade * eqGlow * 0.45) * eqMask;
-      float a = clamp(0.30 * (1.0 - fr) + fr * 0.9 + s1 + core * 0.5 + (eq * 0.7 + eqGlow * 0.3) * eqMask, 0.0, 1.0);
+      col += (vec3(0.82, 1.0, 0.92) * eq * 0.95 + jade * eqGlow * 0.22) * eqMask;
+      float a = clamp(0.26 * (1.0 - fr) + fr * 0.9 + edge + s1 + core * 0.5 + (eq * 0.8 + eqGlow * 0.15) * eqMask, 0.0, 1.0);
       // eyes: almond shapes set into the glass on both sides of the head,
       // a dark socket, a glowing iris and a thin vertical pupil
       // eyes: two small points of light set into the glass, nothing more
@@ -212,11 +214,15 @@
       float near = exp(-r * r * 3.2);
       float lines = line * near * smoothstep(0.25, 0.75, f) * (0.07 + 0.05 * smoothstep(1.4, 0.0, abs(log(f))));
       // radial depth behind the serpent, then vignette
-      vec3 bg = mix(vec3(0.020, 0.047, 0.040), vec3(0.055, 0.17, 0.145), exp(-r * r * 4.0) * 0.85);
-      bg += vec3(0.20, 0.85, 0.55) * lines;
-      bg *= 1.0 - 0.55 * smoothstep(0.45, 1.25, length((vQ - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
+      vec3 bg = mix(vec3(0.016, 0.036, 0.031), vec3(0.04, 0.115, 0.098), exp(-r * r * 6.5) * 0.8);
+      // a fine, crisp dot grid that fades away from the figure
+      vec2 cell = fract(px / (22.0 * uRes.y / 900.0)) - 0.5;
+      float dotg = 1.0 - smoothstep(0.035, 0.075, length(cell));
+      // dot grid removed
+      // (contour lines removed)
+      bg *= 1.0 - 0.6 * smoothstep(0.35, 1.2, length((vQ - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
       bg += (hash(px + fract(uT)) - 0.5) / 255.0 * 2.0;    // dither, no banding
-      vec3 base = vec3(0.020, 0.047, 0.040);
+      vec3 base = vec3(0.016, 0.036, 0.031);
       gl_FragColor = vec4(mix(base, bg, uFade), 1.0);
     }`;
 
@@ -276,7 +282,7 @@
     "\u0394x \u0394p \u2265 \u0127 / 2", "|z\u00b2 \u2212 1| = 1", "\u03c6 = (1 + \u221a5) / 2", "\u2200\u03b5 \u2203\u03b4", "\u221a2 \u2209 \u211a",
     "\u222b e^{\u2212x\u00b2} dx = \u221a\u03c0", "p \u2192 q \u22a2 \u00acq \u2192 \u00acp", "\u2135\u2080 < 2^{\u2135\u2080}"
   ];
-  const EQ_W = 4096, EQ_H = 128;
+  const EQ_W = 4096, EQ_H = 128;   // both must stay powers of two (WebGL 1 mipmaps + repeat)
   const eqTex = gl.createTexture();
   function makeEquations() {
     const c = document.createElement("canvas"); c.width = EQ_W; c.height = EQ_H;

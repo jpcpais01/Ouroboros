@@ -61,7 +61,7 @@ So the error term is $O(1)$, not $O(M^7)$. The exact counts, taken from honest i
 
 **An error in the sketched part (not in the proven part).** The palindromic count said "a palindromic root is $\beta c\beta^{\rm rev}$". That misses cases: $\alpha=(1,2)$ and $(2,4)$, two rows of our own 15-row table, are reversal-symmetric but have no palindromic rotation. The right form is a product of two palindromes, $c\,\beta\,d\,\beta^{\rm rev}$ with $c,d$ single digits or empty. The $h_\beta^T$ argument goes through unchanged. I fixed the text.
 
-**Label.** Equidistribution of compositions: **proven (paper + exact computation), audited**. Theorem R stays **proof sketched**: the composition→necklace and palindromic counts are still unwritten. I removed the four *audit pending* marks for this step (§5 twice, §7 item 9, and C-029 in `notebook/conjectures.md`).
+**Label.** Equidistribution of compositions: **proven (paper + exact computation), audited**. Theorem R stays **proof sketched**: the composition→necklace and palindromic counts are still unwritten. I removed the four *audit pending* marks for this step (§5 twice, §7 item 9, and C-052 in `notebook/conjectures.md`).
 
 ### 4. Final check: claims ≤ proofs
 
@@ -98,7 +98,7 @@ So the error term is $O(1)$, not $O(M^7)$. The exact counts, taken from honest i
 9. §2.2 Lemma D: which part is Lean and which is the count on paper.
 10. Header signatures, §9 build line (re-run T052), §12 credit.
 
-Notebook: C-029 "audit pending" changed to "audited SKEPTIC T052 irrep by irrep".
+Notebook: C-052 "audit pending" changed to "audited SKEPTIC T052 irrep by irrep".
 
 ### What I did not change, and why I still sign
 - Theorem R remains **proof sketched**. That label is honest, and §13.3 says what to write.

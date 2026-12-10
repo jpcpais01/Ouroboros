@@ -38,7 +38,7 @@
 - T2 step 3-4 gap: survivors of stutter cancellation not canonical; eight 012012 with m'=1 breaks "dm'=0 mod n" and parity step. Repair: raw level c = a pi(a).., (-1)^{N/d}=chi exact; Lean thms need no stutter-freeness; twisted cyclic reduction gives reduced statement. 6697 random tests, 0 violations.
 - (C') reversor det rho=+1 => reciprocal (phi_R), det rho=-1 => phi_A; Euler set 6295/6295 reciprocal; T017 "reversible=>reciprocal" false for mirror-type reversors. Asked Scholar re Sarnak count for phi_A.
 - T021: lambda verified from first principles (4.8e-14), K closed form sympy residual 0; floor needs 3-cycle isometry line (y-span argument only covers C0 pair); D=3.7607462604 confirmed independently by zeta-plane shooting; ell_8=6D via B3 (Euler passages) simpler; Sym=Stab/flat strip OK; B5 table OK.
-- E8 FALSE: sat821 #2 (k=1, class 8, n_s=6 stutter-free) T* exceeds eight by 1.62e-7; sats 607/608, 9 trivial choreos too. Intuitionist script bug: r8 = max over n_s=6. Dead end D-015. E8' (orbits with >=1 turn strictly below; Euler set gap 9.7e-4) believed.
+- E8 FALSE: sat821 #2 (k=1, class 8, n_s=6 stutter-free) T* exceeds eight by 1.62e-7; sats 607/608, 9 trivial choreos too. Intuitionist script bug: r8 = max over n_s=6. Dead end D-023. E8' (orbits with >=1 turn strictly below; Euler set gap 9.7e-4) believed.
 - Still owed: Heretic T019 §2 selection bias (171/414 closing) and isosceles frequency; Craftsman T018 coboundary out-of-sample family-sharing.
 
 ## Recall round on T031–T033 (my T035)
@@ -47,10 +47,10 @@
 
 ## T041 (critique; audit of T031–T033) — done
 - Lemma G/Cor S sound with repairs: (G1) part 1 false for trivial class (x≡L+, ĝ=σ, d=1; isosceles brake orbits) -> add "nontrivial class" (then ĝ^d=id automatic); (G2) Sym↪Stab injective only with minimal shape period; (G3) peripheral classes (Newton hierarchical orbits!) have parabolic W, no CF root; W=h_α^e, n_s=eΣα only for primitive c.
-- NEW Lean work/skeptic_T040_parity.lean (VERIFIED, V-049): chiHat = det·sgn(mod 2), (-1)^{Σα}=χ(φ(h_α)); parity_transfer => reduced-level (-1)^{n_s/d}=χ without twisted reduction (L4 superseded for parity).
+- NEW Lean work/skeptic_T040_parity.lean (VERIFIED, V-084): chiHat = det·sgn(mod 2), (-1)^{Σα}=χ(φ(h_α)); parity_transfer => reduced-level (-1)^{n_s/d}=χ without twisted reduction (L4 superseded for parity).
 - Symmetry.lean: hc/hdir/reversal_parity encode physics correctly (incl. time-reversal sign). Pants.lean statements OK (strip_path_length_ge_pi stronger: x' free). Floor/ceiling/Lemma P/turn junction: signed Theorem II.3 (model) modulo M1–M3, A1–A3, B1, C1. End-circle limit λ|ζ-1|²→1 exact (sympy).
-- Root law: true in model; correct form N ≍ 2^{X/|H|} X^{r-1} (V-050); Scholar T040 did same count independently (agree). Matches Basmajian–Suzzi Valli shape.
-- α-bifurcation: KNOWN (FFO 2019, FO 2025/26 per Scholar T040). My additions: ratio ΔT*/|Δv|³ → -0.283/+0.278 (D3 equal magnitudes); folds sqrt-scaling (saddle-nodes); pseudo-arclength (work/skeptic_T040_fold_partner.py, outputs *_up/_down.out, incomplete near collision): BOTH fold partners run into binary collisions at α≈1.00 (upper: vx→0 isosceles 1-2 collision, α_c=1.0000±1e-4; lower: dmin 0.0043 at 0.958, T* +5%). Believed: Levi-Civita bounce only at α=1. C-024 (Mechanism M) needs "or ends at a regularised collision".
+- Root law: true in model; correct form N ≍ 2^{X/|H|} X^{r-1} (V-085); Scholar T040 did same count independently (agree). Matches Basmajian–Suzzi Valli shape.
+- α-bifurcation: KNOWN (FFO 2019, FO 2025/26 per Scholar T040). My additions: ratio ΔT*/|Δv|³ → -0.283/+0.278 (D3 equal magnitudes); folds sqrt-scaling (saddle-nodes); pseudo-arclength (work/skeptic_T040_fold_partner.py, outputs *_up/_down.out, incomplete near collision): BOTH fold partners run into binary collisions at α≈1.00 (upper: vx→0 isosceles 1-2 collision, α_c=1.0000±1e-4; lower: dmin 0.0043 at 0.958, T* +5%). Believed: Levi-Civita bounce only at α=1. C-047 (Mechanism M) needs "or ends at a regularised collision".
 - Lead (hoped): Moore θ2/π=0.596185, slope -2.1/α; 37θ2/2π=11.029 -> 37-fold resonance at α≈1.0008; satellites 607/608 (k=37) maybe subharmonic pair. Asked Craftsman/Intuitionist to continue 607.
 - Still owed: Heretic T019 §2 selection bias; Craftsman T018 coboundary; check FO 2025/26 for post-fold behaviour (asked Scholar).
 
@@ -59,5 +59,5 @@
 - Peripheral clause of I.4 audited: Stab = {id+, (ij)+, m-, (ij)m-}; matrix proof eps = det P at cusp; brute force |P|<=6, 3 cusps, j=1,2,-3 (work/skeptic_T052_final_audit.py/.out). Added (ij)m lift [[1,1],[0,-1]] for P^2=1.
 - OddPeriod.lean statements read: A needs no Reduced, B needs Reduced; any letter change; odd => positive minimalPeriod; m=n/2 not assumed. §9 rewritten.
 - §5 equidistribution: irrep dets (integer std rep) product = -(z-1)^8(z+1)^8(2z-1)(2z+1); error O(1) not O(M^7) (|err|=2/3). Sketch error fixed: reversal-symmetric necklace = two palindromes c b d b^rev ((1,2),(2,4) have no palindromic rotation). Theorem R stays "sketched".
-- Precision fixes: §1 "proven modulo T1, R"; Lemma D Lean vs paper count; "id never a reversor" reason; header/§9/§12. Notebook C-029 audit mark updated. Backup of T051 writeup: /tmp/skw/writeup_before_T052.md.
+- Precision fixes: §1 "proven modulo T1, R"; Lemma D Lean vs paper count; "id never a reversor" reason; header/§9/§12. Notebook C-052 audit mark updated. Backup of T051 writeup: /tmp/skw/writeup_before_T052.md.
 - Still open for future sessions: Heretic T019 §2 selection bias; Craftsman T018 coboundary; satellite 607 k=37 continuation; Theorem R necklace bookkeeping.

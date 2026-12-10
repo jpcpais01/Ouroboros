@@ -146,7 +146,7 @@ All four pitchfork fingerprints are present (Golubitsky–Stewart–Schaeffer; H
 3. **S's elliptic pair closes onto +1 at α\*** (85° → 7.7° → real) and S turns hyperbolic below. The shooting Jacobian's smallest singular value falls linearly to 0 at α\* on both branches.
 4. **The asymmetric pair exists on one side only** (α > α\*). Newton sits 0.0077 past the bifurcation, hence $\Delta T^*\approx1.2\times(0.0077)^2=7\times10^{-5}$.
 
-This is the T033 prediction: mirror pairs, ΔT* ∝ (α−α*)², a branch on one side. It is the Z₂ twin of the Intuitionist's Z₃ transcritical for Simó's eight. **D-016 (class II.A/II.B) and D-015 (E8) are one mechanism with two isotropy types.** Here $[\mathrm{Stab}:\mathrm{Sym}]=2$ gives 2 asymmetric copies; for Simó, 3 gives 3.
+This is the T033 prediction: mirror pairs, ΔT* ∝ (α−α*)², a branch on one side. It is the Z₂ twin of the Intuitionist's Z₃ transcritical for Simó's eight. **D-024 (class II.A/II.B) and D-023 (E8) are one mechanism with two isotropy types.** Here $[\mathrm{Stab}:\mathrm{Sym}]=2$ gives 2 asymmetric copies; for Simó, 3 gives 3.
 
 **Branch ends** (toward conjecture M's "no asymmetric branch reaches α = 2"):
 - **S downward** ends in a **fold at α = 0.83254** (singular value → 0, $T^*=22.5675$).

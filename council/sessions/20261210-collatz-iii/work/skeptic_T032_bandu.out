@@ -1,0 +1,31 @@
+u=1 J=18 sup over s in[-10,38] = 1.118727e-02 at s-J*lam=-5.53; *J*3^(eta J)=0.5417
+  max_k<=J |phi(k)|/rho*^k = 1.6355 at k=17
+u=5 J=18 sup over s in[-10,38] = 4.007896e-03 at s-J*lam=-7.53; *J*3^(eta J)=0.1941
+u=7 J=18 sup over s in[-10,38] = 2.925705e-03 at s-J*lam=-7.53; *J*3^(eta J)=0.1417
+u=11 J=18 sup over s in[-10,38] = 4.973741e-03 at s-J*lam=-8.53; *J*3^(eta J)=0.2409
+u=13 J=18 sup over s in[-10,38] = 2.086062e-03 at s-J*lam=-9.53; *J*3^(eta J)=0.1010
+u=17 J=18 sup over s in[-10,38] = 3.434335e-03 at s-J*lam=-9.53; *J*3^(eta J)=0.1663
+u=19 J=18 sup over s in[-10,38] = 2.299228e-03 at s-J*lam=-9.53; *J*3^(eta J)=0.1113
+u=23 J=18 sup over s in[-10,38] = 3.372814e-03 at s-J*lam=-9.53; *J*3^(eta J)=0.1633
+u=25 J=18 sup over s in[-10,38] = 1.612776e-03 at s-J*lam=-10.53; *J*3^(eta J)=0.0781
+u=29 J=18 sup over s in[-10,38] = 1.262997e-03 at s-J*lam=-11.53; *J*3^(eta J)=0.0612
+u=31 J=18 sup over s in[-10,38] = 1.393113e-03 at s-J*lam=-9.53; *J*3^(eta J)=0.0675
+u=1 J=100 sup over s in[-10,168] = 1.593621e-05 at s-J*lam=-6.50; *J*3^(eta J)=0.3891
+  max_k<=J |phi(k)|/rho*^k = 1.6355 at k=17
+u=5 J=100 sup over s in[-10,168] = 3.030417e-06 at s-J*lam=-8.50; *J*3^(eta J)=0.0740
+u=7 J=100 sup over s in[-10,168] = 1.570153e-06 at s-J*lam=-9.50; *J*3^(eta J)=0.0383
+u=11 J=100 sup over s in[-10,168] = 3.811454e-06 at s-J*lam=-9.50; *J*3^(eta J)=0.0931
+u=13 J=100 sup over s in[-10,168] = 5.518379e-06 at s-J*lam=-10.50; *J*3^(eta J)=0.1348
+u=17 J=100 sup over s in[-10,168] = 3.904984e-06 at s-J*lam=-10.50; *J*3^(eta J)=0.0954
+u=19 J=100 sup over s in[-10,168] = 2.191940e-06 at s-J*lam=-10.50; *J*3^(eta J)=0.0535
+u=23 J=100 sup over s in[-10,168] = 4.660096e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.1138
+u=25 J=100 sup over s in[-10,168] = 3.959599e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0967
+u=29 J=100 sup over s in[-10,168] = 2.501372e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0611
+u=31 J=100 sup over s in[-10,168] = 1.239281e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0303
+u=35 J=100 sup over s in[-10,168] = 2.010528e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0491
+u=37 J=100 sup over s in[-10,168] = 4.543379e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.1109
+u=41 J=100 sup over s in[-10,168] = 1.564052e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0382
+u=43 J=100 sup over s in[-10,168] = 1.108112e-06 at s-J*lam=-11.50; *J*3^(eta J)=0.0271
+u=47 J=100 sup over s in[-10,168] = 2.456634e-06 at s-J*lam=-12.50; *J*3^(eta J)=0.0600
+u=1 J=400 sup over s in[-5,638] = 2.302212e-13 at s-J*lam=-6.99; *J*3^(eta J)=0.3274
+  max_k<=J |phi(k)|/rho*^k = 1.8658 at k=131

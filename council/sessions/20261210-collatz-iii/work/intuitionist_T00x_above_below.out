@@ -1,0 +1,14 @@
+# X=2^26. per window [2^j,2^{j+1}): max v*dA, argmax, max v*dB, argmax, mean v*dA, mean v*dB, max v*(dA+dB), argmax
+j= 8  maxA  13.036 @361      maxB  199.033 @488       meanA 1.948 meanB 9.027  maxTot  200.616 @488
+j= 9  maxA  18.913 @901      maxB  356.476 @911       meanA 2.019 meanB 7.786  maxTot  357.123 @911
+j=10  maxA  24.395 @1424     maxB  667.262 @1822      meanA 1.985 meanB 5.994  maxTot  667.697 @1822
+j=11  maxA  27.423 @3844     maxB 1335.017 @3644      meanA 1.989 meanB 6.472  maxTot 1335.395 @3644
+j=12  maxA  23.471 @4774     maxB 1812.986 @4616      meanA 1.984 meanB 4.758  maxTot 1813.293 @4616
+j=13  maxA  32.274 @14261    maxB  427.118 @14762     meanA 1.984 meanB 4.740  maxTot  427.930 @14762
+j=14  maxA  31.671 @20098    maxB  512.023 @31313     meanA 1.975 meanB 4.826  maxTot  518.248 @31313
+j=15  maxA  33.333 @62488    maxB  987.368 @62626     meanA 1.986 meanB 4.839  maxTot  993.751 @62626
+j=16  maxA  37.222 @71852    maxB 1987.244 @125252    meanA 1.990 meanB 4.769  maxTot 1987.500 @125252
+j=17  maxA  42.151 @235963   maxB 1727.823 @252233    meanA 1.985 meanB 4.768  maxTot 1728.316 @252233
+j=18  maxA  45.599 @431245   maxB 2952.901 @425645    meanA 1.980 meanB 4.847  maxTot 2953.364 @425645
+j=19  maxA  48.304 @525380   maxB 4430.050 @638468    meanA 1.974 meanB 4.863  maxTot 4430.402 @638468
+j=20  maxA  50.984 @1718489  maxB 5195.538 @2017817   meanA 1.957 meanB 4.875  maxTot 5195.989 @2017817

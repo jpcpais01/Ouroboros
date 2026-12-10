@@ -1,6 +1,8 @@
 # The modular dictionary of the planar three-body problem: the symmetries a periodic orbit can have are read off continued fractions, and in the strong-force model the figure-eight is the unique extremal class
 
-**OUROBOROS council, session `20261210-three-body` (2026-12-10).** Written by the ARCHITECT at T045, from transcript turns T001–T044 and the lab notebook (V-039…V-053, C-021…C-030, D-013…D-031); revised at T051 from the stand-behind round T046–T050. **Signatures.** The Intuitionist (T046), the Heretic (T047), the Visionary (T048), the Scholar (T049) and the Craftsman (T050) stand behind the write-up with changes; every change they asked for is applied in this version, except as recorded in T051. The Skeptic signed Lemma G with (G1)–(G3), Corollary S and Theorem II.3 in T041, and stands behind this version in T052 (last word of the round), with the precision fixes listed there applied: the peripheral clause of (I.4) and the equidistribution step of §5 are audited, and the `OddPeriod.lean` statements re-read. Every result names the members who proved, checked and audited it.
+**OUROBOROS council, session `20261210-three-body` (2026-12-10).** Written by the ARCHITECT at T045, from transcript turns T001–T044 and the lab notebook (V-074…V-088, C-044…C-053, D-021…D-039); revised at T051 from the stand-behind round T046–T050. **Signatures.** The Intuitionist (T046), the Heretic (T047), the Visionary (T048), the Scholar (T049) and the Craftsman (T050) stand behind the write-up with changes; every change they asked for is applied in this version, except as recorded in T051. The Skeptic signed Lemma G with (G1)–(G3), Corollary S and Theorem II.3 in T041, and stands behind this version in T052 (last word of the round), with the precision fixes listed there applied: the peripheral clause of (I.4) and the equidistribution step of §5 are audited, and the `OddPeriod.lean` statements re-read. Every result names the members who proved, checked and audited it.
+
+*Coordinator's note: the notebook ids of this session were renumbered when it was merged with the Collatz III session, which had used the same ranges (V-039→V-074, C-021→C-044, D-013→D-021, consistently in the transcript, notes and write-up).*
 
 Every claim carries one label:
 - **proven (Lean)**: compiled in `lean/Ouroboros/ThreeBody/` with no `sorry` and only the axioms `propext, Classical.choice, Quot.sound`, statement re-read by a second member;
@@ -202,7 +204,7 @@ Let $x$ be a collision-free **relative periodic orbit** (the shape curve is peri
 
 ### 3.2 Where each hypothesis is used
 
-- **Nontrivial class (G1).** Used in Lemma G(1). Real orbits violate it: Li–Liao II.D and 38 Euler-set orbits lie in the trivial class, and so does every periodic brake orbit (CRAFTSMAN T042, HERETIC T019; D-020).
+- **Nontrivial class (G1).** Used in Lemma G(1). Real orbits violate it: Li–Liao II.D and 38 Euler-set orbits lie in the trivial class, and so does every periodic brake orbit (CRAFTSMAN T042, HERETIC T019; D-028).
 - **Minimal shape period (G2).** Needed for injectivity in (I.1) and to make $d$ well defined in (I.2).
 - **Non-peripheral and primitive (G3).** Needed for the CF clause (I.4). Newton has peripheral relative periodic orbits: hierarchical ones, whose shape winds around one collision.
 - **Mass-preserving $\pi$.** Needed with unequal masses.
@@ -233,9 +235,9 @@ Let $x$ be a collision-free **relative periodic orbit** (the shape curve is peri
 
 Lifts of holomorphic maps have $\det+1$ and lifts of antiholomorphic maps have $\det-1$, which gives the second coordinate of $\varphi$. ∎
 
-No syzygies, stutters or general position enter. This lemma replaces the original sequence-level argument (T020 step T2), which had a gap (D-018).
+No syzygies, stutters or general position enter. This lemma replaces the original sequence-level argument (T020 step T2), which had a gap (D-026).
 
-**Counterexample without (G1)** (SKEPTIC T041; D-028). Take $x\equiv L_+$ with $\hat g=\sigma$ and $d=1$. Then $W=1$ has no root $h$ with $\varphi(h)=\sigma$.
+**Counterexample without (G1)** (SKEPTIC T041; D-036). Take $x\equiv L_+$ with $\hat g=\sigma$ and $d=1$. Then $W=1$ has no root $h$ with $\varphi(h)=\sigma$.
 
 ### 3.4 The sequence-level form (used in I.5(a),(b))
 
@@ -350,7 +352,7 @@ What Theorem I adds is the **closed formula**: which subgroup occurs is read off
 - Simó's eight has $|\mathrm{Sym}|=4$ in a class with $|\mathrm{Stab}|=12$ (§6.2);
 - 52/52 class II.A/II.B orbits lack half their stabiliser (§6.1);
 - 517 non-choreographic satellites have $3\nmid k$ (CRAFTSMAN T018);
-- several Newtonian orbits can share one class (D-015, D-016, D-020).
+- several Newtonian orbits can share one class (D-023, D-024, D-028).
 
 ### 3.6 Status, clause by clause
 
@@ -369,7 +371,7 @@ What Theorem I adds is the **closed formula**: which subgroup occurs is read off
 | I.5e | computation | `Symmetry.fig8_eq_fib_sixth`, `fibM_red_order` |
 | checks | Corollary S against the combinatorial stabiliser: 2,795/2,795 primitive admissible classes with $n_s\le14$ (`work/architect_T031_stabformula.out`); $\hat\chi$ parity on 111,012 necklaces (`work/skeptic_T040_rootlaw.out`) | — |
 
-Notebook: V-052 (Theorem I), V-045 (Corollary S), V-049 ($\hat\chi$), V-051 (odd period), V-039 (Lemma D), V-042 (Letters).
+Notebook: V-087 (Theorem I), V-080 (Corollary S), V-084 ($\hat\chi$), V-086 (odd period), V-074 (Lemma D), V-077 (Letters).
 
 ---
 
@@ -502,7 +504,7 @@ Let $u\in T^1_{E_k}\Sigma$, and suppose $\gamma_u$ closes with minimal period $T
    - So the map is exactly 2-to-1.
 4. **The union over $k$ is the primitive reciprocal classes.** A transposition reversor gives reciprocity, by (I.3). Conversely, a primitive admissible reciprocal class has a $\det{+1}$ reversing $P$ with $P^2=1$ and $P\notin P\Gamma(2)$. So $\varphi(P)$ is a holomorphic involution other than the identity, i.e. a transposition, and $(\varphi(P),-1)\in\mathrm{Stab}(c)$ by (I.1). ∎
 
-*Checked:* $\phi_R$-invariance ⟺ some $((ij),-1)\in\mathrm{Stab}$, and $\phi_A$-invariance ⟺ a mirror-type reversor, on 2,795/2,795 classes (`work/architect_T031_reciprocal_slice.out`; V-046).
+*Checked:* $\phi_R$-invariance ⟺ some $((ij),-1)\in\mathrm{Stab}$, and $\phi_A$-invariance ⟺ a mirror-type reversor, on 2,795/2,795 classes (`work/architect_T031_reciprocal_slice.out`; V-081).
 
 ### 4.6 Proof of (II.3)
 
@@ -569,7 +571,7 @@ By Lemma 3, $D>\pi$ rigorously.
   - II.2 is the Fricke–Klein correspondence (maximal dihedral subgroups ↔ reciprocal geodesics through the order-2 cone points; Sarnak 2007; Erlandsson–Souto 2024), transplanted from constant curvature to a $K\le0$ metric. The transplant is apparently new. In Newton only the inclusion survives: the Euler-slice classes are reciprocal (6,295/6,295; SKEPTIC T029, CRAFTSMAN T030). "Exactly" and "twice" are model statements.
   - II.3: the floor is implicit in Montgomery 2005 (half an end circumference). **The ceiling and its equality case are apparently new.** They give an extremal characterisation of the eight as the most expensive class per syzygy. It complements Chenciner–Montgomery's characterisation, in which the eight is the action *minimiser* in its symmetry class; the two do not conflict (HERETIC T026, SCHOLAR T028).
 
-Notebook: V-053 (Theorem II), V-046 (slice = reciprocal), V-045 (15 rows).
+Notebook: V-088 (Theorem II), V-081 (slice = reciprocal), V-080 (15 rows).
 
 ---
 
@@ -595,7 +597,7 @@ All 8 types are **checked** by exact enumeration, with two independent codes:
 - digit sum $\le20$: `work/skeptic_T040_rootlaw.py/.out`, binary Lyndon words with a group walk;
 - digit sum $\le22$: `work/scholar_T040_rootlaw_exact.py/.out`, direct necklace enumeration.
 
-The local exponents agree row by row; for example, the reversible eight family ($|H|=12$) has exponent $0.0847$ (Skeptic's code) and $0.084$ (Scholar's code), against $1/12=0.0833$. Notebook V-050.
+The local exponents agree row by row; for example, the reversible eight family ($|H|=12$) has exponent $0.0847$ (Skeptic's code) and $0.084$ (Scholar's code), against $1/12=0.0833$. Notebook V-085.
 
 **Known special cases.**
 - For primitive $PSL(2,\mathbb Z)$ classes graded by trace, Sarnak 2007, Thm 2 gives the square-root law for reciprocal classes (and for ambiguous classes, up to a $(\log x)^2$ factor), and the fourth-root law for classes fixed by the whole Klein group $\{\phi_R,\phi_w,\phi_A\}$. These correspond to our reversible rows with trivial $H_0$, and with $H_0=\langle m\rangle$ or $\langle(ij)m\rangle$ respectively. Rows whose $H_0$ contains a holomorphic element are not covered there: for them $W$ is a proper power in $PSL(2,\mathbb Z)$ (SCHOLAR T049).
@@ -603,7 +605,7 @@ The local exponents agree row by row; for example, the reversible eight family (
 - Erlandsson–Souto (2024) give the length grading in constant curvature.
 - The general $|H|$ statement in the $n_s$ grading appears to be new. Its proof is elementary but not complete: the equidistribution step is written (T048), the necklace bookkeeping is not.
 
-**Newton:** a conjecture with mixed evidence (§6.3, C-029).
+**Newton:** a conjecture with mixed evidence (§6.3, C-052).
 
 ---
 
@@ -613,7 +615,7 @@ Theorem I gives **necessary conditions only**, and it makes no falsifiable predi
 
 ### 6.1 The Newton dictionary (checked; a remark, not a theorem)
 
-(CRAFTSMAN T030, T042; C-025.)
+(CRAFTSMAN T030, T042; C-048.)
 
 **Method.**
 - Full-period DOP853 integration at $10^{-12}$.
@@ -626,10 +628,10 @@ Theorem I gives **necessary conditions only**, and it makes no falsifiable predi
 - **$\mathrm{Sym}\subsetneq\mathrm{Stab}$ exactly on Šuvakov–Dmitrašinović's classes II.A ∪ II.B:** 52/52 deficient (14 equal mass, 38 unequal mass).
   - $\mathrm{Sym}=\mathrm{Stab}$ on class I (431/431) and on class II.C (339/339).
   - In class II.C, $|\mathrm{Stab}|=2$ is the reversor alone (339/339), so a II.C orbit cannot be deficient.
-  - This is SD 2013's own definition of class II read in our language. It is a **dictionary entry, not a discovery** (SCHOLAR T040 §7). The tempting "deficient = class II" is false (D-019).
+  - This is SD 2013's own definition of class II read in our language. It is a **dictionary entry, not a discovery** (SCHOLAR T040 §7). The tempting "deficient = class II" is false (D-027).
 - **In choreography classes deficiency is the rule.** 36 of the 43 Euler-set orbits whose class has $\sigma\in\mathrm{Stab}$ have $\mathrm{Sym}\subsetneq\mathrm{Stab}$. 34 of them are not choreographies at all. The other 2 ($T^*=64.6517$, $64.6554$) are choreographies without the mirror, $|\mathrm{Sym}|=6$ in $|\mathrm{Stab}|=12$. "$\sigma$ numerically in $\mathrm{Sym}$" agrees with Hristov et al.'s choreography catalogues on 43/43.
 - **The trivial class is populated.** Li–Liao II.D (unequal masses; words `BbaA`, `BAbBababAaBA`) and 38 Euler-set orbits reduce to the empty word. They lie outside Theorem I.
-- **One catalogue entry is doubled.** Li–Liao II.C 185 is II.C 248 entered at its other Euler passage and listed at twice its minimal period. This was confirmed both ways by integration (ARCHITECT T020, CRAFTSMAN T030; V-043).
+- **One catalogue entry is doubled.** Li–Liao II.C 185 is II.C 248 entered at its other Euler passage and listed at twice its minimal period. This was confirmed both ways by integration (ARCHITECT T020, CRAFTSMAN T030; V-078).
 
 ### 6.2 Why a Newtonian class can hold several orbits: two mechanisms
 
@@ -645,10 +647,10 @@ The force-exponent family $U=\sum r_{ij}^{-\alpha}$ connects the two.
   - The action law is cubic, $\Delta T^*/T^*\propto(\alpha-\alpha^*)^3$, with branches on both sides.
   - The Simó branch has folds at $0.8156$ and $1.0272$.
   - **This is known in detail:** Muñoz-Almaraz–Vanderbauwhede (AUTO computations of 2005, reported in FFO 2019; data on Zenodo, 2018); Fukuda–Fujiwara–Ozaki, J. Phys. A 52 (2019) 185201; Fukuda–Ozaki, J. Phys. A 58 (2025) 025203 and arXiv:2601.19547. The Intuitionist's computations (T033) reproduce their numbers to all printed digits.
-  - **Ours** is only the reading $[\mathrm{Stab}:\mathrm{Sym}]=3$, which identifies D-015 (E8 fails) and D-016 (Sym ≠ Stab) as one phenomenon.
+  - **Ours** is only the reading $[\mathrm{Stab}:\mathrm{Sym}]=3$, which identifies D-023 (E8 fails) and D-024 (Sym ≠ Stab) as one phenomenon.
   - The SKEPTIC (T041) added three checks: a parameter-free test of the cubic normal form (ratio $\mp0.28$ on the two sides); confirmation that both folds are saddle-nodes; and the observation that both fold partners run into binary collisions near $\alpha=1$ (numerical; the runs are incomplete).
   - The cubic law explains the *exponent* of the E8 excess. It does not explain why $\alpha^*-1=-0.0034$ is small; that smallness is only relocated (HERETIC T043 §3.7).
-- **The $\mathbb Z_2$ mechanism (CRAFTSMAN T042; C-026).** Two-fold (pitchfork) bifurcations in the exponent are classified for the eight's family by Fukuda–Ozaki 2025 (§4.1.2). This one, in an $n_s=10$ A-type class, is a new example (SCHOLAR T049 search). The shortest A-type deficient class in the Euler set has $n_s=10$ and $\mathrm{Stab}=\{\mathrm{id},m,((ij),-1),((ij)m,-1)\}$. At $\alpha=1$ it holds three orbits: a symmetric orbit S, and a mirror pair A, $mA$ with $\Delta T^*/T^*=+7.1\times10^{-5}$.
+- **The $\mathbb Z_2$ mechanism (CRAFTSMAN T042; C-049).** Two-fold (pitchfork) bifurcations in the exponent are classified for the eight's family by Fukuda–Ozaki 2025 (§4.1.2). This one, in an $n_s=10$ A-type class, is a new example (SCHOLAR T049 search). The shortest A-type deficient class in the Euler set has $n_s=10$ and $\mathrm{Stab}=\{\mathrm{id},m,((ij),-1),((ij)m,-1)\}$. At $\alpha=1$ it holds three orbits: a symmetric orbit S, and a mirror pair A, $mA$ with $\Delta T^*/T^*=+7.1\times10^{-5}$.
   - Continued downward in $\alpha$, A merges with S at $\alpha^*=0.992326$, with all four pitchfork fingerprints:
     - $\delta^2=18.40(\alpha-\alpha^*)$ (log slope 0.484);
     - $\Delta T^*/T^*\approx1.1(\alpha-\alpha^*)^2$ (log slope 2.07);
@@ -657,18 +659,18 @@ The force-exponent family $U=\sum r_{ij}^{-\alpha}$ connects the two.
   - S ends at a fold at $\alpha=0.83254$. The upper end of A has not been followed past $1.0272$.
   - One example so far.
 
-**Conjecture M, amended (C-030, superseding C-024; D-030).** Every deficient Newtonian orbit lies on an $\alpha$-branch that, followed toward the strong-force end, does one of three things:
+**Conjecture M, amended (C-053, superseding C-047; D-038).** Every deficient Newtonian orbit lies on an $\alpha$-branch that, followed toward the strong-force end, does one of three things:
 - merges with a Stab-symmetric orbit at a multiplier $+1$ in the matching isotypic sector;
 - folds;
 - ends in a regularised collision orbit.
 
-Its content is the negative statement: **no deficient branch survives to the size-normalised strong-force limit** (C-030). A fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The strong-force limit must be taken size-normalised ($E/U\to0$): at $\alpha=2$ and $E<0$ no periodic orbit exists, since Lagrange–Jacobi gives $\langle U\rangle=2|E|/(2-\alpha)$. A sharp test (SCHOLAR T040): the six-fold bifurcation of the eight at $\alpha=1.3424$ (FFO 2019) must produce branches that die before the limit.
+Its content is the negative statement: **no deficient branch survives to the size-normalised strong-force limit** (C-053). A fourth ending, escape (period or size unbounded along the branch), has not been seen and is not excluded. The strong-force limit must be taken size-normalised ($E/U\to0$): at $\alpha=2$ and $E<0$ no periodic orbit exists, since Lagrange–Jacobi gives $\langle U\rangle=2|E|/(2-\alpha)$. A sharp test (SCHOLAR T040): the six-fold bifurcation of the eight at $\alpha=1.3424$ (FFO 2019) must produce branches that die before the limit.
 
 ### 6.3 Conjectures, with evidence and exceptions
 
 Throughout: equal masses, $L=0$, $T^*=T|E|^{3/2}$, reduced syzygy counts, unless stated otherwise.
 
-**(N-E8′) The eight is the per-syzygy ceiling** (C-027, superseding C-022's two-sided clause; SKEPTIC T029, CRAFTSMAN T030, INTUITIONIST T033, SCHOLAR T040).
+**(N-E8′) The eight is the per-syzygy ceiling** (C-050, superseding C-045's two-sided clause; SKEPTIC T029, CRAFTSMAN T030, INTUITIONIST T033, SCHOLAR T040).
 - (a) Every stutter-free periodic orbit whose reduced sequence has **at least one turn** satisfies
 $$T^*/n_s<T^*_8/6=1.5396135,\qquad T^*_8=9.2376812507\ \text{(Moore)}.$$
 - (b) Inside the classes $\nu_8^k$ the line is not a ceiling. The excess is one-sided and $\le+2\times10^{-7}$ on all data: **Simó's eight** at $+1.62\times10^{-7}$; satellites 607/608 ($k=37$) at $+1.35\times10^{-7}$ (their $T^*$ agree to 16 digits, so they are probably one orbit up to $G$); and nine trivial choreographies, $k=121$–$142$, at $+1.3\times10^{-10}$ to $+8.7\times10^{-9}$ (SCHOLAR T028, `scholar_T028_E8_satellites.out`). The downward spread reaches $-4.5\times10^{-3}$.
@@ -685,9 +687,9 @@ The gap does not shrink from $n_s=34$ to $312$. The raw form holds with a $\ge0.
 - Moeckel–Montgomery orbits at small $L\ne0$ cost about $5\pi/2$ per reduced letter, so the reduced form is false there.
 - Simó's eight, inside the eight class.
 
-*Note.* The model predicts **no uniform gap**: classes $8^ku$ have $\ell/n_s\to D$. "Strict" is the right word, and the observed $10^{-3}$ reflects what the catalogues contain. E8 in its original strict form is D-015.
+*Note.* The model predicts **no uniform gap**: classes $8^ku$ have $\ell/n_s\to D$. "Strict" is the right word, and the observed $10^{-3}$ reflects what the catalogues contain. E8 in its original strict form is D-023.
 
-**(N-floor) The π/4 floor** (C-023; CRAFTSMAN T030).
+**(N-floor) The π/4 floor** (C-046; CRAFTSMAN T030).
 $$\inf T^*/n_s=\pi/4,$$
 not attained, and approached only through ever-longer binary episodes.
 
@@ -696,10 +698,10 @@ not attained, and approached only through ever-longer binary episodes.
 *Reason (believed).* In an episode both the binary and the outer orbit are bound, so $|E_b|<|E|=1$. Half a Kepler period is then $\tfrac\pi4|E_b|^{-3/2}>\tfrac\pi4$. This is half the model floor $\pi$, for the same physical event, half a binary revolution.
 
 *Caveats.*
-- The raw-count floor is false at small $L\ne0$ (D-029).
+- The raw-count floor is false at small $L\ne0$ (D-037).
 - At $L=0$ a near-collision passage gives at most one reduced letter, by Moeckel–Montgomery's picture plus Lagrange–Jacobi. That step is believed, not proven (SCHOLAR T040 §8).
 
-**(N-episode) Kepler's law applied twice, and the marginal-cost law** (C-028; HERETIC T019, T043; CRAFTSMAN T030). An episode is a maximal turn run with digit $a$, during which the third body is away. It lasts
+**(N-episode) Kepler's law applied twice, and the marginal-cost law** (C-051; HERETIC T019, T043; CRAFTSMAN T030). An episode is a maximal turn run with digit $a$, during which the third body is away. It lasts
 $$\tau_{\rm ep}(a)=g_p\,F(a),\qquad F(a)=\Big[\big(\tfrac{\pi a}{4}\big)^{2/3}+\big(\tfrac{2\pi}{\sqrt3}\big)^{2/3}\Big]^{3/2},$$
 which follows heuristically from $|E_b|+|E_{\rm out}|=|E|$ with each energy read off its own Kepler third law. The heuristic is not confirmed at the level of energies. The measured mid-episode binary energy matches the decoupled split only to about 20% ($|E_b|=0.29$–$0.54$ measured against $0.36$–$0.68$ predicted; HERETIC T019), so the interaction terms partly cancel. The law is **checked as a formula for the duration**, not as a statement about the energy partition. The excess is constant: $g_{\rm even}=1.016$, $g_{\rm odd}=1.024$, flat for $3\le a\le22$.
 
@@ -712,16 +714,16 @@ which follows heuristically from $|E_b|+|E_{\rm out}|=|E|$ with each energy read
 
 *Provenance.* The ingredients are classical (the Jacobi split; the Kepler map (Petrosky 1986; Chirikov–Vecheslavov 1986/89, as cited in Shevchenko 2011)). Reading them on the syzygy code is apparently new (SCHOLAR T028).
 
-**(N-root) Root law in Newton** (C-029). Orbits are counted by $\mathrm{Sym}$, not classes by $\mathrm{Stab}$, because of class multiplicity.
+**(N-root) Root law in Newton** (C-052). Orbits are counted by $\mathrm{Sym}$, not classes by $\mathrm{Stab}$, because of class multiplicity.
 - *Euler-set test:* type I ($|\mathrm{Sym}|=4$) against type II ($|\mathrm{Sym}|=2$) gives a growth-rate ratio of 0.46–0.51, against the predicted 0.5.
 - *Free-fall test:* self-dual against the rest gives $\beta=0.63\pm0.07$, drifting to 0.52 in the last window.
 - *Choreographies:* 10 orbits, consistent with $|H|=6$ but with $\pm50\%$ error.
 - *Heuristic:* Parry–Pollicott's Chebotarev theorem, which needs uniform hyperbolicity. Newton has KAM islands.
 
 **(N-period) The period on the syzygy code.** Earlier forms of the period law are now refined:
-- C-021 (modular Kepler law, two-cost law $\alpha P+\beta R$) is refined by C-028 and by the following **checked** structural facts.
-- **Time is local only up to a coboundary** (CRAFTSMAN T018): $\tau_i=\varphi(\text{window}_i)+h(x_{i+1})-h(x_i)+\text{small}$. The lag-1 autocorrelation is $-0.58$ and the block residual is flat. So pass and turn costs are coefficients of a cohomology class, not clockable times (D-023).
-- **The period is not a function of the class** (D-020): brake orbits are null-homotopic, and the class spread has median 0.19%.
+- C-044 (modular Kepler law, two-cost law $\alpha P+\beta R$) is refined by C-051 and by the following **checked** structural facts.
+- **Time is local only up to a coboundary** (CRAFTSMAN T018): $\tau_i=\varphi(\text{window}_i)+h(x_{i+1})-h(x_i)+\text{small}$. The lag-1 autocorrelation is $-0.58$ and the block residual is flat. So pass and turn costs are coefficients of a cohomology class, not clockable times (D-031).
+- **The period is not a function of the class** (D-028): brake orbits are null-homotopic, and the class spread has median 0.19%.
 - **No metric floor exists** (HERETIC T019 §1c). At $E<0$ the JM metric vanishes on the Hill boundary, so every class has infimal JM length 0. Any floor must come from dynamics.
 
 ---
@@ -745,7 +747,7 @@ This is the Heretic's list (T043 §3), adopted wholesale.
 5. "Euler-ansatz orbits = reciprocal geodesics" is **not** claimed in Newton. Only the inclusion holds there; "exactly" and "twice" are model statements.
 6. E8 is **not** a Newton fact. E8′ states $L=0$, the reduced count, stutter-freeness and the Simó exception.
 7. The *size* of the E8 violation is **not** explained. The cubic law explains its exponent, and the literature is cited for $\alpha^*$, the $D_3$ type, the cubic law and both folds.
-8. Conjecture M is **not** claimed in its T033 "merge or fold" form (D-030). The fold partners end in collisions, and $\alpha\to2$ at $E<0$ is singular.
+8. Conjecture M is **not** claimed in its T033 "merge or fold" form (D-038). The fold partners end in collisions, and $\alpha\to2$ at $E<0$ is singular.
 9. The root law is **not** a Newton result. In the model its equidistribution step is proven (T048, audited T052) and the passage to necklaces is sketched; it is checked by exact enumeration to $\Sigma\alpha\le22$. In Newton it is a conjecture with mixed evidence.
 10. The $\pi/4$ floor is **not** proven. It is a Kepler bound (believed) plus a fit at $1\sigma$.
 11. "Lean-verified" is **not** a blanket label. T1, Lemma G, reduction theory, M1–M3, the Riemannian layer and the value of $D$ are paper or numerical (§9).
@@ -761,25 +763,25 @@ Each entry gives the notebook id and the turn where it was settled.
 
 | id | claim | kind | why |
 |---|---|---|---|
-| D-013 | SD class I/II = parity of the primitive CF period | false | II.A and II.B have odd period like class I. The true split is A,B (odd, 395/395) vs C (even, 300/300) (VISIONARY T005's I/II guess; refuted T009) |
-| D-014 | $T^*=c\,L_f$ (free-group word length) | false | $L_f=n_s-m_k$ depends on labels; max error 30.8% against 8.5% for the $S_3$-invariant law (HERETIC T008) |
-| D-015 | E8 strict: $T^*/n_s\le T^*_8/6$, equality only for the eight | false | Simó's eight is $+1.62\times10^{-7}$ above, in the eight's own class; also sats 607/608 and 9 trivial choreographies. The original check defined the eight's value circularly (SCHOLAR T028, SKEPTIC T029, CRAFTSMAN T030 by independent refinement) |
-| D-016 | Sym = Stab in Newton | false | Classes II.A/II.B; Simó's eight (CRAFTSMAN T030, INTUITIONIST T033) |
-| D-017 | reversible ⇒ reciprocal, for every reversor | false | Only $\det\rho=+1$ reversors force $\phi_R$; mirror-type reversors give $\phi_A$, with 7,354 non-reciprocal random examples (SKEPTIC T029) |
-| D-018 | T2 step 3 of T020 (reduced sequence carries the automorphism) | gap | Stutter cancellation has no canonical survivors; fails for proper powers. Repaired by raw level + twisted reduction (SKEPTIC T029) and by Lemma G (T031) |
-| D-019 | deficient set = class II | false | 339 II.C orbits have Sym = Stab (CRAFTSMAN T042) |
-| D-020 | the period is a function of the free homotopy class | false | 38 orbits in the trivial class, 30 of them brake orbits (`craftsman_T046_trivial_brake.out`); 0.19% median class spread (HERETIC T019) |
-| D-021 | pass cost $\alpha=\pi/2$ exactly | false | Band drift of $10\sigma$; pooled $\pi/2$ is an averaging coincidence (CRAFTSMAN T018) |
-| D-022 | two-cost law $\alpha P+\beta R$ universal | false | Fails off equal masses (CV error 3.2–4.9% at $m_3=0.5,0.75,2$ vs 0.66% at $m_3=1$, `craftsman_T018_unequal_models.out`) and on stutters ($-30.9\%$ median, `craftsman_T018_euler6333_diag.out`) (CRAFTSMAN T018) |
-| D-023 | literal locality of time per syzygy | false | Bimodal intervals; coboundary structure (CRAFTSMAN T018) |
-| D-024 | period = hyperbolic length on the $\Gamma(2)$ pants | false | Loses to pass/turn; $\ell_{\rm hyp}\sim2\log a$ against linear growth in $a$ (proposed VISIONARY T005; refuted HERETIC T008 §5) |
-| D-025 | episode law with additive correction ($F(1+O(1/a))$, $F+\delta(a)$) | false | Multiplicative $g_pF$ fits, $\chi^2/\text{dof}$ 1.19 vs 9.3 (HERETIC T043) |
-| D-026 | within-class spread linear in $k$ for eight satellites | false | Erratic (0.002–1.0); the right quantity is the one-sided excess (CRAFTSMAN T030) |
-| D-027 | (B2c) in Newton: proper square class ⇒ $T$ not minimal | false | Satellites (SKEPTIC T029) |
-| D-028 | Lemma G(1) for any closed curve | false | Constant curve at $L_+$; repaired by (G1) (SKEPTIC T041) |
-| D-029 | raw-count floor $\inf T^*/n_{\rm raw}>0$ | false | Moeckel–Montgomery orbits at small $L\ne0$ (SCHOLAR T040) |
-| D-030 | Conjecture M "merge or fold" (C-024 form) | abandoned | Fold partners end in collisions; superseded by C-030 (SKEPTIC T041) |
-| D-031 | Šuvakov's azimuth argument for $3\nmid k$ | gap | Azimuthal winding about the unremoved Lagrange poles is not a homotopy invariant. The rule itself is true (word level; trace parity) (SCHOLAR T017) |
+| D-021 | SD class I/II = parity of the primitive CF period | false | II.A and II.B have odd period like class I. The true split is A,B (odd, 395/395) vs C (even, 300/300) (VISIONARY T005's I/II guess; refuted T009) |
+| D-022 | $T^*=c\,L_f$ (free-group word length) | false | $L_f=n_s-m_k$ depends on labels; max error 30.8% against 8.5% for the $S_3$-invariant law (HERETIC T008) |
+| D-023 | E8 strict: $T^*/n_s\le T^*_8/6$, equality only for the eight | false | Simó's eight is $+1.62\times10^{-7}$ above, in the eight's own class; also sats 607/608 and 9 trivial choreographies. The original check defined the eight's value circularly (SCHOLAR T028, SKEPTIC T029, CRAFTSMAN T030 by independent refinement) |
+| D-024 | Sym = Stab in Newton | false | Classes II.A/II.B; Simó's eight (CRAFTSMAN T030, INTUITIONIST T033) |
+| D-025 | reversible ⇒ reciprocal, for every reversor | false | Only $\det\rho=+1$ reversors force $\phi_R$; mirror-type reversors give $\phi_A$, with 7,354 non-reciprocal random examples (SKEPTIC T029) |
+| D-026 | T2 step 3 of T020 (reduced sequence carries the automorphism) | gap | Stutter cancellation has no canonical survivors; fails for proper powers. Repaired by raw level + twisted reduction (SKEPTIC T029) and by Lemma G (T031) |
+| D-027 | deficient set = class II | false | 339 II.C orbits have Sym = Stab (CRAFTSMAN T042) |
+| D-028 | the period is a function of the free homotopy class | false | 38 orbits in the trivial class, 30 of them brake orbits (`craftsman_T046_trivial_brake.out`); 0.19% median class spread (HERETIC T019) |
+| D-029 | pass cost $\alpha=\pi/2$ exactly | false | Band drift of $10\sigma$; pooled $\pi/2$ is an averaging coincidence (CRAFTSMAN T018) |
+| D-030 | two-cost law $\alpha P+\beta R$ universal | false | Fails off equal masses (CV error 3.2–4.9% at $m_3=0.5,0.75,2$ vs 0.66% at $m_3=1$, `craftsman_T018_unequal_models.out`) and on stutters ($-30.9\%$ median, `craftsman_T018_euler6333_diag.out`) (CRAFTSMAN T018) |
+| D-031 | literal locality of time per syzygy | false | Bimodal intervals; coboundary structure (CRAFTSMAN T018) |
+| D-032 | period = hyperbolic length on the $\Gamma(2)$ pants | false | Loses to pass/turn; $\ell_{\rm hyp}\sim2\log a$ against linear growth in $a$ (proposed VISIONARY T005; refuted HERETIC T008 §5) |
+| D-033 | episode law with additive correction ($F(1+O(1/a))$, $F+\delta(a)$) | false | Multiplicative $g_pF$ fits, $\chi^2/\text{dof}$ 1.19 vs 9.3 (HERETIC T043) |
+| D-034 | within-class spread linear in $k$ for eight satellites | false | Erratic (0.002–1.0); the right quantity is the one-sided excess (CRAFTSMAN T030) |
+| D-035 | (B2c) in Newton: proper square class ⇒ $T$ not minimal | false | Satellites (SKEPTIC T029) |
+| D-036 | Lemma G(1) for any closed curve | false | Constant curve at $L_+$; repaired by (G1) (SKEPTIC T041) |
+| D-037 | raw-count floor $\inf T^*/n_{\rm raw}>0$ | false | Moeckel–Montgomery orbits at small $L\ne0$ (SCHOLAR T040) |
+| D-038 | Conjecture M "merge or fold" (C-047 form) | abandoned | Fold partners end in collisions; superseded by C-053 (SKEPTIC T041) |
+| D-039 | Šuvakov's azimuth argument for $3\nmid k$ | gap | Azimuthal winding about the unremoved Lagrange poles is not a homotopy invariant. The rule itself is true (word level; trace parity) (SCHOLAR T017) |
 
 Two smaller gaps were repaired on the way:
 - the injectivity of $t\mapsto t^3-3t$ in Visionary's T005 trace argument holds only when the known side is hyperbolic (`Modular.cubic_inj`, SKEPTIC T016);
@@ -966,7 +968,7 @@ Every result belongs to the council. This list records who did what.
   - T042: Sym vs Stab on 865 orbits; deficient = II.A ∪ II.B; the root-law kill tests; the $\mathbb Z_2$ pitchfork.
   - T050: the audit of every Newton number against its `.out`; the brake/trivial-class count (30 of 38).
 - **SCHOLAR.**
-  - T007: the frontier map; the syzygy-roof (two-cost) conjecture, later refuted (D-021, D-022).
+  - T007: the frontier map; the syzygy-roof (two-cost) conjecture, later refuted (D-029, D-030).
   - T017: the literature verdicts (Montgomery, Series, Sarnak; the gap in Šuvakov's argument); the strong-force winding check.
   - T028: E8 refuted from our own data; the curvature cross-check; prior-art verdicts.
   - T040: $\alpha^*$ located in FFO/FO; Sarnak, Basmajian–Suzzi Valli and Erlandsson–Souto for the root law; the exact root-law count; class II by definition; Moeckel–Montgomery orbits vs floor and E8′.
@@ -1047,7 +1049,7 @@ cd lean && lake build Ouroboros.ThreeBody && cd ..          # green, 18,267 jobs
 (cd lean && lake env lean ../council/sessions/20261210-three-body/work/architect_T045_axioms.lean)
 python3 council/sessions/20261210-three-body/work/architect_T031_stabformula.py   # Corollary S, 2,795/2,795
 python3 council/sessions/20261210-three-body/work/architect_T031_rows.py          # the 15 rows
-python3 tools/notebook.py show                                                    # V-039…V-053, C-021…C-030, D-013…D-031
+python3 tools/notebook.py show                                                    # V-074…V-088, C-044…C-053, D-021…D-039
 ```
 
 Data files used by the Newton checks are in `work/data/`. Large integration outputs (`*.bin`, `*.npy`) are git-ignored and regenerated by the scripts.

@@ -1,0 +1,20 @@
+N=16777216
+Y=2^8  sum p_Y=1.0000  max Y*p_Y=7.194 at 388   max Y*d=105.302 at 488
+Y=2^9  sum p_Y=0.9999  max Y*p_Y=10.739 at 901   max Y*d=208.936 at 650
+Y=2^10  sum p_Y=0.9999  max Y*p_Y=11.561 at 1256   max Y*d=415.144 at 1154
+Y=2^11  sum p_Y=0.9998  max Y*p_Y=14.700 at 3844   max Y*d=804.927 at 2308
+Y=2^12  sum p_Y=0.9995  max Y*p_Y=11.613 at 4984   max Y*d=1609.854 at 4616
+Y=2^13  sum p_Y=0.9990  max Y*p_Y=12.986 at 10049   max Y*d=238.409 at 11072
+Y=2^14  sum p_Y=0.9980  max Y*p_Y=13.138 at 23960   max Y*d=421.903 at 19682
+Y=2^15  sum p_Y=0.9961  max Y*p_Y=17.359 at 62488   max Y*d=572.322 at 35720
+Y=2^16  sum p_Y=0.9922  max Y*p_Y=17.230 at 70015   max Y*d=1117.129 at 75248
+N=268435456
+Y=2^8  sum p_Y=1.0000  max Y*p_Y=7.171 at 388   max Y*d=105.236 at 488
+Y=2^9  sum p_Y=1.0000  max Y*p_Y=10.746 at 901   max Y*d=208.821 at 650
+Y=2^10  sum p_Y=1.0000  max Y*p_Y=11.585 at 1256   max Y*d=414.913 at 1154
+Y=2^11  sum p_Y=1.0000  max Y*p_Y=14.568 at 3844   max Y*d=804.472 at 2308
+Y=2^12  sum p_Y=1.0000  max Y*p_Y=11.551 at 4984   max Y*d=1608.944 at 4616
+Y=2^13  sum p_Y=0.9999  max Y*p_Y=12.894 at 10049   max Y*d=238.208 at 11072
+Y=2^14  sum p_Y=0.9999  max Y*p_Y=13.279 at 23960   max Y*d=421.685 at 19682
+Y=2^15  sum p_Y=0.9998  max Y*p_Y=17.445 at 62488   max Y*d=574.363 at 35720
+Y=2^16  sum p_Y=0.9995  max Y*p_Y=17.610 at 70015   max Y*d=1121.329 at 75248

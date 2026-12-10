@@ -13,3 +13,14 @@ import Ouroboros.Collatz.CovariantModel
 import Ouroboros.Collatz.CovModel
 import Ouroboros.Collatz.Fresh
 import Ouroboros.Collatz.Coalescence
+import Ouroboros.Collatz.LogDensity
+import Ouroboros.Collatz.Feeder
+import Ouroboros.Collatz.UISplit
+import Ouroboros.Collatz.ZeroOne
+import Ouroboros.Collatz.Sinks
+import Ouroboros.Collatz.ExitGates
+import Ouroboros.Collatz.Surgery
+import Ouroboros.Collatz.Confinement
+import Ouroboros.Collatz.Renewal
+import Ouroboros.Collatz.LiftPhase
+import Ouroboros.Collatz.Fakes
