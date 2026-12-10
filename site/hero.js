@@ -6,6 +6,7 @@
   const canvas = document.getElementById("serpent");
   if (!canvas) return;
   const gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
+  const DERIV = gl && gl.getExtension("OES_standard_derivatives");
   const hero = canvas.closest(".hero");
   if (!gl) { hero && hero.classList.add("no-gl"); return; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -109,7 +110,7 @@
   const FS = `
     precision highp float;
     varying vec3 vN; varying vec3 vP; varying vec2 vU;
-    uniform float uT, uMode, uPlane, uFade;
+    uniform float uT, uMode, uPlane, uFade; uniform sampler2D uEq; uniform float uEqK;
     void main(){
       if (uMode < 1.5) { if (vP.z > uPlane) discard; }       // pass 1: the part behind the title
       else            { if (vP.z <= uPlane) discard; }       // pass 2: the part in front
@@ -147,7 +148,18 @@
                + jade * core
                + mint * (s1 * 1.1 + line * 0.35 + top * 0.10 * fr)
                + teal * s2 * 0.35;
-      float a = clamp(0.30 * (1.0 - fr) + fr * 0.9 + s1 + core * 0.5, 0.0, 1.0);
+      // equations written inside the glass, on the band that faces the viewer
+      float band = (vU.y - 0.25) / 0.17 + 0.5;
+      float eq = 0.0, eqGlow = 0.0;
+      if (band > 0.0 && band < 1.0) {
+        vec2 tuv = vec2(-vU.x * uEqK - uT * 0.004, 1.0 - band);
+        eq = texture2D(uEq, tuv).a;
+        eqGlow = texture2D(uEq, tuv, 3.0).a;
+      }
+      float d = vU.x * ${(LEN / R).toFixed(3)};
+      float eqMask = smoothstep(7.0, 11.0, d) * (1.0 - smoothstep(0.72, 0.9, vU.x)) * (1.0 - fr);
+      col += (mint * eq * 0.95 + jade * eqGlow * 0.55) * eqMask;
+      float a = clamp(0.30 * (1.0 - fr) + fr * 0.9 + s1 + core * 0.5 + (eq * 0.7 + eqGlow * 0.3) * eqMask, 0.0, 1.0);
       // fade the far tail tip so the swallow stays soft
       a *= 1.0 - smoothstep(1.0, 1.0 + ${(OV).toFixed(6)}, vU.x) * 0.6;
       gl_FragColor = vec4(col, a) * uFade;
@@ -159,6 +171,37 @@
     precision mediump float; varying vec2 vT; uniform sampler2D uTex; uniform float uFade;
     void main(){ gl_FragColor = texture2D(uTex, vT) * uFade; }`;
 
+  const VB = `attribute vec2 aQ; varying vec2 vQ; void main(){ vQ = aQ; gl_Position = vec4(aQ * 2.0 - 1.0, 0.0, 1.0); }`;
+  const FB = `${DERIV ? "#extension GL_OES_standard_derivatives : enable" : ""}
+    precision highp float;
+    varying vec2 vQ;
+    uniform vec2 uRes; uniform vec2 uC; uniform float uS, uT, uRot, uFade;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){
+      vec2 px = vQ * uRes;
+      vec2 z = (px - uC) / uS;                         // world units around the figure
+      if (uRot > 0.5) z = vec2(z.y, -z.x);
+      z.y /= ${YS.toFixed(3)};
+      // Cassini ovals |z^2 - a^2| = c; the level c = a^2 is the lemniscate itself
+      float a2 = 0.5;
+      vec2 w = vec2(z.x * z.x - z.y * z.y - a2, 2.0 * z.x * z.y);
+      float f = length(w) / a2;
+      float lv = log(f) * 3.2 - uT * 0.05;
+      float g = abs(fract(lv) - 0.5);
+      ${DERIV ? "float fw = fwidth(lv);" : "float fw = 0.02;"}
+      float line = smoothstep(0.5 - fw * 1.4, 0.5, g);
+      float r = length((px - uC) / uRes.y);
+      float near = exp(-r * r * 3.2);
+      float lines = line * near * smoothstep(0.25, 0.75, f) * (0.07 + 0.05 * smoothstep(1.4, 0.0, abs(log(f))));
+      // radial depth behind the serpent, then vignette
+      vec3 bg = mix(vec3(0.020, 0.047, 0.040), vec3(0.055, 0.17, 0.145), exp(-r * r * 4.0) * 0.85);
+      bg += vec3(0.20, 0.85, 0.55) * lines;
+      bg *= 1.0 - 0.55 * smoothstep(0.45, 1.25, length((vQ - 0.5) * vec2(uRes.x / uRes.y, 1.0)));
+      bg += (hash(px + fract(uT)) - 0.5) / 255.0 * 2.0;    // dither, no banding
+      vec3 base = vec3(0.020, 0.047, 0.040);
+      gl_FragColor = vec4(mix(base, bg, uFade), 1.0);
+    }`;
+
   function prog(vs, fs) {
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -168,10 +211,13 @@
     }
     gl.linkProgram(p); return p;
   }
-  let pBody, pText;
-  try { pBody = prog(VS, FS); pText = prog(VT, FT); } catch (e) { console.warn(e); hero && hero.classList.add("no-gl"); return; }
+  let pBody, pText, pBg;
+  try { pBody = prog(VS, FS); pText = prog(VT, FT); pBg = prog(VB, FB); } catch (e) { console.warn(e); hero && hero.classList.add("no-gl"); return; }
   const loc = (p, n) => gl.getUniformLocation(p, n);
   const U = { mv: loc(pBody, "uMV"), pr: loc(pBody, "uPr"), off: loc(pBody, "uOff"), t: loc(pBody, "uT"), mode: loc(pBody, "uMode"), plane: loc(pBody, "uPlane"), fade: loc(pBody, "uFade") };
+  U.eq = loc(pBody, "uEq"); U.eqk = loc(pBody, "uEqK");
+  const UB = { res: loc(pBg, "uRes"), c: loc(pBg, "uC"), s: loc(pBg, "uS"), t: loc(pBg, "uT"), rot: loc(pBg, "uRot"), fade: loc(pBg, "uFade") };
+  const aQb = gl.getAttribLocation(pBg, "aQ");
   const UT = { rect: loc(pText, "uRect"), tex: loc(pText, "uTex"), fade: loc(pText, "uFade") };
   const aP = gl.getAttribLocation(pBody, "aP"), aN = gl.getAttribLocation(pBody, "aN"), aU = gl.getAttribLocation(pBody, "aU"), aQ = gl.getAttribLocation(pText, "aQ");
 
@@ -205,6 +251,52 @@
     textW = w; textH = h;
   }
 
+  /* ---------- equations texture ---------- */
+  const EQ = [
+    "e^{i\u03c0} + 1 = 0", "\u03b6(s) = \u03a3 n^{\u2212s}", "T(n) = (3n + 1) / 2", "\u222e f(z) dz = 2\u03c0i \u03a3 Res",
+    "\u2207 \u00b7 E = \u03c1 / \u03b5\u2080", "a\u207f + b\u207f \u2260 c\u207f", "\u03c0\u00b2 / 6 = \u03a3 1/n\u00b2", "x\u00b2 + y\u00b2 = 1",
+    "\u0394x \u0394p \u2265 \u0127 / 2", "|z\u00b2 \u2212 1| = 1", "\u03c6 = (1 + \u221a5) / 2", "\u2200\u03b5 \u2203\u03b4", "\u221a2 \u2209 \u211a",
+    "\u222b e^{\u2212x\u00b2} dx = \u221a\u03c0", "p \u2192 q \u22a2 \u00acq \u2192 \u00acp", "\u2135\u2080 < 2^{\u2135\u2080}"
+  ];
+  const EQ_W = 4096, EQ_H = 128;
+  const eqTex = gl.createTexture();
+  function makeEquations() {
+    const c = document.createElement("canvas"); c.width = EQ_W; c.height = EQ_H;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.textBaseline = "middle";
+    x.font = `italic 300 ${EQ_H * 0.62}px Newsreader, Georgia, serif`;
+    const big = EQ_H * 0.62, small = EQ_H * 0.4;
+    const fontB = `italic 300 ${big}px Newsreader, Georgia, serif`, fontS = `italic 300 ${small}px Newsreader, Georgia, serif`;
+    // draw one equation, honouring ^{...} as a raised, smaller run; returns its width
+    function draw(t, x0, dry) {
+      let cx = x0; const parts = t.split(/(\^\{[^}]*\})/);
+      for (const part of parts) {
+        if (!part) continue;
+        const up = part.startsWith("^{"), txt = up ? part.slice(2, -1) : part;
+        x.font = up ? fontS : fontB;
+        if (!dry) x.fillText(txt, cx, EQ_H * (up ? 0.36 : 0.54));
+        cx += x.measureText(txt).width + (up ? big * 0.06 : 0);
+      }
+      return cx - x0;
+    }
+    let cx = 40, k = 0;
+    while (true) {
+      const t = EQ[k++ % EQ.length], w = draw(t, 0, true);
+      if (cx + w > EQ_W - 40) break;
+      draw(t, cx, false); cx += w + big * 1.6;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, eqTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  // band height on the body = 0.17 of the girth; keep glyphs at their true aspect
+  const EQ_K = LEN / (((0.17 * 2 * Math.PI * R) * EQ_W) / EQ_H);
+
   /* ---------- view ---------- */
   let W = 0, H = 0, DPR = 1, portrait = false, dist = 4, f = 1, cy = 0.43, titlePx = 100;
   const FOV = 0.5;                                // radians, a long lens keeps it calm
@@ -229,8 +321,6 @@
   const rz = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); };
   const tr = (z) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, z, 1]);
 
-  let px = 0, py = 0, tpx = 0, tpy = 0;
-  addEventListener("pointermove", (e) => { tpx = e.clientX / innerWidth - 0.5; tpy = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   let visible = true, t0 = 0, last = 0, clock = 0;
   function frame(now) {
@@ -239,14 +329,13 @@
     if (!reduce) clock += dt;
     const t = clock / 1000;
     const fade = reduce ? 1 : Math.min(1, (now - t0) / 1400);
-    px += (tpx - px) * 0.04; py += (tpy - py) * 0.04;
 
     build(0.137 + t / 48);
     gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
     gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nrm);
 
-    const yaw = 0.32 * Math.sin(t * 0.16) + px * 0.35;
-    const pitch = -0.36 + 0.06 * Math.sin(t * 0.11) + py * 0.25;
+    const yaw = 0.3 * Math.sin(t * 0.13);
+    const pitch = -0.36 + 0.05 * Math.sin(t * 0.09);
     let M = mul(ry(yaw), portrait ? rz(Math.PI / 2) : rz(0));
     M = mul(rx(pitch), M);
     const MV = mul(tr(-dist), M);
@@ -258,10 +347,23 @@
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
+    // background
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(pBg);
+    gl.uniform2f(UB.res, canvas.width, canvas.height);
+    gl.uniform2f(UB.c, canvas.width / 2, canvas.height * (1 - cy));
+    gl.uniform1f(UB.s, (canvas.height / 2) * f / dist); gl.uniform1f(UB.t, t);
+    gl.uniform1f(UB.rot, portrait ? 1 : 0); gl.uniform1f(UB.fade, Math.min(1, fade * 1.5));
+    gl.bindBuffer(gl.ARRAY_BUFFER, bQ); gl.enableVertexAttribArray(aQb); gl.vertexAttribPointer(aQb, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disableVertexAttribArray(aQb);
+    gl.enable(gl.BLEND);
+
     // body program
     gl.useProgram(pBody);
     gl.uniformMatrix4fv(U.mv, false, MV); gl.uniformMatrix4fv(U.pr, false, PR);
-    gl.uniform2f(U.off, off[0], off[1]); gl.uniform1f(U.t, t); gl.uniform1f(U.plane, -dist); gl.uniform1f(U.fade, fade);
+    gl.uniform2f(U.off, off[0], off[1]); gl.uniform1f(U.t, t);
+    gl.uniform1f(U.eqk, EQ_K); gl.uniform1i(U.eq, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, eqTex); gl.activeTexture(gl.TEXTURE0); gl.uniform1f(U.plane, -dist); gl.uniform1f(U.fade, fade);
     gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, bU); gl.enableVertexAttribArray(aU); gl.vertexAttribPointer(aU, 2, gl.FLOAT, false, 0, 0);
@@ -308,7 +410,7 @@
   }).observe(canvas);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduce || !visible) requestAnimationFrame(frame); }, 80); });
 
-  const start = () => { resize(); requestAnimationFrame(frame); };
+  const start = () => { makeEquations(); resize(); requestAnimationFrame(frame); };
   (document.fonts && document.fonts.load ? document.fonts.load("300 100px Newsreader").catch(() => {}) : Promise.resolve())
     .then(() => document.fonts.ready).then(start, start);
 })();
