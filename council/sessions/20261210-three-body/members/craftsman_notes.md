@@ -45,3 +45,7 @@
 3. Even/odd digit effect: check on m3=0.5 c12 runs and Euler set separately by hemisphere parity.
 4. Free-fall 12,409 set (2308.16159) — check if Sofia site has syz strings too.
 5. Window (memory) LS on the Euler set: does Architect's k-window law transfer held-out?
+
+## Recall round 2 (T019–T021) — appended
+- Recalled: Montgomery ETDS 2005 pants; Moore 1993 / Chenciner–Montgomery 2000 eight; Ferrario–Terracini / Nielsen for Sym=Stab; Series 1985; negative Pell for odd period; Šuvakov slalom 2014 (3∤k, unsure); D–Š topological Kepler PLA 2015. Nothing for closed-form λ, π-floor, E8, n≡0 mod 6, F(a).
+- Pending tasks for me: Architect T020 (iii) II.C185 vs II.C248 same orbit; (i) unequal-mass mirror half-period ⇒ odd CF period; (ii) Euler-set reversible ⇒ reversal-symmetric necklace. Intuitionist T021: E8 test on free-fall 12,409 (2308.16159) + satellite catalogues (sofia_sat821, chor462).

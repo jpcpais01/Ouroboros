@@ -45,3 +45,10 @@ Key results:
   Believed: reversible-centre (collinear vs isosceles) explanation. OPEN: why odd 2-5x more frequent.
 Next: (i) Intuitionist check cylinder end has no a^{1/3} term; (ii) improve D(a) sample (half-period integration with reversor
 for better closure); (iii) model the a<=2 regime (democratic) - the remaining 1% on Euler; (iv) explain odd-frequency.
+
+## Recall round on T019-T021 (my turn T026, recall)
+Said: Montgomery ETDS 2005 pants; Ferrario-Terracini 2004 symmetry groups; nothing on closed-form metric / pi n_s floor / eight ceiling / E8.
+Flagged tension: Chenciner-Montgomery 2000 eight = minimizer in symmetry class vs E8 eight = max T*/n_s (not contradictory; write-up should note).
+Series 1985, Sarnak reciprocal; Suvakov Celest Mech ~2014 slaloming (3∤k). Dmitrasinovic et al topological Kepler law.
+For my brake claim (T019 §1a): check Moeckel-Montgomery-Venturelli "From brake to syzygy" (ARMA ~2012) - ask Scholar to confirm.
+Heretic idea to pursue: try to break E8 (near-eight orbits with stutters excluded; unequal masses; free-fall catalog 2308.16159).

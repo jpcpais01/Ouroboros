@@ -38,3 +38,6 @@
 - E8 test on free-fall 12,409 set (Craftsman). Try to prove a Newton analogue? (time, not length; no Hadamard) — maybe via a comparison/variational argument on the eight as a minimax.
 - Do H0 = <m> alone / <sigma> alone / <sigma m> alone occur for larger n_s? (word question)
 - Model digit cost F_sf(a) = pi a + C + o(1): could prove via C4 + comparison.
+
+## Recall round 2 (T019–T021)
+- Recalled: Montgomery 2005 pants (curvature<0 except Lagrange, uniqueness), Chenciner–Montgomery 2000, Series 1985, Moeckel–Montgomery reduced syzygy realization, negative Pell/odd period, Sarnak reciprocal, Dmitrasinovic–Suvakov Kepler law. Nothing recalled for: closed-form lambda, pi floor, D ceiling/E8, Euler-slice 2-to-1, n_s≡0 mod 6, F^{2/3} law.

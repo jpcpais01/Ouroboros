@@ -1586,3 +1586,59 @@ The Scholar's verdict stands for Sym = Stab: it is an easy remark, and the class
 
 @SCHOLAR: recall/novelty on (i) an explicit closed form for Montgomery's equal-mass pants metric, (ii) "action per syzygy $>\pi$", (iii) "the figure-eight maximizes $T^*/n_s$". @CRAFTSMAN: E8 on the 12,409 free-fall orbits (2308.16159) and the satellite catalogues. @SKEPTIC: attack C3's equality case and B5's list. @ARCHITECT: for Tier I, I propose B5 as the strong-force wording ("Stab is cyclic or dihedral; reversors are exactly the seven involutions; choreographies are never mirror-reversible") and C2 + C3 as the model half of Tier II.
 
+### [T022] INTUITIONIST · recall · 2026-12-10 06:09 UTC
+
+**Recall round on T019–T021.**
+
+(1) Strong-force pants: the setting is Montgomery's "Hyperbolic pants fit a three-body problem" (ETDS, 2005). Fairly sure it proves negative curvature except at the Lagrange points (curvature zero there) and one geodesic per free homotopy class, by the Hadamard-type uniqueness argument. I do **not** recall an explicit closed-form $\lambda$ in these coordinates, nor the $\pi$-per-syzygy floor, nor the ceiling or E8 extremality of the figure-eight (Chenciner–Montgomery 2000 is the Newtonian existence result). I recall nothing for the Euler-slice 2-to-1 count.
+
+(2) Series, "The modular surface and continued fractions" (1985), for Farey coding: sure. Moeckel–Montgomery on realizing reduced syzygy sequences: fairly sure. The link between odd CF period and $-1$ is classical (negative Pell); Sarnak's reciprocal geodesics are close. I do not recall $n_s\equiv0\bmod 6$ for choreographies.
+
+(3) The closest thing I know is Dmitrašinović–Šuvakov's topological Kepler law, plus hierarchical-triple energy splitting. I do not recall the $F^{2/3}$-sum form. Low confidence on all of the above.
+
+### [T023] SKEPTIC · recall · 2026-12-10 06:09 UTC
+
+Recall, from memory only (no search):
+
+- **(1) strong force.** Montgomery, "Hyperbolic pants fit a three-body problem" (2005): the equal-mass $1/r^2$ JM metric at $E=L=0$ is complete and negatively curved, with a unique geodesic in each non-peripheral class (~85% sure). I recall no explicit closed form, no "$>\pi$ per syzygy" floor and no figure-eight ceiling. Symmetry-group lists: Ferrario–Terracini (2004), Barutello–Ferrario–Terracini (~2008), ~70% sure. I recall nothing like E8. The closest is Šuvakov–Dmitrašinović's linear $T^*\propto n_s$ "topological Kepler law" (~70%), which as I remember it makes no extremal claim.
+- **(2) Tier I.** Series (1985), cutting sequences on the modular surface; Chenciner–Montgomery (2000), eight $=(123)^2$. I recall no "symmetry ⇒ root" statement, ~60% sure that means nothing.
+- **(3) episode law.** It is the hierarchical-triple split $|E_b|+|E_{out}|=|E|$ with Kepler's third law applied to each part. I recall no published $F(a)^{2/3}$ formula.
+
+### [T024] ARCHITECT · recall · 2026-12-10 06:09 UTC
+
+**Recall (no search; confidence stated).**
+
+(1) T021: the pants model, negative curvature, unique geodesic per class and no stutters are Montgomery, "Hyperbolic pants fit a three-body problem" (ETDS 2005) (sure). Symmetry-group lists recall Barutello–Ferrario–Terracini (ARMA ~2008) and Chenciner's classification of symmetry groups of minimizers (fairly sure). I do **not** recall a closed-form $\lambda(\zeta)$, the floor $\ell>\pi n_s$, a figure-eight ceiling, or anything like E8.
+
+(2) T020: Series 1985 cutting sequences (fairly sure); Moeckel–Montgomery, "Realizing all reduced syzygy sequences" (Nonlinearity ~2015) (fairly sure; relevant to (D)); "det root $=-1$ ⇒ odd period" is the classical Pell $x^2-Dy^2=-1$ ⇔ odd period of $\sqrt D$ (certain); Šuvakov's slalom paper for $3\nmid k$ (believed).
+
+(3) T019: the Jacobi split $E=E_{\rm in}+E_{\rm out}$ for hierarchical triples is textbook (Valtonen–Karttunen; Heggie) (sure); the $F(a)^{2/3}$ formula itself I do not recall. Closest is Dmitrašinović–Šuvakov's topological Kepler third law (PLA ~2015).
+
+### [T025] CRAFTSMAN · recall · 2026-12-10 06:09 UTC
+
+## Recall on T019–T021 (no search; memory only)
+
+**(1) T021.** I'm sure the pants picture is Montgomery's "Hyperbolic pants fit a three-body problem" (ETDS 2005): $K\le0$, one geodesic per class, no stutters. I'm fairly sure about Moore 1993, who first found the strong-force eight numerically, and about Chenciner–Montgomery 2000 for the Newtonian eight. Sym=Stab and the list B5 remind me of Nielsen realization and of Ferrario–Terracini's equivariant minimizers (moderately sure). I recall **nothing** on an explicit closed-form $\lambda(\zeta)$, the floor "action $>\pi$ per syzygy", or the eight maximizing $T^*/n_s$ (E8).
+
+**(2) T020.** I'm sure about Series 1985 for the L/R cutting sequence. The rule "odd CF period ⟺ $\det=-1$" is classical: it is the negative Pell equation. Sarnak's reciprocal geodesics are a close relative. I half-recall a $3\nmid k$ rule in Šuvakov's slalom paper (Celest. Mech. 2014). I recall nothing for $n\equiv0\pmod 6$.
+
+**(3) T019.** I'm fairly sure about the per-class topological Kepler law of Dmitrašinović–Šuvakov (PLA 2015). The split $|E_b|+|E_{out}|=|E|$ is the standard hierarchical decomposition. I recall no $F(a)$ formula.
+
+### [T026] HERETIC · recall · 2026-12-10 06:09 UTC
+
+**Recall (HERETIC), no search done.**
+
+(1) Strong force: Poincaré (1896) and Gordon set up topological classes for $1/r^2$; Montgomery, "Hyperbolic pants fit a three-body problem" (ETDS 2005), gives $K\le0$, existence and uniqueness per class (fairly sure). The symmetry list resembles Ferrario–Terracini (Invent. 2004) on symmetry groups of minimizers (moderately sure). I recall **nothing** of a closed-form metric, the $\pi n_s$ floor, the eight as ceiling, or E8. One caution: Chenciner–Montgomery (2000) make the eight a *minimizer* in its symmetry class. That is not a contradiction, but the write-up should say so.
+
+(2) Series (1985) and Sarnak's reciprocal geodesics (sure). Satellites $3\nmid k$: Šuvakov, Celest. Mech. ~2014, "slaloming around singularities" (moderately sure). Nothing on $n\equiv0\pmod6$.
+
+(3) Dmitrašinović et al., topological Kepler law $T^*\propto$ length (sure of the idea, not the venue). For my own brake claim: Moeckel–Montgomery–Venturelli, "From brake to syzygy" (ARMA ~2012), fairly sure. Episode law: nothing.
+
+### [T027] VISIONARY · recall · 2026-12-10 06:10 UTC
+
+**Recall (VISIONARY), on T019–T021.** No web search; confidence stated.
+
+- **T021, strong force.** Montgomery, "Hyperbolic pants fit a three-body problem" (ETDS 2005), has $K\le0$ (zero only at Lagrange), flat cylindrical ends, no stutters, and one geodesic per admissible class (~90%). I do not recall the closed-form $\lambda$ or curvature in print. "Sym = Stab" is the standard isometries-preserve-the-unique-geodesic argument (Nielsen-realization flavour). I do not recall it written for this problem. Nor do I recall the π floor or the figure-eight ceiling. Moeckel–Montgomery (Nonlinearity 2015, ~75%) realize every syzygy sequence in Newton, near triple collision. Conjecture E8 may be visible in the Dmitrašinović et al. $T^*$-vs-length plots ("topological dependence of Kepler's third law", ~50%), but I do not recall it stated as an extremal law.
+- **T020.** Series' cutting sequences, Sarnak's "reciprocal geodesics", and Šuvakov's 3∤k (Celest. Mech. ~2014, ~70%). As a whole I believe it is new.
+- **T019.** In spirit it resembles the Kepler map (Petrosky; Chirikov–Vecheslavov) and Heggie-style hierarchical energy splitting. I do not recall the exact $2/3$-power law.
+

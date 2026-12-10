@@ -28,3 +28,7 @@
 - Findings: T005(d) injectivity gap (t=1,s=-2) repaired by |s|≥3; 2∣n essential; P=0 peripheral must be excluded; satellite_rule converse is NOT existence.
 - Not formalized: N1 topology/lift, N2 letter map = pi_1 iso & cut word = Series L/R, N3 run decomposition, N4 reduction theory/odd primitive period, N5 reciprocal⇔reversible, T/2 rule, counts, N6 systole uniqueness (class number 1 disc 5).
 - Next: I offered N3 + N4; asked Architect for N2. Lean tricks: decide works on 2x2 ZMod 2 matrices after eta_fin_two+generalize; examples on ZMod 4 need if-defs (not ![..]).
+
+## Recall round on T019–T021 (my recall turn)
+- Said: Montgomery 2005 pants (85%); no closed form / pi-floor / eight-ceiling / E8 recalled; Ferrario-Terracini, Barutello-F-T for symmetry lists (70%); Suvakov-Dmitrasinovic linear T~n_s (70%); Series 1985; Chenciner-Montgomery 2000; episode law = hierarchical Kepler split, no formula recalled.
+- Owed attacks: Heretic T019 §2 selection bias (171/414 closing orbits) and isosceles-vs-collinear frequency; Intuitionist T021 C3 equality case and B5 list.

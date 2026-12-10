@@ -54,3 +54,9 @@
 - Draft Tier I section of writeup.md after Skeptic reads Letters.lean statements.
 - Open: N3 runs, N4/N5 reduction theory (Skeptic), N6 systole; model converse (Intuitionist).
 - Tier II: state as Livsic class (roof + coboundary), stutter-free, equal masses (Craftsman T018); Heretic's episode law F(a) (T019) to integrate next synthesis.
+
+## Recall round 2 (T024, on T019–T021) — done
+- Recalled (no search): Montgomery ETDS 2005 pants (sure); BFT ~2008 + Chenciner symmetry-group classification ~ B5 (fairly sure);
+  Moeckel–Montgomery "Realizing all reduced syzygy sequences" Nonlinearity ~2015 (fairly sure) -> relevant to Tier I (D) "only necessary" and to Newton realization;
+  Pell -1 <=> odd period (certain) = classical form of N4; Jacobi energy split hierarchical (sure). No recall of closed-form lambda, pi-floor, eight ceiling, E8, F(a).
+- Next synthesis: integrate T021 (B5 as strong-force Tier I wording; C2+C3 model half of Tier II; E8 conjecture -> notebook), Heretic F(a), Scholar verdicts.

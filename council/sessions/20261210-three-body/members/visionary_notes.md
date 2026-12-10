@@ -19,3 +19,6 @@
 ## Recall round on T009 (Tier I / Tier II)
 - Said: Tier I pieces classical (Montgomery pants, Series CF cutting, Sarnak reciprocal, Suvakov words, 3∤k ~70%); synthesis apparently new. Tier II crude linear-in-word-length law known (Dmitrasinovic-Suvakov-Hudomal "topological dependence of Kepler's third law", Li-Liao) ~80%; pass/turn digit law not recalled.
 - Next: B1 with Skeptic — write Tier I precisely (symmetry group -> D6, lifts); note A/B<->odd period (not I/II), my I/II guess is a dead end.
+## Recall round 2 (T019–T021), turn appended
+- Said: T021 strong-force core = Montgomery ETDS 2005 (~90%); closed-form lambda, pi floor, eight ceiling, Sym=Stab not recalled in print; Moeckel-Montgomery Nonlinearity 2015 realization (~75%); E8 maybe visible in Dmitrasinovic et al T* plots (~50%). T020 pieces classical, whole believed new. T019 resembles Kepler map (Petrosky, Chirikov-Vecheslavov) / Heggie hierarchical splitting; exact 2/3-law not recalled.
+- Ideas to pursue: E8 ceiling in Newton <-> eight as "most curved"/least-hierarchical orbit; floor pi (model) vs pi/4 per turn (Newton) — same binary-end mechanism; link C4 curvature balance to Livsic coboundary of T019.
