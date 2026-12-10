@@ -1,0 +1,14 @@
+# RELAX=1 (only rows in arithmetic progression): first solution found, n=8..30
+n=8: 1 1 5 5 3 7 7 3  nodes 11 
+n=12: 1 1 5 3 3 11 9 9 11 5 7 7  nodes 13 
+n=16: 1 1 5 3 3 11 9 11 9 13 7 5 7 13 15 15  nodes 20 
+n=20: 1 1 5 3 3 11 9 11 9 13 7 5 7 17 15 15 13 19 17 19  nodes 24 
+n=24: 1 1 5 3 3 11 9 21 9 11 15 13 5 19 7 7 13 17 17 19 15 23 21 23  nodes 25 
+n=26: 1 1 5 3 3 11 9 11 9 13 5 13 7 25 15 7 15 21 17 19 25 23 17 21 19 23  nodes 32 
+n=28: 1 1 5 3 3 11 9 11 9 13 5 13 7 19 25 7 15 21 17 19 25 21 15 27 17 23 23 27  nodes 87 
+n=30: 1 1 5 3 3 11 9 11 9 13 5 13 7 25 15 7 15 19 17 19 25 29 17 27 29 23 27 23 21 21  nodes 33 
+# RELAX=2 GAPMAX=g (only triples with max(y2-y1,y3-y2)<=g): smallest g that makes it UNSAT
+n=12 g*=8 :: n=12 split 0/1 solutions 0 nodes 2345 time 0.0s
+n=14 g*=8 :: n=14 split 0/1 solutions 0 nodes 11368 time 0.0s
+n=16 g*=9 :: n=16 split 0/1 solutions 0 nodes 86997 time 0.0s
+n=18 g*=12 :: n=18 split 0/1 solutions 0 nodes 505696 time 0.2s

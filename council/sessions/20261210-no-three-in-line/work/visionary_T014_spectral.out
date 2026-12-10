@@ -1,0 +1,5 @@
+n=8: E=10.12  Lin_min/E=-0.630  Quad_spectral_min/E=-1.622  (lambda_min=-10.95, lambda_max=41.96)
+n=11: E=20.21  Lin_min/E=-0.484  Quad_spectral_min/E=-1.681  (lambda_min=-20.76, lambda_max=91.41)
+n=16: E=40.23  Lin_min/E=-0.406  Quad_spectral_min/E=-1.859  (lambda_min=-42.74, lambda_max=240.58)
+n=20: E=59.08  Lin_min/E=-0.369  Quad_spectral_min/E=-1.951  (lambda_min=-64.02, lambda_max=418.43)
+n=28: E=102.92  Lin_min/E=-0.330  Quad_spectral_min/E=-2.108  (lambda_min=-116.84, lambda_max=961.89)

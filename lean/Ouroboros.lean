@@ -25,3 +25,4 @@ import Ouroboros.Collatz.Renewal
 import Ouroboros.Collatz.LiftPhase
 import Ouroboros.Collatz.Fakes
 import Ouroboros.ThreeBody
+import Ouroboros.NoThreeInLine

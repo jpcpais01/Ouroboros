@@ -1,0 +1,24 @@
+n=20: E=T(u)=59.076  (SAT (non-uniform): 4, random: 300); identity residual max 2.1e-14
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.141+-0.087   -0.448+-0.121   -0.411+-0.040
+  random       62.77   +0.003+-0.066   +0.059+-0.151   +0.001+-0.115
+n=20 (SAT 4 sols, 300 random)  floor=452  floor/n^2ln n=0.377
+  Phi: sol 656.0 [min 624]  rand 842.3+-51.1   sol/rand=0.779  floor/rand=0.537
+  small-moduli part (g<=sqrt 2n): sol 478.0  rand 556.8  floor 452
+  large-moduli part:              sol 178.0  rand 285.5  (ratio 0.623)
+n=24: E=T(u)=80.120  (SAT (non-uniform): 4, random: 300); identity residual max 7.1e-15
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.101+-0.071   -0.423+-0.162   -0.476+-0.101
+  random       85.67   +0.001+-0.056   +0.067+-0.148   +0.001+-0.105
+n=24 (SAT 4 sols, 300 random)  floor=686  floor/n^2ln n=0.375
+  Phi: sol 1150.0 [min 1096]  rand 1332.4+-69.3   sol/rand=0.863  floor/rand=0.515
+  small-moduli part (g<=sqrt 2n): sol 755.0  rand 825.5  floor 686
+  large-moduli part:              sol 395.0  rand 506.9  (ratio 0.779)
+n=28: E=T(u)=102.923  (SAT (non-uniform): 4, random: 300); identity residual max 2.8e-14
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.122+-0.024   -0.467+-0.071   -0.411+-0.071
+  random      108.56   +0.004+-0.052   +0.049+-0.121   +0.002+-0.093
+n=28 (SAT 4 sols, 300 random)  floor=1032  floor/n^2ln n=0.395
+  Phi: sol 1476.0 [min 1240]  rand 1946.5+-87.2   sol/rand=0.758  floor/rand=0.530
+  small-moduli part (g<=sqrt 2n): sol 1148.0  rand 1289.1  floor 1032
+  large-moduli part:              sol 328.0  rand 657.4  (ratio 0.499)

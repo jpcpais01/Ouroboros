@@ -540,3 +540,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof for n>=17 (Dirichlet pigeonhole t<=sqrt n, |at mod n|<sqrt n, window count; ARCHITECT T009) + exhaustive check 5<=n<=40, work/architect_T009_affine.py (.out). Not yet in Lean; Skeptic review pending
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+
+### [V-090] Mirror-symmetric (ort1) 2n no-three-in-line configurations exist at n=26 and n=28 (Flammenkamp database: n=26 code -5GHJ9B0F1M78AK3O26CE4LDINPNPDI4LCE263OAK781M0F9BHJ5G; n=28 code -4NBG8JCF4NCF5M1Q3O7KDE2P0R7KBG0R9I1Q6L3O2PAH8JDE5M6L9IAH, found by M. Collier 2023). Folded w (vertical mirror): n=26 w=[19,17,9,11,5,25,9,15,15,21,13,21,7,3,7,19,25,23,3,23,13,5,17,1,11,1]; n=28 w=[19,5,11,3,19,3,17,25,21,13,1,23,27,13,5,27,9,25,15,21,23,7,11,1,17,15,9,7]
+- Date: 2026-12-10
+- Checked by: exact numeric check in integers: decoded, all C(2n,3) integer determinants nonzero, 2 per row/col, mirror invariance, folded no-degenerate-triangle criterion: council/sessions/20261210-no-three-in-line/work/scholar_T010_flammenkamp.py
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [V-091] For every S with exactly 2 points in each row and column of the n x n grid (N=n-1), the unused diagonal capacity units D (labels x-y) and E (labels x+y-N), capacity min(2,N+1-|d|), satisfy sum_D d^2 + sum_E e^2 = 2N^2(N-1); the largest value the left side can take is ~(7/3)N^3, so the Aujla-Prellberg-Sandhu moment identity holds on the full grid with slack ratio 6/7 and yields no contradiction
+- Date: 2026-12-10
+- Checked by: proof: sum (x-y)^2+(x+y-N)^2=2(x-N/2)^2+2(y-N/2)^2 over S (APS arXiv:2609.12340 Prop 4.1 with row/col deficits empty); exact numeric check on 6 database configurations n=10..52 and of the Gamma formula for n<=2000: council/sessions/20261210-no-three-in-line/work/scholar_T010_moment.py
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [V-092] No-three-in-line barrier package in Lean (lean/Ouroboros/NoThreeInLine/): Collinear3 (cross product on Z^2) <-> Mathlib Collinear k {p,q,r} for any char-0 field k (collinear3_iff_collinear); Target; |S|<=2n; |S|=2n => exactly 2 per row and per column; E2: weight 2/n is LP-feasible with value 2n, and every LP-dual certificate (lines + point multipliers covering the grid) gives >= 2n (lp_certificate_ge_two_mul); E4 few directions (Skeptic); E8 = V-089 (affine_graph_has_collinear_triple, not_contains_affine_graph, n>=5, small n by decide +kernel)
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/{Basic,Barriers,Affine}.lean, imported in lean/Ouroboros.lean, full lake build OK; axioms of all 10 main theorems = [propext, Classical.choice, Quot.sound] (work/heretic_T011_axioms.lean)
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [V-093] No-three-in-line: for the uniform measure on n x n 0/1 matrices with two 1s per row and column, E[I] = 3 q(n) N_3(n) and E[Phi] = q(n) N_3(n), q(n)=2(2n-3)/(n(n-1)^2), where I = sum over non-axis pairs of (L(pq)-2), Phi = sum of (gcd-1), N_3 = number of non-axis collinear cell triples; E[Phi] ~ (12/pi^2) n^2 ln n
+- Date: 2026-12-10
+- Checked by: proof (row/column permutation invariance fixes P(two cells in distinct rows/cols occupied)=q; sum_l C(L,2)(L-2)=3 sum_l C(L,3)); Monte Carlo agreement to 0.05% at n=8,10,11 (200k samples), council/sessions/20261210-no-three-in-line/work/craftsman_T012_floorB1.py, craftsman_T012_pairstats.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN

@@ -1,0 +1,24 @@
+n=6: E=T(u)=4.889  (all solutions: 50, random: 1000); identity residual max 1.3e-15
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.276+-0.212   -0.429+-0.364   -0.295+-0.190
+  random        6.15   +0.002+-0.254   +0.245+-0.493   +0.012+-0.299
+n=7: E=T(u)=7.790  (all solutions: 132, random: 1000); identity residual max 3.6e-15
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.305+-0.151   -0.406+-0.180   -0.289+-0.160
+  random        9.60   +0.005+-0.204   +0.187+-0.397   +0.041+-0.286
+n=8: E=T(u)=10.125  (all solutions: 380, random: 1000); identity residual max 0.0e+00
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.240+-0.119   -0.526+-0.192   -0.234+-0.161
+  random       12.07   +0.002+-0.177   +0.171+-0.356   +0.019+-0.235
+n=9: E=T(u)=13.169  (all solutions: 368, random: 1000); identity residual max 3.6e-15
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.234+-0.092   -0.481+-0.151   -0.285+-0.095
+  random       15.69   +0.000+-0.154   +0.175+-0.324   +0.017+-0.217
+n=10: E=T(u)=16.384  (all solutions: 1135, random: 1000); identity residual max 1.1e-14
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.214+-0.083   -0.514+-0.129   -0.271+-0.098
+  random       18.87   +0.001+-0.125   +0.144+-0.286   +0.007+-0.205
+n=11: E=T(u)=20.207  (all solutions: 1120, random: 1000); identity residual max 9.8e-15
+            T(1_S)      Lin/E          Quad/E          Cub/E      (mean +- sd)
+  solutions     0.00   -0.215+-0.076   -0.460+-0.124   -0.325+-0.093
+  random       23.06   -0.003+-0.119   +0.142+-0.257   +0.001+-0.179

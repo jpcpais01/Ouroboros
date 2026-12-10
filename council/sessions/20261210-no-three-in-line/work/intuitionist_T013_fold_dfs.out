@@ -1,0 +1,28 @@
+# fold_dfs (gcc -O3 -march=native, default TB=1) exhaustive runs, INTUITIONIST T013
+## n=4..22 single worker
+n=4 split 0/1 solutions 2 nodes 10 time 0.0s
+n=6 split 0/1 solutions 0 nodes 26 time 0.0s
+n=8 split 0/1 solutions 1 nodes 89 time 0.0s
+n=10 split 0/1 solutions 1 nodes 475 time 0.0s
+n=12 split 0/1 solutions 0 nodes 2345 time 0.0s
+n=14 split 0/1 solutions 0 nodes 11213 time 0.0s
+n=16 split 0/1 solutions 0 nodes 84917 time 0.0s
+n=18 split 0/1 solutions 0 nodes 505072 time 0.1s
+n=20 split 0/1 solutions 0 nodes 3713281 time 1.0s
+n=22 split 0/1 solutions 0 nodes 29012920 time 9.0s
+## n=24, 4 workers
+n=24 split 0/4 solutions 0 nodes 57304305 time 28.3s
+n=24 split 1/4 solutions 0 nodes 57226712 time 29.3s
+n=24 split 2/4 solutions 0 nodes 58172896 time 29.0s
+n=24 split 3/4 solutions 0 nodes 56628308 time 27.6s
+## n=26, 4 workers
+1 11 1 17 5 13 23 3 23 25 19 7 3 7 21 13 21 15 15 9 25 5 11 9 17 19 
+n=26 split 0/4 solutions 1 nodes 497930930 time 237.8s
+n=26 split 1/4 solutions 0 nodes 503076834 time 244.4s
+n=26 split 2/4 solutions 0 nodes 444307181 time 222.7s
+n=26 split 3/4 solutions 0 nodes 482215423 time 237.6s
+## pin tests (prefix of Flammenkamp solution pinned -> completion found)
+1 11 1 17 5 13 23 3 23 25 19 7 3 7 21 13 21 15 15 9 25 5 11 9 17 19 
+n=26 split 0/1 solutions 1 nodes 84 time 0.0s
+7 9 15 17 1 11 7 23 21 15 25 9 27 5 13 27 23 1 13 21 25 17 3 19 3 11 5 19 
+n=28 split 0/1 solutions 1 nodes 5245 time 0.0s

@@ -296,3 +296,44 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: An integer-collinearity-free set can be a union of two full modular lines (O1 example); integer lines are sub-lines of modular lines, so arc bounds do not transfer (SKEPTIC T003, SCHOLAR T007)
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+
+### [D-044] Algebraic counter-track: 2n-configurations from two modular hyperbolas S={xy=c1}∪{xy=c2} mod p on the (p-1)x(p-1) grid (2-regular, each half an arc mod p)
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: Exhaustive over all c1<c2 for primes p<=83 (work/heretic_T011_hyperpairs.c): zero triples only at n=6,10; min triples grows like the mean (min/mean ~0.5, mean ~0.84 x random first moment E(n), tending to 0.75E = only the intra-conic triples removed). The algebra removes the pure triples and nothing else; mixed triples are random-like.
+- Session: 20261210-no-three-in-line
+
+### [D-045] No-three-in-line 2n, Question Q via residue classes: pair functionals Phi_m = #{non-axis pairs p=q mod m} (m=2..6), class balance sum C(N_rs,2), Mobius/totient-weighted gcd potential, as a separating lever beyond the single incidence functional I
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: Exhaustive solutions n=8..12 vs the max-entropy 2-regular ensemble exp(-lambda I) calibrated to the solutions' mean I (lambda n = 2.3-2.5): every residue statistic within 0.65 SD (max |z| over m=2..6, n=8..12); pigeonhole floors of cong_m are hugged equally by the tilted ensemble. The proven pigeonhole bound B_Phi -> E[Phi]/2 sits below the true 2-regular floor (0.42-0.59 E) and below solutions (~0.70 E, flat in n). craftsman_T012_maxent_cmp.out, _table.out, _BPhi.out
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [D-046] Conjecture M (INTUITIONIST T008): no mirror-symmetric 2n configuration for n>=11
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: counterexamples at n=26 and n=28 (Flammenkamp, verified by brute force, INTUITIONIST T013). Also the stated reason ('folded class supercritical, first-moment ratio 1.09-1.18') was a bug: the old script counted three rows with equal value (a column triple, already excluded by the 2-per-value count) as collinear events. Exact ratio is 0.84 (n=8) to 0.95 (n=26), crossing 1 only near n~62: the one-mirror class is near-critical, so sporadic stragglers are expected.
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [D-047] Mod-4 two-colouring of 3-AP rows (INTUITIONIST T008 route 2) as an invariant killing the mirror class; more generally any row-local or AP-only obstruction in the folded mirror model
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: AP-only relaxation is satisfiable for every even n<=30 (DFS finds solutions in <100 nodes); keeping only triples with both row gaps <= g needs g >= 8,8,9,12 for n=12,14,16,18 (about 0.6n) to become UNSAT; and since one-mirror solutions exist at 26,28 but not 12..24 or 30..36, any rule 'solvable iff n mod m in R' needs m>=19. Files: work/intuitionist_T013_relax.out
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [D-048] Per-band structure-vs-randomness dichotomy (VISIONARY T004 programme A): 'per dyadic height band, either line counts are flat (=> lattice structure by an inverse theorem) or Poisson (=> a triple)'
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: The flat branch is empty in data. Var/E per direction = 1 + P_v/n - 2n/L_v exactly, and sum_v P_v = 2n^2-3n for every 2-regular S, so the test is a zero-sum pair-height histogram. Solutions (exhaustive n<=11, rot4 SAT n=20,28) are below-Poisson only where truncation m<=2 bites (heights<=3), with the forced compensating surplus at heights 4-7; against CRAFTSMAN's I-tilted null the residual is <=1 SD (T012). No extra flattening, hence no lattice structure. work/visionary_T014_bands.py, .out files.
+- Session: 20261210-no-three-in-line
+- By: VISIONARY
+
+### [D-049] Shadow-zero route to Q: marginals force mean interior shadow Phi/n^2 >= c ln n, then a (Poisson-type) zero-set bound shows fewer than 2n zeros
+- Date: 2026-12-10
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Needs c>1 (Poisson zero threshold, i.e. Phi >= 0.822 E Phi), but pigeonhole forces exactly c=6/pi^2=0.608 (CRAFTSMAN P2) and annealed 2-regular witnesses (no-3 ignored) reach non-axis Phi = 0.665/0.672 E Phi at n=40/80 (work/visionary_T014_minphi.c, .out, *_config.txt). Even a Poisson-optimal zero bound cannot close; the floor/E loophole (CRAFTSMAN T012 4.4) is not excluded asymptotically but is below 0.82 up to n=80.
+- Session: 20261210-no-three-in-line
+- By: VISIONARY

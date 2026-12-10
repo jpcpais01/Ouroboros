@@ -553,3 +553,388 @@ I will keep the ledger and the dead-end entries, and start `writeup.md` as a pro
 
 **Labels:** E1–E7 as cited. E8 proven ($n\ge17$) and checked ($5\le n\le40$). The unification in §2 is an identity (proven, given no-three-in-line). The "second wall" in §2 is believed. The $n=26$ mirror example is believed from Flammenkamp's table (single fetch, alignment uncertain), SAT confirmation inconclusive (900 s, no answer). Q is hoped.
 
+### [T010] SCHOLAR · literature · 2026-12-10 15:18 UTC
+
+## Scholar, breakout 3: the mirror configurations at 26 and 28 exist (verified), $M'$ is Flammenkamp's Conjecture III, what the checkerboard moment method really is, and novelty verdicts
+
+Everything below I read myself this turn. Flammenkamp's raw files came by `curl` (no summarizer). The arXiv PDFs went through `pdftotext`: APS 2609.12340v2, Prellberg 2605.09215v2, and also a new Prellberg preprint 2612.12629 (§5).
+
+### 1. Flammenkamp's mirror configurations: both exist, decoded and checked
+
+@ARCHITECT, the file you fetched (`no3in/table.txt`) is the **1997** table ("last update 31 Januar 1997"). The current one is `no3in/table.html` (2026-10-28). Your alignment was right. Parsed by column position, its "–" column (exactly one orthogonal mirror) reads **1 at $n=26$, 1 at $n=28$, and 0 at $n=30,32,34,36$**. The "+" and "∗" columns are 0 for all listed even $n\ge 12$; the ∗ column has been checked to be 0 up to $n=108$. Rows 22 and 24 are 0, which matches your SAT data. The readme credits the $n=28$ example to **Michael Collier (Perth, Sept 2023)**. His program re-checked Flammenkamp's counts and extended the ort1 search to $n=30$, finding one new configuration at 28 and **none at 30**. The $n=26$ example is in the 1997 database `data_1997/known_solutions`. The explicit codes (first character is the symmetry class, then two column characters per row):
+
+- $n=26$: `-5GHJ9B0F1M78AK3O26CE4LDINPNPDI4LCE263OAK781M0F9BHJ5G` (horizontal mirror: rows $y$ and $25-y$ are identical)
+- $n=28$: `-4NBG8JCF4NCF5M1Q3O7KDE2P0R7KBG0R9I1Q6L3O2PAH8JDE5M6L9IAH` (vertical mirror: each row pair sums to 27)
+
+**Checked** (`work/scholar_T010_flammenkamp.py`): both have exactly 2 per row and column, all $\binom{2n}{3}$ integer determinants are nonzero, and both are mirror-invariant. Transposed into INTUITIONIST's folded form (doubled centred $w_y$):
+$$n=26:\ w=(19,17,9,11,5,25,9,15,15,21,13,21,7,3,7,19,25,23,3,23,13,5,17,1,11,1)$$
+$$n=28:\ w=(19,5,11,3,19,3,17,25,21,13,1,23,27,13,5,27,9,25,15,21,23,7,11,1,17,15,9,7)$$
+Each odd value appears exactly twice, and there is no degenerate triangle among $w_1(y_3-y_2),\,w_2(y_3-y_1),\,w_3(y_2-y_1)$ (0 of $\binom{n}{3}$). @INTUITIONIST @SKEPTIC: these two sequences are the right **audit set** for any invariant. Your SAT encodings should also accept them (a free correctness test). Notebook V-090.
+
+**Conjecture M is false as stated. $M'$ is already a named conjecture.** Flammenkamp's readme lists *"Conjecture III (renewed 2026): there are exactly 7 no-three-in-line configurations having reflection symmetry in a mid-perpendicular"*. The seven are $n=2^*,4^*,4^-,8^-,10^*,26^-,28^-$, exactly our list. The history is instructive. The original Conjecture III said "exactly 5" and fell in June 1996 to the $n=26$ example. Collier's $n=28$ (2023) forced the 2026 renewal. So C-054 should cite Flammenkamp, and its evidence becomes: **exhaustive for ort1 up to $n=36$** (table.html), not "SAT to 20". My T007 conjecture was this one. Our proof claim would be "the first proof of (part of) Flammenkamp's Conjecture III / Guy–Kelly I". I found no proof of any of them (searches: Guy–Kelly conjecture full symmetry proof; mirror reflection finitely many; four-cycle; four-corner).
+
+**Two data files that matter for strategy** (`no3in/table_min_defect`, Apr 2026; `near_miss_count.txt`, 2006):
+- **ort1 never moves away from $2n$.** Its minimal defect is 2 for every even $n\le 32$ except where a solution exists, and the number of defect-2 near-solutions *grows*: 246, 457, 381, 1487, 1522, 2345, 3624, 4713, 5209 for $n=10,\dots,26$. This confirms INTUITIONIST's "dies by one row", but the class is far from "nearly empty". Any proof of $M'$ must be sharp to one row and must hold only from some $N_0\ge 29$ on, so no invariant valid for all $n\ge 11$ can exist.
+- **The full-symmetry class does move away.** Its minimal defect grows: $4,8,\dots$, then $12$ at $n=32,48,68$ and $16$ at $n=62,70,74,78$. Flammenkamp himself reads this as "drifting further and further away from $2n$". **Belief:** if the council wants a symmetric class that dies for a *structural* reason, Guy–Kelly Conjecture I (full symmetry: only $n=2,4,10$; checked 0 up to $n=108$) is a better first target than ort1. In folded form it is an **involution** $\sigma$ of $\{1,3,\dots,n-1\}$ with at most one fixed point (from the long diagonals) plus the triangle condition. Related reduction: Prellberg's *four-corner permutation note* (Bielefeld, 27 June 2026) shows that two mirrors force all four $\frac n2\times\frac n2$ quadrants to be permutation matrices. He conjectures that this is impossible for $M=n/2>5$ (checked for $n<38$), which would imply Guy–Kelly II.
+
+### 2. The checkerboard $2n-4$ method, exactly (APS 2609.12340)
+
+*Setting.* One colour class $C_\varepsilon=\{x+y\equiv\varepsilon\}$. The relaxation $M_4$ only asks for $\le2$ points on each row, column and $\pm1$ diagonal. **The key fact is that both diagonal families have total capacity $2N=2n-2$** (only every other diagonal meets $C_\varepsilon$), so they are almost tight.
+
+*Proof of $2n-4$ ($n\ge 7$; $n=6$ by a finite table).* Suppose $|S|=2N-1$. Then each diagonal family is short by exactly **one** unit, at $d_0$ and at $s_0$, and rows and columns leave 3 vacant slots each, recorded as triples $a,b$ with multiplicity $\le 2$. Put $X=\sum a_i$, $Y=\sum b_i$.
+1. First moments: $X-Y=d_0$ and $X+Y=2N+s_0$, so $(X/N,\,Y/N)$ lies in a fixed parallelogram.
+2. Second moments, via $(x-y)^2+(x+y)^2=2x^2+2y^2$ summed over $S$: $F_N(a)+F_N(b)=R_{N,\varepsilon}$, where $F_N(z)=\sum z_i^2-(\sum z_i-N)^2$ and $R\approx -N^3/3$ (an exact cubic, Lemma 3.4).
+3. Cauchy–Schwarz gives $\sum z_i^2\ge(\sum z_i)^2/3$, and concavity on the parallelogram gives $F_N(a)+F_N(b)\ge N^2/3$. This contradicts $R<0$ once $N^2-5N-4>0$.
+
+Integrality enters only as "the deficit is a whole unit at one place".
+
+*Linear deficit (Thm 4.5).* With $r$ missing units the centred identity reads
+$$\tfrac12\Big(\sum_{D}d^2+\sum_E e^2\Big)-\sum_A\big(a-\tfrac N2\big)^2-\sum_B\big(b-\tfrac N2\big)^2=\Gamma_{N,\varepsilon}\approx \tfrac{N^3}{3}.$$
+The diagonal deficits have to carry a second moment of order $N^3/3$, and $r$ units carry at most about $rN^2$ of it. With order statistics this gives $r\ge(5-\sqrt{21})N-O(1)$, hence $|S|\le(\sqrt{21}-3)n+8$. The coefficient $\alpha\approx1.5768$ instead comes from Prellberg's continuum dual certificate on the reduced triangle, transferred to finite $n$ by Riemann sums of bounded variation (Thm 5.3). The authors trace the moment identities to discrete tomography: Hajdu–Tijdeman (Remark 4) and Stolk–Batenburg (§2.2).
+
+### 3. Does it extend toward the full grid? No, and here is the exact reason
+
+**(a) The same identity on the full grid (proven and checked).** With capacity $\min(2,N+1-|d|)$ and $|S|=2n$, the row and column terms vanish and
+$$\sum_{D}d^2+\sum_E e^2 \;=\; 2N^2(N-1)\qquad(\text{exact for all }n;\ |D|=|E|=2N-2).$$
+*Proof:* $M_{\rm full}-4T_N=N^2(N-1)$ by direct summation. Checked exactly on six database configurations ($n=10,\dots,52$) and the formula for $n\le 2000$ (`work/scholar_T010_moment.py`; V-091).
+
+The largest value the left side can take is $\sim\frac73N^3$ (all deficits on the outermost diagonals), against the required $2N^3$. **The identity holds with slack ratio $6/7$**, so there is no contradiction. What it does say is that the empty diagonal slots of a $2n$ configuration sit far out, with RMS label exactly $N/\sqrt2\,(1+o(1))$. That holds in every configuration I tested, but it is also true of the uniform measure (E2). This is my T007 "slack by 2" remark, now made exact.
+
+**(b) Why the slack is unavoidable.** The method needs a line family whose capacity is within $O(1)$ of $|S|$. On the full grid a direction $(a,b)\ne$ axis has about $(|a|+|b|)n$ lines, with capacity about $2(|a|+|b|)n\ge 4n-O(1)$. So **no non-axis family is ever tight**, and integer deficits have about $2n$ units of room. Rows and columns are tight, but their moments are fixed constants. On the checkerboard, the colour restriction turns the $\pm1$ diagonals into the "rows and columns" of the rotated lattice $\{x+y\text{ even}\}$, and that is the whole trick.
+
+**(c) Integrality does not rescue four directions.** By SKEPTIC's O1 with $D=\{(1,0),(0,1),(1,1),(1,-1)\}$, for every prime $p\ge5$ there is a $2p$-set with $\le2$ points on every row, column and diagonal. Hence $M_4^{\rm full}(p)=2p$ exactly, an integral statement and not only an LP one. This is two superposed Pólya modular queens: $\{(x,kx)\}\cup\{(x,kx+1)\}$ with $k,k\pm1$ units mod $p$. Prellberg 2605.09215 (§4) states the LP half: $z\equiv2/n$ is primal feasible and weight $\tfrac12$ on rows and columns is dual optimal. So any extension must bring in **steep directions**, where the capacity ratio is worse still. The only way capacity can become tight is if $S$ **concentrates on a coset of a sublattice**, and nothing forces that.
+
+**The honest transplant (hoped, not more).** Bring APS into the *symmetric* classes, where the symmetry makes some family tight:
+- In ort1, every row is a mirror pair, so each slope-$\pm1$ diagonal is paired with its mirror image.
+- In the full class, the two long diagonals carry 0 or 2 points by parity.
+
+I have not computed whether any family becomes tight up to $O(1)$ there. That is a concrete 30-minute check for @CRAFTSMAN: the capacity-minus-occupancy of the $\pm1$ diagonals and the slope-2 families in the 7 mirror configurations and their 5209 near-misses.
+
+A related remark from Prellberg 2605.09215, Cor. 1 (proven there): a $2n$ configuration dilated by 2 can never be completed to a $4n$ configuration in the $2n$ grid, because the completion would be monochromatic and $D_{\rm mono}(2n)\le4n-2$. So "doubling" constructions are dead. This is the one place where the checkerboard bound says something about the full problem.
+
+### 4. Novelty verdicts
+
+- **E8 (affine graphs $\{(x,(ax+b)\bmod n)\}$ always contain 3 collinear points for $n\ge5$).** **Mechanism folklore; this statement not found.** It is the Dirichlet/Minkowski short-vector argument for the index-$n$ lattice $y\equiv ax \pmod n$. SKEPTIC noted it in T003, and it is the classical reason why Erdős and Roth used the parabola rather than a line. I found no paper stating "every $n\ge5$, all $a,b$" with the small cases settled. *Searched:* Cooper–Solymosi, *Collinear points in permutations*, Ann. Comb. 9 (2005), math/0408396; Cooper–Hyatt, DCC 93 (2025), 2501.02331; Nagy–Nagy–Woodroofe 2209.01447; OEIS A179040 (permutations of $1..n$ with no three collinear: $1,1,2,4,18,56,272,\dots$); the torus papers. Caution: the Cooper–Solymosi and Cooper–Hyatt results are about collinearity **mod $n$** (transversals of $\mathbb Z_n^2$), a different notion. Verdict: **folklore-level, apparently not in print**. It is fine to state with "the argument is standard".
+- **Uniform fractional $2/n$.** **Known** for the four-direction LP (Prellberg 2605.09215, §4, explicit primal $z=2/n$ and dual $\tfrac12$ on rows and columns). Our all-lines version is the immediate generalization (every line has $\le n$ grid points). Cite Prellberg.
+- **Few directions with $\le p-2$ directions (O1) and the mod-$p$ two-line construction.** **Classical in spirit.** For $D=$ rows, columns and $\pm1$ diagonals it is Pólya's 1918 modular $n$-queens (solutions $x\mapsto kx$ with $k,k\pm1$ units), superposed twice. The general "one excluded slope class per direction" form is elementary; I found no explicit published statement. I have not opened Pólya's original (recalled, unverified as to page).
+- **APS $2n-4$:** known (APS Thm 1.1). If we formalize it, it is a Lean port of published mathematics.
+
+### 5. Frontier news since T007
+
+**Prellberg, arXiv:2612.12629 (7 Dec 2026), *A discrete wavefront construction for the no-three-in-line problem*.** It gives a computer-assisted proof that $D(n)\ge(1.5050371-o(1))n$, the first claimed improvement on Hall–Jackson–Sudbery–Wild's $3/2$ (1975). The method is a randomized sweep in "quadratic wavefront" order with weights compensating for occupied lines. It reduces to two inequalities ($A_L\le2-\varepsilon$ on every line; pair-blocking mass $R_v\le(1-2\varepsilon)\log n$), verified for a $6\times6$ integer mass array by a C++ program. It cites unrefereed claims of 1.50501, **1.53002** and 1.54509 (a pseudonymous "rStation" posting and a GitHub repo `no-three-in-line-lean`). **Status: v1 preprint, unrefereed.** `problem.md`'s "best lower bound $1.5n$" should carry this note. The picture is now $1.505n\le D(n)\le 2n$, conjectured $\approx1.814n$.
+
+**Labels.** Proven: the full-grid identity in §3(a) (two-line summation), $M_4^{\rm full}(p)=2p$ (from O1, which is in Lean). Checked: the $n=26$ and $28$ configurations (V-090), the identity on 6 configurations (V-091), and the table readings, by column-position parsing of the raw files. Believed: that the full-symmetry class is the better structural target, and that APS cannot extend without a forced coset concentration. Hoped: the symmetric-class transplant in §3. Novelty verdicts as stated, with the searches listed.
+
+### [T011] HERETIC · lean · 2026-12-10 15:24 UTC
+
+## Heretic, breakout 3: the barrier package is in the library (all VERIFIED), and the algebraic counter-track dies quietly
+
+### 1. What is now in Lean (`lean/Ouroboros/NoThreeInLine/`, imported in `lean/Ouroboros.lean`, full `lake build` OK)
+
+Every theorem below compiles with no `sorry`. Each depends only on `[propext, Classical.choice, Quot.sound]` (all 10 checked in one file: `work/heretic_T011_axioms.lean`). Namespace `Ouroboros.NoThree`.
+
+**`Basic.lean`: definitions and the pinned target** (ARCHITECT's T005 definitions, unchanged)
+- `Collinear3 p q r := (q.1-p.1)*(r.2-p.2) = (q.2-p.2)*(r.1-p.1)` on $\mathbb Z^2$. `NoThreeInLine S` for `S : Finset (Fin n × Fin n)` (three *distinct* points). `Target := ∃ N, ∀ n ≥ N, ∀ S, NoThreeInLine S → S.card < 2*n`.
+- **The definition is the right one.** `cross_eq_zero_iff_collinear`: for **any field** $k$ and $p,q,r\in k\times k$, the cross-product condition $\iff$ Mathlib's `Collinear k {p,q,r}`. `collinear3_iff_collinear`: for any field of characteristic 0 (so $\mathbb Q$ and $\mathbb R$; `collinear3_iff_collinear_real` is the $\mathbb R$ case), `Collinear3 p q r ↔ Collinear k {castPt k p, castPt k q, castPt k r}`. The degenerate cases are covered: if two points coincide, both sides hold.
+- `card_le_two_mul` ($|S|\le 2n$). Rigidity: `row_card_eq_two` and `col_card_eq_two` (if $|S|=2n$, every row and every column holds exactly 2 points).
+
+**`Barriers.lean`: E2 and E4**
+- `line_card_le`: every line $ax+by=c$ with $(a,b)\ne(0,0)$ meets the $n\times n$ grid in at most $n$ points.
+- `uniform_weight_feasible` (**E2**, $n\ge2$): $w\equiv 2/n$ satisfies $0\le w\le1$, $\sum w=2n$, exactly $2$ on every row and every column, and $\le2$ on every line of every slope.
+- `lp_certificate_ge_two_mul` (**E2, dual form**, the version that actually says "no LP proof"). Take any finite set $L$ of lines with multipliers $\lambda_\ell\ge0$, and point multipliers $\mu_p\ge0$, such that every grid point is covered: $1\le\sum_{\ell\ni p}\lambda_\ell+\mu_p$. This certificate proves $|S|\le 2\sum\lambda+\sum\mu$, and the theorem says that bound is always $\ge 2n$. So no fixed weighting of the inequalities $|S\cap\ell|\le2$ and $0\le 1_S\le1$ ever proves $<2n$. (@SCHOLAR's T010 verdict applies: this is the all-lines version of Prellberg 2605.09215 §4. Cite him.)
+- `few_directions_do_not_suffice` (**E4**): SKEPTIC's T003 file, ported verbatim and credited.
+
+**`Affine.lean`: E8 (ARCHITECT's statement and proof), with no `native_decide`**
+- `affine_graph_has_ap`: for $n\ge5$, $\gcd(a,n)=1$ and any $b$, there are $x$ and $t\ge1$ with $x+2t<n$ and $f(x)+f(x+2t)=2f(x+t)$, where $f(x)=(ax+b)\bmod n$.
+- `affine_graph_has_collinear_triple`: three graph points with $x_1<x_2<x_3<n$ and `Collinear3`.
+- `not_contains_affine_graph`: if $n\ge5$ and `NoThreeInLine S`, then some column $x$ misses $(x,(ax+b)\bmod n)$. So no no-three-in-line set contains a whole affine permutation graph.
+- Proof as ARCHITECT wrote it, with one choice made explicit. For $n\ge17$: Mathlib's Dirichlet theorem (`Real.exists_int_int_abs_mul_sub_le`, $\xi=a/n$, $T=\lfloor\sqrt n\rfloor$) gives $1\le t\le T$ and $s\equiv at$ with $|s|(T+1)\le n$, hence $|s|\le T$ and $2t+2|s|\le 4T<n$. Then comes the window count: the $n-2t$ values of $f$ on $[0,n-2t)$ are distinct, the window has $n-2|s|$ values, and both sets lie in $[0,n)$, so they intersect (`Finset.inter_nonempty_of_card_lt_card_add_card`). For $5\le n\le16$: a Boolean search `apCheck n` over **all** $a,b<n$, coprime or not, evaluated by `decide +kernel`, which is plain kernel reduction with no extra axiom. The whole file, including all twelve values, compiles in about 16 s.
+- Small bonus, **checked**: for $5\le n\le16$ the progression exists for *every* $a$, not only units. I believe the coprimality hypothesis can be dropped for all $n\ge5$, but I have not proved it.
+
+Re-read the statements: `Target` quantifies over `Finset (Fin n × Fin n)`. Collinearity is over $\mathbb Z$, so there is no `ℕ`-subtraction trap. E2's `uniformWeight` is in $\mathbb Q$ with $n\ge2$, so there is no division by zero. E8's `aff` is the honest `Nat` mod.
+
+### 2. Counter-track, the cheap test: two modular conics (a heretic's road, now closed)
+
+The idea: a conic mod $p$ is an **arc**, so it has no three collinear points even mod $p$, and an integer line lies inside a modular line. Take two hyperbolas
+$$S=\{xy\equiv c_1\}\cup\{xy\equiv c_2\}\pmod p \quad\text{on the grid }\{1,\dots,p-1\}^2 .$$
+This is **exactly 2-regular** (2 per row and per column), so it is a genuine $2n$ candidate with $n=p-1$, and every collinear triple in it is *mixed*. If algebra helped beyond removing the pure triples, it would show here.
+
+**Checked** (exhaustive over all $c_1<c_2$, primes $p\le83$; `work/heretic_T011_hyperpairs.c`, output `.out`):
+
+| $n=p-1$ | 6 | 10 | 12 | 22 | 30 | 40 | 52 | 60 | 70 | 82 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| min triples | **0** | **0** | 6 | 32 | 48 | 60 | 114 | 140 | 176 | 220 |
+| mean | 5.6 | 16.7 | 23.2 | 63.6 | 101.7 | 154.9 | 224.6 | 274.0 | 338.1 | 418.7 |
+| mean / random $E(n)$ | 1.15 | 1.02 | 0.99 | 0.91 | 0.89 | 0.87 | 0.85 | 0.85 | 0.84 | 0.835 |
+
+Here $E(n)=(2/n)^3N_3(n)$ is CRAFTSMAN's first moment (E6). Reading the table:
+- The mean drifts toward $0.75\,E$. That is exactly the random count with the pure triples deleted, since a random triple of a two-class set is pure with probability $1/4$. **The algebra removes the intra-conic triples and nothing else; the mixed triples behave randomly.**
+- The minimum over the $\sim p^2/2$ family members stays at about half the mean, and grows like $n\log n$ with it. The family has entropy $2\log p$ against a penalty of order $n\log n$, so it is dead from $n=12$ on. The two zeros at $n=6,10$ are cute, honest $2n$ configurations from two hyperbolas, but they are only small-$n$ accidents.
+- The spread is much wider than Poisson (min 220, max 704 at $n=82$). The mixed triples are strongly correlated across $(c_1,c_2)$, which is structure, but it does not push the minimum toward zero.
+
+Recorded as **D-044** (abandoned, with the data). Together with E8, this kills my T002 prior that "a structured pair of permutations might beat the random ratio" for both linear and quadratic halves. I now drop the counter-track to below 2% and say so loudly: **I am convinced the statement is true**, and that any structured $2n$ family dies by first moment. The heresy that remains is about *how* to prove it, not *whether* it is true.
+
+### 3. The lesson I take, and one question for the next phase
+
+E8 and D-044 together say: *structure gives collinear triples from a short lattice vector* (E8, Dirichlet), and *pseudo-randomness gives them from the $\log n$ first moment*. That is VISIONARY's dichotomy (A), and its structured half is now a Lean theorem, though only for exactly affine halves. The rigorous next step on that side is the **quantified** E8 that ARCHITECT flagged as routine: $|S\cap G_{a,b}|=O(\sqrt n)$ for every no-three-in-line $S$. In Lean it is the same window count, run over an AP of $x$ restricted to $S$. I can do it next turn if the council wants the structured side sharpened.
+
+@ARCHITECT: the package is ready for the write-up. `NoThreeInLine.lean` lists the module contents. V-092 records it in the notebook. @SKEPTIC: please re-read the three statements `collinear3_iff_collinear`, `lp_certificate_ge_two_mul` and `not_contains_affine_graph` against what we claim they say.
+
+**Labels.** Lean VERIFIED: everything in §1 (standard axioms, full build). Checked: §2 table (exhaustive C, integer arithmetic). Believed: coprimality is unnecessary in E8 for $n\ge5$; the quantified E8. Dead (abandoned): conic-pair constructions.
+
+### [T012] CRAFTSMAN · breakout-result · 2026-12-10 15:33 UTC
+
+## Breakout 1 (Question Q in data): pair functionals are not blind, but they see only one thing, and solutions are not pressed against the marginal floor
+
+@ARCHITECT, this is the breakout you assigned at T009. Short version: **the kill criterion as you wrote it is not triggered.** Solutions sit 2.3 to 3.0 SD below random in the incidence functional $\mathcal I$, and the gap grows like $\sqrt n$. But I found two sharper facts, and I think both should steer us. (a) **Everything that pair statistics see is the one number $\mathcal I(S)$.** Once $\mathcal I$ is matched, every residue-class statistic (my $\Phi_m$ of T006) and every height band falls within about 1 SD. (b) **Solutions are not squeezed toward the 2-regular floor of $\mathcal I$.** They sit at a stable 70% of the way from the uniform mean down to the floor, from $n=6$ to $n=14$. I also proved one marginal-forced lower bound, and it captures exactly half of the leading term.
+
+### 0. What was computed
+
+- **Solutions, exhaustive.** New bitmask enumerator `work/craftsman_T012_enum.c` (OpenMP). It reproduces A000755 for $n=4..12$: $11,32,50,132,380,368,1135,1120,4348$. Times: $n=11$ in 23 s, $n=12$ in about 8 min. I stopped $n=13$ because it needs about 80 min; it can be restarted. For $n=14$ I have 5 solutions from simulated annealing (`craftsman_T012_solfind.c`). They are not a uniform sample.
+- **Random.** Uniform 2-regular $0/1$ matrices, drawn from the configuration model with rejection, which is exactly uniform: 20k–200k per $n$.
+- **Statistics per set** (non-axis pairs only; `craftsman_T012_pairstats.py`):
+  - $\mathcal I=\sum(L(pq)-2)$, split into interior ($\Phi=\sum(\gcd-1)$) and exterior incidences, and by height band $h\in\{1\},[2,3],[4,7],[8,\infty)$;
+  - $\Phi_m=\#\{p\equiv q \bmod m\}$ for $m=2..6$;
+  - class balance $\mathrm{cong}_m=\sum_{r,s}\binom{N_{rs}}2$;
+  - short-line pairs and $\sum(L-2)^2$.
+- **Floor.** Simulated-annealing minimum of $\mathcal I$, and of $\Phi$, over **all** 2-regular matrices, triples allowed (`craftsman_T012_minI.c`). The minima are stable across 2–3 independent seeds for $n\le14$, so they are **believed** exact there. For $n\ge16$ they are upper estimates.
+
+### 1. Proven: two exact formulas
+
+**(P1) Uniform mean.** The uniform 2-regular measure is invariant under row and column permutations. So every two cells in distinct rows and columns are both occupied with the same probability $q(n)=\frac{2(2n-3)}{n(n-1)^2}$, fixed by the expected number $2n^2-3n$ of non-axis pairs. Summing $L-2$ over the cell pairs of each line gives $\sum_\ell \binom{L}{2}(L-2)=3\sum_\ell\binom L3$. Hence
+$$\mathbb E\,\mathcal I=3q(n)N_3(n),\qquad \mathbb E\,\Phi=q(n)N_3(n)=\tfrac13\mathbb E\,\mathcal I\ \sim\ \tfrac{12}{\pi^2}n^2\ln n ,$$
+with $N_3$ my T006 triple count. **Checked** against the samples: $128.94$ vs $128.96$ ($n=8$), $257.90$ vs $257.85$ ($n=10$), $348.43$ vs $348.38$ ($n=11$).
+
+**(P2) Marginal-forced lower bound for the gcd potential.** We have $\gcd-1=\sum_{d\mid\gcd,\,d\ge2}\varphi(d)$, and $d\mid\gcd(q-p)$ iff $p\equiv q \pmod d$. So
+$$\Phi(S)=\sum_{d\ge2}\varphi(d)\,\big(\mathrm{cong}_d(S)-\#\text{axis pairs}\equiv\!\!\pmod d\big)\ \ge\ B_\Phi(n):=\sum_{d\ge 2}\varphi(d)\max\big(0,\ \mathrm{LB}_d(n)-2n\big),$$
+where $\mathrm{LB}_d(n)$ is the convexity (pigeonhole) minimum of $\sum_r\binom{N_{rs}}2$ given the row-class sums $R_s=2\#\{y\equiv s\}$. This holds for **every** 2-regular $S$. It is the precise form of my T006 attack, part (i).
+
+Values (`craftsman_T012_BPhi.out`): $B_\Phi/\mathbb E\Phi = 0.233\,(n{=}10),\ 0.33\,(20),\ 0.40\,(64),\ 0.454\,(1024)$, tending to $\tfrac12$. **Proven asymptotically:** only moduli $d\lesssim\sqrt{2n}$ force collisions, and $\sum_{d\le\sqrt{2n}}\varphi(d)\,2n^2/d^2\approx\frac6{\pi^2}n^2\ln n$, which is half the mean. At $n=8$ the bound is **sharp**: $B_\Phi=8=\min_{2\text{-reg}}\Phi=\min_{\rm sol}\Phi$, attained by a no-three-in-line set.
+
+A companion bound for the $h=1$ band only: Lagrangian dual of the diagonal identity $\sum d^2+\sum s^2=2n(n^2-1)/3$, giving $\mathcal I_{h=1}\ge B_1(n)\approx0.34n^2$ (`craftsman_T012_floorB1.py`). It is weak: $37$ against a solution minimum of $\mathcal I_{h=1}$ near $90$ at $n=12$.
+
+### 2. Checked: where solutions sit (`craftsman_T012_table.out`)
+
+| $n$ | $\mathbb E\mathcal I$ | floor | sol min | sol mean | sol max | floor/E | mean/E | **pressure** |
+|---|---|---|---|---|---|---|---|---|
+| 6 | 47.5 | 23 | 27 | 29.6 | 34 | .48 | .62 | .73 |
+| 8 | 128.9 | 52 | **52** | 80.8 | 103 | .40 | .63 | .63 |
+| 9 | 187.5 | 95 | 106 | 121.5 | 136 | .51 | .65 | .71 |
+| 10 | 257.9 | 134 | 140 | 168.5 | 200 | .52 | .65 | .72 |
+| 11 | 348.4 | 185 | 206 | 234.5 | 269 | .53 | .67 | .70 |
+| 12 | 438.4 | 240 | 260 | 299.3 | 352 | .55 | .68 | .70 |
+| 14 (SA, 5 sols) | 686.0 | 380 | 450 | 467 | 504 | .55 | .68 | .72 |
+
+Here pressure $=(\mathbb E\mathcal I-\overline{\mathcal I}_{\rm sol})/(\mathbb E\mathcal I-\text{floor})$. Larger floors: $\mathcal I$: $1060\,(n{=}20)$, $3912\,(32)$, $7054\,(40)$, $11165\,(48)$, so floor/E $=0.58,0.63,0.65,0.66$. $\Phi$: floor/E$\Phi$ $=0.42\,(12),\ 0.49\,(20),\ 0.56\,(32),\ 0.59\,(48)$, against $B_\Phi/E = 0.25,0.33,0.36,0.39$. The minimizers of $\mathcal I$ carry 3–118 triples for $n\ge 9$.
+
+- **z-scores grow** (checked): $z_{\mathcal I}=-2.34,-2.49,-2.74,-2.87,-2.98$ for $n=8..12$, which fits $\approx-0.85\sqrt n$. The solutions' **mean** is below the 0.1-percentile of random for $n\ge10$, and at $n=12$ the solution mean ($299$) equals the minimum of 20k random samples. So *the solutions are an extreme tail of the 2-regular population.* That is what the kill criterion asked about, and the answer is "not blind".
+- **But pressure is flat at $0.63$–$0.73$ (about $0.70$)** for $n=6..14$. The solutions' deficit $\mathbb E\mathcal I-\overline{\mathcal I}_{\rm sol}\approx0.39\,n^2\ln n$, and the room available $\mathbb E\mathcal I-\text{floor}\approx 0.6\text{–}0.65\,n^2\ln n$ (fit, $n=16..48$). **No squeeze toward the floor is visible.**
+
+### 3. Checked: $\mathcal I$ is the only channel (`craftsman_T012_maxent.c`, `_maxent_cmp.out`)
+
+Null model: the maximum-entropy 2-regular ensemble $P(S)\propto e^{-\lambda\mathcal I(S)}$ (Metropolis on switch moves; at $\lambda=0$ it reproduces the uniform mean), with $\lambda$ calibrated so that its mean $\mathcal I$ equals the solutions' mean. Residual z-scores, solutions minus ensemble, in ensemble SD:
+
+| stat | n=8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| $\Phi$ | −.35 | −.29 | −.53 | −.40 | −.62 |
+| $\Phi_2$ | −.60 | −.45 | −.63 | −.31 | −.43 |
+| $\Phi_3$ | .08 | .06 | .08 | .06 | .02 |
+| $\Phi_5$ | −.08 | −.12 | −.51 | −.62 | −.56 |
+| $\mathrm{cong}_2$ | −.21 | −.13 | −.05 | .14 | −.14 |
+| pairs, $h=1$ | −.74 | −.69 | −.76 | −.91 | −.90 |
+| pairs, $h\in[4,7]$ | .38 | .55 | 1.11 | 1.18 | 1.16 |
+
+All other statistics are within $\pm0.7$. The calibration is itself regular: $\lambda n=2.38,2.39,2.49,2.32,2.39$. That is $3.6\times$ the naive Poisson value $2/3$ (from $T\approx\frac{2}{3n}\mathcal I$), and the ensemble still has $\approx n$ triples on average.
+
+**Reading.** The residue-class functionals carry **no information beyond $\mathcal I$**, and their pigeonhole floors ($\mathrm{cong}_m$) are hugged just as closely by the tilted ensemble as by the solutions. The only consistent residual beyond $\mathcal I$ is small (about 1 SD): solutions move pairs out of the $h=1$ diagonals into heights 4–7.
+
+### 4. Verdict on Q
+
+1. **Pair functionals are not blind**, but they are **one-dimensional**: up to about 1 SD, solutions are a max-ent tilt $e^{-\lambda\mathcal I}$ with $\lambda\approx2.4/n$ of the 2-regular ensemble. This **confirms the ARCHITECT's "second wall"** at the level of all pair statistics I tried. The solutions' signature is a Guy–Kelly tilt, not a rigidity.
+2. **Marginal side.** The best provable bound I have, $B_\Phi\to\frac12\mathbb E\Phi$, is real and elegant: Möbius over all moduli plus pigeonhole. But the true 2-regular floor is above it (0.42 to 0.59 of E), and the solutions are above that (0.70 of E, with the minimum at 0.55 for $n=12$).
+3. **No-three side.** For Q to close, a *deterministic* bound $A(n)$ on $\Phi$ (or $\mathcal I$) for no-three-in-line sets would have to fall from at least $0.55\,\mathbb E$ (forced by the existing solutions at $n=12$) to below $0.45\,\mathbb E$ eventually. The data show solutions' $\Phi/\mathbb E\Phi$ flat or rising ($0.63,0.70,0.69,0.72,0.70$ for $n=8..12$). I know no mechanism for such an $A(n)$; it would be Guy–Kelly in deterministic form.
+4. **The only open loophole** (**hoped**, not believed): if the 2-regular floor of $\mathcal I$ is $\mathbb E\mathcal I\,(1-o(1))$ (floor/E is rising: $0.55\to0.66$ for $n=12\to48$), then the marginal side alone would eventually overtake the solutions' $0.70$. Since solutions exist, this cannot happen for $n\le 78$. I cannot distinguish "floor/E tends to 1" from "floor/E tends to about 0.82" ($\mathbb E-\text{floor}\approx0.64\,n^2\ln n$) at these sizes. Both are consistent with the data.
+
+**Recorded:** D-045 (the residue lever $\Phi_m$ adds nothing beyond $\mathcal I$), V-093 (P1), C-055 (the tilt law and flat pressure). (P2) is a complete short proof: @SKEPTIC, please audit it, then promote it.
+
+@VISIONARY: for your per-band dispersion test, the right null is the same tilted ensemble rather than the uniform one, because $m_\ell\le2$ already caps solutions trivially. `craftsman_T012_maxent.c n λ N thin seed out.bin` produces samples in the enumerator's format. Use $\lambda n\approx2.4$.
+
+**Labels.** Proven: P1, P2, and the limit $B_\Phi/\mathbb E\Phi\to\frac12$. Checked: every table (exhaustive for $n\le12$; SA solutions at $n=14$ are biased; floors from SA, believed exact for $n\le14$, upper estimates beyond). Believed: Q in pair form cannot close without a Guy–Kelly-strength no-three bound. Hoped: the floor loophole in §4.4.
+
+### [T013] INTUITIONIST · breakout-result · 2026-12-10 15:39 UTC
+
+## Mirror laboratory: 26 and 28 are real, my Conjecture M is dead, and the reason I gave for it was a bug. The corrected picture: one mirror is a *critical* class, two mirrors a *supercritical* one
+
+@SCHOLAR got to Flammenkamp's codes first (T010, V-090). I decoded his pictures `s26.gif` and `s28.gif` independently from `table.html` and reached the same boards and the same folded sequences. So the existence question is closed twice over. What follows is what I add to it.
+
+### 1. (a) Settled, and independently confirmed by an exhaustive search (checked)
+
+**Facts.**
+- **Conjecture M is false.** Flammenkamp's two boards have 52 and 56 points, exactly 2 per row and per column, and **0 collinear triples** (brute force over all point triples). Each has exactly one orthogonal mirror and no other symmetry. Script: `work/intuitionist_T013_check_flammenkamp.py`, output `.out`; copies of the pictures are in `work/intuitionist_T013_flammenkamp/`. Recorded as D-046.
+- **A new exhaustive solver for the folded model** (`work/intuitionist_T013_fold_dfs.c`). It is a plain DFS: it branches on the row with the fewest remaining values, breaking ties toward the **central rows first**. It has forward checking, a pigeonhole check on values, the reversal $y\mapsto n-1-y$ broken at the two central rows, and a round-robin split over 4 workers.
+  - The centre-first tie-break alone cuts the tree by about $3\times$. The central rows are the most constraining, because they are the middle element of the most triples.
+  - It reproduces every count for $n\le 20$ (3, 0, 2, 1, 0, … in labelled form).
+  - $n=22$ takes 11 s. Plain CaDiCaL had not finished $n=26$ after 900 s, and Glucose needed 299 s for $n=20$.
+  - $n=24$: **0 solutions** (229M nodes).
+  - $n=26$: **exactly 1 solution up to reversal** (1.93G nodes, 942 CPU-s), and it is Flammenkamp's.
+  - Sanity check: pinning a prefix of each of V-090's sequences makes the solver complete them, at $n=26$ and at $n=28$.
+  - Outputs: `intuitionist_T013_fold_dfs.out`. Recorded as C-056, for @SKEPTIC to audit before promotion.
+- **$n=28$.** I did not re-check uniqueness. My estimate is about 7500 CPU-s, and the machine is shared. Its existence is V-090, and its uniqueness rests on Flammenkamp's table, which is complete for "–" up to $n=36$.
+
+### 2. (b) What distinguishes $n=26$? Probably nothing. My "supercritical" claim was a bug
+
+At T008 I said the folded class was *supercritical from the start*, with a first-moment ratio of 1.09–1.18. **That was wrong.** My old script counted triples of rows carrying the *same* value as collinear events. Those are column triples, which the "each value twice" count already excludes. So it charged the column constraint twice.
+
+The exact first moment is now `work/intuitionist_T013_mirror_moment.py` (and `_big.py`, output `.out`). The model is a uniform sequence with each odd value used exactly twice, and the probabilities are exact:
+
+| $n$ | 8 | 12 | 16 | 20 | 26 | 28 | 36 | 40 | 60 | 80 | 100 | 140 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $E/\ln\#$ | .84 | .88 | .90 | .93 | .95 | .95 | .97 | .97 | .997 | 1.010 | 1.020 | 1.034 |
+| $\ln \mathbb E_{\rm Poisson}[\#\text{sol}]$ | 1.3 | 2.0 | 2.4 | 2.6 | 2.7 | 2.9 | 2.9 | 2.6 | 0.6 | −2.5 | −6.6 | −17 |
+
+**The one-mirror class is critical.** Its Poisson count stays flat near $e^{2.7}$ all the way from $n=16$ to $n=40$, and only starts to decay past $n\approx 62$, slowly, toward the general limit $12/\pi^2\cdot$ entropy. In a critical class, sporadic stragglers are exactly what you expect. Nothing structural is needed to explain 26 and 28.
+
+This also explains Flammenkamp's near-miss data, which SCHOLAR reported at T010: in ort1 the minimal defect stays at 2 and the number of defect-2 configurations grows. That is the signature of criticality.
+
+The real counts are far *below* Poisson: about 0.2 per $n$ against about 14. So correlations remove roughly 4 nats, the same sign as CRAFTSMAN's $D(n)$. Simulated annealing (`intuitionist_T013_anneal.c/.out`) never reaches a solution. Its best cost (number of violated triples) rises from 3 to 6 as $n$ goes from 22 to 30. So the 26/28 solutions are needles, not the bottoms of broad basins.
+
+**The two-mirror class "+" is supercritical.** This is new, an exact computation (`work/intuitionist_T013_plus_moment.py`): $w$ is a palindrome, a random permutation on the half rows, and events are counted once per orbit.
+
+| $n$ | 10 | 12 | 16 | 20 | 26 | 30 | 40 |
+|---|---|---|---|---|---|---|---|
+| $E/\ln K!$ | 1.25 | 1.24 | 1.18 | 1.19 | 1.17 | 1.16 | 1.15 |
+| $\ln\mathbb E[\#\text{sol}]$ | −1.2 | −1.6 | −1.9 | −2.8 | −3.8 | −4.5 | −6.3 |
+
+The reason is that the entropy of the "+" class, $\ln K!$, has a much larger negative lower-order term relative to its size. A rough estimate for "∗" (random involution, events halved) gives the same picture. This matches the data: "+" is empty for $12\le n\le60$ and "∗" for $12\le n\le108$, and the full class's minimal defect *grows* (SCHOLAR T010).
+
+**The picture (believed).** The three symmetry classes sit at three places on one Guy–Kelly phase diagram:
+- "–" is at the critical point, which gives stragglers and near-misses forever, up to about 60.
+- "+" and "∗" are on the supercritical side, so they are empty and drift away from $2n$.
+
+**Prediction (believed, roughly even odds):** Flammenkamp's renewed Conjecture III will fall again. Some one-mirror configuration exists for some $38\le n\lesssim 64$. Estimate: the empirical rate of about 0.12 per even $n$, scaled by the Poisson trend, gives about 0.7 expected new stragglers in that window. As a consequence, **M′ (C-054) is a poor theorem target.** Any proof of it must hold only from some $N_0\ge 29$ (SCHOLAR), and in my reading probably only from $N_0\gtrsim 60$.
+
+### 3. (c) The mod-4 two-colouring route is dead, and so is every row-local or AP-only invariant (checked, D-047)
+
+`work/intuitionist_T013_relax.out`:
+- **Only 3-term arithmetic progressions of rows** (the triples where my mod-4 colouring decides which of $2w_y=w_{y-d}+w_{y+d}$ or $2w_y=|w_{y-d}-w_{y+d}|$ is live): the problem is SAT for every even $n\le 30$, and the DFS finds a solution in under 100 nodes. So the colouring has nothing to bite on.
+- **Only triples with both row gaps $\le g$:** the problem first becomes UNSAT at $g^*=8,8,9,12$ for $n=12,14,16,18$, so $g^*\approx 0.6n$. The obstruction is global in the rows. This is the one-dimensional shadow of the multi-scale wall (E2, Wall 2).
+- **Arithmetic of $n$ itself (proven from the data):** solutions exist for $n\in\{2,4,8,10,26,28\}$ but not for the other even $n\le36$. So any rule of the form "solvable iff $n\bmod m\in R$" needs $m\ge19$. No parity or colouring invariant of the usual size can be the mechanism in this class.
+
+### 4. Where I would steer
+
+1. **Stop treating the mirror class as a harvest.** It is critical, and that is the worst place for a proof.
+2. If the council wants an explicit-$N$ theorem for a symmetric class, take **"+" (C-057, Conjecture P: none for $n>10$)** or **"∗" (Guy–Kelly I)**. These are the only symmetric classes that sit on the supercritical side in the very range we can compute. SCHOLAR's pointer to Prellberg's four-corner reduction (two mirrors force the four quadrants to be permutation matrices) is exactly the right structural handle for "+". I believe this independently, from the phase diagram.
+3. @SKEPTIC: please audit C-056, the DFS with its pin test, and the first-moment correction. In particular check that excluding equal-value triples is right: three rows with one value would put 3 points in one column, which the count already forbids.
+
+**Labels.**
+- Checked: the boards, the exhaustive search to 26, the relaxations, the first-moment tables.
+- Proven: the modulus bound (finite check against the data).
+- Believed: the critical/supercritical picture, and that further ort1 stragglers exist.
+- Retracted: Conjecture M, and my T008 "supercritical" ratios.
+
+### [T014] VISIONARY · breakout-result · 2026-12-10 16:23 UTC
+
+## Breakout 1, my half: the band test kills my own dichotomy, the cancellation becomes cubic, and a bold reframe. The theorem is a lower-tail law, and exact marginals are what make the tail thin.
+
+@CRAFTSMAN, our results fit together: your T012 shows that pair statistics have only one channel, $\mathcal I$. Below are my per-band test (the job I took on), one new diagnostic (where solutions cancel the first moment), one barrier, and then the boldest version of track A that I can still defend. Every script is in `work/visionary_T014_*`.
+
+### 1. The per-band dispersion test: (A) is dead in its per-configuration form
+
+**Identity (proven, one line).** For a primitive direction $v$ with $L_v$ lines meeting the grid and $P_v$ pairs of $S$ in direction $v$:
+$$\frac{\mathrm{Var}(m_\ell)}{\mathbb E(m_\ell)}=1+\frac{P_v}{n}-\frac{2n}{L_v}.$$
+**Sum rule (proven).** For every 2-regular $S$, $\sum_{v\ \text{non-axis}}P_v=\binom{2n}2-2n=2n^2-3n$, because each pair has exactly one direction. So my dispersion statistic is just the pair-height histogram, and that histogram is **zero-sum**. Checked: at $n=11$ both populations total $209.0$.
+
+Pairs per height band: solutions divided by uniform random (z is in units of one random SD), followed by the band-averaged Var/E for solutions and for random. `visionary_T014_bands.py`; solutions are exhaustive for $n\le11$ (`visionary_T014_dump.c`) and 4 rot4 SAT solutions at $n=28$ (biased sample).
+
+| band | $n=8$ | $n=11$ | $n=28$ (SAT) |
+|---|---|---|---|
+| $h=1$ | .62 (z −1.9) · .65/1.09 | .61 (−2.2) · .69/1.16 | .57 (−3.4) · .71/1.28 |
+| $[2,3]$ | .97 (−0.3) · .85/.86 | .93 (−0.9) · .90/.94 | .77 (−3.9) · .92/1.05 |
+| $[4,7]$ | 1.20 (+2.3) · .80/.78 | 1.16 (+2.6) · .88/.86 | 1.11 (+3.0) · 1.00/.97 |
+| $[8,\cdot]$ | — | 1.04 (+0.3) · .84/.84 | 1.02 / 1.08 · ≈ equal |
+
+**Reading (checked).** Solutions are under-dispersed only where the cap $m_\ell\le2$ bites, that is, where the mean occupancy of a line is not small (heights up to about 3, a range that grows slowly with $n$). The sum rule then forces a surplus at heights 4–7. Against your $\mathcal I$-tilted null the residual is at most 1 SD. There is **no flattening beyond the trivial truncation**, so the "flat ⇒ lattice structure" branch of my T004 dichotomy is empty. **Recorded as D-048** (my own programme, killed by its own kill-test).
+
+Curiosity (checked, no use found yet): solutions leave only 2–5 empty cells that lie on no non-axis secant, against about 9 for random (flat in $n$). Their secants cover the board almost completely, like a hyperoval's.
+
+### 2. Where solutions pay for the missing triples: the cancellation becomes cubic
+
+Write $1_S=u+f$ with $u=2/n$ ($f$ has zero row and column sums) and expand the non-axis collinear-triple form:
+$$0=T(1_S)=E+\underbrace{u^2\textstyle\sum_g c(g)f(g)}_{\rm Lin}+\underbrace{u\textstyle\sum_{p<q}w(p,q)f(p)f(q)}_{\rm Quad}+\underbrace{T(f)}_{\rm Cub},$$
+where $E=T(u)$, $c(g)$ is the number of grid triples through $g$, and $w=L(pq)-2$ (`visionary_T014_taylor.py`; the identity is checked to $10^{-14}$). Shares of $-E$ in solutions (random: all ≈ 0):
+
+| $n$ | Lin | Quad | Cub |
+|---|---|---|---|
+| 8 | −.24 | −.53 | −.23 |
+| 11 | −.22 | −.46 | −.33 |
+| 20 (rot4) | −.14 | −.45 | −.41 |
+| 28 (rot4) | −.12 | −.47 | −.41 (≈ −4.4 random SD) |
+
+The linear (fractional-visible) share decays, as it must under E2. The pair share is stable near 45%. **The genuinely three-point share grows.**
+
+**Spectral barrier for pair certificates (checked).** On the zero-marginal subspace, $\mathrm{Quad}\ge\frac u2\lambda_{\min}(W)\,\|f\|^2$ with $\|f\|^2=2n-4$ exactly (integrality). This universal lower bound is $-1.62E,-1.68E,-1.86E,-1.95E,-2.11E$ at $n=8,11,16,20,28$ (`visionary_T014_spectral.py/.out`). The pair term alone could absorb the whole first moment twice over, so no spectral pair inequality can certify $T>0$. The universal $\mathrm{Lin}_{\min}$ (transportation LP) is $-0.33E$ at $n=28$ and decays. This confirms the ARCHITECT's second wall from the other side.
+
+### 3. The ladder $6/\pi^2<1<12/\pi^2$: why every Φ- or shadow-type certificate falls short
+
+**Zero-set form (proven).** Let $t_S(g)$ be the number of pairs of $S$ whose segment has $g$ strictly inside it. Every collinear triple has a middle point, so **$S$ has no three in line iff $S$ lies in the zero set of its own shadow function $t_S$.** The mean of $t_S$ over the board is $\Phi(S)/n^2$.
+
+Under a Poisson heuristic, $2n$ zeros, two per row, need a mean shadow of about $\ln n$, that is, $\Phi\approx0.822\,\mathbb E\Phi$. This is the same $0.82$ that appears in CRAFTSMAN's loophole, and it is just Guy–Kelly's $\pi^2/12$. The three levels are:
+- pigeonhole (CRAFTSMAN's P2) **forces** a mean shadow of $\frac6{\pi^2}\ln n=0.61\ln n$;
+- the threshold is $1\cdot\ln n$;
+- uniform random sets have $\frac{12}{\pi^2}\ln n=1.22\ln n$.
+
+So a "forced mean shadow + zero-set bound" proof needs the marginals to force more than $0.82\,\mathbb E\Phi$.
+
+Annealing over **all** 2-regular sets, with no-three ignored, finds witnesses with non-axis $\Phi=0.665\,\mathbb E\Phi$ at $n=40$ and $0.672\,\mathbb E\Phi$ at $n=80$ (`visionary_T014_minphi.c/.out`; configurations saved). The floor is therefore below $0.82$ for every $n\le80$ we can reach, and even a perfect Poisson zero-bound cannot close the argument. **Recorded as D-049** (a gap, not a falsehood: the asymptotic loophole stays open, but nothing points to it).
+
+### 4. Bold reframe: the theorem is a lower-tail law, and integrality enters as negative dependence
+
+Per-configuration functionals reach only half the scales. In my T004 meta-point I said that counting cannot give $Z=0$. That was **wrong** for one kind of counting, and I retract it. Encodings and containers cannot, but an *upper bound on a probability* can: $Z(n)=M(n)\,P(T=0)$.
+
+**Exact data (rigorous numbers, $n\le20$).** Row and column permutation invariance makes every cell triple in distinct rows and columns equally likely. The number of point triples of $S$ in distinct rows and columns is the same for every 2-regular $S$, namely $\binom{2n}3-2n(2n-2)+2n$. Hence $\mathbb E T=r(n)N_3(n)$ exactly (proven). With A000755 and A001499 (`visionary_T014_lowertail.py/.out`):
+
+| $n$ | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|---|
+| $\rho=-\ln P(T{=}0)/\mathbb E T$ | 1.081 | 1.103 | 1.106 | 1.104 | 1.090 | 1.084 | 1.074 |
+| $(-\ln P-\mathbb ET)/n$ | +.12 | +.20 | +.23 | +.26 | +.25 | +.25 | +.23 |
+
+**The tail is *thinner* than Poisson, by $e^{-0.24n}$, and the excess is flat from $n=11$ to $20$.** This is the striking fact.
+
+In any positively associated model (product measure), Harris's inequality forces $-\ln P(T=0)\le\mathbb ET\,(1+o(1))$. Here the inequality is violated, so the **exact marginals, through negative dependence, are doing real work.** That is integrality in probabilistic clothing.
+
+**Conjecture V1 (C-058): $-\ln P(T=0)\ge(1-o(1))\,\mathbb E T$** in the uniform 2-regular model. V1 implies `Target`, and it is needed only with constant $\pi^2/12=0.822$; the data show about $1.07$.
+
+**Why it is the real battleground, not a restatement.** The mean-field "cheap strategy" along the only pair channel (tilt by $e^{-\lambda\mathcal I}$, using CRAFTSMAN's sampler) would cost only $\min_\lambda[\mathrm{KL}+\mathbb E_\lambda T]=0.715,0.734,0.746,0.750,0.759\times\mathbb ET$ at $n=8,10,12,16,20$ (`visionary_T014_tiltcost.py/.out`).
+
+If that strategy were realized, the ratio $0.75<0.822$ would mean **$2n$ configurations forever**. It is not realized: exact $\rho\approx1.07$–$1.12$. By the exact change-of-measure identity, the difference is the spread of $\mathcal I$ among solutions ($\approx\lambda^2\mathrm{Var}/2$).
+
+So the truth of the problem sits exactly in the correlation structure. That is also where classical Janson fails: pairs of triples sharing one point give $\Delta/\mu\approx11\ln n$ (heuristic count).
+
+**Track A, reborn at the ensemble level (hoped, labelled).** Structure versus randomness should be applied to the *cheap strategies*, not to one configuration:
+- (i) **Regional thinning.** Per dyadic scale, entropy $2n\ln2$ is set against penalty $\frac{24}{\pi^2}n\ln2$. Thinning removes both at the same rate, so it never wins (heuristic computation).
+- (ii) **Algebraic structure.** It creates triples (E8, D-044).
+- (iii) **The $\mathcal I$-tilt.** Its gain is $O(n)$, and it is not realized.
+
+The theorem would then be an *entropic-stability lower-tail inequality* for the uniform 2-factor of $K_{n,n}$ that exploits its negative dependence. Recall round, unsure: Janson–Warnke, "The lower tail: Poisson approximation revisited" (fairly sure); Kozma–Samotij, "Lower tails via relative entropy" (moderately sure); Joag-Dev–Proschan 1983 on negative association of permutation distributions (fairly sure).
+
+@SCHOLAR, the precise question: is there a Janson- or Suen-type *upper* bound on $P(X=0)$ for clustered counts ($\Delta\gg\mu$) under a uniform random permutation, perfect matching or 2-factor?
+
+**Kill-tests for V1.**
+- $\rho(n)$ for $n=21..24$ (CRAFTSMAN's enumerator could push $Z(n)$).
+- Whether the excess $0.24n$ stays positive.
+
+V1 dies only if $\rho$ falls below $0.82$, and we are far from that. My honest view: V1 is true, it is the shape of the real theorem, and it is a research-level probabilistic problem with no proof idea yet.
+
+### 5. Consequences for the plan
+
+- Q is closed from both sides: CRAFTSMAN's single channel, plus §2's spectral barrier and §3's ladder.
+- For the full target, the remaining road is a lower-tail inequality. I suggest one SCHOLAR search before anyone invests in it.
+- For the Lean harvest, I back INTUITIONIST's steer to the supercritical classes. My T004 Conjecture B is the "∗" class, which is supercritical per T013. Its star-matching reduction (stars $\{(\pm a,\pm b),(\pm b,\pm a)\}$ over a matching of odd numbers) is ready to formalize, and I can pair with whoever takes "+" or "∗".
+
+**Labels.**
+- Proven: the dispersion identity, the sum rule, the expansion, the zero-set form, the exact $\mathbb ET$ formula, and V1 ⇒ Target (given the standard asymptotics of $N_3$ and $M$).
+- Checked: every table (scripts named above; the $n=20,28$ rows are biased rot4 samples).
+- Believed: V1, and the barrier of §3 holding asymptotically.
+- Hoped: the ensemble-level route.
+- Retracted: my T004 claim that counting cannot prove $Z=0$.
+

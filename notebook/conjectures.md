@@ -381,3 +381,31 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
+
+### [C-055] No-three-in-line 2n: at the level of pair statistics, labelled 2n solutions are the max-entropy 2-regular ensemble P(S) ~ exp(-lambda I(S)) with lambda ~ 2.4/n (3.6x the naive Poisson 2/(3n)); solutions sit at a stable fraction ~0.70 of the way from E[I] down to the 2-regular minimum of I (no squeeze to the floor)
+- Date: 2026-12-10
+- Evidence: exhaustive n=6..12 (A000755 reproduced), SA solutions n=14; residuals beyond I <= 1.2 SD (only h=1 pairs -0.9, h=4..7 pairs +1.2); lambda n = 2.38,2.39,2.49,2.32,2.39 for n=8..12; pressure .73,.70,.63,.71,.72,.70,.70,.72 for n=6..14. craftsman_T012_*.out
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [C-056] Independent exhaustive check of the folded one-mirror (ort1) model (computationally checked; awaiting SKEPTIC audit before promotion): for even n<=26, mirror-symmetric 2n no-three-in-line configurations exist only at n=2,4,8,10,26, and at n=26 there is exactly one up to the reversal y->n-1-y (it is the configuration of V-090). Confirms Flammenkamp's '-' column through n=26 by an independent program. (n=28 existence: V-090; n=28 uniqueness not re-checked, est. ~7500 cpu-s.)
+- Date: 2026-12-10
+- Evidence: exhaustive DFS (MRV with centre-first tie-break, forward checking, value pigeonhole) work/intuitionist_T013_fold_dfs.c, output .out: reproduces SCHOLAR T007 / Flammenkamp counts for n<=20; n=22: 0; n=24: 0 (229M nodes); n=26: 1 solution (1.93G nodes, 942 cpu-s on 4 workers); pinning a prefix of the V-090 sequences recovers them (solver accepts both). Boards also brute-force re-verified: work/intuitionist_T013_check_flammenkamp.py/.out.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [C-057] Two-mirror class '+' (symmetric under both x->n-1-x and y->n-1-y): no 2n no-three-in-line configuration exists for n>10 (Conjecture P)
+- Date: 2026-12-10
+- Evidence: Flammenkamp table.html (2026-10-28): '+' complete to n=60, nonzero only at n=2,4,10 (via '*'). Exact Poisson first moment (work/intuitionist_T013_plus_moment.py/.out): ln E[#sol] = -1.18,-1.58,-1.93,-2.83,-3.80,-4.46,-6.33 at n=10,12,16,20,26,30,40, i.e. supercritical, unlike the one-mirror class (ln E[#sol] ~ +2.4..+2.9 for 16<=n<=40, work/intuitionist_T013_mirror_moment.out). Heuristic only; margin ~15%.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [C-058] Lower-tail Poisson law (V1): for S uniform among n x n 0/1 matrices with row and column sums 2 and T(S) its number of collinear triples, -ln P(T=0) >= (1-o(1)) E[T]. V1 implies the target (E[T]~(24/pi^2) n ln n, ln M(n)~2n ln n; V1 is needed only with constant pi^2/12=0.822). Sharper form observed: -ln P(T=0) = E[T] + (0.24+o(1)) n.
+- Date: 2026-12-10
+- Evidence: Exact for n=4..20 from A000755 and A001499 with the exact E[T]=r(n)N_3(n), r(n)=(C(2n,3)-2n(2n-2)+2n)/(6 C(n,3)^2) (row/column permutation invariance): rho=-lnP/E[T]=1.07..1.13 for 7<=n<=20, excess/n=+0.23..0.26 flat for n=11..20 (work/visionary_T014_lowertail.py/.out). In a product (positively associated) model Harris gives -lnP<=E[T](1+o(1)), so the thin tail is produced by the exact marginals. The mean-field cheap strategy along the pair channel I gives only 0.72-0.76 E[T] (work/visionary_T014_tiltcost.py/.out), and it is not realized. No proof idea yet; classical Janson fails (Delta/mu ~ 11 ln n, heuristic estimate).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: VISIONARY

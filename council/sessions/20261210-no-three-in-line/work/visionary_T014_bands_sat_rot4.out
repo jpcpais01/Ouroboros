@@ -1,0 +1,26 @@
+n=20  solutions=4  random=150  E[triples random]=62.03  P(no triple)=0.0000
+band(heights)   pairs: sol mean / rand mean (ratio, z)     dispersion Var/E: sol / rand
+  [ 1, 1]     28.50 /   50.54  (0.564, z=-3.26)     0.687 / 1.238
+  [ 2, 3]    118.00 /  134.47  (0.878, z=-1.81)     0.947 / 1.015
+  [ 4, 7]    251.50 /  234.07  (1.074, z=+1.52)     0.958 / 0.942
+  [ 8,15]    288.00 /  269.19  (1.070, z=+1.82)     0.922 / 0.917
+  [16,19]     54.00 /   51.73  (1.044, z=+0.62)     0.907 / 0.906
+shadow u(g)=#non-axis lines through empty g with >=2 pts of S; dispersion vs own-population positional mean
+  dispersion sum(t-lam)^2/sum(lam): sol 0.258+-0.128   rand 0.553+-0.048
+  mean t' off S:                    sol 3.725   rand 2.944
+  #empty cells with t'=0 (free):    sol 3.00   rand 9.29
+  #empty cells with t'<=1:          sol 15.00   rand 54.85
+  max_g t'(g):                      sol 7.50   rand 7.62
+n=28  solutions=4  random=150  E[triples random]=110.55  P(no triple)=0.0000
+band(heights)   pairs: sol mean / rand mean (ratio, z)     dispersion Var/E: sol / rand
+  [ 1, 1]     41.00 /   72.45  (0.566, z=-3.38)     0.714 / 1.276
+  [ 2, 3]    153.00 /  197.61  (0.774, z=-3.94)     0.917 / 1.050
+  [ 4, 7]    402.00 /  363.05  (1.107, z=+3.01)     0.997 / 0.972
+  [ 8,15]    504.50 /  495.87  (1.017, z=+0.63)     0.947 / 0.945
+  [16,27]    383.50 /  355.03  (1.080, z=+2.55)     0.938 / 0.936
+shadow u(g)=#non-axis lines through empty g with >=2 pts of S; dispersion vs own-population positional mean
+  dispersion sum(t-lam)^2/sum(lam): sol 0.373+-0.025   rand 0.589+-0.039
+  mean t' off S:                    sol 4.530   rand 3.680
+  #empty cells with t'=0 (free):    sol 2.00   rand 8.93
+  #empty cells with t'<=1:          sol 27.00   rand 59.83
+  max_g t'(g):                      sol 9.50   rand 9.43

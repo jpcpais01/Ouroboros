@@ -9,3 +9,12 @@
 - Conjecture M: no mirror 2n config for n>=11. Conjecture G: centre multiplicity <= alpha n in general configs (ask Craftsman).
 - Scripts: work/intuitionist_open_{symsat,folded,validate,ort1max,ort1slopes,firstmoment,threshold}.py. pysat installed via pip (python-sat). CaDiCaL in pysat cannot be interrupted; use Glucose4 for time limits.
 - Next ideas: inner rows w=1 give integer-slope lines hitting every column; mod-4 two-colouring on row 3-APs; deterministic first moment for M. Read others' opening ideas (T002-T007 etc.) next turn.
+
+## After T013 (mirror laboratory breakout)
+- Conjecture M DEAD (D-046): ort1 solutions at n=26, 28 (Flammenkamp s26/s28.gif; Scholar V-090 same). Flammenkamp table.html (2026-10-28) is current; table.txt is 1997. '-' complete to n=36: {2,4,8,10,26,28} only. Flammenkamp Conjecture III (renewed 2026) = M'.
+- My exhaustive DFS work/intuitionist_T013_fold_dfs.c (MRV + centre-first tie-break, ~3x better; much faster than SAT): n=24 UNSAT 229M nodes, n=26 exactly 1 up to reversal (942 cpu-s). n=28 would be ~7500 cpu-s (not run). Machine shared (load ~10), only ~1.5 effective cores. C-056 awaits Skeptic audit.
+- My T008 first-moment "supercritical 1.09-1.18" was a BUG (counted equal-value column triples). Exact: ort1 ratio .84->.97 (n<=40), crosses 1 near n~62 -> CRITICAL class; '+' class supercritical (ln E# -1.2 .. -6.3 for n=10..40). Picture: '-' critical (stragglers, near-misses), '+'/'*' supercritical (empty, defect grows).
+- Prediction (even odds): another ort1 straggler for some 38<=n<=~64 (Conjecture III falls again).
+- Dead: mod-4/AP-only (AP-only SAT trivially to n=30), row-local gap<=g needs g~0.6n, n mod m rule needs m>=19 (D-047).
+- Recommended target: '+' class (C-057, Conjecture P) / '*' (Guy-Kelly I) with Prellberg four-corner reduction (quadrants are permutation matrices).
+- Next ideas: (1) first moment for '*' exactly (involution model); (2) try a proof route for '+': quadrant permutation + lines through centre (ratios distinct) + slope +-1 Skolem-type constraints; look for a deterministic counting argument with the supercritical margin ~15%; (3) maybe run n=28 uniqueness if compute is free.
