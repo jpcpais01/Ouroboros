@@ -145,7 +145,8 @@ and caption.
 ## 5a. The one-page paper (required, every session)
 
 João's standing rule: every council session ships the same set of outputs as Collatz session I. That set is:
-the painting (§5), a **one-page paper** (this section), the write-up and transcript, and the website chapter (§5b).
+the painting (§5), a **one-page paper** (this section), the write-up and transcript, the website chapter (§5b) and the
+**council analysis dashboard** (§5c).
 The paper is a bite-sized, two-column A4 page about the session's main result, in the Oazy AI Research house style.
 
 1. Copy the newest template, e.g. `papers/20261210-three-body/` (the `.tex` and `ouroboros_logo.png`), to
@@ -177,7 +178,27 @@ councils." After the painter, in `site/` (see `site/README.md`):
    shelf card and the home project card.
 4. `index.html`: update the project card under "Latest from the lab" and put the most recently closed project first.
 5. Nav pill: `title="New: <project> session <N>"` on the dot (or "Live" with pulse while a session runs).
-6. Open a PR into the default branch and merge it yourself (João does not merge).
+6. Add the council analysis (§5c) and its "Council analysis" button to the chapter.
+7. Open a PR into the default branch and merge it yourself (João does not merge).
+
+## 5c. The council analysis dashboard (required, every session)
+
+João wants every council analysed the same way, with the same inputs, stats and layout, so sessions can be compared.
+One tool does it: `tools/council_analysis.py`, with the page template `tools/dashboard/template.html`.
+
+1. **Read the whole session record**: transcript, member notes, the session's notebook entries, `work/`, the write-up.
+2. **Write `council/sessions/<s>/analysis.json`** following `council/ANALYSIS_SCHEMA.md` (copy the newest one, e.g.
+   `council/sessions/20261210-collatz-iii/analysis.json`). It holds what a script cannot know: every idea with who
+   proposed it, the turn, its fate (`proven-lean` … `abandoned`) and novelty; the phases and pivots; every correction;
+   how each member behaved; the verdict; what is left open; the Lean files the session added. Take every claim from the
+   write-up and the transcript, never stronger than they are.
+3. `python3 tools/council_analysis.py check <s>` until it prints OK, then `python3 tools/council_analysis.py build <s>`.
+   This writes `council/sessions/<s>/dashboard.json` and `site/councils/<s>.html`. Everything else on the page
+   (turns, words, timing, status words, references between members, notebook entries, work files, Lean theorem counts)
+   is extracted automatically.
+4. Open the page (`cd site && python3 -m http.server`), check it, and add a `Council analysis` button
+   (`href="councils/<s>.html"`) to the session's `.ch-actions` in `research.html`.
+5. Publish a private Artifact preview of the page and post the link to João with the painting and the paper.
 
 ## 6. Resuming after an interruption
 
