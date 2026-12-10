@@ -1119,7 +1119,10 @@
   "Audits left: the staircase branch-and-bound (C-069), W8 for composite n, Lemma D for offsets b ≠ 0."
  ],
  "links": {
-  "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-20m932/council/sessions/20261210-no-three-in-line/writeup.md",
-  "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-20m932/council/sessions/20261210-no-three-in-line/transcript.md"
+  "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-no-three-in-line/writeup.md",
+  "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-no-three-in-line/transcript.md",
+  "paper": "../assets/oazy-no-three-in-line-one-page.pdf",
+  "painting": "../assets/painting-20261210-no-three-in-line.webp",
+  "chapter": "../research.html#no-three-s1"
  }
 }
