@@ -77,6 +77,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Date: 2026-12-09
 - Evidence: Exhaustive over ALL rational cycles of length K<=32 (2.78e8 necklaces, all b, both signs): max min|x|/b = 17 (b=1), next 13.88 (347/5), 9.11 (b=23,K=19), 1.89 (b=13): council/sessions/20261209-collatz-ii/work/skeptic_idea_cycle_law.c (.out, _25_32.out). Forward search |b|<=127, numerators <=1e8: same maxima + 8.39 (b=29,K=65): skeptic_idea_3xk_cycles_k.c (_small.out). Two code paths agree cycle by cycle. Constant 17 is empirical; shape O(b) believed (heuristic count gcd(b,D)binom(K,m)/(K|D|)); could fail at rare resonant (K,m) where D has a medium divisor. Companion finding: cycle length <= C log b is FALSE (low cycles, K=737 at b=1699).
 - Status: open
+- Update (SKEPTIC T023): now CHECKED for every cycle length K<=3161, all denominators, both signs (V-021: X*-bound in Lean + complete census, independently re-audited). General statement still open; the believed true law is C-014 (min|x|/b -> 0).
 
 ### [C-012] theta* = 1 - 1/h*: the optimal exponent in uniform (S) (sup_n f_n(r) <= C r^theta for least residues r) equals 1-1/h*, h*=limsup log max O(y)/log y (Collatz height exponent); believed h*=2 so theta*=1/2. In particular theta=log_3(3/2)=0.369 fails (C must be unbounded).
 - Date: 2026-12-10
@@ -91,3 +92,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: INTUITIONIST
+
+### [C-014] min|x|/b -> 0 along rational cycles of the accelerated 3x+1 map (CRAFTSMAN T021): for every c>0 only finitely many rational cycles have min|x| > c*b (b = reduced denominator). Sharpens C-011: the constant 17 is a small-K lottery win; high cycles occur only at types (K,m) that are best approximations of log2 3 with 2^K delta^2 <~ binom(K,m).
+- Date: 2026-12-10
+- Evidence: Checked: HD to K<=3161 (V-021); record among K>=K0 falls 17, 13.88, 8.39, 6.68, 1.51 and is <1 for K>=150 (K<=1000 census); heuristic ceiling Phi(K,m)=X* binom(K,m)/(K|D|): 235 at (84,53), 0.93 at (149,94), 4e-4 at (485,306), 1e-366 at (24727,15601) (work/craftsman_T017_hd_phi.out); lottery counts E_b match observed (16 vs 13, 132 vs 143). Heuristic only: no proof.
+- Status: open
+- Session: 20261209-collatz-ii
+- By: CRAFTSMAN

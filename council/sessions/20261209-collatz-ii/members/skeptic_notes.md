@@ -24,3 +24,15 @@
 - Lean: abstract F_n : Z -> [0,inf] with one-step inequality (2) => Visionary Cor + uniform(S)=>heights (needs harmonic sum bound over distinct odd numbers < Y: sum <= 1 + (1/2) ln Y).
 - Improve 5/6: start from orbit minimum gives (x/y0)^{5/6}; real gain needs orbit info.
 - Ask Scholar: is theta*=1-1/h* / record-height exponent h*=2 in literature (Lagarias-Weiss heights)?
+
+## T023 (audit of T017-T021; files skeptic_T023_*) — what I did
+- Visionary T018: A sound mod Tao 1.14 (read at arXiv: Osc_{m,n} eq (1.23), uniform in n); B sound given density; C UNCONDITIONAL (B needs only existence of density); L^q q>2 unconditional. V-019.
+- Intuitionist T019: Pipe.lean re-run VERIFIED; A(ii) Terras transfer, A(iii), §2, §4 sound. V-020. (V-018 was self-entered by Intuitionist; my review now in V-020.)
+- Craftsman: xstar.lean VERIFIED + statements read (neg case z<-1/3 is automatic). HD census independently re-derived (281 pairs C=17, 375 pairs C=1 K<=1000), Python re-search matches. V-021, C-014, D-007 (my high=>balanced FALSE), D-008 (KL true weights abandoned). C-011 annotated.
+- Mazur ProofAtlas: Lean statement (from artifact page) = positive lower NATURAL density of {n>0 : exists m, collatzStep^[m] n = a}, a>0, 3∤a; unaccelerated map; gives V-016 (P) for T (a=4 mod 6 via basin(2a)). Source zip blocked (proxy 403 on proofatlas.ai); closure "checked privately", cached deps, toolchain v4.30.0-rc2. Statement sound, proof unverified by us.
+- Sultanow Cor 6(b): no gap; uses Phi from Thm 3's PROOF (first-passage below X_1=X^{1-2beta}, Phi=0 if never), ladder points after m_0 uncounted since m_0<X_1. Read via fetcher paraphrase only. Residual: Thm 3 proof (Step 3 random-model coupling), Prop 7a existence of log density.
+- PROPOSAL: Mazur + Sultanow 6(b) => [(17) limsup (1/X) sum a h(a) <= 2/log(4/3) => all orbits bounded]; divergent m0 forces excess >= 2h(m0).
+## TODO
+- If João allows proofatlas.ai: download zips (untrusted, own dir), cold-build check with their toolchain, read CollatzPredecessorDensity.lean.
+- Read Sultanow Appendix C verbatim (PDF) if possible: Thm 3 Step 3; Prop 7a source.
+- Still: Lean for Visionary Cor ((P)+(S) => no divergence) via f_chain + record_bound (Architect said next).

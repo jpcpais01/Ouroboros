@@ -1,0 +1,6 @@
+eps=0.3    |A|=   62 leaves(width)=   2  1/eps=     3  sum_leaves d=0.7498  max leaf=206
+eps=0.1    |A|=   88 leaves(width)=   3  1/eps=    10  sum_leaves d=0.4663  max leaf=101
+eps=0.03   |A|=  198 leaves(width)=  12  1/eps=    33  sum_leaves d=0.4474  max leaf=692
+eps=0.01   |A|=  701 leaves(width)=  41  1/eps=   100  sum_leaves d=0.4790  max leaf=6014
+eps=0.003  |A|= 2166 leaves(width)= 137  1/eps=   333  sum_leaves d=0.4761  max leaf=34445
+eps=0.001  |A|= 6676 leaves(width)= 400  1/eps=  1000  sum_leaves d=0.4672  max leaf=329690

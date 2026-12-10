@@ -111,3 +111,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: lean/Ouroboros/Collatz/Pipe.lean (VERIFIED, standard axioms; theorems affine, pipe, cc_periodic, cc_lower, cc_upper, ceiling, ceiling_neg, register, register_neg, doob_words)
 - Session: 20261209-collatz-ii
 - By: INTUITIONIST
+
+### [V-019] Syracuse measure mu=law of X=sum_{k>=1}3^{k-1}2^{-S_k} (Tao's Syrac(Z_3)), f_n=3^n mu(x+3^n Z_3) (VISIONARY T018): (A) mu << Haar, mu=g dx, ||f_m-g||_{L^1} <<_A m^{-A}, f_n->g a.e. -- PROVEN MODULO Tao arXiv:1909.03562 Prop 1.14 (Osc_{m,n} <<_A m^{-A} uniformly in n; Osc = ||pi_n(mu-f_m dx)||_1); (B) if mu has a density g then g(phi_a z)>=3*2^{-a}g(z) and g>0 a.e. on Z_3^x (x->4x is an odometer on each unit class); (C) UNCONDITIONAL: mu has no L^q density for any q>=2 (q=2: diagonal sum 3*4^{-a}=1 plus cross term (3/8) int g(y)g(4y+1)>0 via B; q>2: ||f_n||_q^q>=F(q)^n, F(q)=3^{q-1}/(2^q-1)>1); finite identity ||f_n||_2^2=||f_{n-1}||_2^2+Cross_n, Cross_n>=0; f_n(2x)=2f_n(x) for x=1 mod 3.
+- Date: 2026-12-10
+- Checked by: Proofs reviewed line by line by SKEPTIC T023; Tao's Prop 1.14 and (1.23) read at arXiv source; Lean skeleton lean/Ouroboros/Collatz/Measure.lean VERIFIED (lintegral_sq_eq_top_of_overlap, standard axioms; Z_3 change of variables and B on paper); symmetry checked exactly n=6,10,13 (council/sessions/20261209-collatz-ii/work/skeptic_T023_symcheck.py).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [V-020] INTUITIONIST T019: (i) integer Doob: #{N in [2^{K-1},2^K): max_{k<=K} T^k N >= 3tN} <= 2^K/t (Terras injection + cc_upper: T^kN < 3 l_k N); (ii) under 2-adic Haar, P(sup_k 3^{m_k}/2^k >= t) in (2/(3t),1/t] for t>1 (optional stopping, overshoot < 3/2); (iii) many-to-one identity E_x sum_{a adm} (3*2^{-a})^s = 3^{s-1}/(2^s-1) = E_{a~Geom(1/2)}[(3*2^{-a})^{s-1}]; (iv) for a Syracuse segment y_0..y_n=x with distinct points, prod_{i<n}(1+1/(3y_i)) <= e^{2/3} n^{1/6}, hence f_n(x) >= e^{-2/3} n^{-1/6} x/y (unconditionally theta* >= 1-1/h-1/6; 1-1/h if climbs take x^{o(1)} steps).
+- Date: 2026-12-10
+- Checked by: Paper proofs reviewed by SKEPTIC T023; Lean lean/Ouroboros/Collatz/Pipe.lean re-run VERIFIED (doob_words, cc_upper, register_neg: standard axioms; statements read: hits includes k=0..K).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [V-021] X*-bound and HD to K<=3161 (CRAFTSMAN T021): every rational cycle of the accelerated 3x+1 map of type (K,m) has a point with |x| <= X*(K,m)=1/(3|e^{delta/m}-1|), delta=K ln2-m ln3, independent of the denominator (cycles are all-positive or all < -1/3). Consequently HD (C-011: min|x|<=17b) holds for EVERY rational cycle with K<=3161 (all denominators, both signs); max ratio 17 only at -17, then 13.88 (347/5), 9.11 (-4819/23), 8.39 (7055/29). Also: exactly 40 'high' cycles (min|x|>=b) with K<=1000, in 10 classes, all at convergents/intermediate fractions of log2 3.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/craftsman_T017_xstar.lean VERIFIED (exists_le_xstar_pos/_neg, standard axioms, statements read by SKEPTIC T023). Census: council/sessions/20261209-collatz-ii/work/craftsman_T017_cycfind.c + hd_plan.py; independently re-derived plan (all m scanned, exact D mod b) matches 281 pairs (C=17) and 375 pairs (C=1, K<=1000), all DONE, 0 unresolved, N>=b X*: council/sessions/20261209-collatz-ii/work/skeptic_T023_hdaudit.py (.out, _K1000_C1.out); pure-Python re-search of 5 pairs reproduces cycle lists: council/sessions/20261209-collatz-ii/work/skeptic_T023_cycspot.py (.out).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC

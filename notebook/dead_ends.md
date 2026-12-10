@@ -44,3 +44,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Inequality (2) bounds the IMAGE from below: infinity propagates forward, zeros backward. Numerically f_n(-11) in [0.25,0.55], f_n(-43) in [0.9,2.3], f_n(-683)~0.52-0.68 for n<=15 (all map to -1 under S), flat, while f_15(-1)=640 grows x1.5/level (Visionary's arrays work/visionary_idea_fn_*.npy; SKEPTIC T016). True statement: g_*=inf on the cycle itself; the spike is 3-adically local.
 - Session: 20261209-collatz-ii
 - By: SKEPTIC
+
+### [D-007] SKEPTIC T007 HD attack step (i): 'high cycles (min|x| >= C b) are balanced (bounded discrepancy)', to be followed by a {2,3}-unit-equation count
+- Date: 2026-12-10
+- Kind: the CLAIM is false
+- Why: Counterexamples (CRAFTSMAN T021): -17 (word 11110111000) has balance 3; 347/5 has 7 circuits and balance 4; the 16 high cycles of type (84,53), b=467, have balance 5-16. What high cycles share is TYPE, not shape: (K,m) is a best approximation of log2 3. Replacement: the X*-bound min|x| <= X*(K,m) ~ m/(3|delta|) (V-021).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
+
+### [D-008] Krasikov-Lagarias inequality system with true 3-adic weights phi = g_k (state = class mod 3^k) as a road to predecessor exponent 1
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: CRAFTSMAN T021 (work/craftsman_T017_kl.c, _gk.c, _loss_decomp.py): exponent gamma_k = .817 (k=9), .842 (k=11), reproducing the published 0.81/0.84, then .881 (k=15), with k(1-gamma_k) ~ 1.8 flat, so gamma=0.95 needs k~36. The only loss is the min over the 3 lifts of the predecessor class; it is BULK (rel. loss 0.08-0.24 at every mass level; ladder near -1 holds 2.3% of mass, 5% of loss). The cure (carry k ~ log(X/a) digits) makes the state f_n itself, which is circular with (P).
+- Session: 20261209-collatz-ii
+- By: SKEPTIC
