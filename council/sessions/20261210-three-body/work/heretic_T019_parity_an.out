@@ -1,0 +1,69 @@
+orbits used 171 of 414
+binary episodes (digit a>=2): 842
+ a   N   mean intervals inside the episode (scale-invariant)                              |  binary sep r at syzygies (mean)
+ 2  234   2.36  2.36  | 1.38 0.61 1.38
+ 3  148   0.55  4.58  0.55  | 0.58 0.72 0.72 0.58
+ 4   50   1.83  2.26  2.26  1.83  | 1.20 0.80 0.97 0.80 1.20
+ 5  194   0.61  3.43  0.59  3.43  0.61  | 0.53 0.66 0.57 0.57 0.66 0.53
+ 6   44   1.41  1.99  1.85  1.85  1.99  1.41  | 1.05 0.67 0.99 0.66 0.99 0.67 1.05
+ 7   48   0.43  3.07  0.40  3.13  0.40  3.07  0.43  | 0.48 0.59 0.50 0.52 0.52 0.50 0.59 0.48
+ 8    8   1.26  1.79  1.54  1.67  1.67  1.54  1.79  1.26  | 1.72 0.95 1.81 0.96 1.82 0.96 1.81 0.95 1.72
+ 9   46   0.56  2.59  0.58  2.63  0.58  2.63  0.58  2.59  0.56  | 0.46 0.54 0.47 0.49 0.48 0.48 0.49 0.47 0.54 0.46
+10   12   1.32  1.59  1.49  1.57  1.54  1.54  1.57  1.49  1.59  1.32  | 1.00 0.50 0.89 0.50 0.88 0.50 0.88 0.50 0.89 0.50
+11   14   0.82  2.11  0.83  2.15  0.83  2.16  0.83  2.15  0.83  2.11  0.82  | 0.89 0.92 0.90 0.91 0.90 0.91 0.91 0.90 0.91 0.90
+12    6   1.09  1.58  1.32  1.51  1.40  1.46  1.46  1.40  1.51  1.32  1.58  1.09  | 1.31 0.71 1.36 0.71 1.37 0.71 1.37 0.71 1.37 0.71
+13   14   0.69  2.08  0.71  2.12  0.71  2.12  0.71  2.12  0.71  2.12  0.71  2.08  0.69  | 0.89 1.10 0.93 1.00 0.94 0.97 0.96 0.96 0.97 0.94
+14    8   1.29  1.35  1.38  1.38  1.39  1.39  1.39  1.39  1.39  1.39  1.38  1.38  1.35  1.29  | 0.45 0.37 0.43 0.37 0.43 0.37 0.43 0.37 0.43 0.37
+
+alternation of the separation at successive syzygies inside long episodes (a>=6), first 8 turns:
+  a=6: median r 1.059 0.556 0.899 0.552 0.899 0.556 1.059
+  a=7: median r 0.274 0.431 0.299 0.335 0.335 0.299 0.431 0.274
+  a=8: median r 1.483 0.983 1.794 0.986 1.857 0.986 1.794 0.983 1.483
+  a=9: median r 0.296 0.385 0.301 0.326 0.308 0.308 0.326 0.301 0.385 0.296
+  a=10: median r 0.523 0.373 0.632 0.360 0.635 0.362 0.635 0.360 0.632 0.373 0.523
+  a=11: median r 0.303 0.421 0.352 0.394 0.367 0.380 0.380 0.367 0.394 0.352 0.421 0.303
+
+binary energy |E_b| (units |E|=1) and eccentricity at the episode midpoint, by digit:
+  a= 2 N= 234  |E_b| median 0.286 (Kepler-hierarchy prediction 0.364)  e median 0.914  episode duration median 5.040
+  a= 3 N= 148  |E_b| median 0.335 (Kepler-hierarchy prediction 0.429)  e median 0.810  episode duration median 5.530
+  a= 4 N=  50  |E_b| median 0.444 (Kepler-hierarchy prediction 0.476)  e median 0.584  episode duration median 8.195
+  a= 5 N= 194  |E_b| median 0.454 (Kepler-hierarchy prediction 0.513)  e median 0.713  episode duration median 8.575
+  a= 6 N=  44  |E_b| median 0.465 (Kepler-hierarchy prediction 0.543)  e median 0.400  episode duration median 10.543
+  a= 7 N=  48  |E_b| median 0.422 (Kepler-hierarchy prediction 0.569)  e median 0.858  episode duration median 10.779
+  a= 8 N=   8  |E_b| median 0.393 (Kepler-hierarchy prediction 0.591)  e median 0.349  episode duration median 12.567
+  a= 9 N=  46  |E_b| median 0.515 (Kepler-hierarchy prediction 0.609)  e median 0.856  episode duration median 13.092
+  a=10 N=  12  |E_b| median 0.535 (Kepler-hierarchy prediction 0.626)  e median 0.517  episode duration median 15.051
+  a=11 N=  14  |E_b| median 0.398 (Kepler-hierarchy prediction 0.641)  e median 0.378  episode duration median 15.878
+  a=12 N=   6  |E_b| median 1.249 (Kepler-hierarchy prediction 0.654)  e median 0.332  episode duration median 16.709
+  a=13 N=  14  |E_b| median 0.303 (Kepler-hierarchy prediction 0.666)  e median 0.556  episode duration median 17.886
+  a=14 N=   8  |E_b| median 1.390 (Kepler-hierarchy prediction 0.677)  e median 0.261  episode duration median 19.061
+
+full excursion D(a) = time between the two flanking syzygies (third body in the middle), vs hierarchy F(a):
+  a= 2 N= 234  D median   6.992  mean   6.389   F(a)=  7.152  F(a+2)=  9.565
+  a= 3 N= 148  D median   8.847  mean   8.713   F(a)=  8.398  F(a+2)= 10.681
+  a= 4 N=  50  D median   9.753  mean   9.698   F(a)=  9.565  F(a+2)= 11.761
+  a= 5 N= 194  D median  10.956  mean  10.985   F(a)= 10.681  F(a+2)= 12.814
+  a= 6 N=  44  D median  11.877  mean  11.737   F(a)= 11.761  F(a+2)= 13.845
+  a= 7 N=  48  D median  13.255  mean  13.254   F(a)= 12.814  F(a+2)= 14.859
+  a= 8 N=   8  D median  14.391  mean  14.458   F(a)= 13.845  F(a+2)= 15.858
+  a= 9 N=  46  D median  15.307  mean  15.262   F(a)= 14.859  F(a+2)= 16.845
+  a=10 N=  12  D median  16.310  mean  16.261   F(a)= 15.858  F(a+2)= 17.821
+  a=11 N=  14  D median  17.323  mean  17.256   F(a)= 16.845  F(a+2)= 18.788
+  a=12 N=   6  D median  18.156  mean  18.350   F(a)= 17.821  F(a+2)= 19.747
+  a=13 N=  14  D median  19.400  mean  19.277   F(a)= 18.788  F(a+2)= 20.698
+  a=14 N=   8  D median  20.012  mean  20.027   F(a)= 19.747  F(a+2)= 21.642
+
+apse orientation at the episode midpoint: |cos| of angle(eccentricity vector, binary-to-third-body axis):
+  a= 2 (even) N= 234  median |cos| 0.431   frac aligned(|cos|>0.7) 0.29  median e 0.914
+  a= 3 (odd ) N= 148  median |cos| 0.241   frac aligned(|cos|>0.7) 0.05  median e 0.810
+  a= 4 (even) N=  50  median |cos| 0.360   frac aligned(|cos|>0.7) 0.20  median e 0.584
+  a= 5 (odd ) N= 194  median |cos| 0.278   frac aligned(|cos|>0.7) 0.10  median e 0.713
+  a= 6 (even) N=  44  median |cos| 0.778   frac aligned(|cos|>0.7) 0.55  median e 0.400
+  a= 7 (odd ) N=  48  median |cos| 0.287   frac aligned(|cos|>0.7) 0.08  median e 0.858
+  a= 8 (even) N=   8  median |cos| 0.869   frac aligned(|cos|>0.7) 1.00  median e 0.349
+  a= 9 (odd ) N=  46  median |cos| 0.360   frac aligned(|cos|>0.7) 0.24  median e 0.856
+  a=10 (even) N=  12  median |cos| 0.436   frac aligned(|cos|>0.7) 0.17  median e 0.517
+  a=11 (odd ) N=  14  median |cos| 0.482   frac aligned(|cos|>0.7) 0.29  median e 0.378
+  a=12 (even) N=   6  median |cos| 0.991   frac aligned(|cos|>0.7) 1.00  median e 0.332
+  a=13 (odd ) N=  14  median |cos| 0.332   frac aligned(|cos|>0.7) 0.29  median e 0.556
+  a=14 (even) N=   8  median |cos| 0.573   frac aligned(|cos|>0.7) 0.25  median e 0.261

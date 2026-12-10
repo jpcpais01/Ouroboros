@@ -1,0 +1,3 @@
+trivial class   N= 38  min K/|E| over orbit: median 5.41e-08  (10%-90%: 2.2e-08 - 2.7e-02);  max I|E|^2 median 12.86
+with stutters   N= 40  min K/|E| over orbit: median 1.01e-02  (10%-90%: 7.8e-04 - 2.4e-02);  max I|E|^2 median 13.75
+stutter-free    N= 40  min K/|E| over orbit: median 3.39e-02  (10%-90%: 1.1e-02 - 9.4e-02);  max I|E|^2 median 11.59

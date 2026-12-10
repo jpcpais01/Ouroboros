@@ -21,3 +21,20 @@
 ## Recall round on T009 (Tier I selection theorem, Tier II modular Kepler law)
 - Recalled: Γ(2)/λ/anharmonic S3 (classical), Series cutting sequences, Sarnak reciprocal geodesics, Montgomery pants (strong force), Šuvakov satellites k≢0 mod 3, Dmitrašinović–Šuvakov "topological dependence of Kepler's third law" (closest to Tier II; no per-digit split recalled), Moeckel 1989 (floor).
 - Assigned in T009 plan: B3 with SCHOLAR = Birkhoff identity in strong-force pants + reciprocal-class realization corollary. Prepare for that.
+
+## T021 (B3 breakout, proof) — what I did
+- CLOSED-FORM pants metric (equal masses, length=action): zeta coords C0=inf, C1,2=-+1, Lagrange +-i sqrt3, E0=0:
+  lam = ((|z|^2+3)^2+4 Im^2)/((|z|^2+3)|z^2-1|^2).  K = -2|z^2+3|^2|z^2-1|^2(5(r^2+3)^2+4b^2)/((r^2+3)P^3) <= 0, zero only at Lagrange; K(E)=-10/27.
+  Half-strip coords zeta=cosh w: rho^2 >= 1 + 2/(sinh^2x+sin^2y) > 1  => FLOOR: every syzygy segment > pi; l > pi n_s (sharp).
+- Sym = Stab (B1 uniqueness via Hadamard + flat strip; B2 equivariance). Reversors exactly the 7 involutions; (ij) => passes E_k exactly twice/period;
+  Euler slice exactly 2-to-1 onto ((ij),-1)-stable classes (Ia=Ib twins). B5: H0 cyclic, Stab cyclic or dihedral; full table; checked 2795 classes n_s<=14, 0 violations.
+- C1: l(c) = min W_s (generating function), unique minimiser. C3: l <= D n_s, D=3.7607462604, equality iff figure-eight powers.
+- C4 Gauss-Bonnet cocycle: alpha+beta+A=pi; turn alpha'=alpha+A; pass alpha'+alpha=pi-A; Sum_L = Sum_R block curvature. Reproves no peripheral geodesics.
+  Tested on trivial-stab class 0101202102 (Newton on grad W): GB to 6e-5, balance 2.852581 vs 2.852595.
+- NEWTON CONJECTURE E8: T* <= (T*_8/6) n_s for stutter-free orbits, equality only eight. 5,682 Hristov + 695 Li-Liao: 0 exceptions (runners-up eight-like).
+- Lean VERIFIED: work/intuitionist_T0xx_B3_pants.lean (lam_closed_form, curvature_numerator, lagrange_factor(_pos), floor_density/strict/trig, alt_sum_zero, block_cocycle, turn_run).
+- Scripts: work/intuitionist_T0xx_B3_{pants,delta,calib,curv,eight,classes,stabcheck,closed,newton_eight}.py (+ .out)
+## Next ideas
+- E8 test on free-fall 12,409 set (Craftsman). Try to prove a Newton analogue? (time, not length; no Hadamard) — maybe via a comparison/variational argument on the eight as a minimax.
+- Do H0 = <m> alone / <sigma> alone / <sigma m> alone occur for larger n_s? (word question)
+- Model digit cost F_sf(a) = pi a + C + o(1): could prove via C4 + comparison.

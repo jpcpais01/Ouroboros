@@ -1,0 +1,12 @@
+primitive admissible classes with n_s <= 14 (up to rotation): 2795; violations of B5: 0
+  H0 = ('id',)                                  reversor types ()                    : 1792
+  H0 = ('id',)                                  reversor types ('idm',)              : 404
+  H0 = ('id',)                                  reversor types ('(ij)m',)            : 312
+  H0 = ('id',)                                  reversor types ('(ij)',)             : 158
+  H0 = ('(ij)', 'id')                           reversor types ('(ij)m', 'idm')      : 52
+  H0 = ('(ij)m', 'id')                          reversor types ('(ij)', 'idm')       : 25
+  H0 = ('id', 'idm')                            reversor types ('(ij)', '(ij)m')     : 24
+  H0 = ('(ij)', 'id')                           reversor types ()                    : 12
+  H0 = ('(ij)m', 'id')                          reversor types ()                    : 10
+  H0 = ('id', 'sigma', 'sigma')                 reversor types ('(ij)m',)            : 4
+  H0 = ('id', 'idm', 'sigma', 'sigma', 'sigmam', 'sigmam') reversor types ('(ij)', '(ij)m')     : 2

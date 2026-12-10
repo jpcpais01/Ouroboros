@@ -26,3 +26,22 @@ Unstated assumptions to test: that word length is the right ruler (it is not S3-
 ## Recall round on T009 (Tier I / Tier II)
 Said: Tier I pieces scattered (Montgomery pants 2005, Moeckel-Montgomery syzygy realization, Series/Artin CF coding, Sarnak reciprocal geodesics, Suvakov 3∤k empirically); no packaged theorem recalled. Tier II: Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" (T* ∝ word length) is the main novelty threat; pass/turn split not recalled.
 Next for me (B2 with Craftsman): per-syzygy tau_i by local pattern; hierarchical family with long turn runs (large-digit tension: my pi/4 Kepler floor vs data c(4)-c(3)=1.16).
+
+## T019 (my turn, computation): episode law, brake orbits, stutters, parity
+Scripts work/heretic_T019_*.py (.out); common loader heretic_T019_common.py (needs /tmp/sofia/e_100_12431.txt, e_syz_12431.txt
+from db2.fmi.uni-sofia.bg/3bodyeuler; re-download if /tmp wiped). Lean: work/heretic_T019_brake.lean VERIFIED.
+Key results:
+- Episode law: F(a)^{2/3} = (pi a/4)^{2/3} + (2pi/sqrt3)^{2/3} (|E_b|+|E_out|=|E|, Kepler twice). Per-episode D(a) vs F(a): -2..+5%,
+  zero params (842 episodes, 171 orbits). Orbit level: free amplitude g=1.006; 1-param law 1.03% vs 15-param 0.99% vs two-cost 2.02%.
+  Marginal F'(a) = (pi/4) sqrt(1+(K_out/(pi a/4))^{2/3}) -> pi/4 like a^{-2/3}. Energy split only ~20% right (caveat).
+- Unequal masses: mass-dependent F_ij gives g = 0.97/0.92/1.11 (m3=.5/.75/2) but rms worse than corner law (a<=2 dominated).
+- Joint 2-block law (+parity+sigma stutters): CV LL 0.34%, Euler stutter-free 1.00%, stutter 2.91%. d(2,2)=1.11 (consecutive isolated turns cheap).
+- Digits >=3 never adjacent in stutter-free sequences (all catalogs).
+- 38 Euler orbits in TRIVIAL class (brake orbits, l+rev(l) raw words 38/38, min K/|E| ~5e-8), T* 14.6-70.7.
+- Class floor: 1187 multi-orbit stutter-free classes, spread median 0.19%, max 2.3%.
+- No metric floor: JM degenerates on Hill boundary (inf over every class = 0); time metric -> 0 near triple collision.
+- Stutters: sigma=1.43 per removed syzygy (0.93 of pass); stutter orbits closer to brake (min K/|E| 1e-2 vs 3.4e-2).
+- Parity: odd a = pericentre-paired (short/long intervals, e~0.8, apse perp); even a = apse-aligned (uniform, e~0.3-0.5).
+  Believed: reversible-centre (collinear vs isosceles) explanation. OPEN: why odd 2-5x more frequent.
+Next: (i) Intuitionist check cylinder end has no a^{1/3} term; (ii) improve D(a) sample (half-period integration with reversor
+for better closure); (iii) model the a<=2 regime (democratic) - the remaining 1% on Euler; (iv) explain odd-frequency.

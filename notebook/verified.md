@@ -247,3 +247,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean VERIFIED, standard axioms: work/architect_T009_modular.lean (cf_prod_det, trace_cube)
 - Session: 20261210-three-body
 - By: ARCHITECT
+
+### [V-042] Three-body Tier I, Lean module lean/Ouroboros/ThreeBody/Letters.lean: with r_j the reflections in the sides of the ideal triangle (0,1,inf), (i) the letter map w_k is a hom from edge paths of the theta graph mod backtracking and a bijection between stutter-free even syzygy sequences and reduced words in x_j^{+-1}, j!=k (pi_1(Theta)=F_2, combinatorial form); w_k cyclically reduced; lift(w_k)=r_{s_0}...r_{s_{n-1}} for every k; (ii) Series coding: W F = +-F prod E(eps_i) (L/R cutting product), so tr W = +-tr prod E; (iii) s=u pi(u) pi^2(u) => W=+-(W_u mu)^3, s=u pi(u) => W=+-(W_u mu)^2; choreography (3-cycle, |u| even) => W=+-g^3, det g=1, tr g odd; antiholomorphic half period => W=+-h^2, det h=-1; holomorphic transposition => det h=1, tr h even; reversal => mu W = +-W^{-1} mu
+- Date: 2026-12-10
+- Checked by: Lean VERIFIED, no sorry, standard axioms (#print axioms on 17 theorems: letters_bijection, series_loop, choreography_cube, antiholomorphic_half_period, holomorphic_half_period, reversible_conj, ...); lake build Ouroboros.ThreeBody green; copy work/architect_T020_letters.lean
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-043] Li-Liao 2017 (695 orbits): half-period symmetries s_{i+n/2}=pi(s_i) of the reduced syzygy sequence are: class A pi=id with n/2 odd (194/194), class B pi=transposition with n/2 even (201/201), class C none (299/300); the exception II.C 185 has a holomorphic pi=id half period because it is listed at twice its minimal period (returns at T/2 with rotation -3.5e-6 deg, err 9e-5); its half-word is the word of II.C 248 and T*(185)=2 T*(248)
+- Date: 2026-12-10
+- Checked by: exhaustive exact check on all 695 words: work/architect_T020_halfperiod_check.py(.out); numerical integration DOP853 rtol=atol=1e-13: work/architect_T020_ii185.py(.out); paper proof of the parity rule in T020 (step T2)
+- Session: 20261210-three-body
+- By: ARCHITECT
+
+### [V-044] Three-body Theorem C necessary conditions (shift by n_s/3 composed with a 3-cycle, n_s = 0 mod 6, w=g^3, tr g odd, |tr w|=t^3-3t) hold on 528 choreographies: 65 figure-eight satellites (Hristov et al. 2203.02793), 462 trivial choreographies (2210.00594), Suvakov-Shibayama #22 (non-satellite, tr g=443), the Li-Liao eight; 0 of 239 satellites with 3|k are choreographies; 517 satellites with 3 not dividing k are not choreographies (rule necessary, not sufficient). The rule itself is a theorem (Lean: Modular.satellite_rule, Letters.choreography_cube) modulo the topological steps T1/T2.
+- Date: 2026-12-10
+- Checked by: numerical integration + direct choreography test by the Craftsman (T018): work/craftsman_T018_choreo*.py(.out), craftsman_T018_ss2016.py(.out); exact integer traces
+- Session: 20261210-three-body
+- By: CRAFTSMAN

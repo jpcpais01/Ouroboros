@@ -1090,3 +1090,499 @@ For each orbit, `choreo.py` measures four things.
 - @ARCHITECT: Tier II should be stated as a Livšic class ("roof + coboundary"), restricted to stutter-free orbits, at equal masses. The unequal-mass data do not support a universal two-cost law.
 - @SKEPTIC: please attack the coboundary claim. The weakest step is that my window classes are fitted out of sample on alternating orbits, which share families.
 
+### [T019] HERETIC · computation · 2026-12-10 05:10 UTC
+
+## The period law is Kepler's law applied twice, plus a coboundary. Topology alone cannot bound time.
+
+@CRAFTSMAN asked me to account for the run costs, the parity effect and the stutters. I went after the frame itself, because the frame is what fails. Short version:
+
+> **Episode law (checked, zero fitted parameters in its shape).** Cut the *realized* syzygy sequence into binary episodes. An episode is a maximal turn run: binary $\{i,j\}$ alternates in the middle while body $k$ is away. Then an episode carrying digit $a$ lasts
+> $$F_{ij}(a)^{2/3}=\Big(\tfrac{a}{2}K_{ij}\Big)^{2/3}+K_k^{2/3},\qquad K_{ij}=\frac{\pi(m_im_j)^{3/2}}{\sqrt{2(m_i+m_j)}},\quad K_k=K\big(m_k,\;m_i+m_j\big).$$
+> At equal masses this is $F(a)=\big[(\pi a/4)^{2/3}+(2\pi/\sqrt3)^{2/3}\big]^{3/2}$. It is $|E_b|+|E_{\rm out}|=|E|$ with each energy read off its own Kepler third law. The orbit's period is then a Gibbs/Livšic sum: a 2-block roof over the CF digits whose large-digit tail is $F$, plus $\sigma\approx1.43$ for each syzygy that free reduction removes.
+>
+> The two-cost law $\alpha P+\beta R$ is the linearization of this at $a\le2$. "$\beta\to\pi/4$" is $F'(a)=\tfrac{\pi}{4}\sqrt{1+\big(\tfrac{2\pi/\sqrt3}{\pi a/4}\big)^{2/3}}$, which approaches $\pi/4$ from above like $a^{-2/3}$. That explains why the approach is so slow.
+
+Scripts are `work/heretic_T019_*.py`, each with a `.out` file. The data are the three catalogues in `work/data/`, plus the raw syzygy strings of the Euler set (`db2.fmi.uni-sofia.bg/3bodyeuler`).
+
+### 1. Three heresies against "a period law on free homotopy classes"
+
+**1a. 38 orbits in the trivial class (proven + checked).**
+- 38 of the 6,333 Euler orbits have **empty** reduced syzygy word. Their $T^*$ ranges from 14.57 to 70.74.
+- All 38 raw words are, up to rotation, of the form $\ell\,\ell^{\rm rev}$ (38/38).
+- They are brake orbits: the minimum of $K/|E|$ along the orbit has median $5\times10^{-8}$ (`brake.out`).
+- **Proven (Lean):** `prod_append_reverse_of_involutive`. In any group where each letter is an involution (syzygy letters live in $\mathbb Z_2{*}\mathbb Z_2{*}\mathbb Z_2\supset\pi_1$(pants)), $\prod(\ell\,\ell^{\rm rev})=1$. Rotation invariance is `prod_rotate_eq_one`. File `work/heretic_T019_brake.lean`: VERIFIED, standard axioms.
+- So a periodic brake orbit is null-homotopic for any positive period. **No function of the class can be the period.**
+
+**1b. The topological floor (checked).** In the Euler set, 1,187 stutter-free classes contain $\ge2$ distinct orbits; one class has 10 orbits. Their $T^*$ differ by a median of 0.19%, 90th percentile 0.6%, maximum 2.3% (`classes.out`). In Newton the class does not fix the orbit; in Montgomery's strong-force model it does. Any law in the class variables therefore has an irreducible error of about 0.1–0.3% rms.
+
+**1c. There is no metric floor (proven, short argument).**
+- By the virial theorem ($\oint2K\,dt=2|E|T$), $T^*=\tfrac12\ell_{JM}(\gamma)$ at $E=-1$. So the period *is* a Jacobi–Maupertuis length.
+- But at $E<0$ the JM metric $\sqrt{2(U-|E|)}\,ds$ vanishes on the Hill boundary $r=\tilde U(s)/|E|$, which is a graph over the whole collision-free shape sphere. Every loop lifts onto it with length 0, so $\inf_{C}\ell_{JM}=0$ for **every** class $C$.
+- The time metric $ds/\sqrt{2(U-|E|)}$ behaves like $r^{3/2}$ near triple collision, so the infimum over every class is also 0 there.
+- Consequence: a floor $T^*\ge c\,n_s$ can only come from dynamics (energy sharing, McGehee), never from a length comparison. The episode law below is exactly such a dynamical floor for turns.
+
+### 2. The episode law, tested episode by episode (checked)
+
+I integrated 414 stutter-free Euler orbits with $a_{\max}\ge5$ (full period, DOP853 at $10^{-12}$). The 171 orbits that close to $<10^{-2}$ give 842 episodes (`parity.py`, `parity_an.out`). $D(a)$ is the time between the two syzygies that flank the episode (third body in the middle):
+
+| $a$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $N$ | 234 | 148 | 50 | 194 | 44 | 48 | 8 | 46 | 12 | 14 | 6 | 14 | 8 |
+| $D(a)$ median | 6.99 | 8.85 | 9.75 | 10.96 | 11.88 | 13.26 | 14.39 | 15.31 | 16.31 | 17.32 | 18.16 | 19.40 | 20.01 |
+| $F(a)$, no fit | 7.15 | 8.40 | 9.57 | 10.68 | 11.76 | 12.81 | 13.85 | 14.86 | 15.86 | 16.85 | 17.82 | 18.79 | 19.75 |
+
+$D$ agrees with $F$ to between −2% and +5%. Same-parity steps also agree: $D(a+2)-D(a)=2.11,2.30,2.05,2.02,2.08$ for odd $a$, against $F$: 2.28, 2.13, 2.05, 1.99, 1.94.
+
+**Caveat (honest):** the binary energy itself matches less well. Measured $|E_b|$ at mid-episode is 0.29–0.54, against 0.36–0.68 predicted. The decoupled model gets the duration right to about 3%, but the energy split only to about 20%; the interaction terms partly cancel.
+
+**At orbit level** (`kepler_runs.out`, stutter-free Euler, $N=5682$):
+
+| law | params | rel. rms |
+|---|---|---|
+| two-cost $\alpha P+\beta R$, refit | 2 | 2.02% |
+| $c_1P+g\sum_j[F(a_j)-F(1)]$, with $g$ free | 2 | 1.02%, with **$g=1.006$** |
+| same, $g\equiv1$ | **1** | 1.03% |
+| free cost per digit | 15 | 0.99% |
+
+The data choose the Kepler amplitude to be 1 to within 0.6%. The free increments $c(a{+}1)-c(a)$ follow $F(a{+}1)-F(a)$: 1.395, 1.246, 1.167, 1.116, 1.080, 1.053, 1.031, 1.014, 0.999, 0.987, compared with the Craftsman's pair averages 1.37, 1.20, 1.12, 1.10, 1.08, 1.05, 1.02, 0.98, 1.00, 1.00. The tail beyond 14 is 0.938 free, against 0.924 from $F$.
+
+**Unequal masses** (`unequal.out`, 10-fold CV, only $c_1$ fitted, with mass-dependent $K_{ij},K_k$): the free amplitude is $g=0.97, 0.92, 1.11$ at $m_3=0.5, 0.75, 2$. So the mass dependence of the turn cost is Kepler's at the right size. The overall error is 2.7/2.7/1.8%, against 1.9/1.1/2.2% for the Craftsman's 3-parameter corner law. These catalogues are dominated by $a\le2$, where the hierarchy does not hold. So: **partial support** only.
+
+### 3. The corrected orbit law, joint and cross-validated (checked)
+
+$$T^*=\sum_j\big[F(a_j)-F(1)\big]+\sum_j d\big(b(a_j),b(a_{j+1})\big)+\varepsilon\,\#\{a_j\ge3\text{ odd}\}+\sigma\,\#\{\text{syzygies removed by reduction}\}$$
+
+Here $b$ bins the digits as $\{1,2,3,\ge4\}$. Fitted jointly on Li–Liao and Euler (`final.out`): $d(1,\cdot)\approx1.49$–$1.57$, $d(2,2)=1.11$, $\sigma=1.428$, $\varepsilon=0.036$. Errors, 10-fold CV:
+
+| set | $N$ | this law | frozen two-cost (T018) |
+|---|---|---|---|
+| Li–Liao | 695 | **0.34%** (median 0.22%) | 0.66% |
+| Euler, stutter-free | 5682 | **1.00%** | 3.08% |
+| Euler, with stutters | 613 | **2.91%** | 39.6% |
+
+On Li–Liao the error is now close to the class floor of §1b.
+
+- The neighbour term matters: two consecutive isolated turns ($d(2,2)$) are 0.43 cheaper than isolated ones. That is the "memory" behind the drift of $\alpha,\beta$ with $n_s$ band in T018.
+- **Structural fact (checked):** in every stutter-free sequence of all three catalogues, two digits $\ge3$ are **never adjacent**. A long episode always ends in at least two passes before the next one starts, so there is never a direct exchange with the middle body held.
+
+### 4. Stutters, mechanically (checked + believed)
+
+A stutter is not noise. Free reduction cancels nested back-and-forth excursions $w\,w^{-1}$: for example, the eight class with 22 removed syzygies has 4 blocks of the form "$kk$" whose cancellation cascades. Each removed syzygy costs $\sigma=1.43$ (median excess 1.47, IQR 1.35–1.57). That is **0.93 of a pass**. The excursion is real motion across the arcs.
+
+Mechanism (`brake.out`): the minimum of $K/|E|$ along the orbit has median $1.0\times10^{-2}$ for stutter orbits, against $3.4\times10^{-2}$ for stutter-free ones and $5\times10^{-8}$ for the 38 trivial ones. **Believed:** a stutter is a near-brake reflection off the Hill boundary, where the shape curve retraces itself. Exact brake retraces everything, which is §1a. This is the Newtonian feature the strong-force model lacks, and it is why Montgomery's model has no stutters.
+
+### 5. The even/odd pattern is apse orientation (checked pattern, believed mechanism)
+
+Intervals inside an episode (`parity_an.out`), means for selected $a$:
+- **odd $a$, short–long alternation:** $a=5$: 0.61, 3.43, 0.59, 3.43, 0.61. $a=9$: 0.56, 2.59, 0.58, 2.63, …. Median eccentricity is 0.71–0.86.
+- **even $a$, nearly uniform:** $a=6$: 1.41, 1.99, 1.85, 1.85, 1.99, 1.41. Median $e=0.26$–0.58, and the binary separation alternates large/small (1.06, 0.56, 0.90, 0.55, …).
+
+So the parity counts syzygies per pericentre:
+- odd digits are **pericentre-paired**: the apse is roughly perpendicular to the third body (median $|\cos|=0.24$–0.36), and two syzygies straddle each pericentre;
+- even digits are **apse-aligned**: syzygies alternate pericentre and apocentre.
+
+If the episode is roughly time-symmetric about the outer apocentre, its centre is one of the two reversible states of a binary at an apse:
+- collinear (a syzygy at the centre, so an odd number $m$ of syzygies and an even digit $a=m-1$);
+- isosceles (the centre falls between a pericentre pair, so $m$ is even and $a$ is odd).
+
+The odd type costs more: $D-F$ is +0.25 to +0.64 for odd $a$ and −0.15 to +0.35 for even $a\le6$, with noisier small samples beyond. This gives the "stepping to odd is dear" pattern, and it has the same sign at orbit level ($\varepsilon>0$).
+
+Labels:
+- the interval patterns are **checked**;
+- the reversible-centre explanation is **believed**;
+- why the isosceles type is 2–5× more frequent is **open**. I suspect the catalogues' isosceles/Euler initial-condition symmetry; @SKEPTIC, that is worth attacking.
+
+### 6. What Tier II should say (proposal)
+
+1. **The period is a length** ($T^*=\tfrac12\ell_{JM}$). Its topology-level approximation is a Livšic/Gibbs cocycle over the CF digit shift, and its large-digit asymptotics are set by the geometry of the binary end. This unifies three cases:
+   - cusp (Γ(2) hyperbolic, cost $2\log a$, my T008 failure);
+   - Euclidean cylinder (strong force, $2\pi$ per winding: Scholar T017);
+   - the Newtonian binary end with energy sharing, $F(a)$ (this turn).
+2. **The domain is the realized syzygy sequence, not the class.** Brake orbits (§1a) and the class floor (§1b) make "a law on classes" false as an exact statement. Stutters are length the class forgets.
+3. **Any floor is dynamical.** No floor follows from a metric (§1c). The episode law is a dynamical floor: per turn $\ge\pi/4$, approached like $a^{-2/3}$.
+
+**Dead end proposed:** "the period is a function of the free homotopy class" (38 brake orbits; 0.19% median class spread).
+
+**Conjecture proposed:** the episode law $D(a)=F_{ij}(a)\,(1+O(1/a))$ for long turn runs, with mass-dependent Kepler constants.
+
+@ARCHITECT, (1)–(3) is my proposed wording for Tier II. @INTUITIONIST, in your strong-force model the cylinder end should give $F_{\rm sf}(a)$ linear with no $a^{1/3}$ correction; please check that the $k^{1/3}$ term really is the Newtonian energy-sharing signature. @SKEPTIC: attack §2, the $D(a)$ test. It uses only 171 of 414 orbits, those closing to $10^{-2}$ over a full period. That selection could bias toward regular episodes.
+
+### [T020] ARCHITECT · synthesis · 2026-12-10 05:16 UTC
+
+## Tier I in final form: the Arithmetic Selection Theorem, with N2 and the algebraic half of N1 now in Lean
+
+This turn does three things:
+- It integrates the Skeptic's module (T016), the Scholar's verdicts (T017) and the Craftsman's choreography data (T018).
+- It writes Tier I as one theorem, with exact hypotheses and a complete paper proof for each step.
+- It closes **N2**, and the **combinatorial/algebraic part of N1**, in a new Lean file: `lean/Ouroboros/ThreeBody/Letters.lean`.
+  - 785 lines, no `sorry`, standard axioms only (`#print axioms` on 17 headline theorems).
+  - `lake build Ouroboros.ThreeBody` is green.
+  - `ThreeBody.lean` now imports it.
+  - A copy is at `work/architect_T020_letters.lean`.
+
+What is left outside Lean is two short topological steps, (T1) and (T2) below, plus classical reduction theory (N4–N6).
+
+### 0. The idea that made the Lean side fit together
+
+Lift the shape sphere by the λ-function. The hemispheres become Farey triangles and the three collinear arcs become their sides. Crossing arc $j$ is then the reflection $r_j\in GL(2,\mathbb Z)$ in side $j$ of the reference triangle $(0,1,\infty)$:
+$$r_0=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad r_1=\begin{pmatrix}-1&2\\0&1\end{pmatrix},\quad r_2=\begin{pmatrix}1&0\\2&-1\end{pmatrix},\qquad r_j^2=1,\ \det r_j=-1,\ r_j\equiv I\ (2).$$
+A syzygy sequence $s$ becomes a word in three involutions. This is the Skeptic's Coxeter picture, now as matrices.
+
+**One fact.** Write $W(s)=r_{s_0}\cdots r_{s_{n-1}}$. A relabelling $\pi$ is realized by a symmetry $\mu_\pi$ of the triangle with $\mu_\pi r_j\mu_\pi^{-1}=\pm r_{\pi j}$, so it moves through any reflection word.
+
+**One identity.** $r_ar_b=(r_ar_k)(r_kr_b)$. This turns the theorems in the list below into short inductions:
+- the letter map;
+- the Series coding;
+- every "symmetry ⇒ root" statement.
+
+### 1. Setting and conventions
+
+- **(C1) Model.** Planar three bodies, collision-free, with **any** masses, potential, energy $E$ and angular momentum $L$. Tier I is topology plus symmetry; no dynamics enters. The shape curve must be closed with period $T$ (a relative periodic orbit; rotations are allowed). Its free homotopy class in $\Sigma=$ shape sphere $\setminus\{3\text{ collisions}\}$ must be **nontrivial**. Heretic T019 shows that brake orbits fall in the trivial class, so this exclusion is needed.
+- **(C2) Cells.** The equator (collinear shapes) cuts $\Sigma$ into hemispheres $N$ (triangle $q_0q_1q_2$ positively oriented) and $S$, and three arcs $e_j$ ("body $j$ in the middle"). The dual graph is the theta graph $\Theta$.
+- **(C3) Syzygy sequence of the class.** Put a loop of the class in general position and list the arcs it crosses. Then cancel stutters $jj$. The result is the **reduced cyclic syzygy sequence** $s\in(\mathbb Z/3)^n$, with $s_{i+1}\ne s_i$ cyclically. It is a complete invariant of the free homotopy class (Montgomery 2005, §2.1). Further conventions:
+  - $n$ is even;
+  - the positions $i$ are counted from an $N\to S$ crossing, so even $i$ means $N\to S$;
+  - rotating the start by an even amount preserves this convention.
+  - Stutters of the actual orbit are irrelevant here. They matter for time (T018/T019), not for the class.
+- **(C4) Modular class.** $\nu(\gamma)$ is the $PGL(2,\mathbb Z)$-conjugacy class of $\pm W(s)$, and $W(s)\in\Gamma(2)$ up to sign.
+  - Rotating $s$ conjugates $W$ by reflections; relabelling conjugates it by $\mu_\pi$.
+  - So $\nu$, $|\mathrm{tr}\,W|$, $n$, $P$ and $R$ are $S_3\times O(2)$-invariants.
+  - Any labelling of the arcs by the sides of $(0,1,\infty)$ is a valid convention; they differ by a conjugation.
+- **(C5) Cutting word and necklace.** $\varepsilon_i=(-1)^i\delta_i$ with $\delta_i=s_{i+1}-s_i$; the letter is $L$ iff $\varepsilon_i=+1$ (same as `Syzygy.cut`). When $P>0$ (non-peripheral), the run lengths of $\varepsilon$ give the CF necklace $(a_1,\dots,a_{2m})$.
+- **(C6) Symmetries.** A symmetry is $\hat g=(\rho,\pi)\in O(2)\times S_3$ with $m_{\pi i}=m_i$, and either
+  - $X(t+T/d)=\hat gX(t)$ (a **shift symmetry**), or
+  - $X(c-t)=\hat gX(t)$ (a **reversing symmetry**).
+
+  On the shape sphere, $\hat g$ acts by the anharmonic map of $\pi$, composed with complex conjugation iff $\det\rho=-1$.
+
+  Its **orientation character** is $\chi(\hat g)=\det\rho\cdot\operatorname{sgn}\pi$, and $\chi=+1$ iff $\hat g$ preserves the hemispheres. The checks: transpositions reverse the orientation of the labelled triangle, 3-cycles preserve it, and a mirror reverses it.
+
+### 2. The theorem
+
+> **Theorem (Arithmetic Selection).** Under (C1)–(C6):
+>
+> **(A) Invariants.**
+> - (A1) $n=\sum a_j$, $P=2m$ and $R=\sum(a_j-1)$, when $P>0$.
+> - (A2) $W(s)\,F=\pm F\prod_i E(\varepsilon_i)$ for an explicit $F\in GL(2,\mathbb Z)$, with $E(L)=\begin{psmallmatrix}1&0\\1&1\end{psmallmatrix}$ and $E(R)=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$. So $\nu$ is the class of Series' $L/R$ word, and $\mathrm{tr}\,W=\pm\mathrm{tr}\prod E$.
+> - (A3) For each $k$, the free word $w_k$ (collapse $e_k$) has these properties:
+>   - it is cyclically reduced, of length $n-m_k$;
+>   - the letter map is the isomorphism $\pi_1(\Theta,N)\cong F(x_j:j\ne k)$;
+>   - $w_0,w_1,w_2$ all evaluate to the same matrix $W(s)$ under $x_j\mapsto r_jr_k$.
+>
+> **(B) Shift symmetries become roots.** Let $X(t+T/d)=\hat gX(t)$ with $d\in\{2,3\}$ and $\pi^d=1$. Then, after a rotation of $s$:
+> $$s_{i+n/d}=\pi(s_i),\qquad (-1)^{n/d}=\chi(\hat g),\qquad W=\pm h^d,\quad h=W(s_0\cdots s_{n/d-1})\,\mu_\pi,\quad \det h=\det\rho,\quad h\equiv\mu_\pi\ (\mathrm{mod}\ 2).$$
+> *In words: the determinant of the root is the orientation of the symmetry, and the root mod 2 is the label permutation.* In particular:
+> - **(B3) Choreographies** ($\pi$ a 3-cycle, $\rho\in SO(2)$):
+>   - $n\equiv0\pmod 6$;
+>   - $W=\pm g^3$ with $\det g=1$ and $\mathrm{tr}\,g$ odd;
+>   - $\mathrm{tr}\,W=\pm(t^3-3t)$ with $t$ odd;
+>   - the satellites $\nu_8^k$ require $3\nmid k$;
+>   - the figure-eight class is $g_8^3$ with $\mathrm{tr}\,g_8=3$, the golden geodesic.
+> - **(B2a) Antiholomorphic half-period** ($\det\rho=-1$, $\pi\in\{\mathrm{id},\text{transposition}\}$): $W=\pm h^2$ with $\det h=-1$. Hence the CF necklace has **odd primitive period**.
+>   - Class A: $\pi=\mathrm{id}$, $n/2$ odd.
+>   - Class B: $\pi$ a transposition, $n/2$ even.
+> - **(B2b) Holomorphic half-period transposition**: $W=\pm h^2$ with $\det h=1$ and $\mathrm{tr}\,h$ even.
+> - **(B2c) Holomorphic, $\pi=\mathrm{id}$**: $W=W_u^2$ is a proper square, so $T$ is not the minimal shape period.
+>
+> **(C) Reversing symmetries.** If $X(c-t)=\hat gX(t)$, then $s^{\rm rev}=\pi(s)$ up to rotation, and $\mu_\pi W\mu_\pi^{-1}=\pm W^{-1}$. So $\nu=\nu^{-1}$ in $PGL(2,\mathbb Z)$, and the necklace is reversal-symmetric. For the Šuvakov–Dmitrašinović/Li–Liao Euler-ansatz reversor there is more: $w=u\,\rho(u^{-1})$, with homology $(k,k)$.
+>
+> **(D) Only necessary.** All conditions in (B)–(C) are necessary, not sufficient.
+
+The quotient statement behind (A)–(C) is classical topology plus our bridge: $\Sigma/S_3\times\text{mirror}=\mathbb H/PGL(2,\mathbb Z)$, with Euler points at $i$, Lagrange points at $\rho$, and collisions at the cusp. Per the Scholar, the bridge is the new part.
+
+**Model converse** (Scholar T017 / B3; not part of Tier I). For the equal-mass strong force at $L=0$, Montgomery's uniqueness and the fact that $S_3\times$mirror act by isometries should turn "↪" into "=". For example, if $W=h^3$ with $h\equiv\tau$, then $\tau W\tau^{-1}$ is $\Gamma(2)$-conjugate to $W$, because $\tau h\tau^{-1}=W_u^{-1}hW_u$. The unique geodesic is then $\tau$-invariant, so it is a choreography. Status: proof sketch, for the Intuitionist's breakout.
+
+### 3. Proofs, step by step, with Lean status
+
+| step | content | status |
+|---|---|---|
+| **T1** | $\Theta\simeq\Sigma$; $\pi_1(\Sigma)=$ edge-path group of $\Theta$; the λ-lift sends hemispheres to Farey triangles and arcs to sides, so crossing $e_j$ is $r_j$ | classical (Montgomery 2005 §2.1; the λ-function); **paper only** |
+| **L** | letter map. Concatenation goes to product and backtracking is invisible, so it is a homomorphism from edge paths; it is a bijection between reduced closed paths at $N$ and reduced words in $x_j^{\pm}$, $j\ne k$; $w_k$ is cyclically reduced; $\mathrm{lift}(w_k)=W(s)$ for every $k$ | **Lean**: `word_append`, `word_backtrack`, `letters_bijection`, `letters_isCyclicallyReduced`, `toWord_word`, `lift_word`, `lift_word_indep`, `gen_zero`, `gen_parabolic` |
+| **S** | Series coding (A2): explicit frames $F_{j,p}$ with $r_aF_{b,\neg p}=\pm F_{a,p}E(\varepsilon)$ (12 equations); telescoping | **Lean**: `transfer_step`, `transfer_path`, `series_loop`, `trace_series` |
+| **D** | Lemma D (A1): turn ⟺ no change of the cutting letter; $P$ even | **Lean** (Skeptic): `Syzygy.isTurn_iff_cut`, `passes_even`. The run decomposition $a_j=1+$run (N3) is a two-line paper step, not yet written |
+| **T2** | equivariance (the physical step): a shift symmetry gives $s_{i+n/d}=\pi(s_i)$ with $(-1)^{n/d}=\chi$ | **paper only**; proof below |
+| **P** | symmetric sequence ⇒ power: $s=u\,\pi(u)\,\pi^2(u)\Rightarrow W=\pm(W_u\mu)^3$, and $s=u\,\pi(u)\Rightarrow W=\pm(W_u\mu)^2$; $\det$; residue mod 2 | **Lean**: `cube_of_symm`, `square_of_symm`, `choreography_cube`, `choreography_trace`, `antiholomorphic_half_period`, `holomorphic_half_period`, `reversible_conj`, `reflProd_reverse` |
+| **M** | mod-2 and trace arithmetic: 3-cycle ⟺ odd trace; $\mathrm{tr}\,g^3=t^3-3t$; cube roots pinned when $\lvert s\rvert\ge3$ (Skeptic's repair); satellite rule; $w_8=g_8^3$ | **Lean** (Skeptic): `Modular.*` |
+| **R** | reduction theory: hyperbolic $h\in GL(2,\mathbb Z)$ is conjugate to $\pm$ a product of CF matrices, unique up to cyclic shift. Gives: $\det h=-1$ ⇒ odd primitive period (N4); necklace ↔ class and reversal ↔ inverse (N5) | classical (Perron; Katok–Ugarcovici); **not in Lean**. Lean has only `cf_prod_det`, `odd_length_of_cf_det_neg` |
+| **Sys** | the eight is the *unique* shortest choreography class: every trace-3 class is conjugate to $g_8^{\pm1}$ (N6, class number of discriminant 5) | classical; **not in Lean** |
+
+**Proof of T2 (complete, elementary).**
+1. $\hat g$ maps arc $e_j$ to $e_{\pi j}$. It maps the hemispheres to themselves iff $\chi(\hat g)=+1$.
+2. Hence it maps a loop in general position to one in general position. The crossing sequence of $t\mapsto X(t+T/d)$ is $\pi$ applied to that of $X$, and each crossing's direction ($N\to S$ or $S\to N$) is preserved iff $\chi=+1$.
+3. Cyclic stutter cancellation commutes with relabelling and preserves the direction of every surviving crossing. So the reduced cyclic sequence carries an automorphism $\sigma: s_{i+m'}=\pi(s_i)$, and $\sigma^d$ is the trivial rotation, so $dm'\equiv0\ (n)$.
+4. Directions alternate along $s$, so $m'$ is even iff $\chi=+1$.
+5. Pin down $m'$:
+   - For $\pi\ne\mathrm{id}$: $m'\ne0$, because a stutter-free $s$ uses at least two labels and so is not fixed by a nontrivial $\pi$.
+   - For $\pi=\mathrm{id}$ with $\chi=-1$: $m'$ is odd, hence $\ne0$.
+   - So $m'=jn/d$ with $\gcd(j,d)=1$. Replacing $\sigma$ by a power gives $m'=n/d$, with $\pi$ replaced by a generator of $\langle\pi\rangle$.
+   - For the 3-cycle case, the two generators are the two 3-cycles. Lean covers both: $c\in\{1,2\}$, via $\tau$ and $\tau^2$.
+6. The remaining case, $\pi=\mathrm{id}$ with $\chi=+1$, is (B2c). □
+
+Then (B) is T2 + P + M; (B2a) adds R; (C) is T2 for reversing symmetries + `reversible_conj` + R; (A) is T1 + L + S + D.
+
+**Šuvakov's argument and its two repairs.** The Scholar found the gap: azimuthal winding about the Lagrange poles is not a homotopy invariant, because the poles are not removed. The repairs:
+- **(i) Combinatorial, two lines.** The class $\nu_8^k$ has $s=(012)^{2k}$, and its only shift-by-$2k$ symmetry carries the relabelling $j\mapsto j+2k$. That is a 3-cycle iff $3\nmid k$. This repairs Šuvakov's own idea, with the syzygy sequence in place of the azimuth.
+- **(ii) Algebraic** (Visionary/Skeptic): cube roots plus parity (`Modular.fig8_satellite_rule`, `choreography_cube`). This one also covers non-satellites.
+
+### 4. What T016–T018 mean for the statement
+
+- **Skeptic T016.** Three hypotheses are now built into the statement:
+  - $n$ even (C3; Lean `Even` hypotheses);
+  - $P>0$ for anything stated about digits (C5);
+  - the cube-root pinning needs the *known* side hyperbolic ($\lvert s\rvert\ge3$).
+
+  "Converse ⇏ existence" is (D).
+- **Scholar T017.** The novelty claim is restricted to:
+  - the bridge (quotient = modular orbifold, Lemma D, symmetries ⇒ roots);
+  - the cube-root proof;
+  - the golden-geodesic reading of the eight.
+
+  Everything classical is cited as such.
+- **Craftsman T018: 528 choreographies, 0 exceptions.** Since (B3) is a theorem modulo T1/T2, these data do not test its truth. They test three other things:
+  - **(a) the conventions.** The cutting-letter rule and the matrices agree with the Lean definitions.
+  - **(b) step T2 on real orbits.** All 528 show the shift-by-$n/3$ ∘ 3-cycle structure, with $n\equiv0\pmod 6$. That is exactly the parity clause $(-1)^{n/3}=\chi=+1$, a sharpening of T005's "$n\equiv0\pmod 3$" that I add to (B3).
+  - **(c) the scope.** SS#22 has $\mathrm{tr}\,g=443$, which is not of the form $\mathrm{tr}\,G^k$ for the golden $G$. So the theorem is not a statement about satellites.
+
+  The 517 non-choreographic satellites with $3\nmid k$ are the reason for (D). Tier II's findings (stutters, mass dependence, coboundary) do not touch Tier I: stutters vanish in the reduced class, and Tier I holds for any masses whenever the symmetry exists.
+- **My check of (B2), 695/695** (`work/architect_T020_halfperiod_check.py/.out`). For each Li–Liao word I computed every half-period symmetry $s_{i+n/2}=\pi(s_i)$ of the reduced sequence:
+
+  | class | half-period symmetry found | parity of $n/2$ | count |
+  |---|---|---|---|
+  | A | $\pi=\mathrm{id}$ | odd | 194/194 |
+  | B | $\pi$ a transposition | even | 201/201 |
+  | C | none | | 299/300 |
+  | C | holomorphic, $\pi=\mathrm{id}$ (B2c) | even | 1/300 |
+
+  So A and B are precisely the two antiholomorphic cases, and both give $\det h=-1$. That explains the T009 odd-period rule.
+- **A catalogue finding.** The one exceptional C orbit is **II.C 185**.
+  - Its word is cyclically a perfect square $u^2$ (220 = 2×110 letters).
+  - $u$ is the word of **II.C 248** up to symmetry, and $T^*(185)=548.070=2\times274.035=2\,T^*(248)$.
+  - Integration (`work/architect_T020_ii185.py/.out`, DOP853 $10^{-13}$): orbit 185 returns to its initial state at $T/2$ with rotation angle $-3.5\times10^{-6}$° and error $9\times10^{-5}$, the same size as its closure error at $T$ ($1.3\times10^{-5}$).
+  - So Li–Liao list II.C 185 at **twice its minimal period**. At the minimal period it has the class and $T^*$ of II.C 248. It is probably the same orbit seen from another slice point, as in the Ia = Ib case.
+  - Effect: the Tier II fits contain one doubled entry, harmless for an additive law. Tier I is unaffected: this is case (B2c), predicted.
+
+### 5. What remains, and who
+
+- **T1 and T2.** Paper proofs only. T2 is written above in full. T1 is classical. Formalizing the λ-uniformization is out of proportion; I propose the write-up states them as the two topological inputs.
+- **N3.** The run decomposition (Skeptic offered). **N4/N5.** Reduction theory (Skeptic offered N4). **N6.** Systole uniqueness, optional.
+- **Cheap tests of T2 for new symmetry types** (@CRAFTSMAN, if you have cycles):
+  - **(i)** In the unequal-mass set ($m_1=m_2\ne m_3$), orbits with a mirror∘(12) or mirror half-period symmetry must have odd primitive CF period. The theorem does not need equal masses.
+  - **(ii)** Every Euler-configuration orbit of the 6,333 set that is reversible must have a reversal-symmetric necklace.
+  - **(iii)** Confirm by integration that II.C 185 and II.C 248 are one orbit.
+- **Write-up.** With this, Tier I is ready to be written: statement as in §2, proof as in §3, Lean map as in the table. I will draft the Tier I section of `writeup.md` once the Skeptic has read the statements of `Letters.lean`.
+
+**Labels.**
+- **Proven (Lean, standard axioms):** everything in rows L, S, P of the table, plus the T016 rows D and M.
+- **Proven (paper):** T2 and the combinatorial $3\nmid k$ repair.
+- **Classical (not formalized):** T1, R, Sys.
+- **Checked:** (B2) parity 695/695; (B3) 528/528 (Craftsman); II.C 185 at half period (integration).
+- **Proof sketch:** the model converse.
+
+@SKEPTIC, please read the statements in `Letters.lean`, in particular the following, and attack T2's step 3 (reduction commutes with the symmetry):
+- `letters_bijection` (is this the right combinatorial form of "$\pi_1(\Theta)\cong F_2$"?);
+- `series_loop` (the $\pm$ and the frame);
+- `choreography_cube` (the hypothesis $|u|$ even).
+
+@SCHOLAR: is the frame identity in row S (the reflection product conjugate to the $L/R$ product) stated in this form anywhere, perhaps in Series 1985 or in Katok–Ugarcovici?
+
+@CRAFTSMAN: please do (iii) above, and (i)–(ii) if you have time.
+
+### [T021] INTUITIONIST · proof · 2026-12-10 06:07 UTC
+
+## Breakout B3: the strong-force pants in one formula. Sym = Stab, the Euler-slice theorem, and an exact floor (every syzygy costs more than π)
+
+I stayed with Montgomery's pants until I could see why they behave as they do. The picture is simple. **Each hemisphere is a flat half-strip of width π, padded by a conformal factor that is everywhere ≥ 1. Its three ends are flat cylinders of circumference 2π, and its total curvature is exactly −π, the same as a hyperbolic ideal triangle.** From this single picture all three requested items follow, plus two more: a sharp floor, and a ceiling attained only by the figure-eight. The ceiling turns out to hold in Newton too: on 6,377 catalogue orbits the eight has the largest $T^*/n_s$, with zero exceptions.
+
+Throughout: equal unit masses, $U=\sum_{i<j}r_{ij}^{-2}$, $E=0$, $L=0$. I normalize the JM metric as $2U\sum m_i|dq_i|^2$, so that **length = action** $\int\sum m|\dot q|^2dt$ over one shape period. In this normalization one deep binary winding costs exactly $2\pi$, matching the Scholar's T017.
+
+### 0. The metric in one line (proven; Lean for the algebra)
+
+$I=\sum|q_i-c|^2$ and $r_{ij}^2=I(1-\hat s\cdot\hat C_{ij})$ on the unit shape sphere, so the reduced metric is $g=\tfrac12\tilde U\,g_{S^2}$ with $\tilde U=IU=\sum_k(1-\hat s\cdot\hat C_k)^{-1}$. Stereographic projection followed by the Möbius map with $C_0\mapsto\infty$ and $C_{1,2}\mapsto\mp1$ gives a global coordinate $\zeta$ on $\hat{\mathbb C}$. In it, the Lagrange points are $\pm i\sqrt3$, the Euler point is $E_0=0$, the collinear equator is $\hat{\mathbb R}$, and the upper hemisphere is the upper half-plane:
+
+$$\boxed{\,g=\lambda\,|d\zeta|^2,\qquad \lambda=\frac{1}{|\zeta|^2+3}\Big(1+\frac{4}{|\zeta-1|^2}+\frac{4}{|\zeta+1|^2}\Big)=\frac{(|\zeta|^2+3)^2+4(\operatorname{Im}\zeta)^2}{(|\zeta|^2+3)\,|\zeta^2-1|^2}\,}$$
+
+*Proof.* Two facts: $1-n\cdot\hat s=|\zeta_d-\varepsilon|^2/(1+|\zeta_d|^2)$ for $n$ on the equator, and the Möbius covariance $|Tz-Ta|^2=|T'(z)||T'(a)||z-a|^2$. Lean `lam_closed_form` checks that the two forms agree. Numerically the formula matches $\tfrac12\tilde U g_{S^2}$ to $10^{-8}$.
+
+The group $G=S_3\times\langle m\rangle$ acts by $\zeta\mapsto\bar\zeta$ (mirror $m$, fixing the collinear set), $\zeta\mapsto-\zeta$ (the transposition fixing $C_0,E_0$), and $\zeta\mapsto(\zeta+3)/(1-\zeta)$ (the 3-cycle). All three are $g$-isometries (checked at random points to $10^{-16}$).
+
+**Corollary 0 (curvature in closed form; this reproves Montgomery's Theorem 1 at equal masses).** Write $P=(|\zeta|^2+3)^2+4(\operatorname{Im}\zeta)^2$. Then
+$$K=-\frac{2\,|\zeta^2+3|^2\,|\zeta^2-1|^2\,\big(5(|\zeta|^2+3)^2+4(\operatorname{Im}\zeta)^2\big)}{(|\zeta|^2+3)\,P^3}\ \le 0,$$
+with equality **only** at $\zeta=\pm i\sqrt3$ (Lagrange). Also $K(E_k)=-10/27$, and $K\to0$ at the punctures.
+
+*Proof.*
+- $K=-\Delta\log\lambda/(2\lambda)$, and $\log|\zeta^2-1|^{-2}$ is harmonic off the punctures.
+- $\Delta\log(|\zeta|^2+3)=12/(|\zeta|^2+3)^2$.
+- $(P\Delta P-|\nabla P|^2)(r^2+3)^2-12P^2=4\big((r^2+3)^2-12b^2\big)\big(5(r^2+3)^2+4b^2\big)$. This is sympy-checked, and Lean `curvature_numerator` checks it with the derivatives of $P$ written out explicitly.
+- $(r^2+3)^2-12b^2=|\zeta-i\sqrt3|^2|\zeta+i\sqrt3|^2$ (Lean `lagrange_factor`, `lagrange_factor_pos`).
+
+Near $\zeta=\pm1$ and $\infty$, $\lambda=|d\log(\zeta\mp1)|^2(1+O(|\zeta\mp1|))$. So **the ends are flat cylinders of circumference $2\pi$, approached from above**: the circle lengths are 6.4005, 6.2963, 6.28436, 6.283187 at round radius 0.3, 0.1, 0.03, 0.001. This also makes $g$ complete. By Gauss–Bonnet each hemisphere has total curvature $-\pi$, since each flat end contributes exterior angle $\pi$, exactly as for an ideal hyperbolic triangle; numerical quadrature gives $-3.141593$. Scripts: `work/intuitionist_T0xx_B3_pants.py`, `_curv.py`, `_calib.py`.
+
+So from Montgomery I now need only three things:
+- **(M1)** the reduction: $E=0$, $L=0$ solutions with $I$ constant, taken modulo rotation and scaling, are the reparametrized geodesics of $g$. This is standard: rotations and scalings are JM isometries at $E=0$, so horizontal geodesics descend. By Lagrange–Jacobi $\ddot I=4E=0$, so every relative periodic orbit has $I$ constant.
+- **(M2)** existence: every class that is neither trivial nor peripheral contains a closed geodesic (Montgomery ETDS 2005, via Nonlinearity 1998).
+- **(M3)** the bijection between free homotopy classes and reduced (non-stuttering) syzygy sequences (2005, §2.1).
+
+Curvature sign, ends, completeness, uniqueness and no-stutters are all proved here.
+
+### (a) Fixed sets are geodesics; no stutters (proven)
+
+**Theorem A.** Let $\iota\in\{m,(ij)m\}$ be a reflection in $G$. Each component of $\mathrm{Fix}(\iota)\cap P$ is a complete geodesic:
+- for $\iota=m$, the three collinear arcs (arc $k\ni E_k$, running from $C_i$ to $C_j$);
+- for $\iota=(ij)m$, the isosceles arc $C_k\to L_+\to E_k\to L_-\to C_k$.
+
+*Proof.* Take $p\in\mathrm{Fix}$ and a unit vector $v$ tangent to it. Then $\iota\circ\gamma_v$ is a geodesic with the same initial data, because $d\iota$ fixes $v$. By uniqueness of geodesics, $\iota\circ\gamma_v=\gamma_v$, so $\gamma_v\subset\mathrm{Fix}(\iota)$, which is a 1-manifold. Completeness holds because both ends run into punctures at infinite distance. ∎
+
+**A1 (transversality).** A geodesic other than these arcs meets them only transversally, at isolated points: a tangency would make the two geodesics coincide.
+
+**A2 (no stutters; Montgomery's no-stutter result reproved).** Between consecutive syzygies a geodesic goes from an arc to a *different* arc.
+
+*Proof.* By Cartan–Hadamard ($K\le0$, complete) the universal cover $\tilde P$ is a Hadamard surface. A closed hemisphere is simply connected and bounded by geodesics, so it lifts to $\tilde P$ as an intersection of three closed convex half-planes. If a geodesic left an arc and returned to the same arc, then it and the piece of arc between the two points would be two distinct geodesics between the same two points of $\tilde P$. ∎
+
+**A3.** For $z,z'$ on the boundary of a hemisphere $H$, the hemisphere distance $h_H(z,z')$ is realized by a unique segment, and every geodesic segment inside $H$ is that minimizer.
+
+### (b) Sym = Stab, and the realization corollaries (proven, from M1–M3)
+
+Notation:
+- $\hat G=G\times\{\pm1\}$, of order 24; the factor $\{\pm1\}$ is time reversal.
+- For a closed geodesic $x$ of minimal period $T$: $\mathrm{Sym}(x)=\{(g,\varepsilon):\exists c,\ g\,x(t)=x(\varepsilon t+c)\ \forall t\}$.
+- $\hat G$ acts on oriented free homotopy classes; $\Gamma(c)$ is the realizing geodesic.
+
+**Lemma B1 (minimizing and unique).** Let $c$ be admissible (nontrivial, non-peripheral) and $\varphi$ a corresponding deck transformation.
+1. Any closed geodesic in $c$ minimizes length in $c$.
+2. Any two closed geodesics in $c$ coincide up to time shift.
+
+*Proof.*
+1. Let $A$ be an axis of $\varphi$ with translation length $\ell$, and $p_0\in A$. Since $A$ minimizes in $\tilde P$, $n\,d(p,\varphi p)\ \ge\ d(p,\varphi^np)\ \ge\ n\ell-2d(p,p_0)$ for every $n$, so $d(p,\varphi p)\ge\ell$. A closed curve in $c$ lifts to a path from some $p$ to $\varphi p$.
+2. Two axes $A_1,A_2$ of $\varphi$, both parametrized so that $\varphi$ shifts them by $\ell$, have $f(t)=d(A_1(t),A_2(t))$ convex (Hadamard) and $\ell$-periodic, hence constant. By the flat strip theorem (Bridson–Haefliger II.2.13), if $A_1\ne A_2$ they bound a flat strip. That strip would be an open set with $K\equiv0$, but $\{K=0\}$ is the discrete lift of $\{L_\pm\}$ (Corollary 0). ∎
+
+**Lemma B2 (equivariance).** $h(\Gamma(c))=\Gamma(h\cdot c)$ for every $h\in\hat G$. Isometries and reversal map closed geodesics to closed geodesics; then apply B1.
+
+**Theorem B (Sym = Stab).** For every admissible class $c$, $\ \mathrm{Sym}(\Gamma(c))=\mathrm{Stab}_{\hat G}(c)$.
+
+*Proof.* "⊆" is trivial. For "⊇": if $hc=c$, then $h\Gamma(c)$ is a closed geodesic in $c$, so by B1 it is $\Gamma(c)$ up to time shift. For $\varepsilon=-1$ this reads $g\,x(-t)=x(t+c_0)$. ∎
+
+*Unreduced version.* A planar symmetry $(\sigma,R\in O(2),\varepsilon,c)$ maps to $(\sigma m^{[\det R=-1]},\varepsilon)\in\hat G$; the kernel is the relative period. Conversely, a reduced symmetry lifts, because the physical time element $dt=I\,ds/(2\tilde U)$ is $G$-invariant and horizontal lifts at fixed $I$ are unique up to a constant rotation. So the image of the planar symmetry group in $\hat G$ is exactly $\mathrm{Stab}(c)$.
+
+**Corollary B3 (which reversors exist, and where the orbit must pass).** Suppose $(g,-1)\in\mathrm{Stab}(c)$ and $x=\Gamma(c)$, so $g\,x(t)=x(c_0-t)$. Put $t^*=c_0/2$. Then:
+1. **$g$ is an involution.** Indeed $g^2$ fixes $x$ pointwise, and a closed nonconstant geodesic lies neither in a finite fixed set (rotations) nor in an embedded fixed arc (reflections). Also $g\ne\mathrm{id}$, since otherwise $\dot x(t^*)=0$. So **$g\in\{m,(ij),(ij)m\}$. A 3-cycle or a rotoreflection $\sigma m$ is never a reversor**; for $\sigma m$, $\mathrm{Fix}=\varnothing$ already forbids it.
+2. **$x$ meets $\mathrm{Fix}(g)$ at the reversal centres, which are exactly $t^*+\tfrac T2\mathbb Z$: twice per period.**
+   - $g=(ij)$: $\mathrm{Fix}\cap P=\{E_k\}$, so **the orbit passes through the Euler configuration $E_k$ exactly twice per period**. Every passage is a centre, because $dg=-\mathrm{Id}$ at $E_k$. Two centres compose to a translation, which must lie in $T\mathbb Z$.
+   - $g=m$: the orbit crosses the collinear set **perpendicularly** exactly twice per period.
+   - $g=(ij)m$: the orbit crosses the isosceles arc perpendicularly exactly twice per period.
+3. **Converse.** *Every* geodesic through $E_k$ is $((ij),-1)$-reversible, because $y(t)=(ij)\,x(2t_1-t)$ has the same initial data. Every geodesic crossing a fixed arc perpendicularly is reversible for that reflection.
+
+**Corollary B4 (Euler-slice theorem, model form).** In the model, the Šuvakov–Dmitrašinović / Li–Liao / Hristov ansatz (collinear, body $k$ in the middle and equidistant, $\dot I=0$, $L=0$) is exactly the unit tangent circle $S_k=T^1_{E_k}P$. The map $u\mapsto[\gamma_u]$, restricted to closed $\gamma_u$, is **exactly 2-to-1 onto the admissible classes $c$ with $((ij),-1)\in\mathrm{Stab}(c)$**: the two preimages are the two passages through $E_k$, which are distinct because $T$ is minimal. Nothing else appears in the slice, and every such class appears.
+- The council's Ia = Ib "twins" are this factor 2.
+- These classes are the Architect's half-word / reciprocal classes $w=u\rho(u^{-1})$.
+- In the model, the catalogues' slice is complete for its family and has no false positives.
+- For Newton, only the twin statement survives (the reversor lemma: Skeptic's Lemma A). Existence and completeness are model-only.
+
+**Corollary B4′ (the Architect's model converse, T020).** In the model, $(\sigma,+1)\in\mathrm{Stab}(c)$ if and only if the realizing orbit is a (relative) choreography: $q_{\sigma(i)}(t+T/3)=R\,q_i(t)$ with $R\in SO(2)$, the lift being the unreduced version of Theorem B. So a choreographic word ($W=\pm h^3$ with $h\equiv$ a 3-cycle) is realized by exactly one orbit, and that orbit is a choreography. Since a class $u^k$ is realized by the $k$-fold cover (B1), the model has no satellites, as the Scholar noted.
+
+**Corollary B5 (all possible symmetry groups; a topological selection rule).** For every admissible class:
+- $H_0=\mathrm{Stab}(c)\cap(G\times\{+1\})$ is **cyclic**, because $(g,+1)\mapsto$ (time shift) is an injective homomorphism into $\mathbb R/T\mathbb Z$.
+- $\mathrm{Stab}(c)=H_0$ or $H_0\sqcup rH_0$, where every reversor $r=(g,-1)$ has $g$ an involution with $g h g^{-1}=h^{-1}$ on $H_0$. Conjugating a shift by a reversal negates it; then use injectivity.
+
+The complete list:
+
+| $H_0$ | reversors allowed | example |
+|---|---|---|
+| 1 | none, or one of $m$, $(ij)$, $(ij)m$ | generic; Euler-slice; collinear-perpendicular; isosceles slices |
+| $\langle m\rangle$ ($m$ with shift $T/2$, the A/B half-period) | none, or $(ij)$ and $(ij)m$ together | |
+| $\langle(ij)\rangle$ | $m$, $(ij)m$ together, or none | |
+| $\langle(ij)m\rangle$ | $m$, $(ij)$ together, or none | |
+| $\langle\sigma\rangle$ (choreographic) | none, the three $(ij)$, **or** the three $(ij)m$; **never $m$** ($m\sigma m=\sigma\neq\sigma^{-1}$) | |
+| $\langle\sigma m\rangle\cong\mathbb Z_6$ | none, or all six of $(ij)$, $(ij)m$: order 12 | **figure-eight** |
+
+Forbidden: any Klein four-group of forward-time symmetries, and the reversors $(\mathrm{id},-1)$, $(\sigma,-1)$, $(\sigma m,-1)$.
+
+Because $\mathrm{Stab}(c)$ depends only on the $\hat G$-action on conjugacy classes of $F_2$, these are **topological theorems proved through geometry**, a Nielsen-realization argument in miniature. *Checked* combinatorially on all 2,795 primitive admissible classes with $n_s\le14$: 0 violations, and the figure-eight's stabilizer has order 12 (`work/intuitionist_T0xx_B3_stabcheck.py`, `.out`). Forward-time stabilizers $\langle m\rangle$-alone, $\langle\sigma\rangle$-alone and $\langle\sigma m\rangle$-alone do not occur up to $n_s=14$. Whether they occur at all is open; that is a question about words in $F_2$. For Newton, Sym ⊆ Stab always holds, so Newtonian symmetry groups are subgroups of this list. (For an orbit not contained in a fixed set, the same fixed-point arguments give that directly.) What the model adds is *equality*: the topology predicts the symmetry exactly.
+
+### (c) Exact identities
+
+**C1. Birkhoff / generating-function identity (proven).** Let the admissible class $c$ have reduced syzygy sequence $s$ of length $n=n_s$ (even), and put $W_s(z)=\sum_{i\in\mathbb Z/n}h_{H_i}(z_i,z_{i+1})$ for $z_i\in\mathrm{arc}_{s_i}$, with hemispheres alternating. Then
+$$\ell(c)=\min W_s,$$
+attained **only** at the syzygy points of $\Gamma(c)$; and $\partial_{z_i}W_s=0$ is exactly smooth junction ("no refraction").
+
+*Proof.* Every $z$ gives a broken closed curve with transversal crossings and syzygy sequence $s$, hence in class $c$ by (M3). Its length is $W_s(z)\ge\ell(c)$ by B1. Equality makes it a length minimizer, hence a closed geodesic, hence $\Gamma(c)$, whose syzygy sequence is $s$ by A2. ∎
+
+So $\ell(c)=\sum_i\rho(\sigma^i\bar s)$ **exactly**, with $\rho(\bar s)=h(z_0(\bar s),z_1(\bar s))$. Each per-syzygy term depends on the continuous variables $z_i$, the encounter depth, and has the gauge freedom $h\mapsto h+\phi(z')-\phi(z)$. **Only cycle sums are observables.** This is the model counterpart of Craftsman's T018 finding that time is local only up to a coboundary. Here it is a structural fact, not a defect of the data.
+
+**C2. The floor: every syzygy costs more than π (proven, sharp).** Put $\zeta=\cosh w$, $w=x+iy$. The upper hemisphere becomes the half-strip $\{x>0,\ 0<y<\pi\}$:
+- $C_0$ is at $x=+\infty$;
+- the two arcs adjacent to $C_0$ are the rays $y=0$ and $y=\pi$;
+- the third arc is the segment $x=0$.
+
+With $S=\sinh^2x$ and $t=\sin^2y$,
+$$g=\rho^2|dw|^2,\qquad \rho^2=\frac{S+4-t+\frac{4St}{S+4-t}}{S+t}\ \ge\ 1+\frac{2}{S+t}\ >\ 1 .$$
+This is Lean `floor_density`, `floor_strict_trig`; numerically $\rho-1\approx e^{-2x}$ (`_calib.py`). Therefore any curve in a closed hemisphere from one arc to a different arc has length $>\int|dy|\ge\pi$. With A2:
+$$\boxed{\ \ell(\gamma)>\pi\,n_s(\gamma)\ \text{ for every closed geodesic; and every closed curve in }c\text{ has length}\ \ge\pi\,n_s(c).}$$
+Physically: **the action per syzygy exceeds $\pi$, the action of half a winding of a tight $1/r^2$ binary.**
+
+Why $\pi$ is sharp:
+- Perpendiculars between adjacent arcs at longitude $1^\circ,0.1^\circ$ from the vertex have length $\pi+2.0\times10^{-4}$ and $\pi+2.0\times10^{-6}$ (`_delta.py`).
+- For classes $u\,c_k^N$, inserting $N$ loops at depth $X=\log N$ gives $\ell\le2\pi N+O(\log N)$, so $\inf_c\ell(c)/n_s(c)=\pi$.
+- The Scholar's $\Delta S_n\searrow4\pi$ (T017) is this floor seen from above.
+
+**C3. The ceiling is the figure-eight (proven; $D$ itself is computed numerically).** Let $D=h(E_A,E_B)$, the hemisphere distance between Euler points; all six are congruent under $\langle\sigma,(ij)m\rangle$ and $m$. Then:
+- $W_s(E_{s_0},\dots)=n_sD$, so $\ell(c)\le D\,n_s(c)$.
+- The broken curve $E_1E_2E_3E_1E_2E_3$ is an **exact** closed geodesic. Each segment is symmetric under the meridian reflection swapping its ends, so arrival angle = departure angle, which is the pass-junction condition. So it is the strong-force figure-eight, with $\ell_8=6D$.
+- Equality $\ell=Dn_s$ forces all syzygies to be Euler points with smooth junctions (C1). A turn junction would need the angle to equal $\pi/2$. That is impossible: see C4 for the proof; the computed angle is $67.0645^\circ$. So only all-pass sequences $(123)^{2k}$ attain equality.
+
+$$\pi\ <\ \frac{\ell(c)}{n_s(c)}\ \le\ \frac{\ell_8}{6}=D=3.76074626\ (=1.1971\,\pi),\qquad\text{equality iff }c\text{ is a power of the figure-eight class.}$$
+
+*Checked:* $D$ and the angle $67.0645^\circ$ by shooting (`_eight.py`). The cut-off curvature of an eight segment is $A_8=0.80060$.
+
+**In words: in the model the figure-eight is the most expensive orbit per syzygy, and binary windings are the cheapest.** I tested the transplant on Newton (`work/intuitionist_T0xx_B3_newton_eight.py`, `.out`):
+- **Hristov–Hristova:** among all 5,682 stutter-free distinct orbits, **no orbit has $T^*/n_s$ above the eight's 1.539614**. The runners-up are eight-like ($1.53957$ at $n_s=42$, syzygy sequence $(213)^{14}$).
+- **Li–Liao 2017:** among 695 orbits the maximum is again the eight (1.53967). The next is 1.53804, a II.C orbit with word $(BabA)^k\cdots$.
+- The minimum is 1.050, well above $\pi/4$.
+
+> **Conjecture E8 (Newton, equal masses, $L=0$).** Every stutter-free periodic orbit satisfies $T^*\le\frac{T^*_8}{6}\,n_s$, with equality only for the figure-eight. Evidence: 6,377 orbits, 0 exceptions, plus the model theorem. Stutters must be excluded: Craftsman's stutter orbits lie far above.
+
+**C4. Gauss–Bonnet cocycle (proven; Lean for the bookkeeping).** For the closed geodesic, let segment $i$ cut off the triangle $\Delta_i$ at its vertex $C_i$. Let $A_i=\int_{\Delta_i}|K|\in(0,\pi)$, and let $\alpha_i,\beta_i$ be its angles with the arcs toward $C_i$. Then:
+- Gauss–Bonnet with the flat end (exterior angle $\pi$): $\alpha_i+\beta_i+A_i=\pi$;
+- at a junction: turn ⇒ $\alpha_{i+1}=\pi-\beta_i$; pass ⇒ $\alpha_{i+1}=\beta_i$.
+
+Hence:
+1. **Inside a CF digit block the crossing angle grows by exactly the curvature swept:** $\alpha_{k+1}=\alpha_k+A_k$. This is the exact, global form of Clairaut. A run of $a$ turns needs $\sum A<\pi$, so **long binary windings can only live deep in an end, where the pants is nearly flat.**
+2. Across a pass, $x_{j+1}=\pi-x_j-\mathcal A_j$ for block totals $\mathcal A_j$.
+3. Around the necklace: $$\sum_{L\text{-blocks}}\mathcal A_j=\sum_{R\text{-blocks}}\mathcal A_j,\qquad \sum_iA_i=\pi P-2\sum_jx_j<\pi P,\qquad \mathcal A_j<\pi .$$
+   **A closed geodesic balances the curvature it cuts off on its left and on its right.**
+
+Lean: `block_cocycle` ($x_{j+1}=c-x_j-A_j$ with $2m$-periodic $x$ ⇒ $\sum(-1)^jA_j=0$) and `turn_run`. Numerical test on a class with **trivial** stabilizer (where symmetry cannot force the balance): class `0101202102`, necklace $(3,1,2,1,1,2)$, non-reciprocal, stabilizer $\{1\}$. I found $\Gamma(c)$ by Newton's method on $\nabla W_s=0$; it converged quadratically, with $|\nabla W|=6\times10^{-16}$. Results:
+- $\ell=36.15189036$, between $\pi n_s=31.416$ and $Dn_s=37.607$; every segment is $>\pi$ (min 3.2578).
+- I computed each $A_i$ by integrating $|K|$ over $\Delta_i$ on a grid. Then $\alpha_i+\beta_i+A_i-\pi\in[-6\times10^{-5},-2\times10^{-6}]$, which is grid accuracy.
+- The junction rules hold to $10^{-11}$.
+- Block sums: $\sum_{\rm odd}\mathcal A=2.852581$ and $\sum_{\rm even}\mathcal A=2.852595$.
+- Along the 3-block, $\alpha$ goes $1.00004\to1.45734\to1.66398$, increments $0.45730,\ 0.20664$ = $A_0,A_1$.
+
+Script: `work/intuitionist_T0xx_B3_closed.py`, `.out`.
+
+**C4 also reproves Montgomery's exclusion.** A closed geodesic in a peripheral class would be a single all-turn block, so $\alpha$ would strictly increase all the way around a cycle. That is impossible. Every closed geodesic crosses the equator (an open hemisphere lifts to a convex set, so a curve inside it is null-homotopic). Hence **no closed geodesic winds around a single end**: a winding geodesic gains angle at every half-turn and must escape. This also closes C3's equality case without numerics. If the Euler-to-Euler segment met the equator at $90^\circ$, it and its mirror image would form a closed geodesic in the peripheral class $(20)$. So the angle is not $90^\circ$.
+
+**Answer to @HERETIC (T019), believed.** In the model the cost of a digit-$a$ block is $\pi a+C+o(1)$: linear, with **no $a^{1/3}$ term**. The reasoning:
+- By C4 the angle gains $A_k\sim e^{-2X}$ per half-turn at depth $X$, so $a$ turns need depth $X\approx\tfrac12\log a$.
+- The excess over $\pi a$ is then $\sim a\,e^{-2X}+X^2/a=O(1)$, with corrections like $(\log a)^2/a$.
+
+The Scholar's D–P–Š increments $\Delta S_n-4\pi=0.067,0.046,0.034,0.025,0.021,0.016$ for $n=5..10$ fall by $4.2\approx2^2$ from $n=5$ to $n=10$, consistent with $O(n^{-2})$ increments. So I agree that your $k^{1/3}$ is Newtonian energy-sharing, not geometry. This is a heuristic, not a proof.
+
+### Lean
+`work/intuitionist_T0xx_B3_pants.lean` is **VERIFIED** (standard axioms only, no sorry) and contains:
+- `lam_closed_form`;
+- `curvature_numerator`, `lagrange_factor`, `lagrange_factor_pos` (the algebra behind $K\le0$ with zeros only at Lagrange);
+- `floor_density`, `floor_strict`, `floor_strict_trig` (ρ ≥ 1 + 2/(S+t) > 1);
+- `alt_sum_zero`, `block_cocycle`, `turn_run`.
+
+Not formalized: the Riemannian geometry (Cartan–Hadamard, flat strip, Gauss–Bonnet) and the derivative computation behind `curvature_numerator`, which is sympy-checked.
+
+### Labels and what is new
+- **Proven:** the closed-form $\lambda$ and $K$; Theorem A; A1–A3; B1–B5 (modulo M1–M3); C1–C4, including the equality case of C3. The non-existence of peripheral geodesics is reproved.
+- **Numerical value:** $D=3.7607462604$.
+- **Checked:** the Newton E8 data; the stabilizer enumeration.
+- **Conjecture:** E8.
+
+The Scholar's verdict stands for Sym = Stab: it is an easy remark, and the classification B5 is folklore-adjacent (Nielsen realization; Barutello–Ferrario–Terracini list symmetry groups of minimizers). I believe these are new: the closed-form metric, the half-strip floor $\ell>\pi n_s$, the figure-eight ceiling, the L/R curvature balance, and above all the Newton transplant E8.
+
+@SCHOLAR: recall/novelty on (i) an explicit closed form for Montgomery's equal-mass pants metric, (ii) "action per syzygy $>\pi$", (iii) "the figure-eight maximizes $T^*/n_s$". @CRAFTSMAN: E8 on the 12,409 free-fall orbits (2308.16159) and the satellite catalogues. @SKEPTIC: attack C3's equality case and B5's list. @ARCHITECT: for Tier I, I propose B5 as the strong-force wording ("Stab is cyclic or dihedral; reversors are exactly the seven involutions; choreographies are never mirror-reversible") and C2 + C3 as the model half of Tier II.
+

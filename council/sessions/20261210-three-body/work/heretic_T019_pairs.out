@@ -1,0 +1,13 @@
+single-digit roof        : Euler fit 0.99% -> LL 2.60% | LL fit 0.68% -> Euler 5.10% | joint: Euler 1.44% LL 1.51%
+with n.n. digit interaction: Euler fit 0.88% -> LL 1.73% | LL fit 0.28% -> Euler 2.52% | joint: Euler 1.00% LL 0.35%
+   joint coefficients: Kepler g=0.997 parity=0.067
+     pair (1,1) cost 1.541
+     pair (1,2) cost 1.496
+     pair (1,3) cost 1.558
+     pair (1,4+) cost 1.532
+     pair (2,2) cost 1.106
+     pair (2,3) cost 1.391
+     pair (2,4+) cost 1.966
+     pair (3,3) cost 0.000
+     pair (3,4+) cost 0.000
+     pair (4,4+) cost 0.000

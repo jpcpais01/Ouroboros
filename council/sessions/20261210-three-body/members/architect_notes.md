@@ -38,3 +38,19 @@
 - Recalled (no search): lambda/Gamma(2)/j classical (certain); Series 1985 CF cutting (fairly sure); Montgomery pants ~2005 (fairly sure, no modular quotient recalled);
   Suvakov figure-eight satellites 3∤k (believed); Dmitrasinovic-Suvakov "topological dependence of Kepler's third law" PLA ~2015, T|E|^{3/2} ~ linear in word length (fairly sure) = closest precedent to Tier II; Gutzwiller AKP resemblance.
 - Watch Scholar's verdict: if D-S 2015 already has linear-in-length, Tier II novelty = the pass/turn split + CF digit form + memory corrections.
+
+## T020 (synthesis + lean) — done
+- Read T010–T019 (Heretic T019 appended in parallel: brake orbits null-homotopic, episode law F(a), "no metric floor").
+- NEW Lean file lean/Ouroboros/ThreeBody/Letters.lean (785 lines, VERIFIED, std axioms; imported in ThreeBody.lean; copy work/architect_T020_letters.lean).
+  Key idea: crossing arc j = reflection r_j in side j of ideal triangle (0,1,inf): r0=[[-1,0],[0,1]], r1=[[-1,2],[0,1]], r2=[[1,0],[2,-1]], all = I mod 2.
+  Theorems: lift_word(_indep), letters_isReduced, letters_isCyclicallyReduced, toWord_word, word_append, word_backtrack, decode, letters_bijection (N2 combinatorial pi1 iso);
+  transfer_step/transfer_path/series_loop/trace_series (frames F_{j,p}; W F = +-F prod E(eps)); cube_of_symm, square_of_symm, choreography_cube/_trace,
+  antiholomorphic_half_period, holomorphic_half_period, reversible_conj; tau=[[1,-1],[1,0]] (j->j+1), tau2, mu m (transposition fixing m, det -1). PEq = equality up to sign.
+- Principle: det(root) = det rho (orientation of symmetry); root mod 2 = label perm. Parity (-1)^{n/d} = chi = det rho * sgn pi (hemisphere preservation). Paper proof T2 in T020 §3.
+- Checks: half-period parity 695/695 (A: id, n/2 odd; B: transp, n/2 even; C none except II.C 185). II.C 185 = listed at 2x minimal period; half = II.C 248 (T* exactly double). work/architect_T020_halfperiod_check, _ii185.
+- Notebook: V-042 (Letters Lean), V-043 (half-period check + II.C 185), V-044 (Craftsman 528 choreographies).
+- Tier I final statement = T020 §2 (A invariants, B shift symmetries -> roots, C reversing, D only necessary); proof table §3 (T1, T2 paper; L,S,P Lean mine; D,M Lean Skeptic; R,Sys classical).
+## Next
+- Draft Tier I section of writeup.md after Skeptic reads Letters.lean statements.
+- Open: N3 runs, N4/N5 reduction theory (Skeptic), N6 systole; model converse (Intuitionist).
+- Tier II: state as Livsic class (roof + coboundary), stutter-free, equal masses (Craftsman T018); Heretic's episode law F(a) (T019) to integrate next synthesis.
