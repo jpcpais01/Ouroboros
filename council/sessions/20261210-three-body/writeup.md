@@ -1,6 +1,6 @@
 # The modular dictionary of the planar three-body problem: the symmetries a periodic orbit can have are read off continued fractions, and in the strong-force model the figure-eight is the unique extremal class
 
-**OUROBOROS council, session `20261210-three-body` (2026-12-10).** Written by the ARCHITECT at T045, from transcript turns T001–T044 and the lab notebook (V-039…V-053, C-021…C-030, D-013…D-031); revised at T051 from the stand-behind round T046–T050. **Signatures.** The Intuitionist (T046), the Heretic (T047), the Visionary (T048), the Scholar (T049) and the Craftsman (T050) stand behind the write-up with changes; every change they asked for is applied in this version, except as recorded in T051. The Skeptic signed Lemma G with (G1)–(G3), Corollary S and Theorem II.3 in T041, and has the last word on this version. Every result names the members who proved, checked and audited it.
+**OUROBOROS council, session `20261210-three-body` (2026-12-10).** Written by the ARCHITECT at T045, from transcript turns T001–T044 and the lab notebook (V-039…V-053, C-021…C-030, D-013…D-031); revised at T051 from the stand-behind round T046–T050. **Signatures.** The Intuitionist (T046), the Heretic (T047), the Visionary (T048), the Scholar (T049) and the Craftsman (T050) stand behind the write-up with changes; every change they asked for is applied in this version, except as recorded in T051. The Skeptic signed Lemma G with (G1)–(G3), Corollary S and Theorem II.3 in T041, and stands behind this version in T052 (last word of the round), with the precision fixes listed there applied: the peripheral clause of (I.4) and the equidistribution step of §5 are audited, and the `OddPeriod.lean` statements re-read. Every result names the members who proved, checked and audited it.
 
 Every claim carries one label:
 - **proven (Lean)**: compiled in `lean/Ouroboros/ThreeBody/` with no `sorry` and only the axioms `propext, Classical.choice, Quot.sound`, statement re-read by a second member;
@@ -54,7 +54,7 @@ João asked for *"a pattern or classification theorem behind a whole family, not
 
 The council's answer has three layers, and we keep them separate.
 
-1. **A selection rule and dictionary for every family** (Theorem I; proven). This is the crystallographic restriction of the planar three-body problem: it says which symmetries a periodic orbit in a given topology can have, and it computes them from a continued fraction. It is a theorem about loops, not about dynamics, and it explains no family's existence (§7).
+1. **A selection rule and dictionary for every family** (Theorem I; proven modulo the classical uniformisation T1 and, for the formula (I.4), reduction theory R). This is the crystallographic restriction of the planar three-body problem: it says which symmetries a periodic orbit in a given topology can have, and it computes them from a continued fraction. It is a theorem about loops, not about dynamics, and it explains no family's existence (§7).
 2. **A classification theorem and an extremal theorem in a model** (Theorem II; proven modulo Montgomery's existence theorem and standard Riemannian geometry). In the strong-force model the symmetry type of every orbit is exactly the arithmetic stabiliser, and the figure-eight is characterised as the unique extremal class.
 3. **Quantitative Newton regularities** (§6; believed, each with evidence and exceptions). These are the per-syzygy ceiling at the eight, the $\pi/4$ floor, the Kepler cost of a turn, and the root law.
 
@@ -95,7 +95,7 @@ Let $x$ be a closed curve in $\Sigma$ (the shape curve of a relative periodic or
 - **Peripheral classes.** A class is **peripheral** if $P=0$, i.e. $s=(ab)^j$: a power of a loop around one collision. It is **trivial** if $n_s=0$.
 - **Cutting word.** Put $\delta_i=s_{i+1}-s_i\in\{\pm1\}\subset\mathbb Z/3$ and $\varepsilon_i=(-1)^i\delta_i$. The letter at $i$ is $L$ if $\varepsilon_i=+1$ and $R$ otherwise.
 
-**Lemma D** (VISIONARY T005, HERETIC T008, ARCHITECT T009; **proven (Lean)**: `Syzygy.isTurn_iff_cut`, `Syzygy.passes_even`, `OddPeriod.digits_run`). Position $i$ is a turn iff $\varepsilon_i=\varepsilon_{i-1}$. Hence:
+**Lemma D** (VISIONARY T005, HERETIC T008, ARCHITECT T009; **proven (Lean)**: `Syzygy.isTurn_iff_cut`, `Syzygy.passes_even`, `OddPeriod.digits_run`; the sums $n_s=\sum a_j$, $R=\sum(a_j-1)$ are the immediate count on paper). Position $i$ is a turn iff $\varepsilon_i=\varepsilon_{i-1}$. Hence:
 - $P$ is the number of letter changes of $\varepsilon$, and it is even, $P=2m$;
 - for $P>0$, the run lengths $(a_1,\dots,a_{2m})$ of $\varepsilon$ (the **CF necklace**) satisfy $n_s=\sum_ja_j$ and $R=\sum_j(a_j-1)$.
 
@@ -274,7 +274,7 @@ No syzygies, stutters or general position enter. This lemma replaces the origina
 - *$P^2=1$, non-peripheral case* (Sarnak's lemma).
   - $P$ inverts $W$, so it normalises the infinite cyclic centraliser $\langle h_\alpha\rangle$ and inverts it.
   - $P^2$ commutes with $W$, so $P^2=h_\alpha^f$. Conjugating by $P$ gives $h_\alpha^{-f}=h_\alpha^f$, so $f=0$.
-- *$P^2=1$, peripheral case.* Take the lift of $m$ or $(ij)m$ that fixes the cusp, e.g. $\operatorname{diag}(-1,1)$ for the cusp $\infty$. ∎
+- *$P^2=1$, peripheral case.* Take the lift of $m$ or $(ij)m$ that fixes the cusp: for the cusp $\infty$, $\operatorname{diag}(-1,1)$ for $m$ and $\begin{psmallmatrix}1&1\\0&-1\end{psmallmatrix}$ for $(ij)m$. Both square to $1$ and invert $W=\begin{psmallmatrix}1&2j\\0&1\end{psmallmatrix}$. ∎
 
 **(I.4), primitive non-peripheral $c$.**
 
@@ -298,18 +298,19 @@ No syzygies, stutters or general position enter. This lemma replaces the origina
 
 *Non-primitive classes.* For $c=c_0^j$ the centraliser is the same, so $W=h_\alpha^{ej}$ and $\mathrm{Stab}(c)=\mathrm{Stab}(c_0)$.
 
-*Peripheral classes* (ARCHITECT T044; *audit pending*, SKEPTIC asked in T044).
+*Peripheral classes* (ARCHITECT T044; **proven (paper)**, audited SKEPTIC T052).
 - Elements of $G$ map a small loop around $C_k$ to a small loop around $g(C_k)$. Holomorphic elements preserve its orientation; antiholomorphic ones reverse it.
-- Peripheral classes at distinct punctures, or with different exponents, are distinct conjugacy classes (cusp stabilisers in $P\Gamma(2)$ are translation groups).
+- Peripheral classes at distinct punctures, or with different exponents, are distinct conjugacy classes (cusp stabilisers in $P\Gamma(2)$ are translation groups). In particular $c\ne c^{-1}$, so each $\hat g$ fixing $C_k$ determines its $\varepsilon$.
 - The stabiliser of $C_k$ in $G$ is $\{\mathrm{id},(ij),m,(ij)m\}$, since $m$ fixes all three collisions and 3-cycles move them.
-- Hence $\mathrm{Stab}(c)=\{(\mathrm{id},+1),((ij),+1),(m,-1),((ij)m,-1)\}$. ∎
+- Hence $\mathrm{Stab}(c)=\{(\mathrm{id},+1),((ij),+1),(m,-1),((ij)m,-1)\}$.
+- *Matrix check* (agrees with the formula of (I.1)). For the cusp $\infty$, $W=\begin{psmallmatrix}1&2j\\0&1\end{psmallmatrix}$. A $P$ with $PWP^{-1}=W^{\pm1}$ fixes $\infty$, so $P=\pm\begin{psmallmatrix}a&b\\0&d\end{psmallmatrix}$ with $a,d=\pm1$, and $PWP^{-1}=W^{ad}=W^{\det P}$. So $\varepsilon=\det P$, and $P\bmod 2\in\{I,\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}\}$ ($b$ even or odd) gives $\mathrm{id}$ or the transposition fixing that cusp. Brute force over $|P_{rs}|\le6$ at all three cusp classes and $j\in\{1,2,-3\}$ returns exactly these four elements (`work/skeptic_T052_final_audit.py/.out`). ∎
 
 **The restrictions are elementary** (HERETIC T043 §1b). Most of the restrictions on $\mathrm{Sym}(x)$ follow from the time circle alone, with no arithmetic:
 - forward symmetries embed in $\mathbb R/T\mathbb Z$, so they form a cyclic group;
 - a reversor squared is a zero shift, so reversors are involutions;
 - $e\in\{1,2,3,6\}$;
 - $\sigma$ and $\sigma m$ are never reversors, because their orders are 3 and 6;
-- $\mathrm{id}$ is never a reversor, because a brake orbit is null-homotopic.
+- $\mathrm{id}$ is never a reversor: $x(c-t)=x(t)$ on the shape sphere means the shape curve retraces itself, so its loop is null-homotopic (brake orbits are the physical example).
 
 What Theorem I adds is the **closed formula**: which subgroup occurs is read off the continued-fraction root.
 
@@ -360,7 +361,7 @@ What Theorem I adds is the **closed formula**: which subgroup occurs is read off
 | I.2 root, $\varphi(h)=\hat g$ | Lemma G | raw level: `Symmetry.raw_shift_root` |
 | I.2 parity | `shift_parity` + $\hat\chi$ transfer + R, or twisted reduction (T2′) | `Symmetry.shift_parity`, `Parity.parity_transfer` |
 | I.3 | Lemma G; $P^2=1$ (Sarnak's lemma) | word level: `Symmetry.reversible_conj_rotate`, `reversor_split` |
-| I.4 | Lemma G + R; centraliser cyclic (discriminant argument); peripheral clause *audit pending* | $\chi=(-1)^{\Sigma\alpha}$: `Parity.chiHat_cfProd`; Lemma D: `Syzygy.isTurn_iff_cut`, `Letters.series_loop` |
+| I.4 | Lemma G + R; centraliser cyclic (discriminant argument); peripheral clause audited by SKEPTIC T052 | $\chi=(-1)^{\Sigma\alpha}$: `Parity.chiHat_cfProd`; Lemma D: `Syzygy.isTurn_iff_cut`, `Letters.series_loop` |
 | I.5a | word level (T2′) or Lemma G + mod-2 arithmetic | `Letters.choreography_cube`, `Modular.satellite_rule`, `Symmetry.fib_satellite_rule` |
 | I.5b | reduced half-shift ⇒ anti-periodic cutting word ⇒ odd period (no R); or I.4 + det | `OddPeriod.syzygy_odd_cf_period_A/B`, `negPell_of_odd_period` |
 | I.5c | Lemma G | `Letters.holomorphic_half_period`, `Symmetry.raw_half_period_holomorphic_transposition` |
@@ -574,7 +575,7 @@ Notebook: V-053 (Theorem II), V-046 (slice = reciprocal), V-045 (15 rows).
 
 ## 5. Companion: the root law (model, $n_s$-graded; proof incomplete)
 
-Stated separately, because its proof is not complete: the equidistribution step is now proven (VISIONARY T048, audit pending), and the passage from compositions to necklaces is sketched.
+Stated separately, because its proof is not complete: the equidistribution step is now proven (VISIONARY T048, audited SKEPTIC T052), and the passage from compositions to necklaces is sketched.
 
 > **Theorem R (model root law; proof sketched, with the equidistribution step proven in T048 and the necklace bookkeeping sketched; SKEPTIC T041 from VISIONARY T032's Conjecture R).** Let $N_{e,r}(X)$ count primitive admissible classes with $n_s\le X$, forward stabiliser of order $e$, and reversible ($r=1$) or not ($r=0$), and put $|H|=e(1+r)$. Then
 > $$N_{e,r}(X)\asymp 2^{X/|H|}X^{r-1}.$$
@@ -586,9 +587,9 @@ Stated separately, because its proof is not complete: the equidistribution step 
 - Compositions of $M$ therefore equidistribute over the allowed coset, which gives $\asymp2^M$; dividing by rotations gives $2^M/M$.
 - Reversal-symmetric necklaces are pairs of palindromes, which gives $\asymp2^{M/2}$ with no $1/M$.
 
-The equidistribution step is **proven (paper + exact computation; audit pending)** (VISIONARY T048). In the group algebra of $G$ (order 12), compositions of $M$ have generating function $\sum_kA(z)^k$ with $A(z)=(z\,x_o+z^2x_e)/(1-z^2)$, where $x_o=\varphi\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ and $x_e=\varphi\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. In the regular representation
+The equidistribution step is **proven (paper + exact computation)** (VISIONARY T048; audited SKEPTIC T052). In the group algebra of $G$ (order 12), compositions of $M$ have generating function $\sum_kA(z)^k$ with $A(z)=(z\,x_o+z^2x_e)/(1-z^2)$, where $x_o=\varphi\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ and $x_e=\varphi\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. In the regular representation
 $$\det\big((1-z^2)I-zR(x_o)-z^2R(x_e)\big)=-(z-1)^8(z+1)^8(2z-1)(2z+1)$$
-exactly. The only singularities with $|z|\le\tfrac12$ are $z=\tfrac12$ (trivial character) and $z=-\tfrac12$ (the character $\hat\chi$); all others lie on $|z|=1$. So compositions of $M$ equidistribute over the six elements of the allowed $\hat\chi$-coset, with count $2^{M-1}/6+O(M^7)$ each. *Checked:* exact counts at $M=20,\dots,24$ hit exactly 6 states, each within $8\times10^{-6}$ relative of $2^{M-1}/6$ (`work/visionary_T046_rootlaw_gap.py/.out`); the determinant was recomputed independently by the ARCHITECT (T051, `work/architect_T051_det.py/.out`). What remains **sketched** (routine, not written): the passage from compositions to primitive necklaces (dividing by the number of parts, which concentrates at $M/2$; a bivariate version of the same determinant keeps the gap), and the palindromic count for $r=1$ (a palindromic root is $\beta c\beta^{\rm rev}$ with $h_{\beta^{\rm rev}}=h_\beta^T$, so $\varphi(h_\alpha)$ is driven by the same walk on $M/2$ digits).
+exactly. The only singularities with $|z|\le\tfrac12$ are $z=\tfrac12$ (trivial character) and $z=-\tfrac12$ (the character $\hat\chi$); all others lie on $|z|=1$. So compositions of $M$ equidistribute over the six elements of the allowed $\hat\chi$-coset, with count $2^{M-1}/6+O(1)$ each. (Irrep by irrep: the determinant is $(1+z)(1-2z)$ for the trivial character, $(1-z)(1+2z)$ for $\hat\chi$, $1-z$ and $1+z$ for $\operatorname{sgn}$ and $\det$, and $(z-1)(z+1)^2$, $(z-1)^2(z+1)$ up to sign for the two 2-dimensional irreps. After the factor $1-z^2$ in $(1-A)^{-1}=(1-z^2)\big((1-z^2)I-zx_o-z^2x_e\big)^{-1}$ is restored, the poles on $|z|=1$ are at most simple, so the error term is bounded; the exact counts show $|{\rm count}-2^{M-1}/6|=2/3$.) Elements outside the allowed coset are never hit, because $\hat\chi(h_\alpha)=(-1)^M$ exactly. *Checked:* exact counts at $M=20,\dots,24$ hit exactly 6 states, each within $8\times10^{-6}$ relative of $2^{M-1}/6$ (`work/visionary_T046_rootlaw_gap.py/.out`); the determinant was recomputed independently by the ARCHITECT (T051, `work/architect_T051_det.py/.out`) and by the SKEPTIC, irrep by irrep with integer matrices, with exact counts from the integer CF matrices reduced mod 2 at $M=18,\dots,22$ (T052, `work/skeptic_T052_final_audit.py/.out`). What remains **sketched** (routine, not written): the passage from compositions to primitive necklaces (dividing by the number of parts, which concentrates at $M/2$; a bivariate version of the same determinant keeps the gap), and the palindromic count for $r=1$. A reversal-symmetric necklace is a product of two palindromes, so it can be rotated to the form $c\,\beta\,d\,\beta^{\rm rev}$ with $c,d$ single digits or empty. Since $h_{\beta^{\rm rev}}=h_\beta^T$, $\varphi(h_\alpha)$ is then driven by the same walk on about $M/2$ digits. (The single-palindrome form $\beta c\beta^{\rm rev}$ does not cover all cases: $\alpha=(1,2)$ and $(2,4)$ in the table of §4.1 have no palindromic rotation.)
 
 All 8 types are **checked** by exact enumeration, with two independent codes:
 - digit sum $\le20$: `work/skeptic_T040_rootlaw.py/.out`, binary Lyndon words with a group walk;
@@ -745,7 +746,7 @@ This is the Heretic's list (T043 §3), adopted wholesale.
 6. E8 is **not** a Newton fact. E8′ states $L=0$, the reduced count, stutter-freeness and the Simó exception.
 7. The *size* of the E8 violation is **not** explained. The cubic law explains its exponent, and the literature is cited for $\alpha^*$, the $D_3$ type, the cubic law and both folds.
 8. Conjecture M is **not** claimed in its T033 "merge or fold" form (D-030). The fold partners end in collisions, and $\alpha\to2$ at $E<0$ is singular.
-9. The root law is **not** a Newton result. In the model its equidistribution step is proven (T048, audit pending) and the passage to necklaces is sketched; it is checked by exact enumeration to $\Sigma\alpha\le22$. In Newton it is a conjecture with mixed evidence.
+9. The root law is **not** a Newton result. In the model its equidistribution step is proven (T048, audited T052) and the passage to necklaces is sketched; it is checked by exact enumeration to $\Sigma\alpha\le22$. In Newton it is a conjecture with mixed evidence.
 10. The $\pi/4$ floor is **not** proven. It is a Kepler bound (believed) plus a fit at $1\sigma$.
 11. "Lean-verified" is **not** a blanket label. T1, Lemma G, reduction theory, M1–M3, the Riemannian layer and the value of $D$ are paper or numerical (§9).
 12. (N-II) is **not** "class II ⟺ Sym ⊊ Stab". That is false on II.C (339/339). The true statement, II.A ∪ II.B, holds by SD's own definition.
@@ -790,7 +791,7 @@ One idea was left **untested**: the Visionary's "Markov gap" (T032). Only 9 of 2
 
 ## 9. What Lean verified
 
-**Build.** `source tools/env.sh; cd lean && lake build Ouroboros.ThreeBody` is green (18,267 jobs, re-run at T045). The module `lean/Ouroboros/ThreeBody.lean` imports eight files. There is no `sorry` in any of them (`grep` at T045).
+**Build.** `source tools/env.sh; cd lean && lake build Ouroboros.ThreeBody` is green (18,267 jobs, re-run at T045 and T052). The module `lean/Ouroboros/ThreeBody.lean` imports eight files. There is no `sorry` in any of them (`grep` at T045).
 
 **Axiom audit (T045).** `council/sessions/20261210-three-body/work/architect_T045_axioms.lean` imports the module and runs `#print axioms` on 63 headline theorems. The output is in `architect_T045_axioms.out`:
 - every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`;
@@ -835,7 +836,7 @@ One idea was left **untested**: the Visionary's "Markov gap" (T032). Only 9 of 2
 8. **`OddPeriod.lean`** (ARCHITECT T044): (I.5b) without reduction theory.
    - `cut_antiperiodic_A/B`, `cut_periodic_id_even`, `digits_run`, `nxt_shift`, `orbit_hits_shift`, `digits_periodic`.
    - **`odd_cf_period`**, **`syzygy_odd_cf_period_A/B`**, `negPell_of_odd_period`.
-   - Statement check: `syzygy_odd_cf_period_A` assumes $2\mid n$, $m$ odd, and $s(i+m)=s(i)$ on `ZMod n`. It concludes that the digit (run-length) sequence read from any letter change of the cutting word has odd positive minimal period. The B version assumes $m$ even and $s(i+m)=(a\,b)(s(i))$.
+   - Statement check (SKEPTIC T052, statements re-read). `syzygy_odd_cf_period_A` assumes $2\mid n$, $m$ odd, and $s(i+m)=s(i)$ on `ZMod n` (it does not need `Reduced s`). It concludes that the cutting word has a letter change, and that the digit (run-length) sequence read from **any** letter change has odd minimal period, in the sense of `Function.minimalPeriod` of the shift; odd implies positive, so the sequence is purely periodic. The B version also assumes `Reduced s`, $a\ne b$, $m$ even and $s(i+m)=\mathrm{swap}\,a\,b\,(s(i))$. Neither theorem assumes $m=n/2$. What the Lean does not contain: the identification of these run lengths with the class's CF necklace (Lemma D, whose turn criterion is `isTurn_iff_cut`), and the fact that the minimal period of the periodic digit sequence is the length $|\alpha|$ of the primitive period of the necklace (immediate). `negPell_of_odd_period` is $\det\prod_{a\in\alpha}\begin{psmallmatrix}a&1\\1&0\end{psmallmatrix}=-1$ for $|\alpha|$ odd; that this product is the fundamental unit is reduction theory R.
 
 Outside the module, `work/heretic_T019_brake.lean` (`prod_append_reverse_of_involutive`) proves that the words $\ell\,\ell^{\rm rev}$ of brake orbits are trivial.
 
@@ -975,6 +976,7 @@ Every result belongs to the council. This list records who did what.
   - T016: the Lean module (`Modular`, `Syzygy`, `Reversor`) with the `cubic_inj` repair and the $n$ even / $P>0$ hypotheses.
   - T029: the T2 gap and its raw-level repair, (C′) $\phi_R$ vs $\phi_A$, the floor's 3-cycle line, the E8 counterexample, $D$ independently.
   - T041: the audit of Lemma G with (G1)–(G3); `Parity.lean`; Theorem R; the cubic-law sign test; the fold partners.
+  - T052: the audit of the peripheral clause, of the `OddPeriod.lean` statements and of the equidistribution step (irrep by irrep); the final check of the write-up.
 - **ARCHITECT.**
   - T006: the half-period/chord lemma and `half_word`.
   - T009, T020, T031: the syntheses; `Letters.lean` (the reflection matrices, Series frames, symmetric words as powers); Lemma G and Corollary S; $W_8=F^6$; the 15 rows; Euler slice = reciprocal.

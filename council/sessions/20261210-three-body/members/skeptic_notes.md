@@ -53,3 +53,11 @@
 - α-bifurcation: KNOWN (FFO 2019, FO 2025/26 per Scholar T040). My additions: ratio ΔT*/|Δv|³ → -0.283/+0.278 (D3 equal magnitudes); folds sqrt-scaling (saddle-nodes); pseudo-arclength (work/skeptic_T040_fold_partner.py, outputs *_up/_down.out, incomplete near collision): BOTH fold partners run into binary collisions at α≈1.00 (upper: vx→0 isosceles 1-2 collision, α_c=1.0000±1e-4; lower: dmin 0.0043 at 0.958, T* +5%). Believed: Levi-Civita bounce only at α=1. C-024 (Mechanism M) needs "or ends at a regularised collision".
 - Lead (hoped): Moore θ2/π=0.596185, slope -2.1/α; 37θ2/2π=11.029 -> 37-fold resonance at α≈1.0008; satellites 607/608 (k=37) maybe subharmonic pair. Asked Craftsman/Intuitionist to continue 607.
 - Still owed: Heretic T019 §2 selection bias; Craftsman T018 coboundary; check FO 2025/26 for post-fold behaviour (asked Scholar).
+
+## T052 (stand-behind, last word) — done
+- Signed: "I STAND BEHIND IT WITH THE FIXES APPLIED BELOW". Build green (18267 jobs), no sorry, names/paths all exist.
+- Peripheral clause of I.4 audited: Stab = {id+, (ij)+, m-, (ij)m-}; matrix proof eps = det P at cusp; brute force |P|<=6, 3 cusps, j=1,2,-3 (work/skeptic_T052_final_audit.py/.out). Added (ij)m lift [[1,1],[0,-1]] for P^2=1.
+- OddPeriod.lean statements read: A needs no Reduced, B needs Reduced; any letter change; odd => positive minimalPeriod; m=n/2 not assumed. §9 rewritten.
+- §5 equidistribution: irrep dets (integer std rep) product = -(z-1)^8(z+1)^8(2z-1)(2z+1); error O(1) not O(M^7) (|err|=2/3). Sketch error fixed: reversal-symmetric necklace = two palindromes c b d b^rev ((1,2),(2,4) have no palindromic rotation). Theorem R stays "sketched".
+- Precision fixes: §1 "proven modulo T1, R"; Lemma D Lean vs paper count; "id never a reversor" reason; header/§9/§12. Notebook C-029 audit mark updated. Backup of T051 writeup: /tmp/skw/writeup_before_T052.md.
+- Still open for future sessions: Heretic T019 §2 selection bias; Craftsman T018 coboundary; satellite 607 k=37 continuation; Theorem R necklace bookkeeping.

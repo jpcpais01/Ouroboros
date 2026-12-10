@@ -1,9 +1,9 @@
 {
   "session": "20261210-three-body",
   "mode": "research",
-  "status": "running",
+  "status": "closed",
   "started": "2026-12-10 03:46 UTC",
-  "turns": 51,
+  "turns": 53,
   "members": [
     "VISIONARY",
     "INTUITIONIST",
@@ -14,7 +14,7 @@
     "ARCHITECT"
   ],
   "agents": {},
-  "phase": "opening",
+  "phase": "closed",
   "notes": "",
-  "last_speaker": "ARCHITECT"
+  "last_speaker": "COORDINATOR"
 }

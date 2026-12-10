@@ -198,7 +198,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Session: 20261210-three-body
 - By: ARCHITECT
 
-### [C-029] Root law in Newton (VISIONARY T032, restated SKEPTIC T041): counting periodic orbits by their symmetry group H (|H| = e(1+r)), the number with T* <= X grows like the |H|-th root of all orbits (model form N_{e,r}(X) ~ 2^{X/|H|} X^{r-1} in the n_s grading is V-050; its equidistribution step is proven by an exact determinant, VISIONARY T048, audit pending; necklace bookkeeping sketched). Newton must count orbits by Sym, not classes by Stab.
+### [C-029] Root law in Newton (VISIONARY T032, restated SKEPTIC T041): counting periodic orbits by their symmetry group H (|H| = e(1+r)), the number with T* <= X grows like the |H|-th root of all orbits (model form N_{e,r}(X) ~ 2^{X/|H|} X^{r-1} in the n_s grading is V-050; its equidistribution step is proven by an exact determinant, VISIONARY T048, audited SKEPTIC T052 irrep by irrep; necklace bookkeeping sketched). Newton must count orbits by Sym, not classes by Stab.
 - Date: 2026-12-10
 - Evidence: Mixed: Euler set type I (|Sym|=4) vs type II (|Sym|=2) growth-rate ratio 0.47-0.49 (visionary_T032_rootlaw_euler.out) and 0.46-0.51 redone (craftsman_T040_rootlaw.out), prediction 0.5; free-fall self-dual vs rest beta=0.63+-0.07, drifting to 0.52 in the last window (craftsman_T040_rootlaw.out); choreographies 10 orbits, consistent with |H|=6 but +-50%. Reversor and Klein cases on the modular surface are Sarnak 2007 Thm 2, Basmajian-Suzzi Valli GGD 16 (2022), Erlandsson-Souto IMRN 2024; Parry-Pollicott Chebotarev is the heuristic for the forward case (needs hyperbolicity; Newton has KAM islands).
 - Status: open
