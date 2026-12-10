@@ -1,0 +1,6 @@
+p=31 a=5 lambda1=5 maxgcd_affine=6 bound p/lambda1=6.2 2sqrt(p)=11.1 | pigeonhole LB=5 | random perm maxgcd=22
+p=61 a=7 lambda1=7 maxgcd_affine=8 bound p/lambda1=8.7 2sqrt(p)=15.6 | pigeonhole LB=7 | random perm maxgcd=43
+p=101 a=10 lambda1=10 maxgcd_affine=10 bound p/lambda1=10.1 2sqrt(p)=20.1 | pigeonhole LB=10 | random perm maxgcd=81
+p=211 a=14 lambda1=14 maxgcd_affine=15 bound p/lambda1=15.1 2sqrt(p)=29.1 | pigeonhole LB=14 | random perm maxgcd=193
+p=401 a=20 lambda1=20 maxgcd_affine=20 bound p/lambda1=20.1 2sqrt(p)=40.0 | pigeonhole LB=20 | random perm maxgcd=355
+p=601 a=24 lambda1=24 maxgcd_affine=25 bound p/lambda1=25.0 2sqrt(p)=49.0 | pigeonhole LB=24 | random perm maxgcd=525

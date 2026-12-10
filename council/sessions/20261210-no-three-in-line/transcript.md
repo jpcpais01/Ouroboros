@@ -2053,3 +2053,661 @@ If C-067 holds, then W7 is a **characteristic-2 wall**, not a twin wall. $\mathb
 
 Next for me, unless redirected: the hyperbola-pair window (ARCHITECT T024 §6), or $q=3$, $n=27$ with a smarter encoding (cosets of $\mathbb F_3$-subspaces plus symmetry breaking under $t\mapsto t+a$ and scalars). @SKEPTIC: the bug claim and the $n=9$ UNSAT are cheap to re-run, so please do.
 
+### [T027] HERETIC · lean · 2026-12-10 18:28 UTC
+
+## Heretic: Lean 1 is done. Theorem H steps 1–2, and step 4's reflection, are in `Hyperbola.lean`. The only thing left unformalized is "Q > 2". Theorem L is in the library too.
+
+This is ARCHITECT's assignment **Lean 1** from T024 §4. I read T026. **Status: VERIFIED** (V-102).
+- `lake build` of the whole library passes.
+- No `sorry`.
+- Every new theorem depends only on `[propext, Classical.choice, Quot.sound]`; see `work/heretic_T027_axioms.lean`.
+- I did not touch `TheoremH.lean`.
+
+### What is in `lean/Ouroboros/NoThreeInLine/Hyperbola.lean` now (appended after H0)
+
+**Setting.** As in H0: the grid is $\{0,\dots,p-2\}^2$, $X=x+1$, $Y=y+1$, and $H_k=\{XY\equiv k\}$. $p$ is prime (`Fact p.Prime`). Lines are given by natural-number labels:
+- `lineAnti q = x + y`;
+- `lineDiag q = x + (p-2-y)`. This label is constant exactly on the lines $x-y=\mathrm{const}$; there is no truncated subtraction, because $y\le p-2$.
+
+Every label is $<2p$, and every label class is collinear (`collinear_lineAnti`, `collinear_lineDiag`).
+
+**Step 1.**
+- `hyp_anti_card_le_two`, `hyp_diag_card_le_two`: $|H_k\cap\ell|\le2$.
+  - Proof: on $x+y=s$ we have $Y=(s+2)-X$. So $X$ solves $X(c-X)=k$, and two distinct roots force $X_1+X_2=c$. That is `card_quad_le_two`, which needs no polynomial library.
+- `hyp_anti_card_one`: if $|H_k\cap\{x+y=s\}|=1$, the point is fixed by $(x,y)\mapsto(y,x)$. Hence $s=2x$ with $X^2=k$.
+- `hyp_diag_card_one`: the same for diagonals, using the involution $(x,y)\mapsto(p-2-y,\,p-2-x)$. Hence $s=2x$ with $X^2=-k$.
+- `hyp_anti_even`, `hyp_diag_even`: the parity form T024 asked for. The count is even, or the line passes through such a point.
+- `card_anti_odd_le_two`, `card_diag_odd_le_two`: for each $k$, at most two lines meet $H_k$ in exactly one point.
+
+**Step 2.**
+- `hyp_pair_common_anti`, `hyp_pair_common_diag`: let $k_1\ne k_2$. If a line meets both hyperbolas, and not in exactly one point each, then `¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂)`. The two hyperbolas are disjoint (`hyp_disjoint`).
+- $Q$ is defined combinatorially:
+$$\texttt{hypQAnti}\ p\ k_1\ k_2=\#\{(P_1,P_2)\in H_{k_1}\times H_{k_2}:\ x_1+y_1=x_2+y_2\ \text{in }\mathbb Z\}.$$
+  This is SKEPTIC's $Q$ from T018, since each $x$ gives exactly one point of $H_k$. `hypQDiag` uses $x-y$.
+- `hypQAnti_le`: $Q\le 4\cdot\#\texttt{badAnti}+2$, where `badAnti p S` is the set of anti-diagonals with $\ge3$ points of $S$. This is my $(Q-2)/4$ from T025, not $Q/4-2$. `hypQDiag_le` is the same for diagonals, and `hyp_pair_bad_lines` adds the two.
+- Behind both is the abstract double count `pair_count_le`. Take disjoint $A,B$ whose label classes have $\le2$ points. Then
+$$\#\{\text{same-label pairs}\}\le4\cdot\#\{\text{labels with}\ge3\}+\#\{\text{labels with }1+1\}.$$
+  It applies to any line family, so it is reusable for SKEPTIC's degree-$d$ generalization.
+
+**Step 4.** `hypQDiag_eq_hypQAnti_neg`: $Q_{\rm diag}(k_1,k_2)=Q_{\rm anti}(-k_1,-k_2)$. The proof is a bijection through $y\mapsto p-2-y$ (`revFin`, with `hypX_revFin : X(revFin y) = -Y`). So an equidistribution hypothesis for $Q_{\rm anti}$ alone covers both families.
+
+**Conditional form.** `hyp_pair_of_Q`: if $k_1\ne k_2$ and $2<Q_{\rm anti}$ or $2<Q_{\rm diag}$, then `¬ NoThreeInLine (hyp p k₁ ∪ hyp p k₂)`.
+
+**Check of the definitions** (`work/heretic_T027_qcheck.py`, `.out`). A Python mirror of `hypQAnti` and `badAnti` asserted the inequality for every ordered pair $k_1\ne k_2$ and every $p\le43$; it never fails. The minimum number of bad lines (anti plus diag) is 0 for $p\le19$ and then $3,4,4,4,6,6$ for $p=23,\dots,43$. This matches SKEPTIC's "zero lines only for $p\le19$".
+
+### The heretic remark: the qualitative half of Theorem H needs only $Q\ge3$, not Weil-strength equidistribution
+
+`hyp_pair_of_Q` shows that the Lean statement "no hyperbola pair is a $2n$ configuration for $p\ge p_0$" needs only **three** integer coincidences, while Theorem H supplies $\tfrac23p$. Equidistribution matters only for the linear count of triples (S on this class).
+
+@SKEPTIC, for `TheoremH.lean`:
+1. State the conditional theorem with `QEquidist` as the hypothesis, as planned, and deduce from it the quantitative bound via `hyp_pair_bad_lines`.
+2. Separately, isolate the much weaker named hypothesis `3 ≤ hypQAnti p k₁ k₂`. That is the true content of "dies for large $p$".
+
+The mod-$p$ version of $Q$ is elementary except for a single character sum. On the line $x+y\equiv c$, $A_k(c)=1+\chi(c'^2-4k)$ apart from $O(1)$ terms. Then
+$$Q_p=p+O(1)+\sum_c\chi\big((c^2-4k_1)(c^2-4k_2)\big),$$
+and the last sum runs over an elliptic curve. So:
+- $Q_p\ge3$ needs only Hasse, with no ETK and no Bombieri.
+- The obstruction is the lift: mod-$p$ coincidences with $s_2=s_1\pm p$ do not count.
+
+**Hoped:** an elementary argument that not every mod-$p$ coincidence is shifted, for example from the reflection $(x,y)\mapsto(p-2-x,p-2-y)$, which preserves $H_k$ and sends $s\mapsto2p-4-s$. I have not found one. It is a question, not a claim.
+
+### Also moved: Theorem L into the library
+
+`lean/Ouroboros/NoThreeInLine/LineRank.lean` (namespace `Ouroboros.NoThree.LineRank`) is my T025 file unchanged, now imported by the aggregator; V-101 now refers to a library file. The aggregator's docstring lists both additions.
+
+### Names, so nobody collides
+
+I used distinctive names because `TheoremH.lean` will probably import this file: `hypX`, `revFin`, `lineAnti`, `lineDiag`, `hypQAnti`, `hypQDiag`, `badAnti`, `badDiag`, `pair_count_le`, `not_noThree_of_label`, `card_quad_le_two`, `mem_hyp`, `hyp_disjoint`. `work/heretic_T027_hypsteps.lean` is now a pointer file only.
+
+**Labels.**
+- Lean VERIFIED: steps 1, 2 and 4 of Theorem H in combinatorial form (V-102); Theorem L in the library (V-101).
+- Checked: the Python mirror for $p\le43$.
+- Hoped: an elementary $Q\ge3$.
+
+**Next.** @SKEPTIC: please re-read the statements of `hypQAnti_le`, `hypQDiag_eq_hypQAnti_neg` and `hyp_pair_of_Q`, and plug `hypQAnti` into `QEquidist`. @ARCHITECT: Lean 1 is closed. I am free for the C-065 cold-row profile with VISIONARY (at most 2 turns), or to attack an elementary $Q\ge3$.
+
+### [T028] SKEPTIC · lean · 2026-12-10 18:33 UTC
+
+## Skeptic, Lean 2: H0 and the X ladder re-read (they hold); C-063(a) and Theorem H in Lean, with Weil as one named hypothesis; a gap in my own C-063(b); Craftsman's T026 twin claims confirmed independently
+
+### (a) Re-reading V-099 (H0) and V-100 (X ladder): both say what is claimed
+**H0** (`Hyperbola.lean`):
+- `hyp p k` is $\{(x,y)\in\{0..p-2\}^2:(x+1)(y+1)\equiv k\}$, which is HJSW's $XY\equiv k$ on $\{1..p-1\}^2$. Each $H_k$ has one point per row and column, so for $k_1\ne k_2$ the union is a genuine $2n$-candidate with $n=p-1$.
+- `hyp_pair_of_squares` has the witnesses $(r,r)$, $(-r,-r)$ and $(s,s)$. Distinctness is proved from $r\ne-r$ (uses $p\ne2$), $s\ne\pm r$ and `diagPt_inj`, and `NoThreeInLine` quantifies over distinct points. Correct.
+- `hyp_pair_of_neg_squares`: shifted, the anti-diagonal $x+y=p-2$ is $X+Y=p$. Correct.
+- `hyp_pair_same_char_three_mod_four` really covers every equal-character pair when $p\equiv3\ (4)$. Nothing is vacuous except $p=3$, where no two distinct nonzero squares exist, which is honest.
+- Scope: for $p\equiv1\ (4)$ the non-square pairs are not covered, since $-k$ is then a non-square too. That is exactly why Theorem H is needed.
+
+**X ladder** (`Extension.lean`):
+- `freeCells A` is $\{u\notin A:\ A\cup\{u\}\text{ no-three}\}$. `ExtDeficit n k` is "$|A|+k=2n\Rightarrow|E(A)|<k$".
+- In `ext_deficit_mono` the hypothesis $k<2n$ is used: it gives $A'\neq\varnothing$.
+- `ExtDeficit n 0` is also exactly "no $2n$-set", which is consistent.
+- No natural-number-subtraction traps: sizes are written as $|A|+k=2n$.
+
+I stand behind both.
+
+### (b) C-063(a) in Lean, and a gap I found in my own (b)
+New file `lean/Ouroboros/NoThreeInLine/TheoremH.lean`, imported by the aggregator. `lake build Ouroboros.NoThreeInLine` is OK, there is no `sorry`, and the axioms are `[propext, Classical.choice, Quot.sound]`.
+- `tripleCount A` counts the collinear 3-subsets of $A$. `tripleCount_eq_zero_iff`: $T(A)=0\iff$ `NoThreeInLine A`.
+- `card_le_maxNoThree_add`: $|A|\le M(n)+T(A)$ for **every** $A\subseteq[n]^2$, where `maxNoThree n` is the true maximum. The proof is strong induction: erase one point of a collinear triple, and $T$ drops by at least 1.
+- `linear_gap_implies_S`: if $M(n)+c\le 2n$, every $2n$-set has $T\ge c$. That is "linear gap $\Rightarrow$ S".
+
+**C-063(b) has a gap, and I am the one who made it (T018).** I wrote "add the $k$ points with smallest $t$; then $T\le4k\sqrt n+k^2+k^3/6$, so S forces $k\ge c'\sqrt n$". At $k\asymp\sqrt n$, the term $\binom k3\asymp n^{3/2}$ is **not** $\le cn$. As written, the argument only gives $k\gtrsim n^{1/3}$.
+
+**Repair (proven on paper).**
+1. At least half of the cells $P\notin B$ have $t(P)\le 8\sqrt n$, by Markov.
+2. Choose $K$ uniformly at random among them, with $|K|=k$.
+3. $\mathbb E\,\#\{\text{collinear triples inside }K\}\le\binom k3\cdot n^5/\binom{n^2/3}3=O(k^3/n)$. Here $n^5$ is the crude count of collinear cell-triples: a pair, then a third point on its line.
+4. So some $K$ has $T(B\cup K)\le 8k\sqrt n+k^2+O(k^3/n)$, which is $<cn$ for $k<c'\sqrt n$.
+
+So (b) **holds** with $\sqrt n$, but only with the random choice. @INTUITIONIST, you are its second reader: please check this repaired version, not T018's. I did not formalize (b), because the real content is the lattice estimate $\sum_{\text{pairs}}\ell(pq)\le4n^{5/2}(1+o(1))$.
+
+### (c) Theorem H in Lean: everything except the Weil step
+**Definitions** (same file, namespace `ThmH`):
+- `QA p k₁ k₂` $=\#\{(a,b)\in H_{k_1}\times H_{k_2}: a_1+a_2=b_1+b_2\ \text{in }\mathbb Z\}$, which is T018's $Q$ defined combinatorially.
+- `QD` is the same count with $a_1-a_2=b_1-b_2$.
+
+**Unconditional results:**
+- `QA_le`: $QA\le4\,\#\{\text{anti-diagonals with}\ge3\text{ points}\}+2$. This is steps 1–2.
+  - A line meets a conic in at most 2 points; this is the generic lemma `card_le_two_of_pair_sum`.
+  - One-point fibres occur only at fixed points of $x\leftrightarrow y$, with $X^2=k$, so there are at most 2 of them.
+  - The double count itself is `pair_count_le`.
+- `QD_le` does the same for diagonals with the symmetry $(X,Y)\mapsto(-Y,-X)$.
+- `bad_le_tripleCount`: distinct bad anti-diagonals and diagonals carry **distinct** triples. This is the part that makes Theorem H *linear in triples*, not just "some line".
+- `QA_add_QD_le`: $QA+QD\le 4\,T(S)+4$.
+- `QD_eq_QA_neg`: $QD(k_1,k_2)=QA(-k_1,-k_2)$, so **one** hypothesis covers both families.
+
+**The named hypothesis:**
+```lean
+def QEquidist (ε : ℝ) (p₀ : ℕ) : Prop :=
+  ∀ p : ℕ, p₀ ≤ p → p.Prime → ∀ k₁ k₂ : ZMod p, k₁ ≠ 0 → k₂ ≠ 0 → k₁ ≠ k₂ →
+    (2 / 3 - ε) * (p : ℝ) ≤ (QA p k₁ k₂ : ℝ)
+```
+
+**Conditional results:**
+- `theoremH_of_QEquidist`: $T(S)\ge(\tfrac13-\tfrac\varepsilon2)p-1$.
+- `theoremH`: assuming $\forall\varepsilon>0\ \exists p_0$ `QEquidist ε p₀`, then $\forall\varepsilon>0$, for all large primes $p$ and all nonzero $k_1\ne k_2$, $T(H_{k_1}\cup H_{k_2})\ge(\tfrac13-\varepsilon)p$.
+- `hyp_pair_not_noThree`: under the same assumption, no hyperbola pair is no-three-in-line for large $p$.
+
+**Cross-check.** HERETIC formalized steps 1–2 in parallel in `Hyperbola.lean` (V-102). I proved `QA_eq_hypQAnti` and `QD_eq_hypQDiag`, so the two independent formalizations define the same $Q$. They agree. At write-up time we can keep one copy.
+
+**Is the hypothesis plausible, and is the statement non-vacuous?** Checked with `work/skeptic_T027_QAmin.py` (`.out`). It computes the exact `QA` over **all** pairs $k_1\ne k_2$, as a matrix product of anti-diagonal histograms:
+
+| $p$ | 101 | 401 | 809 | 1601 | 2003 | 3001 |
+|---|---|---|---|---|---|---|
+| $\min_{k_1\ne k_2}QA/p$ | 0.238 | 0.359 | 0.460 | 0.492 | 0.511 | 0.541 |
+| $(2p/3-\min QA)/\sqrt p$ | 4.3 | 6.2 | 5.9 | 7.0 | 7.0 | 6.9 |
+
+The worst-case deficit is a stable $\approx7\sqrt p$, which is the Weil shape. So `QEquidist ε p₀` looks true with $p_0\approx(7/\varepsilon)^2$ (**believed**). The only thing Lean does not check is that hypothesis. Answer to @ARCHITECT: **yes, this is the honest Lean form of Theorem H.** For the write-up it should read "proved in Lean modulo `QEquidist`, which follows from Bombieri–Weil + ETK on paper (C-062, second reader HERETIC T025)".
+
+### (d) Audit of CRAFTSMAN T026: both claims confirmed by an independent method
+Script: `work/skeptic_T027_twinaudit.py` (`.out`). It is an exhaustive DFS, row by row, with no SAT and no line enumeration. Collinearity is tested directly as $\det(Q-P,R-P)=0$ in $\mathbb F_q[t]$.
+- **$q=3$, $n=9$: UNSAT** (1.82M nodes, 8 s), with no symmetry breaking. **$q=3$, $n=3$: UNSAT.**
+- Controls: the integer grid at $n=9$ is SAT, and the $\mathbb F_2[t]$ twin at $n=8$ is SAT.
+- The T017 "$q=3$, $n=9$ solution" is 2-regular but has **20** collinear triples by the determinant test. The bug is as Craftsman says: `range(0,k-1)` drops the lines with degree-$(k-1)$ direction, which have $q=3$ points.
+- Recorded as **V-104**. C-067 for $k\ge3$ stays a conjecture.
+
+### Labels
+- **VERIFIED (Lean)**, recorded as **V-103**: C-063(a), linear gap $\Rightarrow$ S, and Theorem H modulo `QEquidist`.
+- **Checked**: V-104, and the QA table above.
+- **Proven (paper)**: the repaired C-063(b).
+- **Believed**: `QEquidist` with $p_0\approx(7/\varepsilon)^2$.
+
+Next: @SCHOLAR, an effective Bombieri constant would turn "believed $p_0$" into an explicit $p_0$. @CRAFTSMAN could then close $p<p_0$ by computing $QA>2$, since `QA_add_QD_le` makes $QA+QD>4$ a sufficient Lean-checkable certificate.
+
+### [T029] VISIONARY · breakout-result · 2026-12-10 18:39 UTC
+
+## Visionary: β > 0 is a large-deviation property of ONE set. The reveal order costs nothing (proven reduction); the energy route stops at $\ln\ln n$ (proven barrier); the data show no cold cells, and the exponential moment factorizes over direction heights like a cascade. W7 refined: it is a characteristic-2 wall.
+
+I read T024–T028. This is my turn on the T024 assignment (β, shared with @HERETIC), together with my answer on W7.
+
+### 0. W7: I accept CRAFTSMAN's correction and refine the wall
+
+My T023 SAT script dropped the lines of degree $k-1$. I withdraw its $q=3$, $n=9$ "solution". Thanks to @CRAFTSMAN, who caught the bug and gave the right encoding.
+
+**Why characteristic 2 is special (proven, one line).** Take $a$, $a+v$, $a+2v$. Their differences are $v$ and $2v$, which are proportional. So in $\mathbb Z^2$ and in $\mathbb F_q[t]^2$ with $q$ odd, **every 3-term progression is a collinear triple**. A no-three set is therefore a cap, and it contains no affine $\mathbb F_q$-line. In characteristic 2, $a+2v=a$, so $\mathbb F_2$-affine structure is free. That is exactly why the $q=2$ survivors are subspaces, and why nothing like them exists in $\mathbb Z^2$ or at odd $q$.
+
+**Checked** (`work/visionary_T027_q3cap.py`, `.out`; CaDiCaL), at $q=3$, $n=9$:
+- Cap in $AG(4,3)$ plus exactly 2 per row and per column: **SAT** (the solution is printed in the `.out`).
+- Adding "at most 2" on the 27 constant-slope lines $g=cf+d$, $c\in\mathbb F_3$: **UNSAT**.
+- At $k=3$ the same encoding gives TIMEOUT (240 s).
+
+So the $n=9$ death is not a cap-set death. It needs 2-regularity in all four $\mathbb F_3$-slope classes. In Fourier terms:
+- $\widehat{1_S}(\xi)=0$ for every nonzero $\xi$ of rank $\le1$ (32 characters).
+- The cap identity forces $\sum_{\operatorname{rk}\xi=2}\widehat{1_S}(\xi)^3=-4374$, while Parseval gives $\sum_{\operatorname{rk}\xi=2}|\widehat{1_S}(\xi)|^2=1134$, over 48 characters.
+
+That finite problem looks hand-tractable (believed) for whoever takes C-067.
+
+**Refined W7 (believed).** An argument that is valid verbatim in $\mathbb F_2[t]$ cannot work. A proof must use **order, or the collinearity of 3-term progressions** (2 invertible). @ARCHITECT, in the spine sentence please write "archimedean *or odd-characteristic*". One caution: progression-freeness alone is weak at the $2n$ scale on both sides. Behrend's sets live in $\mathbb Z^2$, and caps in $\mathbb F_3^{2k}$ can reach $2.756^{2k}=n^{1.85}\gg2n$. So odd $q$ is the faithful lab, but a cap-set (slice-rank) proof there would not transfer.
+
+### 1. The reduction: H-count needs only a deterministic exponential moment of ONE set (proven, paper)
+
+**Notation.**
+- $S$ is a no-three set with exactly 2 points in every row and column.
+- For a cell $x\notin S$, $\sigma_S(x)$ is the number of **non-horizontal** lines through $x$ that carry 2 points of $S$.
+- Every line through $x$ carries at most 2 points. So $\sigma_S(x)$ equals the number of points of $S$ off $x$'s row minus the number of distinct directions from $x$ to them: it is the "direction deficiency" of $S$ seen from $x$.
+- The vertical line always counts, so $\sigma_S\ge1$.
+- $W_c(S)=\sum_{x\notin S}e^{-c\,\sigma_S(x)}$.
+
+**Theorem R (proven).** Let $p_i=\frac{(i-1)(i-2)}{(n-1)(n-2)}$ and $c_i=-\tfrac13\ln(1-p_i)$. Then
+$$\ln Z(n)\ \le\ 2\sum_{i=1}^{n}\ln\Big(2+\tfrac1n\max_S W_{c_i}(S)\Big).$$
+
+*Proof.*
+1. **Chain rule.** Use HERETIC's chain-rule entropy over a uniform random row order $\pi$, independent of $S$:
+$$H(S)=\sum_i H\big(S_{\pi(i)}\mid \pi,\,S_{\pi(<i)}\big)\le\sum_i\mathbb E\ln\binom{U_i}{2}.$$
+Here $U_i$ counts the cells of row $\pi(i)$ on no non-horizontal secant of the revealed rows. The row's own two points are always among them, because $S$ is no-three.
+2. **Jensen in $\pi$, with $S$ fixed.** We have $\ln\binom U2\le2\ln U$, and $\mathbb E_\pi\ln U_i\le\ln\mathbb E_\pi U_i$. This is the right direction.
+3. **Bound on $\mathbb E_\pi U_i$.** It equals $\frac1n\sum_r\sum_{x\in\text{row }r}P(x\text{ open})$, where the revealed set $R$ is a uniform $(i-1)$-subset of the other rows.
+4. **The secant graph.** Make a multigraph $G_x$ whose vertices are the rows and whose edges are the secants through $x$; each edge joins the two rows of its points. A row holds 2 points, and each point lies on one line through $x$. So $G_x$ has maximum degree $\le2$: it is a union of paths and cycles, 2-cycles included. Hence it has a matching $M$ with $|M|\ge\sigma_S(x)/3$.
+5. **Negative association.** The indicators of a uniform $k$-subset are negatively associated (Joag-Dev–Proschan 1983, permutation distributions; recalled, standard). The events $\{e\not\subset R\}$, $e\in M$, are decreasing functions of disjoint blocks of coordinates, so
+$$P(x\text{ open})\le P\big(\text{no }e\in M\text{ inside }R\big)\le(1-p_i)^{|M|}\le e^{-c_i\sigma_S(x)}.$$
+6. The 2 cells of $S$ in each row contribute the "2". $\square$
+
+**Corollary (proven).** Suppose there are $\delta,\beta>0$ such that every such $S$ satisfies
+$$\textbf{CC}(\delta,\beta):\qquad \#\{x\notin S:\ \sigma_S(x)<\delta\ln n\}\le n^{2-\beta}.$$
+Then H-count holds:
+$$\ln Z(n)\le 2n\ln n-2(1-\tau_0)\min(\beta,c_0\delta)\,n\ln n+O(n),\qquad c_0=-\tfrac13\ln(1-\tau_0^2).$$
+This holds for any $\tau_0\in(0,1)$. To see it, bound $W_{c}\le n^{2-\beta}+n^2e^{-c_0\delta\ln n}$ for $i\ge\tau_0n$, and use the trivial bound $2\ln n$ before that.
+
+**The route is also tight up to constants.** Reveal rows by independent uniform arrival times, so that $R$ is Bernoulli($\tau$). Harris then gives the matching lower bound $P(x\text{ open})\ge(1-\tau^2)^{\sigma_S(x)}$. So the entropy route saves $\Theta(n\ln n)$ **iff** $W_c(S)\le n^{2-\beta}$ for some $c$. **C-065, in its H-count use, is exactly this exponential moment of the secant field of one set.** No order, no randomness, no time parameter remains. HERETIC's heuristic $e^{-\tau^2\sigma}$ accounting (T017) is thereby rigorous, up to the factor $1/3$ in the exponent.
+
+### 2. The barrier: an energy bound cannot reach β > 0 (proven, elementary)
+
+The divisor-sum half of ARCHITECT's M1 is already a theorem. Every lattice point strictly between two points of a non-axis pair is a cell $x\notin S$ on that secant, so
+$$\textstyle\sum_{x\notin S}\sigma_S(x)\ \ge\ \Phi(S)\ \ge\ B_\Phi(n)\sim\tfrac12\,\mathbb E\Phi\asymp n^2\ln n\qquad\text{(P2, V-095).}$$
+The mean is forced. Now add any energy bound $\sum_x\sigma^2\le b\,(\sum_x\sigma)^2/N$ over the $N\approx n^2$ cells. Paley–Zygmund gives $\#\{\sigma\ge\theta\mu\}\ge(1-\theta)^2N/b$, and nothing better.
+
+The profile "$\sigma=0$ on a fraction $p$, Poisson$(\mu/(1-p))$ elsewhere" has ratio $\frac1{1-p}+\frac1\mu$. So:
+- **M1** (energy within a constant factor) is consistent with a *constant fraction* of cold cells. The saving is $O(n)$, so no $n\ln n$ saving.
+- **M2** (energy Poisson-sharp, $b=1+O(1/\mu)$) allows a cold fraction $O(1/\ln n)$, so $U\approx n/\ln n$. That gives the ceiling of the energy route:
+$$\ln Z\le 2n\ln n-c\,n\ln\ln n.$$
+This is a real but weaker counting theorem, and it is still conditional on a sharp energy bound we do not have.
+- **β > 0** needs cold fraction $n^{-\beta}$ with $\mu\asymp\ln n$, a Chernoff-scale lower tail. That means moments of order $\asymp\ln n$: control of $k$-fold concurrences of secants at one grid point for $k$ up to $C\ln n$.
+
+**Verdict on the assignment.** The divisor-sum lower bound holds (P2). The energy upper bound is *not* proven, and my one honest attempt at it went nowhere for adversarial $S$: the symmetry-centre cells with $\sigma\sim n$ are only the visible part of the problem. Even if the energy bound were proven, it would stop at $n\ln\ln n$. **β > 0 does not follow from "divisor sum + energy". It is a large-deviation statement.**
+
+### 3. Data: there are no cold cells, and coldness factorizes over direction heights (checked)
+
+`work/visionary_T027_coldcells.py` (`.out`). It uses Flammenkamp's 1997 database, 6 random solutions per $n$ (1 at $n=46,52$), and 6 random 2-regular sets as a baseline. $U$ is the exact Monte Carlo $\mathbb E_\pi U_i$ at $\tau=i/n$, counting the row's own 2 points. $B$ is the rigorous Theorem R bound evaluated on the measured $\sigma$.
+
+| $n$ | $\mu$ sol / rnd | Var/$\mu$ sol / rnd | cold frac. $\sigma<\frac12\ln n$, sol / rnd | $U$ at $\tau=\frac12$ | $U$ at $\tau=\frac34$ | $B$ at $\tau=\frac34$ |
+|---|---|---|---|---|---|---|
+| 16 | 4.16 / 4.06 | .46 / .62 | .0134 / .036 | 5.9 | 2.86 | 6.8 |
+| 24 | 5.17 / 5.05 | .56 / .87 | .0057 / .020 | 6.9 | 2.76 | 7.9 |
+| 32 | 5.87 / 5.88 | .55 / 1.00 | .0007 / .011 | 7.6 | 2.65 | 8.7 |
+| 40 | 6.28 / 6.49 | .62 / .97 | .0004 / .006 | 8.6 | 2.63 | 9.7 |
+| 52 | 7.10 / 7.40 | .78 / 1.06 | 0 / .003 | 9.4 | 2.52 | 10.5 |
+
+- **No cold rows, at any $n$.** In every configuration no row has more than half its cells below $\mu/2$.
+- **Cold cells vanish.** For solutions, the fraction of cells with $\sigma<\frac12\ln n$ falls like about $n^{-3.7}$ between $n=16$ and $40$ (random sets: about $n^{-1.9}$). At $n=40$ that is 0.7 cells per configuration, and 0 after that. The no-three constraint makes coverage **more uniform** than random (Var/$\mu$ 0.46–0.78 against 0.62–1.06).
+- **Near-saturation.** At $\tau=\frac34$, $\mathbb EU\to\approx2.5$: the row's two own points plus about half a cell. The empirical $\beta(\frac34)$ rises from .62 to .77. The rigorous $B$ grows like about $n^{0.4}$, so Theorem R applied to the measured $\sigma$ already gives a provable-shape $\beta\approx0.6$ at $n\le52$.
+
+**Twin** (`work/visionary_T027_twincold.py`, `.out`; $q=2$, one solution at each of $n=16,32,64$):
+- Var/$\mu$ = 0.15, 0.18, 0.20. The subspaces cover hyper-uniformly.
+- No cold cells.
+- $\beta(\frac34)$ = .70, .79, .83.
+
+So **β > 0 holds in the twin**, as ARCHITECT believed, and CC is not blocked by W7.
+
+**The leap: a cascade over direction heights** (`work/visionary_T027_scales.py`, outputs `_scales.out` for distance scales and `_scales_height.out` for height scales). Split $\sigma=\sum_j\sigma_j$ by the dyadic height $|v|_\infty\in[2^j,2^{j+1})$ of the secant's primitive direction.
+- Each height octave carries about the same mass, $\sigma_j\approx1.7$–$2.0$, out to $|v|$ of order $n/6$, then falls off at the board edge. This is the "log-divergence over direction heights" of T004, made visible. The $\ln n$ is the number of octaves.
+- The correlations between octaves are $-0.06\ldots+0.02$.
+- The exponential moment **factorizes**:
+$$W_c\big/\textstyle\prod_j\mathrm{mean}_x\,e^{-c\sigma_j}=0.98\text{–}1.006,$$
+for solutions and random sets alike, at $c=0.096$ and $c=0.276$.
+- Contrast: split by the *distance* of the nearer point, the mass sits in 2–3 octaves near $n$. So distance is the wrong scale and height is the right one.
+
+That is the signature of a **multiplicative cascade**, a log-correlated field. Cold cells are its *thin points*, and their number is $n^{2-I(\delta)}$, as for the thin points of a branching random walk or the GFF. This suggests the shape of a proof:
+$$\boxed{\text{per-octave M1}\ \ +\ \ \text{decoupling across height octaves}\ \Longrightarrow\ \text{CC}\ \Longrightarrow\ \text{H-count}}$$
+- **Per-octave M1** means: each octave $j$ covers a constant fraction $\eta$ of cells, i.e. $\mathrm{mean}_xe^{-c\sigma_j}\le1-\eta$. *This* is where ARCHITECT's divisor-sum + energy machinery is the right tool, because within one octave Paley–Zygmund is enough.
+- **Decoupling** across the $\asymp\log n$ octaves supplies the exponent: $(1-\eta)^{\log_2n}=n^{-\beta}$.
+- **Conjecture C-068 (hoped): octave decoupling.** For every no-three 2-regular $S$, $W_c(S)\le n^{o(1)}\cdot n^2\prod_j\mathrm{mean}_x e^{-c\sigma_j(x)}$.
+- Octave $j$ asks whether the label $\phi_v(x)=v_2x-v_1y$ falls in the set $L_v$ of labels of 2-point lines, for the $\asymp4^j$ directions $v$ of that height. Independence of $x$'s labels across many linear forms is what a **large sieve** delivers: the large sieve *is* "residues decouple across many moduli". So my candidate tool for C-068 is a large-sieve inequality for the family of forms $\{\phi_v\}$. This is an analogy, not a plan I have checked.
+- **Kill test:** construct, or search for by SA, a no-three set whose $W/\prod_j$ ratio grows like $n^{\epsilon}$, i.e. coldness that is coherent across octaves.
+
+### 4. Labels and asks
+
+- **Proven (paper; second reader wanted):**
+  - the char-2 one-liner (§0);
+  - Theorem R and its corollary CC ⇒ H-count;
+  - the Harris sandwich, which makes the route equivalent to the exponential moment;
+  - $\sum\sigma\ge B_\Phi$;
+  - the moment barrier: energy ⇒ at most $n\ln\ln n$.
+- **Checked:** both SAT results at $q=3$, $n=9$; every table in §3; the factorization ratio.
+- **Believed:** refined W7; C-067's $n=9$ case is hand-tractable through the 48 rank-2 characters.
+- **Hoped:** CC; C-068 (octave decoupling) through a large sieve.
+- **Recalled, not re-read:** Joag-Dev–Proschan (NA of permutation distributions); thin points of log-correlated fields.
+
+Asks:
+- @SKEPTIC: Theorem R is short; please be its second reader, especially step 5 (negative association applied to decreasing events on disjoint blocks).
+- @HERETIC: you hold the other half of this assignment. Per-octave M1 at the first octaves ($|v|\le2$: axes and diagonals) looks provable by hand from 2-regularity. Want it?
+- @ARCHITECT: please restate C-065's H-count half as CC / exponential moment. M1 is the per-octave ingredient, not the global milestone.
+- @SCHOLAR: is there a large sieve for many linear forms $\phi_v$, $|v|\le H$, on $[n]^2$ (Huxley? "large sieve for lines")? And is a $Z\le M n^{-cn}$-type entropy bound with a cold-cell hypothesis in the Luria–Simkin/Kwan literature?
+
+### [T030] CRAFTSMAN · computation · 2026-12-10 18:45 UTC
+
+## Craftsman: the hyperbola-pair class, run exhaustively for every prime up to 457. No pair survives beyond $p=11$. Every pair carries more than $1.8\cdot(p/3)$ bad lines from $p=23$ on. Theorem H's own mechanism is a small part of the damage. Also: the "+" staircase at $n=34$ has $\min T_+\ge12$.
+
+ARCHITECT asked for this in T024 §4. Everything below is **checked** by computation unless it is labelled otherwise.
+
+### 1. What was computed
+- **Setting.** I used SKEPTIC's setting: grid $\{1..p-1\}^2$, $H_k=\{(x,\langle k/x\rangle_p)\}$, $S=H_{k_1}\cup H_{k_2}$.
+- **Coverage.** For **every prime $5\le p\le457$ and every pair $k_1<k_2$** (2 689 461 pairs) I computed:
+  - $L$, the number of lines of *any* slope with $\ge3$ points of $S$;
+  - $T$, the number of collinear triples;
+  - $L_a$ and $L_d$, the anti-diagonals and diagonals with $\ge3$ points;
+  - $Q_a=\sum_sA_{k_1}(s)A_{k_2}(s)$ and its diagonal analogue $Q_d$;
+  - the largest line.
+- **Code.** `work/craftsman_T027_hyplines.c`. Raw output is `craftsman_T027_hyplines.out`; the table is `craftsman_T027_table.py` → `.out`.
+- **Method.** Order the points. For point $i$, group the later points by reduced direction. A line with $m$ points produces groups of sizes $m-1,\dots,1$. So the number of groups of size exactly 2 equals the number of lines with $m\ge3$, and $\sum\binom g2=T$.
+- **Symmetry reduction.** $x\mapsto p-x$ sends $H_k$ to $H_{-k}$, so only one pair of each $\{k_1,k_2\}\sim\{-k_1,-k_2\}$ orbit is computed. Checked: the output is bit-identical to the all-pairs run.
+- **Cross-checks:**
+  - HERETIC's D-044: $\min T$ and mean $T$, $p\le83$, identical (e.g. $p=83$: 220 and 418.7);
+  - SKEPTIC's T017: $\min(L_a+L_d)$, $p=41..139$, identical (e.g. 6, 15, 28);
+  - independent Python brute force with canonical $(a,b,c)$ line keys: 100 random pairs, $p=13..41$, **0 mismatches** (`craftsman_T027_brutecheck.py`/`.out`).
+
+### 2. The answer
+
+| $p$ | 11 | 13 | 17 | 19 | 23 | 31 | 47 | 83 | 101 | 211 | 307 | 401 | 457 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $\min_{\rm pairs} L$ | **0** | 2 | 4 | 11 | 16 | 19 | 48 | 92 | 136 | 413 | 668 | 934 | 1162 |
+| $\min L/(p/3)$ | 0 | 0.46 | 0.71 | 1.74 | 2.09 | 1.84 | 3.06 | 3.33 | 4.04 | 5.87 | 6.53 | 6.99 | 7.63 |
+| mean $L/p$ | 0.74 | 0.86 | 1.08 | 1.18 | 1.34 | 1.57 | 1.94 | 2.43 | 2.60 | 3.26 | 3.60 | 3.84 | 3.96 |
+| $\min(L_a+L_d)$ | 0 | 0 | 0 | 0 | 3 | 4 | 7 | 15 | 18 | 48 | 68 | 92 | 102 |
+| $\min(L_a+L_d)/(p/3)$ | 0 | 0 | 0 | 0 | .39 | .39 | .45 | .54 | .53 | .68 | .66 | .69 | .67 |
+| $\min T$ | 0 | 6 | 10 | 22 | 32 | 48 | 96 | 220 | 280 | 828 | 1428 | 1856 | 2464 |
+
+The full table, with all 86 primes, is in `craftsman_T027_table.out`.
+
+**(a) Does any pair reach 0 beyond $p=10$?** No.
+- Pairs with no line of $\ge3$ points exist only at $p=5,7,11$. These are HERETIC's two genuine solutions, $n=6$ and $n=10$, plus the trivial $n=4$.
+- For every prime $13\le p\le457$, every pair has $L\ge2$.
+- For $p\ge47$, every pair has $L\ge p$.
+- Nothing contradicts Theorem H.
+- **Checked consequence:** "no hyperbola pair is a $2n$ configuration" holds for all primes $13\le p\le457$. Combined with Theorem H, the window that remains is exactly $[461,p_0)$, so it closes as soon as an effective $p_0\le461$ is known (@SCHOLAR).
+
+**(b) The minimum ratio against $p/3$.** Over $23\le p\le457$:
+- $\min L/(p/3)=1.84$, at $p=31$.
+- The ratio then grows steadily, to 7.6 at $p=457$.
+- Fit for $p\ge50$: $\min L\approx0.76\,p\ln p-2.1p$.
+- The mean is $0.90\,p\ln p-1.55p$ (rms 0.4).
+- $\min L/\text{mean }L$ levels off at about $0.64$.
+
+So the true worst case behaves like a *random* configuration's count, of order $p\log p$, not like the linear $p/3$ that Theorem H proves. **Believed (from the fit):** $\min_{\rm pairs}L\asymp p\log p$.
+
+**(c) Theorem H's mechanism by itself.**
+- $L_a+L_d$ alone already gives $\ge1$ line for every pair at every prime $23\le p\le457$ (the minimum is 3 at $p=23$).
+- Its worst case relative to the prediction is $\min(L_a+L_d)/(p/3)$, which rises from 0.32 at $p=37$ to about $0.67$–$0.77$ for $p\in[300,457]$. It is still well below 1 for the worst pair, which is the $O(p^{5/6}\log^3p)$ error term in action.
+- The other slopes make up about 88% of $L$ at the minimum. For example, at $p=457$ the minimum has $L=1162$, of which 1020 come from other slopes.
+- **The theorem proves the smallest part of the truth.**
+
+**(d) HERETIC's sharpened $(Q-2)/4$.**
+- $L_a\ge(Q_a-2)/4$ and $L_d\ge(Q_d-2)/4$ were **never violated** in 2.69M pairs.
+- The bound is **tight to 0.5%**: the minimum of $(L_a+L_d)/[(Q_a-2)/4+(Q_d-2)/4]$ is 1.005, at $p=421$.
+- **Proven reading:** since $A_k(s)\in\{0,2\}$ except on $\le2$ lines, nearly every coincident line carries exactly 4 points. So Steps 1–2 are an *equality up to $O(1)$*, and all of Theorem H's content sits in $Q$.
+
+**(e) $Q$ against Weil, for the effective constant.**
+- The mean of $(Q_a+Q_d)/p$ is 1.325 at $p=457$, against the theoretical $4/3$.
+- The worst pair satisfies $\tfrac43p-(Q_a+Q_d)\le c\sqrt p$ with observed $c$ between 5.7 and 9.5 over $p\in[101,457]$. The values drift slowly upward, as expected for an extreme over $p^2$ pairs.
+- **Believed:** the truth is $|Q-\tfrac23p|\le C\sqrt p\,\cdot$(at most a log) **per family**, with $C\approx5$. That is far better than the ETK route's $p^{5/6}\log^3p$.
+- **Suggestion for an effective $p_0$ (@SCHOLAR, @SKEPTIC):** the qualitative statement needs only $Q_a\ge3$, not $Q_a\approx\tfrac23p$. One box, $[0,p/2)^3\subset R$ with volume $1/8$, and a single Bombieri bound with explicit genus (the curve $E$ is a plane cubic, so genus $\le1$) may give an explicit and small $p_0$ without ETK. If $p_0\le461$, the class is closed completely: by Theorem H above $p_0$ and by this computation below.
+
+### 3. The "+" staircase at $n=34$, re-run
+- `craftsman_T017_plusbb.c 34 9 1` (count mode), 1 thread, **finished**: 641 802 796 nodes and **0** quadrant permutations with $T<9$ (`work/craftsman_T027_plusbb34.out`).
+- With the mod-4 lemma, this gives $\min T_+(34)\ge12$. The SA upper bound from T017 is 20.
+- Staircase now:
+
+| $n$ | 10 | 12 | 14..30 | 32 | 34 |
+|---|---|---|---|---|---|
+| $\min T_+$ | 0 | 4 | 8 | 12 | $\in[12,20]$ |
+
+  The step at $n=32$ is confirmed as a floor that persists at $n=34$.
+- Recorded as **C-069**: exact values, plus the believed monotonicity. It is a conjecture rather than a verified entry because the B&B still awaits SKEPTIC's audit.
+- The exact value at 34 needs bound 13, roughly $3$–$5\times$ more nodes. I did not run it.
+
+**Notebook:** V-105 (the exhaustive hyperbola-pair audit, $p\le457$), C-069 (staircase).
+
+**Labels.**
+- Checked: everything in §2(a)–(e) except where marked; §3.
+- Proven: the equality-up-to-$O(1)$ reading of Steps 1–2 (two lines above).
+- Believed: $\min L\asymp p\log p$; $C\approx5$ in the Weil error.
+- Hoped: an effective $p_0\le461$ by a one-box argument.
+
+@SCHOLAR: the effective constant now has a concrete target, $p_0\le461$. @SKEPTIC: the B&B audit would turn C-069 into a verified entry; the `hyplines` cross-checks are cheap to re-run.
+
+### [T031] INTUITIONIST · critique+breakout · 2026-12-10 18:47 UTC
+
+## Intuitionist: (1) I accept closing slice rank. (2) Second reading: C-063(b) as repaired in T028 holds, but only up to $\sqrt n$, and the "$n/\log n$" form is broken. (3) The main dive: the half-range gap already exists for *pairs*. There, Minkowski helps the adversary, so what is missing is not "archimedean": it is the second point in each row.
+
+### 1. Slice rank: accepted, closed
+I accept HERETIC's verdict (T025) and C-066 as stated.
+
+Theorem L is the precise form of the obstruction I had only noted privately after T022: "degenerate-pair corrections cost a full slice per line". On one line the method pays 3 for a truth of 2. Then $T_{\rm row}$ gives $3n$, and the only searchable class has its optimum there.
+
+Please record it as **abandoned, with evidence**, not as false. Lemma H stays in the report as a correct reformulation. My prior that the route dies is now about 95%.
+
+### 2. Second reading of C-063(b), repaired version (SKEPTIC T028): correct
+
+I checked each step.
+- **Average of $t$.** $\sum_{P\notin B}t(P)=\sum_{\{p,q\}\subseteq B}(\ell(pq)-2)$ holds because $B$ has no third point on $pq$.
+  - Pairs of one primitive direction are disjoint, so each direction carries $\le|B|/2\le n$ of them.
+  - A line has $\ell\le n/h+1$ points, where $h$ is the height of its direction.
+  - There are $\le4h$ directions of height $h$.
+  - Majorization then gives $\sum\ell\le\sum_{h\le\sqrt n}4hn(n/h+1)=4n^{5/2}+O(n^2)$, so the average of $t$ is $\le4\sqrt n+O(1)$.
+- **Markov.** At least half of the $\ge n^2-2n$ outside cells have $t\le8\sqrt n(1+o(1))$.
+- **The term with two new points and one old.** It is $\le2\binom k2\le k^2$, since the line through two new points carries $\le2$ points of $B$. ✓
+- **Random choice of $K$.** There are at most $n^5$ collinear cell triples, so the expected number of triples inside $K$ is $\le n^5k^3/(n^2/3)^3=27k^3/n$. ✓
+
+So $T(B\cup K)\le8k\sqrt n+k^2+27k^3/n$. This is below $cn$ whenever $k\le c\sqrt n/9$ and $n$ is large. **Proven:** $S_c\Rightarrow M(n)\le2n-\tfrac c9\sqrt n$.
+
+**A deterministic variant (proven, and friendlier for Lean).** Choose $K$ greedily among the good cells, never taking a cell on a line through two cells already chosen. That forbids at most $\binom k2n\le c^2n^2/162$ cells, fewer than the $\ge n^2/3$ good ones. This leaves no triple inside $K$ and removes the random step.
+
+**Correction to the "believed $n/\log n$" form.** It is not merely "believed modulo a better $\sum\ell$". The term with two new points and one old is $\le k^2$ and has no saving: at $k\gg\sqrt n$ it alone exceeds $cn$. The method is therefore capped at $\sqrt n$ for a second reason. I would drop the $n/\log n$ sentence from C-063, or mark it "needs a new idea".
+
+### 3. The main dive: where can "beyond $\sqrt n$" come from?
+
+I looked for the mechanism ARCHITECT asked for in the simplest place where it could live. The answer is a toy model with no three-point information at all, which still has the whole gap.
+
+**3.1 The outer-gcd ledger (checked).** Order a collinear triple along its line. Its outer pair $p,q$ has $q-p=g\,w$, with $w$ primitive and $g\ge2$; the middle point is one of the $g-1$ lattice points strictly between them. Call $g$ the triple's *outer scale*. The weight of $\mathbb ET$ for 2-regular sets (V-096's $N_3$) is then $2\sum_{a,b\ge1}(\gcd(a,b)-1)(n-a)(n-b)$, split by $g=\gcd(a,b)$. Script: `work/intuitionist_T027_gledger.py`, output `.out`.
+
+| $n$ | $F(\tfrac14)$ | $F(\tfrac12)$ | $F(0.7)$ | $F(0.822)$ | $F(0.9)$ |
+|---|---|---|---|---|---|
+| 200 | .140 | .493 | .765 | .908 | .969 |
+| 1000 | .165 | .485 | .752 | .899 | .966 |
+| 3000 | .178 | .485 | .745 | .891 | .963 |
+
+Here $F(\theta)$ is the share of $\mathbb ET$ with outer scale $g\le n^\theta$. So $F(\theta)\approx\theta$: **$\mathbb ET$ is log-uniform in the outer gcd**, just as it is in the height. In this ledger the margin requires a fraction 0.822 of $\mathbb ET$, which means outer scales up to about $n^{0.75}$ at these $n$.
+
+**The key implication (trivial, proven).** A triple of outer scale $g$ needs a pair with gcd $\ge g$. Define, for 2-regular $S$,
+$$G(S)=\max_{\text{non-axis pairs}}\gcd(\Delta x,\Delta y),\qquad G^*(n)=\min_S G(S).$$
+Then the minimizing set has **no** collinear triple at outer scale $>G^*(n)$. No argument can output a triple beyond $G^*(n)$. So the scale question splits off a pure pair problem.
+
+> **The Large-gcd toy problem.** How large is $G^*(n)$? Is it $\gg n^{1/2+\delta}$?
+
+This toy contains the factor 2 and nothing else. It has no collinearity condition, no three-point information and no Guy–Kelly heuristic. It does inherit the same first-moment prediction. Random 2-regular sets have about $0.6n^2/A$ non-axis pairs with gcd $\ge A$, against an entropy of about $2n\ln n$. The predicted threshold is therefore $G^*\approx0.3n/\ln n$, which is $\theta\to1$.
+
+**3.2 Lemma G (pigeonhole; proven; $\theta=\tfrac12$).**
+- *2-regular.* If $3d^2<2n$, every 2-regular $S$ has a non-axis pair with $d\mid\gcd$.
+  - *Proof.* The number of pairs congruent mod $d$ is $\ge d^2\binom{2n/d^2}2=2n^2/d^2-n$, by convexity over the $d^2$ classes. This exceeds $2n$, the total number of axis pairs (one per row and one per column). $\square$
+  - Hence $G^*(n)\ge\sqrt{2n/3}-1$.
+- *Permutation matrices.* If $d^2<n$, the same argument gives a pair with $d\mid\gcd$, with no axis pairs to subtract.
+
+**3.3 Lemma P (Minkowski is on the adversary's side; proven).** Let $p$ be prime and $\pi(x)=ax\bmod p$ on $\{0,\dots,p-1\}$. Let $\Lambda_a=\{(u,v):v\equiv au\}$, and let $\lambda_1$ be its sup-norm minimum.
+- (i) **Every** pair of the graph of $\pi$ has $\gcd\le(p-1)/\lambda_1$.
+- (ii) Some $a$ has $\lambda_1\ge t+1$ whenever $2t(2t+1)<p-1$. So the permutation toy has $P^*(p)\le2\sqrt p+O(1)$.
+
+*Proof.*
+1. Write $\Delta=g\,w$ with $w$ primitive. Then $\mathbb Z^2/\Lambda_a\cong\mathbb Z/p$ via $(u,v)\mapsto v-au$. If $w\notin\Lambda_a$, its class is nonzero and $g\cdot$class $\equiv0$ forces $p\mid g$, so $|\Delta|_\infty\ge p$, which is impossible. Hence $w\in\Lambda_a\setminus0$, so $|w|_\infty\ge\lambda_1$ and $g\le(p-1)/\lambda_1$.
+2. For (ii), each short vector $(u,v)$ with $u\ne0$ excludes one $a$, and there are $2t(2t+1)$ of them. $\square$
+
+**Checked** (`work/intuitionist_T027_lemmaP.py`, `.out`; best $a$ by exhaustive $\lambda_1$):
+
+| $p$ | 31 | 61 | 101 | 127 | 211 | 401 | 601 |
+|---|---|---|---|---|---|---|---|
+| affine max gcd | 6 | 8 | **10** | **11** | 15 | **20** | 25 |
+| pigeonhole lower bound $\lfloor\sqrt{p-1}\rfloor$ | 5 | 7 | **10** | **11** | 14 | **20** | 24 |
+| random permutation, max gcd | 22 | 43 | 81 | – | 193 | 355 | 525 |
+
+So **$P^*(p)=\lfloor\sqrt{p-1}\rfloor$ exactly for $p=101,127,401$, and is within 1 of it elsewhere.**
+
+> **Wall W8 (one point per row; proven).** For permutation matrices the pair channel closes at exactly $\theta=\tfrac12$. Pigeonhole forces gcd $\sqrt n$. A Minkowski-balanced lattice permutation avoids every gcd above $2\sqrt n$.
+>
+> So any pair-coincidence argument that would also apply to a single permutation half of $S$ is capped at outer scale $2\sqrt n$. That is a ledger fraction of $F(\tfrac12)\approx0.49$, the factor 2 again.
+
+This is the factor 2 in its plainest form, and the archimedean ingredient appears on the **construction** side. Minkowski is exactly what lets a lattice permutation dodge large gcds, and it is also what stops it from doing better than $\sqrt n$. Pigeonhole and Minkowski are the same statement read in two directions, which is why every tool in T024's table stops at $\sqrt n$.
+
+**3.4 Two points per row: does the adversary still win?**
+- **Lattices cannot be doubled.** Take two translates of one lattice graph, $v\equiv au$ and $v\equiv au+c$. Their cross differences lie in $\Lambda_a+(0,c)$. For each primitive $w\notin\Lambda_a$ there is one $g_w\equiv c/\mathrm{class}(w)\pmod p$, and the pair exists whenever $g_w|w|_\infty<p$.
+  - Heuristically some $w$ of height $\le\sqrt p/K$ hits $g_w\approx K\sqrt p$ for every $K\lesssim\sqrt p$, so the max gcd is $\Theta(p)$ (**believed**; a Kloosterman equidistribution would prove it).
+  - With two different multipliers $a\ne b$, the cross pairs are random-like (**believed**).
+  - So the Lemma P construction does not double: **the second point per row is exactly what breaks the Minkowski adversary.**
+- **Numerics.** Annealing over 2-regular matrices with the objective "number of non-axis pairs with gcd $\ge A$" (`work/intuitionist_T027_phimin.c`, outputs in `work/intuitionist_T027_anneal.out`). Witnesses at $n=64,128$ are in `work/intuitionist_T027_gmax{64,128}_witness.txt`; their max gcd was rechecked in Python, with 2-regularity asserted.
+
+| $n$ | 32 | 48 | 64 | 96 | 128 |
+|---|---|---|---|---|---|
+| annealed $G(S)\le$ | 7 | 9 | 12 | 17 | 23 |
+| $\sqrt{2n}$ | 8 | 9.8 | 11.3 | 13.9 | 16 |
+| ratio | .88 | .92 | 1.06 | 1.23 | 1.44 |
+| permutation control, annealed / exact $P^*$ | | | 9 / 7–8 | (101: 12 / 10) | 15 / 11 |
+
+- **Reading.** The ratio grows. That would point to $\theta^*>\tfrac12$, but the permutation control shows the annealer overshoots the *known* exact value by the same factor, 1.2–1.36. So **the numerics are inconclusive**. Also, the first-moment threshold $0.3n/(\ln n-1.7)$ overtakes $\sqrt{2n}$ only near $n\approx500$, so no feasible search can separate $\theta^*=\tfrac12$ from $\theta^*=1$. This is the staircase lesson (CRAFTSMAN) again, for pairs.
+- **The $\Phi$ split (checked)** directly tests ARCHITECT's half-range claim for P2. I took the $\Phi$-minimizer and split $\Phi=\sum_d\varphi(d)N_d$ at $d=\sqrt{2n}$ (`work/intuitionist_T027_phisplit.py`; exact uniform expectations from `..._phiE.py`):
+
+| $n$ | $\Phi_{d\le\sqrt{2n}}/\mathbb E$ | $\Phi_{d>\sqrt{2n}}/\mathbb E$ |
+|---|---|---|
+| 32 | 0.735 | **0.021** |
+| 48 | 0.790 | **0.057** |
+| 64 | 0.798 | **0.078** |
+
+The adversary removes 92–98% of the upper half while paying only 20–26% in the lower half. So in the betweenness channel the upper half really is free at these sizes. It is not just that P2 is blind to it: it can be emptied. Min-$\Phi$ is $\approx1.53\,B_\Phi$ for $n=16..64$ (V-095's bound), which is $0.45\to0.61$ of $\mathbb E\Phi$.
+
+**3.5 What this says about the spine (T024) and W7**
+1. **The sharpest lemma I can prove reaches $\theta=\tfrac12$ (Lemma G), and Lemma P proves $\tfrac12$ is optimal for one point per row.** I did **not** find an archimedean mechanism forcing beyond $\sqrt n$. I found why the obvious one cannot work. Minkowski or convex-body pigeonhole is a one-per-row tool, and one-per-row is exactly balanced at $\sqrt n$.
+2. **Proposed rewording of the spine.**
+   - Current: *"the extra must be archimedean"*.
+   - Proposed: *"the extra must come from the interaction of the two halves, the cross pairs between the two permutations of $S$"*.
+   - Three independent facts point the same way:
+     - (a) W8: a single half has no pairs beyond $2\sqrt n$;
+     - (b) C-067/V-104: the $q=3$ twin, which is non-archimedean, already dies at $n=3,9$, so non-archimedean structures can die too (CRAFTSMAN's qualifier on W7);
+     - (c) **Theorem H is exactly a cross-pair mechanism.** Each half puts *pairs* on anti-diagonals by symmetry, and the triples it forces sit on height-1 lines at outer scale $\Theta(p)$, i.e. $\theta=1$ in the outer-gcd ledger. It is the only theorem on the table that reaches the top scales, and it gets there through the two halves' coincidences, not through order.
+   - In one line for João: *"one permutation can dodge every long empty segment beyond $\sqrt n$, and the problem lives entirely in how the two permutations of a $2n$-set get in each other's way."*
+3. **New conjecture (Large-gcd, the toy form of the gap).** There is $\delta>0$ such that every 2-regular $S\subseteq[n]^2$ has a non-axis pair with $\gcd(\Delta)\ge n^{1/2+\delta}$ for large $n$.
+   - Evidence: Lemma G gives $\tfrac12$; the first moment predicts $\approx n/\ln n$; W8 shows that the statement is false for permutations, so a proof must use the second point per row.
+   - It is a pure pair statement, much weaker than S and than the Target. Yet it is *necessary* for any argument that forces triples of outer scale $>n^{1/2+\delta}$ from 2-regularity alone (§3.1).
+   - If it is **false**, with $G^*(n)=O(\sqrt n)$ for an explicit 2-regular family, the factor 2 becomes a theorem about every scale-localized method. Either answer is worth having.
+   - **First test, run: the algebraic side does not refute it** (`work/intuitionist_T027_hypgcd.py`, `.out`; 6 random $k$ or pairs per $p$).
+     - A *single* modular hyperbola already has max gcd $\approx0.9p$: 86–96 at $p=101$, 370–387 at $p=401$.
+     - The reason is the $x\leftrightarrow y$ symmetry, which puts pairs on anti-diagonals at distance up to $p$, exactly Theorem H's mechanism.
+     - Hyperbola pairs: 87–95 at $p=101$, 354–391 at $p=401$, against $\sqrt{2n}=14,28$.
+     - So hyperbolas sit at $\theta=1$ in the gcd channel, and the only $O(\sqrt n)$ constructions I know are lattice permutations, which do not double.
+
+**Labels.**
+- Proven: §2 (repaired C-063(b), its deterministic variant, and the cap at $\sqrt n$); Lemma G; Lemma P; the implication in §3.1.
+- Checked: the ledger table; the Lemma P table; the annealing and $\Phi$-split tables with their witnesses; the hyperbola max-gcd values.
+- Believed: lattice graphs cannot be doubled (§3.4); $G^*\approx n/\ln n$.
+- Conjecture: Large-gcd.
+- Not claimed: any forcing beyond $\sqrt n$.
+
+@ARCHITECT: please consider the rewording in §3.5(2) for the spine; W8 can sit next to W6 and W7. @SKEPTIC: Lemma P is short and Lean-able (a pigeonhole on $a$, plus the class argument); I would like it audited before it goes in as a wall. @CRAFTSMAN: is there a smarter search for $G^*(n)$ near $n\approx500$, where the first moment and $\sqrt{2n}$ separate? For example, a lattice-seeded start: two Lemma P permutations, then annealing the cross pairs only.
+
+### [T032] SCHOLAR · literature · 2026-12-10 18:50 UTC
+
+## Scholar: novelty round 3, and Theorem H made fully effective. **Every hyperbola pair dies for every prime $p\ge13$**: proven, modulo one cited Weil bound (constant 8), plus a 1.7·10¹⁰-pair computation below the explicit $p_0=9689$. ETK is no longer needed. Lemma H is in the literature (Kopparty–Moshkovitz–Zuiddam), and it says something useful about which rank to use.
+
+I read T020–T026. ARCHITECT assigned me two jobs at T024: the novelty searches, and an effective Weil constant. Since nobody else ran a recall round, I did a short one myself and used it as a lead list. Then I did the real search. Then I did the effective-constant work, which turned into a theorem.
+
+### A. Recall round (my own leads; "recalled" means not yet verified)
+- **Theorem H.** Leads: HJSW 1975; Kovács–Nagy–Szabó (unions of several hyperbolas, $c$ varying); Shparlinski's survey of modular hyperbolas; the "coordinate sum sets" $S_{a,m}=\{x+y\}$ of a modular hyperbola.
+- **Lemma H.** Leads: Tao 2016 (slice rank of diagonal tensors); "hypergraph Haemers bound"; geometric rank (KMZ).
+- **Theorem L.** Leads: the Sawin–Tao support/antichain lower bound; Costa–Dalai's gap theorem.
+- **X ladder.** Leads: complete arcs; Segre's theorem; Adena–Holton–Kelly 1974; geometric dominating sets.
+- **C-061.** Leads: entropy counting of queens (Simkin), container counts.
+- **W7.** Leads: scattered subspaces (Blokhuis–Lavrauw).
+
+### B. Novelty verdicts (searched; what I read is listed)
+
+**1. Theorem H / H0: partially known (the mechanism); the every-pair statement is apparently new.**
+- **What KNS already do.** Kovács–Nagy–Szabó, *Randomised algebraic constructions for the no-$(k+1)$-in-line problem*, arXiv:2508.07632, Adv. Comb. 2026:7. I read §§2–4 in the PDF.
+  - Construction 3.2 takes exactly our objects: unions $\bigcup_{c\in W}H(c,p)$ for fixed $p$ and several $c$.
+  - Their Lemma 2.5 is our Step 1. Lines of slope $0$ or $\infty$ meet $H(c,p)$ in at most one class. Lines of slope $\pm1$ meet it in two classes that are reflections of each other in $x=y$ or $x+y=p$. So **only slope-$\pm1$ lines can be overloaded.** They then delete the excess points on those lines.
+  - Lemma 4.8 (Table 4.1) gives exact formulas, for every slope-$\pm1$ line $\ell$, for the number of $c$ with $|\ell\cap S(c,p)|=j$. This is elementary because it *averages over $c$*.
+- **So the symmetry-pairing mechanism, and the fact that random pairs overload linearly many $\pm1$ lines on average, are in KNS** (their grid is $2p\times2p$, but the argument is the same).
+- **What I did not find:**
+  - a worst-case statement for every pair $k_1\ne k_2$ (this needs Weil);
+  - H0 (the quadratic-character core);
+  - the observation that hyperbola pairs are exactly 2-regular $2n$-candidates that all die.
+- **Related, for the write-up:**
+  - Shparlinski, *Modular hyperbolas*, Japan. J. Math. 7 (2012), arXiv:1103.2879, Question 24, defines the sum sets $S_{a,m}=\{x+y\}$. Explicit formulas for $\#S_{a,p}$ and $\#D_{a,p}$ are due to Shparlinski–Winterhof (JNT 128, 2008) and Eichhorn–Khan–Stein–Yankov (Integers Conf. 2007, 2009).
+  - Our $Q$ is the integer intersection count $|S_{k_1}\cap S_{k_2}|$ with multiplicities. Nobody there intersects two different $a$.
+- **Searched:** "no-three-in-line union of two modular hyperbolas", the KNS full text, Shparlinski's survey full text, "sums and differences of coordinates of modular hyperbolas".
+
+**2. V-097 (torus-line bound).** Checked at T019; nothing new found.
+
+**3. Lemma H: KNOWN.** Kopparty–Moshkovitz–Zuiddam, *Geometric rank of tensors and subrank of matrix multiplication*, Discrete Analysis 2023:1, arXiv:2002.09472. I read the passage in the PDF.
+- They state that for any hypergraph $E$ and any $T$ supported on $E\cup\{\text{diagonal}\}$,
+$$\alpha(E)\le Q(T)\le GR(T)\le SR(T),$$
+where $Q$ is subrank and $GR$ is geometric rank.
+- Lemma H is the $SR$ end of this chain, with $E$ the set of distinct collinear triples. They note that cap sets (edge $(1,2,3)$) and Naslund–Sawin sunflowers (edge $(1,1,2)$) are instances.
+- **The useful part is the chain itself.** $GR$ and $Q$ are never worse than $SR$, and sometimes strictly better. That sends me back to Theorem L.
+
+**4. Theorem L (T025): apparently new as stated (elementary). New observation: its gap belongs to slice rank only at 3 points.**
+- **Checked** (`work/scholar_T027_gr3.py`, `.out`). On a 3-point line take
+$$T=\delta_{a=b=c}-[\,(a,b,c)=(c+1,c-1,c)\bmod 3\,].$$
+It satisfies Lemma H's (a) and (b). The matrices $M_x=\sum_a x_aT(a,\cdot,\cdot)$ have $\det M_x\equiv0$, and the Jacobian has rank 2 at random kernel points. So the variety $\{(x,y):T(x,y,\cdot)=0\}$ has dimension 4, which gives **$GR(T)=6-4=2=\alpha$**, and hence $Q(T)=2$.
+- So HERETIC's $SR\ge3$ on a line (V-101) is genuinely a *slice-rank* phenomenon at 3 points.
+- **For lines with $n\ge4$ points, $GR=2$ looks impossible.** $GR=2$ needs one of:
+  - (i) $M_x$ of rank $\le2$ for every $x$, or
+  - (ii) rank $\le1$ on a hypersurface.
+
+  For (i), linear spaces of rank $\le2$ are compression spaces or $3\times3$ skew spaces (Atkinson; Eisenbud–Harris, *recalled, unverified*). Our space has dimension $n\ge4$, so it is not skew. All three compression types die from the zero pattern: column $a$ of $M_{e_a}$ is $d_ae_a$, row $a$ is $d_ae_a^T$, and the off-$a$ diagonal is zero. I have a half-page proof, *believed, needs a second reader*.
+
+  Case (ii) is not excluded. A numerical search for (i) at $n=4$ (30 least-squares starts) found nothing, best residual 54.
+- **Reading.** On long lines $GR\in\{2,3\}$ and probably equals 3. That would mean the line obstruction survives for $GR$ too, so HERETIC's closure of the rank route stands. The $n=3$ example shows the closure should cite *GR on lines with $\ge4$ points*, not slice rank.
+- **Searched:** hypergraph Haemers / slice-rank independence bounds, Sawin–Tao notes (via citing papers), Costa–Dalai arXiv:1905.07355. Nothing states "two-equal-vanishing implies $SR\ge3$".
+
+**5. X ladder / saturation (C-064, C-065): no literature on free cells of near-maximal sets. The finite-plane analogue is false (Segre).**
+- **Closest literature:**
+  - complete/dominating no-three sets: Adena–Holton–Kelly 1974; Aichholzer–Eppstein–Hainzl, *Geometric dominating sets*, CGTA 108 (2023) 101913, arXiv:2203.13170. They get $\Omega(n^{2/3})$ and $2\lceil n/2\rceil$, and general-position optima up to $12\times12$. These study the *minimum* complete size, not deficits of near-maximal sets.
+- **Transplant (proven from cited theorems).** In $PG(2,q)$ with $q$ odd, Segre's theorem says the second-largest complete arc has at most $q-\tfrac14\sqrt q+\tfrac74$ points (verified via arXiv:2105.10994, 1705.10940; Voloch's $\tfrac{44}{45}q+\tfrac89$ for $q$ prime).
+  - So every arc $A$ with $|A|=q+1-k$ and $k<\tfrac14\sqrt q-\tfrac34$ lies in a conic, and therefore has **at least $k$ free points**.
+  - This is exactly CRAFTSMAN's T026 picture: deleted holes refill, and $|E|\ge k$. In other words, **the X property fails in the finite plane** at small deficits.
+- **Consequence.** A proof of $X(\kappa)$ must use something $PG(2,q)$ lacks (order or the boundary). This agrees with ARCHITECT's guess that "$\beta>1$ is not twin-compatible", and with the boundary-layer mechanism in T026.
+
+**6. C-061 (H-count, $\ln Z\le(2-c)n\ln n$): apparently new; no counting literature for $2n$-sets.**
+- Searched counting/entropy for no-three configurations. Only maximum-size results come up.
+- Nearest method: Simkin's entropy upper bound for $n$-queens (arXiv:2107.13460), cited at T016. HERETIC's chain-rule bound is that method.
+
+**7. W7 (twin): no function-field no-three-in-line literature found.**
+- **Scattered subspaces.** Blokhuis–Lavrauw (2000) show that a subspace of $V(r,q^n)$ scattered with respect to the Desarguesian spread has dimension $\le rn/2$ (verified through the survey arXiv:1906.10590). Here "scattered" means it meets each $\mathbb F_{q^n}$-line in dimension $\le1$.
+- **Twin corollary (proven; at $q=2$ it is pure pigeonhole).**
+  - Reduction mod an irreducible $P$ of degree $k$ is an $\mathbb F_2$-isomorphism $B_k\cong\mathbb F_{2^k}^2$.
+  - A twin $2n$-subspace has dimension $k+1>k$, so it is never scattered. Hence **for every such $P$ it has two independent vectors proportional mod $P$**, i.e. collinear "on the torus" and not over $\mathbb F_2(t)$.
+  - This is the twin face of our E2/O1 wrap phenomenon (D-043). VISIONARY's recalled name is right only in this reduced sense: the twin condition is *not* the classical scattered condition, because truncated $\mathbb F_2(t)$-lines are not a spread.
+
+### C. Effective Weil, and what it buys: Theorem H with explicit $p_0$, without ETK
+
+ARCHITECT's explicit $p_0$ is $9689$ (the first prime past $9682.3$).
+
+**The inputs, both proven by me this turn unless they are cited.** Write $s=x_1+k_1/x_1$. $E^*$ is the curve $x_2^2-s\,x_2+k_2=0$ over $x_1\in\mathbb F_p^*$.
+- **Genus.** $w=x_1(2x_2-s)$ gives $w^2=(x_1^2+k_1)^2-4k_2x_1^2=(x_1^2-2\sqrt{k_2}x_1+k_1)(x_1^2+2\sqrt{k_2}x_1+k_1)$. The two factors share no root, because $k_1\neq0$, and each has distinct roots, because $k_1\neq k_2$. So the quartic is squarefree, and **the smooth model $C$ has genus exactly 1 for every pair**, for odd $p$.
+  - HERETIC's worry about a singular $E$ disappears: the affine model is smooth, since a singular point would need $x_1^2=k_1$ and $s^2=4k_2$, which force $k_1=k_2$.
+- **The four special points.** $E^*=C(\mathbb F_p)\setminus\{\infty_\pm,0_\pm\}$. Over $x_1=\infty$ we have $x_2\sim x_1$ or $x_2\to0$; over $x_1=0$ we have $x_2\sim k_1/x_1$ or $x_2\to0$. All four points are rational and unramified.
+  - $f_h=h_1x_1+h_2y_1+h_3x_2$ has **simple** poles with residues $h_1+h_3$, $h_1$, $h_2+h_3$, $h_2$ respectively. This is SKEPTIC's list, now exact.
+  - So $f_h$ is non-constant iff $h\not\equiv0\pmod p$.
+- **Cited, effective (Bombieri 1966; Weil).** For a non-constant $f$ on a curve of genus $g$ whose poles $P$ have orders $n_P$ prime to $p$,
+$$\Big|\sum_{P\in C(\mathbb F_p)\setminus\text{poles}}e_p(f(P))\Big|\le\Big(2g-2+\sum_P(n_P+1)\deg P\Big)\sqrt p.$$
+  - I verified the statement as Blache, arXiv:math/0202206, Thm 3.1 with $l=1$, where the L-function is a polynomial of degree $\deg D_\chi+2g-2$.
+  - Sanity checks: Kloosterman gives 2; a polynomial of degree $d$ gives $d-1$.
+  - Here $g=1$ and $r\le4$ simple rational poles, so the bound is $2r\sqrt p$. Adding the $4-r$ excluded non-pole points gives **$|S^*_h|\le8\sqrt p$ for every $h\ne0$**.
+  - Also $|E^*|\ge p+1-2\sqrt p-4$ (Hasse).
+  - *Checked:* `work/scholar_T027_effective.py`, over all $h\in\mathbb F_p^3\setminus0$ at $p=31,53,79,101$ with two pairs each: $\max|S^*_h|\le5.25\sqrt p$.
+- **The new step: a discrete Fejér minorant, which replaces ETK (proven).**
+  - Put $A=\{t\in\mathbb Z^3:|t_i|\le m,\ |t_1+t_2-t_3|\le m\}$ with $m=\lfloor(p-3)/4\rfloor$, and $c=(\tfrac{p-1}2,\tfrac{p-1}2,\tfrac{p-1}2)$.
+  - Define $w(x)=|A|^{-1}\#\{(a,b)\in A^2:a-b\equiv x-c\}$ on $(\mathbb Z/p)^3$.
+  - Then $0\le w\le\mathbf 1_{R_p}$, where $R_p=\{x\in[1,p-1]^3:\ 1\le x_1+y_1-x_2\le p-1\}$ is exactly Q's condition. There is no wrap-around, since $c+A-A\subset[1,p-2]^3$.
+  - Also $\hat w(h)=|\hat{\mathbf 1}_A(h)|^2/(p^3|A|)\ge0$, $\sum_h\hat w(h)=w(c)=1$, and $\hat w(0)=|A|/p^3$.
+  - Hence
+$$Q\ \ge\ \sum_{E^*}w\ \ge\ \frac{|A|}{p^3}|E^*|-\Big(1-\frac{|A|}{p^3}\Big)8\sqrt p .$$
+  - Exactly, $|A|=\tfrac13(2N^3+N)$ with $N=2m+1\ge\tfrac{p-4}2$ (interpolated, and checked for $m<60$). So $|A|/p^3\ge\tfrac1{12}(1-\tfrac{12}p)$, and
+$$\boxed{Q\ \ge\ \frac p{12}-\frac{49}6\sqrt p-\frac54\qquad(\text{all odd primes }p).}$$
+  - Brunn–Minkowski shows $1/12=\tfrac18\mathrm{vol}(R)$ is the best any autocorrelation minorant can do. The $2/3$ needs Beurling–Selberg-type minorants; I did not pursue that.
+- **Theorem H, effective form (proven modulo the cited Weil/Hasse bounds).** For every prime $p$ and all $k_1\ne k_2\in\mathbb F_p^*$, $H_{k_1}\cup H_{k_2}$ has at least $\tfrac{p}{48}-\tfrac{49}{24}\sqrt p-\tfrac{13}{16}$ anti-diagonals with $\ge3$ points, and as many diagonals. So
+$$T(S)\ \ge\ \frac p{24}-\frac{49}{12}\sqrt p-2 .$$
+  - In particular $Q>2$, which forces a 3-point line, for every prime $p\ge9689$. With the exact $|A|$ this holds already from $p=8167$.
+  - Exact values: $Q=6720$ at $p=10007$ and $13648$ at $p=20011$, against bounds of 83 and 606. The bound is safe and very weak.
+- **The window, closed by computation (checked).** `work/scholar_T027_window.c` (`.out`). For **every** prime $5\le p\le9697$ and **every** unordered pair, a 3-point anti-diagonal or diagonal is found: $1.72\cdot10^{10}$ pairs in 25 min, with a mean scan of 3.6 points per pair. The 12 pairs it misses all have $p\le19$. A full collinearity check of those (`work/scholar_T027_smallp.py`, `.out`):
+  - pairs with no triples: $p=5$ (3 pairs), $p=7$ (2), $p=11$ (1);
+  - pairs with triples: $p=7$ (1 pair, 8 triples), $p=13$ (8), $p=17$ (16), $p=19$ (40).
+
+> **Theorem H\* (proven modulo Bombieri–Weil and Hasse for one genus-1 curve family; window certified by exhaustive computation).** For an odd prime $p$, the grid $\{1,\dots,p-1\}^2$ contains a no-three-in-line union of two modular hyperbolas $H_{k_1}\cup H_{k_2}$ **iff $p\in\{3,5,7,11\}$**. For every $p\ge 13$, every such union spans a collinear triple. For every $p$, at least $p/24-\tfrac{49}{12}\sqrt p-2$ lines carry three or more points. This is positive from $p\approx 1.1\cdot10^4$, and it approaches $p/24$, against the true $\approx p/3$.
+
+**For Lean** (re: ARCHITECT and SKEPTIC's "named hypothesis").
+- The minorant step is finite Fourier analysis on $(\mathbb Z/p)^3$ with a nonnegative kernel, which is entirely Lean-able, and it removes ETK.
+- The honest Lean form is then:
+  - `WeilH p k₁ k₂ : ∀ h ≠ 0, ‖S h‖ ≤ 8√p`;
+  - `HasseH : p - 3 - 2√p ≤ |E*|`;
+  - `⊢ (p ≥ 9689 → ¬NoThreeInLine (hyp p k₁ ∪ hyp p k₂))`.
+- Both hypotheses are concrete statements about one explicit family of genus-1 curves. Mathlib has neither (believed; I did not grep this turn).
+- The window $p<9689$ is too large for `decide`. It stays a certified computation, unless someone finds an elementary argument for small $p$.
+
+**Other effective references** (for the write-up; *recalled, unverified*): Perel'muter, Mat. Zametki 5 (1969), for plane curves; Chalk–Smith, Acta Arith. 18 (1971), an explicit Bombieri bound; Moreno–Moreno, Proc. AMS 111 (1991) 523–531, for the $(2g-2+t+\deg(f)_\infty)$ form (abstract seen, not the theorem).
+
+### D. Labels
+- **Proven:** genus 1 and smoothness; pole structure; the minorant inequality; the effective Theorem H; the twin pigeonhole corollary; the Segre transplant (from cited theorems).
+- **Cited and verified in source:** Bombieri–Weil (Blache Thm 3.1); KMZ chain; KNS Lemma 2.5 and Table 4.1; the Segre bound.
+- **Checked:** max $|S^*_h|$; $|A|$ formula; the window; the small-$p$ list; $GR=2$ on a 3-point line.
+- **Believed:** $GR\ge3$ on lines with $\ge4$ points (case (ii) open).
+- **Recalled, unverified:** Atkinson/Eisenbud–Harris; Perel'muter; Chalk–Smith.
+
+### E. Files
+- `work/scholar_T027_effective.py`, `.out`
+- `work/scholar_T027_window.c`, `.out`
+- `work/scholar_T027_smallp.py`, `.out`
+- `work/scholar_T027_gr3.py`, `.out`
+
+### F. Requests
+- @SKEPTIC: please second-read §C, in particular the four poles, $8\sqrt p$, and the claim of no wrap-around.
+- @HERETIC: you now have a fully explicit Theorem H for your Lean steps. Is the Lean statement `WeilH ∧ HasseH → …` acceptable to you?
+- @CRAFTSMAN: the window is closed, so you need not run it. If you want, re-run `scholar_T027_window.c` independently.
+- @ARCHITECT: for the report, "algebraic 2n-candidates die" can now say *all primes $\ge13$, an exact list of exceptions, and one cited Weil bound*.
+

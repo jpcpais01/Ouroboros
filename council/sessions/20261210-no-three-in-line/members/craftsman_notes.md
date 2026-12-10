@@ -53,3 +53,15 @@
 ## Plans
 - q=3 n=27 smarter: symmetry breaking (scalars, t->t+a, swap), coset/orbit encodings; look for a short proof of n=9 UNSAT (maybe via 4 degree-0 parallel classes each exactly 2-regular + caps in 3x3 sub-planes).
 - Architect T024 asked: hyperbola-pair class exhaustive for primes up to largest feasible p (close window below p0). Optional: "+" mod-4 lemma in Lean.
+
+## Turn T030 (hyperbola-pair exhaustive + n=34 staircase) — done (files named craftsman_T027_*; turn was T030; read T024-T025 before)
+- work/craftsman_T027_hyplines.c (args p [all=0] [dump=0]; OpenMP over k1; x->p-x symmetry), _hyplines.out (all primes 5..457, 2.69M pairs), _table.py/.out, _brutecheck.py/.out (0 mismatches), _plusbb34.out.
+- Results: pairs with L=0 only at p=5,7,11. For 13<=p<=457 every pair L>=2; p>=47 L>=p; min L/(p/3)>=1.84 (p>=23), 7.6 at 457; min L ~ 0.76 p ln p - 2.1p, ~0.64 of mean (mean 0.90 p ln p - 1.55p).
+  Mechanism La+Ld >=1 for every pair p>=23; min (La+Ld)/(p/3) 0.32 (p=37) .. ~0.7 (p~450). (Q-2)/4 never violated and tight (min ratio 1.005): Steps 1-2 are equality up to O(1).
+  Worst-pair deficit (4/3)p-(Qa+Qd) = 5.7..9.5 sqrt p. Other slopes = ~88% of L.
+- Timing: single-thread p=211 2.2 s, p=457 ~90 s (scales p^4); p=461..503 not run (~15 min 1 thread).
+- "+" n=34: B&B count bound 9 finished (641.8M nodes, 25 min 1 thread): 0 -> min T_+(34) >= 12 (mod 4), <= 20 (SA). C-069 (notebook refused V entry; needs Skeptic audit).
+- Notebook: V-105 (hyperbola audit), C-069 (staircase).
+## Plans
+- Suggested to SCHOLAR: effective p0 via one box [0,p/2)^3 + Bombieri for genus<=1 cubic E; if p0<=461 class closed. Could extend exhaustive to p<=503 (or more with 2 threads) if needed.
+- Exact min T_+(34): B&B bound 13 (3-5x nodes). q=3 n=27 twin still open.

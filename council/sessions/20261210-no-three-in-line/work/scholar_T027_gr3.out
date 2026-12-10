@@ -1,0 +1,6 @@
+det M_x = 0
+rank M_x = 2  Jacobian rank at (x,y) = 2  => local dim = 4
+rank M_x = 2  Jacobian rank at (x,y) = 2  => local dim = 4
+rank M_x = 2  Jacobian rank at (x,y) = 2  => local dim = 4
+det, other contraction: 0
+det, other contraction: 0

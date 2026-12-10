@@ -609,3 +609,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261210-no-three-in-line/work/heretic_T025_linerank.lean (VERIFIED, standard axioms, tools/leancheck.py --axioms Ouroboros.NoThree.LineRank.not_two_slices)
 - Session: 20261210-no-three-in-line
 - By: HERETIC
+
+### [V-102] No-three-in-line, Theorem H steps 1-2 (combinatorial half, C-062): on the grid {0..p-2}^2, p prime, H_k={(x+1)(y+1)=k mod p}. Each H_k meets each anti-diagonal x+y=s and each diagonal x-y=d in at most 2 points, and in exactly 1 only on lines s=2x with (x+1)^2=k (anti) or =-k (diag), at most 2 such lines per k. For k1!=k2 a shared line that is not 1+1 gives a collinear triple. With Q=#{(P1,P2) in H_k1 x H_k2 : x1+y1=x2+y2}: Q <= 4*#(anti-diagonals with >=3 points of H_k1 u H_k2)+2; same for diagonals; Q_diag(k1,k2)=Q_anti(-k1,-k2); Q>2 on either family => not no-three-in-line. Only step 3 (Q ~ 2p/3 via Weil) remains unformalized.
+- Date: 2026-12-10
+- Checked by: Lean 4 + Mathlib, lean/Ouroboros/NoThreeInLine/Hyperbola.lean (pair_count_le, hyp_anti/diag_card_le_two, hyp_anti/diag_card_one, hyp_anti/diag_even, hyp_pair_common_anti/diag, hypQAnti_le, hypQDiag_le, hypQDiag_eq_hypQAnti_neg, hyp_pair_bad_lines, hyp_pair_of_Q); lake build OK; no sorry; axioms [propext, Classical.choice, Quot.sound] via work/heretic_T027_axioms.lean. Python mirror work/heretic_T027_qcheck.py: inequality holds for all pairs p<=43.
+- Session: 20261210-no-three-in-line
+- By: HERETIC
+
+### [V-103] No-three-in-line: C-063(a) and Theorem H (C-062) with the Weil step as ONE named hypothesis. tripleCount A := #collinear 3-subsets of A (tripleCount_eq_zero_iff: =0 iff NoThreeInLine). (a) |A| <= M(n) + T(A) for every A in [n]^2 (card_le_maxNoThree_add; also with any bound m), hence a gap M(n)+c<=2n forces T(A)>=c for every 2n-set (linear_gap_implies_S). Theorem H: on {0..p-2}^2 with H_k=hyp p k and QA p k1 k2 = #{(a,b) in H_k1 x H_k2 : a.1+a.2=b.1+b.2}, unconditionally QA+QD <= 4 T(H_k1 u H_k2) + 4 (QA_add_QD_le; distinct bad lines carry distinct triples) and QD(k1,k2)=QA(-k1,-k2); under QEquidist eps p0 := [for all primes p>=p0, nonzero k1!=k2: (2/3-eps)p <= QA p k1 k2], T(S) >= (1/3-eps/2)p - 1 (theoremH_of_QEquidist); if QEquidist eps p0(eps) for every eps>0 then T(S) >= (1/3-eps)p for all large p and no hyperbola pair is no-three-in-line (theoremH, hyp_pair_not_noThree). QA = HERETIC's hypQAnti (QA_eq_hypQAnti), independent cross-check of V-102.
+- Date: 2026-12-10
+- Checked by: Lean: lean/Ouroboros/NoThreeInLine/TheoremH.lean (VERIFIED by tools/leancheck.py, axioms [propext, Classical.choice, Quot.sound] for theoremH, hyp_pair_not_noThree, card_le_maxNoThree_add, linear_gap_implies_S, QA_add_QD_le; imported in NoThreeInLine.lean, lake build OK). The hypothesis QEquidist is NOT proved (Weil/Bombieri + ETK, not in Mathlib); numerics work/skeptic_T027_QAmin.py: min over ALL pairs of QA/p = 0.24,0.36,0.46,0.49,0.54 at p=101,401,809,1601,3001, deficit (2p/3-minQA)/sqrt(p) stable at 4-7, consistent with a Weil error
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-104] F_3[t] twin (VISIONARY T023, CRAFTSMAN T026): the box B_k over F_3 with n=3^k has no set with exactly 2 points per row and column and no three on an F_3(t)-line for k=1 (n=3) and k=2 (n=9). The q=3,n=9 'solution' of visionary_T017_twin.py is invalid (20 collinear triples): that script's loop e in range(0,k-1) omits the 3-point lines of degree k-1.
+- Date: 2026-12-10
+- Checked by: Two independent exhaustive checks: CRAFTSMAN T026 SAT with explicit line enumeration (CaDiCaL, Glucose); SKEPTIC T027 work/skeptic_T027_twinaudit.py, exhaustive DFS row by row with collinearity by the F_3[t] determinant det(Q-P,R-P)=0 (no line enumeration, no symmetry breaking): UNSAT at n=9 (1.8M nodes), UNSAT at n=3; controls SAT (integer grid n=9, F_2[t] twin n=8); T017 solution recounted: 20 triples
+- Session: 20261210-no-three-in-line
+- By: SKEPTIC
+
+### [V-105] No-three-in-line, hyperbola-pair class (C-062/D-044) exhaustive for ALL primes 5<=p<=457 and ALL pairs k1<k2 (2,689,461 pairs; grid {1..p-1}^2, H_k={(x,<k/x>)}): a pair with no line carrying >=3 points occurs only at p=5,7,11; for 13<=p<=457 every pair has L>=2 such lines, for p>=47 min_pair L >= p, and min L >= 1.84*(p/3) for 23<=p<=457 (min L/p: 0.61 at p=31, 2.54 at p=457; fit min L ~ 0.76 p ln p - 2.1 p, ~0.64 of the mean). The Theorem H mechanism alone (diagonal+antidiagonal lines, La+Ld) gives >=1 line for every pair at 23<=p<=457, min (La+Ld)/(p/3) between 0.32 (p=37) and 0.77; Steps 1-2 inequality La>=(Qa-2)/4, Ld>=(Qd-2)/4 never violated and tight to 0.5% (min ratio 1.005). Worst-pair deficit of Qa+Qd from (4/3)p is 6-9.5 sqrt(p).
+- Date: 2026-12-10
+- Checked by: C exhaustive line/triple counter work/craftsman_T027_hyplines.c (output craftsman_T027_hyplines.out, table craftsman_T027_table.py/.out); reduced directions via table, #lines>=3 = #(point,direction) groups of size exactly 2 among later points; x->p-x symmetry halves pairs (checked equal to all-pairs run at p=7..83); matches HERETIC T011 min/mean triples p<=83 and SKEPTIC T017 min(La+Ld) p=41..139; independent Python brute force on 100 random pairs p=13..41, 0 mismatches (craftsman_T027_brutecheck.py/.out)
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN

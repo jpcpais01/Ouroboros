@@ -1,0 +1,39 @@
+# INTUITIONIST T027: annealing runs of intuitionist_T027_phimin.c (args: n iters seed T0 [A]); PERM=1 = permutation matrices
+## min Phi (A=0), runs: n iters seed=T0 T0
+phi_16_10.out: random_sample_Phi 320 n 16 final 160 check 160 best 158 
+phi_16_3.out: random_sample_Phi 354 n 16 final 152 check 152 best 150 
+phi_24_10.out: random_sample_Phi 1030 n 24 final 502 check 502 best 502 
+phi_24_3.out: random_sample_Phi 938 n 24 final 502 check 502 best 502 
+phi_32_10.out: random_sample_Phi 1916 n 32 final 1152 check 1152 best 1152 
+phi_32_3.out: random_sample_Phi 2012 n 32 final 1168 check 1168 best 1146 
+phi_48_15.out: random_sample_Phi 5636 n 48 final 3376 check 3376 best 3376 
+phi_48_5.out: random_sample_Phi 6100 n 48 final 3384 check 3384 best 3336 
+phi_64_15.out: random_sample_Phi 11586 n 64 final 7074 check 7074 best 7026 
+phi_64_5.out: random_sample_Phi 11586 n 64 final 7064 check 7064 best 6990 
+phiB_32.out: n 32 final 1178 check 1178 best 1150 
+phiB_48.out: random_sample_Phi 5616 n 48 final 3344 check 3344 best 3344 
+phiB_64.out: random_sample_Phi 11322 n 64 final 6922 check 6922 best 6922 
+## Phi split of minimizers (intuitionist_T027_phisplit.py)
+n=32 sqrt(2n)=8.00  set: Phi_lo=1168 Phi_hi=10 maxgcd=14 | E: lo=1588.6 hi=475.6 | lo/Elo=0.735 hi/Ehi=0.021
+n=48 sqrt(2n)=9.80  set: Phi_lo=3256 Phi_hi=88 maxgcd=21 | E: lo=4119.4 hi=1551.2 | lo/Elo=0.790 hi/Ehi=0.057
+n=64 sqrt(2n)=11.31  set: Phi_lo=6684 Phi_hi=238 maxgcd=19 | E: lo=8380.3 hi=3035.8 | lo/Elo=0.798 hi/Ehi=0.078
+## max-gcd objective: #non-axis pairs with gcd>=A at end (final) and min seen (best); 2-regular
+gmax128.out: n 128 final 55 check 55 best 55
+gmax128_18.out: n 128 final 56 check 56 best 56
+gmax128_20.out: n 128 final 21 check 21 best 17
+gmax128_24.out: n 128 final 0 check 0 best 0
+gmax64.out: n 64 final 0 check 0 best 0
+gmax96_16.out: n 96 final 8 check 8 best 8
+g48_10.out: n 48 final 0 check 0 best 0
+g48_11.out: n 48 final 0 check 0 best 0
+g96_17.out: n 96 final 1 check 1 best 1
+g96_18.out: n 96 final 0 check 0 best 0
+g128_21.out: n 128 final 14 check 14 best 9
+g128_22.out: n 128 final 4 check 4 best 2
+## permutation control (PERM=1)
+p64_10.out: n 64 final 0 check 0 best 0
+p64_9.out: n 64 final 1 check 1 best 0
+p128_13.out: n 128 final 22 check 22 best 12
+p128_14.out: n 128 final 7 check 7 best 5
+p128_16.out: n 128 final 0 check 0 best 0
+## n=101 perm: A=11 final 14 best 9; A=12 final 8 best 3; A=13 final 0 (run inline)

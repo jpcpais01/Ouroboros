@@ -365,3 +365,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Computationally false at n=40,80,120,160: annealed no-three sets with |A|=1.5n have 68,118,166,189 free cells (deficit 20..80; surplus 48..109), independently rechecked in pure Python (work/craftsman_T024_verify_sa.py, witnesses craftsman_T024_k1sa_150_n*_witness.txt). Deleting n/2 annealed points from Flammenkamp 2n solutions gives surplus ~1.3n (n=20..52). Not proven false for all large n. HJSW sets themselves satisfy it (free 0.15-0.3 of the deficit, p<=401).
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+
+### [D-054] Single-modulus Kakeya/permutation-graph lift (Cooper-Solymosi / Li 0805.0410 transplant: F_q permutation graphs have >=(q-1)/2 collinear triples) as a proof of the Target via one modulus
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: W6 (SCHOLAR T019, work/scholar_T018_twohyperbolas.py): two-hyperbola sets are 2-regular, satisfy every single-modulus torus cap 2|u|_1 (p=11..53), yet are integer-collinear only on +-1 lines; single-modulus collinearity information cannot see integer triples. Adelic repair short by a factor 2 in log-mass.
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR
+
+### [D-055] Local switching (2-switch rigidity) and hyperoval-parity lifts as levers on 2n configurations
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: SCHOLAR T019 (work/scholar_T018_switch.py): valid n=26,28 configurations are isolated under 2-switches (every switch creates >=3 triples, mean ~9), so local moves carry no global information; the hyperoval lift only reproduces the trivial 2n bound.
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR

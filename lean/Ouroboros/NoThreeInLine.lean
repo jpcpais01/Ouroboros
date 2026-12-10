@@ -4,6 +4,8 @@ import Ouroboros.NoThreeInLine.Affine
 import Ouroboros.NoThreeInLine.TorusLine
 import Ouroboros.NoThreeInLine.Extension
 import Ouroboros.NoThreeInLine.Hyperbola
+import Ouroboros.NoThreeInLine.TheoremH
+import Ouroboros.NoThreeInLine.LineRank
 
 /-!
 # No-three-in-line (session 20261210-no-three-in-line): the barrier package
@@ -28,5 +30,18 @@ import Ouroboros.NoThreeInLine.Hyperbola
   ARCHITECT T024): two modular hyperbolas `(x+1)(y+1) ≡ k₁, k₂ (mod p)` with `k₁, k₂` both squares
   (`hyp_pair_of_squares`, diagonal), or `-k₁, -k₂` both squares (`hyp_pair_of_neg_squares`, anti-diagonal),
   never form a no-three-in-line set; for `p ≡ 3 (mod 4)` this covers every pair of equal quadratic
-  character (`hyp_pair_same_char_three_mod_four`).
+  character (`hyp_pair_same_char_three_mod_four`). Steps 1–2 of Theorem H (HERETIC T027): each `H_k` meets
+  each anti-diagonal / diagonal in 0 or 2 points except at most two lines through `(x,x)` resp. `x + y = p - 2`;
+  `Q ≤ 4 · #(lines with ≥ 3 points) + 2` with `Q` the combinatorial pair count (`hypQAnti_le`, `hypQDiag_le`,
+  `hypQDiag_eq_hypQAnti_neg`), and `Q > 2 ⇒` not no-three-in-line (`hyp_pair_of_Q`).
+* `Ouroboros.NoThreeInLine.LineRank` (HERETIC T025, V-101; namespace `Ouroboros.NoThree.LineRank`): Theorem L,
+  a tensor with nonzero diagonal vanishing on all two-equal triples of a ≥ 3-point set is not a sum of two
+  slices (`not_two_slices`); slice rank 3 is attained in characteristic ≠ 2 (`lineTensor_lineH`,
+  `lineTensor_three_slices`).
+* `Ouroboros.NoThreeInLine.TheoremH`: (SKEPTIC T028) `tripleCount` (= `T(A)`, collinear 3-subsets;
+  `tripleCount_eq_zero_iff`), C-063(a) `card_le_maxNoThree_add` (`|A| ≤ M(n) + T(A)`) and
+  `linear_gap_implies_S`; Theorem H with the Weil step as the named hypothesis `QEquidist ε p₀`
+  (`(2/3 - ε) p ≤ QA p k₁ k₂` for primes `p ≥ p₀`): `QA_add_QD_le` (`QA + QD ≤ 4 T(S) + 4`, unconditional),
+  `QD_eq_QA_neg`, `theoremH_of_QEquidist`, `theoremH` (`T(S) ≥ (1/3 - ε) p` for large `p`),
+  `hyp_pair_not_noThree`; `QA_eq_hypQAnti`, `QD_eq_hypQDiag` tie it to HERETIC's `Hyperbola.lean`.
 -/

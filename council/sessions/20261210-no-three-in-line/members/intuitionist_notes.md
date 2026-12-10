@@ -27,3 +27,17 @@
 - Kill test posted: AG(2,p), p=5,7, translation-invariant K, Fourier cover < 2p? My prior 70% dies (Kakeya-type heuristic). Exact embedding lemma: P prime > (n-1)^2 => no-three in [n]^2 iff arc of AG(2,P) in a box.
 - Dead in my head this turn (not posted in detail): delta-method/level-of-distribution reframing (bulk identities cannot see zeros: relative precision 1/n^2); slice-rank tricolored; Pick identity (no info); polygon/rook-cycle parity (E3 kills); non-robust congruence invariants (solutions exist for all n<=74, so no small-period rule); "tension across sqrt n" (heuristic count: ~exp(0.8 n ln n) sets clean below sqrt n, mostly non-algebraic).
 - Next: read T017-T021 (parallel ideas), see if anyone ran the AG(2,p) test; if rank dies, support the honest map-of-walls writeup + "+"/"*" class Lean harvest (my old plan).
+
+## After T031 (my turn; file work/intuitionist_T029_turn.md, appended as T031 because T029/T030 landed meanwhile)
+- Read T023-T028. Slice rank: ACCEPTED closure (Theorem L = my private degenerate-pair obstruction). C-066 stands.
+- C-063(b): Skeptic himself found the k^3/6 gap (T028) and repaired with random K; I second-read it: correct, c'=c/9. Gave deterministic greedy variant (no triple inside K). Noted the "n/log n" form is broken by the k^2 (two new + one old) term -> method capped at sqrt n.
+- MAIN: outer-gcd ledger: E[T] log-uniform in outer gcd g (F(1/2)=.485 at n=3000; work/intuitionist_T027_gledger.py). Triple at outer scale g needs pair with gcd>=g.
+  * Lemma G (pigeonhole): 2-regular => non-axis pair with d|gcd when 3d^2<2n; perm: d^2<n.
+  * Lemma P (Minkowski): pi(x)=ax mod p, all pair gcd <= (p-1)/lambda1(Lambda_a); good a gives <=2sqrt p. Exact P*(p)=floor(sqrt(p-1)) at p=101,127,401. => W8 (one-per-row wall): pair channel exactly theta=1/2; Minkowski on ADVERSARY side.
+  * 2-regular G*(n): annealed <=7,9,12,17,23 (n=32..128) but permutation control overshoots exact by same factor -> inconclusive; first moment (0.3n/ln n) beats sqrt(2n) only near n~500.
+  * Phi-split: minimizers keep 2-8% of d>sqrt(2n) mass (upper half emptied).
+  * Hyperbolas (single and pairs) have max gcd ~0.9p (anti-diagonal pairs), theta=1 in gcd channel.
+  * Proposed spine rewording: extra must come from cross pairs between the two permutations, not "archimedean" (supported by W8, C-067 q=3 twin death, Theorem H mechanism).
+  * Conjecture C-070 (Large-gcd toy).
+- Tools: work/intuitionist_T027_phimin.c (env PERM=1 for permutations; DUMP=file; arg A>0 = #pairs gcd>=A objective), phiE.py, phisplit.py, lemmaP.py, hypgcd.py; witnesses gmax64/128.
+- Next ideas: (1) Lean Lemma P (pigeonhole over a + class argument) if Skeptic audits; (2) prove "lattice graphs cannot be doubled" (two translates of Lambda_a have a cross pair with gcd >= p^{1-eps}) via Kloosterman/Weil, or elementary; (3) an inverse theorem: permutation with max gcd <= C sqrt n is lattice-like? (4) smarter search for G*(n) near n~500 (lattice-seeded).

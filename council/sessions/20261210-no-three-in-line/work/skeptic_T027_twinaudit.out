@@ -1,0 +1,5 @@
+integer n=9: SAT  nodes=306125  1.5s [0, 3, 13, 15, 21, 24, 28, 34, 36, 38, 46, 52, 59, 62, 67, 71, 74, 77]
+twin q=2 k=3 (n=8): SAT  nodes=9  0.0s [0, 1, 8, 9, 20, 21, 28, 29, 38, 39, 46, 47, 50, 51, 58, 59]
+twin q=3 k=1 (n=3): UNSAT  nodes=13  0.0s 
+twin q=3 k=2 (n=9): UNSAT  nodes=1822024  8.2s 
+T017 q=3 n=9 'solution': 18 points, rows [2, 2, 2, 2, 2, 2, 2, 2, 2] cols [2, 2, 2, 2, 2, 2, 2, 2, 2] collinear triples (det test): 20

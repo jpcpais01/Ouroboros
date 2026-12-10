@@ -30,3 +30,15 @@
 - Open doubts to re-check: ETK/polytope approximation step (M=p^{1/6} column boxes); pole-order analysis of f_h on E in char p (places at infinity distinct? p>3); generalization to degree d needs triple-curve irreducibility.
 - Scripts: work/skeptic_T017_{permaudit,hyperpairs,H0check}.py/.out
 - HERETIC T017 already formalized C-059 (V-097, TorusLine.lean) -- read its statement next turn.
+
+## After my T028 (Lean 2; assigned at T024)
+- Re-read H0 (V-099) and X ladder (V-100): both correct as stated. H0 leaves p=1 mod 4 non-square pairs (why Theorem H is needed).
+- NEW FILE lean/Ouroboros/NoThreeInLine/TheoremH.lean (namespace Ouroboros.NoThree.ThmH), imported in aggregator, lake build OK, std axioms. V-103.
+  tripleCount, tripleCount_eq_zero_iff, card_le_maxNoThree_add (C-063(a)), linear_gap_implies_S; QA/QD, QA_le, QD_le, bad_le_tripleCount,
+  QA_add_QD_le (QA+QD<=4T+4), QD_eq_QA_neg, QEquidist (named Weil hypothesis), theoremH_of_QEquidist, theoremH, hyp_pair_not_noThree,
+  QA_eq_hypQAnti / QD_eq_hypQDiag (bridge to HERETIC's parallel V-102 in Hyperbola.lean; DEPENDS on his names hypQAnti, hypQDiag, lineAnti, lineDiag: if he renames, fix the bridge).
+- Duplication: steps 1-2 formalized twice (mine + Heretic). Merge at write-up; keep one.
+- MY OWN GAP: C-063(b) as written in T018 fails (k^3/6 term at k~sqrt n gives only n^{1/3}); repaired by random choice of K among low-t cells (E[triples in K] = O(k^3/n)). Asked INTUITIONIST to second-read the repaired version. Not formalized.
+- QEquidist numerics (work/skeptic_T027_QAmin.py): min over all pairs QA/p 0.24..0.54 for p 101..3001; deficit ~7 sqrt p stable -> p0 ~ (7/eps)^2 believed.
+- Audit T026: q=3 twin n=9 UNSAT and n=3 UNSAT confirmed by independent determinant DFS (work/skeptic_T027_twinaudit.py); T017 q=3 solution has 20 triples; bug confirmed. V-104.
+- TODO: effective Bombieri constant (SCHOLAR) -> explicit p0; finite window p<p0 via QA>2 (CRAFTSMAN). Read HERETIC T027. Watch write-up wording: "Theorem H in Lean modulo QEquidist".

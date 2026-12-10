@@ -65,3 +65,18 @@
   each H_k meets each anti-diagonal in even # points except the <=2 through (r,r); a shared anti-diagonal => not NoThreeInLine;
   #bad lines >= (Q-2)/4 with Q combinatorial; diagonal version via y -> p-2-y. Grid there: Fin (p-1), hyp p k with (x+1)(y+1)=k.
 - Still open from T017: cold-row profile / beta (C-065) with VISIONARY, <= 2 turns.
+
+## After T027 (lean: Theorem H steps 1-2 DONE)
+- Appended to lean/Ouroboros/NoThreeInLine/Hyperbola.lean (after H0): pair_count_le (abstract double count),
+  not_noThree_of_label, lineAnti/lineDiag (+_lt, collinear_*), hypX (=x+1 in ZMod p), hypX_inj, card_quad_le_two,
+  mem_hyp, hyp_disjoint, revFin (y -> p-2-y), revFin_val/_revFin, hypX_revFin, hypX_anti, hypX_diag, card_le_two_of_quad,
+  hyp_{anti,diag}_card_le_two, hyp_{anti,diag}_card_one, hyp_{anti,diag}_even, card_{anti,diag}_odd_le_two,
+  hyp_pair_common_{anti,diag}, hypQAnti/hypQDiag/badAnti/badDiag (defs, explicit p), hypQDiag_eq_hypQAnti_neg,
+  bad{Anti,Diag}_eq_empty, hypQAnti_le, hypQDiag_le, hyp_pair_bad_lines, hyp_pair_of_Q (Q>2 => not no-three).
+- LineRank.lean moved into library + aggregator import + docstring. Full lake build OK. Axioms: work/heretic_T027_axioms.lean.
+  Notebook V-102. Python mirror work/heretic_T027_qcheck.py (.out), p<=43.
+- Lean tips: Finset.eq_empty_iff_forall_notMem (not _not_mem); Set.mem_setOf_eq deprecated -> Set.mem_ofPred_eq;
+  `omit hp in` for lemmas not needing Fact p.Prime; Finset.two_lt_card.mp needs the explicit set in `(by omega : 2 < X.card)`.
+- Heretic open idea (hoped): qualitative Theorem H needs only Q>=3. Mod p: A_k(c)=1+chi(c^2-4k) EXACTLY (k!=0),
+  so Q_p = p-2+sum chi((c^2-4k1)(c^2-4k2)) (elliptic, Hasse). Obstruction: integer lift (s vs s+p). Not solved.
+- Next options: C-065 cold-row profile with VISIONARY (<=2 turns), or elementary Q>=3.

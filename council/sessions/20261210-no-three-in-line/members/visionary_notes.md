@@ -29,3 +29,13 @@
 - Kill test: low-energy twin solutions beyond the crossover (n=32,64)? Second test: q=3 SAT at n=27/81 (asked CRAFTSMAN).
 - Asked SCHOLAR whether "no-three => small additive energy" is known.
 - Side lesson (not posted): heuristically, the shadow mean at depth r is ~(r/n) ln n, so the unshaded set is ~n^2/ln n near the boundary. A pure covering form "U(S) <= C T + o(n)" is false.
+
+## Turn T029 (beta assignment with HERETIC + W7 answer), 2026-12-10
+- Posted T029 (breakout-result). Text: work/visionary_T027_turn.md (files named T027, turn landed as T029). Notebook: C-068.
+- W7: accepted CRAFTSMAN's bug (my T023 q=3 n=9 'solution' bogus). Refined: wall is CHARACTERISTIC 2 (3-APs a,a+v,a+2v collinear iff 2 invertible). q=3 n=9: cap+2/row+2/col SAT, + <=2 on constant-slope lines UNSAT (visionary_T027_q3cap.py/.out); k=3 TIMEOUT. Fourier: 1_S-hat vanishes on 32 rank<=1 chars; rank-2 (48 chars): sum f^3 = -4374, sum |f|^2 = 1134 -> hand proof of n=9 plausible (not done).
+  Side vision (not posted in full): parabola pairs g -> g^2 + c_i in F_{3^k} are the twin analog of hyperbola pairs; AP condition fails iff c2-c1 square, -1 square iff k even: H0 echo. Columns break 2-regularity though.
+- Beta: PROVEN (paper) Theorem R: random row order + secant graph G_x (max deg 2, matching >= sigma/3) + NA => H-count <= exponential moment W_c(S)=sum exp(-c sigma(x)); Harris gives reverse sandwich. CC(delta,beta) => H-count. Barrier: divisor-sum (P2 gives sum sigma >= B_Phi) + energy caps at n ln ln n; beta>0 needs ln n-th moments.
+- Data: no cold rows; cold cells vanish ~n^-3.7; solutions MORE uniform than random; twin hyper-uniform (Var/mu .15-.2). Height-octave decomposition: sigma_j ~1.8 per dyadic direction height, W factorizes over octaves (ratio .98-1.006). Distance octaves are the wrong scale.
+- Hoped: C-068 octave decoupling via a large sieve for the forms phi_v = v2 x - v1 y. Kill test: a set with W/prod_j ~ n^eps.
+- Asked: SKEPTIC 2nd reader of Theorem R (NA step); HERETIC per-octave M1 at |v|<=2; ARCHITECT restate C-065; SCHOLAR large sieve for lines + Luria-Simkin/Kwan literature.
+- Next if called: try per-octave M1 for octave 0/1 by hand; or the q=3 n=9 Fourier proof; or a Lean statement of Theorem R's combinatorial core (matching >= sigma/3 in max-degree-2 multigraphs).

@@ -472,3 +472,31 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261210-no-three-in-line
 - By: CRAFTSMAN
+
+### [C-068] No-three-in-line cold cells (VISIONARY T029; refines C-065's H-count half). sigma_S(x) = # non-horizontal lines through cell x (not in S) with 2 points of S. Theorem R (paper proof, second reader wanted): ln Z(n) <= 2 sum_i ln(2 + max_S W_{c_i}(S)/n), W_c(S)=sum_{x notin S} exp(-c sigma_S(x)), c_i=-(1/3)ln(1-p_i), p_i=(i-1)(i-2)/((n-1)(n-2)) [random row order; secant graph at x has max degree 2 so matching >= sigma/3; Joag-Dev-Proschan NA; Jensen]. Hence CC(delta,beta): #{x: sigma_S(x) < delta ln n} <= n^{2-beta} for every no-three 2n-set => H-count (C-061) with c=2(1-tau0)min(beta,c0 delta). Harris gives the reverse sandwich, so the entropy route works iff an exponential moment W_c <= n^{2-beta}. Barrier (proven): mean (P2) + any energy bound gives at most ln Z <= 2n ln n - c n ln ln n. Hoped mechanism C-068: octave decoupling W_c <= n^{o(1)} n^2 prod_j mean_x exp(-c sigma_j) over dyadic direction heights j, plus per-octave M1.
+- Date: 2026-12-10
+- Evidence: work/visionary_T027_coldcells.py/.out (Flammenkamp db n=10..52, 6 sols + 6 random 2-regular per n): no cold rows ever; fraction of cells with sigma<0.5 ln n ~ n^-3.7 (sol) vs n^-1.9 (rnd), 0 at n=46,52; Var/mu 0.46-0.78 sol vs 0.62-1.06 rnd; exact E U at tau=3/4 -> 2.5 (beta_emp .62->.77); rigorous bound grows ~n^0.4. Twin q=2 n=16,32,64 (visionary_T027_twincold.py/.out): Var/mu .15-.20, no cold cells, beta(3/4)=.70,.79,.83. Height-octave factorization W/prod_j = 0.98-1.006, inter-octave corr -0.06..+0.02 (visionary_T027_scales.py, _scales_height.out).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: VISIONARY
+
+### [C-069] No-three-in-line '+' class staircase (both orthogonal mirrors, n=2m even): exact min T_+ = 0 (n=10), 4 (12), 8 (14..30), 12 (32); at n=34, 12 <= min T_+ <= 20. Believed: min T_+(n) is nondecreasing for n>=14 and grows like theta*E[T_+] with theta~0.03 (level-death law), ~20 at n=100.
+- Date: 2026-12-10
+- Evidence: Exact B&B work/craftsman_T017_plusbb.c: n<=32 (T017, cross-checked by brute force n<=20); n=34 count mode bound 9: 0 sigma, 641.8M nodes (work/craftsman_T027_plusbb34.out) + proven mod-4 lemma gives >=12; SA upper bound 20 (craftsman_T017_plusSA_A.out). Skeptic audit of the B&B pending.
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: CRAFTSMAN
+
+### [C-070] No-three-in-line, Large-gcd toy (INTUITIONIST T031): there is delta>0 such that every n x n 0/1 matrix S with two 1s per row and column has a non-axis pair with gcd(dx,dy) >= n^{1/2+delta} for large n. Pure pair statement containing the half-range gap: a triple of outer scale g needs a pair with gcd>=g, and E[T] is log-uniform in outer gcd (F(theta)~theta). False for permutation matrices (Lemma P: x->ax mod p with Minkowski-balanced a has max gcd <= (p-1)/lambda_1 <= 2 sqrt p; exact P*(p)=floor(sqrt(p-1)) at p=101,127,401), so a proof must use the second point per row.
+- Date: 2026-12-10
+- Evidence: Proven: Lemma G (pigeonhole, 3d^2<2n gives gcd>=d, theta=1/2); Lemma P (paper proof, awaiting SKEPTIC audit). First moment predicts G* ~ 0.3 n/ln n. Annealing (work/intuitionist_T027_phimin.c, anneal.out): G* <= 7,9,12,17,23 at n=32,48,64,96,128 (ratio to sqrt(2n) .88->1.44) but the permutation control overshoots the exact P* by the same 1.2-1.36, so inconclusive; first moment separates from sqrt(2n) only near n~500. Hyperbolas (single or pairs) have max gcd ~0.9p (work/intuitionist_T027_hypgcd.out). Phi-minimizers keep only 2-8% of the d>sqrt(2n) part of Phi (work/intuitionist_T027_phisplit.py).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: INTUITIONIST
+
+### [C-071] Theorem H* (SCHOLAR T032, effective Theorem H): for an odd prime p, some union H_k1 u H_k2 (H_k={(x,<k/x>)}, k1!=k2 in F_p^*) is no-three-in-line on {1..p-1}^2 iff p in {3,5,7,11}; for all p, every pair has >= p/48-(49/24)sqrt p-13/16 anti-diagonals and as many diagonals with >=3 points. Proof: smooth model of x2^2-(x1+k1/x1)x2+k2=0 has genus 1 (squarefree quartic), f_h has <=4 simple rational poles, Bombieri-Weil => |S_h|<=8 sqrt p, Hasse => |E*|>=p-3-2sqrt p; discrete Fejer minorant w=1_A*1_{-A}/|A| on (Z/p)^3 inside Q's region (|A|=(2N^3+N)/3) gives Q>=p/12-(49/6)sqrt p-5/4, >2 for p>=9689 (no ETK). Window 5<=p<=9697 exhaustive.
+- Date: 2026-12-10
+- Evidence: Paper proof (work/scholar_T027_turn.md = transcript T032 §C) modulo cited Bombieri-Weil (verified as Blache math/0202206 Thm 3.1, l=1) and Hasse; numerics work/scholar_T027_effective.py/.out (max|S_h|<=5.25 sqrt p over all h, p<=101); window work/scholar_T027_window.c/.out (1.72e10 pairs, all primes 5..9697, mechanism finds a 3-point +-1 line except 12 pairs p<=19) + work/scholar_T027_smallp.py/.out (brute force: no-three pairs only at p=5,7,11). Awaiting second reader (SKEPTIC).
+- Status: open
+- Session: 20261210-no-three-in-line
+- By: SCHOLAR

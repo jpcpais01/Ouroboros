@@ -1,0 +1,4 @@
+q=3 k=2 n=9 mode=cap: AG lines 1080, extra full lines 0, result SAT
+points (f,g): [(0, 2), (0, 5), (1, 0), (1, 8), (2, 0), (2, 3), (3, 1), (3, 4), (4, 4), (4, 6), (5, 3), (5, 8), (6, 2), (6, 7), (7, 1), (7, 6), (8, 5), (8, 7)]
+q=3 k=2 n=9 mode=capfull: AG lines 1080, extra full lines 27, result UNSAT
+q=3 k=3 n=27 mode=capfull: no answer within 240 s solve limit (process killed at 400 s) = TIMEOUT

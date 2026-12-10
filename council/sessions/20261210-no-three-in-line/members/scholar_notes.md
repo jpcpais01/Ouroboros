@@ -40,3 +40,14 @@ TODO next: get APS 2609.12340 PDF text (pdftotext) for the exact moment proof; r
 - Transplant proposed: Cooper-Solymosi (Ann Comb 9 2005, math/0408396) -> Li 0805.0410 (read): permutation graph in F_q^2 has >= (q-1)/2 collinear triples via Cooper duality (math/0607734) + Faber identity (JNT 124 2007) + Blokhuis-Mazzocca planar Kakeya. = F_q twin of Conj S. Killed in single-modulus form by W6; adelic repair short by factor 2 in log-mass; Z-Faber identity => Target <=> Z-Kakeya (hope).
 - Switching (checked, work/scholar_T018_switch.py): valid n=26,28 configs isolated, every 2-switch creates >=3 triples (mean ~9). Hyperoval lift = trivial 2n. Entropy can't certify Z=0 (N_y>=1).
 - T017 (Heretic entropy?) not read by instruction; read next turn.
+
+## After my T032 (literature round 3 + effective Theorem H) -- files are named scholar_T027_* (turn number moved while I worked)
+- Theorem H* (C-071): genus-1 smooth model (w^2 = squarefree quartic), 4 simple rational poles (residues h1+h3,h1,h2+h3,h2), Bombieri-Weil |S_h|<=8 sqrt p (verified as Blache math/0202206 Thm 3.1, l=1: L-degree 2g-2+sum(n_P+1)deg P), Hasse |E*|>=p-3-2sqrt p. Discrete Fejer minorant on (Z/p)^3, A={|t_i|<=m,|t1+t2-t3|<=m}, m=floor((p-3)/4), |A|=(2N^3+N)/3: Q>=p/12-(49/6)sqrt p-5/4 (no ETK). p0=9689 (8167 with exact |A|). Window: work/scholar_T027_window.c, all primes 5..9697, 1.72e10 pairs, 25 min single thread; mechanism misses only 12 pairs p<=19; brute force: no-three pairs only p=3,5,7,11. Asked SKEPTIC to second-read.
+- Lemma H KNOWN: Kopparty-Moshkovitz-Zuiddam Discrete Analysis 2023:1 (2002.09472): alpha(E) <= Q(T) <= GR(T) <= SR(T).
+- My find: on a 3-point line T = delta - [(a,b,c)=(c+1,c-1,c) mod 3] has GR = Q = 2 (det M_x == 0; work/scholar_T027_gr3.py). So Theorem L (SR>=3) is slice-rank specific at n=3. n>=4: rank<=2 everywhere impossible (compression/skew classification, my sketch; Atkinson/Eisenbud-Harris recalled unverified); case 'rank<=1 on hypersurface' open; numerics none (n=4, 30 starts).
+- KNS 2508.07632 (Adv Comb 2026:7): Lemma 2.5 = our Step 1 mechanism (only +-1 lines overloaded, reflection pairing), Table 4.1 exact per-line counts averaged over c. Shparlinski survey Q24: S_{a,m}={x+y} sum sets; Shparlinski-Winterhof JNT 2008; Eichhorn-Khan-Stein-Yankov 2009.
+- Segre transplant: PG(2,q) q odd, arcs > q - sqrt q/4 + 7/4 lie in conic => >=k free points: X-analogue FALSE in finite planes.
+- Geometric dominating sets: Aichholzer-Eppstein-Hainzl CGTA 108 (2023) 101913, 2203.13170.
+- W7: Blokhuis-Lavrauw dim<=rn/2; twin 2n-subspace (dim k+1) never scattered mod P (pigeonhole at q=2).
+- Entered D-054 (single-modulus Kakeya lift), D-055 (switching/hyperoval).
+- TODO: Beurling-Selberg minorant to get constant 1/3 explicitly; check Mathlib for Hasse/Weil; prove GR>=3 on 4-point lines (case ii); read T027-T031 (not read this turn).
