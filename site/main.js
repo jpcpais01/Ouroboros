@@ -32,27 +32,16 @@
   const spines = $$(".spines li");
   if (spines.length) {
     spines[0].classList.add("open");
-    spines.forEach((li) => li.addEventListener("mouseenter", () => spines.forEach((x) => x.classList.toggle("open", x === li))));
+    const pick = (li) => spines.forEach((x) => x.classList.toggle("open", x === li));
+    spines.forEach((li) => { li.addEventListener("mouseenter", () => pick(li)); li.addEventListener("click", () => pick(li)); li.addEventListener("focus", () => pick(li)); });
   }
 
-  /* session loop: the arc travels around the ring, one step at a time */
-  const steps = $$(".loop-steps li");
-  if (steps.length) {
-    const arc = $(".ring-arc"), nodes = $$(".ring-nodes circle"), num = $(".loop-n");
-    let i = 0, timer;
-    const show = (k) => {
-      i = k;
-      steps.forEach((s, j) => s.classList.toggle("on", j === k));
-      nodes.forEach((n, j) => n.classList.toggle("on", j <= k));
-      arc.style.strokeDasharray = (k * 25 + 0.001) + " 100";
-      num.textContent = "0" + (k + 1);
-    };
-    const run = () => { clearInterval(timer); timer = setInterval(() => show((i + 1) % 4), 2800); };
-    steps.forEach((s, j) => s.addEventListener("click", () => { show(j); run(); }));
-    show(0);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) run();
-  }
-
+  /* session score: switch between sessions */
+  const tabs = $$(".how-tabs button");
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    tabs.forEach((x) => x.classList.toggle("on", x === b));
+    $$(".score-pane").forEach((p) => p.classList.toggle("on", p.dataset.s === b.dataset.s));
+  }));
   /* reveal on scroll */
   const rev = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); }
