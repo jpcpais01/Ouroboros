@@ -50,12 +50,12 @@
 <section class="wrap shelf" aria-label="Projects">
   <a class="folder" href="#collatz">
     <span class="f-tab"><span>01</span>Number theory</span>
-    <span class="f-paper f-p2"><img src="assets/painting-collatz.webp" alt="" loading="lazy"></span>
-    <span class="f-paper f-p1"><img src="assets/painting-collatz-ii.webp" alt="" loading="lazy"></span>
+    <span class="f-paper f-p2"><img src="assets/painting-collatz-ii.webp" alt="" loading="lazy"></span>
+    <span class="f-paper f-p1"><img src="assets/painting-collatz-iii.webp" alt="" loading="lazy"></span>
     <span class="f-front">
       <b class="f-title">The Collatz conjecture</b>
-      <span class="f-route" aria-label="3 of 5 steps done, gap G1 open"><i class="d"></i><i class="d"></i><i class="d"></i><i class="g"></i><i class="o"></i></span>
-      <span class="f-meta"><span>2 sessions</span><span>Lean library</span><span class="f-open">gap G1 open</span></span>
+      <span class="f-route" aria-label="4 of 6 steps done, gap G1 open"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="g"></i><i class="o"></i></span>
+      <span class="f-meta"><span>3 sessions</span><span>Lean library</span><span class="f-open">gap G1 open</span></span>
     </span>
   </a>
   <a class="folder" href="#three-body">
@@ -81,6 +81,7 @@
     <div class="d-tab"><span>01</span>The Collatz conjecture</div>
     <nav class="d-toc rx-toc" aria-label="In this folder">
       <a href="#collatz-map">Where it stands</a>
+      <a href="#collatz-s3">Session III</a>
       <a href="#collatz-s2">Session II</a>
       <a href="#collatz-s1">Session I</a>
       <a href="#explorer">Try it</a>
@@ -95,9 +96,9 @@
     <section class="map" id="collatz-map" aria-labelledby="map-title">
       <div class="map-head">
         <h3 id="map-title">Where it stands</h3>
-        <p>The route from the problem to a proof. Solid steps are done. The dashed one is the gap.</p>
+        <p>The route from the problem to a proof. Solid steps are done. The dashed one is the gap: session III proved that any way across it must use a pointwise feature of the 3x+1 map at every scale.</p>
       </div>
-      <ol class="route">
+      <ol class="route r6">
         <li class="done">
           <span class="node"></span>
           <span class="r-sess">Session I</span>
@@ -112,14 +113,20 @@
         </li>
         <li class="done">
           <span class="node"></span>
-          <span class="r-sess">Session II</span>
-          <b>Soft shortcuts ruled out</b>
+          <span class="r-sess">Session III</span>
+          <b>Every single tree thins out</b>
+          <span class="tag t-proven">proven, mod Tao</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session III</span>
+          <b>Robust inputs stop exactly here</b>
           <span class="tag t-checked">Lean</span>
         </li>
         <li class="gap">
           <span class="node"></span>
           <span class="r-sess">Missing</span>
-          <b>G1: bound the density of one tree</b>
+          <b>G1 via PFI★: the gate mass must vanish</b>
           <span class="tag t-open">open</span>
         </li>
         <li class="goal">
@@ -129,6 +136,48 @@
           <span class="tag t-hoped">not proven</span>
         </li>
       </ol>
+    </section>
+
+    <section class="chapter" id="collatz-s3">
+      <div class="ch-side">
+        <span class="ch-num">III</span>
+        <span class="ch-date">10 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">Thin trees, and where robust proofs stop</h3>
+        <p class="ch-line">The council attacked the missing beam G1. It proved that every single backward tree thins out, then built Lean-checked fake maps showing that no argument from "robust" inputs can finish the job.</p>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-collatz-iii.webp" aria-label="View painting full screen">
+            <img src="assets/painting-collatz-iii.webp" alt="Session III painting: Collatz's backward tree as a papercut shadow-box garden in violet and silver, where one tiny snip makes a fake map that diverges." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption>Thin trees proven; surgery fakes show the limit · papercut shadow-box</figcaption>
+        </figure>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-proven">proven</span><b>Lemma A: no atoms</b><p>Unconditionally, no single number catches more than x<sup>−0.0477</sup> of Tao's first-passage law below x.</p></li>
+          <li><span class="tag t-proven">proven*</span><b>Theorems M and R: every tree thins out</b><p>A backward tree whose smallest member is m has density at most (log&nbsp;m)<sup>−c</sup>, and the same along every backward ray. So the fat trees sit on finitely many orbits. *Modulo Tao 2019; in natural density modulo Mazur. Apparently new.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>Surgery fakes</b><p>Change the map at O(log&nbsp;Y) points below Y and it still satisfies every robust input we own (Tao, Lemma A, Theorems M and R, Mazur's (P)), yet it has a divergent orbit. So those inputs can never prove "no divergence". Partly known informally; the Lean fakes and the full robustness list are ours.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>Four fakes for the gate route</b><p>SLOW, COMB, HURDLER and ZIGZAG show that each piece of "PFI★ + (P) ⟹ no divergent orbit" is needed. PFI★ asks that the mass passing through high exit gates vanishes along some scales.</p></li>
+          <li><span class="tag t-checked">checked</span><b>One number, η = 0.05004</b><p>Lagarias's 1985 stopping-time exponent sets every rate this session: Lemma A, the exit-gate count, the sink count, and the Fourier decay of Tao's Syracuse variable (measured to j&nbsp;=&nbsp;1000).</p></li>
+          <li><span class="tag t-believed">believed</span><b>The gate mass is small</b><p>The PFI★ quantity is 0.085 at X&nbsp;=&nbsp;2<sup>24</sup> and falling, 25 times below every fat fake that obeys the growth bound.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>PFI★, the one live route.</b> Prove that the gate mass of the 3x+1 map tends to zero along some sequence of scales. Together with Mazur's (P) that rules out divergent orbits. Any proof must use a pointwise feature of the map at every scale; robust density inputs cannot reach it.</div>
+        </div>
+
+        <p class="caveat">25 Lean files in the Collatz library, standard axioms only. Mazur's (P) is an unrefereed preprint and enters as an explicit hypothesis. Nothing here is refereed, and it does not prove Collatz.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/Collatz" target="_blank" rel="noopener">Lean library</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261210-collatz-iii" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
     </section>
 
     <section class="chapter" id="collatz-s2">

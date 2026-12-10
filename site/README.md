@@ -25,3 +25,5 @@ cd site && python3 -m http.server 8080
 - New project: add an `<article>` in `research.html` and a link in the `.r-index` sidebar.
 - New result: add an `<li>` under "Also from this session" tagged `t-proven`, `t-checked`, `t-believed` or `t-hoped`.
 - New painting: add a `.webp` to `assets/` and a figure in the session (and on the home page if it is the latest).
+
+Every closed council session must reach this site: see `council/HOW_TO_RUN.md` §5b for the checklist.
