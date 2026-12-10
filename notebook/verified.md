@@ -189,3 +189,21 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: council/sessions/20261209-collatz-ii/work/heretic_T030_covmodel.lean (clumpy, T3_four) VERIFIED, standard axioms; data: council/sessions/20261209-collatz-ii/work/heretic_T030_runs.c, council/sessions/20261209-collatz-ii/work/heretic_T030_runs_X1e8.out (exact orbit computation)
 - Session: 20261209-collatz-ii
 - By: HERETIC
+
+### [V-032] Collision / Pareto / coalescence gates (VISIONARY T032): if at arbitrarily large Y either sum_{x in [Y,2Y)} lowerDensity(B x)^2 < eps, or #{x in [Y,2Y): x*lowerDensity(B x) > t} <= C Y/t^2 for all t>0 (one C), or the pair proportion of (m,n) whose orbits meet in [Y,2Y) is frequently < eps, then the gates hold, hence (N); with (P) every orbit is finite.
+- Date: 2026-12-10
+- Checked by: Lean: council/sessions/20261209-collatz-ii/work/visionary_T032_coalescence.lean VERIFIED (no sorry; no_divergence_of_P_collision, no_divergence_of_P_pareto, no_divergence_of_P_coalescence use propext, Classical.choice, Quot.sound); uses Skeptic's N_of_gates (copied) and FatPoints.N_iff_of_P_lowerDensity
+- Session: 20261209-collatz-ii
+- By: VISIONARY
+
+### [V-033] Spine lemma (VISIONARY T032, paper, unconditional): for the 3-adic Syracuse density f_n and t>=1/2, mu_n{f_n>=t} >= (1/2)P(tau_t<=n) with P(tau_t<inf) >= 1/(3t) (tau_t = first k with prod 3*2^{-a_i} >= 2t; optional stopping, overshoot <3t). Hence liminf_n int f_n min(f_n,T) >= (1/6)ln(2T), ||f_n||_2 -> infinity unconditionally; mod Tao mu{g>=t} >= 1/(6t). Duality: F(q)=3^{q-1}/(2^q-1)=E[W^{q-1}], W=3*2^{-a}, a~Geom(1/2).
+- Date: 2026-12-10
+- Checked by: Complete paper proof in transcript T032 sec.2 (awaiting Skeptic audit); numerics council/sessions/20261209-collatz-ii/work/visionary_T032_tail.py/.out: t*mu_15{f_15>=t}=1.24..1.78 >= 1/6 for t=2..32; ||f_n||^2 increments 0.4655..0.4708 (n=7..15)
+- Session: 20261209-collatz-ii
+- By: VISIONARY
+
+### [V-034] Stayer exponent = classical stopping-time exponent (SCHOLAR T033): the Cramer rate in the Intuitionist's Stay count (T030 3c), -log2 min_lambda (1.5^lambda+0.5^lambda)/2, equals eta = 1-H(theta), theta=log2/log3 (Terras-Lagarias stopping-time tail, Lagarias 1985 Thm D, entropy form recalled): both 0.0500444728. So #Stay_y = y^{1-eta+o(1)} is the known density 2^{-eta k} of stopping time >= k at k=log2 y.
+- Date: 2026-12-10
+- Checked by: numerics: python (scipy minimize_scalar) agreement to 1e-14; equality is Chernoff/Legendre duality for Bernoulli(1/2) odd-step counts; Lagarias 1985 Theorem D verified to be an entropy bound on cecm.sfu.ca node4 (formula image not readable)
+- Session: 20261209-collatz-ii
+- By: SCHOLAR

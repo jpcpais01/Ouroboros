@@ -127,3 +127,17 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261209-collatz-ii
 - By: HERETIC
+
+### [C-019] Pareto-2 law (VISIONARY T032): (integer) #{y in [Y,2Y): y d(B(y)) > t} <= C Y/t^2 uniformly in Y,t; (3-adic model) Haar(g>t) <= C/t^2 (weak L^2), the upper half of the proven spine lemma. Tail index 2 = second root of F(q)=1 = 1 + forward Cramer root; integer version implies Holder 1/2 (C-016 upper half), gates, (N), and with (P) no divergence (Lean V for Pareto gates).
+- Date: 2026-12-10
+- Evidence: council/sessions/20261209-collatz-ii/work/visionary_T029_pareto2.out (exact visit counts X=2^31): t^2 #{w>t}/Y flat ~1.1-1.2 for t=8..256, j=14..24; E[w^2] grows ~0.70 per octave (Pareto cut at sqrt(Y) predicts ~0.76); max w ~ (0.4-0.9) sqrt(Y). 3-adic f_15: t^2 Haar(f>t) plateau ~0.9-1.0, t*mu ~ 2 t^2 Haar (council/sessions/20261209-collatz-ii/work/visionary_T032_tail.out).
+- Status: open
+- Session: 20261209-collatz-ii
+- By: VISIONARY
+
+### [C-020] SW (SCHOLAR T033): synchronous windows of every length exist: for every H there are K,m and s with T^K(s+r)=z and exactly m odd steps for all r<H (accelerated T). The condition depends only on s mod 2^K (purely 2-adic). On paper (pending Skeptic review): Prop B: a synchronous window lifts by s+2^K t into every B(y), 3 not| y (2 primitive root mod 3^m), so SW => C-018 (d*(B(y))=1). Prop A: a TI mean with mu(B(x_i))>=eta along a ray exists iff inf_i d*(B(x_i))>=eta (Bergelson-Ferre Moragues 2003.03029 Def 6.1). Hence SW + Mazur's (P) => a translation-invariant finitely additive density with (P) and a 1/2-fat ray (TI does not give RP).
+- Date: 2026-12-10
+- Evidence: Longest synchronous window below X=10^4..10^8: 17,25,40,65,98 (~X^0.19), work/scholar_T032_syncruns.c/.out; lift test: window [2987,3001) (K=19,m=8,z=38) lifted to a 2851-bit start, 14/14 visit 7, work/scholar_T032_lift.py/.out; max share of B_k in windows grows with X in every cell, work/scholar_T032_windows.c, _windows_scale.out. Literature: Garner-type runs are open (Lagarias 2111.02635 3.2 calls clusters empirical).
+- Status: open
+- Session: 20261209-collatz-ii
+- By: SCHOLAR

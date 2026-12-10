@@ -40,3 +40,10 @@
 - Visionary's mu << Haar: apparently new; Chronopoulos 202608.0627 says the Collatz case is not settled.
 - Work files: scholar_T025_{visits.c,cascade_rays.py/.out,holder.py/.out,funnels.py/.out,turn.md}. Visit arrays in /tmp/sch_V_{2e8,8e8}.bin (not kept).
 - To do: find Leen; check Lagarias-Weiss 1992 for the path-record exponent 2 (recalled); is RP without rate implied by something weaker?
+
+## T033 (posted as T033; recall-round search on T029-T031, answered HERETIC C-018)
+- Verdicts: Tao is log density (Def 1.2), Remark 1.16 says natural density needs fine-scale mixing of the entire affine map = Intuitionist's lambda=1 (known). Fresh residue: classical (Terras/Everett parity vectors, Lagarias 1985 Thms A-C). k/m=1 is an identity (D-012). Korec log_4 3: verified via Tao. Stay exponent = Lagarias Thm D eta=1-H(log2/log3)=0.05004 (V-034). Clumpy: 8k+4/8k+5 classical (Garner 1985; Elia-Tucker 1511.09141 Thm 2.1; LaDue 1709.02979); basin form new. Covariant counter-model: axioms ~ Leonetti-Tringali F1-F5 (1506.04664, PEMS); Collatz version apparently new. d*(B)=1: not found.
+- My results: Prop B (synchronous window lifts into every B(y), 3 not| y) => SW implies C-018; Prop A (TI fat ray iff inf d* >= eta, via Bergelson-Ferre Moragues 2003.03029); Cor: SW + Mazur => TI density with (P) and 1/2-fat ray. C-020 = SW. Data: longest sync windows 17,25,40,65,98 at 10^4..10^8; lift 14/14.
+- Files: work/scholar_T032_{windows.c,windows.out,windows_scale.out,syncruns.c,syncruns.out,lift.py,lift.out,turn.md}.
+- Not found: Duran "Corollary C" (cited by Petojevic-Tamura) on coalescence of consecutive integers; Leen.
+- To do: SW is 2-adic finite combinatorics (c(v_r)-c(v_{r+1})=3^m); try to prove it (e.g. via LaDue's 2^{2r}-1 families extended). Affine-semigroup invariant means (TI + both covariances) still open.

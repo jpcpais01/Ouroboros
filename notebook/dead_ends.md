@@ -79,3 +79,8 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: clumpy (Lean, heretic_T030_covmodel.lean): self-overlap under shift 1 is >= d(B)/8 for every basin and every covariant density (4m, 4m+1 coalesce in 3 steps); data ~0.4-0.5 d(B). Self-overlap is linear in d, never superlinear.
 - Session: 20261209-collatz-ii
 - By: HERETIC
+
+### [D-012] Treating the exchange rate k/m=1 (C-017, T030 2) as a numerical coincidence/discovery
+- Date: 2026-12-10
+- Kind: abandoned (not refuted)
+- Why: It is an identity: the conservation law log2 Z = (log2 X - j) + m log2 3 defines the 3-adic deficit as m log2 3, so needed depth = m identically. The content of C-017 is the conservation law and Tao Remark 1.16 (natural density needs fine-scale mixing of the entire affine map), not the ratio. (SCHOLAR T033)

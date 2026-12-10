@@ -37,3 +37,16 @@
 - L^q (q<2) upper bound: a 3-adic Shmerkin-type L^q dimension theorem? or entropy (KL) bound via Tao.
 - Local positivity near integers: ess liminf g at x — use g(x)=sum branches with continuity at images? Try to prove g lower semicontinuous-ish at rationals.
 - Green law (G) still unproven: Sultanow Thm 3 claims lower half averaged.
+
+## T032 (my turn; restart-interrupted attempt "T029" reused: visits.c, pareto*.py, law.py kept under T029 names)
+- UNIFYING IDEA: exponent 2 = second root of F(q)=E[W^{q-1}], W=3*2^-a (forward Cramer root s=1). Root 1 -> Green law kappa;
+  root 2 -> g not in L2, Doob tP(M>=t), heights h*=2, Pareto-2 tail of w=y d(B y)/kappa, fat exponent 1/2 = extreme value of Y samples.
+- PROVEN (paper, unconditional, V-033): spine lemma mu_n{f_n>=t} >= P(tau<=n)/2, P(tau<inf)>=1/(3t); int f min(f,T) >= ln(2T)/6. Skeptic audit pending.
+- LEAN VERIFIED (V-032): work/visionary_T032_coalescence.lean: collision (sum d^2 small at sparse Y), Pareto tail, pair coalescence => gates => (N) => (P) no divergence.
+- CHECKED: integer t^2#{w>t}/Y ~1.1-1.2 flat (t 8..256, j 14..24, X=2^31, /tmp/vis/V_X2e31_A2e25.bin may vanish; regen with visionary_T029_visits.c X A out);
+  3-adic f15 Haar tail plateau ~1; ||f_n||^2 increments 0.47/level. Integer E[w^2]=15.6 vs ||f15||^2=8.2 (uncut tail).
+- C-019 Pareto-2 law (integer + 3-adic weak L2). Open: 3-adic upper half (deterministic Kesten-Goldie; siblings correlated with spine).
+- HOPE: L2 contraction of scale-transfer P_{Z->Y} on 3-adic-class-mean-zero functions -> collision bound. Asked Craftsman to test.
+## Next
+- Try proving 3-adic weak-L2 (mu{g>=t}<=C/t) via spine decomposition g(X)=W g(X')+siblings; maybe a second-moment/renewal on the spine.
+- Lean the spine lemma at finite level? (needs optional stopping on Fin-valued words; heavy).

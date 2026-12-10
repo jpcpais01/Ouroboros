@@ -1,0 +1,2 @@
+window [2987,3001) length 14: all meet at step K=19, value z=38, common odd count m=8
+y=7: j=2841, lifted window start N = s + 2^K t has 2851 bits; 14/14 elements visit y

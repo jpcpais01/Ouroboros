@@ -2,7 +2,7 @@ import Mathlib
 import Ouroboros.Collatz.FatPoints
 
 /-!
-VISIONARY T029. Coalescence gates: a SECOND-MOMENT (two-particle) criterion for (N).
+VISIONARY T032 (first drafted as T029). Coalescence, collision and Pareto gates: a SECOND-MOMENT (two-particle) criterion for (N).
 
 `coal Y` = pairs `(m, n)` whose orbits share a point of the window `[Y, 2Y)`.
 If for every `ε > 0` there are arbitrarily large `Y` at which the lower pair density of
@@ -159,5 +159,82 @@ theorem no_divergence_of_P_coalescence
     (hcoal : ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∃ᶠ N in atTop, cnt2 (coal Y) N < ε) :
     ∀ n, (orbit n).Finite :=
   ((N_iff_of_P_lowerDensity hP).1 (N_of_coalescence hcoal)).1
+
+/-! ### VISIONARY T032: collision (second moment) and Pareto-2 forms -/
+
+/-- **Collision gates.** If at arbitrarily large scales the second moment of the visit
+densities over the window, `∑_{x ∈ [Y,2Y)} δ(B x)²`, is small, the gates are open. -/
+theorem gates_of_collision (δ : Set ℕ → ℝ) (hnn : ∀ S, 0 ≤ δ S)
+    (hcol : ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧
+      ∑ x ∈ Finset.Ico Y (2 * Y), (δ (basin x)) ^ 2 < ε) :
+    ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∀ x, Y ≤ x → x < 2 * Y → δ (basin x) < ε := by
+  intro ε hε M
+  obtain ⟨Y, hMY, hsum⟩ := hcol (ε ^ 2) (by positivity) M
+  refine ⟨Y, hMY, fun x h1 h2 => ?_⟩
+  have hx : x ∈ Finset.Ico Y (2 * Y) := Finset.mem_Ico.2 ⟨h1, h2⟩
+  have hle : (δ (basin x)) ^ 2 ≤ ∑ x ∈ Finset.Ico Y (2 * Y), (δ (basin x)) ^ 2 :=
+    Finset.single_le_sum (f := fun x => (δ (basin x)) ^ 2) (fun _ _ => sq_nonneg _) hx
+  have h0 := hnn (basin x)
+  by_contra hc
+  push Not at hc
+  have : ε ^ 2 ≤ (δ (basin x)) ^ 2 := pow_le_pow_left₀ hε.le hc 2
+  linarith
+
+/-- **Pareto gates.** Weight `w(x) = x · δ(B x)`. If at arbitrarily large scales the window
+obeys a Pareto-2 tail bound `#{x ∈ [Y,2Y) : w x > t} ≤ C Y / t²` (one constant `C`, all `t > 0`),
+the gates are open. -/
+theorem gates_of_pareto (δ : Set ℕ → ℝ) (C : ℝ)
+    (hpar : ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∀ t : ℝ, 0 < t →
+      (((Finset.Ico Y (2 * Y)).filter (fun x : ℕ => t < (x : ℝ) * δ (basin x))).card : ℝ)
+        ≤ C * Y / t ^ 2) :
+    ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∀ x, Y ≤ x → x < 2 * Y → δ (basin x) < ε := by
+  intro ε hε M
+  obtain ⟨K, hK⟩ := exists_nat_gt (4 * C / ε ^ 2)
+  obtain ⟨Y, hMY, hY⟩ := hpar (max M (K + 1))
+  refine ⟨Y, le_trans (le_max_left _ _) hMY, fun x h1 h2 => ?_⟩
+  by_contra hc
+  push Not at hc
+  have hYK : (K : ℝ) + 1 ≤ Y := by
+    have := le_trans (le_max_right M (K + 1)) hMY; exact_mod_cast this
+  have hYpos : (0 : ℝ) < Y := by linarith [(Nat.cast_nonneg K : (0:ℝ) ≤ K)]
+  have ht : (0 : ℝ) < ε * Y / 2 := by positivity
+  have hmem : x ∈ (Finset.Ico Y (2 * Y)).filter (fun x : ℕ => ε * Y / 2 < (x : ℝ) * δ (basin x)) := by
+    refine Finset.mem_filter.2 ⟨Finset.mem_Ico.2 ⟨h1, h2⟩, ?_⟩
+    have hxY : (Y : ℝ) ≤ x := by exact_mod_cast h1
+    have : ε * Y ≤ (x : ℝ) * δ (basin x) := by nlinarith
+    linarith
+  have hcard : (1 : ℝ) ≤ (((Finset.Ico Y (2 * Y)).filter
+      (fun x : ℕ => ε * Y / 2 < (x : ℝ) * δ (basin x))).card : ℝ) := by
+    exact_mod_cast Finset.card_pos.2 ⟨x, hmem⟩
+  have hb := hY _ ht
+  have hrw : C * Y / (ε * Y / 2) ^ 2 = 4 * C / ε ^ 2 / Y := by
+    field_simp; ring
+  rw [hrw] at hb
+  have hlt : 4 * C / ε ^ 2 / Y < 1 := by
+    rw [div_lt_one hYpos]; linarith
+  linarith
+
+/-- **With (P)** (Mazur, unverified): a small window second moment at sparse scales
+(collision probability of the visit measure) forbids divergence. -/
+theorem no_divergence_of_P_collision
+    (hP : ∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < lowerDensity (basin a))
+    (hcol : ∀ ε > 0, ∀ M : ℕ, ∃ Y, M ≤ Y ∧
+      ∑ x ∈ Finset.Ico Y (2 * Y), (lowerDensity (basin x)) ^ 2 < ε) :
+    ∀ n, (orbit n).Finite :=
+  ((N_iff_of_P_lowerDensity hP).1
+    (N_of_gates lowerDensity lowerDensity_mono lowerDensity_nonneg lowerDensity_le_one
+      lowerDensity_superadd (gates_of_collision lowerDensity lowerDensity_nonneg hcol))).1
+
+/-- **With (P)** (Mazur, unverified): a Pareto-2 tail for the weights `x · d(B x)` at
+sparse scales forbids divergence. -/
+theorem no_divergence_of_P_pareto
+    (hP : ∀ a, 1 ≤ a → a % 3 ≠ 0 → 0 < lowerDensity (basin a)) (C : ℝ)
+    (hpar : ∀ M : ℕ, ∃ Y, M ≤ Y ∧ ∀ t : ℝ, 0 < t →
+      (((Finset.Ico Y (2 * Y)).filter
+        (fun x : ℕ => t < (x : ℝ) * lowerDensity (basin x))).card : ℝ) ≤ C * Y / t ^ 2) :
+    ∀ n, (orbit n).Finite :=
+  ((N_iff_of_P_lowerDensity hP).1
+    (N_of_gates lowerDensity lowerDensity_mono lowerDensity_nonneg lowerDensity_le_one
+      lowerDensity_superadd (gates_of_pareto lowerDensity C hpar))).1
 
 end Ouroboros.Collatz.Coalescence

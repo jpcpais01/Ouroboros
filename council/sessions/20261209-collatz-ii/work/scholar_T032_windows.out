@@ -1,0 +1,37 @@
+X=100000000
+k=4 d(B)=6.226e-02
+   H=     8  max frac=1.0000  at s=15276
+   H=    32  max frac=1.0000  at s=3033376
+   H=   128  max frac=0.9219  at s=95998640
+   H=   512  max frac=0.7949  at s=80817404
+   H=  2048  max frac=0.6113  at s=85139455
+   H=  8192  max frac=0.4298  at s=91339854
+   H= 32768  max frac=0.3174  at s=90896848
+   H=131072  max frac=0.2002  at s=85209914
+k=8 d(B)=3.854e-02
+   H=     8  max frac=1.0000  at s=28528
+   H=    32  max frac=1.0000  at s=21333378
+   H=   128  max frac=0.9219  at s=95998640
+   H=   512  max frac=0.6406  at s=89898491
+   H=  2048  max frac=0.4751  at s=96185903
+   H=  8192  max frac=0.3456  at s=75850024
+   H= 32768  max frac=0.2349  at s=89807476
+   H=131072  max frac=0.1743  at s=95884156
+k=12 d(B)=5.995e-04
+   H=     8  max frac=1.0000  at s=2758358
+   H=    32  max frac=0.9062  at s=92989724
+   H=   128  max frac=0.6562  at s=52306614
+   H=   512  max frac=0.4297  at s=82656264
+   H=  2048  max frac=0.2803  at s=82656264
+   H=  8192  max frac=0.1388  at s=97961128
+   H= 32768  max frac=0.0384  at s=97938976
+   H=131072  max frac=0.0096  at s=97840672
+k=16 d(B)=3.414e-05
+   H=     8  max frac=1.0000  at s=52310448
+   H=    32  max frac=0.5625  at s=52310188
+   H=   128  max frac=0.3672  at s=78465288
+   H=   512  max frac=0.1816  at s=92995872
+   H=  2048  max frac=0.0493  at s=92994543
+   H=  8192  max frac=0.0123  at s=92988399
+   H= 32768  max frac=0.0031  at s=92963823
+   H=131072  max frac=0.0008  at s=92865519
