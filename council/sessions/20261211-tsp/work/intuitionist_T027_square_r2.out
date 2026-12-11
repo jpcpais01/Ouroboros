@@ -1,0 +1,10 @@
+  M=[(0, 2), (1, 4), (3, 6), (5, 7)]  minA=99 H3=True vertex=False #ham=4 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 2), (1, 5), (3, 7), (4, 6)]  minA=99 H3=True vertex=False #ham=4 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 2), (1, 6), (3, 4), (5, 7)]  minA=99 H3=True vertex=False #ham=4 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 2), (1, 7), (3, 5), (4, 6)]  minA=99 H3=True vertex=False #ham=4 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 4), (1, 3), (2, 6), (5, 7)]  minA=99 H3=True vertex=False #ham=4 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 4), (1, 5), (2, 6), (3, 7)]  minA=2 H3=False vertex=False #ham=2 theta*=0.5 rho_K=1.0 rho_inf=1
+r=2 squares (N=8): 32 feasible square cores; Lemma 2 failures 0; Lemma 3 failures 0; Theorem K violations 0; rho_inf > rho_K: 0
+   ('H3', 'nonvertex'): 8 cores, max theta* = 0.5
+   ('minA=2', 'nonvertex'): 24 cores, max theta* = 0.5
+   first H3 vertex: None

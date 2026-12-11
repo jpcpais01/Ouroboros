@@ -1,0 +1,23 @@
+limit LP: failing mark sets by number of marked vertices: {0: 0, 1: 4, 2: 32, 3: 84, 4: 72}
+smallest failures: [(1, 0.25, (3, 3, 0, 3)), (1, 0.25, (3, 3, 1, 3)), (1, 0.25, (3, 3, 3, 0)), (1, 0.25, (3, 3, 3, 1)), (2, 0.2, (3, 3, 0, 0)), (2, 0.2, (3, 3, 1, 1))]
+marks=(3, 3, 0, 3) (limit p*=0.25) L=1: n=5 |R|=34 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 0, 3) (limit p*=0.25) L=2: n=6 |R|=58 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 0, 3) (limit p*=0.25) L=3: n=7 |R|=102 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 1, 3) (limit p*=0.25) L=1: n=5 |R|=34 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 1, 3) (limit p*=0.25) L=2: n=6 |R|=58 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 1, 3) (limit p*=0.25) L=3: n=7 |R|=102 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 3, 0) (limit p*=0.25) L=1: n=5 |R|=34 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 3, 0) (limit p*=0.25) L=2: n=6 |R|=58 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 3, 0) (limit p*=0.25) L=3: n=7 |R|=102 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+marks=(3, 3, 3, 0) (limit p*=0.25) L=3: n=7 |R|=102 ECR2(G';a,b) = 0.333333  a,b in a common 4-cut: False  edges=
+--- longer chains, single marked vertex ---
+marks=(3, 3, 0, 3) L=4: n=8 |R|=186 ECR2(G';a,b) = 0.312500  common 4-cut: False
+   edges (a=E[0], b=E[1]): [(0, 1), (2, 7), (0, 1), (0, 2), (0, 7), (1, 6), (1, 7), (6, 7), (2, 3), (2, 3), (3, 4), (3, 4), (4, 5), (4, 5), (5, 6), (5, 6)]
+marks=(3, 3, 0, 3) L=5: n=9 |R|=350 ECR2(G';a,b) = 0.300000  common 4-cut: False
+   edges (a=E[0], b=E[1]): [(0, 1), (2, 8), (0, 1), (0, 2), (0, 8), (1, 7), (1, 8), (7, 8), (2, 3), (2, 3), (3, 4), (3, 4), (4, 5), (4, 5), (5, 6), (5, 6), (6, 7), (6, 7)]
+marks=(3, 3, 0, 3) L=6: n=10 |R|=674 ECR2(G';a,b) = 0.291667  common 4-cut: False
+   edges (a=E[0], b=E[1]): [(0, 1), (2, 9), (0, 1), (0, 2), (0, 9), (1, 8), (1, 9), (8, 9), (2, 3), (2, 3), (3, 4), (3, 4), (4, 5), (4, 5), (5, 6), (5, 6), (6, 7), (6, 7), (7, 8), (7, 8)]
+marks=(3, 3, 0, 3) L=7: n=11 |R|=1318 ECR2(G';a,b) = 0.285714  common 4-cut: False
+marks=(3, 3, 0, 3) L=8: n=12 |R|=2602 ECR2(G';a,b) = 0.281250  common 4-cut: False
+marks=(3, 3, 0, 3) L=9: n=13 |R|=5166 ECR2(G';a,b) = 0.277778  common 4-cut: False
+marks=(3, 3, 0, 3) L=10: n=14 |R|=10290 ECR2(G';a,b) = 0.275000  common 4-cut: not run

@@ -514,3 +514,138 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Update (ARCHITECT T044): Exact worst case (INTUITIONIST T040): Xmin = 17,24,42,60,74,74,127,155,165 at p = 61,101,151,211,307,401,503,701,809, i.e. 0.18p-0.29p. Lemma D scope: a not in {0,+-1}, c != 0; second corner pair (p-x0, c-x0+p),(0,c) has gcd p-x0, so X >= max(x0,p-x0) >= p/2 when x0>c. Lemma D still has no second reader. Literature (SCHOLAR T043): statement apparently new; energy bounds (Bourgain-Garaev, arXiv:1211.4184) cannot exclude one short 2-D progression in the reciprocal set of a density-1/ln p interval; Cilleruelo-Garaev (arXiv:1007.1526) covers only small balanced boxes; Garaev-Shparlinski (arXiv:2304.07953) show inverses of 1..(log p)^A can concentrate for special p (same smooth-number mechanism as lcm(1..K)<=p), so the difference-only p/ln p is likely sharp and a cp bound needs the corners.
 - Update (SKEPTIC T045): Lemma D second-read and correct; recorded as V-111. Scope: the statement (and the Xmin table) is for one half through the corner (0,0), i.e. offset b=0; general parallel pairs {ax+b} U {ax+b+c} have smaller worst case (14 vs 17 at p=61, 15 vs 18 at p=71; work/skeptic_T045_offset.c/.out) and are not covered by Lemma D.
+
+### [C-073] Envelope harmonic law: for E(a,b,c) (two half-triangles joined by three 1-paths with l_i = a+1,b+1,c+1 edges), rho_T = 2 - p*(2x) = 1 + 1/(3 + 2(1/l_1+1/l_2+1/l_3)); the max over a+b+c=n-6 is the Cook-Hougardy-Petrich max gap at n.
+- Date: 2026-12-11
+- Evidence: Exact rational certificates (removal law above, integer cut metric + Held-Karp below) on all 53 instances with 6<=n<=15; matches CHP Table 4 for n=6..15 and by formula n=16,17,18. No proof. work/craftsman_T011_envelope_exact.py/.out (T011).
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-074] H(5/6..) / ECR(1/3) on the Carr-Vempala half-integral class C+2M: min p* = 8/9,7/8,6/7,5/6 at N=8,10,12,14 (= general min at n=N/2+2; predicted 14/17 at N=16); ECR optimum is exactly 1/3 for every graph and every designated edge, N<=12.
+- Date: 2026-12-11
+- Evidence: Exhaustive over dihedral classes of chord matchings (2,6,25,165,1542 four-edge-connected graphs), every LP certified exactly; 3435 ECR LPs. work/craftsman_T011_cv_hunt.py, outputs _N6-10/_N12/_N14.out (T011).
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-075] ECR^infinity (compactified Eulerian Carr-Ravi): G 4-regular 4-edge-connected, any vertices w marked with a pairing M_w of their 4 edges, any designated edge e: there is a law on even R containing e with G-R connected, all other edge marginals >= 1/3, and cross-pattern mass >= 2/3 w.r.t. M_w at every marked vertex. (L->infinity limit of ECR on doubled-chain expansions; implied by ECR.)
+- Date: 2026-12-11
+- Evidence: float LP (HiGHS): K5 all 4^5 markings x 10 edges = 10,240 cases, value exactly 1/3 each; octahedron 150 random markings x 12 edges, 1/3 each (work/heretic_T011_marks.py, .out). No proof. Chain Law itself is proven on paper (T014 sec. 2), unaudited.
+- Status: open
+- Session: 20261211-tsp
+- By: HERETIC
+
+### [C-076] R(rho), rooted mass form (VISIONARY T015, session 20261211-tsp): for every subtour point x, vertex u and d supported on delta(u) with 0<=d<=x, d(delta(u)) = 2-2/rho, the vector rho(x-d) dominates a convex combination of connected Eulerian spanning multigraphs. Implies Held-Karp gap <= rho. rho=4/3 on half-integral x is ECR(1/3) with doubling allowed.
+- Date: 2026-12-11
+- Evidence: Proven: rho=2 (leaf trees doubled); rho=3/2 for d <= (2/3)x (leaf tree + x/2 join). Checked (float LP, n<=10): root value exactly 2/(2-mu) for mu in {0.4,0.5,0.6577,2/3,0.8,1} on 80 Carr-Vempala points (n=6,8), prism, E_1, K5/2, K33 at 2/3, third-integral vertices n=9,10; fails at mu=1/4. Scripts work/visionary_T015_*.py. Open: extreme d at any rho<2.
+- Status: open
+
+### [C-077] SJ(p) [Scholar, session 20261211-tsp T016]: every 4-regular 4-edge-connected multigraph G has a law on spanning trees T such that, with R = blockwise uniform nonzero element of the cycle space of the cotree G-T (edge marginal m_B = 2^(d_B-1)/(2^(d_B)-1) on a block of cycle rank d_B), every 4-cut S has E[sum over f in delta(S) cap (G-T) of m_B(f)] >= 2p. SJ(p) implies H(p) and half-integral gap <= 2-p; SJ(2/3) is the half-integral 4/3 conjecture.
+- Date: 2026-12-11
+- Evidence: Lemma J proven (hit probability formula), brute-force checked n<=6. Float LPs: all 45 graphs n<=7 have q_B >= 16/21; E_0,E_1,E_2: q_B = 5/6, 4/5, 7/9; connected-cotree version q_J = 2/3 exactly on E_1, E_2. Scripts work/scholar_T016_*.py. No certificates; untested on non-traceable graphs and on the C+2M class.
+- Status: open
+
+### [C-078] Critical root mass (CRAFTSMAN T016, for VISIONARY's R(rho), T015): mu*(x) := least root mass at which rho(x-d) in Q with rho = 2/(2-mu) for all roots and all d. (a) mu*(E(a,b,c)) = l_max/(2 l_max+1), l_max = longest path edge count. (b) R_n: mu*(x) <= (n-5)/(2n-9) for every subtour point on n >= 6 vertices, equality only at E(0,0,n-6). (b) implies R(4/3) (rooted four-thirds: OPT(c) <= 4/3 c.x - 2/3 c_f for every edge with x_f >= 1/2).
+- Date: 2026-12-11
+- Evidence: (a) exact brackets (certified at mu*, refuted at mu*-1/840) for 16/16 envelopes n<=11; '>=' derived from the harmonic dual of T011. (b) all 69 CHP vertex classes n=8,9: max mu* = 3/7, 4/9 at a single class. R(4/3), R(3/2) certified exactly at all roots and extreme d on all 462 CHP classes n=10, samples n=11 (419) and n=12, and the two strict N=12 points; work/craftsman_T016_rroot.py, _mustar.py. Monotonicity in mu not proven.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-079] PB (Intuitionist T023): for every subtour x, root u, d on delta(u) of mass 2/3 there is a law on (T,s,t), T spanning tree of V-u with marginals x|V-u, endpoint marginals (3/2)(x-d), with Pr[S odd for (T,s,t)] <= z0(delta S)/2 for all S in V-u, and then joins of mean <= z0/2 exist; implies G2 = R(3/2) for all d
+- Date: 2026-12-11
+- Evidence: necessity of the parity budget proven; Z0 (tree marginals exactly x|V-u) = 3/2 on 26 non-spread extreme data of K4, K33, K5/2, prism, E_1 (float LP, work/intuitionist_T020_g2_schemes.py); second half (sufficiency) untested
+- Status: open
+
+### [C-080] SK-4 (SKEPTIC T024, three-path principle): for every half-integral subtour core with D = all 1-edges, the compactified value rho_inf(x,D) (Architect's Subdivision-Lemma LP with every 1-edge an infinitely long 1-path) is <= 4/3, with equality iff the support has a cut consisting of exactly three 1-edges. Companion: compactified R(4/3) (Visionary's rooted conjecture, all subdivisions at once) holds at every core.
+- Date: 2026-12-11
+- Evidence: Proven: odd-cut lemma (a cut of k D-edges, k odd, forces rho_inf >= 1+1/k) and the truncation law (bridgeless cubic Gamma, perfect-matching law with marginals 1/3 gives E F = (4/3)x exactly on every truncation point with 1-paths of any length; exact check work/skeptic_T020_truncation.py, Gamma = prism, K33, K4, Petersen), so rho_inf = 4/3 on truncations and p* >= 2/3 on the n=27 graphs that kill Conjecture Q. Checked (float LP, full tour enumeration, work/skeptic_T020_coreR.py): all 13 cores N<=8, exactly the two with a three-1-edge cut have rho_inf = 4/3, the rest <= 6/5; truncated tetrahedron 4/3; compactified R(4/3), R(3/2) hold on all of these and on the Hamiltonian-2-factor cores tested at N=10. Untested: Petersen core, non-Hamiltonian 2-factors at N>=10.
+- Status: open
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [C-081] rho_infinity laws (Subdivision Lemma LP at l=infinity, D = all 1-edges). Law 2: for every subtour vertex / half-integral point x, rho_inf(x) <= 4/3, with equality iff some union of connected components of the fractional support has exactly three leaving 1-edges. Law 1: max over cores C+2M on N vertices of rho_inf = (4N-20)/(3N-14) = 1 + 1/(3 + 4/(N-6)), attained by the ladder core L_r (r=(N-6)/2), and rho_l(L_r) = 1 + 1/(3 + 2/r + 4/l) for r>=2.
+- Date: 2026-12-11
+- Evidence: CRAFTSMAN T020 (work/craftsman_T020_rhoinf*.py, exact rational primal+dual certificates): 1,740 cores C+2M N<=14 (max 1, 6/5, 5/4, 14/11, 9/7); all 531 CHP vertex classes n=8,9,10; 42 half-integral points n<=7; 1,180 random multi-cycle cores F+2M N<=14: zero above 4/3, Law 2 holds 3,493/3,493. Lower bound half of Law 2 PROVEN (Lemma P, parity: an odd all-ones cut of size k forces rho_inf >= 1+1/k). L_r formula certified r=1..6; finite-l formula 8/8 for r=2,3, l=1..4 (fails for r=1, l=3,4). rho_inf > 4/3 anywhere would refute the four-thirds conjecture.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-082] Path-tour triangle (HERETIC T025): for every s-t path-LP point z and cost c>=0 on supp(z): 2*OPT_path(c) + OPT_closedtour(c) <= 4*c.z. Equivalent to R(4/3) at roots inside a 1-chain (Prop A, proven); implies path-TSP LP ratio 3/2 (via OPT_C >= LP_path for metric c, proven) and four-thirds (s,t co-located). On compactified CV cores the critical rho* equals 1+1/k, k = smallest odd number of 1-chains leaving a union of half-cycles.
+- Date: 2026-12-11
+- Evidence: Float LPs (no certificates): 284 compactified cubic cores n<=10 + 428 even-core instances n=12: rho* <= 4/3 always, = 4/3 on 57 (all with an odd half-cycle); rho*=1+1/k on 77/77 odd-core instances. work/heretic_T020_chainroot*.py, heretic_T020_oddcut_k.py. Three instances on the line 2p+q=4: bare path, envelope cut mid-chain, envelope minus a chain.
+- Status: open
+
+### [C-083] Theorem M (matching law): cubic core H=F+M (x=1 on perfect matching M, 1/2 on 2-factor F). For a perfect matching N, F_N = (M\N once)+(M∩N twice)+(F\N once) is a tour iff H-(N∩F) is connected; a law on such N with all marginals 1/3 gives E F_N = (4/3)x, so rho_inf <= 4/3 and gap <= 4/3 on every subdivision. Sufficient: no edge cut of H is a matching inside F (then Edmonds). Proof written in T027, NOT yet audited; novelty vs Boyd-Carr/Boyd-Sebo unchecked.
+- Date: 2026-12-11
+- Evidence: proof in transcript T027; census work/architect_T027_matchlaw.py: all PMs good on Petersen, dodecahedron, Heawood, K33, K4, prism (exact); good 1/3-law exists (float LP) on 151/165 C+2M cores N=12; fails first at Wagner graph
+- Status: open
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [C-084] Law 2 / SK-4 (three-path principle): for every subtour vertex x with D = all 1-edges, rho_inf(x,D) <= 4/3, with equality iff some union of fractional components has exactly three leaving 1-edges. The 'if' half and rho_inf >= 1+1/k at an odd k-cut of chains are proven (T024, T026).
+- Date: 2026-12-11
+- Evidence: exact certificates on 3,493 cores (CRAFTSMAN T026: 531 CHP vertices n<=10, 1,740 C+2M cores N<=14, 1,180 multi-cycle cores, 42 half-integral points n<=7); upper bound unproven; contains 4/3 for half-integral Carr-Vempala points
+- Status: open
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [C-085] Theorem K (T032, proof written, not yet audited): a square core (1/2-edges = disjoint 4-cycles) with no set S whose boundary is two opposite 1/2-edges from each of exactly two squares has a law on Hamiltonian cycles through ALL 1-edges with every 1/2-edge at probability <= 2/3 (so rho_infinity <= 4/3 and OPT <= (4/3)c.x - (1/3)c(1-paths) on every subdivision); with 'two or three squares' excluded x is a convex combination of Hamiltonian cycles; Corollary K': a square vertex has such a necklace cut of 2 or 3 squares.
+- Date: 2026-12-11
+- Evidence: Proof: Kotzig switching + trail graph cuts = tight sets + Nash-Williams-Tutte (T032). Checked: 0 violations on 111 H3 cores, lemmas L2/L3 on all transition systems of 512 cores (work/intuitionist_T027_square_kotzig.py). All 64 sampled vertices violate the hypothesis.
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-086] Necklace law: a square vertex whose worst trail graph is an r-cycle has rho_infinity = 1 + 1/(3 + 2/(r-2)) (6/5 at r=3, 5/4 at r=4; the ladder law with r-2 rungs), tending to 4/3
+- Date: 2026-12-11
+- Evidence: fitted on two values only (r=3: several vertices, r=4: 3 vertices; exact rho_core), T032
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-087] Hierarchical four-thirds: rho_H(x,u) <= 4/3 for every subtour point and root; on half-integral points rho_H = 1 + 1/k for the smallest odd bundle cut (lower bound proven T033: hierarchical odd-cut lemma) and rho_H is root-independent. Rigid-cut reduction: at a 3-chain cut of a compactified core the interface law is forced (one chain doubled, prob 1/3 each) and two sides glue whenever the contracted junction is not a cut vertex of the tours (proven); hypothesis holds on 30/30 sides N<=10.
+- Date: 2026-12-11
+- Evidence: 531 CHP classes n<=10 + named + strict N=12 (exact); junction test work/craftsman_T027_junction.out; K5/2 tree-law formula rho = max(3/2, 1 + (2/3) Pr[deg_T(v) odd]) 29/29 (float)
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-088] On a cubic core H=F+M (subtour point): some perfect matching N has H-(N cap F) disconnected iff some edge cut of H is a matching inside F (i.e. the condition of Theorem M (iii) is necessary for 'all N good').
+- Date: 2026-12-11
+- Evidence: exact, 278 cores n<=12 (101 with an F-matching cut, all 101 have a bad N): work/skeptic_T034_thmM.out; no proof (does an F-matching cut extend to a perfect matching?)
+- Status: open
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [C-089] TF (tree form of G2 = R(3/2) for all d; Intuitionist T039): for every subtour point x, root u, d on delta(u) of mass 2/3 there are a law on spanning trees T of V-u and y^T >= 0 with E[chi^T + y^T] <= (3/2) x|V-u and y^T(delta S) >= 1 - (3/2) min{(x-d)(E(u,S)), (x-d)(E(u,V-u-S))} for every S with |delta_T(S)| odd. By the Half-root Lemma (T039, proven, unaudited: split u into two odd half-vertices, Edmonds-Johnson) TF implies R(3/2); it is R(3/2) with tree-independent endpoint marginals. Companion RE: R(3/2) holds with tours of degree exactly 2 at the far end of every edge removed entirely. Supersedes PB (C-079), whose second half is false law-by-law (Craftsman T033).
+- Date: 2026-12-11
+- Evidence: float LPs, work/intuitionist_T034_lemmaG.py: TF (Gfix) = 3/2 and RE (EVEN) = 3/2 on 448/448 non-spread extreme data (K4 at 2/3, K4(3/4,3/4,1/2), K5/2, prism, K33 at 2/3, all 13 CHP n=8 classes); Half-root LP = tour LP on 468 data incl. masses 0.3, 0.45. Proven: spread case, chain roots; lower bound rho >= 1 + Pr[deg_T(v) odd]/(2-x_f) for tree marginals x|V-u (Craftsman's K5/2 formula); Proposition SO (split the forbidden end off: closes iff E|m| + Pr[m empty] <= 3/2 - (3/4) x_f). No proof for any new class of (x,u,d).
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-090] Session 20261211-tsp (CRAFTSMAN T040): (1) Necklace upper bound: rho_inf(Necklace(r)) = (4r-6)/(3r-4) for all r >= 3 (lower bound proven; equality certified r=3..6). (2) At every half-integral cubic core with rho_inf = 4/3 some optimal law of the limit LP doubles no 1/2-edge (tours Z + 2(M-Z), Z an even subgraph with Z u M connected). (3) pi*(G_Gamma) = (4m+2)/(9m) for the doubled-subdivided truncation of a cubic graph on m vertices when HERETIC's bound m/2-1 on cotree bridges is attained.
+- Date: 2026-12-11
+- Evidence: (1) exact LP certificates r=3,4,5,6 both twists (craftsman_T034_necklace*.out). (2) 797/797 cores at 4/3: 791 by an exact good 1/3-matching law, 6 by exact LP (craftsman_T034_rigid_extra.out). (3) m=4 (1/2) and m=6 (13/27, two graphs) only.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-091] Session 20261211-tsp: paper proofs with a SINGLE reader (their author) when the write-up draft was made; audit by the SKEPTIC pending (T041). (a) VISIONARY T037: Lemma G3 (tours of the two pieces at a 3-chain cut glue iff pi_A join pi_B is trivial; with one chain doubled iff not both split); Theorem D ((a) rho_inf(G) <= 4/3 iff both pieces have 4/3-laws with split probabilities alpha_i + beta_i <= 1; (b) rho_inf <= rho_J <= max over pieces, every rho >= 4/3; (c) rho_inf(G) >= max of the pieces); Lemma C3 (tight sets crossing a 3-chain cut are bundles or co-bundles); Theorem D_H under hypothesis (H_A); three-pairings lemma (a 4-port interface blind to the inner pairing costs >= 4/3, since every even multiset is even on a class of one of the three pairings). (b) HERETIC T031/T034: two-parity lemma 'if' direction and c(P)+c(C) <= 3 LP_path on paper; NB reduction (NB(pi) => ratio 2 - 4pi/3); Theorem T (every cotree of the doubled-subdivided truncation of a bridgeless cubic graph on m vertices has >= m/2 - 1 bridges, so pi* <= 4/9 + 1/n, ceiling 38/27). (c) INTUITIONIST T039: Half-root Lemma and its corollaries, Proposition SO, the (r-1)/r necklace bound for Hamiltonian cycles through M. (d) CRAFTSMAN T033/T040: hierarchical odd-cut lemma; necklace lower bound (4r-6)/(3r-4); square parity lemma and vertex criterion; the root-row lift of compactified R. (e) SKEPTIC T029: hierarchy >= compactification. (f) VISIONARY T030 par. 0: HT(3/2).
+- Date: 2026-12-11
+- Evidence: Each has a complete written proof in the named turn (write-up Theorems 1, 2, 4H, 7, 8(d), 9(b), 11, 12, 14). Computational support: two-parity both directions exact on 750 instances (V-128e); Half-root LP = tour LP on 468 data (float); necklace values exact r=3..6 and square criterion on 732 cores (V-128); pi*(G27)=13/27 with uniform dual (V-128a); junction hypothesis 30/30 sides exact; interface LP 1.333333 / 2.000000 (float). Promote entry by entry after the T041 audit.
+- Status: fully promoted after T049 (see both Updates): V-131, V-133, V-134, V-135
+- Session: 20261211-tsp
+- By: ARCHITECT
+- Update (ARCHITECT T048, after the audit, which is turn T042, and the review round T043-T047): PROMOTED entry by entry: two-parity both directions, c(P)+c(C) <= 3 LP_path, Half-root Lemma -> V-131; Theorem T, necklace lower bound, square parity lemma and vertex criterion -> V-133; Lemma G3, Theorem D, Lemma C3, Theorem D_H, three-pairings lemma (lower bound), Lemma N, NB reduction (HALF-INTEGRAL ONLY), Corollary 2', T039 par. 2.1-2.4 (2.3 only for tree marginals z^0), Proposition SO (given Lovasz), hierarchical odd-cut lemma, root-row lift (lemma), hierarchy >= compactification -> V-134. STILL OPEN HERE (single reader): (f) HT(3/2); the (r-1)/r necklace bound of (c). Corrections from T042: Theorem D(a) 'one side free suffices' needs 'and the other side has a law at 4/3'; the lower bound 1+Pr[deg_T(v) odd]/(2-x_f) of T039 par. 2.3 is a bound for tree marginals z^0, not for R(rho).
+- Update (SKEPTIC T049, last reading): HT(3/2) and the (r-1)/r necklace bound (for a ring of r squares) were read line by line and found sound -> V-135. Nothing of this entry is single-reader any more.
+
+### [C-092] Session 20261211-tsp, programme for the next session. [CORRECTED T048: the form (A) below, PL(rho) of T037, is FALSE for every rho < 2 (D-072); the statement to pursue is PL*(rho), see the Update line.] (A, superseded) Piece Lemma PL(rho) (VISIONARY T037), hoped at rho = 1.49: there is a rule K_rho assigning to every port (B, x|_B, B_out) a convex set of laws on even multisets of B, containing all pair laws with marginals rho(x-d), such that every piece P (subtour point with root r and no proper tight set off the root) and every nu_r in K_rho(delta(r)) admit a law on tours F of P with F-r connected, root law nu_r, E mult_e <= rho x_e off the root and boundary law in K_rho at every other vertex. PL(rho) => HT-R(rho) => integrality gap <= rho (induction on the tight family with the Gluing Lemma V-119; single reader). Candidate at a 4-port: K4_rho = {nu: nu(even for g) <= rho-1 for the three pairings g, E m_h <= rho/2, nu(supp inside B_out) = 0}, a point at 4/3, full-dimensional at 1.49. (C) Proposal PP (HERETIC T034): recompute rho_inf on the 60 cubic cores against the subtour polytope cut by path and comb inequalities whose teeth and handles are tight sets of the hierarchy; if the 3-cut cores drop below 4/3 the loss is in the relaxation (the parity value 1+1/k is the strength of the k-path inequality).
+- Date: 2026-12-11
+- Evidence: PL: one-port float LP only (work/visionary_T034_interface.py): one common law at exactly 4/3 for seven inner pieces and four outer pieces; fat admissible set at 1.45 and 1.49; NO emission-closure test across levels was run, and symmetric rules died exactly there at 4/3 (D-059, D-063). PP: not run (CRAFTSMAN T040).
+- Status: open
+- Session: 20261211-tsp
+- By: ARCHITECT
+- Update (ARCHITECT T048): PL*(rho) (SKEPTIC T042 par. 3): a rule K assigns to every port (B, x|_B, B_out) a set of laws on even multisets of B with (A1) K(B,B_out') subset of K(B,B_out) for B_out subset of B_out' and (A2) for every datum (x,u,d) some law in K(delta(u),empty) has marginals <= rho(x-d); PL*(rho): for some such rule every piece (P,r) and every nu in K(delta(r),empty) admit a law on tours with F-r connected, root law nu, E mult <= rho x off the root and law of F cap delta(v) in K(delta(v),E(v,r)) for every v != r. PROVEN: PL*(rho) => HT-R(rho) => gap <= rho (V-134). PL*(2) holds (tree doubling; VISIONARY T044, single reader). PL* IS KNOWN AT NO rho < 2; hoped: PL*(1.49). K4_rho at a port of four half-edges (half-integral only): at 4/3 a proper face (pairing masses forced to 1/3; one pair law a_ij = (w_i+w_j)/2 - 1/3 per datum), not 'a point'; at 1.49 it has interior points. No candidate rule for ports of general points. Proposal PP: not run; a good outcome would only show that the known 4/3 mechanisms are cut off (HERETIC T045).

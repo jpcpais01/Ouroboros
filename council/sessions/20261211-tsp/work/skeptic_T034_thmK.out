@@ -1,0 +1,9 @@
+random r=2: 40 cores (of 138 tries) {'cores': 40, 'H3': 10, 'L3_equiv_checked': 40, 'cost_checks': 400, 'max_theta_H3': 0.5, 'max_theta_notH3': 0.5, 'H3_theta>1/2': 0}
+random r=3: 150 cores (of 447 tries) {'cores': 190, 'H3': 42, 'L3_equiv_checked': 190, 'cost_checks': 1680, 'max_theta_H3': 0.5, 'max_theta_notH3': 0.6666666666666666, 'H3_theta>1/2': 0}
+random r=4: 60 cores (of 191 tries) {'cores': 250, 'H3': 56, 'L3_equiv_checked': 250, 'cost_checks': 2240, 'max_theta_H3': 0.5, 'max_theta_notH3': 0.75, 'H3_theta>1/2': 0}
+random r=5: 150 cores (of 458 tries) {'cores': 400, 'H3': 88, 'L3_equiv_checked': 250, 'cost_checks': 3520, 'max_theta_H3': 0.5, 'max_theta_notH3': 0.75, 'H3_theta>1/2': 0}
+random r=6: 100 cores (of 294 tries) {'cores': 500, 'H3': 100, 'L3_equiv_checked': 250, 'cost_checks': 4000, 'max_theta_H3': 0.5, 'max_theta_notH3': 0.75, 'H3_theta>1/2': 0}
+K33 trail-graph cores: (H3, 4-conn, theta*) -> count {(True, False, 0.555556): 60}
+prism trail-graph cores: (H3, 4-conn, theta*) -> count {(True, False, 0.555556): 60}
+K4 trail-graph cores: (H3, 4-conn, theta*) -> count {(True, False, 0.5): 30}
+{'cores': 650, 'H3': 250, 'L3_equiv_checked': 250, 'cost_checks': 10000, 'max_theta_H3': 0.555555555555556, 'max_theta_notH3': 0.75, 'H3_theta>1/2': 120, 'ex': ('K33', [(0, 1, 21, 20), (2, 3, 24, 25), (4, 5, 32, 33), (10, 11, 23, 22), (6, 7, 28, 29), (8, 9, 34, 35), (14, 15, 18, 19), (16, 17, 26, 27), (12, 13, 30, 31)], [(1, 2), (3, 4), (5, 0), (7, 8), (9, 10), (11, 6), (13, 14), (15, 16), (17, 12), (19, 20), (21, 22), (23, 18), (25, 26), (27, 28), (29, 24), (31, 32), (33, 34), (35, 30)])}

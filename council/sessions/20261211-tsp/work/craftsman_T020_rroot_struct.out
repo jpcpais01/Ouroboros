@@ -1,0 +1,36 @@
+truncated tetrahedron n=12 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 13; pool 87 [3s]
+truncated tetrahedron n=12 | mu=2/3 rho0=3/2: 60 (u,d) pairs: 60 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 15; pool 87 [0s]
+truncated tetrahedron, 2 opposite one-edges subdivided: n = 14 > 13, skipped
+truncated tetrahedron, 3 one-edges at a triangle subdivided: n = 15 > 13, skipped
+ladder core L_1 n=8 | mu=1/2 rho0=4/3: 24 (u,d) pairs: 24 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 6; pool 34 [0s]
+ladder core L_1 n=8 | mu=2/3 rho0=3/2: 40 (u,d) pairs: 40 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 8; pool 34 [0s]
+ladder core L_1, every chord subdivided once n=12 | mu=1/2 rho0=4/3: 32 (u,d) pairs: 32 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 9; pool 44 [2s]
+ladder core L_1, every chord subdivided once n=12 | mu=2/3 rho0=3/2: 48 (u,d) pairs: 48 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 10; pool 45 [0s]
+ladder core L_1, chords 03, 1k, 2(k+1) subdivided once n=11 | mu=1/2 rho0=4/3: 30 (u,d) pairs: 30 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 8; pool 42 [1s]
+ladder core L_1, chords 03, 1k, 2(k+1) subdivided once n=11 | mu=2/3 rho0=3/2: 46 (u,d) pairs: 46 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 11; pool 45 [0s]
+ladder core L_2 n=10 | mu=1/2 rho0=4/3: 30 (u,d) pairs: 30 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 12; pool 58 [1s]
+ladder core L_2 n=10 | mu=2/3 rho0=3/2: 50 (u,d) pairs: 50 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 10; pool 58 [0s]
+ladder core L_2, every chord subdivided once: n = 15 > 13, skipped
+ladder core L_2, chords 03, 1k, 2(k+1) subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 10; pool 65 [5s]
+ladder core L_2, chords 03, 1k, 2(k+1) subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 11; pool 67 [0s]
+ladder core L_3 n=12 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 13; pool 83 [2s]
+ladder core L_3 n=12 | mu=2/3 rho0=3/2: 60 (u,d) pairs: 60 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 14; pool 83 [0s]
+ladder core L_3, every chord subdivided once: n = 18 > 13, skipped
+ladder core L_3, chords 03, 1k, 2(k+1) subdivided once: n = 15 > 13, skipped
+F+2M type (5, 3) chords [(0, 7), (1, 5), (2, 4), (3, 6)], 3-cut chords subdivided once n=11 | mu=1/2 rho0=4/3: 30 (u,d) pairs: 30 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 11; pool 49 [1s]
+F+2M type (5, 3) chords [(0, 7), (1, 5), (2, 4), (3, 6)], 3-cut chords subdivided once n=11 | mu=2/3 rho0=3/2: 46 (u,d) pairs: 46 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 11; pool 49 [0s]
+F+2M type (5, 3) chords [(2, 5), (0, 3), (4, 7), (1, 6)], 3-cut chords subdivided once n=11 | mu=1/2 rho0=4/3: 30 (u,d) pairs: 30 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 10; pool 42 [1s]
+F+2M type (5, 3) chords [(2, 5), (0, 3), (4, 7), (1, 6)], 3-cut chords subdivided once n=11 | mu=2/3 rho0=3/2: 46 (u,d) pairs: 46 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 9; pool 42 [0s]
+F+2M type (7, 3) chords [(1, 9), (6, 8), (2, 7), (0, 4), (3, 5)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 14; pool 83 [5s]
+F+2M type (7, 3) chords [(1, 9), (6, 8), (2, 7), (0, 4), (3, 5)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 12; pool 83 [0s]
+F+2M type (7, 3) chords [(0, 2), (3, 7), (1, 4), (5, 8), (6, 9)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 12; pool 78 [5s]
+F+2M type (7, 3) chords [(0, 2), (3, 7), (1, 4), (5, 8), (6, 9)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 14; pool 79 [0s]
+F+2M type (5, 5) chords [(5, 8), (3, 9), (2, 4), (0, 6), (1, 7)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 11; pool 72 [5s]
+F+2M type (5, 5) chords [(5, 8), (3, 9), (2, 4), (0, 6), (1, 7)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 12; pool 74 [0s]
+F+2M type (5, 5) chords [(3, 6), (1, 4), (7, 9), (0, 8), (2, 5)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 14; pool 68 [5s]
+F+2M type (5, 5) chords [(3, 6), (1, 4), (7, 9), (0, 8), (2, 5)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 12; pool 68 [0s]
+F+2M type (4, 3, 3) chords [(3, 8), (1, 5), (2, 6), (0, 7), (4, 9)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 15; pool 77 [5s]
+F+2M type (4, 3, 3) chords [(3, 8), (1, 5), (2, 6), (0, 7), (4, 9)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 14; pool 80 [0s]
+F+2M type (4, 3, 3) chords [(1, 8), (2, 6), (3, 4), (0, 9), (5, 7)], 3-cut chords subdivided once n=13 | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 11; pool 58 [3s]
+F+2M type (4, 3, 3) chords [(1, 8), (2, 6), (3, 4), (0, 9), (5, 7)], 3-cut chords subdivided once n=13 | mu=2/3 rho0=3/2: 56 (u,d) pairs: 56 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 12; pool 58 [0s]
+# SUMMARY: 15 instances; mu=1/2: {'total': 500, 'upper': 500, 'lower': 0, 'flo': 0}; mu=2/3: {'total': 788, 'upper': 788, 'lower': 0, 'flo': 0}

@@ -1,0 +1,20 @@
+min cut of x: 2.0  degrees: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+3-chain cuts (sets, bitmask): [511]
+perfect matchings: 11  good (H - (N minus M) connected): 9
+t  (least max_e Pr[e in N], good N) = 0.5   [CNP iff 1/3]
+   same over ALL perfect matchings  = 0.33333333333333337
+rho_PM (matching tours F_N, any law) = 1.5
+tours (half-edge mult<=2, chains single/doubled): 14824   without doubled half-edge: 58
+rho_inf = 1.3333333333333333    rho_Z (no doubled half-edge) = 1.3333333333333333
+necklace r=3 twist=0 costly link=0: min tour cost = 6, c.x = 5, claimed 4r-6 = 6
+necklace r=3 twist=0 costly link=2: min tour cost = 6, c.x = 5, claimed 4r-6 = 6
+necklace r=3 twist=1 costly link=0: min tour cost = 6, c.x = 5, claimed 4r-6 = 6
+necklace r=3 twist=1 costly link=2: min tour cost = 6, c.x = 5, claimed 4r-6 = 6
+necklace r=4 twist=0 costly link=0: min tour cost = 10, c.x = 8, claimed 4r-6 = 10
+necklace r=4 twist=0 costly link=3: min tour cost = 10, c.x = 8, claimed 4r-6 = 10
+necklace r=4 twist=1 costly link=0: min tour cost = 10, c.x = 8, claimed 4r-6 = 10
+necklace r=4 twist=1 costly link=3: min tour cost = 10, c.x = 8, claimed 4r-6 = 10
+
+real	0m5.041s
+user	0m5.475s
+sys	0m0.061s

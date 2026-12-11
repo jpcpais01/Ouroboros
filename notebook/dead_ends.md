@@ -399,3 +399,103 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
 - Update (ARCHITECT T038): SKEPTIC T034 audit (V-109): Lemma P proven, with the sharper bound max gcd <= sqrt(2p)+O(1) (not 2 sqrt p), and min_a max gcd = floor(sqrt(p-1)) exactly at p=31,61,101,127. SCOPE: proven for PRIME n only (the class argument needs Z^2/Lambda = Z/p); for composite n a permutation with all pair gcds O(sqrt n) is believed, not proven. The meta-reading 'any argument applying to one half is capped at sqrt n' is a heuristic about methods, not a theorem: the lattice permutation has >~ n^2 collinear triples, so W8 constrains only arguments that ignore collinearity inside a half.
+
+### [D-058] Half-integral TSP: 'tours inside 2x lose nothing pointwise', i.e. p*(2x) = 2 - rho_T(x) at every half-integral vertex x of the subtour polytope (p* = best 4-cut hit probability of removable even subgraphs of 2x; rho_T = crossing-form gap with doubling allowed).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample N=12: C=(0..11), doubled chords {02,17,39,4-10,5-11,68}: x is a vertex, 2-p*=29/26 > rho_T=10/9 (loss 1/234); optimal tours double a half-edge to enter a triangle as a pendant. 43 more at N=14 (loss up to 1/90). Exact certificates + independent brute force: work/craftsman_T011_rhoT_cg.py, craftsman_T011_verify_bruteforce.py, craftsman_T011_strict_scan_N12/14.out (T011). The identity DOES hold at all 53 envelope points E(a,b,c), n<=15, and at the top levels of the CV class.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-059] ECR2' (HERETIC T006): in a 4-regular 4-edge-connected multigraph, if edges a,b lie in no common 4-edge cut then there is a law on removable even R with a in R, b not in R always and all other marginals >= 1/3. Also the induction skeleton 'no proper 4-cut through v => three ECR2 statements => lift to ECR'.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample n=8 (T014): doubled edge 0=1 (a = one copy), edges 02,07,16,17,67, b=27, doubled path 2=3=4=5=6; a,b in no common 4-cut, yet ECR2 <= 5/16 by an exact dual certificate (work/heretic_T011_cex_certificate.py, also checked by hand). Family value (L+1)/(4L) -> 1/4 for chain length L>=4 (float LP). Reason: the Chain Law (a long doubled path forces cross-pattern mass >= 2p - 2(1-2p)/L at its outer 4-cut), which a point pattern violates. ECR itself still holds at 1/3 on the parent graph; the hypothesis at an interface must be a law, typed by the inner side, not a pattern.
+- Session: 20261211-tsp
+- By: HERETIC
+
+### [D-060] Conjecture Q (INTUITIONIST T012): q(G) >= 1/2 for every 4-regular 4-edge-connected multigraph, i.e. a law on spanning trees with E[t_S + beta_S] <= 2 on every 4-cut (unbiased cotree join gives H(1/2)). Also CB(G).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample n=27 (CRAFTSMAN T016): truncate the prism or K33 (6 triangles), double and subdivide once the 9 old edges. Every spanning tree has >= 2 cotree bridges (hand count on triangles + exhaustive over 421875/455625 spanning trees of H, work/craftsman_T016_qkill.py), so q <= 1/2 - 1/(2n) = 13/27. CB already fails at n=14 (7/13). Q holds on all 53 envelopes n<=15 (q=1/2 exactly iff min(a,b,c)>=2) and on the CV class N<=12. Lesson: odd cycles of the half-edge 2-factor strung on 1-paths force branch vertices = pendant cotree bridges; H(1/2) needs a biased join. p*(G) for the n=27 graph not computed.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-061] Conjecture SK-2 (SKEPTIC T013): for every rooted maximal laminar family L of 4-cuts there is a law on even R with (G-R)[S] connected for all S in L (R1, 7 states) hitting every S in L with probability >= 2/3. Graded SK-2(p) for any p > 1/2.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample E(1,1,2), n=10, and all 22 envelopes E(a,b,c) with a,b,c>=1, max>=2, n<=15 (CRAFTSMAN T016, work/craftsman_T016_sk2.py, exact LP certificates, confirmed with skeptic_T012_audit.lam_value): value exactly 1/2. Hand proof: root r next to alpha_0 on a path with >=2 inner vertices, L containing V-{r,r'}, that minus alpha_0, P1 u P2, P1, P2: R1 forbids the state 'R runs singly through P1 and P2', so inner vertices of P1 and P2 are hit on disjoint events, 2p <= 1. Holds at >= 2/3 on the CV class N<=12 (198 graphs, sampled families). Lesson: hierarchical trees + cotree joins give exactly 3/2 on the envelope; the split state at the child continuing a chain must be permitted (typed interface).
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-062] R(3/2) at extreme d (gap G2) by Wolsey's scheme with a tree-independent join vector (any tree marginals, one y with all cuts >= 1), or by the one-parameter Best-of-Many join y=(1/2-k)z0+k chi^T
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Lemma S (T023): mass count forces y(delta(v))=1 at every vertex and tau(delta(v))=2-(3/2)d_uv; infeasible by hand on E(l), l_k>=2, at a triangle root; LP values 81/52, 36/23 on prism and E_1 (float); BoM family gives 11/6 to 3. The join must depend on the tree with conditional mean != z0/2 (parity budget).
+
+### [D-063] Working layers of the removal line: Q (unbiased cotree join hits every vertex w.p. >= 1/2), SK-2(p) for p>1/2 (R1 inside 2x), ECR2', pointwise 2x identity, symmetric PFP interface at 4/3, unrooted Phi
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Q: n=27 truncation graphs, q <= 13/27 (T019, audited T024) although p*=5/6 there (T026); SK-2: exactly 1/2 on E(1,1,2) n=10 (T019, T024); unrooted Phi -> 3/2 on a Hamiltonian cycle (T004). Common cause: a cut of three 1-paths forces a perfect-matching law, not a tree-then-unbiased-join law.
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [D-064] On cubic cores F+2M the optimal limit law (rho_infinity) never doubles a 1/2-edge (rho_Z = rho_infinity, Z even subgraph of the support with Z u M connected)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Wagner core (C_8 + antipodal chords): rho_Z = 5/4 but rho_infinity = 7/6 (Craftsman exact). Fails on 12 of 107 sampled one-cycle cores N=8,10,12; holds on 262/262 sampled cores with >= 2 fractional cycles. Scripts work/intuitionist_T027_evenZ.py, _wagner.py (T032).
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [D-065] HERETIC's law rho*(core,e) = 1 + 1/k (k = smallest odd chain cut) as a general formula
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: 1+1/k is exactly the PARITY value (proven); connectivity adds a surcharge: at N=14 three sampled cores with k=7 have rho_inf = 20/17 > 8/7 (T026 certified) and rho* >= rho_inf. True on all odd cores N<=10 and 130/130 at k=5.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-066] Conjecture PB second half as worded (INTUITIONIST T023): any law on (T,s,t) with tree marginals z0, endpoint marginals 3/2(x-d) and Pr[S odd] <= z0(delta S)/2 on all cuts admits joins of mean <= z0/2
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: float LP (Edmonds-Johnson join description): 23 of 1,720 random vertex laws of the first-half polytope need joins of mean up to 0.6 z0 (smallest: E(1,1,1), triangle-corner root, 7 atoms, 0.55). The existence form Z0 (some law with exact tree marginals) holds in 654/654 data. work/craftsman_T027_pb.py
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-067] HT-R holds at every root mass mu >= 2 - 2/rho_H (refund free once the hierarchical value is paid)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: CHP n=8 #9 (denominator 3): rho_H = 6/5 but HT-R fails at masses 1/3, 2/5, 3/7, 4/9 (exact lower certificates) and holds at 1/2. work/craftsman_T027_htr_masses.out
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-068] HERETIC T025 law: rho*(core,e) = 1 + 1/k on odd compactified cores (k = smallest odd chain cut) as a general formula
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: 1+1/k is exactly the parity value (CRAFTSMAN Parity Theorem T033, second-read sound by HERETIC); connectivity adds a surcharge first at k=7: three N=14 cores have rho_inf = 20/17 > 8/7 and rho* >= rho_inf. Holds (certified) for all odd cores N<=10.
+
+### [D-069] Edge form of NB(pi) with pi >= 1/2 (tree law making every edge a cotree non-bridge w.p. pi), as a route to 4/3
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: HERETIC Theorem T: on the doubled-subdivided truncation of a bridgeless cubic graph on m vertices every cotree has >= m/2-1 bridges, so pi* <= 4/9 + 1/n; the edge form certifies at best 38/27. Vertex form (h(T)) not affected.
+
+### [D-070] R(3/2) at extreme d by the STATIC half-root scheme: one tree law on V-u plus ONE vector y with the discounted demands y(delta S) >= 1 - (3/2)min{(x-d)(u,S),(x-d)(u,S-bar)} at all cuts (Wolsey with the endpoint switch built in)
+- Date: 2026-12-11
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Checked (float LP, work/intuitionist_T034_gstatic.py): reaches 3/2 on K4, K33, K5/2 (4/3 there) but only on 59 of 422 non-spread extreme data of CHP n=8 (values up to 1.611), fails on prism (37/24, 19/12) and E_1. Reason: at a tight set with no neighbour of u the demand is 1 and z0/2 gives exactly 1, so no weight can be moved to the deficient cuts; the join must depend on the tree (demands hold only at T-odd cuts). Same rigidity as Lemma S / D-062.
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [D-071] FKS (i) / 'rigid cores are matching cores' / CNP at zero slack (SCHOLAR T028, INTUITIONIST T032 prediction 1): at every cubic core H=F+M with rho_inf = 4/3 the all-1/3 vector is a convex combination of perfect matchings N with H-(N cap F) connected (or at least the matching tours F_N reach 4/3).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: CRAFTSMAN T040: six cores with rho_inf = 4/3 exactly have no good 1/3-law (t = 1/2 or 3/7) and the limit LP over matching tours with ANY law is exactly 3/2 there. Smallest: N=12, F = 9-cycle 0..8 + triangle {9,10,11}, M = {0-9,1-10,5-11,2-6,3-7,4-8}. Exact rational certificates work/craftsman_T034_match_*.jsonl.gz (3,742 cores: 187 CNP failures, 797 cores at 4/3 of which 6 fail), independent verifier craftsman_T034_matchcensus_verify.py (0 failing lines). Lesson: on those six the limit LP restricted to tours doubling no 1/2-edge (Z even, not spanning, vertices hanging on doubled chains) is still 4/3: the rigid law is an even-subgraph law, not a 2-factor law.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+- Correction (CRAFTSMAN T047): 'six cores' are six census entries, three cores up to isomorphism (see V-132); 3,742 entries = 2,277 cores up to isomorphism, 187 fail (138), 797 at 4/3 (264). The witness for rho* = 1+1/k (D-065/D-068, 'three cores with k=7') is likewise ONE core up to isomorphism, drawn three times.
+
+### [D-072] Piece Lemma PL(rho) as worded in T037: a rule K_rho containing at every port ALL pair laws with marginals rho(x-d), every piece realising every root law in K_rho
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: False for every rho<2: triangle piece (b,b' on a 1-edge, half-edges h1,h2 at b, h3,h4 at b' to the root), d = 1/2-1/(2rho) on each, pair law 1/2{h1,h2}+1/2{h3,h4}: the 1-edge is doubled in every tour, usage 2 > rho. HT-R needs only SOME law per marginal vector. Repaired form PL* (antitone rule, root accepts K(.,empty), vertices emit into K(.,E(v,r))) => HT-R(rho) => gap <= rho is proven (Skeptic T042, single reader); PL*(1.49) is open.
+- Session: 20261211-tsp
+- By: SKEPTIC

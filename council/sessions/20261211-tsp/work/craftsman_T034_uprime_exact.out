@@ -1,0 +1,6 @@
+seed 1 star=True: 200 points n=6..10, max denominator 3125: {'in hull': 200}
+seed 1 star=False: 200 points n=6..10, max denominator 675: {'in hull': 180, 'outside hull (exact separating cost)': 20}
+seed 2 star=True: 200 points n=6..10, max denominator 375: {'in hull': 200}
+seed 2 star=False: 200 points n=6..10, max denominator 625: {'in hull': 181, 'outside hull (exact separating cost)': 19}
+seed 3 star=True: 200 points n=6..10, max denominator 375: {'in hull': 200}
+seed 3 star=False: 200 points n=6..10, max denominator 675: {'in hull': 184, 'outside hull (exact separating cost)': 16}

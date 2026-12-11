@@ -1,0 +1,5 @@
+K5: n=5 lambda=4 trees=125 connected-cotree=120 bridgeless-cotree=65 connected+bridgeless=60 min beta=0 violations=0
+C7(1,2): n=7 lambda=4 trees=1183 connected-cotree=1064 bridgeless-cotree=266 connected+bridgeless=168 min beta=0 violations=0
+C8(1,2): n=8 lambda=4 trees=3528 connected-cotree=3040 bridgeless-cotree=536 connected+bridgeless=240 min beta=0 violations=0
+octahedron: n=6 lambda=4 trees=384 connected-cotree=360 bridgeless-cotree=120 connected+bridgeless=96 min beta=0 violations=0
+C9(1,3): n=9 lambda=4 trees=12321 connected-cotree=9954 bridgeless-cotree=1476 connected+bridgeless=576 min beta=0 violations=0

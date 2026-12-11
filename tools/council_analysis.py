@@ -46,6 +46,8 @@ NOVELTY = ["new", "partly-known", "known", "n/a"]
 SEVERITY = ["precision", "repair", "error", "withdrawal"]
 
 
+KIND_ALIAS = {"critique": "audit", "review": "stand-behind", "writeup-final": "writeup"}
+
 def turns_of(d):
     text = (d / "transcript.md").read_text()
     ms = list(HDR.finditer(text))
@@ -60,7 +62,9 @@ def turns_of(d):
                 title = s[3:].strip(); break
             if s and not title:
                 title = s
-        out.append({"n": int(m[1]), "who": m[2], "kinds": [k.strip() for k in (m[3] or "").split(",") if k.strip()],
+        # kinds may be joined with "," or "+"; a Skeptic "critique" is an audit and a "review" is a stand-behind turn
+        kinds = [KIND_ALIAS.get(k.strip(), k.strip()) for k in re.split(r"[,+]", m[3] or "") if k.strip()]
+        out.append({"n": int(m[1]), "who": m[2], "kinds": kinds,
                     "at": m[4].replace(" UTC", "").strip(), "body": body, "title": re.sub(r"\s+", " ", title)[:260]})
     return out
 

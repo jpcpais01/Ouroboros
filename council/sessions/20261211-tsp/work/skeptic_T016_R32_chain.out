@@ -1,0 +1,4 @@
+Heretic chain graph G (L=4) n=8 m=11 tours=626 | mu=0.5000: 1.333333 (lb 1.333333); mu=0.6667: 1.500000 (lb 1.500000); mu=0.6577: 1.490000 (lb 1.490000)
+Heretic parent G+ (L=2) n=7 m=12 tours=6141 | mu=0.5000: 1.333333 (lb 1.333333); mu=0.6667: 1.500000 (lb 1.500000); mu=0.6577: 1.490000 (lb 1.490000)
+Heretic parent G+ (L=4) n=9 m=14 tours=8829 | mu=0.5000: 1.333333 (lb 1.333333); mu=0.6667: 1.500000 (lb 1.500000); mu=0.6577: 1.490000 (lb 1.490000)
+== family chain: 3 instances, 0 with a failure of the root bound at some tested mu

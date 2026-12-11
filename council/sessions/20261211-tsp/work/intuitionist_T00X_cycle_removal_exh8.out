@@ -1,0 +1,10 @@
+n=3: 1 invariant classes, 1 are 4-edge-connected; min p* = 1.000000, distribution of p*: [1.0]
+   argmin multiplicity matrix: [[0, 2, 2], [2, 0, 2], [2, 2, 0]]  #tight cuts: 3
+n=4: 2 invariant classes, 2 are 4-edge-connected; min p* = 1.000000, distribution of p*: [1.0]
+   argmin multiplicity matrix: [[0, 0, 2, 2], [0, 0, 2, 2], [2, 2, 0, 0], [2, 2, 0, 0]]  #tight cuts: 6
+n=5: 4 invariant classes, 4 are 4-edge-connected; min p* = 1.000000, distribution of p*: [1.0]
+   argmin multiplicity matrix: [[0, 0, 0, 2, 2], [0, 0, 2, 0, 2], [0, 2, 0, 2, 0], [2, 0, 2, 0, 0], [2, 2, 0, 0, 0]]  #tight cuts: 10
+n=6: 13 invariant classes, 11 are 4-edge-connected; min p* = 0.888889, distribution of p*: [0.8889, 1.0]
+   argmin multiplicity matrix: [[0, 0, 0, 1, 1, 2], [0, 0, 1, 0, 2, 1], [0, 1, 0, 2, 0, 1], [1, 0, 2, 0, 1, 0], [1, 2, 0, 1, 0, 0], [2, 1, 1, 0, 0, 0]]  #tight cuts: 9
+n=7: 33 invariant classes, 27 are 4-edge-connected; min p* = 0.875000, distribution of p*: [0.875, 0.8889, 1.0]
+   argmin multiplicity matrix: [[0, 0, 0, 0, 0, 2, 2], [0, 0, 0, 1, 2, 0, 1], [0, 0, 0, 2, 1, 1, 0], [0, 1, 2, 0, 0, 0, 1], [0, 2, 1, 0, 0, 1, 0], [2, 0, 1, 0, 1, 0, 0], [2, 1, 0, 1, 0, 0, 0]]  #tight cuts: 12

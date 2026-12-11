@@ -1,0 +1,13 @@
+G18 = truncated K4 (reduction): n = 18; 6000 trees of H, 1158 column types (x halves); CG columns 225, rounds 6
+   pi* in [1/2, 1/2] CERTIFIED = 0.500000;  ceiling 1/2+1/2n = 19/36;  3/8 < pi*: True;  pi* < 1/2: False;  ratio 2 - 4pi*/3 = 4/3  [0s]
+   law: 17 atoms; weights {'1/18': 5, '1/36': 6, '1/9': 2, '1/12': 4}; dual row weights (C | M sides): {'1/26': 12} | {'1/26': 10, '1/13': 2}
+   mass by number of cotree bridges: {1: '1'}
+G27 = truncated prism: n = 27; 421875 trees of H, 22392 column types (x halves); CG columns 480, rounds 12
+   pi* in [13/27, 13/27] CERTIFIED = 0.481481;  ceiling 1/2+1/2n = 14/27;  3/8 < pi*: True;  pi* < 1/2: True;  ratio 2 - 4pi*/3 = 110/81  [5s]
+   law: 26 atoms; weights {'1/27': 9, '5/108': 2, '1/54': 3, '7/108': 1, '2/27': 2, '1/108': 2, '1/12': 1, '1/216': 2, '19/216': 1, '5/216': 1, '5/72': 1, '1/72': 1}; dual row weights (C | M sides): {'1/54': 18} | {'1/27': 18}
+   mass by number of cotree bridges: {2: '1'}
+G27' = truncated K33: n = 27; 455625 trees of H, 25155 column types (x halves); CG columns 560, rounds 14
+   pi* in [13/27, 13/27] CERTIFIED = 0.481481;  ceiling 1/2+1/2n = 14/27;  3/8 < pi*: True;  pi* < 1/2: True;  ratio 2 - 4pi*/3 = 110/81  [4s]
+   law: 35 atoms; weights {'1/27': 5, '22/13581': 1, '481/13581': 1, '475/13581': 1, '52/1509': 1, '506/13581': 1, '826/13581': 2, '233/13581': 1, '13/503': 1, '148/13581': 1, '64/13581': 1, '22/503': 1, '190/4527': 2, '256/13581': 1, '46/4527': 1, '985/13581': 1, '371/13581': 1, '44/4527': 1, '313/4527': 1, '40/4527': 1, '394/13581': 1, '109/13581': 1, '473/13581': 1, '10/4527': 1, '62/4527': 1, '154/13581': 1, '109/4527': 1, '53/4527': 2}; dual row weights (C | M sides): {'1/27': 9, '0': 9} | {'1/27': 18}
+   mass by number of cotree bridges: {2: '1'}
+G18 by full enumeration (24576 simple trees of G): pi* = 1/2  ratio 2 - 4pi/3 = 4/3

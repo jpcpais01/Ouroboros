@@ -1,0 +1,23 @@
+seed 1: {'instances': 250, 'LP value certified exactly (L == U)': 250, 'OPT_P + OPT_C > 3 c.z': 0, 'q = OPT_C/LP < 1 (Lemma B)': 0, '2p + q > 4': 0, '(z, c, W) triples': 91520}
+   Theorem 1: max (J_W + J_W')/c.z = 1 ; equalities 12552.   Converse: 250/250 infeasible z refuted by the proof's (W, cut cost).
+   Theorem 2: max (c(P)+c(C))/LP = 3 = 3.000000 ; equalities 5 ; max (OPT_P+OPT_C)/LP = 602/201 = 2.995025
+seed 2: {'instances': 250, 'LP value certified exactly (L == U)': 250, 'OPT_P + OPT_C > 3 c.z': 0, 'q = OPT_C/LP < 1 (Lemma B)': 0, '2p + q > 4': 0, '(z, c, W) triples': 92960}
+   Theorem 1: max (J_W + J_W')/c.z = 1 ; equalities 11368.   Converse: 250/250 infeasible z refuted by the proof's (W, cut cost).
+   Theorem 2: max (c(P)+c(C))/LP = 3 = 3.000000 ; equalities 13 ; max (OPT_P+OPT_C)/LP = 3006/1003 = 2.997009
+seed 3: {'instances': 250, 'LP value certified exactly (L == U)': 250, 'OPT_P + OPT_C > 3 c.z': 0, 'q = OPT_C/LP < 1 (Lemma B)': 0, '2p + q > 4': 0, '(z, c, W) triples': 91840}
+   Theorem 1: max (J_W + J_W')/c.z = 1 ; equalities 12032.   Converse: 250/250 infeasible z refuted by the proof's (W, cut cost).
+   Theorem 2: max (c(P)+c(C))/LP = 3 = 3.000000 ; equalities 12 ; max (OPT_P+OPT_C)/LP = 3006/1003 = 2.997009
+K5                           n=5 m=10: 125 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 2/3: 125
+K6                           n=6 m=15: 1296 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 96, 2/3: 1200
+K33                          n=6 m=9: 81 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 9, no non-bridge: 72
+prism G = 2x (4-regular)     n=6 m=12: 294 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 84, 2/3: 210
+K4 doubled                   n=4 m=12: 128 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 2/3: 32, 4/5: 96
+Petersen                     n=10 m=15: 1500 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 47, no non-bridge: 1453
+cube                         n=8 m=12: 384 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 24, no non-bridge: 360
+random 4-regular n=7         n=7 m=14: 1183 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 112, 2/3: 1071
+random 4-regular n=6         n=6 m=12: 384 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 24, 2/3: 360
+random 4-regular n=8         n=8 m=16: 1500 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 136, 2/3: 1364
+random 4-regular n=6         n=6 m=12: 384 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 24, 2/3: 360
+random 4-regular n=8         n=8 m=16: 1500 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 241, 2/3: 1259
+random 4-regular n=7         n=7 m=14: 1200 trees; Lemma N violations (value < 2/3): 0; values of max min Pr: 1: 72, 2/3: 1128
+ALLDONE

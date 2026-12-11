@@ -1,0 +1,12 @@
+Gamma = K4 (truncated tetrahedron): H has 12 vertices (4 triangles), G has n = 18 vertices, 4-regular, edge connectivity 4
+   spanning trees of H: 6000;  beta histogram (number of cotree bridges): {1: 36, 2: 228, 3: 204, 4: 300, 5: 348, 6: 660, 7: 816, 8: 672, 9: 168, 13: 1056, 14: 168, 15: 1344}
+   min beta = 1   =>   q(G) <= 1/2 + (1 - 1)/(2*18) = 1/2 = 0.50000   (no contradiction with Q)   [0s]
+   cross-check on G: 3000 random spanning trees of G, direct bridge count == reduced formula in 3000/3000; min direct beta seen = 1
+Gamma = prism: H has 18 vertices (6 triangles), G has n = 27 vertices, 4-regular, edge connectivity 4
+   spanning trees of H: 421875;  beta histogram (number of cotree bridges): {2: 348, 3: 1218, 4: 4386, 5: 5076, 6: 6708, 7: 10410, 8: 13416, 9: 16164, 10: 17856, 11: 17832, 12: 19971, 13: 23724, 14: 23478, 15: 22848, 16: 12852, 17: 6984, 18: 1176, 20: 47100, 21: 11088, 22: 101004, 23: 8352, 24: 49884}
+   min beta = 2   =>   q(G) <= 1/2 + (1 - 2)/(2*27) = 13/27 = 0.48148   <  1/2 : CONJECTURE Q FAILS   [5s]
+   cross-check on G: 3000 random spanning trees of G, direct bridge count == reduced formula in 3000/3000; min direct beta seen = 3
+Gamma = K33: H has 18 vertices (6 triangles), G has n = 27 vertices, 4-regular, edge connectivity 4
+   spanning trees of H: 455625;  beta histogram (number of cotree bridges): {2: 378, 3: 1620, 4: 5634, 5: 6804, 6: 9252, 7: 10890, 8: 5976, 9: 3888, 10: 16632, 11: 38160, 12: 51489, 13: 38952, 14: 18684, 15: 3888, 20: 52002, 21: 12528, 22: 112968, 23: 9504, 24: 56376}
+   min beta = 2   =>   q(G) <= 1/2 + (1 - 2)/(2*27) = 13/27 = 0.48148   <  1/2 : CONJECTURE Q FAILS   [5s]
+   cross-check on G: 3000 random spanning trees of G, direct bridge count == reduced formula in 3000/3000; min direct beta seen = 3

@@ -1,0 +1,6 @@
+strict N=12 (2, 7, 0, 9, 10, 11, 8, 1, 6, 3, 4, 5): tours 95942; hierarchical per root [13312]; hierarchical value (LB,UB) over roots [('6/5', '6/5')]; mu=1/2: {'total': 36, 'upper': 36, 'lower': 0, 'flo': 0}; mu=2/3: {'total': 60, 'upper': 60, 'lower': 0, 'flo': 0} [3s]
+strict N=12 (2, 7, 0, 11, 8, 9, 10, 1, 4, 5, 6, 3): tours 96322; hierarchical per root [13312]; hierarchical value (LB,UB) over roots [('6/5', '6/5')]; mu=1/2: {'total': 36, 'upper': 36, 'lower': 0, 'flo': 0}; mu=2/3: {'total': 60, 'upper': 60, 'lower': 0, 'flo': 0} [4s]
+
+real	0m8.018s
+user	0m8.207s
+sys	0m0.111s

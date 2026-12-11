@@ -1,0 +1,5 @@
+L=1: n=12 2x-degrees={4} min cut of 2x=4 (need 4); half-edge graph connected: True
+L=2: n=18 2x-degrees={4} min cut of 2x=4 (need 4); half-edge graph connected: True
+L=3: n=24 2x-degrees={4} min cut of 2x=4 (need 4); half-edge graph connected: True
+L=5: n=36 2x-degrees={4} min cut of 2x=4 (need 4); half-edge graph connected: True
+L=1: min over all handles of the blossom LHS = 1 (inequality needs >= 1)

@@ -1,0 +1,14 @@
+B  ladder envelope L=1: n=12, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 0, lower bound 4(L-1)-2 = -2
+B  ladder envelope L=2: n=18, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 3, lower bound 4(L-1)-2 = 2
+B  ladder envelope L=3: n=24, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 6, lower bound 4(L-1)-2 = 6
+B  ladder envelope L=4: n=30, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 9, lower bound 4(L-1)-2 = 10
+B  ladder envelope L=5: n=36, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 12, lower bound 4(L-1)-2 = 14
+B  ladder envelope L=6: n=42, all 2x-degrees 4: True, min cut of 2x = 4 (subtour iff >= 4), 1/2-graph spanning and connected: True; c.x = 15, lower bound 4(L-1)-2 = 18
+A  prism core C6+{03,14,25}... as two triangles: min cut of 2x = 4; 461 tours, 176 distinct columns; rho_inf = 1.333333333  claimed 4/3 = 1.333333333  AGREE  (0s)
+A  C8 + 03,15,26,47 (Craftsman max N=8): min cut of 2x = 4; 2810 tours, 774 distinct columns; rho_inf = 1.200000000  claimed 6/5 = 1.200000000  AGREE  (0s)
+A  C10 + 03,16,27,49,58 (Craftsman max N=10): min cut of 2x = 4; 16725 tours, 3376 distinct columns; rho_inf = 1.250000000  claimed 5/4 = 1.250000000  AGREE  (0s)
+A  Petersen core: C5 + pentagram, spokes = 1: min cut of 2x = 4; 17048 tours, 3453 distinct columns; rho_inf = 1.200000000  claimed 6/5 = 1.200000000  AGREE  (0s)
+A  (5,3) core: C5 + triangle, chords 50,61,73,24: min cut of 2x = 4; 2706 tours, 774 distinct columns; rho_inf = 1.333333333  claimed 4/3 = 1.333333333  AGREE  (0s)
+A  C12 + 03,17,28,4-11,5-10,69 (Craftsman max N=12): 98878 tours, 14624 distinct columns; rho_inf = 1.272727273  claimed 14/11 = 1.272727273  AGREE (1s)
+n=8: 13 vertices; max rho_inf = 1.333333333; histogram: 1: 1, 8/7: 2, 7/6: 1, 6/5: 6, 4/3: 3
+n=9: 56 vertices; max rho_inf = 1.333333333; histogram: 1: 1, 10/9: 2, 8/7: 10, 15/13: 6, 7/6: 1, 6/5: 27, 5/4: 2, 4/3: 7

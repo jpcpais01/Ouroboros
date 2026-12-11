@@ -1,0 +1,6 @@
+craftsman_T027_htr_certs_named.jsonl: instances 12, hier flags {True: 752}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 752
+craftsman_T027_htr_certs_strict12.jsonl: instances 2, hier flags {True: 192}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 192
+craftsman_T027_htr_certs_chp8_0.jsonl.gz: instances 13, hier flags {True: 858}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 858
+craftsman_T027_htr_certs_chp9_0.jsonl.gz: instances 56, hier flags {True: 4601}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 4601
+craftsman_T027_htr_certs_chp10_0.jsonl.gz: instances 292, hier flags {True: 29100}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 29100
+craftsman_T027_htr_certs_chp10_290.jsonl.gz: instances 172, hier flags {True: 16753}, (u,mu) missing 0, extreme d missing 0, lines with non-extreme d 0, d checked 16753

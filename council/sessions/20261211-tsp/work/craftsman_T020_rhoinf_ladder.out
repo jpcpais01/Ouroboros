@@ -1,0 +1,6 @@
+r=1 N=8: 4-edge-connected True;  rho_inf = 6/5   predicted 6/5   match True   columns 116  [0s]   finite l: l=1: 10/9, l=2: 8/7, l=3: 64/55, l=4: 27/23
+r=2 N=10: 4-edge-connected True;  rho_inf = 5/4   predicted 5/4   match True   columns 394  [0s]   finite l: l=1: 9/8, l=2: 7/6, l=3: 19/16, l=4: 6/5
+r=3 N=12: 4-edge-connected True;  rho_inf = 14/11   predicted 14/11   match True   columns 1356  [3s]   finite l: l=1: 26/23, l=2: 20/17, l=3: 6/5, l=4: 17/14
+r=4 N=14: 4-edge-connected True;  rho_inf = 9/7   predicted 9/7   match True   columns 4654  [0s]
+r=5 N=16: 4-edge-connected True;  rho_inf = 22/17   predicted 22/17   match True   columns 15840  [0s]
+r=6 N=18: 4-edge-connected not tested;  rho_inf = 13/10   predicted 13/10   match True   columns 53386  [2s]

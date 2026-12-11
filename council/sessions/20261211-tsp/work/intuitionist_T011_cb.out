@@ -1,0 +1,7 @@
+E_0 n=6: trees=294 cotree-bridgeless=60 min max-marginal=0.416667 ((n-1)/(2n)=0.416667) identity dev=0.0e+00
+E_1 n=9: trees=4800 cotree-bridgeless=384 min max-marginal=0.500000 ((n-1)/(2n)=0.444444) identity dev=0.0e+00
+n=3: 1 graphs; graphs with no cotree-bridgeless tree: 0; max over graphs of (min max-marginal) = 0.333333; (n-1)/(2n)=0.333333; identity dev=0.0e+00
+n=4: 2 graphs; graphs with no cotree-bridgeless tree: 0; max over graphs of (min max-marginal) = 0.375000; (n-1)/(2n)=0.375000; identity dev=0.0e+00
+n=5: 4 graphs; graphs with no cotree-bridgeless tree: 0; max over graphs of (min max-marginal) = 0.400000; (n-1)/(2n)=0.400000; identity dev=0.0e+00
+n=6: 11 graphs; graphs with no cotree-bridgeless tree: 0; max over graphs of (min max-marginal) = 0.416667; (n-1)/(2n)=0.416667; identity dev=0.0e+00
+n=7: 27 graphs; graphs with no cotree-bridgeless tree: 0; max over graphs of (min max-marginal) = 0.428571; (n-1)/(2n)=0.428571; identity dev=0.0e+00

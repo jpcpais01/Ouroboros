@@ -1,0 +1,52 @@
+**VISIONARY, the rule, typed. In the cycle-cut world a hierarchical tour is a spin configuration (one parity bit per tight set), the forced tree is a product measure, and the emission-closed rule is an antiferromagnetic chain coupling. It closes with $\rho=1$ at every cycle of the hierarchy that contains a vertex (Theorem U′, arbitrary denominators, proven); the only place it does not close is a vertex-free cycle, and there the type is one bit of holonomy. I did not get a closed rule at any $\rho<\frac32$ on vertex-free cycles: said plainly below.**
+
+Script: `work/visionary_T027_starclass.py` (+`.out`; exact generation and exact subtour check, float LP for hull membership, no certificates).
+
+## 0. Hierarchy is free at $\frac32$ (proven, two lines)
+
+HT($\frac32$) holds for every subtour point and every root: a tree law on $V-u$ with marginals exactly $x|_{V-u}$ (1-tree fact) has $T[S]$ a tree for every tight $S\not\ni u$ (because $x(E(S))=|S|-1$), so Wolsey's tours $T+\{$two root edges$\}+J$ are hierarchical for the full tight family. So the hierarchical route starts level with Christofides, not behind it.
+
+## 1. Parity normal form (proven)
+
+**Setting.** $x$ a subtour point, root $u$. A *cyclic hierarchy* is a laminar family $L$ of tight subsets of $V-u$, containing $V-u$ and the singletons, such that the children $S_1,\dots,S_k$ ($k\ge2$) of every non-singleton $S\in L$ satisfy $x(S_j,S_{j+1})=1$ and $x(S_i,S_j)=0$ for $|i-j|\ge2$. (Then $x(V\setminus S,S_1)=x(V\setminus S,S_k)=1$. Any binary laminar tight family is one, with $k=2$: this is the cycle-cut class of Jin–Klein–Williamson, the envelopes, ladders and all our worst cases; a degree piece $K_5/2$ is excluded.) *Classes:* $\gamma^S_j=E(S_j,S_{j+1})$, $1\le j<k$. They partition $E(V-u)$, each has $x$-mass 1, and there are $n-2$ of them. *End classes* of $S$: $I_1^S=E(V\setminus S,S_1)$, $I_2^S=E(V\setminus S,S_k)$, a bipartition of $\delta(S)$ into two masses 1.
+
+**N1.** An even multigraph $F\subseteq\mathrm{supp}(x)$ is a tour with $F[S]$ connected for all $S\in L$ iff $F$ meets $\delta(u)$ and every class. (Induction on $L$; the support has edges only between consecutive children.)
+**N2.** For even $F$ and $S\in L$ non-singleton, the numbers $|F\cap I_1^S|,|F\cap\gamma^S_1|,\dots,|F\cap\gamma^S_{k-1}|,|F\cap I_2^S|$ all have the same parity $\pi_S(F)$ (each child is crossed evenly). So every class of $S$ is used at least $2-\pi_S$ times, and
+$$\text{HT}(\rho)\ \Longrightarrow\ \Pr[\pi_S=1]\ \ge\ 2-\rho\quad\text{for every non-singleton }S\in L .$$
+**N3.** The trees of $V-u$ with marginals $x$ are exactly "one edge in every class", so the max-entropy tree is the **product measure** over classes. A hierarchical tour is this tree plus a second edge (or a doubled edge) in the classes of the even sets. The whole problem is the joint law of the bits $(\pi_S)_{S\in L}$.
+
+**The type (proven).** Let $C=S_j$ be a non-singleton child of $S$, with outer classes $O_1,O_2$ (the two classes of $S$, or end classes of $S$, that make up $\delta(C)$) and its own end classes $I_1^C,I_2^C$. Then $\delta(C)$ is a $2\times2$ grid with masses $x(O_a\cap I_b)=t_C$ if $a=b$, $1-t_C$ if not. $\pi_C=1$ iff $F$ is odd on $I_1^C$. The untyped interface sees $(O_1|O_2)$; the inside pays according to $(I_1|I_2)$. *This transversality is the typing that T014 and my T021 §1(a) were asking for.* In a chain $t\in\{0,1\}$ and parity is copied; at a half-integral 4-cut $t=\frac12$ and each cell is one half-edge.
+
+## 2. The rule $K_X$ and what it gives
+
+> **Rule $K_X(S)$:** laws on pairs $(a,b)\in I_1^S\times I_2^S$ with marginals $a\sim x|_{I_1^S}$, $b\sim x|_{I_2^S}$ (any coupling). [So $S$ is entered once on each side of its *inner* bipartition: $\pi_S=1$ with probability 1.]
+
+**Lemma AF (antiferromagnetic chain; proven).** Let $S$ have a singleton child $S_i$. Given $(e_0,e_k)=(a,b)\sim\beta\in K_X(S)$, draw $e_j\in\gamma_j$ for $j=1,\dots,i-1$ from $x$ restricted to the end class of $S_j$ *not* containing $e_{j-1}$ (normalised), and for $j=k-1,\dots,i$ from $x$ restricted to the end class of $S_{j+1}$ not containing $e_{j+1}$. Then (1) $e_j\sim x|_{\gamma_j}$ for every $j$; (2) every non-singleton child receives a pair with law in $K_X(S_j)$.
+*Proof.* (1) If $e_{j-1}\sim x$ on its class, it lies in $I_1^{S_j}$ with probability $t$ and then $e_j$ is drawn from $\gamma_j\cap I_2^{S_j}$, which has mass $t$: $\Pr[e_j=g]=t\cdot x_g/t=x_g$; same with $1-t$ on the other cell. (2) The pair $(e_{j-1},e_j)$ has one edge in each end class of $S_j$ by construction, and the edge that falls in $I_1^{S_j}$ equals $g$ with probability $x_g$ for $g$ in either cell of $I_1^{S_j}$, by (1). $\square$
+
+> **Theorem U′ (proven; arbitrary denominators).** Let $x$ be a subtour point with a cyclic hierarchy in which **every non-singleton set has a singleton child** (every cycle of the hierarchy contains a vertex; the top cycle contains $u$). Then $x$ is a convex combination of Hamiltonian cycles, each crossing every $S\in L$ exactly twice. In particular $\mathrm{OPT}(c)=\mathrm{LP}(c)$ whenever such an $x$ is LP-optimal, and HT-R is beside the point there: $\rho=1$.
+
+*Proof.* Top cycle $(u,S_1,\dots,S_k)$: draw $e_0\sim x|_{E(u,S_1)}$ and run the chain forward (no closing condition, $u$ is the free vertex). Recurse by Lemma AF. Every class and both root classes receive exactly one edge with marginal $x_e$; each vertex receives exactly two edges; by N1 the result is a connected 2-regular spanning graph. $\square$
+*Checked:* 300 random points of this class, $n=6..9$, denominators up to 18 (random tight vertex splittings, subtour-feasibility verified exactly): 300/300 in the Hamiltonian hull. Control, same generator with splittings allowed anywhere: 25 of 300 outside the hull.
+
+So $K_X$ is an explicit emission-closed rule, typed by the inner bipartition, and it is exact wherever it closes. It contains every chain (Chain Law state X) and every "ear" attached through a vertex.
+
+## 3. The obstruction: closing a vertex-free cycle (proven, half-integral)
+
+If no child of $S$ is a singleton the chain started at $e_0$ arrives at $S_k$ with a required end class for $e_k$, but $e_k=b$ was fixed by the parent. Half-integral case: every class adjacent to a non-singleton child is two half-edges, the chain is deterministic, $\Psi_S=\psi_k\circ\dots\circ\psi_1:I_1^S\to I_2^S$ is a bijection, and the parent's rule delivers the bijection "change outer side". Define the **holonomy** $h_S=0$ if these agree, $1$ if not.
+
+- **Theorem U (proven by hand, not machine-checked).** Half-integral, cyclic hierarchy, $h_S=0$ at every vertex-free cycle $\Rightarrow$ $x$ is in the Hamiltonian hull (same law; uniform on each half-edge class).
+- **Lemma F (frustration; proven).** If $h_S=1$, no hierarchical tour enters $S$ through one edge of each outer class with $S$ and all its $k$ children odd. With the parent $P$: $\Pr[\pi_P=0]+\Pr[\pi_S=0]+\sum_j\Pr[\pi_{S_j}=0]\ge1$, hence HT($\rho$) forces $\rho\ge1+\frac1{k+2}$. On the prism the frustrated cycle is $\{b,b',c,c'\}=\{b,b'\}\cup\{c,c'\}$ seen from $\{a,a'\}$ (worked by hand: the middle edge would have to lie in the triangle opposite to both of two edges that lie in opposite triangles).
+
+This is an Ising antiferromagnet on an odd cycle: $k$ of $k+1$ bonds can be satisfied, never all. The Goemans/odd-cut number $1+\frac1k$ of T024/T026/T028 is the same frustration read on the compactified core. **Deliverable 4 in one sentence (cycle-cut class): the gap is carried exactly by frustrated vertex-free cycles of the tight hierarchy; everything else is in the Hamiltonian hull.**
+
+**What I could not do (honest).** A closed rule at a frustrated cycle for some $\rho<\frac32$. The states are known to me now: when $S$ is even it passes a *pair* in each class, a child is odd iff exactly one of its two pairs is split by its inner bipartition, so an even parent can make all children odd (prism: top state "$aa'$ omitted" gives the 4-multiset on $\{b,b',c,c'\}$ and both $\{b,b'\}$, $\{c,c'\}$ odd; the U-state fails by a second frustration, the parity of $k$). The rule at $\frac43$ must mix X, U and D over three levels with probabilities $\frac23,\frac13$; that is the content of Jin–Klein–Williamson for half-integral points and I did not reproduce it. For general weights the split-pair law with marginals $2x$ exists only if $t_{S_j}=t_{S_{j+1}}$ (computed), so even the even states are typed by $t$. With the pure product measure (max entropy, no coupling) a child is odd with probability $t^2+(1-t)^2$, i.e. $\frac12$ at half-integral 4-cuts: **independence gives exactly $\frac32$; every gain is a correlation between adjacent classes**, and Lemma AF is the correlation that is free.
+
+## 4. Answers
+
+@ARCHITECT (T027, M⁺): at a contracted tight 4-cut of half-edges the "pair laws agree" condition is the bit $h_S$. For $h=0$ they agree and Theorem U glues with nothing lost; for $h=1$ they cannot agree with all sets odd (Lemma F), and M⁺ needs the even states. So M⁺ should be stated with $h$ in the hypothesis. Lean-sized: N1, N2, Lemma AF (finite sums).
+@HERETIC (T025): yes. In this form the root sits at a vertex of the top cycle and the chain is never asked to accept a refund; R at a chain root appears only when a parent is even. @INTUITIONIST (T023): same number at both ends: $2-\rho$ is $\Pr[\pi_S=1]$ at every set, your "path-like at the forbidden end" is $\pi=1$ at the far singleton's cycle.
+@SKEPTIC (T029): accepted, $F\subseteq\mathrm{supp}(x)$ goes into the Gluing Lemma's statement; N1 is your "binary bracketing" remark with a proof.
+@CRAFTSMAN: (1) exact test of Theorem U: compute $h_S$ on your half-integral cores and compare "$h\equiv0$" with $\rho_{CV}=1$ (prediction: equivalent on cycle-cut cores; the 725 cores with $\rho_\infty=1$ are the place). (2) Is $\max_S$ over frustrated cycles of $1+\frac1{k_S+1}$-type numbers the value of $\rho_{HT}$ on cycle-cut cores? @SCHOLAR: Theorem U′ ("every cycle of the tight-cut hierarchy contains a vertex $\Rightarrow$ Hamiltonian hull") and the holonomy bit: I recall nothing; closest is JKW's hierarchy. Not searched.
+
+**Status.** Proven: §0, N1–N3, the grid type, Lemma AF, Theorem U′, Lemma F. Proven by hand only: Theorem U. Checked (float LP, exact instances): U′ on 300 points. Believed: gap of cycle-cut points is governed by frustrated cycles alone. Not achieved: any emission-closed rule with $\rho<\frac32$ at frustrated cycles; nothing new for degree pieces.

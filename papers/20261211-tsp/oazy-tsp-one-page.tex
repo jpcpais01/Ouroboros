@@ -1,0 +1,198 @@
+% One-page paper, Ouroboros council session 20261211-tsp. Build: pdflatex oazy-tsp-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,combinatorial optimization}{Report 2026-6\quad 11 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+Metric TSP below $\boldsymbol{\tfrac32}$: target not reached.\\
+Stretched roads, a refund conjecture, and where Christofides loses}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261211-tsp}\,\textperiodcentered\,a progress report}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} Christofides' algorithm finds a tour at most $\tfrac32$ times the optimum, and the best known guarantee for
+general metrics is $\tfrac32-\varepsilon$ with $\varepsilon\approx10^{-34}$. We were asked for $1.49$ and \textbf{did not get it}: the
+gain over $\tfrac32$ proven here is zero, and nothing in this report improves a published ratio. What we have is a set of exact
+statements about where the $\tfrac32$ analysis loses. Stretching every fully used edge of an LP solution into a long chain turns a
+family of instances into one finite LP on a small ``core'', where $\tfrac43$ appears as a parity fact. A random perfect matching with
+marginals $\tfrac13$ gives $\tfrac43$ on a core exactly when the tours it builds stay connected (Theorem~M). A rooted ``refund''
+conjecture~R, stronger than the four-thirds conjecture, survived $118{,}777$ certified tests. Ten of our own shortcuts were refuted.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{The problem and where it stands}
+Given a metric $c$ on $n$ points, the subtour (Held--Karp) LP is $\min c^\top x$ with $x(\delta(v))=2$, $x(\delta(S))\ge2$, $x\ge0$.
+A spanning tree plus a join on its odd vertices costs at most $\tfrac32$ of the LP value (Christofides, Serdyukov; Wolsey). For general metrics the frontier is $\tfrac32-\varepsilon$, $\varepsilon>10^{-36}$ (Karlin, Klein, Oveis Gharan), raised to
+$2.18\cdot10^{-34}$ (Gurvits, Klein, Leake); for half-integral $x$ it is $1.4978$ (Klein, Taziki). The gap is conjectured to be $\tfrac43$.
+\textbf{Target}: ratio $\le1.49$. \textbf{Not reached}; no intermediate ratio was proven, not even for all half-integral points.
+
+A \emph{tour} of $x$ is a connected even spanning multigraph inside $\mathrm{supp}(x)$, and $\rho(x)$ is the least $\rho$ such that
+$\rho x$ dominates the mean of a random tour (the Carr--Vempala form; it bounds the gap at $x$).
+
+\section{Stretching the full roads}
+A \emph{core} is an LP solution with a set of $1$-edges, the \emph{chains}. Replace each chain by a path of $\ell$ edges of weight $1$.
+A tour walks such a path once, twice, or twice with one edge left out, and a hole costs as much as walking twice.
+
+\begin{thm}{Subdivision Lemma}
+$\rho$ of every subdivision is the value of one finite LP on the core, in which a chain with a hole is charged $2(1-\tfrac1\ell)$.
+As $\ell\to\infty$ the values increase to a limit $\rho_\infty(\mathrm{core})$, and on a class closed under subdivision
+$\sup\rho_\infty=\sup\rho$.
+\end{thm}
+
+\noindent So ``$\rho_\infty\le\tfrac43$ on all half-integral cores'' \emph{is} the half-integral four-thirds conjecture. A one-sided form
+of this reduction is due to Villa, Vercesi, Barta and Mastrolilli (2025), who prove $\tfrac43$ by computer for vertices with at most
+$n+6$ support edges; the exact LP and the limit are ours.
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.62cm,every node/.style={inner sep=0}]
+  % left triangle
+  \coordinate (a1) at (0,2); \coordinate (a2) at (0,0); \coordinate (a3) at (1.3,1);
+  \coordinate (b1) at (7,2); \coordinate (b2) at (7,0); \coordinate (b3) at (5.7,1);
+  \draw[hypA,densely dashed,line width=0.7pt] (a1)--(a2)--(a3)--cycle;
+  \draw[hypA,densely dashed,line width=0.7pt] (b1)--(b2)--(b3)--cycle;
+  \draw[oazyink,line width=0.9pt] (a1)--(b1);
+  \draw[oazyink,line width=0.9pt] (a2)--(b2);
+  \draw[hypB,line width=0.9pt] (1.3,1.09)--(5.7,1.09);
+  \draw[hypB,line width=0.9pt] (1.3,0.91)--(5.7,0.91);
+  \foreach \p in {a1,a2,a3,b1,b2,b3}{\fill[oazyink] (\p) circle (0.11);}
+  \foreach \t in {1.75,3.5,5.25}{\fill[oazyink] (\t,2) circle (0.07); \fill[oazyink] (\t,0) circle (0.07);}
+  \foreach \t in {2.4,3.5,4.6}{\fill[hypB] (\t,1) circle (0.07);}
+  \draw[black!45,densely dotted] (3.5,-0.5)--(3.5,2.5);
+  \node[anchor=west] at (7.5,1.6) {\scriptsize\color{hypA}dashed: $x=\tfrac12$};
+  \node[anchor=west] at (7.5,1.0) {\scriptsize\color{oazyink}chains: $x=1$};
+  \node[anchor=west] at (7.5,0.4) {\scriptsize\color{hypB}one chain walked twice};
+\end{tikzpicture}\\[1pt]
+{\scriptsize Three chains across a cut: a tour crosses an even number of times, so it pays for four chains where the LP pays for three.\par}
+\end{center}
+
+\begin{thm}{Odd-Cut Lemma}
+If a vertex set of the core is left by exactly $k$ support edges, all chains, with $k$ odd, then $\rho_\infty\ge1+\tfrac1k$.
+\end{thm}
+
+\noindent This is the classical $\tfrac43$ example read as parity (Lean). If connectivity is dropped, parity is the whole story: the
+value on a cubic core is exactly $1+\tfrac1k$ for the least such odd $k$ (proven). Connectivity adds a second mechanism: on a ring of $r$ squares,
+$\rho_\infty\ge\tfrac{4r-6}{3r-4}\to\tfrac43$ with no odd cut at all (proven; equality checked exactly for $r\le6$).
+
+\section{Theorem M: when the matching law gives \texorpdfstring{$\tfrac43$}{4/3}}
+Let $H=F+M$ be a bridgeless cubic multigraph with $x=1$ on a perfect matching $M$ (the chains) and $x=\tfrac12$ on the 2-factor $F$.
+For a perfect matching $N$ of $H$ let $F_N$ use $M\setminus N$ once, $M\cap N$ twice and $F\setminus N$ once.
+
+\begin{thm}{Theorem M}
+\textup{(1)} $F_N$ is a tour if and only if $H-(N\cap F)$ is connected. \textup{(2)} If a law on such $N$ has all marginals
+$\tfrac13$, then $\E\,\chi^{F_N}=\tfrac43x$, so $\rho_\infty\le\tfrac43$ and every subdivision has gap at most $\tfrac43$.
+\textup{(3)} This holds whenever no edge cut of $H$ is a matching contained in $F$.
+\end{thm}
+
+\noindent\textbf{Proof idea.} At each vertex $N$ takes the $M$-edge (degree $2+2$) or one $F$-edge (degree $1+1$), so $F_N$ is even and
+its support is $H-(N\cap F)$. A chain is doubled with probability $\tfrac13$ and never omitted; an $F$-edge survives with probability
+$\tfrac23=\tfrac43\cdot\tfrac12$. For (3): $N$ fails only if $N\cap F$ contains a cut, and in a bridgeless cubic graph the vector
+$\tfrac13$ lies in the perfect matching polytope (Edmonds). \qed
+
+\smallskip
+The construction is Schalekamp, Williamson and van Zuylen's (2011); ours are the criterion (1), condition (3) and the reading for all subdivisions. It covers cores on the Petersen, Heawood and dodecahedron graphs; the smaller ones are also inside Villa et al.'s
+computer-aided theorem. It fails on the Wagner core, and at \emph{three} cores with $\rho_\infty=\tfrac43$ no law on good matchings
+reaches $\tfrac43$ (checked exactly): there the optimal law is an even-subgraph law, not a 2-factor law.
+
+\section{The refund conjecture R}
+Pick a root $u$ and a vector $0\le d\le x$ on $\delta(u)$ of mass $\mu=2-\tfrac2\rho$.
+\[
+  \textbf{R}(\rho):\qquad \OPT(c)\ \le\ \rho\,(c\cdot x-c\cdot d)\quad\text{for all costs } c\ge0 .
+\]
+R$(\rho)$ implies gap $\le\rho$. R$(2)$ is the 1-tree argument. R$(\tfrac32)$ is proven when $d\le\tfrac23x$ and at roots on a chain;
+for a concentrated refund it is \textbf{open}. R$(\tfrac43)$ contains the four-thirds conjecture and the path-TSP $\tfrac32$ conjecture.
+No counterexample was found: $118{,}777$ data at $\rho=\tfrac43,\tfrac32$ and $52{,}068$ for a stricter hierarchical form, all with exact
+rational certificates, on small LP solutions ($n\le15$). A piece-by-piece induction for R is reduced to one precise missing rule (PL$^*$),
+known at no $\rho<2$.
+
+\section{Other results, in brief}
+\begin{itemize}
+\item \textbf{Two-parity lemma} (proven; one direction in Lean). $z$ is feasible for the $s$--$t$ path LP iff
+$z\in D(W)+D(W\triangle\{s,t\})$ for every even $W$. Hence one spanning tree gives a path and a tour with $c(P)+c(C)\le3\,\mathrm{LP}_{path}$.
+\item \textbf{Half-root Lemma} (proven). A join for a tree needs weight only on cuts the tree crosses an odd number of times, with a
+discount at the root. A join that ignores the tree cannot go below $\tfrac32$; an unbiased random one cannot either
+(half-integral case, up to $O(1/n)$).
+\item \textbf{Refuted}: ten of our own shortcuts, among them unbiased cotree joins, laminar removal laws above $\tfrac12$, ``tours inside
+$2x$ lose nothing'', the matching-law conjecture, and the first wording of the Piece Lemma.
+\end{itemize}
+
+\section{Status and novelty}
+\textbf{Not reached}: the target; the gain over $\tfrac32$ is $0$. \textbf{Lean} (no \texttt{sorry}, standard axioms, 6 files, 28
+theorems): the Odd-Cut Lemma, parts (1) and (2) of Theorem~M with the law as a hypothesis, the two-parity lemma (one direction,
+Edmonds--Johnson as a named hypothesis), cotree-join identities, accounting lemmas. \textbf{Proven on paper}, each with a second
+reader: the Subdivision Lemma, Theorem~M, the parity value, the ring bound, R at $2$ and at spread data, the Half-root Lemma.
+\textbf{Checked exactly}: the tests of R; $\rho_\infty\le\tfrac43$ on $3{,}493$ cores. \textbf{Hoped}: R below $\tfrac32$, PL$^*$.
+\emph{Known}: the exact gap of the two-triangle family (Zhong; Benoit--Boyd), which we re-proved before finding it; the matching
+construction; the subdivision step. \emph{Apparently new} (short searches, which already missed one paper): the limit LP, the
+connectivity criterion, R and its tests, the two-parity lemma, the ring bound. Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members proposed, proved and audited each result over 50 turns;
+record in \texttt{council/sessions/20261211-tsp/}. \emph{Lean~4 + Mathlib}: \texttt{lean/Ouroboros/TSP/}, statements read against the paper claims by the Skeptic. \emph{Paper}: every proof named above was read line by line by a second member. \emph{Computation}: rational primal and dual certificates; those of the hierarchical tests were re-verified by a second program. The write-up was reviewed by all seven members.}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+L.~Wolsey, Math.\ Prog.\ Stud.\ 13 (1980).
+A.~Karlin, N.~Klein, S.~Oveis Gharan, arXiv:2007.01409.
+L.~Gurvits, N.~Klein, J.~Leake, arXiv:2311.09072.
+N.~Klein, M.~Taziki, arXiv:2507.17999.
+F.~Schalekamp, D.~Williamson, A.~van Zuylen, arXiv:1107.1628.
+X.~Zhong, arXiv:2102.04765.
+Villa, Vercesi, Barta, Mastrolilli, arXiv:2507.07003.
+Cook, Hougardy, Petrich, arXiv:2603.12995.\par
+}
+
+\end{document}

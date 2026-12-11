@@ -1,0 +1,55 @@
+piece in:tri(0, 1)           n=3 root=0 tight sets(>=2)=1 hierarchical tours=40
+piece in:tri(0, 2)           n=3 root=0 tight sets(>=2)=1 hierarchical tours=40
+piece in:tri(0, 3)           n=3 root=0 tight sets(>=2)=1 hierarchical tours=40
+piece in:K5                  n=5 root=0 tight sets(>=2)=1 hierarchical tours=3120
+piece in:oct(0, 1)           n=6 root=0 tight sets(>=2)=1 hierarchical tours=13640
+piece in:oct(0, 2)           n=6 root=0 tight sets(>=2)=1 hierarchical tours=13640
+piece in:oct(0, 3)           n=6 root=0 tight sets(>=2)=1 hierarchical tours=13640
+piece out:tri(12->root)      n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:K5(1->root)        n=5 root=1 tight sets(>=2)=1 hierarchical tours=3120
+piece out:oct(antipode)      n=6 root=5 tight sets(>=2)=1 hierarchical tours=13640
+piece out:oct(1->root)       n=6 root=1 tight sets(>=2)=1 hierarchical tours=13640
+
+pairwise glued values  rho(outer, inner)  [= rho_H of the glued point, by the Gluing Lemma]
+  out:tri(12->root)    tri(0, 1):1.0000  tri(0, 2):1.0000  tri(0, 3):1.0000  K5:1.0000  oct(0, 1):1.0000  oct(0, 2):1.0000  oct(0, 3):1.0000
+  out:K5(1->root)      tri(0, 1):1.0000  tri(0, 2):1.0000  tri(0, 3):1.0000  K5:1.0000  oct(0, 1):1.0000  oct(0, 2):1.0000  oct(0, 3):1.0000
+  out:oct(antipode)    tri(0, 1):1.0000  tri(0, 2):1.0000  tri(0, 3):1.0000  K5:1.0000  oct(0, 1):1.0000  oct(0, 2):1.0000  oct(0, 3):1.0000
+  out:oct(1->root)     tri(0, 1):1.0000  tri(0, 2):1.0000  tri(0, 3):1.0000  K5:1.0000  oct(0, 1):1.0000  oct(0, 2):1.0000  oct(0, 3):1.0000
+
+one boundary law nu for ALL inner pieces at once (inside untyped), per outer piece: min rho
+  out:tri(12->root)    rho = 1.333333   nu = 0101:0.3333, 0011:0.2607, 2110:0.2607, 1120:0.0621, 1001:0.0621, 0110:0.0105, 2011:0.0105
+  out:K5(1->root)      rho = 1.333333   nu = 1100:0.3333, 0101:0.2753, 1021:0.2753, 0121:0.0430, 1001:0.0430, 1012:0.0151, 0110:0.0151
+  out:oct(antipode)    rho = 1.333333   nu = 0101:0.3097, 1001:0.1420, 1120:0.1183, 1100:0.0996, 1021:0.0760, 2011:0.0590, 0110:0.0590, 0011:0.0564, 2110:0.0564, 0121:0.0236
+  out:oct(1->root)     rho = 1.333333   nu = 1001:0.1957, 1010:0.1654, 0011:0.1377, 1201:0.1165, 1100:0.1150, 0121:0.1150, 0211:0.0488, 0101:0.0319, 1120:0.0319, 0110:0.0211, 2101:0.0211
+
+one nu for all inner pieces AND all outer pieces (fully untyped, fixed labels):
+  rho = 1.333333 0011:0.3333, 1210:0.1644, 1001:0.1644, 2101:0.1029, 0110:0.1029, 1201:0.0660, 1010:0.0660
+
+inner pieces only (acceptance regions intersect?) min rho: 1.333333
+  rho=1.3333 out:tri(12->root)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.3333]
+  rho=1.3333 out:K5(1->root)      mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.3333]
+  rho=1.3333 out:oct(antipode)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.3333]
+  rho=1.3333 out:oct(1->root)     mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.3333]
+  rho=1.4000 out:tri(12->root)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4000]
+  rho=1.4000 out:K5(1->root)      mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4000]
+  rho=1.4000 out:oct(antipode)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4000]
+  rho=1.4000 out:oct(1->root)     mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4000]
+  rho=1.4500 out:tri(12->root)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4500]
+  rho=1.4500 out:K5(1->root)      mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4500]
+  rho=1.4500 out:oct(antipode)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4500]
+  rho=1.4500 out:oct(1->root)     mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4500]
+  rho=1.4900 out:tri(12->root)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4900]
+  rho=1.4900 out:K5(1->root)      mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4900]
+  rho=1.4900 out:oct(antipode)    mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4900]
+  rho=1.4900 out:oct(1->root)     mass of boundary states with >=4 crossings in a common nu: [0.0000, 0.4900]
+
+outer triangle, all 6 choices of the root pair, one nu for all of them and all inner pieces:
+piece out:tri(0, 1)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:tri(0, 2)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:tri(0, 3)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:tri(1, 2)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:tri(1, 3)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+piece out:tri(2, 3)->root    n=3 root=1 tight sets(>=2)=1 hierarchical tours=52
+  all six root pairs: rho = 2.0
+  root pair {12} or {34} (the outer bipartition known, the root side unknown): rho = 1.333333 0101:0.3111, 1001:0.2444, 1120:0.2222, 0110:0.0889, 2011:0.0889, 0211:0.0222, 1010:0.0222
+  same, inner triangles only transversal: rho = 1.333333

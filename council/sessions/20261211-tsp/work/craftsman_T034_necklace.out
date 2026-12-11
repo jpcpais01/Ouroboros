@@ -1,0 +1,6 @@
+r=3 twist=0: n=12 min cut 2; tight cuts 21, rank 18/18 => vertex: True;  rho_inf = 6/5 (1294 columns);  hoped law 1+1/(3+2/(r-2)) = 6/5: MATCH  [0s]
+r=3 twist=1: n=12 min cut 2; tight cuts 21, rank 18/18 => vertex: True;  rho_inf = 6/5 (1263 columns);  hoped law 1+1/(3+2/(r-2)) = 6/5: MATCH  [0s]
+r=4 twist=0: n=16 min cut 2; tight cuts 30, rank 24/24 => vertex: True;  rho_inf = 5/4 (13681 columns);  hoped law 1+1/(3+2/(r-2)) = 5/4: MATCH  [0s]
+r=4 twist=1: n=16 min cut 2; tight cuts 30, rank 24/24 => vertex: True;  rho_inf = 5/4 (13592 columns);  hoped law 1+1/(3+2/(r-2)) = 5/4: MATCH  [0s]
+r=5 twist=0: n=20 min cut 2; tight cuts 40, rank 30/30 => vertex: True;  rho_inf = 14/11 (144062 columns);  hoped law 1+1/(3+2/(r-2)) = 14/11: MATCH  [7s]
+r=5 twist=1: n=20 min cut 2; tight cuts 40, rank 30/30 => vertex: True;  rho_inf = 14/11 (143821 columns);  hoped law 1+1/(3+2/(r-2)) = 14/11: MATCH  [5s]

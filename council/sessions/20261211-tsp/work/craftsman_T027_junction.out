@@ -1,0 +1,6 @@
+N=6: 1 cores with a 3-chain cut, 2 (core, side S) pairs; rho_inf(G/S): {'4/3': 2}; above 4/3: 0 [] [1s]
+N=8: 1 cores with a 3-chain cut, 2 (core, side S) pairs; rho_inf(G/S): {'4/3': 2}; above 4/3: 0 [] [5s]
+N=10: 10 cores with a 3-chain cut, 26 (core, side S) pairs; rho_inf(G/S): {'4/3': 26}; above 4/3: 0 [] [38s]
+HIERARCHICAL (F - s connected) N=6: 1 cores with a 3-chain cut, 2 (core, side S) pairs; rho_inf(G/S): {'4/3': 2}; above 4/3: 0 [] [1s]
+HIERARCHICAL (F - s connected) N=8: 1 cores with a 3-chain cut, 2 (core, side S) pairs; rho_inf(G/S): {'4/3': 2}; above 4/3: 0 [] [7s]
+HIERARCHICAL (F - s connected) N=10: 10 cores with a 3-chain cut, 26 (core, side S) pairs; rho_inf(G/S): {'4/3': 26}; above 4/3: 0 [] [41s]

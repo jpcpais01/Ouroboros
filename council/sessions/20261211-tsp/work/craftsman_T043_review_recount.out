@@ -1,0 +1,8 @@
+R(rho): certified (root, extreme d) data per rho
+  rho = 4/3: 56170   named: 148 (6 inst.); strict12: 72 (2 inst.); chp8: 44 (1 inst.); chp9: 686 (14 inst.); chp10_all: 20191 (462 inst.); chp11_sample: 25198 (419 inst.); chp12_sample: 9167 (140 inst.); struct_n15: 664 (19 inst.)
+  rho = 3/2: 62607   named: 248 (6 inst.); strict12: 120 (2 inst.); chp8: 38 (1 inst.); chp9: 619 (14 inst.); chp10_all: 25474 (462 inst.); chp11_sample: 25417 (419 inst.); chp12_sample: 9647 (140 inst.); struct_n15: 1044 (19 inst.)
+  rho = 22/17: 20338   n10_mass5over11: 20338 (462 inst.)
+  rho = 40/31: 2162   149_n8-9: 2162 (69 inst.)
+  rho = 149/100: 3388   149_n8-9: 3388 (69 inst.)
+  total: 144665   of which at 4/3 and 3/2: 118777
+HT-R: 52256 certificate lines, 52068 distinct (instance, u, mu, d); per mu: {'1/2': 22713, '2/3': 29355}

@@ -1,0 +1,6 @@
+n=8: 13 vertices;  rho_inf > 4/3: 0;  violations of [rho_inf = 4/3 <=> a 3-cut of 1-edges between fractional components]: 0
+   (smallest odd all-ones cut, rho_inf): count   (None, 1): 1, (None, 8/7): 2, (None, 7/6): 1, (None, 6/5): 6, (3, 4/3): 3
+n=9: 56 vertices;  rho_inf > 4/3: 0;  violations of [rho_inf = 4/3 <=> a 3-cut of 1-edges between fractional components]: 0
+   (smallest odd all-ones cut, rho_inf): count   (None, 1): 1, (None, 10/9): 2, (None, 8/7): 10, (None, 15/13): 6, (None, 7/6): 1, (None, 6/5): 27, (None, 5/4): 2, (3, 4/3): 7
+n=10: 462 vertices;  rho_inf > 4/3: 0;  violations of [rho_inf = 4/3 <=> a 3-cut of 1-edges between fractional components]: 0
+   (smallest odd all-ones cut, rho_inf): count   (None, 1): 1, (None, 21/19): 2, (None, 10/9): 7, (None, 9/8): 30, (None, 8/7): 76, (None, 15/13): 91, (None, 7/6): 13, (None, 27/23): 1, (None, 20/17): 4, (None, 6/5): 192, (None, 5/4): 13, (3, 4/3): 27, (5, 6/5): 5

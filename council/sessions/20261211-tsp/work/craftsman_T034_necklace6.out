@@ -1,0 +1,6 @@
+r=6 twist=0: n=24, 1499159 columns [43s]
+   rho_inf in [9/7, 9/7] CERTIFIED;  hoped 1+1/(3+2/(r-2)) = 9/7: MATCH   (4 CG rounds, 240 columns in the LP, 15 atoms)  [45s]
+   dual weights on 1/2-edges: ['0', '1/28']; on 1-edges: ['0', '2/7']
+r=6 twist=1: n=24, 1498520 columns [42s]
+   rho_inf in [9/7, 9/7] CERTIFIED;  hoped 1+1/(3+2/(r-2)) = 9/7: MATCH   (4 CG rounds, 240 columns in the LP, 13 atoms)  [43s]
+   dual weights on 1/2-edges: ['0', '1/28']; on 1-edges: ['0', '2/7']

@@ -1,0 +1,24 @@
+E(1, 1, 1): n=9 tours=896 unrestricted rho_CV=1.16667 rho_T=1.16667
+   root r=0: 10 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=3: 10 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=6: 10 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=7: 10 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=8: 10 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+E(2, 1, 1): n=10 tours=1066 unrestricted rho_CV=1.17647 rho_T=1.17647
+   root r=0: 13 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=3: 13 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=6: 13 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=8: 13 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=9: 13 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   Craftsman chain family only (5 sets): rho_CV^R1=1.33333 rho_T^R1=1.33333
+E(2, 1, 2): n=11 tours=1261 unrestricted rho_CV=1.18750 rho_T=1.18750
+   root r=0: 16 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=3: 16 tight sets avoiding r, hierarchical tours 208: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=6: 16 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=8: 16 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   root r=9: 16 tight sets avoiding r, hierarchical tours 256: rho_CV^R1=1.33333 rho_T^R1=1.33333
+   Craftsman chain family only (5 sets): rho_CV^R1=1.33333 rho_T^R1=1.33333
+
+real	0m1.325s
+user	0m1.705s
+sys	0m0.080s

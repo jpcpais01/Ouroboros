@@ -1,0 +1,5 @@
+K5 0.6*half+0.4*C5: n=5 m=10 tours=3453 tight=5 | rho_CV=1.00000 rho_T=1.00000 rho_T_cap4=1.00000 rho_CV_nd=1.00000 | root=1.33333 at (0, ((0.0), (0.0), (0.0), (0.5)))
+K33 x=2/3: n=6 m=9 tours=469 tight=6 | rho_CV=1.00000 rho_T=1.00000 rho_T_cap4=1.00000 rho_CV_nd=1.00000 | root=1.33333 at (2, ((0.5), (0.0), (0.0)))
+C6 x=1: n=6 m=6 tours=8 tight=15 | rho_CV=1.00000 rho_T=1.00000 rho_T_cap4=1.00000 rho_CV_nd=1.00000 | root=1.33333 at (0, ((0.0), (0.5)))
+prism half: n=6 m=9 tours=461 tight=9 | rho_CV=1.11111 rho_T=1.11111 rho_T_cap4=1.11111 rho_CV_nd=1.11111 | root=1.33333 at (0, ((0.0), (0.0), (0.5)))
+envelope E_1: n=9 m=12 tours=896 tight=18 | rho_CV=1.16667 rho_T=1.16667 rho_T_cap4=1.16667 rho_CV_nd=1.16667 | root=1.33333 at (5, ((0.0), (0.0), (0.5)))

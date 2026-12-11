@@ -1,0 +1,12 @@
+K5                           n= 5 m=10 trees=   125  Phi = 1.2500
+octahedron                   n= 6 m=12 trees=   384  Phi = 1.2639
+C8(1,2)                      n= 8 m=16 trees=  3528  Phi = 1.2812
+K44                          n= 8 m=16 trees=  4096  Phi = 1.2813
+prism, doubled rungs (n=6)   n= 6 m=12 trees=   294  Phi = 1.2940
+3-path gap example (n=9)     n= 9 m=18 trees=  4800  Phi = 1.3519
+worst random of seed 1       n= 8 m=16 trees=  2178  Phi = 1.3217
+3-path, x=1 edges (n=9)      n= 9 m=12 trees=   192  Phi = 1.3519
+Petersen x=2/3               n=10 m=15 trees=  2000  Phi = 1.3150
+K33 x=2/3                    n= 6 m= 9 trees=    81  Phi = 1.2778
+prism x=2/3                  n= 6 m= 9 trees=    75  Phi = 1.2881
+cube x=2/3                   n= 8 m=12 trees=   384  Phi = 1.3021

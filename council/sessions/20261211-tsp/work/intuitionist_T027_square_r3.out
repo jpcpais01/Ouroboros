@@ -1,0 +1,17 @@
+  M=[(0, 6), (1, 5), (2, 10), (3, 8), (4, 11), (7, 9)]  minA=2 H3=False vertex=False #ham=5 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 8), (1, 9), (2, 5), (3, 4), (6, 10), (7, 11)]  minA=2 H3=False vertex=True #ham=3 theta*=0.666667 rho_K=1.333333 rho_inf=6/5
+  M=[(0, 4), (1, 6), (2, 5), (3, 10), (7, 8), (9, 11)]  minA=2 H3=False vertex=False #ham=6 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 5), (1, 6), (2, 9), (3, 8), (4, 10), (7, 11)]  minA=2 H3=False vertex=True #ham=4 theta*=0.666667 rho_K=1.333333 rho_inf=6/5
+  M=[(0, 7), (1, 10), (2, 4), (3, 9), (5, 8), (6, 11)]  minA=2 H3=False vertex=False #ham=5 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 9), (1, 10), (2, 6), (3, 7), (4, 8), (5, 11)]  minA=2 H3=False vertex=True #ham=3 theta*=0.666667 rho_K=1.333333 rho_inf=6/5
+  M=[(0, 11), (1, 9), (2, 7), (3, 10), (4, 6), (5, 8)]  minA=2 H3=False vertex=False #ham=6 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 9), (1, 11), (2, 10), (3, 6), (4, 8), (5, 7)]  minA=2 H3=False vertex=False #ham=6 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 6), (1, 8), (2, 4), (3, 10), (5, 7), (9, 11)]  minA=99 H3=True vertex=False #ham=8 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 11), (1, 5), (2, 4), (3, 10), (6, 8), (7, 9)]  minA=2 H3=False vertex=True #ham=3 theta*=0.666667 rho_K=1.333333 rho_inf=6/5
+  M=[(0, 4), (1, 3), (2, 9), (5, 8), (6, 10), (7, 11)]  minA=2 H3=False vertex=False #ham=6 theta*=0.5 rho_K=1.0 rho_inf=1
+  M=[(0, 4), (1, 6), (2, 7), (3, 10), (5, 8), (9, 11)]  minA=2 H3=False vertex=False #ham=6 theta*=0.5 rho_K=1.0 rho_inf=1
+r=3 squares (N=12): 400 feasible square cores; Lemma 2 failures 0; Lemma 3 failures 0; Theorem K violations 0; rho_inf > rho_K: 0
+   ('H3', 'nonvertex'): 88 cores, max theta* = 0.5
+   ('minA=2', 'nonvertex'): 251 cores, max theta* = 0.5
+   ('minA=2', 'vertex'): 61 cores, max theta* = 0.6666666666666666
+   first H3 vertex: None

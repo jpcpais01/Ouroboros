@@ -1,0 +1,45 @@
+=== lake build Ouroboros.TSP (13:13:35 UTC)
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (18263 jobs).
+=== LemmaU
+2:AXIOMS: 'Ouroboros.TSP.isBridge_iff_forall_cycleSpace' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.two_mul_card_mem_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.lemmaU_edge' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+5:AXIOMS: 'Ouroboros.TSP.lemmaU_kept' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+6:AXIOMS: 'Ouroboros.TSP.lemmaU_hit' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+48:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== ChainLaw
+2:AXIOMS: 'Ouroboros.TSP.chain_slot' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.chain_law_card' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.chain_law' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+11:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== Envelope
+2:AXIOMS: 'Ouroboros.TSP.Envelope.sum_prob' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.Envelope.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.Envelope.even_inner' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+5:AXIOMS: 'Ouroboros.TSP.Envelope.even_corner' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+26:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== Crossing
+2:AXIOMS: 'Ouroboros.TSP.cost_le_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.two_mul_dual_le_lp' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.crossing_bound_lp' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+5:AXIOMS: 'Ouroboros.TSP.crossing_exists_lp' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+13:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== Tours
+2:AXIOMS: 'Ouroboros.TSP.odd_cut_usage' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.odd_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.matchTour_isTour_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+5:AXIOMS: 'Ouroboros.TSP.not_connected_iff_cut_in_matching' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+6:AXIOMS: 'Ouroboros.TSP.matchTour_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+7:AXIOMS: 'Ouroboros.TSP.theoremM' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+48:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== TwoParity
+2:AXIOMS: 'Ouroboros.TSP.ext_cut_ge' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+3:AXIOMS: 'Ouroboros.TSP.two_parity' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+4:AXIOMS: 'Ouroboros.TSP.min_join_le' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+5:AXIOMS: 'Ouroboros.TSP.path_plus_tour_le' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+49:VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+=== done (13:14:29 UTC)

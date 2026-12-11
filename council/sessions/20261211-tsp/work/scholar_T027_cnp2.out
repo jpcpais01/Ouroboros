@@ -1,0 +1,17 @@
+petersen n=10 #PM=6 cores(M subtour-feasible) by t: {(False, 0.333333): 6}
+cube n=8 #PM=9 cores(M subtour-feasible) by t: {(True, 0.333333): 9}
+K33 n=6 #PM=6 cores(M subtour-feasible) by t: {(False, 0.333333): 6}
+prism n=6 #PM=4 cores(M subtour-feasible) by t: {(False, 0.333333): 4}
+K4 n=4 #PM=3 cores(M subtour-feasible) by t: {(False, 0.333333): 3}
+heawood n=14 #PM=24 cores(M subtour-feasible) by t: {(False, 0.333333): 24}
+trunc_tetra n=12 #PM=8 cores(M subtour-feasible) by t: {(True, 0.333333): 7, (False, 0.333333): 1}
+dodecahedron n=20 #PM=36 cores(M subtour-feasible) by t: {(False, 0.333333): 36}
+--- n=6: 2 bridgeless cubic graphs sampled (non-isomorphic)
+   cores by t: {(False, 0.333333): 10}
+--- n=8: 5 bridgeless cubic graphs sampled (non-isomorphic)
+   cores by t: {(True, 0.333333): 27, (True, 0.5): 1}
+--- n=10: 17 bridgeless cubic graphs sampled (non-isomorphic)
+   cores by t: {(True, 0.333333): 97, (False, 0.333333): 11, (True, 0.5): 6, (True, 0.6): 1}
+--- n=12: 68 bridgeless cubic graphs sampled (non-isomorphic)
+   cores by t: {(True, 0.5): 22, (True, 0.333333): 474, (False, 0.333333): 40, (True, 0.4): 8, (True, 0.375): 1, (True, 0.428571): 5, (False, 0.4): 1, (True, 0.666667): 1}
+TOTAL cores 801 violations of CNP (t > 1/3): 46

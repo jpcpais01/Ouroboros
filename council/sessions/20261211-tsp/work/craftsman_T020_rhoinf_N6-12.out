@@ -1,0 +1,25 @@
+N=6: 2 four-edge-connected cores C+2M (dihedral classes); mode inf, theta = 1  [0s]
+   .. 0/2 [0s] max so far 1
+N=6: all certified exactly: True;  max rho = 1 at (2, 4, 0, 5, 1, 3);  max #columns 36
+   histogram of rho: 1: 2
+   joint (2 - p*, rho):  (1, 1): 2
+   total time 0s
+N=8: 6 four-edge-connected cores C+2M (dihedral classes); mode inf, theta = 1  [0s]
+   .. 0/6 [0s] max so far 1
+N=8: all certified exactly: True;  max rho = 6/5 at (3, 5, 6, 0, 7, 1, 2, 4);  max #columns 125
+   histogram of rho: 1: 3, 7/6: 1, 6/5: 2
+   joint (2 - p*, rho):  (1, 1): 3, (11/10, 7/6): 1, (10/9, 6/5): 2
+   total time 0s
+N=10: 25 four-edge-connected cores C+2M (dihedral classes); mode inf, theta = 1  [0s]
+   .. 0/25 [0s] max so far 1
+N=10: all certified exactly: True;  max rho = 5/4 at (3, 6, 7, 0, 9, 8, 1, 2, 5, 4);  max #columns 438
+   histogram of rho: 1: 17, 7/6: 1, 6/5: 5, 5/4: 2
+   joint (2 - p*, rho):  (1, 1): 17, (10/9, 7/6): 1, (10/9, 6/5): 3, (9/8, 6/5): 2, (9/8, 5/4): 2
+   total time 0s
+N=12: 165 four-edge-connected cores C+2M (dihedral classes); mode inf, theta = 1  [0s]
+   .. 0/165 [0s] max so far 1
+   .. 100/165 [3s] max so far 5/4
+N=12: all certified exactly: True;  max rho = 14/11 at (3, 7, 8, 0, 11, 10, 9, 1, 2, 6, 5, 4);  max #columns 1523
+   histogram of rho: 1: 72, 12/11: 2, 11/10: 1, 10/9: 6, 17/15: 1, 8/7: 10, 7/6: 10, 6/5: 51, 5/4: 10, 14/11: 2
+   joint (2 - p*, rho):  (1, 1): 72, (1, 12/11): 2, (1, 11/10): 1, (1, 10/9): 5, (29/27, 17/15): 1, (14/13, 10/9): 1, (38/35, 8/7): 1, (12/11, 8/7): 4, (11/10, 8/7): 4, (10/9, 8/7): 1, (10/9, 7/6): 4, (10/9, 6/5): 24, (29/26, 7/6): 2, (9/8, 7/6): 4, (9/8, 6/5): 19, (9/8, 5/4): 8, (26/23, 6/5): 4, (26/23, 14/11): 2, (8/7, 6/5): 4, (8/7, 5/4): 2
+   total time 5s

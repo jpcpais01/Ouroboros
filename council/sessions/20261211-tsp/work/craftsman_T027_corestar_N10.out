@@ -1,0 +1,22 @@
+# N=10: 19 connected cubic graphs (random generation up to isomorphism)
+N=10: 47 cores (graph, matching) up to isomorphism, 235 chain instances; uncertified LPs: 0; complete [80s]
+  rho_inf: (k_odd, rho_inf, non-Hamiltonian 2-factor): count
+     k=3  rho_inf=4/3  several half-cycles=True: 10
+     k=5  rho_inf=6/5  several half-cycles=True: 4
+     k=None  rho_inf=1  several half-cycles=False: 17
+     k=None  rho_inf=1  several half-cycles=True: 6
+     k=None  rho_inf=7/6  several half-cycles=False: 1
+     k=None  rho_inf=6/5  several half-cycles=False: 5
+     k=None  rho_inf=6/5  several half-cycles=True: 2
+     k=None  rho_inf=5/4  several half-cycles=False: 2
+  rho*(core,e): (k_odd, rho*, non-Hamiltonian 2-factor): count
+     k=3  rho*=4/3  several half-cycles=True: 50   [1+1/k = 4/3]
+     k=5  rho*=6/5  several half-cycles=True: 20   [1+1/k = 6/5]
+     k=None  rho*=1  several half-cycles=False: 85
+     k=None  rho*=1  several half-cycles=True: 30
+     k=None  rho*=7/6  several half-cycles=False: 1
+     k=None  rho*=6/5  several half-cycles=False: 29
+     k=None  rho*=6/5  several half-cycles=True: 10
+     k=None  rho*=5/4  several half-cycles=False: 10
+  compactified R at core-vertex roots, (mu, status): count: {('1/2', 'UPPER-CERT'): 1410, ('2/3', 'UPPER-CERT'): 2350}
+  violations (0): []

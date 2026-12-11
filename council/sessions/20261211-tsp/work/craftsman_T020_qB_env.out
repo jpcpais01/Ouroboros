@@ -1,0 +1,13 @@
+E(0,0,0) n=6: trees 75 (connected cotree 66);  q_J = 7/9   q_B = 5/6   p* = 8/9   q_B >= 2/3: True  [0s]
+E(0,0,1) n=7: trees 105 (connected cotree 90);  q_J = 20/27   q_B = 4/5   p* = 7/8   q_B >= 2/3: True  [0s]
+E(0,0,2) n=8: trees 135 (connected cotree 114);  q_J = 8/11   q_B = 4/5   p* = 20/23   q_B >= 2/3: True  [0s]
+E(0,0,3) n=9: trees 165 (connected cotree 138);  q_J = 28/39   q_B = 4/5   p* = 13/15   q_B >= 2/3: True  [0s]
+E(0,0,4) n=10: trees 195 (connected cotree 162);  q_J = 32/45   q_B = 4/5   p* = 32/37   q_B >= 2/3: True  [0s]
+E(0,1,1) n=8: trees 144 (connected cotree 120);  q_J = 17/24   q_B = 4/5   p* = 6/7   q_B >= 2/3: True  [0s]
+E(0,1,2) n=9: trees 183 (connected cotree 150);  q_J = 40/57   q_B = 4/5   p* = 17/20   q_B >= 2/3: True  [0s]
+E(0,1,3) n=10: trees 222 (connected cotree 180);  q_J = 23/33   q_B = 4/5   p* = 11/13   q_B >= 2/3: True  [0s]
+E(0,2,2) n=10: trees 231 (connected cotree 186);  q_J = 23/33   q_B = 18/23   p* = 16/19   q_B >= 2/3: True  [0s]
+E(1,1,1) n=9: trees 192 (connected cotree 156);  q_J = 2/3   q_B = 4/5   p* = 5/6   q_B >= 2/3: True  [0s]
+E(1,1,2) n=10: trees 240 (connected cotree 192);  q_J = 2/3   q_B = 4/5   p* = 14/17   q_B >= 2/3: True  [0s]
+truncated tetrahedron, M doubled, sub (0, 0, 0, 0, 0, 0), n=12: trees 6000 (3120);  q_J = 2/3  q_B = 7/8  p* = 8/9
+truncated tetrahedron, sub (1, 1, 1, 1, 1, 1): n = 18: too many trees for this script
