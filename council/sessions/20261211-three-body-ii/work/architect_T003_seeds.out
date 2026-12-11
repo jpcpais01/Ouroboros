@@ -1,0 +1,13 @@
+File: /home/user/Ouroboros/council/sessions/20261211-three-body-ii/work/architect_T003_seeds.lean  (10.4s)
+AXIOMS: 'kepler_density' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'kepler_density_eq' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'first_law_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'routh_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+
+STATEMENTS in this file (check they say what was meant):
+    19: theorem kepler_density {w ρ a : ℝ} (hρ : 0 < ρ) (ha : 0 < a) : (3/2) * w^2 * a^2 ≤ (1/2) * w^2 * ρ^2 + w^2 * a^3 / ρ
+    31: theorem kepler_density_eq {w ρ a : ℝ} (hw : w ≠ 0) (hρ : 0 < ρ) (ha : 0 < a) (h : (1/2) * w^2 * ρ^2 + w^2 * a^3 / ρ = (3/2) * w^2 * a^2) : ρ = a
+    51: theorem first_law_scaled {E τ θ A : ℝ → ℝ} {E' τ' θ' A' L s : ℝ} (hE : HasDerivAt E E' s) (hτ : HasDerivAt τ τ' s) (_hθ : HasDerivAt θ θ' s) (hA : HasDerivAt A A' s) (hneg : E s < 0) (virial : ∀ u, A u = -3 * E u * τ u) (variation : A' = L * θ' - E s * τ') : HasDerivAt (fun u => τ u * (-(E u)) ^ (3/2 : ℝ)) ((1/2) * (-(E s)) ^ (1/2 : ℝ) * L * θ') s
+    85: theorem routh_quartic {W β : ℝ} (hW : 0 < W) (hβ : 0 < β) : (∃ x y : ℝ, x < 0 ∧ y < 0 ∧ x ≠ y ∧ x^2 + W*x + (27/4)*β*W^2 = 0 ∧ y^2 + W*y + (27/4)*β*W^2 = 0) ↔ 27 * β < 1
+
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.

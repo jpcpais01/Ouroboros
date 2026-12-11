@@ -1,0 +1,4 @@
+equal    L=0, 2000 pts: max|y''+Om^2 y|=7.52e-37  max|res(a)|=1.88e-37  max|res(b)|=1.84e-40  max|LJ res|=4.58e-37  min K_sh=0.00103  min[(QI-U)-m0m1m2/M*sum 1/r]=1.19  min Phi over samples=0.11127
+unequal  L=0, 2000 pts: max|y''+Om^2 y|=3.76e-37  max|res(a)|=9.4e-38  max|res(b)|=3.67e-40  max|LJ res|=8.82e-39  min K_sh=0.000123  min[(QI-U)-m0m1m2/M*sum 1/r]=1.76  min Phi over samples=0.0433994
+extreme  L=0, 2000 pts: max|y''+Om^2 y|=2.86e-35  max|res(a)|=9.4e-38  max|res(b)|=1.29e-39  max|LJ res|=5.88e-39  min K_sh=1.78e-10  min[(QI-U)-m0m1m2/M*sum 1/r]=0.00549  min Phi over samples=0.00149368
+control L!=0: max|res(a)| = 2.35e-38  (must be 0);  max|res(b)| = 7.26  (must NOT be 0)

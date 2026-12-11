@@ -1,0 +1,56 @@
+(A) S'' = -(Lam - U/I + 6 Kshape/I) S : 200 random L=0 states, random masses, worst residual 1.58e-40
+    min over samples of (Lam - U/I)/Lam = 0.46592  (must be > 0)
+(B) min over shapes of F = Lam*I/U  (then  w2 >= (1-1/F0)*Lam):
+    m = [1, 1, 1]          F0 = 2.000000   (equilateral value 2.000000)
+    m = [1, 1, 2]          F0 = 1.989452   (equilateral value 2.000000)
+    m = [1, 1, 0.5]        F0 = 1.969668   (equilateral value 2.000000)
+    m = [1, 2, 3]          F0 = 1.949233   (equilateral value 2.000000)
+    m = [1, 1, 0.01]       F0 = 1.180813   (equilateral value 2.000000)
+    m = [1, 1, 100]        F0 = 1.997732   (equilateral value 2.000000)
+    m = [1, 0.01, 0.0001]  F0 = 1.123855   (equilateral value 2.000000)
+    note: I.A 3 gap=4.7350 T*/n_raw=1.50484 counts=[10, 10, 10, 10, 10, 10, 10, 10]
+    note: I.A 4 gap=3.2600 T*/n_raw=1.50289 counts=[26, 26, 26, 26, 26, 26, 26, 26]
+    note: I.A 9 gap=3.3675 T*/n_raw=1.46810 counts=[54, 54, 54, 54, 54, 54, 54, 54]
+    note: I.A 20 gap=3.2323 T*/n_raw=1.53294 counts=[66, 66, 66, 66, 66, 66, 66, 66]
+    note: I.A 48 gap=3.1525 T*/n_raw=1.48937 counts=[66, 66, 66, 66, 66, 66, 66, 66]
+    note: II.A 4 gap=5.0735 T*/n_raw=1.50889 counts=[34, 34, 34, 34, 34, 34, 34, 34]
+    note: II.C 1 gap=3.1345 T*/n_raw=1.48010 counts=[20, 20, 20, 20, 20, 20, 20, 20]
+    note: II.C 2 gap=5.1099 T*/n_raw=1.53075 counts=[20, 20, 20, 20, 20, 20, 20, 20]
+    note: II.C 3 gap=3.3743 T*/n_raw=1.46010 counts=[34, 34, 34, 34, 34, 34, 34, 34]
+    note: II.C 4 gap=4.1493 T*/n_raw=1.49786 counts=[36, 36, 36, 36, 36, 36, 36, 36]
+    note: II.C 6 gap=3.2080 T*/n_raw=1.49320 counts=[46, 46, 46, 46, 46, 46, 46, 46]
+    note: II.C 8 gap=3.3923 T*/n_raw=1.45047 counts=[48, 48, 48, 48, 48, 48, 48, 48]
+    note: II.C 9 gap=3.4353 T*/n_raw=1.41750 counts=[56, 56, 56, 56, 56, 56, 56, 56]
+    note: II.C 10 gap=3.2799 T*/n_raw=1.53450 counts=[48, 48, 48, 48, 48, 48, 48, 48]
+    note: II.C 11 gap=3.3156 T*/n_raw=1.53447 counts=[48, 48, 48, 48, 48, 48, 48, 48]
+    note: II.C 12 gap=3.6899 T*/n_raw=1.49079 counts=[56, 56, 56, 56, 56, 56, 56, 56]
+    note: II.C 15 gap=3.1046 T*/n_raw=1.50837 counts=[58, 58, 58, 58, 58, 58, 58, 58]
+    note: II.C 19 gap=3.1196 T*/n_raw=1.43657 counts=[66, 66, 66, 66, 66, 66, 66, 66]
+    note: II.C 20 gap=3.0444 T*/n_raw=1.49839 counts=[62, 62, 62, 62, 62, 62, 62, 62]
+    note: II.C 24 gap=3.7185 T*/n_raw=1.49717 counts=[72, 72, 72, 72, 72, 72, 72, 72]
+    note: II.C 28 gap=3.2497 T*/n_raw=1.48016 counts=[80, 80, 80, 80, 80, 80, 80, 80]
+    note: II.C 30 gap=3.4786 T*/n_raw=1.43867 counts=[90, 90, 90, 90, 90, 90, 90, 90]
+    note: II.C 62 gap=3.0184 T*/n_raw=1.44629 counts=[38, 38, 38, 38, 38, 38, 38, 38]
+    note: II.C 64 gap=4.0198 T*/n_raw=1.43707 counts=[52, 52, 52, 52, 52, 52, 52, 52]
+    note: II.C 65 gap=3.5375 T*/n_raw=1.53423 counts=[54, 54, 54, 54, 54, 54, 54, 54]
+    note: II.C 66 gap=3.5668 T*/n_raw=1.41861 counts=[70, 70, 70, 70, 70, 70, 70, 70]
+    note: II.C 69 gap=3.1381 T*/n_raw=1.41910 counts=[84, 84, 84, 84, 84, 84, 84, 84]
+    note: II.C 78 gap=3.5020 T*/n_raw=1.43677 counts=[104, 104, 104, 104, 104, 104, 104, 104]
+    note: II.C 189 gap=4.1204 T*/n_raw=1.48618 counts=[30, 30, 30, 30, 30, 30, 30, 30]
+    note: II.C 190 gap=5.0185 T*/n_raw=1.47402 counts=[30, 30, 30, 30, 30, 30, 30, 30]
+    note: II.C 191 gap=4.9758 T*/n_raw=1.52648 counts=[26, 26, 26, 26, 26, 26, 26, 26]
+    note: II.C 193 gap=4.0436 T*/n_raw=1.48350 counts=[50, 50, 50, 50, 50, 50, 50, 50]
+    note: II.C 195 gap=3.9095 T*/n_raw=1.53345 counts=[58, 58, 58, 58, 58, 58, 58, 58]
+    note: II.C 196 gap=3.6247 T*/n_raw=1.49928 counts=[62, 62, 62, 62, 62, 62, 62, 62]
+    note: II.C 197 gap=3.3802 T*/n_raw=1.41930 counts=[70, 70, 70, 70, 70, 70, 70, 70]
+    note: II.C 199 gap=3.9812 T*/n_raw=1.48245 counts=[70, 70, 70, 70, 70, 70, 70, 70]
+    note: II.C 200 gap=3.3633 T*/n_raw=1.47156 counts=[74, 74, 74, 74, 74, 74, 74, 74]
+    note: II.C 201 gap=3.6615 T*/n_raw=1.48791 counts=[76, 76, 76, 76, 76, 76, 76, 76]
+    note: II.C 202 gap=4.0483 T*/n_raw=1.50311 counts=[78, 78, 78, 78, 78, 78, 78, 78]
+    note: II.C 206 gap=3.7100 T*/n_raw=1.49823 counts=[98, 98, 98, 98, 98, 98, 98, 98]
+    note: II.C 218 gap=3.0908 T*/n_raw=1.43657 counts=[132, 132, 132, 132, 132, 132, 132, 132]
+(C) Li-Liao 2017 equal-mass orbits with T <= 60 and closure < 1e-5: tested 82 (skipped 613)
+    u values: [None, 0.0, 0.3, -0.3, 1.0, -1.0, 3.0, -3.0]  (None = syzygies, 0 = velocity syzygies)
+    all 8 counts equal on 82 / 82 orbits
+    largest gap between consecutive syzygies, in units |E|^-1.5: 5.1099   (claimed rigorous bound 3*pi = 9.4248)
+    largest T*/n_raw: 1.53961

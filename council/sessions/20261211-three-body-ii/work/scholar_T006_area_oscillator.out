@@ -1,0 +1,13 @@
+PART 1: identity  Delta'' = -Lam*Delta + (I'/I)*Delta' - (4K/I)*Delta  at random L=0 states, random masses
+  200 states, worst relative residual = 2.79e-40   (40-digit arithmetic)
+  Kepler bound Lam >= U^3/B^2 held at all 200 states
+  control with L != 0: residual = 1.3804 (identity needs L=0)
+
+PART 2: figure-eight (Simo's initial conditions), equal masses
+  E = -1.287141992, T = 6.32591398, T* = T|E|^1.5 = 9.2376812
+  raw syzygies per period n_raw = 6
+  (1/pi) oint omega dt          = 5.717322      [WKB / Bohr-Sommerfeld count]
+  rigorous Pruefer error bound (1/2pi) oint |d ln(omega/I)| = 0.365000
+  Kepler bound:  oint omega >= T (2|E|)^1.5 / B  : 17.961497 >= 12.316908
+  => T*/n_raw = 1.539614 ;  WKB-Kepler ceiling pi*B/2^1.5 = 3pi/4 = 2.356194
+  min, max of omega/|E|^1.5 : 1.7693 2.1326 ;  U^1.5/B /|E|^1.5 min,max: 1.2760 1.3962

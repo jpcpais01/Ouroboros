@@ -1,0 +1,12 @@
+from Moore, m3<1: m3=0.99990  sigma_3-5/6=+0.002588  sigma_1-sigma_2=-6.87e-11  T*=9.236910120  res=3e-13 | predicted |.|: Moore 0.002615  Simo 0.008663
+from Moore, m3<1: m3=0.99980  sigma_3-5/6=+0.004301  sigma_1-sigma_2=+1.99e-11  T*=9.236137077  res=3e-13 | predicted |.|: Moore 0.004356  Simo 0.010403
+from Moore, m3<1: m3=0.99960  sigma_3-5/6=+0.006854  sigma_1-sigma_2=+7.41e-12  T*=9.234586963  res=1e-12 | predicted |.|: Moore 0.006965  Simo 0.013012
+from Moore, m3<1: m3=0.99930  sigma_3-5/6=+0.009733  sigma_1-sigma_2=+4.52e-12  T*=9.232254175  res=3e-13 | predicted |.|: Moore 0.009928  Simo 0.015975
+from Moore, m3<1: m3=0.99900  sigma_3-5/6=+0.012051  sigma_1-sigma_2=+2.65e-12  T*=9.229914157  res=3e-13 | predicted |.|: Moore 0.012329  Simo 0.018377
+from Moore, m3>1: m3=1.00001  sigma_3-5/6=-0.000399  sigma_1-sigma_2=-9.74e-12  T*=9.237758213  res=1e-12 | predicted |.|: Moore 0.000401  Simo 0.005646
+from Moore, m3>1: m3=1.00002  sigma_3-5/6=-0.000871  sigma_1-sigma_2=-7.07e-12  T*=9.237835136  res=3e-13 | predicted |.|: Moore 0.000876  Simo 0.005171
+from Moore, m3>1: m3=1.00003  sigma_3-5/6=-0.001486  sigma_1-sigma_2=-5.93e-12  T*=9.237912009  res=3e-13 | predicted |.|: Moore 0.001492  Simo 0.004556
+from Moore, m3>1: m3=1.00004  sigma_3-5/6=-0.001916  sigma_1-sigma_2=-5.37e-12  T*=9.237950421  res=3e-13 | predicted |.|: Moore 0.001922  Simo 0.004126
+from Moore, m3>1: m3=1.00004  sigma_3-5/6=-0.002750  sigma_1-sigma_2=-4.21e-12  T*=9.237988807  res=2e-12 | predicted |.|: Moore 0.002740  Simo 0.003308
+from Moore, m3>1: m3=1.00005  sigma_3-5/6=+0.003037  sigma_1-sigma_2=+1.08e-02  T*=9.238069052  res=3e-13 | predicted |.|: Moore none  Simo none
+from Moore, m3>1: m3=1.00007  sigma_3-5/6=+0.003042  sigma_1-sigma_2=+1.14e-02  T*=9.238223573  res=3e-13 | predicted |.|: Moore none  Simo none

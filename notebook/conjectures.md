@@ -649,3 +649,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Session: 20261211-tsp
 - By: ARCHITECT
 - Update (ARCHITECT T048): PL*(rho) (SKEPTIC T042 par. 3): a rule K assigns to every port (B, x|_B, B_out) a set of laws on even multisets of B with (A1) K(B,B_out') subset of K(B,B_out) for B_out subset of B_out' and (A2) for every datum (x,u,d) some law in K(delta(u),empty) has marginals <= rho(x-d); PL*(rho): for some such rule every piece (P,r) and every nu in K(delta(r),empty) admit a law on tours with F-r connected, root law nu, E mult <= rho x off the root and law of F cap delta(v) in K(delta(v),E(v,r)) for every v != r. PROVEN: PL*(rho) => HT-R(rho) => gap <= rho (V-134). PL*(2) holds (tree doubling; VISIONARY T044, single reader). PL* IS KNOWN AT NO rho < 2; hoped: PL*(1.49). K4_rho at a port of four half-edges (half-integral only): at 4/3 a proper face (pairing masses forced to 1/3; one pair law a_ij = (w_i+w_j)/2 - 1/3 per datum), not 'a point'; at 1.49 it has interior points. No candidate rule for ports of general points. Proposal PP: not run; a good outcome would only show that the known 4/3 mechanisms are cut off (HERETIC T045).
+
+### [C-093] First law of Newtonian periodic orbits (VISIONARY T004): along any C^1 family of relative periodic solutions q(t+T)=R_theta q(t) of the planar three-body problem, d ln T* = (L*/(2T*)) dtheta + sum_k sigma_k d ln m_k, with T*=T|E|^{3/2}, L*=L|E|^{1/2}, sigma_k=(<K_k>+<U_k>)/(2|E|), sum sigma_k = 5/2; at fixed masses dT* = (1/2) L* dtheta. Corollaries: T* constant on fixed-theta families (Kepler III for families; homographic T*=(pi/sqrt2) U sqrt(I)), every L=0 orbit is critical for T* in its rotating family (eight: kappa=dL*/dtheta=-0.06962, a local maximum), T* increases with each mass (rate 5/6 at an equal-mass choreography).
+- Date: 2026-12-11
+- Evidence: paper proof (first variation + virial A=3|E|T), not yet audited; rotating eights theta=0..0.16: T*(0.16)-T*(0)=-0.000445601234 = (1/2) int L* dtheta to 12 digits (work/visionary_T002_firstlaw.out); mass form on the eight branch m3 in [0.94,0.98]: 0.03010771 vs 0.03010784 (work/visionary_T002_masslaw.out)
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-094] Floor ladder (VISIONARY T004): for a relative periodic solution with rotation theta, T* >= (d(theta)/(2 pi)) (pi/sqrt2) (sum over tied pairs m_i m_j)^{3/2} / M^{1/2}, a pair being tied if r_ij has zero time mean (then d=2 pi) or theta is not in 2 pi Z (d = dist(theta, 2 pi Z)); so every choreography and every orbit with q(t+T/2)=-q(t) has T* >= T*_Lagrange = (pi/sqrt2)(sum m_i m_j)^{3/2} M^{-1/2} (= 3 pi/sqrt2 = 6.6643 for equal masses), equality only for Lagrange's circle. A universal Lagrange floor is FALSE: Schubart's collinear orbit has T* = 4.9831.
+- Date: 2026-12-11
+- Evidence: elementary paper proof (pair identity for K, Parseval/Wirtinger, Jensen, virial), not yet audited, action form believed known (Gordon, Chenciner-Desolneux, Venturelli: unverified recollection); catalogues: min T* over 8,311 equal-mass entries is the eight 9.2377; Schubart by shooting with velocity-swap regularisation (work/visionary_T002_floor.out)
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-095] Conjecture U, the eight's elliptic umbilic (VISIONARY T004): near (equal masses, force exponent alpha*=0.9966) the eight-type periodic orbits are the critical points of V(z)=(a/2)|z|^2 + b Re z^3 + Re(conj(eps) z), z the nearly neutral D3 mode (Floquet angle 0.053 rad at alpha=1), a ~ alpha-alpha*, eps = c(dm1 + w dm2 + w^2 dm3). Predictions: 4 eight-type orbits for masses inside a deltoid (cusp distance : inradius = 3), 2 outside; Moore's eight elliptic in this mode exactly inside the deltoid, whose size scales as (alpha-alpha*)^2; on m1=m2=1 a pitchfork at m3 = 1 - 1.21e-4 and a fold of Moore's eight at m3 = 1 + 4.04e-5, beyond which only a mirror pair breaking 1<->2 exists.
+- Date: 2026-12-11
+- Evidence: numerical, one run: normal form fitted on the asymmetric branch only, (sigma_1-sigma_2)^2 = 0.6797 (m3-1+1.2107e-4); then parameter-free: Moore-branch amplitudes |sigma_3-5/6| predicted 0.002615/0.006965/0.012329/0.000876/0.002740 vs measured 0.002588/0.006854/0.012051/0.000871/0.002750 at m3=0.9999/0.9996/0.9990/1.00002/1.00004; symmetric eight found at 1.00004, not at 1.00005 (work/visionary_T002_masslaw.out, work/visionary_T002_umbilic.out); Li-Jing-Liao: word BabA at m3=0.5, 0.75, absent at 2,4,5,8,10. Floquet multipliers and the three cusps NOT yet computed; novelty unchecked (Galan et al. 2002 mass window recalled, low confidence)
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY

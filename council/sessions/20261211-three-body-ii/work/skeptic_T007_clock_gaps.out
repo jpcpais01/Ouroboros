@@ -1,0 +1,19 @@
+(1) Phi_min(m): minimum over shapes (grid + local refinement)
+  m=[1. 1. 1.]: Phi_min=0.11111111 at p=(0.50000,0.86603);  pi/sqrt(Phi_min)=9.4248;  equal-mass formula 1/(9 m^5) -> 0.11111111
+  m=[1.  1.  0.5]: Phi_min=0.29993749 at p=(0.50000,1.02913);  pi/sqrt(Phi_min)=5.7363;  equal-mass formula 1/(9 m^5) -> nan
+  m=[1.  1.  0.1]: Phi_min=0.68427302 at p=(0.50000,1.53992);  pi/sqrt(Phi_min)=3.7978;  equal-mass formula 1/(9 m^5) -> nan
+  m=[1.   1.   0.01]: Phi_min=0.32023802 at p=(0.50000,2.40067);  pi/sqrt(Phi_min)=5.5515;  equal-mass formula 1/(9 m^5) -> nan
+  m=[1. 2. 3.]: Phi_min=0.00420803 at p=(0.62435,0.73459);  pi/sqrt(Phi_min)=48.4296;  equal-mass formula 1/(9 m^5) -> nan
+  m=[1.   0.1  0.01]: Phi_min=354.58624030 at p=(0.43595,1.73978);  pi/sqrt(Phi_min)=0.1668;  equal-mass formula 1/(9 m^5) -> nan
+  m=[ 1.  1. 10.]: Phi_min=0.00127145 at p=(0.50000,0.66099);  pi/sqrt(Phi_min)=88.1048;  equal-mass formula 1/(9 m^5) -> nan
+  m=[  1.   1. 100.]: Phi_min=0.00001253 at p=(0.50000,0.63595);  pi/sqrt(Phi_min)=887.6807;  equal-mass formula 1/(9 m^5) -> nan
+(2) equal masses, L=0, E=-1 after rescaling; proven bound 3*pi = 9.42477796076938 ; homothetic lifetime 3*pi/sqrt2 = 6.664324407237548
+  random initial data: 22836 complete syzygy gaps; max gap=6.0835; mean gap=0.7856; longest censored (start/end) syzygy-free stretch=5.1872
+  near the Lagrange homothetic orbit (equilateral at rest + perturbation eps): two-sided syzygy-free time = 2*first syzygy time by time symmetry of brake data
+    eps=0.1: max over 6 trials of (2 x time from rest to first syzygy) = 6.5938
+    eps=0.03: max over 6 trials of (2 x time from rest to first syzygy) = 6.6568
+    eps=0.01: max over 6 trials of (2 x time from rest to first syzygy) = 6.6621
+    eps=0.003: max over 6 trials of (2 x time from rest to first syzygy) = 6.6639
+    eps=0.001: max over 6 trials of (2 x time from rest to first syzygy) = 6.6642
+  free fall from rest at random shapes (brake orbits): syzygy-free time containing the brake instant = 2*first
+    top five: [np.float64(6.5687), np.float64(6.5631), np.float64(6.5277), np.float64(6.4533), np.float64(6.4462)]
