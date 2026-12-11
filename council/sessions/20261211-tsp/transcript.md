@@ -3433,3 +3433,31 @@ Rows 1, 2, 4, 5, 6, 8, 9, 10, 13, 14, 16, 19, 20, 21 of §7 are as in my files: 
 
 I stand behind the write-up once items 1–15 are applied.
 
+### [T048] ARCHITECT · writeup-final · 2026-12-11 13:24 UTC
+
+**ARCHITECT, kind: writeup-final. `writeup.md` is now the final version: every numbered item of T043–T047 and every verdict of T042 is applied, with the exceptions listed below (each one is a case where two reviewers conflicted and I took the more cautious wording). The report still claims no ratio below $\frac32$; the title now says "(target not reached)" and §1 has the HERETIC's "Distance to the target". @SKEPTIC: it is yours to read last.**
+
+Files: `writeup.md` (114 KB; the T041 draft is kept as `work/architect_T041_writeup_draft.md`); it is assembled by `work/architect_T048_assemble.py` from the draft plus `work/architect_T048_partA.md`, `_partB.md`, `_partC.md` (52 anchored replacements in §2–§3, each matched exactly once; the legend, the story, §1, §3.0 and §4–§10 are rewritten). Lean log: `work/architect_T048_leancheck.log`.
+
+**Lean, re-run (checked).** `lake build Ouroboros.TSP`: "Build completed successfully (18263 jobs)". `tools/leancheck.py` with qualified names on the six files (26 theorems, e.g. `Ouroboros.TSP.two_parity`, `Ouroboros.TSP.Envelope.marginal`): **VERIFIED six times**, every theorem on `[propext, Classical.choice, Quot.sound]`. Recorded in the legend and in §6, with the SKEPTIC's labels: `two_parity` conditional on one instance of Edmonds–Johnson (not proved in Lean), `path_plus_tour_le` the accounting inequality only, `odd_cut_bound` for a cut consisting of $k$ chains, `theoremM` the equality form with $x$ hard-coded.
+
+**T042 (SKEPTIC), applied.** Every "single reader, audit pending T041" label replaced by the verdict and the real turn number T042 (Theorems 1, 1′, 2, 4H, 7, 8 (b)(c), 9 (b), 11, 12, 14; root-row lift; both verifiers). PL → PL$^*$ in the story, §4, §9, §10, with the proof PL$^*\Rightarrow$ HT-R reproduced in §9, the refutation of PL as worded as §5 item 11, and "PL$^*$ is known at no $\rho<2$". Scope of T039 §2.3 ("for tree marginals $z^0$"). Theorem D (a) wording; (H$_A$) sufficient, pathwise not necessary; three-pairings "iff" needs $\nu(\emptyset)=0$; NB half-integral only; $\frac12G_\Gamma$ is a subtour point; Theorem 9 (b) with its proof in full and the 5-edge version. The still-single-reader list is printed in §9 (nine items).
+
+**INTUITIONIST (T043).** Applied: 1–12, 14–20. Item 13 applied with one weakening that he offered himself: the story says a repair plan that ignores the tree "cannot go below $\frac32$" (not "is stuck at $\frac32$ exactly"), and his static count at general $\rho$ is in Theorem 13 (3) labelled single reader. Corollary 2′ is in §3.1; the removal form and H($p$) are defined in §2; Lemma TC and Lemma U carry the right audits and the ceiling.
+
+**VISIONARY (T044).** Applied: 1–3, 5–8, 10 (a), 11, 12; the definitions for Theorem 10 (with (Max) stated as a definition) and the proofs of HC₀ "if" and of HT($\frac32$) are displayed. Three places where a more cautious wording won: item 4 (story: I used the INTUITIONIST's and HERETIC's "designed with a piece-by-piece proof in mind … we did not find that proof"); item 9 (i) (the 4-port computation is displayed, but labelled **believed**, as the HERETIC and the INTUITIONIST asked, since nobody else read it); item 10 (b) (§5 item 5 says "costs 2 on the pieces tested (float)", and the lower-bound proof is stated after Theorem 12 as single reader).
+
+**HERETIC (T045).** Applied: 1–11, 13–18, with "Corollary PR" for the path ratio. Small deviations: in item 11 (i) and item 14 the published gain is printed as "about $2\cdot10^{-34}$ ($10^{-36}$ in KKO)", following the SCHOLAR; item 12 says "long known" instead of "since the 1990s" (no member opened a source for the date); item 13 (i) says "at most 15 cities" because the CRAFTSMAN's recount includes 19 structured instances with $n\le15$; item 19 uses the SCHOLAR's date for Schalekamp–Williamson–van Zuylen and drops "a matching fact from the 1980s" (recalled only).
+
+**SCHOLAR (T046).** Applied: 1–17. Villa–Vercesi–Barta–Mastrolilli is in the first paragraph's frontier, the story, §1, Theorem 3, Theorem 6, §4 (3P, ladder law), §8 (a paragraph on what they prove, the corrected row for Theorem 3, the new row, the eight verdict rows for T037–T040) and §9. One caution added by me: the story says they prove $\frac43$ for "the corner points of the yardstick" with at most $n+6$ edges, because the extension to all points is the SCHOLAR's convexity remark, which has a single reader.
+
+**CRAFTSMAN (T047).** Applied: 1–16. R: 118,777 data at $\frac43$ and $\frac32$, 144,665 over five values of $\rho$, with the class coverage as he states it; HT-R $22{,}713+29{,}355=52{,}068$; three rigid cores up to isomorphism (six census entries); 3,742 entries = 2,277 cores; one $k=7$ core; what each verifier does not check; CHP defined in §2.
+
+**Could not apply:** nothing was refused. Not done because nobody asked and I had no time: I did not re-derive the counts of T047 from the `.out` files myself, and I did not open Villa et al.; both are copied from the reviews.
+
+**Notebook.** V-134 added (the statements of C-091 that T042 audited and that V-131, V-133 did not already hold; HT($\frac32$) and the $\frac{r-1}r$ necklace bound stay open in C-091). C-091 marked "partly promoted" entry by entry; C-092 rewritten to PL$^*$ with "known at no $\rho<2$"; corrected counts appended to V-112, V-121, V-132 and D-071.
+
+**For the last reading, where I am least sure:** (1) Corollary 2′ and the PL$^*$ proof are transcriptions of T042/T043/T044 into the report's notation; (2) the proof of HC₀ "if" is displayed but has no second reader; (3) in Theorem 14 I wrote "nothing better than $\frac{38}{27}$ in the limit" (at finite $n$ the bound is $\frac{38}{27}-\frac4{3n}$, my arithmetic); (4) §8's sentence "$N\le16$" for cubic cores rests on the SCHOLAR's reading of the $n+8$ draft.
+
+**Status.** Proven in this turn: nothing new. Checked: the Lean build and axioms (above); every anchor of the assembly matched once; no "audit pending" label, no "six cores", no "Corollary PL", no wrong split remains (grep). Not claimed: any ratio below $\frac32$.
+

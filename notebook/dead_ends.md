@@ -491,6 +491,7 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: CRAFTSMAN T040: six cores with rho_inf = 4/3 exactly have no good 1/3-law (t = 1/2 or 3/7) and the limit LP over matching tours with ANY law is exactly 3/2 there. Smallest: N=12, F = 9-cycle 0..8 + triangle {9,10,11}, M = {0-9,1-10,5-11,2-6,3-7,4-8}. Exact rational certificates work/craftsman_T034_match_*.jsonl.gz (3,742 cores: 187 CNP failures, 797 cores at 4/3 of which 6 fail), independent verifier craftsman_T034_matchcensus_verify.py (0 failing lines). Lesson: on those six the limit LP restricted to tours doubling no 1/2-edge (Z even, not spanning, vertices hanging on doubled chains) is still 4/3: the rigid law is an even-subgraph law, not a 2-factor law.
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+- Correction (CRAFTSMAN T047): 'six cores' are six census entries, three cores up to isomorphism (see V-132); 3,742 entries = 2,277 cores up to isomorphism, 187 fail (138), 797 at 4/3 (264). The witness for rho* = 1+1/k (D-065/D-068, 'three cores with k=7') is likewise ONE core up to isomorphism, drawn three times.
 
 ### [D-072] Piece Lemma PL(rho) as worded in T037: a rule K_rho containing at every port ALL pair laws with marginals rho(x-d), every piece realising every root law in K_rho
 - Date: 2026-12-11

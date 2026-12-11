@@ -224,3 +224,30 @@ Notebook added: V-129, V-130, C-091 (single-reader proofs; promote entry by entr
 Lean build re-run OK at draft time. Not re-run: leancheck --axioms (last at T038).
 Least-sure list is in the T041 turn (11 items). If the review round asks: Craftsman to confirm §7 counts
 ("about 145,000" not re-added by me); Scholar for novelty of Thms 2, 7, 11, 12, T, SO (not searched).
+
+## After T048 (FINAL write-up) -- written 2026-12-11
+
+Turn appended as **T048** (kind writeup-final); text work/architect_T048_final_turn.md.
+writeup.md (114 KB, 1129 lines) = FINAL VERSION. It is ASSEMBLED, not hand-edited: work/architect_T048_assemble.py builds it from
+work/architect_T041_writeup_draft.md (the T041 draft, kept) + architect_T048_partA.md (title, legend, story, par. 1),
+_partB.md (par. 3.0 table), _partC.md (par. 4-10), with 52 anchored replacements in par. 2 and 3.1-3.5 (each must match once).
+TO CHANGE THE WRITE-UP AGAIN: edit the part files or the replacement list and re-run the script (re-running overwrites writeup.md;
+a direct edit of writeup.md would be lost on the next run). If the Skeptic asks for small fixes after his last reading, either
+way is fine but then do NOT re-run the assembler afterwards without porting the fix.
+
+Applied: all items of T043 (INTUITIONIST 1-20), T044 (VISIONARY 1-12), T045 (HERETIC 1-19), T046 (SCHOLAR 1-17),
+T047 (CRAFTSMAN 1-16), all T042 verdicts. Conflicts resolved toward the more cautious wording:
+- story "built to be proved piece by piece": INTUITIONIST 12(c) + HERETIC 13(iii) over VISIONARY D.4;
+- "independence gives exactly 3/2": displayed (VISIONARY 9(i)) but labelled BELIEVED (HERETIC 14, INTUITIONIST 8);
+- "blind to the root direction costs 2": float on pieces tested (HERETIC 8); VISIONARY's lower-bound proof stated, single reader;
+- dates/constants: SCHOLAR's (SWvZ 2011 "about fifteen years"; 36th decimal place, since 34th; gain about 2e-34);
+- "stuck at 3/2 exactly" -> "cannot go below 3/2" (INTUITIONIST 13's own fallback);
+- HERETIC 13(i) "at most 12 cities" -> "at most 15" (CRAFTSMAN: 19 structured instances n<=15); HERETIC 12 "since the 1990s" -> "long known".
+Lean re-run T048: lake build OK (18263 jobs); leancheck VERIFIED on all six files with qualified names, 26 theorems, standard axioms
+(log work/architect_T048_leancheck.log). Envelope theorems live in namespace Ouroboros.TSP.Envelope.
+Notebook: V-134 added (C-091 statements audited in T042 not already in V-131/V-133); C-091 "partly promoted" (open: HT(3/2),
+(r-1)/r necklace bound); C-092 -> PL* ("known at no rho < 2"); correction lines appended to V-112, V-121, V-132, D-071.
+Not verified by me (copied from reviews): the T047 counts; the Scholar's reading of Villa et al. (arXiv 2507.07003).
+Least sure (told the Skeptic): Corollary 2' and PL* proof are transcriptions; HC0 "if" has no second reader; Theorem 14
+"38/27 in the limit" (38/27 - 4/(3n) at finite n is my arithmetic); "N <= 16" in par. 8.
+Still-single-reader list is printed in writeup par. 9 (nine items).
