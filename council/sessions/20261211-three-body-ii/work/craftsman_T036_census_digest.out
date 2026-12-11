@@ -1,0 +1,37 @@
+raw: 199 records, 597 families, 8 failed records (timeouts): ['U0.75:II.C_11', 'U0.5:I.B_17', 'U2:I.A_5', 'U5:I.B_1', 'U0.75:II.A_1', 'U0.5:II.C_45', 'U0.5:II.C_46', 'chor13']
+keys present in two pools: 12: ['I.A_1', 'I.B_1', 'II.C_189', 'I.A_4', 'I.B_8', 'I.B_16', 'I.B_56', 'I.B_19', 'U0.5:I.A_1', 'U2:I.B_2', 'U0.75:I.B_6', 'U0.75:II.C_3']
+ENTRIES after merging: 187;  FAMILIES (entry x axis): 561
+  by class / catalogue: {'I.A': 31, 'I.B': 36, 'II.C': 69, 'II.B': 4, 'II.A': 2, 'sat': 36, 'chor': 9}
+  by masses: {'(1.0, 1.0, 1.0)': 155, '(1.0, 1.0, 0.5)': 16, '(1.0, 1.0, 2.0)': 6, '(1.0, 1.0, 0.75)': 9, '(1.0, 1.0, 5.0)': 1}
+  Li-Liao entries 142: equal masses 110, m3 != 1: 32;  Sofia: sat 36, chor 9
+  distinct by (T* to 7 significant digits, masses): 168
+  planar-stable parents: 20;  planar-unstable: 167
+  signature of frak B (number of negative principal values): {2: 113, 1: 22, 3: 52}
+  smallest relative gap of all three principal values (H2): (0.00016754576803504746, 'II.C_10')
+  smallest relative gap of the two IN-PLANE principal values: [(np.float64(0.005210508355619762), 'U0.75:I.B_6', (np.float64(-5.3687), np.float64(-5.3407))), (np.float64(0.011186610543592055), 'I.B_108', (np.float64(-44.6044), np.float64(-44.1054)))]
+  r_min from 8.1e-05 to 0.69;  T from 4.2 to 184;  asymmetry of frak B <= 4.3e-10;  |tau_b| <= 1.1e-06
+FIRST PASS: measured 559 of 561;  Newton did not converge on [('sat30', 'normal', 'extreme'), ('sat31', 'normal', 'extreme')]
+  role x type of the tumbling pair: {('extreme', 'E'): 372, ('middle', 'H'): 186, ('middle', 'C'): 1}
+  position x role x type: {('planar family', 'extreme', 'E'): 173, ('spatial family', 'middle', 'H'): 174, ('spatial family', 'extreme', 'E'): 199, ('planar family', 'middle', 'H'): 12, ('spatial family', 'middle', 'C'): 1}
+  the normal is the middle axis on 12 entries (6 of them with m3 != 1): ['I.B_44', 'I.A_187', 'U0.5:II.C_3', 'U2:II.C_5', 'U0.5:II.C_19', 'U0.5:I.B_11', 'U0.5:I.B_21', 'U0.75:II.C_13', 'sat26', 'sat27', 'chor5', 'chor6']
+  by planar stability of the parent: {('parent stable', 'extreme', 'E'): 40, ('parent stable', 'middle', 'H'): 20, ('parent unstable', 'extreme', 'E'): 332, ('parent unstable', 'middle', 'H'): 166, ('parent unstable', 'middle', 'C'): 1}
+  MISMATCH at the first-pass angle: U5:II.C_1 axis 1 (middle): type C at theta = 2.67e-03; dist(P_red, 1) = 7.0e-03
+  entries with a multiplier of P_red within 1e-2 of 1: ['U0.5:I.B_14', 'U5:II.C_1', 'sat30', 'sat31'];  families away from them: 549
+    s/theta^2 against K_i         : median rel. error 8.6e-06;  within 1%: 538,  within 5%: 545  of 549;  worst 0.14
+    theta/L* against b_i*         : median rel. error 3.5e-07;  within 1%: 541,  within 5%: 544  of 549;  worst 0.16
+    4(T*-T0*)/L*^2 against b_i*   : median rel. error 8.0e-05;  within 1%: 521,  within 5%: 539  of 549;  worst 0.29
+RETEST of the near-marginal entries at smaller angles (craftsman_T027_marginal_{a,b}.out):
+    U5:II.C_1 axis 0 (extreme): smallest angle theta = 5.0e-05: K = +0.79496 type E  (predicted 0.79495)
+    U5:II.C_1 axis 1 (middle): smallest angle theta = 2.7e-05: K = -3.51154 type H  (predicted -3.51116)
+    U5:II.C_1 axis 2 (extreme): smallest angle theta = 8.2e-06: K = +37.21889 type E  (predicted 37.22097)
+    wild value: sat30 axis 0 (extreme), theta = 2.5e-05: K = +149549.77038 type C  (predicted 0.74597, type E)
+    sat30 axis 0 (extreme): smallest angle theta = 5.0e-06: K = +0.74594 type E  (predicted 0.74597)
+    sat30 axis 1 (middle): smallest angle theta = 3.0e-06: K = -2.70932 type H  (predicted -2.70898)
+    sat30 axis 2 (extreme): smallest angle theta = 8.5e-07: K = +34.96261 type E  (predicted 34.96416)
+    wild value: U0.5:I.B_14 axis 0 (extreme), theta = 1.3e-04: K = +171.18190 type E  (predicted 0.98193, type E)
+    wild value: U0.5:I.B_14 axis 0 (extreme), theta = 2.5e-05: K = +5214.54391 type E  (predicted 0.98193, type E)
+    wild value: U0.5:I.B_14 axis 2 (extreme), theta = 3.1e-05: K = +3308.17403 type E  (predicted 10.29362, type E)
+    U0.5:I.B_14 axis 0 (extreme): smallest angle theta = 5.0e-06: K = +0.98193 type E  (predicted 0.98193)
+    U0.5:I.B_14 axis 1 (middle): smallest angle theta = 1.7e-06: K = -8.65414 type H  (predicted -8.65414)
+    U0.5:I.B_14 axis 2 (extreme): smallest angle theta = 1.6e-06: K = +10.29362 type E  (predicted 10.29362)
+  retest values: 72;  wild (off by more than 50% or wrong type): 4

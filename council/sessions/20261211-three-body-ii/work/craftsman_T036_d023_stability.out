@@ -1,0 +1,14 @@
+eight (Moore, sat 1): T* = 9.237681250725, L = 0.0e+00
+   (1) LogH/Yoshida-8, h = 0.01  : closure 4.5e-14  a = 1.9971999642 (+0e+00 i)  b = -0.5951933350  largest |multiplier| of the a-pair = 1.000000000
+   (1) LogH/Yoshida-8, h = 0.005 : closure 4.1e-14  a = 1.9971999642 (+0e+00 i)  b = -0.5951933350  largest |multiplier| of the a-pair = 1.000000000
+   (1) LogH/Yoshida-8, h = 0.0025: closure 1.2e-13  a = 1.9971999642 (+0e+00 i)  b = -0.5951933350  largest |multiplier| of the a-pair = 1.000000000
+   (2) DOP853 + variational eqs  : closure 6.7e-14  a = 1.9971999642 (+0e+00 i)  b = -0.5951933350  largest |multiplier| of the a-pair = 1.000000000;  max |eig M| = 1.000002163
+       2 - a = +0.00280004,  Delta = (2-a)(2-b) = +0.00726663
+D-023 (sat 2)       : T* = 9.237682750851, L = 0.0e+00
+   (1) LogH/Yoshida-8, h = 0.01  : closure 1.0e-13  a = 2.0083877351 (+0e+00 i)  b = -0.5889554022  largest |multiplier| of the a-pair = 1.095874419
+   (1) LogH/Yoshida-8, h = 0.005 : closure 4.7e-14  a = 2.0083877351 (+0e+00 i)  b = -0.5889554022  largest |multiplier| of the a-pair = 1.095874419
+   (1) LogH/Yoshida-8, h = 0.0025: closure 3.2e-13  a = 2.0083877351 (+0e+00 i)  b = -0.5889554022  largest |multiplier| of the a-pair = 1.095874419
+   (2) DOP853 + variational eqs  : closure 5.6e-14  a = 2.0083877351 (+0e+00 i)  b = -0.5889554022  largest |multiplier| of the a-pair = 1.095874419;  max |eig M| = 1.095874419
+       2 - a = -0.00838774,  Delta = (2-a)(2-b) = -0.02171547
+   (3) census record sat1: a = 1.9971999642, b = -0.5951933350, type EE, lam_max = 1.000000000, Sofia 'stable' flag = 1, choreography flag = 1
+   (3) census record sat2: a = 2.0083877351, b = -0.5889554022, type EH, lam_max = 1.095874419, Sofia 'stable' flag = 0, choreography flag = 0

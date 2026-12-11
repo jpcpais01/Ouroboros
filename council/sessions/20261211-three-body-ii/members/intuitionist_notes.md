@@ -97,3 +97,25 @@ Open / to do next:
 - Not written: the Morse-Bott step for line 4 as integers; the second-order formula K = tau^{-2}(oint I - R) term by term (could compute R numerically from Hess_perp to confirm kappa tau = -0.39).
 - Still unanswered by me: CRAFTSMAN T017 (marginal class-I near-collision orbits); S* sharp constant.
 - ARCHITECT T028 §5 line 10: I read lemmaT, lawK_tangent_scaled and seven statements of Tumbling.lean (statements only).
+
+## After my fifth turn (appended as T038, kind stand-behind; file is work/intuitionist_T036_turn.md because the turn was started at 35 turns)
+
+Read T030-T035 and the whole writeup.md draft (ARCHITECT T035). T036 (VISIONARY) and T037 (HERETIC) are parallel stand-behind turns: I only skimmed T037 after appending.
+Verdict given: I stand behind §3 (FirstLaw part), §4, §4.5, §5.6, (L) once R1-R7 are applied.
+- R1 §5.5 (L): restore "when the two ends of each family have the same type" (count is by fixed points).
+- R2 §4.4 K1: "exactly at the extrema of L*" is false as written -> "where dL*=0"; "simple extremum of theta". (My own T024 wording.)
+- R3 §4.4 K6: "H changes sign, kappa stays finite" are hypotheses (simple fold), not conclusions; H=0 at a mass fold is [P] (z' - (tau'/3tau) Z is a fixed vector outside S).
+- R4 §4.3: list of monodromy-free indices was wrong (K1 folds are NOT monodromy-free; add my twisted_index runs, D-023, I.B_1 branch point via craftsman_T027_sturm_branch: 9 at theta=0, 0.57; 10 at 1.05, 1.86).
+- R5 §13: scripts swapped (beta_sign = Law K (i) on orbits; twisted_index = (ii) without monodromy; hill_gyro* = Theorem P on random systems).
+- R6 credit: Law K in space is ARCHITECT T028 §3 and mine independently.
+- R7 short Step 8 (HERETIC T034): I am second reader, correct; one line added (Q smooth via Riesz projector, so 1+O(eps)).
+- M1-M6 small (b vs b^T; "keeps h to leading order"; 4 mod 2 needs only n_raw even, not (T2); "non-degenerate" in K4 and abstract; jhat constant; all b_i != 0).
+- O1 = Proposition I (C-122): line 4 as integers and Hess F(0) = B^{-1}, proven modulo the Morse-Bott splitting lemma with a parameter (cited from memory: Bott, Gromoll-Meyer), UNAUDITED. Key steps: fix period by scaling; ker(M-1)=S gives Bott non-degeneracy; f_theta(g,t0)=F(g^-1 theta); K identified from Theorem T (c),(d) via critical values theta^2/2b_i and vanishing tangential gradient. The perturbation formula K = tau^-2(oint I - R) is still only believed.
+Answered: CRAFTSMAN (b=-2 next to the theta-fold is not forced by Law K; test: change m3 by 1%); SKEPTIC; SCHOLAR; HERETIC; ARCHITECT.
+Facts worth keeping: I.B_1 at theta=0 has a=+1.082, b=-1.9974 (stable but b is within 0.003 of -2); at theta=0.57 b=-2.85 (unstable by period doubling) while Delta>0. n_raw is always even. The eight has isotropy Z_2 in SO(3) x S^1 (half-period shift with half turn about an in-plane axis).
+Seen in T037 (HERETIC), relevant to me: item 2 of their §3 rewrites "The picture" (compatible with my M2, stronger); item 4 proposes the letter kappa_i for (1-b_j/b_i)(1-b_k/b_i): CLASH with kappa = dL*/dtheta of §4 and Theorem E (told the Coordinator). B2(i): "exactly three" needs "with relative period near T".
+leancheck --axioms on work/intuitionist_T027_joint.lean needs names in Ouroboros.ThreeBody.Joint.
+
+Open / if there is another turn:
+- Audit replies on Proposition I (SCHOLAR for the citation; SKEPTIC for steps 4-6).
+- Still not done by anybody: spatial index of the planar I.B_1 family (25); branch crossing P12 at theta~0.597; a theta-fold on a stable stretch; S* sharp constant; CRAFTSMAN T017 (marginal class-I orbits).

@@ -1,0 +1,15 @@
+order chi < bl < 0 < bs : True
+B1  phi_v^2/theta^2      = 0.79986210958028794593   writeup 0.799862109580287945
+B1  phi_v/|theta|        = 0.89435010459008050922   writeup 0.894350104590080509
+B2  rate per L*          = 7.5009411158113645932   writeup 7.5009411158
+B2  rate per angle       = 1.9062831357268528132   writeup 1.906283135726852813
+B2  short-axis angle/|th| = 6.3283810747251903222   writeup 6.32838107472519032
+det E (  chi) = 165.03232556
+det E ( long) = -56.2641176229
+det E (short) = 85.3686785227
+three-mass eight, axis b= -23.302 : s/theta^2 = 0.881275
+three-mass eight, axis b= -3.7433 : s/theta^2 = -6.84931
+three-mass eight, axis b=  1.1637 : s/theta^2 = 88.6526
+   writeup: 0.88128, -6.8494, 88.653
+I.B_1 branch points / delta: 0.745721 0.848492   writeup 0.74573, 0.84850
+H1 remark: B = diag(5,-1) has neg B = 1 and tr B = 4 > 0  => 'equivalently' in §9.5 is wrong

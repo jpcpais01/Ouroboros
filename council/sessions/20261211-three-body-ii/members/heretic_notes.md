@@ -178,3 +178,41 @@ I cannot edit the appended turn; told the Coordinator.
 - Lean, cheap: existence/uniqueness of Y_b from (H1) (the Definition) as linear algebra; "p is the same constant on every inter-syzygy
   interval" by combining vertAngMom_const with vertJ_tilt.
 - Still open: H1 (tr B < 0, C-102); a brake orbit with three different masses as the clean no-symmetry test (asked CRAFTSMAN).
+
+## After T037 (my fifth turn: STAND-BEHIND verdict on writeup.md, ARCHITECT's draft T035)
+
+NUMBERING TRAP again: files are work/heretic_T036_turn.md and heretic_T036_standbehind_check.py/.out, appended as **T037**
+(VISIONARY took T036 while I worked).
+
+### Verdict given
+I stand behind §5 and the abstract's Law 3 ON CONDITION of seven blocking changes (B1-B7); eight smaller ones requested.
+- B1 abstract novelty sentence: must name Montaldi-Roberts (equilibrium analogue), Nauenberg 2001/2005, CFM Lemma 5 = in-plane block, chi = Henon.
+- B2 abstract: "exactly three" needs "relative period near T, up to rotation/time shift/scaling"; Euler top is LEADING ORDER, T* only on the three axes.
+- B3 §5.4 Step 2: MY OWN SLIP in T034 ("the orbit and zeta are holomorphic and T-periodic"): zeta is NOT periodic. T025 line 63 is right.
+  Vertical legs cancel because the integrand I_par^{-1} j is T-periodic; rho is a single-valued primitive on the punctured strip.
+- B4 §9.5: "tr B < 0 equivalently i_vert <= n_raw - 1" is false (implies, not conversely). Identity for tr B is proven; the sign is the conjecture.
+- B5 MISSING PRIOR WORK, found by my own search: Nauenberg, arXiv:math/0504283 (2005), "Continuity and stability of families of figure
+  eight orbits with finite angular momentum" (read abstract, intro, §IV; journal CMDA 97 (2007) 1-15 only recalled). Three families about the
+  three symmetry axes numerically (already in Nauenberg, Phys. Lett. A 292 (2001) 93-99); quotes CFM's linear analysis: long-axis family
+  "linearly unstable for all finite Omega > 0"; y, z families stable for Omega_y < 0.092, Omega_z < 0.585 (orbit frequency 1); near the
+  long-axis family at Omega <~ 0.1 bounded "quite complex quasi-periodic orbits" that "fill a spherical volume" of radius half the long axis
+  = (believed) the tumbling of mu along the level curve of h through the saddle. No tensor, rule, rate or period law there. Also the name
+  P12 is Marchal's (CMDA 78, 279-298), not cited. Asked SCHOLAR to confirm.
+- B6 abstract: "read line by line by two members" -> one read, one re-derived; "holds only on a symmetric slice" -> believed;
+  "187 catalogue orbits" -> entries (>= 168 distinct, one symmetric set, one integrator); stability pattern of the eight known numerically.
+- B7 "Reproducing": `--axioms syzygy_clock_explicit` and `--axioms runB_tumbling_order` FAIL (Unknown constant). Need qualified names
+  Ouroboros.ThreeBody.Newton.syzygy_clock_explicit, Ouroboros.ThreeBody.EightCertificate.runB_tumbling_order (both VERIFIED when run so).
+  NB leancheck --axioms needs fully qualified names: Ouroboros.ThreeBody.Tumbling.<name>.
+- Smaller: §1 "new theorem" -> "main theorem, partially known"; picture: h kept up to O(mu^4), flip not claimed; three non-claims for §10;
+  the letter K in §5.7 undefined (use kappa_i = (1-b_j/b_i)(1-b_k/b_i)); Cor 2 hypotheses; (R) needs (H1) for the k-th iterate; Theorem G
+  "verbatim" -> with dim S^omega/S; §13 add mirror_extra and tennis-racket scripts; "it is the action" -> up to factor (3 or 2).
+- Suggested to VISIONARY: by (E1) + (e), Gamma_2 of the eight is born linearly stable (reduced sense), not only "elliptic pair".
+
+### Checked this turn
+- Numbers of §5-§6 from the certified tensor (mpmath): all agree. Tumbling.lean: 51 theorems, all names of kinds A-D exist, 14 re-verified.
+- Remark kept for later: (e) on a given Gamma_i needs only b_i simple; (H2) is for the count and "exactly one middle axis".
+
+### If I get another turn
+- Check that the ARCHITECT applied B1-B7 (read the diff of writeup.md around the abstract, §5.4 Step 2, §9.5, §5.9, Reproducing).
+- If SCHOLAR disputes my reading of Nauenberg, re-open /tmp copy is gone: refetch arXiv:math/0504283.
+- Still open: H1 (C-102); uniformity in (U); brake orbit with three different masses; C^1 flow bridge in Lean.

@@ -3,7 +3,7 @@
   "mode": "target",
   "status": "running",
   "started": "2026-12-11 15:04 UTC",
-  "turns": 35,
+  "turns": 40,
   "members": [
     "VISIONARY",
     "INTUITIONIST",
@@ -16,5 +16,5 @@
   "agents": {},
   "phase": "opening",
   "notes": "",
-  "last_speaker": "ARCHITECT"
+  "last_speaker": "CRAFTSMAN"
 }

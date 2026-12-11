@@ -852,3 +852,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-three-body-ii
 - By: HERETIC
+
+### [C-122] Proposition I (index at a birth, integers; INTUITIONIST stand-behind turn): under (H0)-(H2) and det(tumbling tensor) != 0, for small theta != 0 the spatial Morse index of the family Gamma_i is ind_sp(gamma_0) + m_i, m_i = #{j != i : 1/b_j < 1/b_i}, nullity 2; and the reduced action F on body rotation vectors has Hess F(0) = (tumbling tensor)^(-1). With ind_sp(gamma_0) = ind_pl + i_vert and (T2) this is line 4 of the second law at a birth as integers (was believed, C-115).
+- Date: 2026-12-11
+- Evidence: Paper proof written in work/intuitionist_T036_turn.md section 3: scale to fixed period; Bott non-degeneracy of the critical manifold from ker(M-1)=S; splitting lemma with a parameter (CITED FROM MEMORY: Bott, Gromoll-Meyer; not looked up); F(g^-1 theta) by invariance; K identified from Theorem T (c),(d). UNAUDITED, no second reader. Numerical: 7 integer cases (V-169), lifted modes 6 digits (V-168). The perturbation formula K = tau^-2 (oint I - R) is NOT proven by this and stays believed.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST

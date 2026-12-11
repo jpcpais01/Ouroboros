@@ -1,0 +1,31 @@
+(1) Theorem E table of writeup.md against the exact endpoints of run B
+   E      centre -1.28714199603 radius 5e-41 : contains run B exactly: True (fraction of radius used 0.854)
+   T*     centre 9.23768125072 radius 2e-40 : contains run B exactly: True (fraction of radius used 0.604)
+   a      centre 1.99719996418 radius 4e-28 : contains run B exactly: True (fraction of radius used 0.802)
+   b      centre -0.595193335037 radius 5e-28 : contains run B exactly: True (fraction of radius used 0.827)
+   2-a    centre 0.00280003581592 radius 4e-28 : contains run B exactly: True (fraction of radius used 0.802)
+   chi*   centre -14.3640513059 radius 8e-27 : contains run B exactly: True (fraction of radius used 0.897)
+   kappa  centre -0.0696182420059 radius 7e-29 : contains run B exactly: True (fraction of radius used 0.902)
+   B*xx   centre 1.46001277647 radius 3e-32 : contains run B exactly: True (fraction of radius used 0.409)
+   B*yy   centre -3.93485153136 radius 5e-32 : contains run B exactly: True (fraction of radius used 0.646)
+   B*xy   |.| <= 1.1e-32 : True
+   B*yx   |.| <= 1.1e-32 : True
+   ALL ROWS: True
+(2) Krawczyk boxes
+   run A radius = 2^-128: True  = 2.9387358771e-39 ;  < 2.94e-39: True
+   run B radius = 2^-131: True  = 3.6734198463e-40
+   max |x_c(A) - x_c(B)| = 1.060e-51 (centres printed with 60 digits: print error <= 1e-60 each)
+   box B inside box A: True
+   run-B enclosure of x* within 9.22e-44 of x_c(A)
+(3) derived numbers (50 digits, lower endpoints of run B)
+   K_n = 0.7998621095802879459339  sqrt = 0.894350104590080509224
+   lambda per unit L* = 7.5009411158113645932  per unit angle = 1.906283135726852813218
+   short axis: angle/|theta| -> 6.328381074725190322185
+(4) Law U: size of the caustic to first order in kappa
+   fold / (c2^2/3c3) = 4*kappa**2/9 + 4*kappa/9 + 1
+   -cusp / (c2^2/c3) = 20*kappa**2/81 + 4*kappa/9 + 1
+   ratio -cusp/fold  = 3 - 16*kappa**2/27 + O(kappa**3)
+   quartic model: fold 4.0302087e-5 cusp 0.00012089901 ratio 2.99982
+   quintic model: fold 4.0299755e-5 cusp 0.00012089761 ratio 2.9999589
+   A = 0.01791693  B = 6.0203082  kappa = 0.017162
+   3A^2/4B = 3.9991689e-5 ; measured fold 4.029977e-5 ; measured/leading - 1 = 0.0077036 ; (4/9) kappa = 0.0076276

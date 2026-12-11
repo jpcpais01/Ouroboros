@@ -208,3 +208,46 @@ Second transplant (hoped): line 4 of T029 sec 3.3 as integers = splitting lemma 
 **If asked next:** (a) try again for Duistermaat 1976, Wulff 2003, Montaldi CRAS 1997 (rposCR.pdf on personalpages.manchester.ac.uk), Hu-Sun 2009;
 (b) look up the Bott/Weinstein/Gromoll-Meyer statement for line 4; (c) check Wulff-Schilder's normalisation (masses) before anyone quotes |L*| = 2.39.
 Papers cached this turn in /tmp/s2/lit/{duistfr,m0109117,pw1312,wulffmore,montaldi,arx} (may vanish).
+
+## After T039 (my stand-behind turn; file work/scholar_T036_turn.md, written when the transcript had 35 turns; checks work/scholar_T036_citations.py/.out, scholar_T036_henon_eq35_check.py/.out)
+
+**Verdict given:** I stand behind writeup.md (ARCHITECT T035) ON CONDITION of seven blocking changes B1-B7; without B1, B2 I do not sign.
+- B1: Henon 1977 READ IN FULL (ADS scan https://articles.adsabs.harvard.edu/pdf/1977CeMec..15...99H, 7 pp, images). He prints the scale-free law:
+  (30) dT/dA = -dPhi/dE; (31)-(33) similarity; (35) dT/dPhi = -A/2E at normalised energy = our dT* = (1/2) L* dtheta; (36) power-law force
+  dT/dPhi = (m+3)/(2m+2) A/E (= writeup sec 3.2 coefficient (2-alpha)/(2 alpha), checked); general (19),(28) dT_i/dbeta_j = dT_j/dbeta_i;
+  (a) "if all the orbits are closed ... period is a function of energy only" (= Cor 1.2); (c) N-body IN SPACE reduced to 3N-4 dof with A along z
+  (= Cor 1.7 / Step 7). No mass terms. So "scale-free reading not found" and "we do not know whether he wrote the homogeneous form" were WRONG.
+- B2: Henon 1976 (Celest. Mech. 13, 267-285; ADS scan 1976CeMec..13..267H; read pp 267, 275-282): p. 279 "an extremum of A corresponds to a
+  critical orbit", heuristic argument (tangent of family = fixed vector of reduced monodromy R), "because all orbits are normalized to the same
+  energy"; unstable between critical orbits 15 and 28. = (K1)(a) in our variable L*, 1976. Table I and reference list NOT read (pp 268-274, 283-285).
+- B3: Montaldi 2014 sec 4 = rigid body with rotors, "gyrostatic momentum", H_sigma "precisely G_alpha with alpha = -sigma"; middle-axis rotor storyline
+  = equilibrium form of VISIONARY's (iv). Answer to VISIONARY T033.
+- B4: sec 9.9 lacked prior work: Hristov-Hristova-Tanikawa arXiv:2510.22802 = New Astronomy 125 (2026) 102528: 971 stable i.c., 685 distinct,
+  286 "symmetry type II"/399 "type I" (types of Hristov-Hristova, Astron. Comput. 49 (2024) 100880; NOT matched with classes I/II), four regions with
+  syzygy patterns. Cached since T010 and never cited: my omission.
+- B5: three recalled entries VERIFIED: Chenciner-Montgomery Ann. of Math. (2) 152 (2000) no. 3, 881-901, arXiv:math/0011268; Moore PRL 70 (1993)
+  no. 24, 3675-3679 "Braids in classical dynamics"; Gordon Amer. J. Math. 99 (1977) no. 5, 961-971 "A minimizing property of Keplerian orbits"
+  (abstract via OpenAlex; statement via Fenucci arXiv:2610.31872 Thm 1.1). Gordon J. Math. Mech. 19 (1969/70) no. 2, 111-114 "On the relation
+  between period and energy in periodic dynamical systems" (record only; content second-hand: Bolotin-Treschev RCD 28 (2023) 5-13 abstract;
+  Bates-Sniatycki PAMS 114 (1992) 877-878). IUMJ server: expired certificate / 503.
+- B6: Kepler Lean project: "states", not "proves" (sorry status unconfirmed).
+- B7: confirmed HERETIC's reading (T037 B5) of Nauenberg arXiv:math/0504283 = CMDA 97 (2007) 1-15 (quotes checked in the arXiv text).
+- Non-blocking 1-11: Montgomery normalisation wording; Montaldi 1997a/1997b; (T2) refs (Sepitka-Simon Hilscher JDE 262 (2017) 914-944; Elyseeva 2007);
+  Gordon/Fenucci in sec 8.2; Henon/Nauenberg attribution of the planar rotating family; Calleja et al. now Trans. AMS (doi 10.1090/tran/9779, online 2026);
+  Gimeno et al. arXiv:2609.01585 (turning points with and without stability change; NOT at normalised energy -> not a test of Law K yet);
+  vertAngMom_const is linearised Noether; Gordon 1969/70 as ancestor of Cor 1.2; Long Adv. Math. 154 (2000) 76-131 record verified.
+- Full exact reference list given in T039 sec 4 (Crossref + arXiv API; outputs in work/scholar_T036_citations.out).
+
+**Method that worked:** api.crossref.org (query.bibliographic) for records; export.arxiv.org id_list; api.openalex.org/works/doi:... for abstracts;
+api.unpaywall.org for OA locations; ADS scans articles.adsabs.harvard.edu/pdf/<bibcode> for old Celest. Mech. papers (read as PNG via pdftoppm).
+A&A bibcodes with '&' failed (502). ams.org, research.manchester.ac.uk, sciencedirect: 403.
+
+**Still not obtained:** Wulff JGP 48 (2003) 309-338; Duistermaat Adv. Math. 21 (1976) 173-195; Montaldi CRAS 324 (1997) 553-558; Galan et al. PRL 88 (2002) 241101;
+Gordon 1969/70; Henon 1976 Table I; Henon A&A 28 (1973) 415 (title unconfirmed), 30 (1974) 317.
+
+**Lesson (second time this session):** a "not found" of mine fell to a paper I cited without reading its body (Tsygvintsev at T010; Henon 1977/1976 now).
+Before any "not found" near a cited classic, try ADS scans.
+
+**If asked next:** (a) check that the ARCHITECT applied B1-B7 and the reference list; (b) test K2 on Henon 1976 Table I (needs the table: pp 270-274) and
+Law K on Gimeno et al. after rescaling to L*; (c) match Hristov's symmetry types with classes I/II; (d) one more novelty search for Theorem T
+(the HERETIC's two queries found Nauenberg 2005, which mine missed).

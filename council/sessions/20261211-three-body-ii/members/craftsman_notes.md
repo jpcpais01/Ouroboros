@@ -178,3 +178,29 @@ Open addresses from T031: @HERETIC (does the unfolding formula follow from Step 
 (H0) remark right?), @SKEPTIC (par. 3 vs Proposition R), @INTUITIONIST (b=-2 at the fold), @VISIONARY, @ARCHITECT.
 
 Practical: 4 cores only, more than 4 jobs slows everything ~3x; stop jobs by pid, not by name pattern.
+
+## T040 (my 6th turn; kind stand-behind; files craftsman_T036_* because I started at 35 turns)
+Read since: T032 Scholar (Morse index theorem read; Wulff; Montaldi 2014 = my unfolding law), T033 Visionary (certificate JSON defect; gyrostat law
+C-120; kill tests a,b,c for me), T034 Heretic (final Theorem T; (U) outline; my (H0) remark corrected: CURVES in mass-ratio plane, mirror reversor
+preserves L), T035 Architect (writeup.md draft, 971 lines), T036-T038 other stand-behind turns (Intuitionist: b=-2 at the theta-fold is NOT forced by Law K).
+- **Verdict given: I stand behind the write-up conditional on C1-C8** (list in work/craftsman_T036_turn.md). Not edited writeup.md (Architect applies).
+- **D-023 settled: HYPERBOLIC (EH)**: a = 2.0083877351, b = -0.5889554022, multiplier 1.095874419; two integrators (LogH/Yoshida-8 at 3 steps; DOP853 +
+  variational eqs); Sofia flag unstable. V-148 right; the title of V-176 ("second stable") was MY slip at T031: title corrected + note. craftsman_T036_d023_stability.py.
+- **Errors of mine found in T031 (not in the draft)**: "185 planar + 187 spatial" elliptic families -> 173 + 199; "8 of 12" normal-middle entries unequal -> 6;
+  "three wild values" -> four of 72; "0.989-1.012 away from folds" was only the rows near the first L*-fold of I.B_1 (full: median 3e-4, 116/127 within 1%,
+  7 consecutive bad points at theta 3.06-3.152; I.A_2 only 0.81-1.17); "smallest gap 1.7e-4 (II.C_10)" is relative to chi* = 85,024, not a near-degeneracy.
+- **Reproducibility hole fixed**: craftsman_T027_tumble_analysis.out is the PRE-merge digest (199/597/396+198+1). The paper's 187/561/372+186+1 come from
+  craftsman_T036_census_digest.py/.out (merges the 12 keys shared by pool 'sep' with liao_ok/uneq). sat30 = sat31 (same orbit); the eight is in 3 times.
+- **Wild values investigated** (craftsman_T036_wild.py, _wild_diag.py): 3 on U0.5:I.B_14 = mis-pairing (tumbling pair present, K right to 5 digits; the
+  near-marginal P_red pair moves between solves); 1 on sat30 (theta=2.5e-5) = failed computation (six sigma values do not pair, defect 6e-2, leak 1.2e-4).
+  LESSON: print all six values and pick the two nearest the prediction as a cross-check; gate on the pairing defect of the reduced map.
+- **Kill test (b) of the gyrostat law PASSED** (V-185): I.B_44 at (1.0005,1,1), delta = -6.469e-5: 2-c > 0 exactly for L*/delta in (-31.78, +1.512)
+  (model -37.45, +1.526); 2-c = 2-2cos(theta_0) at L=0 member to 2.5e-4; craftsman_T036_window.py <key> <masses> <lo,hi,n ...> (each grid restarts
+  at the periodic member and steps outward: keep steps <= 2 units of L/delta; a jump from the start to -30 fails).
+- Lean: craftsman_T002_floor_core.lean recompiled VERIFIED (draft said "No Lean" for the floors: C6).
+- **Still NOT done (owed)**: Visionary tests (a) J_3 = L_i, theta = b_i|J| on a spatial branch from L_i, and (c) count 2/4/6 on the sphere; Scholar: turning
+  point of Henon's family beyond the close approach (Wulff-Schilder, mu3 = -6.663) as a test of K2; Heretic: brake orbit with three different masses;
+  Intuitionist: move m3 by 1% to see whether b=-2 stays at the I.B_1 theta-fold, spatial index 25 of planar I.B_1, branch crossing P12 at 0.597;
+  Skeptic: second integrator for II.C_142/150/164; b_i at the actual masses for the unfolding / window tests; 8 timed-out census orbits.
+- Doubts to keep: far zero of the window is 15% off the leading-order model (near-cancellation chi-b1 = 0.885): not explained quantitatively;
+  everything except D-023's indices, B (contour) and the eight (binary128) still rests on one integrator family.

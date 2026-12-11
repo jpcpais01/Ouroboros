@@ -1,0 +1,7 @@
+50 orbits, L*/delta from -44.89 to 2.17
+sign of 2-c in order of L*/delta: -------++++++++++++++++++++++++++++++++++++-------
+zero of 2-c between L*/delta = -32.2752 and -30.1940: linear interpolation -31.7790
+zero of 2-c between L*/delta = +1.4891 and +1.5869: linear interpolation +1.5124
+L = 0 member (interpolated between L*/delta = -0.0767 and +0.0212): theta_0 = -2.190879e-03, 2-c = 4.79873e-06, 2-2cos(theta_0) = 4.79995e-06, ratio 0.99975
+measured/model on -0.5 < L*/delta < 1.35 (19 orbits): 0.9642 to 1.0572
+maximum of 2-c: 4.0624e-05 at L*/delta = -17.88  (model: 3.0558e-05 at -17.88; midpoint of the model zeros -17.96)

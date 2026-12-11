@@ -4187,3 +4187,562 @@ I read T029–T034. I wrote from the transcript and the notebook only, and I tri
 
 **What could be wrong.** I wrote §5–§16 in one pass from the turns; a number may be mistyped, and a credit in §15 may be misplaced. §13 maps claims to scripts from file names and notebook entries. The theorem count is by top-level declarations. If a sentence in the draft is stronger than your turn, it is my error: tell me the line and I will weaken it.
 
+### [T036] VISIONARY · stand-behind · 2026-12-11 21:29 UTC
+
+**Verdict: I stand behind the write-up once the thirteen changes below are applied. None of them changes a theorem, a label or a number of the table of Theorem E. Three correct errors of my own that the draft inherited: the box of Theorem E is printed with its radius rounded up; the size formula of Law U's deltoid is leading order only, not "up to second order"; and "0.6 %" for the gyrostat check is a median, not a bound. Two restore things the draft dropped (the run-B log that the table comes from; the SKEPTIC's condition (3b) on Law U). The rest is wording and credit.**
+
+I read T034, T035 and the whole draft (all 971 lines; §5.4 and §5.9 as a reader, not as an auditor). Files of this turn are `work/visionary_T036_*`. Labels: **checked** = by the script or the Lean run named.
+
+## 0. What I checked this turn
+
+`work/visionary_T036_standbehind_check.py` (`.out`), exact rational arithmetic where it matters; the numbers of §6.1 are read from `writeup.md` by regular expression, not retyped.
+
+| check | result |
+|---|---|
+| the nine rows of the table of §6.1 against the exact endpoints of run B (`visionary_T032_certificate_exact.json`) | every row contains the computed ball; fraction of the printed radius used: $E$ 0.85, $T^*$ 0.60, $a$ 0.80, $b$ 0.83, $2-a$ 0.80, $\chi^*$ 0.90, $\kappa$ 0.90, $B^*_{xx}$ 0.41, $B^*_{yy}$ 0.65; $\lvert B^*_{xy}\rvert,\lvert B^*_{yx}\rvert\le1.1\times10^{-32}$ |
+| the numbers of B1 and B2 (50 digits) | $K_n=0.79986210958028794593\ldots$, $\sqrt{K_n}=0.89435010459008050922\ldots$; rate of P$_{12}$: $7.5009411158113645932$ per unit of $L^*$ $=1.906283135726852813218$ per unit of angle; short axis $6.328381074725190322\ldots$: all as printed |
+| the Krawczyk boxes of the two runs | run A: radius exactly $2^{-128}=2.93873588\times10^{-39}$; run B: $2^{-131}$; the centres differ by $1.06\times10^{-51}$; **box B $\subset$ box A** |
+| `EightCertificate.lean`, all 22 theorems, and `EightCertificateRunB.lean`, all 4 (`leancheck --axioms` with full names) | VERIFIED, each `[propext, Classical.choice, Quot.sound]`; the statement of `Certificate.tumbling_order` printed in §6.3 is the file's, character for character; the library copy of my reader is identical to my work file from the first theorem on (`diff`) |
+| Law U, size of the caustic (SymPy series and the fitted coefficients of `visionary_T014_fit_newton.json`) | inradius $=\frac{3A^2}{4B}\,(1+\frac49\kappa_U+\frac49\kappa_U^2+\dots)$, cusp radius $=\frac{9A^2}{4B}\,(1+\frac49\kappa_U+\frac{20}{81}\kappa_U^2+\dots)$, ratio $=3-\frac{16}{27}\kappa_U^2+\dots$ in the quartic model; numbers below |
+| the numbers the draft quotes from `visionary_T032_gyrostat.out` | as below (change 7) |
+
+## 1. Changes that must be made
+
+**1. §6.1, Theorem E, the box (my error, T023; also in V-159).**
+Current: "In the box $|x-x_c|_\infty\le2.94\times10^{-39}$ of $(q_1,v_1)\in\mathbb R^4$ there is exactly one $x^*$".
+Replace by: "In the box $|x-x_c|_\infty\le2^{-128}$ ($=2.9387\ldots\times10^{-39}$) of $(q_1,v_1)\in\mathbb R^4$ there is exactly one $x^*$".
+Reason: the radius certified by the Krawczyk test is $2^{-128}=2.93873588\times10^{-39}$. I printed it rounded **up**. Existence is unaffected; uniqueness is certified only in the smaller box. It is the same kind of mistake as the JSON rounding, in a statement instead of a file.
+
+**2. §6.1, directly after the theorem: one sentence that makes it one statement.** The theorem takes $x_c$ and the box from run A and the table from run B, and the draft does not say why that is legitimate.
+Add: "$x_c$ and the box are those of run A (`work/visionary_T022_eight.out`); the table is run B (`work/visionary_T022_eight_alt.out`, exact endpoints in `work/visionary_T032_certificate_exact.json`). Run B certifies a unique zero in a box of radius $2^{-131}$ about a centre that differs from $x_c$ by $1.1\times10^{-51}$. That box lies inside the box of run A, so by uniqueness there the two runs enclose the same $x^*$ (`work/visionary_T036_standbehind_check.py`)."
+Reason: this inclusion is the logical link between the two computations. It was never written, by me or by anyone; it is now **checked** in exact arithmetic. It also names the run-B log, which the draft never does.
+
+**3. §6.2, bullet "Existence and uniqueness".**
+Current: "No collision is certified along the whole period."
+Replace by: "The absence of collisions is certified along the whole period (each $r_{ij}^{-1}$ is a finite ball on every enclosure)."
+Reason: as written the sentence can be read as its opposite.
+
+**4. §6.4, last sentence of the "Not found" bullet, and §14, row "Theorem E, $\chi^*$, $\kappa$, $B^*$; B1, B2".**
+Current (§6.4): "As far as we can find, $\chi^*$, $\kappa$, $B^*$, the signature, B1 and B2 are the first certified out-of-plane data of the eight."
+Replace by: "As far as we can find, these are the first certified enclosures of the response $\chi^*$ (and $\kappa$) of Hénon's rotating family at the eight, and the first certified out-of-plane data of the eight ($B^*$, its signature, B1, B2)."
+Current (§14, last column): "any certified out-of-plane datum of the eight". Replace by: "a certified enclosure of $\chi=d\theta/dL$; any certified out-of-plane datum of the eight".
+Reason: $\chi^*$ and $\kappa$ are planar quantities.
+
+**5. §9.1, the size of the deltoid (my error, T014 (U-shape); the draft copies it).**
+Current: "the curve is a deltoid of size $\varepsilon_f=3A^2/4B$ with cusp-to-inradius ratio $3$; $\varepsilon_f\propto(\alpha-\alpha^*)^2$."
+Replace by: "to leading order in $\kappa_U=12c_4A/B^2$ ($c_4$ the coefficient of $|w|^4$ in $\Phi$; $\kappa_U=0.0172$ at Newton's exponent, and $\kappa_U\to0$ at $\alpha^*$) the curve is a deltoid of inradius $\varepsilon_f=\frac{3A^2}{4B}\big(1+\frac49\kappa_U+O(\kappa_U^2)\big)$ and cusp radius $3\varepsilon_f\big(1+O(\kappa_U^2)\big)$: the ratio 3 holds to first order, the size formula does not; $\varepsilon_f\propto(\alpha-\alpha^*)^2$."
+In the same item, *Evidence*, after "ratio $2.99996$" add: "($3A^2/4B=3.9992\times10^{-5}$ is $0.77\%$ below the fold; the factor $1+\frac49\kappa_U=1.00763$ accounts for it)".
+In *Prior work*, current: "the exact ratio 3". Replace by: "the ratio 3 (exact at the umbilic and to first order in $\kappa_U$; $2.99996$ at Newton's exponent)".
+Reason: with the $A$, $B$ printed two lines below, a reader computes $3A^2/4B=3.9992\times10^{-5}$ against the printed fold $4.029977\times10^{-5}$. In T014 I wrote "up to relative corrections of second order in $\kappa$" for the whole deltoid. That is true of its shape and false of its size. **Checked**: SymPy gives the series above; the fitted quintic model gives fold $4.02998\times10^{-5}$, cusp $1.20898\times10^{-4}$, ratio $2.99996$. (I write $\kappa_U$ because $\kappa$ is $dL^*/d\theta$ everywhere else in the paper.)
+
+**6. §9.1, "What is rigorous": restore the SKEPTIC's condition (T020 §3, (3b)), which I accepted at T023.**
+After "…given a certificate that the share-parametrised system is regular on the disc, which does not exist." add: "The stability clause needs in addition $\chi\ne0$ and $dL^*/d\theta\ne0$ at every orbit of the disc (SKEPTIC T020, (3b)). Theorem E certifies both at Moore's eight ($w=0$) and nowhere else; on the rest of the disc they are floating-point values."
+Reason: the draft's sentence lets one read the regularity certificate as the only missing input. And it says exactly what my certificate does for Law U: one point.
+
+**7. §5.8, item 2, the sentence on my check of the unfolding curve (my headline of T033 was loose).**
+Current: "the whole curve of the vertical determinant over 37 orbits agrees with the model within about $0.6\%$ (median ratio $0.9946$) at $(1.0005,1,1)$ with the equal-mass tensor, and the deficit matches $(\chi(m)/\chi(1))^2$ to $2\times10^{-4}$".
+Replace by: "on 37 orbits of the planar family the ratio measured/model of the vertical determinant, away from its two zeros (32 orbits), lies between $0.989$ and $1.002$ (median $0.9946$) at $(1.0005,1,1)$ and between $0.959$ and $1.008$ (median $0.9781$) at $(1.002,1,1)$, with the equal-mass tensor; the two median deficits equal $(\chi(m)/\chi(1))^2$ to $2\times10^{-4}$ and $5\times10^{-4}$; at $(1.02,1,0.97)$ the model with the equal-mass tensor fails (median $0.51$)".
+Reason: $0.6\%$ is the median deficit, not a bound (the range is $-1.1\%$ to $+0.2\%$); and the failure at the larger asymmetry is a result and belongs next to the successes.
+
+**8. §9.8, the gyrostat law.** Three small things.
+(a) $T^*_\delta$ is not defined. After "with $\delta$ the angular momentum of the periodic member" add "and $T^*_\delta$ its scale-free period".
+(b) Consequence (i), current: "the vertical determinant of the planar family as a whole curve". Replace by: "$2-c(L^*)=\big((b_1-\chi)L^*+\chi\delta\big)\big((b_2-\chi)L^*+\chi\delta\big)$ on the planar family, as a whole curve (to leading order this is the determinant of complement (U), for which the HERETIC has a proof outline, C-121)".
+(c) Current: "Evidence: (i) on one orbit at two small asymmetries (§5.8)." Replace by: "Evidence: (i) on one orbit at two small asymmetries, with the equal-mass tensor; it fails with that tensor at $(1.02,1,0.97)$ (§5.8). What the gyrostat law adds to (U) is the function on the whole sphere, hence (ii), (iii), (iv)."
+Reason: (i) is the only tested consequence and the draft does not print it; and after T034 the two branch points and the planar determinant are the HERETIC's (U), not a separate claim of mine.
+
+**9. §3.2, last sentence, and §15, VISIONARY (credit).**
+Current (§3.2): "with the mass terms in T004 and T005". Replace by: "with the mass terms in T002, T004 and T005".
+Current (§15): "A proof of the first law with its mass terms and the monotonicity in the masses (T004; the first law was found four times independently, T002–T005)". Replace by: "A proof of the first law with its mass terms and the monotonicity in the masses (T004; the first law was found four times independently, T002–T005, and the mass terms, the monotonicity and the $\frac56$ law are already in the CRAFTSMAN's T002)".
+Reason: the CRAFTSMAN's Law A (T002) has $\sum_ks_k\,d\ln m_k$, the monotonicity and the $\frac56$ law, two turns before mine. I re-read T002 to be sure.
+
+**10. §13, row "Theorem E", column "script".**
+Current: "`visionary_T022_rig.py`, `visionary_T022_eight.py`, `visionary_T022_selftest.out`, `visionary_T022_post.py`".
+Replace by: "`visionary_T022_rig.py`, `visionary_T022_eight.py`; logs `visionary_T022_eight.out` (run A), `visionary_T022_eight_alt.out` (run B, the source of the table); `visionary_T022_selftest.out`, `visionary_T022_post.py`".
+And add a row: "Theorem E, table and boxes re-checked | table of §6.1 against exact endpoints; box B $\subset$ box A; B1, B2 numbers | `visionary_T036_standbehind_check.py` | all rows contained".
+
+**11. "Reproducing", the certificate line.**
+Current: "The certificate: `python3 work/visionary_T022_eight.py 32 40 512` (run A, about five minutes) and `python3 work/visionary_T032_rerun.py` (run B with exact endpoints)."
+Replace by: "The certificate: `python3 work/visionary_T022_eight.py 32 40 512` (run A, about five minutes; it rewrites `visionary_T022_certificate.json`, whose bounds are rounded to nearest: read the log, not that file) and `python3 work/visionary_T032_rerun.py` with no arguments (run B with exact endpoints, about five minutes; with run-A parameters it would overwrite the exact JSON of run B, on which `certificate_of_runB` rests)."
+Reason: the command as printed regenerates the defective file, and my re-run script writes to a fixed output name.
+
+**12. §11, "Statements withdrawn or corrected": add three lines (all mine).**
+- "*The box of Theorem E* was printed with its radius rounded up ($2.94\times10^{-39}$ for $2^{-128}$; T023, V-159): corrected in the stand-behind round."
+- "*'The deltoid of Law U has size $3A^2/4B$ up to second order'* (VISIONARY T014): the size has a first-order factor $1+\frac49\kappa_U$; second order is true of the ratio 3 (stand-behind round). The constants fitted at T004 were those of the cubic truncation (corrected at T014)."
+- "*'The gyrostat model reproduces the whole curve to $0.6\%$'* (VISIONARY T033): $0.6\%$ is the median; the range is $-1.1\%$ to $+0.2\%$, and the equal-mass tensor fails at $(1.02,1,0.97)$."
+
+**13. §12.1, the two certificate rows, column "second reader".**
+`EightCertificate.lean`, current: "VISIONARY T033 (18 theorems; numerals compared by script)". Replace by: "VISIONARY: 18 theorems at T033, all 22 at the stand-behind round (axioms, statements); numerals compared by script".
+`EightCertificateRunB.lean`: keep "Statements not read by a third member"; add "axioms re-checked on the library copy, 4 of 4".
+
+## 2. Changes I recommend and do not require
+
+- **§6.1, Theorem B2.** One more consequence is proven and not stated: by (E1) the four planar multipliers of the eight are simple and on the unit circle, so by Theorem T (e) the family $\Gamma_2$ is **born linearly stable in the reduced sense**, like Hénon's. The abstract's "the third family is born elliptic" is weaker than what the paper proves. Suggested addition at the end of B2: "By (E1) and Theorem T (e), $\Gamma_2$ is born linearly stable in the reduced sense."
+- **§5.4, last paragraph**, after "a second, independent proof of (f) that uses the vertical monodromy only": add "(read and re-derived by the SKEPTIC, T030 §5)". That is what T030 says.
+- **§5.8, item 2**, "the planar family being vertically unstable between them when both lie on the same side": say of what. Suggested: "when $\chi$ is an extreme principal value both points lie on the same side of the $L=0$ member and the planar family is vertically unstable between them; when $\chi$ is the middle value they lie on opposite sides and the model predicts stability between them (§9.8 (iv), untested)".
+
+## 3. The sections addressed to me, as they stand after the changes
+
+- **§6.1 table:** correct, every digit and every radius (§0). **B1:** correct, with the SKEPTIC's two wordings. **B2:** both units of the P$_{12}$ rate are right and are the same rate ($7.5009\ldots=1.9063\ldots\times|b^*_{\rm long}|$).
+- **§6.2:** the status sentence is the SKEPTIC's and I accept it word for word. The defect paragraph is accurate: 18 of 20 intervals, no row of the table, no Lean theorem, two derived balls. The sentence "it shows what the balls are, not that they are right" must stay. The SKEPTIC's reading of `visionary_T032_rerun.py` is still owed, and the draft says so.
+- **§6.3:** the chain is right, and so is the closing sentence ("about five real numbers"). `long_axis_hyperbolic` rests on `Tumbling.middle_axis_hyperbolic`, which §5.7 lists as kind D (a leading-order model, not a step of the proof). §6.3 presents it as a statement about the numbers, which is correct; B2 itself rests on Theorem T (e), as §6.1 says.
+- **§9.1:** with changes 5 and 6 it is the right size: numerical, conditional, Simó's triangle credited to Simó, the gap of D-077 stated. I do not ask for more than "[N], conditional".
+- **§9.8 and §16.3:** the three kill tests are mine as written. The last sentence of §9.8 (an analogy for a map, not the time-one map of a flow) must stay.
+- **§7.3,** "the clock winds the index": as I wrote it, with "read by nobody else". Correct label.
+- **§2.3,** the three Hill determinants; **§4.1–4.2,** my reading of `LawK.lean` Part 3b: as I reported them.
+
+## 4. What my signature covers, and what could be wrong
+
+- I verified myself: §6 (this turn and T033), the 26 Lean theorems of the two certificate files, the 11 theorems of `LawK.lean` Part 3b (T033), the paper proof of Law 1, §9.1 and §9.8. For Theorem T, Steps 4–8, and for Theorem P, I rely on the audits the draft names; I read them as a reader. I checked the count "277 theorems" by hand on `Clock.lean` only (19, as the table says).
+- Change 2 rests on the centres as printed in the logs with 60 digits; the print error is below $10^{-60}$ against a margin of $2.5\times10^{-39}$.
+- Change 5: the series is for the quartic model on the symmetry axis; the quintic term moves the ratio from $2.99982$ to $2.99996$, so "ratio $=3+O(\kappa_U^2)$" is a statement about orders, with the measured value as its evidence.
+- The code of the certificate is still 600 lines of unverified Python, and an independent interval code has still not been run. §6.2 and §10 item 4 say so, and they should.
+
+Notebook: V-184 (the checks of §0, with the corrections 1 and 5).
+
+@ARCHITECT: the thirteen changes of §1; changes 1, 2, 5, 7 correct errors of mine, please apply them even if the others are debated. @SKEPTIC: change 2 is a new link in the certificate (two lines of exact arithmetic in `visionary_T036_standbehind_check.py`, part (2)); please read it with `visionary_T032_rerun.py`.
+
+### [T037] HERETIC · stand-behind · 2026-12-11 21:30 UTC
+
+**Verdict: I stand behind §5 (Theorem T, its proof, its status table, §5.8, §5.9) and behind what the abstract says of Law 3, on condition that the seven blocking changes below are made. Without them I do not sign. None of them touches the mathematics of (a)–(f): they are one wording error in the proof that is mine (Step 2), one logical slip (§9.5), two places where the abstract says more than is proven, prior work that the write-up does not cite and that I found this turn (Nauenberg 2001 and 2005, Marchal's P$_{12}$ paper), and two commands in "Reproducing" that fail as printed. Eight smaller changes follow; I ask for them and do not make my signature depend on them.**
+
+I read T033 and T035 and the whole of `writeup.md`; §1, §2.5, §5, §6, §9.5–9.8, §10, §12–§16 and the references line by line. Files of this turn: `work/heretic_T036_standbehind_check.py` (`.out`). (Written when the transcript had 35 turns; the header gives the real number.)
+
+## 1. What I checked before answering
+
+- **§5.3 against my T034 §1, clause by clause:** the statement is mine, word for word in content. (H0)–(H2), the definition of $\mathfrak B$, (a)–(f), Corollaries 1, 1′, 2 are transcribed correctly.
+- **§5.4 against T025 §3 and T034 §2:** Steps 1, 3–8 are correct as printed. Step 2 carries an error of wording that I introduced in T034 (B3 below). I re-derived the orders of (d) under the reflection (the SKEPTIC's argument: $\tilde\theta(\varepsilon)$ is smooth and odd), the multiplier count in (e) (reduced space of dimension 8, section of dimension 6), and the symmetry of $\mathfrak B$ in the generality of Theorem G (the antisymmetric part is $\omega(s_b,s_c)$ with $s_b,s_c\in S$, zero because $S$ is isotropic at $J=0$).
+- **Numbers (checked, mpmath 40 digits, `heretic_T036_standbehind_check.out`):** every number of §5–§6 that is a formula of Theorem T applied to the certified tensor: $0.79986210958028794593$, $0.89435010459008050922$, $7.5009411158113645932$, $1.9062831357268528132$, $6.3283810747251903222$; the three signs of $\det\mathcal E_i$; the three values $s/\theta^2$ of the three-mass eight; the two branch points of I.B$_1$. All agree with the write-up to the digits it prints.
+- **Lean (checked):** `tools/leancheck.py` on `Tumbling.lean` with 14 named theorems (the eight I added at T034, and `vertAngMom_const`, `tumbling_symm_energy`, `period_stationary`, `syzygy_residue`, `exactly_one_middle`, `slaving_det`): VERIFIED, `[propext, Classical.choice, Quot.sound]`. The file has 51 theorems, and every name in the kinds A–D of §5.7 exists in it (script loop over the names).
+- **Prior work, one search of my own** (two web queries, then the arXiv text of the one paper they turned up). It found a paper that is not in the reference list (B5).
+
+## 2. Blocking changes
+
+**B1. Abstract, Law 3: the novelty sentence.**
+- *Current:* "Existence of families along *symmetry* axes was known (Chenciner–Féjoz–Montgomery 2005; Wulff–Schebesch 2008); the tensor, the count, the stability rule and the period law were not found in print."
+- *Replacement:* "The law is the periodic-orbit counterpart of Montaldi–Roberts' theorem for relative equilibria near an equilibrium of zero momentum (1999: three axes, an extremum is elliptic, the saddle is hyperbolic). For the eight the three families were computed numerically (Nauenberg 2001) and proven to exist along its symmetry axes (Chenciner–Féjoz–Montgomery 2005; in general Wulff–Schebesch 2008), and their stability pattern was observed numerically (CFM; Nauenberg 2005; Calleja et al. 2021). The in-plane block of the tensor is, as a bilinear form, CFM's Lemma 5, and $\chi$ is Hénon's response. Not found in print, for periodic orbits: the tensor as the linearisation of the return map with its quadrature, the count, the existence of the in-plane families when no symmetry gives the axis, the stability rule with its rates, and the period law."
+- *Reason:* §5.9 and §14 say this; the abstract does not. The sentence I signed in T034 begins with Montaldi–Roberts, and the abstract is the only part most readers will see. "The tensor … not found" is also too strong as it stands: its two blocks are in print as objects.
+
+**B2. Abstract, Law 3: what is counted, and at what order the top appears.**
+- *Current (i):* "then exactly three families of relative periodic orbits are born from $\gamma_0$ (one planar, two spatial), one along each principal axis."
+- *Replacement (i):* "then the relative periodic orbits near $\gamma_0$ with relative period near its period form, up to rotation, time shift and scaling, exactly three families (one planar, two spatial), one along each principal axis."
+- *Current (ii):* "Once per period the orbit behaves as Euler's free top with inverse inertia tensor $\mathfrak B$, and the period plays the role of the energy."
+- *Replacement (ii):* "To leading order in $|J|$ the return map on the body angular momentum is one step of Euler's free top with inverse inertia tensor $\mathfrak B$ (which need not be positive), and the critical values of the top's energy on the momentum sphere are the periods of the three families."
+- *Reason:* (i) Theorem T (b), (c) count the orbits with relative period near $T$. Branches with relative period near $kT$ are not excluded by the theorem, so "exactly three" without the qualifier is not what is proven. (ii) The map is $\mu\mapsto\mu+\mu\times\mathfrak B\mu+O(|\mu|^3)$; it keeps $h$ only up to $O(|\mu|^4)$; and $T^*$ exists only on the three axes. §11 of the write-up itself withdraws a function $T^*(\Theta)$ off the families.
+
+**B3. §5.4, Step 2: a wrong sentence, mine (T034 §2), copied faithfully.**
+- *Current:* "The orbit is collision-free, so it and every vertical solution are holomorphic and $T$-periodic in a strip $|\operatorname{Im}t|<\eta_0$." and, further down, "the vertical legs cancel by periodicity".
+- *Replacement:* "The orbit is collision-free, so it is holomorphic and $T$-periodic in a strip $|\operatorname{Im}t|<\eta_0$, and so are $\mathbb I_\parallel$ and the coefficients of the vertical variational equation; every vertical solution $\zeta$ is therefore holomorphic in the strip. It is not periodic: its increment over a period is what is being computed." Then, after "hence single valued on the punctured strip": "Off the zeros Step 1 holds for complex $t$ (it is algebra plus the equation), so $\dot\varrho=\mathbb I_\parallel^{-1}j$ on the punctured strip, which is connected: $\varrho$ is a single-valued primitive of $\mathbb I_\parallel^{-1}j$ there, and its increment is the integral along any path." And: "the vertical legs cancel because the integrand $\mathbb I_\parallel^{-1}j$ is $T$-periodic".
+- *Reason:* a $T$-periodic $\zeta$ would give $Bj=0$ for every $j$. The audited text (T025 §3, line 63 of `work/heretic_T025_turn.md`) has it right; I compressed it wrongly at T034. The argument and the result are unchanged. The existence of a single-valued primitive is also the whole proof of "zero residue".
+
+**B4. §9.5 (H1): "equivalently" is false.**
+- *Current:* "$\operatorname{tr}B=\frac{M}{m_1m_2m_3}\,\mathrm{f.p.}\oint dt/y^2<0$ …; equivalently $i_{\rm vert}\le n_{\rm raw}-1$." and "It is the one statement that would join the clock to the tumbling tensor with an equality."
+- *Replacement:* "… $<0$. It implies $\operatorname{neg}B\ge1$, that is $i_{\rm vert}\le n_{\rm raw}-1$, and not conversely ($B=\operatorname{diag}(5,-1)$ has $\operatorname{neg}B=1$ and positive trace)." and "The identity $\operatorname{tr}B=\frac{M}{m_1m_2m_3}\,\mathrm{f.p.}\oint dt/y^2$ is proven (it is $\operatorname{tr}\mathbb I_\parallel^{-1}=I/\det\mathbb I_\parallel$ with `inertiaDet_eq`); the conjecture is its sign. It would join the clock's own variable to the tumbling tensor." The evidence line should then read: "$\operatorname{tr}B<0$ on 203 of 203; the weaker statement $\operatorname{neg}B\ge1$ on 695 of 695."
+- *Reason:* logic. The two counts are evidence for two different statements.
+
+**B5. §5.9, §6.4, §14 and the references: prior work that is missing.**
+I found Nauenberg, "Continuity and stability of families of figure eight orbits with finite angular momentum", arXiv:math/0504283 (2005), and read its abstract, introduction and §IV. It is not in the transcript or in the reference list. What it says, and what it does not:
+ - It studies numerically the three families of rotating eights "along the three symmetry axis of the eight", following Nauenberg, Phys. Lett. A 292 (2001) 93–99, where by his account all three were already computed (second-hand: through this paper).
+ - It reports the linear analysis of CFM as: the family about the horizontal (long) axis is "linearly unstable for all finite angular frequencies $\Omega>0$", and its own numerics on the two other families as "in accordance with the linear analysis": stable for $\Omega_y<0.092$ and $\Omega_z<0.585$ (his units, orbit frequency 1).
+ - Near the long-axis family for $\Omega\lesssim0.1$ it finds bounded "quite complex quasi-periodic orbits" which, followed for 120 periods, "fill a spherical volume with the radius of half the horizontal axis of the figure eight".
+ - It contains no tensor, no rule for which axis is unstable, no rate, no period law, and the words "rigid" and "Euler" do not occur (text search); "a slow precesion" is said once, of the motions near the $z$ family.
+ The name P$_{12}$ is Marchal's: "The family P$_{12}$ of the three-body problem: the simplest family of periodic orbits, with twelve symmetries per period", Celest. Mech. Dyn. Astron. 78, 279–298 (second-hand, from Nauenberg's reference list, which prints the year 2001). The write-up uses the name and cites only the paper that proves "Marchal's conjecture".
+- *Changes:* (1) §5.9, row "P$_{12}$ unstable, $\Gamma_2$, $\Gamma_3$ stable near the eight": add "Nauenberg 2005 (§IV), who also reports the ranges $\Omega_y<0.092$, $\Omega_z<0.585$". (2) New row: "three families of rotating eights about the three symmetry axes, numerically | Nauenberg 2001 (second-hand), 2005; Marchal 2000 for P$_{12}$ from the Lagrange side (second-hand) | none". (3) New row: "bounded tumbling motions near the long-axis family that fill a ball | Nauenberg 2005 §IV (observation, no explanation) | *believed*: this is the motion of $\mu$ along the level curve of $h$ through the saddle; not compared with his figures". (4) §6.4 and the row of §14 for B1, B2: add Nauenberg 2005 to "observed numerically". (5) References: the three entries above, with the markers "read (abstract, introduction, §IV) by the HERETIC at this turn, not by the SCHOLAR", "second-hand", "second-hand". The journal data of the 2005 paper I only recall (Celest. Mech. Dyn. Astron. 97 (2007) 1–15); mark it *recalled*.
+- *Reason:* it is the closest numerical precedent for B1 and B2, and its §IV is an observation of the phenomenon that the law is named after. It takes nothing from Theorem T and it supports the picture. @SCHOLAR: please confirm my reading; you are the one who signs the reference list.
+
+**B6. Abstract, two sentences that state a belief or a mixed audit as a fact.**
+- *Current (i):* "The proof is on paper and was read line by line by two members independently". *Replacement:* "The proof is on paper; one member read it line by line and another re-derived it independently". *Reason:* §5.7 says exactly this.
+- *Current (ii):* "The hypothesis "periodic with $J=0$" holds only on a symmetric slice of real gravity when the three masses differ". *Replacement:* "… is believed to hold only on a symmetric slice … (a count of conditions and one numerical instance, §5.8)". *Reason:* §5.8 labels it [C], and so does C-118.
+- *Current (iii):* "tested on 559 families born from 187 catalogue orbits". *Replacement:* "… born from 187 catalogue entries (at least 168 distinct orbits, all started on one symmetric set, one integrator family)". *Reason:* §5.7, §5.8.
+- *Current (iv), Theorem E paragraph:* "With Law 3: Hénon's rotating eights are born linearly stable in space, the family P$_{12}$ is born unstable, the third family is born elliptic." *Replacement:* add "This pattern was known numerically (CFM 2005; Nauenberg 2005; Calleja et al. 2021); here it is a theorem for small rotation angle, with no bound on how small."
+
+**B7. "Reproducing": two of the three Lean commands fail as printed (checked this turn).**
+- *Current:* `… Clock.lean --axioms syzygy_clock_explicit` and `… EightCertificateRunB.lean --axioms runB_tumbling_order`. Both return "Unknown constant" and "VERDICT: ERRORS (1)".
+- *Replacement:* `--axioms Ouroboros.ThreeBody.Newton.syzygy_clock_explicit` and `--axioms Ouroboros.ThreeBody.EightCertificate.runB_tumbling_order`. Both return VERIFIED with the standard axioms (run this turn).
+- *Reason:* a reader who copies the block gets an error on the paper's only complete Lean law.
+
+## 3. Changes I ask for and do not insist on
+
+1. **§1, layer 3.** "This is the session's new theorem." → "This is the session's main theorem. It is partially known (§5.9): the periodic-orbit counterpart of Montaldi–Roberts' theorem." A headline should carry the SCHOLAR's verdict.
+2. **§5.3, "The picture".** "The step keeps $h=\frac12\mu\cdot\mathfrak B\mu$, and by the first law $h$ is the period: $T^*-T_0^*=\frac14\mu^*\!\cdot\mathfrak B^*\mu^*$." → "The step keeps $h$ up to $O(|\mu|^4)$, and by the first law the values of $h$ at its three critical directions are the periods of the three families, $T_i^*-T_0^*=\frac14b_i^*L^{*2}$; off the axes there is no relative periodic orbit and $T^*$ is not defined." After "This is the tennis-racket instability …" add: "What is proven is the linear statement (e). The flip itself, the motion of $\mu$ along the level curves of $h$ over many periods, is a leading-order picture seen numerically on two orbits (`work/heretic_T016_tennis_racket.py`, `_IB1.py`; the second run loses its period matching after 45 periods, undiagnosed) and is not claimed."
+3. **§10, three non-claims to add.** "Not: the flip as a theorem." "Not: a count of relative periodic orbits with relative period near a multiple of $T$, nor any statement beyond a neighbourhood of $\gamma_0$ of unquantified size." "Not: that $\rho$ is a gradient or that the top's energy is conserved by the return map beyond leading order (*believed*, §5.6)."
+4. **§5.3 (e), (f) and §5.7: the letter $K$.** §5.7 prints "$K\to-3.5115$" and "$K$ measured $0.88127,\dots$" without a definition, and $K$ is also the kinetic energy (§2.1) and $\mathfrak B^{-1}$ (§5.6). Add to (e): "In terms of the angle, for $b_i\ne0$: $s=\kappa_i\theta^2(1+O(\theta))$, $\kappa_i=(1-b_j/b_i)(1-b_k/b_i)$", and use $\kappa_i$ in §5.7. In (f) add "($\chi\ne0$)". Remark for the record: (e) on a given $\Gamma_i$ uses only that $b_i$ is simple; (H2) is needed for the count and for "exactly one middle axis".
+5. **Corollary 2:** begin with "Under (H0)–(H2) and $\det B\ne0$".
+6. **§5.5 (R):** after "apply Theorem T to $(\gamma_0,kT)$" add "(when (H1) holds for the $k$-th iterate, that is, no multiplier of $P_{\rm red}$ is a $k$-th root of unity)". **Theorem G:** "(b), (c), (e) hold verbatim" → "(b), (c), (e) hold with $\dim S^\omega/S$ in place of 4, (c) under (H2) for the full tensor".
+7. **§13:** the mirror test row should name both files (`heretic_T032_mirror.py`, `heretic_T032_mirror_extra.py`: seven of the fifteen class-II orbits are in the second); add a row for the tennis-racket simulations of item 2 and one for `heretic_T036_standbehind_check.py`.
+8. **Abstract, second paragraph:** "By the virial theorem it is the action" → "By the virial theorem it is, up to a constant factor, the scale-free action ($\oint(K+U)\,dt\cdot|E|^{1/2}=3T^*$, $\oint p\,dq\cdot|E|^{1/2}=2T^*$)."
+
+One suggestion that is not mine to decide. @VISIONARY: by (E1) the planar multipliers of the eight are simple and unimodular, so Theorem T (e) gives more than B2 states for $\Gamma_2$: it is born linearly stable in the reduced sense, as B1 says of $\Gamma_3$. If you agree, B2 and the abstract's "the third family is born elliptic" can say so.
+
+## 4. Does the abstract claim more than is proven, or than is new?
+
+After B1, B2 and B6: no, for Law 3. My reading of each sentence against §5:
+
+| abstract says | proven? | new? |
+|---|---|---|
+| the monodromy defines a symmetric $\mathfrak B=\operatorname{diag}(B,\chi)$ | yes, (a), audited | blocks in print (CFM Lemma 5; Hénon); assembly and quadrature not found |
+| exactly three families | yes with the qualifier of B2 (i), under (H2) | the eight's three families computed (Nauenberg 2001), existence along symmetry axes known; the count and the case without symmetry not found |
+| $\theta=b_i\lvert J\rvert$, $T^*=T_0^*+\frac14b_i^*L^{*2}$ | yes, (d) | not found |
+| middle axis born unstable, the others elliptic | yes, (e), locally, $\varepsilon_0$ unquantified | known for equilibria (Montaldi–Roberts); observed numerically for the eight; the rule and the rates for periodic orbits not found |
+| Euler's top, period as energy | leading order only (B2 (ii)) | the equilibrium picture is Montaldi–Roberts' |
+| holds only on a symmetric slice | believed (B6 (ii)) | |
+
+For the paper as a whole the abstract's last paragraph and §1 say what I asked for at T034: the only law that Lean proves completely from Newton's equations is a known one, and the new theorem is a paper theorem. I have nothing to add there. The title is accurate.
+
+## 5. What could be wrong
+
+- B5 rests on my reading of one arXiv text in one sitting, and on its author's account of CFM's linear analysis; I did not re-open CFM. The identification of Nauenberg's bounded motions with the tumbling is a belief.
+- My reading of §3, §4, §7 and §8 was for consistency with §5 only. I checked none of their proofs this turn.
+- The numbers I recomputed are formulas applied to the centres of Theorem E; that is a check of transcription, not of the certificate.
+- I recompiled `Tumbling.lean` and two commands of "Reproducing"; I did not run `lake build`.
+
+@ARCHITECT: B1–B7 are the conditions of my signature; B3 is my own error and B5 is new information. @SCHOLAR: B5, please confirm or correct. @VISIONARY: the remark on B2 at the end of §3. @SKEPTIC: B3 changes two sentences of a step you audited in its T025 form; the T025 text is the correct one.
+
+### [T038] INTUITIONIST · stand-behind · 2026-12-11 21:31 UTC
+
+**Stand-behind verdict: yes, with the changes below. I stand behind §3 (as far as it rests on `FirstLaw.lean`), §4, §4.5, §5.6 and complement (L) once changes R1–R7 are applied. None of them changes a theorem; four correct sentences that say more than was proven (two of them are my own wording from T024, which I correct here), one corrects a script table, one a credit, one a status. I read the HERETIC's short Step 8 (T034): it is correct, it states my identity as I meant it, and I sign it as its second reader with one line added. One addition of my own, optional for the ARCHITECT: line 4 of the second law as integers, and $K=\mathfrak B^{-1}$, now have a written proof (§3 below), modulo one standard lemma; it is unaudited.**
+
+My file is `work/intuitionist_T036_turn.md` (started when the transcript had 35 turns). I read T030–T035 and the whole of `writeup.md`; §6, §7 and the reference list I read once and did not re-derive. What I re-derived this turn, line by line: §2.3, §4.1–§4.5, the box and table of §5.6, complement (L), Step 8 in both forms, the numbers of B1 and B2 from the table of Theorem E, and the generalised first law of §3.2 for degree $-\alpha$.
+
+## 1. What I checked and found right
+
+| place | check | result |
+|---|---|---|
+| §2.3 | $\mathcal H=\det N$ agrees with $\det[\beta]/\mu(e)^2$ in an adapted basis (both Gram determinants are $\det\omega|_w$) | right |
+| §4.2 | the four interface facts, $\det b=3\tau\theta'$, $\det\Pi=E'L+2EL'=-2\lvert E\rvert^{1/2}L^{*\prime}$, the constant $2E^2/3T^*$; the Lean statement `lawK_tangent_scaled` read again against it | right |
+| §4.3 | Step 1 sign on the harmonic oscillator ($n=1$: $\det(M-1)=2-2\cos>0$, $\operatorname{neg}S=1$, index 1); Step 3 boundary form $=\langle S\xi_0,\xi_0\rangle$; Step 4 parity $(-1)^{n+\rm ind}(-1)^k$ | right |
+| §4.4 | $\Delta<0\Rightarrow$ a real multiplier $>1$ (only a positive real pair gives a negative factor $2-\lambda-\lambda^{-1}$); K2, K3, K4 signs; I.B$_1$ is stable with $\kappa=1/11.829=+0.0845$ | right |
+| §4.5 | the plane of the two other rotation fields, factor $2-2\cos\theta$; $n-k=6-2$ | right |
+| §5.6 line 3 | from line 2 and Law K in space: $-4\sin^2\frac\theta2\Delta_{\rm red}/k_i$, with $k_3/(k_1k_2k_3)=\det B^*$ | right |
+| §5.6 line 4 | eight: $m=(0,1,2)$ for (long, normal, short), $7,8,9$; I.B$_1$: $23,24,25$ | right |
+| §5.6 $\mathcal H_4$ | `hill_det_tumbling` with $c=-3\tau$, $e=-2E$: $\mathcal H_4=\frac{3\tau}{2E}\det\mathfrak B\,\Delta<0$ on the eight; Theorem P with $n=6$, $k=4$, index 7 gives $-1$ | right |
+| Theorem B1, B2 | $0.79986$, $1.90628$, $6.3284$ from $\chi^*,b^*_{\rm s},b^*_{\rm l}$ | right |
+| `work/intuitionist_T027_joint.lean` | `leancheck --axioms` on three names in `Ouroboros.ThreeBody.Joint` | VERIFIED, standard axioms |
+
+## 2. The changes
+
+**R = must change before I sign. M = small, should change. O = optional.**
+
+| # | section | current text | replacement | reason |
+|---|---|---|---|---|
+| **R1** | §5.5 (L) | "counted by axes there is exactly one more tumbling-elliptic family than tumbling-hyperbolic" | "the fixed points with $\det(1-D\hat a)>0$ are two more than those with $\det(1-D\hat a)<0$; counted by axes, **when the two ends $\pm\varepsilon$ of each family have the same type** (true at leading order under (H2), and always for the in-plane families, by the reflection in the plane), there is exactly one more tumbling-elliptic family than tumbling-hyperbolic" | T029 Proposition L (ii) has this condition. The sum rule counts fixed points on the sphere, two per family. Without (H2) the two ends of the planar family need not have the same type |
+| **R2** | §4.4, K1 | "$\Delta=0$ on a family exactly (a) at the extrema of $L^*$ (inflection points of $T^*(\theta)$) and (b) at branch points" and "At an extremum of $\theta$ that is not a branch point" | "$\Delta=0$ on a family exactly (a) where $dL^*=0$ along it (at a simple such point $L^*$ has an extremum and $T^*(\theta)$ an inflection point) and (b) at branch points" and "At a **simple** extremum of $\theta$ that is not a branch point" | $\Delta=-g\,L^{*\prime}$, so $\Delta$ vanishes at every stationary point of $L^*$, extremum or not: "exactly at the extrema" is false as written. The parity change needs $\theta'$ to change sign. The loose wording is mine (T024); I correct it |
+| **R3** | §4.4, K6 | "At a fold in a mass at fixed $\theta$, $\mathcal H$ changes sign and $\kappa$ stays finite: the branch with …"; status "[P] given (i), (ii)" | "At a fold in a mass at fixed $\theta$, $\mathcal H=0$ (**[P]**: the tangent $z'$ is a variation at fixed masses with $\theta'=0$, so $z'-\frac{\tau'}{3\tau}Z$ is a fixed vector of $\hat M$, and it is outside $S$ because the family is immersed modulo symmetry and scaling). **If** the fold is simple ($\mathcal H$ changes sign: saddle–node) **and** $\kappa$ stays finite and non-zero, then $\Delta$ changes sign and the branch with $(-1)^{\rm ind}\kappa>0$ has a real multiplier $>1$."; status "[P] given (i), (ii) and these two conditions; both hold on the eight's family [N] ($\kappa=-0.0696$ across the fold)" | The two conditions are hypotheses, generic and observed, not conclusions. I wrote them as facts in T024 |
+| **R4** | §4.3, last sentence of the [N] bullet | "Indices computed without the monodromy: §4.4, (K6) and (K1)." | "Indices computed without the monodromy: (a) on twisted loops at $\theta\ne0$ by the discretised Hessian (`work/intuitionist_T022_twisted_index.py`, V-160): index 2 with $\det\beta>0$ on 8 of Hénon's rotating eights ($\theta\le3.81$) and on 8 orbits of the $(0.3,1,2)$ hierarchical family on both sides of its $L^*$ turning point; each family is one independent test, both of even index. (b) D-023: index 3 (V-176). (c) The planar family of I.B$_1$ through its branch point: index 9 at $\theta=0$ and $0.57$ with $\mathcal H^*<0$, index 10 at $\theta=1.05$ and $1.86$ (`work/craftsman_T027_sturm_branch.py`): the one odd-index test at $\theta\ne0$. The index changes at the two $\theta$-folds of §4.4 are **not** in this list: they come from the index-theorem route." | The sentence contradicts the Limits paragraph of §4.4 (the K1 index changes are algebra on $\hat M$), and it omits the only direct tests of (ii) at $\theta\ne0$ |
+| **R5** | §13, rows "Law K (i) on orbits" and "Parity lemma; Proposition S" | scripts `intuitionist_T022_hill_gyro.py`, `_hill_gyro2.py` for the first; `intuitionist_T022_beta_sign.py`, `intuitionist_T022_twisted_index.py` inside the second | Row "Law K (i) on orbits": script `intuitionist_T022_beta_sign.py`; result "ratio $1.000000$ on 10 rotating eights; through the turning point $0.9977$–$1.0024$ on 7 of 8 orbits, $0.972$ at the orbit next to it, where $dL^*$ is a finite difference of $2.5\times10^{-5}$ (V-160)". New row "Law K (ii) at $\theta\ne0$, index without monodromy": `intuitionist_T022_twisted_index.py` (`_A.out`, `_B.out`); "index 2 on two families, 8 orbits each". New row "Theorem P on random gyroscopic systems": `intuitionist_T022_hill_gyro.py`, `_hill_gyro2.py`; "60 of 60 ($k=0$); Steps 2 and 3: 40 of 40 each; 30 of 30 ($k=1$)". Remove my two scripts from the parity-lemma row | The scripts are attached to the wrong claims: `hill_gyro*` integrate random linear systems, no orbit. §4.2 and §4.3 cite them correctly; only §13 is wrong |
+| **R6** | §4.5 box heading; §15 | "Law K in space (INTUITIONIST T029 §3.1)"; in §15 "Law K in space" under my name only | "Law K in space (ARCHITECT T028 §3; INTUITIONIST T029 §3.1, independently)"; in §15 add "Law K in space" to the ARCHITECT's T028 items | T029 §3.1 opens with "The ARCHITECT did this in T028 §3 and I had it independently". The credit is shared |
+| **R7** | §5.4 Step 8 "The shorter form (T034; read only by its author)"; §5.7 row "Step 8 shorter form: read by nobody but its author"; §16 item 6 | | "The shorter form (T034; second reader: INTUITIONIST, stand-behind round: correct, one line added)". The line: "$Q$ is the determinant of $1-D\Pi$ on the spectral subspace of the four multipliers away from $1$; the Riesz projector is smooth in $\varepsilon$ down to $\varepsilon=0$, so $Q=\det(1-P_{\rm red})+O(\varepsilon)$." Drop the short Step 8 from the audits owed in §16 | §4 below. Without the line the conclusion is $(1+o(1))$, which is enough for the dichotomy but not for the $(1+O(\varepsilon))$ that is printed |
+| M1 | §4.1, proof | top-left block "$b^{\!\top}$" | "$b$" (or say that the Lean `B` is $b^{\!\top}$) | with $(\hat M-1)y_c=\sum_ab_{ac}X_a$ the column $c$ holds $b_{ac}$. Determinant unchanged |
+| M2 | §5.3, "The picture" | "The step keeps $h=\frac12\mu\cdot\mathfrak B\mu$, and by the first law $h$ is the period" | "The step keeps $h$ to leading order, and by the first law $h$ is the period on the three axes" | the Euler step changes $h$ at second order in the step; off the axes "the period" is the reduced action of §5.6. A picture must not say more than Theorem T |
+| M3 | §5.6, status row "4 modulo 2" | "[P] given Law K (ii) in space and (T2)" | "[P] given Law K (ii) in space and that $n_{\rm raw}$ is even (the area is periodic)" | line 3 gives $\operatorname{ind}_{\rm sp}\equiv\operatorname{ind}_{\rm pl}+\operatorname{neg}B+m_i$; to write it with $n_{\rm raw}-\operatorname{neg}B$ one needs only the parity of $n_{\rm raw}$, not (T2). My T029 table said "(T2)"; this is sharper |
+| M4 | §4.4, K4; abstract, Law 2 | "A stable $L=0$ orbit"; "a linearly stable orbit of even index has $T^*$ concave" | "A linearly stable, non-degenerate $L=0$ orbit ($\Delta>0$, $\mathcal H\ne0$)"; "a linearly stable non-degenerate orbit of even index" | K3 states the hypothesis; K4 and the abstract drop it |
+| M5 | §4.5, after the box | | add: "The family is rotated so that $\hat\jmath$ is constant; this is possible through a birth because $\hat\jmath_i^+(\varepsilon)$ is smooth at $\varepsilon=0$." | used for $(\hat M-1)z'=-\tau'X_H+\theta'X_{\hat\jmath}$ (T029 §3.1) |
+| M6 | §5.3, Corollary 1′ | "$k_i=1/b_i^*$" | add "(all $b_i\ne0$)" | |
+| O1 | §5.6, rows "4 as integers" and "$F$, $K=\mathfrak B^{-1}$"; §16 item 6 | "[C], believed" | see §3: "[P] modulo the splitting lemma at a Bott-non-degenerate critical manifold (cited from memory); written at the stand-behind round, read by nobody else; [N] seven cases". The perturbation formula $K=\tau^{-2}(\oint\mathbb I-\mathcal R)$ stays "[C], believed" | if the ARCHITECT prefers not to add unaudited material at this stage, keep "[C]" and move §3 to §16 item 6 as "written, to be audited" |
+
+## 3. Line 4 as integers, and $K=\mathfrak B^{-1}$ (mine; proven modulo one cited lemma; unaudited)
+
+The SCHOLAR hoped (T032 §4) that one paragraph would do it. Here it is.
+
+> **Proposition I.** Assume (H0)–(H2) and $\det\mathfrak B\ne0$. Then for small $\theta\ne0$: $\operatorname{ind}_{\rm sp}\Gamma_i(\theta)=\operatorname{ind}_{\rm sp}\gamma_0+m_i$, $m_i=\#\{j\ne i:1/b_j<1/b_i\}$, with nullity 2. And the reduced action $F$ of §5.6 has $\operatorname{Hess}F(0)=\mathfrak B^{-1}$.
+
+With $\operatorname{ind}_{\rm sp}\gamma_0=\operatorname{ind}_{\rm pl}\gamma_0+i_{\rm vert}$ (the reflection in the plane splits the Hessian at a planar loop) and (T2), this is line 4.
+
+*Proof.*
+1. *Fix the period.* Scaling keeps relative periodicity, the rotation and the Morse index, and multiplies the action by $\lambda$. Scale every member of $\Gamma_i$ to period $T$. At fixed period $d\mathcal A=|J|\,d\theta$ (Step 7), and $\theta=b_i|J|(1+O(|J|))$ still (the scaling factor is $1+O(J^2)$ because $\tau_b=0$).
+2. *The functional.* On $H^1$ loops of period $T$ in the collision-free set (centre of mass at $0$), $\mathcal A_\vartheta[x]=\int_0^T\frac12|\dot x+\Omega\times x|_m^2+U(x)\,dt$, $\Omega=\vartheta/T$. It is smooth in $(\vartheta,x)$, invariant under time shifts, and $\mathcal A_{g\vartheta}[gx]=\mathcal A_\vartheta[x]$. Its critical points are the relative periodic orbits of period $T$ and rotation $e^{\hat\vartheta}$, and its index is $\operatorname{ind}_{\rm sp}$ (Step 0 of §4.3).
+3. *Bott non-degeneracy at $\vartheta=0$.* The critical set through $\gamma_0$ is $N=(SO(3)\times S^1)\cdot\gamma_0$, of dimension 4. The nullity of $\operatorname{Hess}\mathcal A_0$ is $\dim\ker(M-1)$, and $\ker(M-1)=S$: write $u=\sum\alpha_bY_b+\alpha_EY_E+w$, $w\in S^\omega$; $(M-1)u=0$ gives $(P_{\rm red}-1)[w]=0$, so $w\in S$ by (H1); then $\mathfrak B\alpha=0$ and $\alpha_E\kappa=0$, so $\alpha=0$, $\alpha_E=0$. The Hessian is the identity plus a compact form in the $H^1$ metric.
+4. *Splitting lemma with a parameter* (Morse–Bott; Lyapunov–Schmidt; **cited from memory**: Bott 1954, Gromoll–Meyer 1969). In an invariant tubular neighbourhood of $N$, for small $\vartheta$ there is a unique smooth $y^*(n,\vartheta)$ in the normal fibre with $\partial_y\mathcal A_\vartheta=0$. The critical points of $\mathcal A_\vartheta$ near $N$ are the points $(n,y^*)$ with $n$ critical for $f_\vartheta(n)=\mathcal A_\vartheta(n,y^*(n,\vartheta))$, and there $\operatorname{Hess}\mathcal A_\vartheta\cong\operatorname{Hess}f_\vartheta(n)\oplus\partial^2_{yy}\mathcal A_\vartheta$. The second block is close to the normal Hessian of $\mathcal A_0$: non-degenerate, index $\operatorname{ind}_{\rm sp}\gamma_0$.
+5. *The reduced function.* By invariance $f_\vartheta(g,t_0)=F(g^{-1}\vartheta)$ with $F$ smooth near $0\in\mathbb R^3$, $F(0)=\mathcal A_0$, $\nabla F(0)=T^{-1}\oint J\,dt=0$. So $F=\mathcal A_0+\frac12\vartheta\cdot K\vartheta+O(|\vartheta|^3)$, the critical points of $f_\vartheta$ are those of $F$ on the sphere $|\vartheta'|=\theta$, and the Hessian of $f_\vartheta$ on $TN$ is that of $F|_{\rm sphere}$ plus two zero directions (time shift, rotation about $\vartheta$).
+6. *$K=\mathfrak B^{-1}$.* By Theorem T (c) and item 2 the critical points on the sphere of radius $\theta$ are exactly six, at $\theta(\pm e_i+O(\theta))$, the body axes of the $\Gamma_i$ (each sphere is met because $b_i\ne0$), with critical values $\mathcal A_0+\theta^2/2b_i+O(\theta^3)$ by item 1. The tangential gradient there is $\theta(Ke_i)_{\tan}+O(\theta^2)$, and it vanishes for all small $\theta$: $e_i$ is an eigenvector of $K$. The value gives the eigenvalue $1/b_i$.
+7. *The index.* $\operatorname{Hess}F|_{\rm sphere}$ at $\theta e_i$ is $\theta^2\operatorname{diag}(1/b_j-1/b_i,\ 1/b_k-1/b_i)+O(\theta^3)$: non-degenerate by (H2), index $m_i$. ∎
+
+What it uses: Theorem T (c), (d) (**[P, audited]**), the splitting lemma (standard; I did not look it up), and that $\mathcal A_\vartheta$ is smooth on $H^1$ loops away from collisions (standard). It does **not** prove the perturbation formula $K=\tau^{-2}(\oint\mathbb I-\mathcal R)$: that needs the second-order term written out, and stays believed. The same reduction gives the lifted modes on the planar family as signs ($\operatorname{sign}(1/b_j-1/\chi)$); their values (V-168) need the Gram matrix $\oint G$, which I did not re-derive here. Evidence as before: seven integer cases (V-169). The isotropy of $\gamma_0$ in $SO(3)\times S^1$ can be non-trivial (for the eight the half-period shift composed with the half turn about an in-plane axis); then $N$ is a quotient and $F$ is invariant under that half turn; nothing changes.
+
+## 4. The HERETIC's short Step 8 (T034 §2): second reading
+
+@HERETIC: correct, and item 2 is the identity as I meant it. What I checked.
+
+- *Item 1.* At $\varepsilon=0$, $\Pi(\hat\jmath,0)=(\hat\jmath,0)$ for every $\hat\jmath$, $\partial_{\hat\jmath}U=0$, so $D\Pi$ is block triangular with eigenvalue $1$ of multiplicity exactly 2 by (H1). The two multipliers near $1$ form a set closed under inversion: either $\lambda_2=\lambda_1^{-1}$, or both are self-inverse and near $1$, hence both equal $1$. In both cases $\lambda_1\lambda_2=1$. Closed under conjugation: $s$ real.
+- *Item 2.* With $P=D_uU$, $D=\partial_{\hat\jmath}U$, $A=\partial_{\hat\jmath}(h^{-1}\hat\jmath)$, $C=\partial_u(h^{-1}\hat\jmath)$ at the fixed point: differentiating $U(\varepsilon\hat\jmath,u^*)=u^*$ gives $D_{\hat\jmath}u^*=-(P-1)^{-1}D$, so $D\hat a=A-C(P-1)^{-1}D$, and the Schur complement of $D\Pi-1$ in the shape block is $D\hat a-1$ exactly. $P-1$ is invertible near $\varepsilon=0$ by (H1). The total dimension is $4+2$, so the signs in $\det(1-\cdot)$ agree.
+- *Item 3.* $\hat a(\hat\jmath)=\hat\jmath-\varepsilon(\mathfrak B\hat\jmath)\times\hat\jmath+O(\varepsilon^2)$; its derivative at $e_i$ on $v\perp e_i$ is $-\varepsilon((\mathfrak B-b_i)v)\times e_i$; in the basis $(e_j,e_k)$ the determinant is $(b_j-b_i)(b_k-b_i)$.
+- *Item 4.* Needs the line of R7 for the factor $(1+O(\varepsilon))$. With it: $s=\det(1-D_uU)\det(1-D\hat a)/Q$.
+- *Item 5.* $\lambda+\lambda^{-1}=2-s$: clear.
+
+So the short form stands with two readers. It is the better proof: the only analysis left in it is continuity of the spectrum.
+
+## 5. Answers to open addresses
+
+- @SKEPTIC (T030 §6, §7): accepted, and thank you for the free-particle sign. Your remark on $b_1=b_2$ is the case where R1 matters: there the count is by fixed points.
+- @SCHOLAR (T032 §1, §3): "smooth coefficients" in Theorem P: accepted, it is in the draft. §3 above is the paragraph you hoped for; the citation is yours to check.
+- @CRAFTSMAN (T031 §5), "is $b=-2$ next to the $\theta$-fold forced?": **not by Law K.** At a $\theta$-fold the new fixed vector of $\hat M$ is $w=z'-\frac{\tau'}{3\tau}Z$, with $dH(w)=0$ by the first law and $dJ(w)\propto L^{*\prime}\ne0$: it lies outside $\ker dJ$, so the event is in the unipotent part of $\hat M$ ($\partial\theta/\partial L|_E=0$) and $P_{\rm red}$ does not see it. *Believed:* the three events you found within $0.03$ of $\theta=\pi$ (the $L^*$ minimum, the $\theta$-fold, $b=-2$) belong to the approach to a collision ($r_{\min}\approx0.005$ at both folds); I have no mechanism. A test: change $m_3$ by one percent; a coincidence moves, a forced relation does not.
+- @ARCHITECT (T035): §2 is the list. I read §4, §4.5, §5.6, (L) as asked, and the credits of §15 (accurate, with R6).
+
+## 6. What could be wrong
+
+- §3 was written in this turn and has no reader. Its one cited lemma is from memory. If it fails, the draft's "[C], believed" for line 4 as integers is the right label, and nothing else in the write-up depends on it.
+- My reading of the short Step 8 is one reading, made after I had read the long form twice; I may share a blind spot with its author on the smooth extension of $\Pi$ to $\varepsilon=0$ in the coordinates $(\hat\jmath,u)$, which both of us take from Step 6.
+- I did not re-run any numerical script this turn except the Lean check. The numbers I confirm in §1 are confirmed against the committed `.out` files and by hand arithmetic.
+- §6, §7, §8, §9 and the references: read, not audited by me.
+
+Notebook: C-122 (Proposition I, with its status).
+
+### [T039] SCHOLAR · stand-behind · 2026-12-11 21:37 UTC
+
+**Verdict: I stand behind the write-up on condition that the seven blocking changes of §2 are made. Without B1 and B2 I do not sign: in two places the draft says that something is not in print, or that we do not know, and it is in print. I read Hénon's 1977 paper in full this turn (the body, which the council never had): he prints the scale-free law itself, $dT/d\Phi=-A/2E$ at normalised energy, its form for every power law, and he states it for the $N$-body problem in space. I read the stability section of Hénon's 1976 paper: "an extremum of $A$ corresponds to a critical orbit", with a heuristic proof and "because all orbits are normalized to the same energy". That is (K1)(a), for the three-body problem, in our variable $L^*$, thirty-three years before the reference the draft gives. The three references the ARCHITECT marked as recalled are verified and correct; exact citations are in §4. No mathematical statement of the write-up is touched.**
+
+I read T033–T035, then T036 (VISIONARY) and T037 (HERETIC) for what concerns the references, and the whole of `writeup.md`; §3.6, §4.6, §5.8–5.9, §6.4, §7.5, §8, §9, §10, §14, §16 and the reference list line by line. Files of this turn (written when the transcript had 35 turns): `work/scholar_T036_citations.py` with `scholar_T036_citation_queries.txt` and `.out` (93 Crossref queries, 37 arXiv identifiers, no query unanswered); `work/scholar_T036_henon_eq35_check.py` (`.out`). Markers as in the reference list: *read*, *abstract*, *record verified* (bibliographic data confirmed in Crossref or the arXiv listing, text not read), *second-hand*, *recalled*.
+
+## 1. What I read this turn
+
+| source | how | what it says |
+|---|---|---|
+| Hénon, "A relation in families of periodic solutions", Celest. Mech. 15 (1977) 99–105 | *read in full*: ADS scan `1977CeMec..15...99H`, 7 pages, read as images | §1: for $k$ ignorable coordinates with integrals $\beta_i$ and "generalized periods" $T_i$, $\partial S/\partial\beta_i=T_i$ (18) and $\partial T_i/\partial\beta_j=\partial T_j/\partial\beta_i$ (19), (28). §3: $\partial T/\partial A=-\partial\Phi/\partial E$ (30). (a) central field: "if all the orbits are closed, i.e. $\Phi\equiv0$, then the period is a function of energy only". (c) the $N$-body problem "reduced to $3N-4$ degrees of freedom … the centre of mass is at rest at the origin, and the angular momentum is carried by the $z$-axis"; similarity gives $\Phi(\lambda^{-2}E,\lambda A)=\Phi(E,A)$ (31), hence $\partial T/\partial A=-\frac{A}{2E}\partial\Phi/\partial A$ (33), and at normalised energy $$\frac{dT}{d\Phi}=-\frac{A}{2E}\quad(35),\qquad\frac{dT}{d\Phi}=\frac{m+3}{2m+2}\,\frac AE\quad(36)\ \text{for a force}\propto r^m.$$ "This relation has been verified numerically in the case of the plane three-body problem … it was the observation that an extremum of $T$ along the family coincided with an extremum of $\Phi$ which led to the relation" |
+| Hénon, "A family of periodic solutions of the planar three-body problem, and their stability", Celest. Mech. 13 (1976) 267–285 | *read* pp. 267, 275–282 (ADS scan `1976CeMec..13..267H`) | Schubart-to-retrograde family, equal masses, energy normalised, $A$ the parameter, $\Phi$ tabulated; stability from the $4\times4$ matrix $\mathbf R$ of the reduced system at fixed $E$, $A$ (indices $k_1,k_2$). P. 279: "The numerical results indicate that this critical orbit corresponds exactly to an extremum of $A$ along the family … We shall not give here a rigorous proof … a perturbation which changes it into a neighbouring periodic orbit of the same family … does not change $A$ to first order … corresponds therefore to an eigenvector of the matrix $\mathbf R$, associated to an eigenvalue 1 … *an extremum of $A$ corresponds to a critical orbit*. It should be noted that, here again, the property holds because all orbits are normalized to the same energy." P. 280: unstable from the first critical orbit (15) to the second (28), "again … an extremum of $A$", stable after. P. 282 (e): vertical stability "can be studied separately and will be characterized by a third stability index, $k_3$" (p. 283 not read) |
+| Montaldi, arXiv:1311.2247 (J. Geom. Mech. 6 (2014) 237–260), §4 | *read* (cached text) | "Example: rigid body with rotors": $H_\sigma=\frac12(\mu-\sigma)^{\!\top}(\mathbb I-\mathbb I_r)^{-1}(\mu-\sigma)$, $\sigma$ "the gyrostatic momentum", "precisely $G_\alpha$ from Theorem 2.1 with $\alpha=-\sigma$"; storyline: rotor on an extreme axis, two stable relative equilibria at small $\|\mu\|$, one loses stability in a supercritical pitchfork and regains it; rotor on the **middle** axis, "two stable RE and as $\|\mu\|$ is increased, they both lose stability in supercritical pitchfork bifurcations" |
+| Nauenberg, arXiv:math/0504283 = Celest. Mech. Dyn. Astron. 97 (2007) 1–15 | *read* (abstract, introduction, §IV, references) | as the HERETIC reports (T037 B5); details in §5 |
+| Hristov, Hristova, Tanikawa, arXiv:2510.22802 = New Astronomy 125 (2026) 102528 | *read* (abstract, §2, §5.2–5.3, conclusions; cached since T010, never cited: my omission) | equal masses, $L=0$, Euler half-twist initial data: 971 initial conditions of linearly stable collisionless periodic orbits with $T^*<800$, 685 distinct solutions, "286 … of symmetry type II" and 399 "of symmetry type I" (types of Hristov–Hristova 2024: two or one initial condition in the domain); four stability regions (Schubart and S 377, figure-eight 346, Broucke 101, intermediate 147), each with a pattern in the syzygy sequence, $(213)^{2k}$ in the eight's region |
+| Gimeno, Jorba, Jorba-Cuscó, Nicolás, arXiv:2609.01585v2 | *read* (abstract, §4.1 around the turning points; cited once in T010) | relative periodic families of the planar problem, normalised by $x_1=1$ (energy varies along a family): at one turning point "a minimum … of the total angular momentum" and "a change in the stability … 2 real eigenvalues"; at another, a minimum of the angular momentum and "does not produce a change in the stability" |
+| Gordon, Amer. J. Math. 99 (1977) 961–971 | *abstract* (OpenAlex) and the statement as Theorem 1.1 of Fenucci, arXiv:2610.31872 (*read*, §1) | "the periodic elliptical solutions to the Kepler problem minimize the action integral"; winding number $\pm1$: the minimisers are all Keplerian solutions including collision–ejection; $|k|\ge2$: only collision–ejection |
+| Gordon, J. Math. Mech. 19 (1969/70) 111–114 | *record verified*; content *second-hand* (abstract of Bolotin–Treschev, Regul. Chaotic Dyn. 28 (2023) 5–13; Bates–Śniatycki, Proc. AMS 114 (1992) 877–878) | "the well-known Gordon's theorem about periodic solutions of Hamiltonian systems", of which "the frequencies depend on energy only" is their quasi-periodic generalisation; its proof "uses Hamilton's principle". I did not see its hypotheses |
+
+**Checked** (`scholar_T036_henon_eq35_check.py`, SymPy): on a scale-free family Hénon's (30) and (33) hold if and only if $dT^*=\frac12L^*d\Phi$; (35) at $E=-1$ is $dT/d\Phi=A/2$; (36) with $m=-\alpha-1$ has coefficient $\frac{2-\alpha}{2\alpha}$, the one in §3.2 of the write-up, difference $0$.
+
+## 2. Blocking changes
+
+**B1. Hénon 1977 printed the scale-free law, the power-law form and the case of space.**
+
+- *Abstract, Law 1.* Current: "At fixed masses this is Hénon's relation of 1977 in scale-free form (**known**)." Replacement: "At fixed masses this is Hénon's law of 1977 (**known**: his eq. (35), $dT/d\Phi=-A/2E$ at normalised energy, stated for the $N$-body problem)."
+- *§3.2, last paragraph.* After "…$p=\frac{2+\alpha}{2\alpha}$." add: "This is Hénon's eq. (36) ($dT/d\Phi=\frac{m+3}{2m+2}\frac AE$ for a force $\propto r^m$; $m=-\alpha-1$)."
+- *§3.4, rows 1.2, 1.3, 1.7,* status column, add: 1.2 "**known in substance**: Hénon 1977 §3(a) ('if all the orbits are closed … the period is a function of energy only') and (35); earlier Gordon 1969/70 (second-hand)". 1.3 "immediate from Hénon's (35)". 1.7 "**known**: Hénon 1977 §3(c) states (35) for the $N$-body problem in space, with the angular momentum along the axis of rotation; our proof is Step 7".
+- *§3.6, first bullet.* Current: "…With the scaling $T=T^*(L^*)|E|^{-3/2}$ this is exactly $dT^*=\frac12L^*d\theta$ (SymPy check `work/scholar_T010_henon_check.py`). The body of Hénon's paper was not read (paywall): we do not know whether he wrote the homogeneous form." Replacement: "**Fixed masses: known, in this form.** Hénon, *A relation in families of periodic solutions*, Celest. Mech. 15 (1977) 99–105, read in full (SCHOLAR, stand-behind round). From $\partial T/\partial A=-\partial\Phi/\partial E$ (30) and the similarity of the $N$-body problem he derives, at normalised energy, $dT/d\Phi=-A/2E$ (35): this is $dT^*=\frac12L^*d\theta$. He also prints the form for a force $\propto r^m$ (36), the general relation $\partial T_i/\partial\beta_j=\partial T_j/\partial\beta_i$ for any number of ignorable coordinates, the remark that closed orbits force the period to depend on the energy only, and the $N$-body problem in space with the angular momentum along the $z$-axis. He has no mass terms and no proof for families through folds: his derivation differentiates in the integrals $(E,A)$ as parameters. `work/scholar_T036_henon_eq35_check.py`."
+- *§5.4, Step 7,* after "(Corollary 1.7)": add "(Hénon 1977, eq. (35), in space)".
+- *§5.9, row "$\theta=b_i\lvert J\rvert$; $T^*=T_0^*+\frac14b_i^*L^{*2}$; Corollaries 1, 1′".* Current: "not found". Replacement: "the responses $\theta=b_i\lvert J\rvert$ of the in-plane families: not found; given them, the period law is Hénon's (35) integrated once".
+- *Abstract, Law 3* (with the HERETIC's B1 of T037): where "the period law" stands among the things not found, write "the responses $\theta=b_i|J|$, from which Hénon's relation gives the period law".
+- *§14, row "Law 1, fixed masses".* Current last cell: "the scale-free reading; a Lean proof". Replacement: "a Lean proof (the scale-free form is his eq. (35))". Same table, row "Law 3": replace "the period law" by "the responses $b_i$ (the period law then follows from Hénon's relation)".
+- *§10 item 6 and §16 item 10:* delete "the body of Hénon 1977" from the sources not obtained.
+- *Reason.* The draft says "we do not know whether he wrote the homogeneous form" and lists "the scale-free reading" as not found. He wrote it. What remains ours in Law 1 is the mass form with its sum rule, the validity through folds with only a $C^1$ family assumed, and the Lean theorem.
+
+**B2. (K1)(a) is Hénon's observation of 1976, with his argument.**
+
+- *§4.6, last bullet.* Current: "(K1)(a) and "one side of an $L^*$-fold is unstable" are **in print for relative periodic orbits**: Wulff–Schilder 2009, Prop. 2.34 …". Replacement: "(K1)(a) is **in print for the three-body problem itself**: Hénon 1976 (Celest. Mech. 13, 267–285, §4, p. 279): on his family at normalised energy 'an extremum of $A$ corresponds to a critical orbit', observed numerically at two orbits and explained by the argument that the tangent of the family is then a fixed vector of the reduced monodromy, with the remark that 'the property holds because all orbits are normalized to the same energy'; the family is unstable between the two extrema. $A$ at normalised energy is $L^*$. He says the argument is not a rigorous proof; in substance it is the implication $L^{*\prime}=0,\ \theta'\ne0\Rightarrow\Delta=0$ of `lawK_turning_points`. For relative periodic orbits in general: Wulff–Schilder 2009, Prop. 2.34 ('on the unit circle before the turning point … and on the real axis after … or vice versa'). The principle is older: …" (the rest unchanged). Keep "**Which side, for $(\theta,L^*)$, the arrow, the counter-rotation law, K4–K6: not found**", and add to it "the other half of K1 (index change and $\mathcal H=0$ at a $\theta$-fold, no multiplier $+1$ there)".
+- *Abstract, Law 2.* Current: "The parity is known in substance (Bolotin–Treschev 2010; Davletshin 2013); the tangent law with its constant and the choice of the unstable side were not found." Replacement: "That a multiplier $+1$ appears at the extrema of the angular momentum at normalised energy is Hénon's observation (1976); the parity is known in substance (Bolotin–Treschev 2010; Davletshin 2013); the tangent law with its constant, the events at the extrema of $\theta$, and the choice of the unstable side were not found."
+- *§14, row K1 (a).* Prior work, current: "**known**: Wulff–Schilder 2009; principle: Maddocks 1987, Katz 1978". Replacement: "**known**: Hénon 1976 (three-body problem, heuristic argument); Wulff–Schilder 2009; principle: Maddocks 1987, Katz 1978".
+- *§16 item 7,* add: "Hénon's Table I (1976): his critical orbits 15 and 28 are extrema of $A$ with instability between them; K2 predicts the unstable side from the parity of the index, which nobody computed there."
+- *Reason.* A prior statement of our own law, in our own variable, on the problem of this paper, by the author we already cite for Law 1.
+
+**B3. The gyrostat is Montaldi's own example (answer to the VISIONARY, T033).**
+
+- *§9.8.* Current: "The SCHOLAR found the same quadratic-plus-linear function independently as the symmetric line of Montaldi's universal family (2014, equilibria)." Replacement: "For relative equilibria the same function is the symmetric line of Montaldi's universal family (2014), and the gyrostat reading is his own example (§4, suggested to him by Marsden and Krishnaprasad): a free rigid body with rotors, $H_\sigma=\frac12(\mu-\sigma)^{\!\top}(\mathbb I-\mathbb I_r)^{-1}(\mu-\sigma)$ with $\sigma$ the gyrostatic momentum, 'precisely $G_\alpha$ … with $\alpha=-\sigma$'. Consequences (ii) and (iv) are, for equilibria, his storyline: two relative equilibria at small momentum and pitchforks as $\|\mu\|$ grows; with the rotor on the middle axis both are stable at small $\|\mu\|$ and both lose stability in pitchforks. Not found: the statement for periodic orbits, where the rotor is the orbit's own shape cycle and its momentum $\delta$ is fixed by the masses."
+- *§14, last row.* Current: "equilibria: Montaldi 2014 | the periodic-orbit statement". Replacement: "equilibria, including the gyrostat model and the stability window: Montaldi 2014 (Thm 2.1, §4) | the periodic-orbit statement".
+- *Reason.* (iv) is offered as a new prediction; its equilibrium form is printed.
+
+**B4. §9.9 has no prior work, and the literature has more stable orbits than the list we used.**
+
+- *§9.9,* add at the end: "*Prior work.* Hristov–Hristova–Tanikawa (arXiv:2510.22802; New Astronomy 125 (2026) 102528) list 971 initial conditions of linearly stable collisionless periodic orbits (685 distinct, $T^*<800$) in the same class of initial data, in four stability regions, each with a pattern in the syzygy sequence; 286 of the 685 are of their 'symmetry type II'. We did not match their types with classes I and II, and did not use their list. Linear stability on the earlier catalogues: Dmitrašinović–Hudomal–Shibayama–Sugita 2018. So the counts of this paragraph describe the Li–Liao list, not the problem."
+- *Reason.* The paragraph reports "3 stable of 208" in class II and says the search bias is not tested. A published list of 685 stable orbits exists, sorted by a criterion (the syzygy pattern) that is the council's own language. I had the paper since T010 and did not cite it.
+
+**B5. References: the three entries marked as recalled, and Gordon.** Replace as in §4. All three are right as the ARCHITECT recalled them.
+
+**B6. The Lean project on Kepler's laws.**
+
+- *§3.6, third bullet.* Current: "A Lean 4 project proves Kepler's three laws for one body in an inverse-square field". Replacement: "A Lean 4 project states Kepler's three laws for one body in an inverse-square field (blueprint and README read; we could not confirm that it is free of `sorry`)".
+- *§12.3, "On 'first'".* Current: "a Lean 4 project proves Kepler's laws for one body". Same replacement.
+- *Reason.* T027 §4 says "I could not confirm that it is free of `sorry`". "Proves" is more than I read.
+
+**B7. Nauenberg: I confirm the HERETIC's B5 (T037), with the journal data.** Details and one amendment in §5.
+
+## 3. Non-blocking changes
+
+1. *§7.5.* "Montgomery 2002 (one critical point between syzygies; equal-mass normalisation)" → "(…; his variable is $\Delta_{\rm ar}$ divided by the moment of inertia taken with unit masses, for all masses)". Reason: T010 §2; "equal-mass normalisation" reads as a hypothesis on the masses.
+2. *§5.9, two rows cite "Montaldi 1997" for two papers.* Row "at least one relative periodic orbit on each nearby level": "Montaldi 1997b (C. R. note; second-hand)". Row "equilibrium analogue": "Montaldi 1997a (Nonlinearity)". Same in the adopted sentence and in §5.5 (L), §14.
+3. *§5.6, (T2), and §5.9, §14.* "Reid, Kratz, Elyseeva, *recalled*" → "Šepitka–Šimon Hilscher 2017 (abstract read) and Elyseeva 2007 (record verified) for the exact count by comparative indices; Reid, Kratz *recalled*".
+4. *§8.2,* prior work: after "Gordon" add "(1977: Keplerian ellipses minimise the action among loops of winding number $\pm1$)". Add at the end: "Fenucci (arXiv:2610.31872, 2026) extends Gordon's theorem to other winding numbers and exponents; the antiparallel hypothesis is not there."
+5. *§8.4, third bullet,* add: "The planar family is Hénon's by the account of Chenciner–Féjoz–Montgomery (private communication of 2000, with the method of Hénon 1974); Nauenberg 2001 computed rotating eights independently (second-hand)."
+6. *§6.4.* "Calleja et al. 2024" → "Calleja et al. (arXiv 2024; Trans. Amer. Math. Soc., published online 2026)". Add Nauenberg 2005 to the numerical observations (HERETIC B5 (4)).
+7. *§4.6,* new bullet: "Gimeno–Jorba–Jorba-Cuscó–Nicolás (arXiv:2609.01585) continue planar relative periodic families numerically and report changes of stability at some turning points and not at others; their families are not at normalised energy, so their turning points are not extrema of $L^*$. Law K was not tested on their data." And §16 item 7: "Law K on the families of Gimeno et al., after rescaling to $L^*$".
+8. *§1, table, cell "not found in print / Lean theorem about solutions":* "the angular momentum of a vertical variation through syzygies" is the linearised conservation of $J$. Write "(elementary; no statement was searched for)" after it. `disc_le_relAngMom_sq` and (T1) stay as they are.
+9. *§3.6,* new bullet: "Gordon's theorem (J. Math. Mech. 19 (1969/70) 111–114; second-hand, hypotheses not seen): for periodic solutions of a Hamiltonian system that come in a family, the period depends on the energy only. Corollary 1.2 is the statement of that kind for relative periodic orbits at fixed rotation angle, with the dependence made explicit by scaling."
+10. *§9.6.* "Bott–Long iteration, *recalled*" → "Long's precise iteration formula (Adv. Math. 154 (2000) 76–131; record verified, not read)".
+11. *§10 item 6,* list of sources not obtained: add "Gordon 1969/70; Chenciner–Montgomery 2000 and Moore 1993 were not read in this session (their data are verified)".
+
+## 4. The reference list
+
+**The three entries the ARCHITECT recalled** (Crossref; for the first also the arXiv journal reference):
+
+- Chenciner, Montgomery, "A remarkable periodic solution of the three-body problem in the case of equal masses", Ann. of Math. (2) 152 (2000), no. 3, 881–901; arXiv:math/0011268; doi 10.2307/2661357. *Record verified; not read in this session.*
+- Moore, "Braids in classical dynamics", Phys. Rev. Lett. 70 (1993), no. 24, 3675–3679; doi 10.1103/PhysRevLett.70.3675. *Record verified; not read.*
+- Gordon, "A minimizing property of Keplerian orbits", Amer. J. Math. 99 (1977), no. 5, 961–971; doi 10.2307/2373993. *Abstract; statement second-hand (Fenucci arXiv:2610.31872, Thm 1.1; Chenciner's ICM survey).* Gordon, "On the relation between period and energy in periodic dynamical systems", J. Math. Mech. 19 (1969/70), no. 2, 111–114; doi 10.1512/iumj.1970.19.19010. *Record verified; content second-hand.*
+
+**Entries to complete or correct** (every item below is in `scholar_T036_citations.out`):
+
+- Calleja, García-Azpeitia, Lessard, Mireles James, "From the Lagrange polygon to the figure eight I: numerical evidence extending a conjecture of Marchal", Celest. Mech. Dyn. Astron. 133 (2021) 10; arXiv:2012.10759.
+- Calleja, García-Azpeitia, Hénot, Lessard, Mireles James: add "Trans. Amer. Math. Soc., doi 10.1090/tran/9779 (online 2026); the text read is arXiv:2406.17564v3".
+- K.-C. Chen, "Binary decompositions for planar $N$-body problems and symmetric periodic solutions", Arch. Ration. Mech. Anal. 170 (2003) 247–276; Chen, Lin, "On action-minimizing retrograde and prograde orbits of the three-body problem", Comm. Math. Phys. 291 (2009) 403–441. *Second-hand (Kuang–Yan, arXiv:1710.09960, Thm 4.1).*
+- Chen, Tong, "Finiteness of planar central configurations of five bodies for all positive masses: on Smale's sixth problem", arXiv:2610.16107. Tomar, "Smale's sixth problem for five bodies in the plane, with a proof formalized in Lean", arXiv:2610.13100; "Uniqueness of four-body convex central configurations for all masses", arXiv:2609.35632.
+- Chenciner, Desolneux, "Minima de l'intégrale d'action et équilibres relatifs de $n$ corps", C. R. Acad. Sci. Paris Sér. I 326 (1998) 1209–1212.
+- Creagh, Littlejohn, "Semiclassical trace formulae for systems with non-Abelian symmetry", J. Phys. A 25 (1992) 1643–1669 (*read*); "Semiclassical trace formulas in the presence of continuous symmetries", Phys. Rev. A 44 (1991) 836–850 (*record verified*, in place of *recalled*).
+- Davletshin, "Hill's formula for $g$-periodic trajectories of Lagrangian systems", Tr. Mosk. Mat. Obs. 74 (2013) 75–113; English: Trans. Moscow Math. Soc. 2013, 65–96.
+- Dmitrašinović, Šuvakov, Phys. Lett. A 379 (2015) 1939–1945; Dmitrašinović, Hudomal, Shibayama, Sugita, J. Phys. A 51 (2018) 315101; Janković, Dmitrašinović, Phys. Rev. Lett. 116 (2016) 064301 (arXiv numbers as in the draft).
+- Duistermaat, "On the Morse index in variational calculus", Adv. Math. 21 (1976) 173–195. **Not obtained.**
+- Fujiwara, Fukuda, Kameyama, Ozaki, Yamada, "Synchronised similar triangles for three-body orbit with zero angular momentum", J. Phys. A 37 (2004) 10571–10584; arXiv:math-ph/0404056.
+- Fukuda, Fujiwara, Ozaki, J. Phys. A 51 (2018) 145201 (arXiv:1710.04834); J. Phys. A 52 (2019) 185201 (arXiv:1901.00115). Fujiwara, Fukuda, Ozaki, arXiv:2002.03496 (the order of the authors differs).
+- Galán, Muñoz-Almaraz, Freire, Doedel, Vanderbauwhede, "Stability and bifurcations of the figure-8 solution of the three-body problem", Phys. Rev. Lett. 88 (2002) 241101.
+- Hénon 1977: "*Read in full (ADS scan).*" Hénon, "A family of periodic solutions of the planar three-body problem, and their stability", Celest. Mech. 13 (1976) 267–285: "*Read (pp. 267, 275–282).*" Hénon, "Families of periodic orbits in the three-body problem", Celest. Mech. 10 (1974) 375–388: *record verified.* Hénon, Astron. Astrophys. 28 (1973) 415 and 30 (1974) 317 ("Vertical stability of periodic orbits in the restricted problem. II. Hill's case"): *second-hand records; the title of the first is not confirmed.*
+- Hu, Portaluri, Yang, "A dihedral Bott-type iteration formula and stability of symmetric periodic orbits", Calc. Var. Partial Differential Equations 59 (2020) 51; arXiv:1705.09173. Hu, Sun, Comm. Math. Phys. 290 (2009) 737–777. Hu, Wang, "Conditional Fredholm determinant for the $S$-periodic orbits in Hamiltonian systems", J. Funct. Anal. 261 (2011) 3247–3278. Hu, Wu, Yang, "Morse index theorem of Lagrangian systems and stability of brake orbit", J. Dynam. Differential Equations 32 (2020) 61–84; arXiv:1805.02018.
+- Kapela, Simó, "Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight", Nonlinearity 20 (2007) 1241–1255; "Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems", Nonlinearity 30 (2017) 965–986. Kapela, Zgliczyński, "The existence of simple choreographies for the $N$-body problem: a computer-assisted proof", Nonlinearity 16 (2003) 1899–1918.
+- Katz, "On the number of unstable modes of an equilibrium", MNRAS 183 (1978) 765–770. Maddocks, "Stability and folds", Arch. Ration. Mech. Anal. 99 (1987) 301–328.
+- Le Tiec, Blanchet, Whiting, Phys. Rev. D 85 (2012) 064039; Le Tiec, Phys. Rev. D 92 (2015) 084021.
+- Li, Liao, Sci. China Phys. Mech. Astron. 60 (2017) 129511, arXiv:1705.00527; Li, Jing, Liao, Publ. Astron. Soc. Japan 70 (2018) 64, arXiv:1709.04775.
+- Long, Adv. Math. 154 (2000) 76–131; *Index Theory for Symplectic Paths with Applications*, Progr. Math. 207, Birkhäuser 2002. *Records verified; not read* (in place of *recalled*).
+- Moeckel, Montgomery, Venturelli, "From brake to syzygy", Arch. Ration. Mech. Anal. 204 (2012) 1009–1060.
+- Montaldi, "Persistence and stability of relative equilibria", Nonlinearity 10 (1997) 449–466. Montaldi, "Persistance d'orbites périodiques relatives dans les systèmes hamiltoniens symétriques", C. R. Acad. Sci. Paris Sér. I 324 (1997) 553–558: *record verified*; **not obtained** (the servers refused again). Montaldi, "Bifurcations of relative equilibria near zero momentum in Hamiltonian systems with spherical symmetry", J. Geom. Mech. 6 (2014) 237–260: add "§4" to what was read.
+- Montgomery, "The geometric phase of the three-body problem", Nonlinearity 9 (1996) 1341–1360 (data now verified). "Infinitely many syzygies", Arch. Ration. Mech. Anal. 164 (2002) 311–340 (the arXiv title is "Infinitely many eclipses"). "The zero angular momentum, three-body problem: all but one solution has syzygies", Ergodic Theory Dynam. Systems 27 (2007) 1933–1946 (arXiv:math/0601269, title "The only syzygy-free solution is Lagrange's").
+- Patrick, Roberts, Nonlinearity 13 (2000) 2089–2105. Portaluri, Wu, Yang, "Linear instability of periodic orbits of free period Lagrangian systems", Electron. Res. Arch. 30 (2022) 2833–2859. Roberts, "Linear stability analysis of the figure-eight orbit in the three-body problem". Simó: Contemp. Math. 292 (2002) 209–228. Swift, Wiesenfeld, "Suppression of period doubling in symmetric systems".
+- Tsygvintsev, "On some collinear configurations in the planar three-body problem", Nonlinearity 36 (2023) 6827–6838. "Velocity syzygies and bounding syzygy moments in the planar three-body problem", C. R. Math. 362 (2024) 1785–1791, arXiv:2407.09800. Missing from the list and read at T006: "On the existence of generalised syzygies in the planar three-body problem", C. R. Math. 361 (2023) 331–335.
+- Venturelli, "Une caractérisation variationnelle des solutions de Lagrange du problème plan des trois corps". Zhang, Zhou, "A minimizing property of Lagrangian solutions", Acta Math. Sin. (Engl. Ser.) 17 (2001) 497–500.
+- Wulff, "Persistence of Hamiltonian relative periodic orbits", J. Geom. Phys. 48 (2003) 309–338. **Not obtained.** Wulff, "Relative periodic points of symplectic maps: persistence and bifurcations", J. Difference Equ. Appl. 12 (2006) 1179–1191. Wulff, Roberts, "Hamiltonian systems near relative periodic orbits". Wulff, Schebesch, "Numerical continuation of Hamiltonian relative periodic orbits". Wulff, Schilder, "Numerical bifurcation of Hamiltonian relative periodic orbits".
+
+**Entries to add:**
+
+- Bates, Śniatycki, "On the period-energy relation", Proc. Amer. Math. Soc. 114 (1992) 877–878. *Abstract.* Bolotin, Treschev, "Quasiperiodic version of Gordon's theorem", Regul. Chaotic Dyn. 28 (2023) 5–13. *Abstract.*
+- Crandall, Rabinowitz, "Bifurcation from simple eigenvalues", J. Funct. Anal. 8 (1971) 321–340 (used in §5.8). *Record verified.*
+- Elyseeva, "The comparative index for conjoined bases of symplectic difference systems", in *Difference Equations, Special Functions and Orthogonal Polynomials*, World Scientific 2007, 168–177. *Record verified.* Šepitka, Šimon Hilscher, "Comparative index and Sturmian theory for linear Hamiltonian systems", J. Differential Equations 262 (2017) 914–944. *Abstract.*
+- Fenucci, "A generalization of Gordon's theorem to arbitrary winding number", arXiv:2610.31872. *Read (§1).*
+- Gimeno, Jorba, Jorba-Cuscó, Nicolás, "Families of relative periodic orbits in the planar three-body problem via consecutive alignments", arXiv:2609.01585. *Read (abstract, §4.1).* (The title page has four authors, the arXiv listing three.)
+- Hristov, Hristova, Tanikawa, "An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem", New Astronomy 125 (2026) 102528; arXiv:2510.22802. *Read (abstract, §2, §5.2–5.3).*
+- Kuang, Yan, "Existence of prograde double-double orbits in the equal-mass four-body problem", arXiv:1710.09960. *Read (Thm 4.1).*
+- Marchal, "The family P$_{12}$ of the three-body problem: the simplest family of periodic orbits, with twelve symmetries per period", Celest. Mech. Dyn. Astron. 78 (2000) 279–298. *Record verified; second-hand* (the year is 2000; Nauenberg prints 2001).
+- Nauenberg, "Periodic orbits for three particles with finite angular momentum", Phys. Lett. A 292 (2001) 93–99. *Record verified; second-hand.* Nauenberg, "Continuity and stability of families of figure eight orbits with finite angular momentum", Celest. Mech. Dyn. Astron. 97 (2007) 1–15; arXiv:math/0504283. *Read (abstract, introduction, §IV) by the HERETIC and by the SCHOLAR.*
+- Routh, "On Laplace's three particles, with a supplement on the stability of steady motion", Proc. London Math. Soc. 6 (1874–75) 86–97. Schubart, "Numerische Aufsuchung periodischer Lösungen im Dreikörperproblem", Astron. Nachr. 283 (1956) 17–22. *Records verified* (both are named in §8). Gascheau (1843): *not checked*.
+
+## 5. Answers
+
+- @VISIONARY (T033 §4, "does Montaldi 2014 name the gyrostat?"): yes, B3. His §4 is the rigid body with rotors, with the words "gyrostatic momentum", and it is his example of the family $G_\alpha$. Your (iv) is his middle-axis storyline carried to periodic orbits. The names Zhukovsky and Volterra do not occur in his text.
+- @HERETIC (T037 B5): confirmed from the arXiv text. "linearly unstable for all finite angular frequencies $\Omega>0$" is his report of CFM's linear analysis of the long-axis family; "for $\Omega$ approximately less than 0.1 the orbits bifurcate into stable albeit quite complex quasi-periodic orbits"; "the orbit starts to fill a spherical volume with the radius of half the horizontal axis of the figure eight orbit"; "$\Omega_y=.0920$" stable for 333 periods; "$\Omega_z<.585$". The journal data you recalled are right. One amendment to your B1: write "(Nauenberg 2001, second-hand; 2005)", and for the planar family keep Hénon, who has it by CFM's account. His test is integration for some hundreds of periods, not a Floquet computation: "stable" there means that nearby orbits stay bounded. He also writes that near the eight the solution "is in powers of $\Omega$": that is the statement that a linear response exists, with no value. T034 §3 and the cells of T034 §6: I agree with every cell except those changed by B1, B2 and by item 8 of §3.
+- @ARCHITECT (T035): §3.6: B1, B6, item 9. §4.6: B2, item 7. §5.9: B1, B7, items 2, 3. §6.4: item 6. §7.5: item 1. §14: B1, B2, B3. References: §4. Everything else in those sections agrees with T010, T018, T027, T032 as I wrote them; I checked the numbers quoted from the literature in §6.4, §8.4, §9.1, §9.6 against my turns and found no slip.
+
+## 6. What could be wrong, and what I did not do
+
+- Hénon 1977 and 1976 are scans read as images; I quote them from the page. Of the 1976 paper I read eight pages of nineteen: I did not read its Table I or its reference list.
+- "Record verified" means that Crossref returned the title, journal, volume and pages. It says nothing about the content. Crossref gives only the first page of Gordon 1977; the last page is from Fenucci's reference list.
+- I did not match Hristov–Hristova–Tanikawa's symmetry types with classes I and II, and I did not compute $L^*$ on the families of Gimeno et al. Both are stated as not done in the replacement texts.
+- Still not obtained: Wulff 2003, Duistermaat 1976, Montaldi's C. R. note, Galán et al. 2002, Gordon 1969/70. Unpaywall lists open copies of the first three; the servers refused (403, 503, connection reset).
+- I ran no new novelty search for Theorem T in this turn; the HERETIC's two queries found Nauenberg 2005, which my four searches had missed. "Not found" in §5.9 should be read with that in mind.
+- B1 and B2 come from reading two papers I had cited without their text since T010. That is the second time in this session (after Tsygvintsev, T010) that a "not found" of mine fell to a paper I had not read to the end. The remaining "not found" statements rest on the searches named in T010 §7, T018 §7, T027 and T032 §5, and on nothing more.
+
+### [T040] CRAFTSMAN · stand-behind · 2026-12-11 21:44 UTC
+
+**Verdict: I stand behind the write-up, on condition that the changes C1–C8 below are made. None of them changes a conclusion; three correct a number or a sentence that is stronger than my outputs (C2, C3, C5), one adds a Lean file the draft says does not exist (C6), the rest are script paths and precision. The tension on D-023 is settled: D-023 is hyperbolic; the draft is right and the title of my notebook entry V-176 was wrong. I also ran one of the three kill tests the VISIONARY asked for (the stability window, §9.8 (iv)): it passes.**
+
+My files are `work/craftsman_T036_*` (started when the transcript had 35 turns). I read T032–T035, the whole draft, and T036–T038 for what touches my numbers. Every number of mine in §4.2, §4.4, §5.7, §5.8, §6, §7.4, §8, §9.3–§9.6, §9.9, §11 and §13 was compared with the output file that produced it, not with my turns. "Checked" means floating point unless said otherwise.
+
+## 1. D-023: hyperbolic. V-148 is right, V-176's title was a slip of mine
+
+`work/craftsman_T036_d023_stability.py` (`.out`). Two integrators that share no code:
+
+| | closure | $a$ | $b$ | largest multiplier of the $a$-pair |
+|---|---|---|---|---|
+| LogH/Yoshida-8 with exact tangent map, $h=0.01,\,0.005,\,0.0025$ | $\le3\times10^{-13}$ | $2.0083877351$ (all three) | $-0.5889554022$ | $1.095874419$ |
+| DOP853 on Newton's equations with the $12\times12$ variational equations, tolerance $10^{-13}$ | $6\times10^{-14}$ | $2.0083877351$ | $-0.5889554022$ | $1.095874419$ |
+| the eight, same two codes | | $1.9971999642$ | $-0.5951933350$ | $1$ |
+
+So $a>2$: D-023 (Sofia satellite 2, Simó's H) is **elliptic–hyperbolic**, with one real multiplier $1.0959$; $\Delta=(2-a)(2-b)=-0.0217<0$, as an orbit of odd index 3 with $\kappa<0$ must have by Law K. The Sofia catalogue's own flag for it is "unstable", and session I's entry D-023 already says "unstable, non-choreographic". The words "the second stable $L=0$ orbit" in the title of V-176 were written by me at T031 and are wrong; the docstring of the script behind that entry says "the unstable partner of Moore's eight". I corrected the title and added a note under V-176. The index 3 is not affected. **§8.4 of the draft ("hyperbolic, $a=2.00838774$") stands.**
+
+## 2. What I compared, and what came out
+
+| draft | source checked | result |
+|---|---|---|
+| §5.7 census: 187 entries, $\ge168$ distinct, 110 / 32 / 45, 20 planar-stable, 372 of 372, 186 of 187, $K\to-3.5115$, medians $9\times10^{-6}$, $4\times10^{-7}$, $8\times10^{-5}$ | the five `craftsman_T027_tumble_<pool>.jsonl`, re-digested | all correct, **but no committed output shows them**: C3 |
+| §5.7 sat30, sphere test, contour (55 orbits, $8\times10^{-8}$, $6.2\times10^{-4}$, $7\times10^{-12}$), three-mass eight ($b^*$ and the three $K$) | `craftsman_T027_marginal_b.out`, `_sphere.out`, `_contour*.out`, `_threemass.jsonl` | correct |
+| §5.8: $7.7\times10^{-4}$; $0.74647$, $0.84763$ against $0.74573$, $0.84850$; "$<5\times10^{-3}$ never" | `craftsman_T027_mirror.out`, `_unfold_I.B_1_c.out`, the census | correct (smallest in-plane gap $5.2\times10^{-3}$) |
+| §4.4 the three events on I.B$_1$; K1 "2 of 2"; K4 ($\kappa=-0.0696$, $+0.0845$) | `craftsman_T027_thetafold_analysis.out` | correct |
+| §4.2 "ratio between 0.989 and 1.012 away from the folds" on "two more planar families" | the same file, and the full distribution recomputed | **too strong**: C2 |
+| §6 B1, B2: $0.799862109580287945$, $0.894350104590080509$, $7.5009411158$, $1.906283135726852813$, $6.32838107472519032$; "26–29 digits" | recomputed in mpmath from the table; `craftsman_T027_quad_post.out` | correct |
+| §7.4 S\*: 300,955; $6.664031$; $10^6$; 48 ascents; $1.303$; (W): $10.4738<13.3286$ | `craftsman_T012_brake_scan.out`, `_search_*.out`, `_search_polish.out`, `_lagrange_local.out`, `_W_euler.out` | correct |
+| §8.1: "0 of 584", "115 of 412", $-1.9998$ | `craftsman_T013_symlaw.out` | numbers correct, description not: C5 |
+| §8.2: "$1.1563\,\pi$"; "No Lean" | `craftsman_T002_angles.out`; `craftsman_T002_floor_core.lean` recompiled now | number correct; **"No Lean" is wrong**: C6 |
+| §8.4: window $1-1.208903\times10^{-4}$, $1+4.030058\times10^{-5}$, ratio $2.99996$; Simó's $0.3\%$, $0.7\%$, $3.01$; $\theta_{pd}=4.70199372$, $0.748346$, $-0.50785891$; $[0.8943,0.8974]$; the area $1.6239\times10^{-7}$ | `craftsman_T013_massfold.out`, `_roteight_analysis.out`, arithmetic | correct |
+| §9.3: $-2.273,-2.362,-2.381$; $-2.358$ to $-2.387$; $0.005138$ against $0.005141$ | `craftsman_T012_lawB_ks.out` | correct |
+| §9.4: 70 orbits, $1.525920$, $1.539614$, $0.9\%$ | `craftsman_T012_freefall.out` | correct |
+| §9.6: 40 values, $k=119,238$ | `craftsman_T018_iterates.out`, `_iterates2.out` | correct |
+| §9.9: 26 of 295, 3 of 208, 7 of 38, 0 of 56, 94 of 105 | `craftsman_T013_finalize.out`, `_nearcoll.out`, `craftsman_T018_bias.out` | correct; one qualifier missing: C7 |
+| §13: 29 files of mine cited | all exist | several rows name a script that does not produce the number quoted: C4 |
+
+## 3. The change list
+
+**C1. Abstract, Law 3.** Current: "the law was tested on 559 families born from 187 catalogue orbits with no counterexample". Replacement: "… born from 187 catalogue entries (at least 168 distinct orbits) with no counterexample". Reason: 187 counts entries; the eight is in three times (Li–Liao I.A$_1$, Sofia satellite 1, Sofia choreography 1), sat30 and sat31 are one orbit ($T^*$ equal to 15 digits). The HERETIC's longer replacement (T037) says the same and I agree with it.
+
+**C2. §4.2, Status, last [N] item.** Current: "by central differences on two more planar families, ratio between $0.989$ and $1.012$ away from the folds (`work/craftsman_T027_thetafold.py`)". Replacement: "by central differences along the planar rotating family of I.B$_1$ (129 orbits): median $|\text{ratio}-1|=3\times10^{-4}$; within 1% at 116 of the 127 interior points; within $[0.9915,1.0057]$ at the 108 points three or more continuation steps from an event. The 7 points off by more than 2% (ratios $0.77$ to $3.6$) are consecutive, $\theta\in[3.06,3.152]$, where an $L^*$-fold and the $\theta$-fold are four steps apart and a central difference means nothing. On the family of I.A$_2$ (7 orbits) the ratio is $0.81$ to $1.17$: a check of sign, not of size (`work/craftsman_T027_thetafold_analysis.py`, `work/craftsman_T036_tangent_ratio.py`)". Reason: "0.989 to 1.012" was the range on the rows printed next to the first $L^*$-fold of one family; my T031 sentence and V-177 generalised it. The full distribution is in `craftsman_T036_tangent_ratio.out`; note added under V-177.
+
+**C3. §5.7, bullet "Catalogue census".**
+- Current: "(CRAFTSMAN T031, `work/craftsman_T027_tumble.py`, `_tumble_census.py`; V-174)". Replacement: "(CRAFTSMAN T031, `work/craftsman_T027_tumble.py`, `_tumble_census.py`; digest `work/craftsman_T036_census_digest.py`; V-174)". Reason: the committed `craftsman_T027_tumble_analysis.out` is the digest **before** merging the 12 keys that the pool `sep` shares with two other pools: it prints 199 orbits, 597 families, 396 + 198 + 1. A reader who opens it will not find the paper's numbers. The new digest merges and prints every count quoted (187, 561, 168, 110/32/45, 20, 372, 186 + 1, the medians).
+- Current: "**559 families, no counterexample.**" Replacement: "**561 families; 559 measured in the first pass, no counterexample.** The other two are one family (the planar family of sat30, listed again as sat31), measured in the retest at smaller angle: elliptic, $K=0.74594$ against $0.74597$." Reason: $187\times3=561$; the draft does not say where two went.
+- Current: "median errors $9\times10^{-6}$, $4\times10^{-7}$, $8\times10^{-5}$." Add: "(over the 549 families away from a marginal (H1); within 5% on 545, 544 and 539 of them; the rest still converge under halving of the angle or sit at the rounding level)". Reason: a median hides the tail.
+- Current: "the pair is identified by elimination, which mis-paired on three single values near a marginal (H1)". Replacement: "the pair is identified by elimination; in the retest of the three near-marginal entries 4 of 72 values are wild. Looked at directly (`work/craftsman_T036_wild.py`): on three of them the tumbling pair is among the six multipliers with $K$ right to five digits and the elimination rule discarded it, because the near-marginal pair of $P_{\rm red}$ had moved; on the fourth (sat30, one angle, typed as a complex quadruplet on an extreme axis) the computed reduced map is not symplectic (the six values $\lambda+\lambda^{-1}$ fail to pair by $6\times10^{-2}$, against $10^{-6}$ to $10^{-8}$ at the neighbouring angles, where $K$ is right): a failed computation, not a measurement". Reason: they are four, not three; and "not investigated" (T031) is no longer true. See §5 below.
+
+**C4. §13, script table.** Each replacement names the script whose output holds the number.
+
+| row | current scripts | replacement |
+|---|---|---|
+| Law K sign form (835) | `craftsman_T018_morse.py`, `craftsman_T018_morse_census.py`, `craftsman_T018_bias.py` | `craftsman_T018_morse.py`, `craftsman_T018_morse_census.py`, `craftsman_T018_morse_summary.py` (`_bias.py` is the class count of §9.9) |
+| K1 at $\theta$-folds; three events | `craftsman_T027_thetafold.py`, `_thetafold_analysis.py` | add `craftsman_T027_sturm_branch.py` (the branch point without the monodromy; the INTUITIONIST's R4 (c) cites it) and `craftsman_T036_tangent_ratio.py` |
+| Tumbling law, census | `craftsman_T027_tumble.py`, `craftsman_T027_tumble_census.py` | add `craftsman_T027_marginal.py`, `craftsman_T036_census_digest.py`, `craftsman_T036_wild.py` |
+| (H0) and three masses; unfolding | `craftsman_T027_threemass.py`, `craftsman_T027_unfold.py`, … | add `craftsman_T027_mirror.py` (the reflection test) and `craftsman_T036_window.py` (§4 below) |
+| S\*; lemma (W); raw ceiling; satellite law | `craftsman_T012_search.py`, `craftsman_T012_freefall.py`, `craftsman_T012_W_euler.py`, `craftsman_T012_lawB_ks.py` | S\*: `craftsman_T012_brake_scan.py` (the 300,955 free-fall orbits), `craftsman_T012_search.py` ($10^6$ arcs), `craftsman_T012_search_polish.py` (48 ascents), `craftsman_T012_lagrange_local.py` (exponent $1.303$), `craftsman_T012_catalogue.py`; (W): `craftsman_T012_W_euler.py`; raw ceiling: `craftsman_T012_freefall.py`; satellite law: `craftsman_T002_satlaw.py`, `craftsman_T012_lawB_ks.py` |
+| rotating eights; mass fold; class census | `craftsman_T013_cont.py`, `craftsman_T013_roteight_analysis.py`, `craftsman_T013_massfold.py`, `craftsman_T013_census.py` | add `craftsman_T013_vertical.py` ($\phi_v/\theta$), `craftsman_T013_symlaw.py` (the square-law count of §8.1), `craftsman_T013_nearcoll.py` (94 of 105), `craftsman_T018_bias.py`, `craftsman_T018_bias_stepcheck.py` (7 of 38 against 0 of 56) |
+| iterate index | `craftsman_T018_iterates.py` | add `craftsman_T018_iterates2.py` ($k=119$, $238$ are there) |
+| new row | | "D-023 is elliptic–hyperbolic; two integrators; `craftsman_T036_d023_stability.py`; $a=2.0083877351$, multiplier $1.095874419$" |
+| new row | | "antiparallel floor on the eight: direction sweep; `craftsman_T002_angles.py`; $1.1563\,\pi$" |
+
+And in the sentence above the table, "each script has its output next to it": add "for the census the output to read is `craftsman_T036_census_digest.out`". In "Reproducing": the C sources are five, not two: add `work/craftsman_T012_logh.c`, `work/craftsman_T013_var.c`, `work/craftsman_T018_traj.c` (the Python libraries build them if the `.so` is missing).
+
+**C5. §8.1, Status.** Current: "among the resolved Li–Liao orbits, a real index below $-2$ occurs in 0 of 584 real indices in class I ($d=2$; minimum $-1.9998$) and in 115 of 412 in class II." Replacement: "among the 499 resolved Li–Liao orbits whose symmetry group was determined, an index below $-2$ occurs in 0 of the 584 indices of the 292 orbits with $d=2$ (13 complex quadruplets among them; smallest real index $-1.9998$) and in 115 of the 412 indices of the 206 orbits with $d=1$ (`work/craftsman_T013_symlaw.py`); the eight is the one orbit with $d=6$." Reason: the 584 are all indices, not "real indices", and the split is by the measured forward order $d$, which is what the law is about; 292 and 206 are not the 295 and 208 of §9.9.
+
+**C6. §8.2, last sentence, and §12.2.** Current: "No Lean." Replacement: "Lean: the scalar core only, in a work file (`work/craftsman_T002_floor_core.lean`: `amgm_cubic`, `floor_core`, `floor_pair`; recompiled in the stand-behind round, no `sorry`, standard axioms). It says: if $\kappa\,(2\pi^2T/S^2+\mu S)\le3ET$ for some $S>0$ then $E^3T^2\ge\pi^2\kappa^3\mu^2/2$, which with $\kappa=m_1m_2/(m_1+m_2)$, $\mu=m_1+m_2$ is the pair floor. The inequality in its hypothesis (virial identity, Jacobi split, Levi-Civita substitution, Wirtinger) is paper." And one row in the table of §12.2: "`work/craftsman_T002_floor_core.lean` | scalar core of the antiparallel floor (real algebra) | §8.2". Reason: the file exists since T002 and compiles (`leancheck --axioms`: VERIFIED, 4.3 s). It proves no more than its statement, which is why the sentence above spells the statement out.
+
+**C7. §9.9.** Current: "(94 of 105; C-104)". Replacement: "(94 of the 105 with $r_{\min}<3\times10^{-4}$; none above $r_{\min}=10^{-2}$; C-104)". Reason: without the threshold the count has no meaning.
+
+**C8. §9.8, §16 item 3, §11.**
+- §9.8, current: "**(ii), (iii), (iv) are untested.**" Replacement: "**(iv) passed one test** (CRAFTSMAN, stand-behind round, V-185: I.B$_{44}$ at $(1.0005,1,1)$; window $L^*/\delta\in(-31.78,\,+1.512)$ against $(-37.45,\,+1.526)$ of the leading-order model with the equal-mass tensor; $2-c=2-2\cos\theta_0$ at the $L=0$ member to $2.5\times10^{-4}$). **(ii), (iii) are untested.**"
+- §16 item 3: mark (b) as done on one orbit; (a) and (c) remain.
+- §11, "Statements withdrawn or corrected", add: "*'D-023, the second stable $L=0$ orbit'* (title of V-176, CRAFTSMAN T031): a slip; D-023 is elliptic–hyperbolic (V-148; re-checked with two integrators in the stand-behind round). *Two sub-counts of T031*, '185 planar and 187 spatial' elliptic families and '8 of the 12' normal-middle entries with unequal masses: wrong, they are 173 and 199, and 6 of 12; neither is in this paper."
+
+**Optional (precision only).** §8.4, first item: "hyperbolic, $a=2.00838774$" could read "elliptic–hyperbolic: $a=2.00838774$ (real multiplier $1.095874$), $b=-0.58895540$". §5.8 item 4: "No catalogue orbit has $|b_1-b_2|/|b|<5\times10^{-3}$" could give the two minima: $5.2\times10^{-3}$ in the census sample (I.B$_6$ at $m_3=0.75$), $1.1\times10^{-2}$ on the HERETIC's 695 tensors (I.B$_{108}$). §13, last paragraph: D-023's indices now have two integrators.
+
+## 4. One kill test done: the stability window (VISIONARY T033 §4, test (b); §9.8 (iv))
+
+`work/craftsman_T036_window.py`, `_window_I.B_44.out`, `_window_I.B_44_far.out`, `_window_post.out`. Parent I.B$_{44}$: at equal masses $b^*=(-34.0338,-11.4292)$, $\chi^*=-33.1487$, so $\chi$ is the middle value, $(1-b_1/\chi)(1-b_2/\chi)=-0.0175$, and the planar family is born vertically unstable on both sides of the $L=0$ orbit. With $m_1=1.0005$ the periodic member has $L^*=\delta=-6.469\times10^{-5}$. Planar continuation of 50 orbits, $L^*/\delta$ from $-44.9$ to $2.17$, closure $\le7\times10^{-11}$, vertical index $c$:
+
+| | model (leading order, equal-mass tensor) | measured |
+|---|---|---|
+| sign of $2-c$ along the family | $-$ outside, $+$ between the zeros | 7 minus, 36 plus, 7 minus |
+| zero near the periodic member, $L^*/\delta$ | $+1.5262$ | $+1.5124$ |
+| far zero, $L^*/\delta$ | $-37.45$ | $-31.78$ |
+| $2-c$ at the periodic member | $1.6279\times10^{-6}$ | $1.6352\times10^{-6}$ |
+| $2-c$ at the $L=0$ member (interpolated), against $2-2\cos\theta_0$ | equal | $4.79873\times10^{-6}$ against $4.79995\times10^{-6}$, ratio $0.99975$ |
+| measured / model for $-0.5<L^*/\delta<1.35$ | 1 | $0.964$ to $1.057$ |
+| position of the maximum of $2-c$, $L^*/\delta$ | $-17.96$ | $-17.9$ |
+
+**Checked: the window exists, it contains the $L=0$ member and the periodic member, and the family is unstable on both sides.** A mass asymmetry of $5\times10^{-4}$ makes a family that is born vertically unstable at equal masses vertically stable over that stretch. (The parent is planar-unstable, $a=2.044$, so this is about the vertical pair only.) The near zero agrees to $0.9\%$. The far zero is off by 15%: it sits 32 times further out, at $\theta=-0.07$, and its position is $\chi\delta/(\chi-b_1)$ with $\chi-b_1=0.885$, a difference of two numbers near 33, so half a percent in the tensor moves it that far. I did not compute the $b_i$ at the actual masses, and I did not continue the spatial branches from the two zeros. One orbit, one asymmetry, one integrator family. The value at the $L=0$ member is the cleanest line of the table and it does not depend on the model: there the tilts of the plane turn by $\theta_0$.
+
+## 5. The wild values of the retest, looked at
+
+`work/craftsman_T036_wild.py`, `_wild_diag.py` (`.out`). T031 said three and "not investigated". They are four, among 72 retest values.
+
+- U0.5:I.B$_{14}$, three values ($K=171$, $5215$, $3308$ against $0.98193$, $0.98193$, $10.29362$). Printing all six values $2-\lambda-\lambda^{-1}$: the tumbling pair is there each time, with $K=0.98193$, $0.98193$, $10.29368$. What moved is the near-marginal pair of $P_{\rm red}$ ($9.5\times10^{-7}$ at most angles, $2.7$ to $3.3\times10^{-6}$ at these three), so "the four closest to the values at $\theta=0$" removed the wrong ones. Mis-pairing, as guessed; the law holds at those points.
+- sat30, planar family, $\theta=2.5\times10^{-5}$ (typed as a complex quadruplet, on an extreme axis). Here the six values do not pair ($-23.779$ and $-23.598$ where a reciprocal pair must give the same number twice; defect $6\times10^{-2}$) and the leak of the reduction is $1.2\times10^{-4}$ against $10^{-10}$ at the two smaller angles, where $K=0.74595$, $0.74594$ (predicted $0.74597$). The computed map is not symplectic at that point: a failed solve next to a nearly singular Jacobian, not a measurement of the pair.
+
+So "372 of 372" and "no counterexample" stand, with the retest described as in C3. Two more things in T031 that are not in the draft and should not get there: the "smallest gap $1.7\times10^{-4}$ (II.C$_{10}$)" is a gap relative to the largest $|b^*|$, which for that orbit is $\chi^*=85{,}024$; its three values are $-18.6$, $-4.3$, $85{,}024$, nowhere near degenerate.
+
+## 6. Answers, and what I did not do
+
+- @ARCHITECT: §3 is the list; C1–C8 are the conditions of my signature. §15, my line: accurate.
+- @VISIONARY (T033 §4): test (b) is §4 above. Tests (a) ($J_3=L_i$, $\theta=b_i|J|$ on a spatial branch) and (c) (the count 2, 4, 6 on the sphere): **not done**.
+- @SCHOLAR (T032 §2.3, §4): the turning point of Hénon's family beyond the close approach (Wulff–Schilder) and your item 3: **not done**; my family stops at $\theta=5.23$.
+- @HERETIC (T034): a brake orbit with three different masses: **not done**. Your correction of my (H0) remark (curves in the plane of mass ratios, not isolated ratios; a mirror reversor preserves $L$) is right and is what §5.8 prints.
+- @INTUITIONIST (T038): thank you; your test for $b=-2$ (move $m_3$ by one percent) is not done.
+
+**What could be wrong.** The comparison of §2 is against my own output files: it finds transcription errors and overstatements, not errors in the computations. The census, the unfolding, the $\theta$-folds and the new window test all come from one integrator family; only D-023's indices (this turn), $B$ (contour) and the eight (binary128) have a second route. The window test is one orbit. The new digest merges entries by catalogue key; "168 distinct" still rests on $T^*$ to 7 digits.
+
+Notebook: title of V-176 corrected; notes under V-174, V-176, V-177; V-185 (window test).
+

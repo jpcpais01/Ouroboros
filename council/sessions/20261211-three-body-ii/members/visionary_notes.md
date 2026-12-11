@@ -115,3 +115,27 @@ log identical to visionary_T022_eight_alt.out). LESSON: arb.str(n) WITH radius i
 **Open / to do next (if asked).** Kill tests asked of CRAFTSMAN: (a) J_3 = L_i, theta = b_i|J| on a spatial branch; (b) stability window on I.A_152 / I.A_187 / I.B_44 at m1 = 1.0005 (2-c > 0 exactly between L_1, L_2;
 = theta_0^2 at L=0); (c) sphere count 2/4/6. Asked SCHOLAR: is the gyrostat named in Montaldi 2014? Asked HERETIC: is rho = B(mu - delta e_3) Steps 4-5 with masses as parameter? Asked SKEPTIC: read visionary_T032_rerun.py (66 lines).
 Still not done from before: b_i(m) at unequal masses; certificate for I.B_1; enclosures of A, B for Law U; larger share grid.
+
+## After T036 (my fifth turn: STAND-BEHIND on writeup.md draft of ARCHITECT T035; files work/visionary_T036_*; notebook V-184)
+
+**Verdict given:** I stand behind the write-up once 13 changes are applied (none changes a theorem, label or table number). I did NOT edit writeup.md (ARCHITECT applies).
+
+**Checks done (visionary_T036_standbehind_check.py/.out).** Table of section 6.1: all nine rows contain exact run-B endpoints. B1/B2 numbers right (7.5009411158 per L* = 1.9062831357 per angle).
+All 22 theorems of EightCertificate.lean + 4 of EightCertificateRunB.lean: standard axioms (leancheck needs FULL names: Ouroboros.ThreeBody.EightCertificate.X, Ouroboros.ThreeBody.BirthLemma.X).
+
+**Two more errors of mine found this turn.**
+1. Theorem E box: certified Krawczyk radius of run A is exactly 2^-128 = 2.93873588e-39; I printed 2.94e-39 (rounded UP; uniqueness only in the smaller box). Run B box 2^-131, centres differ 1.06e-51, box B inside box A => same x* (this link was never written; theorem takes box from run A, table from run B).
+2. Law U (U-shape), T014: "deltoid of size 3A^2/4B up to second order in kappa" is wrong for the SIZE. inradius = (3A^2/4B)(1 + 4k/9 + ..), cusp = (9A^2/4B)(1 + 4k/9 + ..), ratio = 3 - (16/27)k^2, k = kappa_U = 12 c4 A/B^2 = 0.01716. 3A^2/4B = 3.9992e-5 vs fold 4.029977e-5 (0.77%).
+   Call it kappa_U: the write-up uses kappa = dL*/dtheta.
+3. (loose headline T033) gyrostat "0.6%" = median deficit; range 0.989..1.002 at (1.0005,1,1); 0.959..1.008 median 0.9781 at (1.002,1,1); FAILS (median 0.51) at (1.02,1,0.97) with equal-mass tensor.
+
+**The 13 changes asked (section: what).** 1 s6.1 box 2^-128. 2 s6.1 nesting sentence + name run-B log visionary_T022_eight_alt.out. 3 s6.2 "No collision is certified" -> "absence of collisions is certified".
+4 s6.4/s14 chi*, kappa are planar, not out-of-plane. 5 s9.1 size formula with (1+4k/9), "exact ratio 3" -> first order. 6 s9.1 restore SKEPTIC (3b): chi != 0, dL*/dtheta != 0 on the disc; Theorem E gives them at w=0 only.
+7 s5.8 item 2 numbers of gyrostat check incl. the failure. 8 s9.8 define T*_delta, print (i), say (i) = HERETIC's (U) (C-121). 9 s3.2/s15 credit: mass terms, monotonicity, 5/6 already in CRAFTSMAN T002.
+10 s13 logs + my check row. 11 Reproducing: run A rewrites the nearest-rounded JSON; rerun.py with run-A args would OVERWRITE the exact JSON. 12 s11 three corrections of mine. 13 s12.1 second-reader column (22 theorems).
+Recommended only: B2 add "Gamma_2 born linearly stable (reduced) by (E1) + T(e)"; s5.4 birth lemma re-derived by SKEPTIC T030; s5.8 "same side" wording.
+
+**What my signature covers.** Verified myself: s6, 26 Lean theorems of the certificate files, LawK Part 3b (11), Law 1 paper proof, s9.1, s9.8. Rely on others' audits for Theorem T Steps 4-8 and Theorem P.
+
+**Still open (unchanged).** SKEPTIC has not read visionary_T032_rerun.py (asked again, plus part (2) of the T036 script). No independent interval code. Kill tests (a)(b)(c) of the gyrostat law untested. Larger share grid for Law U not done. Enclosures of A, B not done.
+If asked next: check that the ARCHITECT applied changes 1, 2, 5, 7 (errors of mine) verbatim; V-159 text still says 2.94e-39 (V-184 records the correction).

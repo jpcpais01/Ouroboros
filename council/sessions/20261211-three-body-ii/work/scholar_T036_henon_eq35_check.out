@@ -1,0 +1,9 @@
+(32) residual on a scale-free family: 0
+(30) residual on a scale-free family: (A*pp*sqrt(-E) - 2*tp)/(2*E)
+(33) residual on a scale-free family: (A*pp*sqrt(-E) - 2*tp)/(2*E)
+(30) holds iff tp = [A*pp*sqrt(-E)/2]  i.e. dT* = (1/2) L* dPhi with L* = A sqrt(-E): True
+(30) residual after imposing the council's law: 0
+(33) residual after imposing the council's law: 0
+(35) at E=-1: -A/(2E) = A/2  council: L*/2 with L*=A
+(36) coefficient of A/E with m=-alpha-1: (alpha - 2)/(2*alpha) ; times (E -> -|E|): (2 - alpha)/(2*alpha) ; council: (2 - alpha)/(2*alpha) ; difference: 0
+Newton (m=-2): -1/2 = -1/2, i.e. dT/dPhi = -A/(2E): eq (35)
