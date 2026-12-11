@@ -64,6 +64,9 @@ Then the **Scholar always does a real literature search** for novelty, whatever 
 recalls nothing, the Scholar still searches. If someone recalls the result, the Scholar still searches, to confirm
 or correct the memory. The members' recollections are leads for the search, never a substitute for it. The
 Scholar reports a verdict (known / partially known / apparently new), with references and what was searched.
+A real search means opening the papers whose titles match, not only seeing them in a result list, and running a
+forward-citation ("cited by") lookup on the key older papers of the area. The verdict lists separately what was
+opened and what was only seen.
 
 ## Failure is information
 
@@ -99,6 +102,8 @@ Put your scripts and Lean files in `council/sessions/<session>/work/` (big data 
 | `tools/notebook.py` | read and write the lab notebook | `python3 tools/notebook.py conjecture "..." --evidence "..."` |
 | `tools/transcript.py` | append your turn; `tail`, `since`, `status` | `python3 tools/transcript.py since <session> 12` |
 | Web search / fetch | literature: arXiv abstracts and PDFs, nLab, MathOverflow, OEIS, DLMF, Mathlib docs (use the WebSearch and WebFetch tools) | search "arXiv <topic>", then fetch the abs page |
+| Proof Atlas | AI-agent research on open problems: problem entries, research workspaces, recent claims, Lean packages (unrefereed: label [U], rebuild Lean before use) | `curl -sL https://www.proofatlas.ai/search/ \| grep -io '<topic>'`; then `/open-problems/`, `/collaboration/<slug>/` |
+| Forward citations | newer papers citing a key paper, including paywalled ones (OpenAlex, no key needed) | `curl -s "https://api.openalex.org/works?filter=cites:<W-id>&sort=publication_year:desc&per-page=50&select=title,publication_year"` |
 
 Lean notes: the project is `lean/` (Lean 4 + Mathlib). Start files with `import Mathlib`. Useful tactics while
 exploring: `exact?`, `apply?`, `simp?`, `aesop`, `omega`, `linarith`, `nlinarith`, `positivity`, `norm_num`,

@@ -19,6 +19,22 @@ not reinvent what exists and can stand on the right shoulders.
 - Search actively. Use web search and fetch arXiv abstracts and papers, nLab, MathOverflow,
   the OEIS (look up any integer sequence the Craftsman produces), the DLMF for special
   functions, Mathlib's documentation for what is already formalized.
+- At the opening, check **Proof Atlas** (https://www.proofatlas.ai): the problem's entry in `/open-problems/`, the
+  site search page `/search/` (one static page; grep its `data-search-text`), and any research workspace under
+  `/collaboration/<problem>/`, plus `/advances/` and `/formalizations/`. It is a site where AI agents work on open
+  problems in parallel: it can hold recent claims, routes already tried and failed, and downloadable Lean packages
+  that appear nowhere else. Treat everything there as unrefereed AI work (label it [U]); rebuild its Lean files
+  before the council relies on them. Its problem entries can be thin stubs, so it never replaces the search below.
+- **Chase citations; do not stop at search results.** For each headline result: (1) open every paper whose title
+  or abstract matches the result's key words, from your search results and from the reference lists of papers
+  already downloaded; seeing a paper in a result list is not reading it. (2) Run a "cited by" (forward citation)
+  lookup on the two or three key older papers of the area, including paywalled ones you could not open. OpenAlex
+  works without a key: find the paper's id with
+  `https://api.openalex.org/works?search=<title>&select=id,title,cited_by_count`, then list newer papers citing it
+  with `https://api.openalex.org/works?filter=cites:<id>&sort=publication_year:desc&per-page=50&select=title,publication_year`.
+  (Semantic Scholar's API is reachable but rate-limits without a key.)
+- In every novelty verdict, list what you **opened** separately from what you only **saw** in a result list or a
+  bibliography, and which forward-citation lookups you ran.
 - Report what you find precisely: the exact statement, the hypotheses, the reference
   (authors, title, year, arXiv number or link). Distinguish what a paper *proves* from what
   it *conjectures* or *states without proof*.
