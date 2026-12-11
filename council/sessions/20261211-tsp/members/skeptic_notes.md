@@ -177,3 +177,23 @@ Verdicts (T042). Notebook: V-131 (two-parity + Half-root), V-132 (six rigid core
 STILL SINGLE-READER / OWED: T042 par. 6; PL* => HT-R; 4-ec of G_Gamma; Theorem U (HC0) bijection proof; Intuitionist's necklace 1/r bound; Craftsman rows 4, 8, 9, 10, 16, 18 (values r=5,6), 20;
   corestar.py rows; "maximal laminar = full family" (believed, proof owed); old debts (T007 Proposition audit, val_rob table, exact rationals for T007).
 NEXT (if the session continues): read T041; check the write-up's labels against T042 par. 1 (Lean labels), par. 3 (PL false as worded), par. 4 (scope of 2.3), par. 7 (single-reader list).
+
+## After T049 (my last word of the stand-behind round; files skeptic_T049_*; I have read T043-T048 and the whole writeup.md)
+Verdict: I STAND BEHIND writeup.md after 38 precision edits applied DIRECTLY to the file (work/skeptic_T049_edits.py holds 36 of them
+verbatim, 2 more in its addendum; pre-edit copy work/skeptic_T049_writeup_before.md). NEVER re-run work/architect_T048_assemble.py: it
+would overwrite my edits. No objection larger than a precision fix.
+Second readings done in T049 (all sound, V-135; C-091 fully promoted): HC0 "if" (T044 par. E); HT(3/2); necklace bound (r-1)/r (ring of r
+squares); static count at general rho; unscoped T039 par. 2.3; minimax remark (narrowed); PL*(2) (pieces need >= 3 vertices), unique pair
+law of K4_{4/3}, lower bound 2 for root-blind interface; SCHOLAR's convexity remark; the 4-port "independent = 3/2" computation (correct
+in its model; the "correlation 0.01" reading stays believed).
+Checked: counts R 118,777 / 144,665, HT-R 22,713 + 29,355 (craftsman_T043_review_recount.out); three rigid cores (3+2+1 entries) and one
+k=7 core with MY OWN iso test (skeptic_T049_iso_check.py); NOT recounted by me: 2,277 / 138 / 264. Lean table of par. 6 = statements;
+table lists 28 theorems, T048 log names 26; I ran even_cut, matchTour_deg: standard axioms.
+Villa-Vercesi-Barta-Mastrolilli (arXiv 2507.07003v3, IPCO 2026): opened /tmp/tsp/papers6/2507.07003.txt and nplus8.txt. Confirmed: Def. 6
+Gap+ (= our rho_CV, my own metric-closure argument), Lemma 3, Theorem 4, Theorem 5 (k = 3..6, Python + Gurobi); draft Theorem 6.1 (k <= 8,
+C++ + Gurobi, 716 / 701,749 ancestors, Italian editorial note). I did NOT read their proofs of Lemma 4 / Theorem 4 nor their code.
+"N <= 16" needs the n+8 DRAFT (unrefereed) + convexity remark; refereed n+6 gives N <= 12 (N <= 10 safe as printed).
+Still single-reader / unchecked after T049: TF, RE (float); reading "correlation 0.01"; CRAFTSMAN rows 4, 8, 9, 10, 16, 18 (r=5,6), 20;
+imports (Edmonds-Johnson, Lovasz splitting, Nash-Williams-Tutte, Xuong); "maximal laminar = full tight family" (mine, believed, proof
+owed, used nowhere); old debts of T007 (Proposition audit, val_rob table, exact rationals).
+If the session continues: nothing owed to the write-up. For a next session: PL* at any rho < 2 is the open statement; G2 = R(3/2) at all d.

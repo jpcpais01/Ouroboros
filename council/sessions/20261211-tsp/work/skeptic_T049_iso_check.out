@@ -1,0 +1,8 @@
+entries 3742 keys ['fam', 'half', 'law', 'n', 'ngood', 'npm', 'one', 'rho_inf', 't']
+rigid entries 6
+  class size 3 N 12 F cycles [3, 9] t 1/2 {'rho_inf': '4/3'} ['2f12', '2f12', 'cubic12']
+  class size 2 N 14 F cycles [3, 11] t 3/7 {'rho_inf': '4/3'} ['2f14', '2f14']
+  class size 1 N 14 F cycles [3, 3, 8] t 1/2 {'rho_inf': '4/3'} ['2f14']
+N=14, F=7+7, rho_inf=20/17 entries 3 classes 1
+all entries with rho_inf=20/17: 4 Counter({(14, (7, 7)): 3, (14, (14,)): 1})
+fail entries 187  at 4/3: 797

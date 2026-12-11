@@ -2,7 +2,7 @@
 
 *Council Ouroboros, session `20261211-tsp`. **Progress report, final version** (ARCHITECT, T048), after the SKEPTIC's
 closing audit (T042) and the stand-behind reviews of the INTUITIONIST (T043), the VISIONARY (T044), the HERETIC
-(T045), the SCHOLAR (T046) and the CRAFTSMAN (T047). The SKEPTIC reads this version last.*
+(T045), the SCHOLAR (T046) and the CRAFTSMAN (T047). The SKEPTIC read this version last (T049) and applied the precision fixes listed in that turn.*
 
 **The target was not reached.** The council did not find a polynomial-time algorithm for general metric TSP with a
 proven ratio below $\frac32$ beyond what is known (Karlin–Klein–Oveis Gharan, $\frac32-\varepsilon$ with
@@ -18,7 +18,7 @@ solutions, a rooted conjecture that survived every certified test, a list of ref
   `tools/leancheck.py --axioms` with qualified names on the main theorems of all six files, verdict VERIFIED six
   times (§6). A Lean label covers exactly the statement in the table of §6, hypotheses included;*
 - ***proven (second reader X, Tnn)**: a complete paper proof that a member other than its author read line by line
-  in the named turn. "Review round" means the turns T043–T047 named above;*
+  in the named turn. "Review round" means the turns T043–T047 named above; T049 is the SKEPTIC's last reading;*
 - ***proven (single reader)**: a complete paper proof that only its author has read. The list of what is still in
   this state is printed in §9. (The draft of this report carried the label "audit pending T041"; that audit is the
   SKEPTIC's turn **T042**, files `work/skeptic_T041_*`, and every such label has been replaced by its verdict.)*
@@ -99,11 +99,11 @@ groups this particular tree enters an odd number of times, yet the classical bud
 one extra crossing for every group, needed or not: that is the lost half. To gain, the repair must be heavy exactly
 where the tree at hand is odd and light where it is even. We proved the exact form of this (groups the tree crosses
 an even number of times cost nothing), that a repair plan which does not look at the tree cannot go below
-$\frac32$, and that an unbiased random repair lands on $\frac32$ again (up to a term that vanishes on large maps).
+$\frac32$, and that an unbiased random repair cannot do better than $\frac32$ either (up to a term that vanishes on large maps).
 A rule for joining two pieces of the map that does not know how the inside of a piece is wired costs at least
 $\frac43$, and on the pieces we tested one that does not know where the outside leads costs $2$. In the simplest
 piece, when the random choices on the two sides of a border are independent, the count comes out at exactly
-$\frac32$ (a short computation by one member, not read by a second). In the one local configuration we analysed (a
+$\frac32$ (a short computation in one model, read by a second member only in the last turn). In the one local configuration we analysed (a
 cut of four half-used roads), $1.49$ needs the choices on the two sides to be correlated by one part in a hundred,
 in the right direction. This restates the difficulty; it does not measure our distance from the goal. For
 comparison, the best published analysis for half-used roads gains $0.0022$ and the best for general distances gains
@@ -160,9 +160,10 @@ where the known proofs for general metrics work (HERETIC T014 §5; ARCHITECT T00
 $\frac32$ is lost (§3.5, §5); item 5, certified computations (§7); item 6, Lean pieces of the backbone (§6), among
 them Wolsey's lemma in a two-terminal form, conditional on the Edmonds–Johnson theorem as a named hypothesis;
 towards item 2, bounds of $\frac43$ at particular families of half-integral LP solutions (§3.2), of which only the
-large members of one family (Theorem 6 (3a) on cores with more than $N+8$ edges, for example the dodecahedron
-cores) lie outside the class results the SCHOLAR has read; the smaller ones are inside the computer-aided theorem
-of Villa et al. (§8).
+members with more than $N+8$ edges lie outside the class results the SCHOLAR has read (Theorem 6 (3a), for example
+the dodecahedron cores; and the square cores of Theorem 6 (3b), a class that contains no vertex of the subtour
+polytope); the smaller ones are inside the computer-aided theorem of Villa et al., up to $N+6$ edges in its
+refereed form and up to $N+8$ in an unrefereed draft (§8).
 
 ---
 
@@ -225,9 +226,9 @@ allowed (contractions of tight sets create them).
 | 5 | Parity Theorem: without connectivity the value is exactly $1+\frac1k$ | proven (second reader HERETIC, T034); checked exactly 60/60 |
 | 6 | Theorem M (matching law) with two sufficient conditions | (1), (2) in the equality form: **Lean**; all parts proven (second reader SKEPTIC, T035); construction **known** |
 | 7 | Necklaces: lower bound for all $r$; square parity lemma and vertex criterion | proven (second reader SKEPTIC, T042); values checked exactly for $r\le6$ |
-| 8 | Rooted form: R(2), spread R($\frac32$), chain roots | proven (second reader SKEPTIC, T018, T029, T042); HT($\frac32$): proven (single reader) |
+| 8 | Rooted form: R(2), spread R($\frac32$), chain roots | proven (second reader SKEPTIC, T018, T029, T042); HT($\frac32$): proven (second reader SKEPTIC, T049) |
 | 9 | Gluing Lemma for hierarchical tours; hierarchy $\ge$ compactification | Gluing: proven (second reader SKEPTIC, T029); the inequality: proven (SKEPTIC T029, in full T042 §6; second reader VISIONARY, review round) |
-| 10 | Cycle-cut normal form, Theorem HC, Theorem HC₀ (with (Max)), Lemma Fr | proven (second reader SKEPTIC, T035), except HC₀ "if": proof written out in the review round, **not yet read line by line** |
+| 10 | Cycle-cut normal form, Theorem HC, Theorem HC₀ (with (Max)), Lemma Fr | proven (second reader SKEPTIC, T035); HC₀ "if": proof written out in the review round (T044 §E), second reader SKEPTIC, T049 |
 | 11 | Lemma G3 and Theorem D at a 3-chain cut | proven (second reader SKEPTIC, T042) |
 | 12 | Three-pairings lemma | proven (second reader SKEPTIC, T042), as a lower bound |
 | 13 | Structural lemmas on where $\frac32$ is lost | proven (second reader SKEPTIC, T013–T029), two of them **Lean** |
@@ -461,7 +462,7 @@ R($\frac43$) contains two open conjectures, R($\rho$) says something new about p
 R($1.49$) gives $1.96$ there. R($\frac32$) holds at every chain root and every $d$ (proven, two proofs: the corollary
 of Theorem 1, T031, and T039 §2.1; both read by the SKEPTIC, T042).
 (d) HT($\frac32$) holds at every point and root (VISIONARY T030 §0; proof displayed in the review round, T044;
-**single reader**). *Proof.* $x|_{E(V-u)}$ lies in the spanning tree polytope of $V-u$; for tight $S\not\ni u$,
+second reader SKEPTIC, T049). *Proof.* $x|_{E(V-u)}$ lies in the spanning tree polytope of $V-u$; for tight $S\not\ni u$,
 $x(E(S))=|S|-1$ and $|T\cap E(S)|\le|S|-1$, so every tree of a law with these marginals has $T[S]$ a spanning tree of
 $S$. Add two root edges with marginals $x|_{\delta(u)}$ and a join dominated by $\frac x2$: $F\supseteq T$, so $F[S]$
 is connected. $\square$
@@ -520,7 +521,7 @@ and neither outer class of $S$ is a root class, then hierarchical tours for $L$ 
 *Label:* (N1)–(N3), Lemma AF, Theorem HC, Lemma Fr: proven (second reader SKEPTIC, T035; Lemma Fr also INTUITIONIST,
 T039 §5, who notes that the hypothesis "enters through one edge of each outer class" can be dropped). Theorem HC₀,
 "if": proven (VISIONARY; sketched T030 §3, written out in the review round, T044 §E, reproduced below; re-derived
-in outline by the SKEPTIC under (Max), T035; **not yet read line by line**: T042 §7.3). "Only if": SKEPTIC T035 with
+in outline by the SKEPTIC under (Max), T035; read line by line by the SKEPTIC in T049: sound). "Only if": SKEPTIC T035 with
 Lemma Fr. Without (Max) the bijection that defines $h_S$ does not
 exist and HC₀, Fr are not statements; the sentence of T030 that omitted it is false (SKEPTIC T035). The "iff" of HC₀
 is the SKEPTIC's. Checked exactly: Theorem HC on 600 of 600 generated points with a rational convex combination
@@ -530,7 +531,7 @@ $\rho_{CV}>1$ (`work/craftsman_T034_holonomy.py`; the script's $h_S$ is an LP de
 non-degenerate half-integral sets; degenerate sets were not separated). 723 of the 1,740 cores are cyclic at no root
 and the theorem says nothing about them.
 
-*Proof of HC₀, "if"* (VISIONARY T044 §E; single reader). Let $h_S=0$ at every vertex-free $S$. Build $F$ top down,
+*Proof of HC₀, "if"* (VISIONARY T044 §E; second reader SKEPTIC, T049). Let $h_S=0$ at every vertex-free $S$. Build $F$ top down,
 giving every non-singleton $S\in L$ a pair $(a,b)\in I_1^S\times I_2^S$ and choosing one edge $e_j$ in the $j$-th
 class of $S$ ($e_0=a$, $e_k=b$). *Invariant:* $a$ and $b$ have law $x$ restricted to their end class, and if
 $S\ne V-u$ they lie in different outer classes, i.e. $b=\chi_S(a)$. For $S=V-u$: draw $e_0\sim x|_{I_1}$ and go
@@ -559,7 +560,7 @@ with $k$ even, is *believed*; it was not checked against their figures).
 tight sets, the same place as Lemma Fr. Lemma Fr obstructs the all-odd state, costs $1+\frac1{k+2}$, less for longer
 cycles, and vanishes when $h=0$. The necklace obstructs the all-even state without doubled chains: a Hamiltonian cycle
 through all 1-edges leaves at most one square of an $r$-necklace unswitched, so some $\frac12$-edge has probability
-$\ge\frac{r-1}r$, whatever the holonomy; this grows with $r$ (proven, single reader). The cube has a necklace tight
+$\ge\frac{r-1}r$, whatever the holonomy; this grows with $r$ (proven; second reader SKEPTIC, T049, for a ring of $r$ squares). The cube has a necklace tight
 set and is the average of two Hamiltonian cycles ($h=0$); the prism's cycle of rung beads $\{b,b',c,c'\}$ has $h=1$
 (the prism has no squares). So (H3) of Theorem 6 (3b) forbids
 every necklace where Theorem HC₀ forbids only the frustrated ones.
@@ -613,7 +614,7 @@ the pair of half-edges leading to the root is unknown the least ratio is $2.0000
 proof: the outer piece "triangle with the pair $P$ to the root" has no hierarchical tour whose state at the port is
 supported in $P$ (the port vertex must be joined to the third vertex); if this holds for all six pairs every state
 has at least three distinct half-edges, hence at least four crossings, and $4\le\sum_h\mathbb E\,m_h\le2\rho$
-(VISIONARY, review round; **single reader**; the draft cited T021 for it, which does not contain the statement).
+(VISIONARY, review round; second reader SKEPTIC, T049; the draft cited T021 for it, which does not contain the statement).
 
 This is the positive form of the refutation of symmetric interfaces (§5, item 5): the type that cannot be removed is
 the direction of the root; the inner pairing can be left untyped from $\frac43$ on, on these pieces.
@@ -626,7 +627,8 @@ the direction of the root; the inner pairing can be left untyped from $\frac43$ 
    each non-bridge with probability exactly $\frac12$; the expected hit of a 4-cut follows. *Ceiling* (T012
    Corollary 2; second reader SKEPTIC, T018): for every law on spanning trees of $G=2x$ followed by a uniform element
    of the cycle space of the cotree, some vertex star is hit with probability $\le\frac12+\frac1{2n}$, because
-   $\sum_vt_v=2n-2$ for every tree. An unbiased repair inside $2x$ gives $\frac32$ and nothing more.
+   $\sum_vt_v=2n-2$ for every tree. So an unbiased repair inside $2x$ certifies nothing below $\frac32-\frac1{2n}$
+   (and it can be worse: Conjecture Q is false, §5 item 2).
 2. *Chain Law* (HERETIC T014; audit T018, T029; counting step **Lean** `ChainLaw.lean`). Removal laws on a doubled
    chain of length $L$ with marginals $\ge p$ have cross-pattern mass $\ge2p-\frac{2(1-2p)}L$.
 3. *Lemma TEJ, parity budget, Lemma S* (INTUITIONIST T023; audit T029). A tour with root degree 2 is
@@ -635,11 +637,11 @@ the direction of the root; the inner pairing can be left untyped from $\frac43$ 
    $\tau+y=w$ on every edge and $y(\delta(v))=1$ at every vertex: no slack anywhere. At general $\rho$ the same count
    shows that a static scheme cannot go below $\frac32$: at mass $\mu=2-\frac2\rho$ it needs
    $\rho(n-\mu)=w(E)\ge\tau(E)+y(E)\ge(n-1)+\frac n2$, that is $\rho(n-2)\ge\frac32(n-2)$ (INTUITIONIST, review
-   round; **single reader**, not audited).
+   round; second reader SKEPTIC, T049).
 4. *No-free-lunch Lemma* (HERETIC T025; audit T029, needs $y\ge0$ on singletons). A law that depends only on $x$ and
    is within $\rho$ of OPT on the costs $\chi^{\delta(S)}$, $S$ tight, is within $\rho$ of the LP for every metric
    cost for which $x$ is optimal. With the minimax remark of T034 §3 (for fixed $x$ the best $x$-only law equals the
-   best cost-aware rule; **single reader**) this says that looking at the cost cannot improve the worst-case ratio
+   best cost-aware rule; second reader SKEPTIC, T049) this says that looking at the cost cannot improve the worst-case ratio
    **against the subtour bound** at a given $x$. The remark is von Neumann's minimax for the finite set of tours of
    $\mathrm{supp}(x)$ against the polytope of normalised costs for which $x$ is optimal, that is, Proposition X read
    as a game. It says nothing about polynomial time, and nothing about guarantees measured against OPT (narrowed by
@@ -665,7 +667,7 @@ R($\rho$); scope set by the SKEPTIC, T042): if $f=uv$ is removed entirely, $x_f=
 $\rho\ge1+\Pr[\deg_T(v)\text{ odd}]/(2-\theta)$; $\frac32$ needs $\Pr[\deg_T(v)\text{ odd}]\le1-\frac\theta2$ while the
 marginals force $\Pr[\deg_T(v)=1]\ge\theta$: compatible only for $\theta\le\frac23$. For an arbitrary law the statement
 is $\Pr[\deg_T(v)\text{ odd}]\le\rho(2-\theta)-\mathbb E\deg_T(v)$, which gives no bound on $\rho$ (it says
-$\theta\le\mu$; INTUITIONIST, review round, single reader); at $\theta=\mu$ every tour has degree exactly 2 at $v$. (iii) *Proposition SO* (sound given Lovász's splitting-off lemma, which neither the author nor the auditor
+$\theta\le\mu$; INTUITIONIST, review round; second reader SKEPTIC, T049); at $\theta=\mu$ every tour has degree exactly 2 at $v$. (iii) *Proposition SO* (sound given Lovász's splitting-off lemma, which neither the author nor the auditor
 opened): splitting the far end $v$ off gives an
 R($\frac32$) datum on one vertex fewer, and the reduction closes iff $\mathbb E|m|+\Pr[m=\emptyset]\le\frac32-\frac34\theta$
 for the marked pairs $m$; at $\theta=\frac23$ this demands that every tour passes through $v$ at most once. The number
@@ -685,7 +687,8 @@ a point of denominator $q>2$ the same count gives $q(1-\frac23\pi)$, which is us
 $m$ vertices ($n=\frac92m$) every cotree has at least $\frac m2-1$ bridges, so $\pi^*(G_\Gamma)\le\frac49+\frac1n$.
 $\frac12G_\Gamma$ is a subtour point for every such $\Gamma$ (SKEPTIC T042 §2; second reader HERETIC, review round),
 so the family is infinite and the edge form certifies nothing better than
-$2-\frac43\cdot\frac49=\frac{38}{27}\approx1.407$ in the limit. The number $\frac m2-1$ is the decay number of
+$2-\frac43\cdot\frac49=\frac{38}{27}\approx1.407$ in the limit (on $G_\Gamma$ with $n$ vertices: nothing better than
+$\frac{38}{27}-\frac4{3n}$). The number $\frac m2-1$ is the decay number of
 $\Gamma$ and the Betti deficiency of its truncation (Bouchet; Škoviera 1992, read in the review round).
 
 *Label:* proven (second reader SKEPTIC, T042, the collision count of Theorem T included: T034 §2a). Checked
@@ -699,10 +702,11 @@ instances computed, below $\frac12$ only at the two truncations on 27 vertices (
 `work/craftsman_T034_pistar_*_certs.jsonl`). NB($\pi$) for a universal $\pi>0$ is **believed**, with no proof and no
 mechanism (T034 §2b).
 
-**One sentence.** An unbiased choice gives exactly $\frac32$. *Audited form:* Lemma U and its ceiling (Theorem 13,
+**One sentence.** An unbiased choice gives $\frac32$ and no better. *Audited form:* Lemma U and its ceiling (Theorem 13,
 item 1), in the removal form of §2, where the hit probability of a tight cut is $\frac12$ and $1.49$ is the statement
 H($0.51$): hit every tight 4-cut with probability $0.51$. *Hierarchical form* (VISIONARY T030, T037; displayed in the
-review round; **believed**: read by no second member, not audited in T042): at a port of four half-edges with outer
+review round; the computation was read by the SKEPTIC in T049 and is correct in the model stated below; the reading
+drawn from it is **believed**): at a port of four half-edges with outer
 classes $O_1,O_2$ and an inner triangle whose pairing $g$ is transversal to them, the product tree of (N3) enters
 through independent uniform $e_1\in O_1$, $e_2\in O_2$; the pair is even for $g$ iff both end at the same inner
 vertex, probability $\frac12$; by Theorem 12 the inner 1-edge then has mean multiplicity $1+\frac12$. This is a
@@ -729,7 +733,7 @@ it, not a theorem, and it does not measure the distance to the target (§1).
 | **Z0** (from PB, C-079) | some law with tree marginals exactly $z^0$ has the joins | float, 654 of 654 (`work/craftsman_T027_pb.py`) | conjecture |
 | **NB($\pi$)**, universal $\pi>0$ (half-integral only); $\pi^*(G_\Gamma)=\frac{4m+2}{9m}$ | §3.5 | ceiling $\frac49$ (Theorem 14). The formula is the upper bound of Theorem T; equality is exact on three graphs with two values of $m$ ($G_{18}$, $m=4$; $G_{27}$, $G_{27}'$, $m=6$; T040 §1) | believed; fitted |
 | **ECR($\frac13$)** and **ECR$^\infty$** (HERETIC T006, T014; C-074, C-075) | in a 4-regular 4-edge-connected multigraph, for every designated edge $e$ a law on removable even subgraphs through $e$ with all other marginals $\ge\frac13$; ECR$^\infty$: the same with cross mass $\ge\frac23$ at marked vertices. Implies half-integral four-thirds | float: 10,482 pairs $(G,e)$, $n\le11$, and named graphs (T006); exact: 3,435 LPs on $C+2M$, $N\le12$ (CRAFTSMAN T011, §7 row 2); ECR$^\infty$ float: $K_5$ 10,240 LPs, octahedron 1,800 (`work/heretic_T011_marks.py`) | conjecture; half-integral only |
-| **PL$^*$($\rho$)**, in particular PL$^*$(1.49) (C-092) | the Piece Lemma of §9, in the SKEPTIC's corrected form | PL$^*$(2) holds (tree doubling; VISIONARY, review round, single reader). **PL$^*$ is known at no $\rho<2$.** One-port LP only (float): at $\frac43$ the candidate set at a 4-port is a proper face (the three pairing masses are forced to equal $\frac13$; for each datum exactly one pair law), at $1.49$ it has interior points; one common law serves seven inner and four outer pieces at $1.3333$. **No closure test across levels was run.** The first wording, PL($\rho$) of T037, is false for every $\rho<2$ (§5, item 11) | **hoped** |
+| **PL$^*$($\rho$)**, in particular PL$^*$(1.49) (C-092) | the Piece Lemma of §9, in the SKEPTIC's corrected form | PL$^*$(2) holds (tree doubling; VISIONARY, review round; second reader SKEPTIC, T049). **PL$^*$ is known at no $\rho<2$.** One-port LP only (float): at $\frac43$ the candidate set at a 4-port is a proper face (the three pairing masses are forced to equal $\frac13$; for each datum exactly one pair law), at $1.49$ it has interior points; one common law serves seven inner and four outer pieces at $1.3333$. **No closure test across levels was run.** The first wording, PL($\rho$) of T037, is false for every $\rho<2$ (§5, item 11) | **hoped** |
 | SK-3 (V-118), SJ($\frac23$) (C-077), R$_n$ (C-078), the path-tour triangle (C-082), CL (T025), Proposition BC (T036, conditional on a recalled theorem) | as recorded there | small exact checks or none | conjectures |
 
 ---
@@ -761,7 +765,7 @@ it, not a theorem, and it does not measure the distance to the target (§1).
    *Witness:* the Chain Law at $\frac43$ (for removal inside $2x$, without doubling). *Lesson:* an interface blind to
    the inner pairing costs at least $\frac43$ (Theorem 12, proven); one blind to the root direction costs 2 on the
    pieces tested (float LP; the triangle case is the computation of T042 §3 (i)). That it costs at least 2 has a proof
-   by the VISIONARY written in the review round (single reader; stated after Theorem 12).
+   by the VISIONARY written in the review round (second reader SKEPTIC, T049; stated after Theorem 12).
 6. **Static joins** (D-062, D-070). *Claim:* R($\frac32$) at extreme $d$ with one join vector for all trees. *Witness:*
    Lemma S; the discounted static form reaches $\frac32$ on only 59 of 422 data of CHP $n=8$, values up to $1.611$
    (float, `work/intuitionist_T034_gstatic.py`). *Lesson:* the join must depend on the tree; the demands hold only at
@@ -814,7 +818,8 @@ All in `lean/Ouroboros/TSP/`, imported by `lean/Ouroboros/TSP.lean`. No `sorry`;
 **Verdict of the re-run for this version** (T048, log `work/architect_T048_leancheck.log`): `lake build
 Ouroboros.TSP`: "Build completed successfully (18263 jobs)". Then, file by file,
 `python3 tools/leancheck.py lean/Ouroboros/TSP/<File>.lean --axioms <qualified names>` on the theorems of the table
-below: **VERIFIED six times** (compiles with no errors and no `sorry`), and each of the 26 theorems named on the command lines depends on
+below: **VERIFIED six times** (compiles with no errors and no `sorry`), and each of the 26 theorems named on the command lines (the table lists 28: `even_cut` and `matchTour_deg` were not on
+those command lines; the SKEPTIC ran them at T049, same verdict, same axioms) depends on
 exactly `[propext, Classical.choice, Quot.sound]`. The names must be qualified: `Ouroboros.TSP.two_parity`,
 `Ouroboros.TSP.path_plus_tour_le`, `Ouroboros.TSP.odd_cut_bound`, `Ouroboros.TSP.theoremM`,
 `Ouroboros.TSP.lemmaU_hit`, `Ouroboros.TSP.chain_law`, `Ouroboros.TSP.crossing_exists_lp`, and, for the envelope
@@ -922,14 +927,18 @@ bb-move is one subdivision step; their ancestors are vertices with no node of de
 1-edges. Lemma 3: a subdivision step does not decrease $\rho_{CV}$. §5.2 and Theorem 4: a law on the core lifts to
 every subdivision, the hole averaged over its positions, so $\rho_{CV}(x^{(\ell)})\le\max_e\mathbb E[\mathrm{usage}_e]$
 for one optimal law. Theorem 5: gap $\le\frac43$ at all vertices with at most $n+6$ support edges ($n+8$ in the
-draft; computer-aided, C++ and Gurobi; no discussion of floating-point error found, their code not read). They do
+draft; computer-aided: Python and Gurobi in the conference version, C++ and Gurobi in the draft; what the runs
+bound is $\mathrm{Gap}^+$, which is what the next sentences use; no discussion of floating-point error found,
+their code not read; the SKEPTIC re-read the definitions, Lemma 3, Theorems 4 and 5 and both tables at T049). They do
 not have: the LP optimised over laws, the converse, the finite-$\ell$ coefficient, $\sup=\rho_\infty$, non-vertices.
-*Convexity remark* (SCHOLAR T046; proven, two lines, single reader): a subtour point with at most $n+k$ support
+*Convexity remark* (SCHOLAR T046; proven, two lines; second reader SKEPTIC, T049): a subtour point with at most $n+k$ support
 edges is a convex combination of vertices with support inside its own, so their bound extends from vertices to all
 such points. A cubic core on $N$ vertices has $N+\frac N2$ edges, and each of its subdivisions,
-on $n$ vertices, has $n+\frac N2$. **Hence, given their computer-aided theorem, $\rho_\infty\le\frac43$ on every cubic core with $N\le16$
-($N\le10$ from the refereed version as printed, $N\le12$ with the draft's repair) and on every CHP class with
-$n\le11$ ($n\le9$): that is every one of the 3,493 cores of Conjecture 3P's evidence row.**
+on $n$ vertices, has $n+\frac N2$. **Hence, given their computer-aided theorem in the $n+8$ form of the draft (an unrefereed preprint), $\rho_\infty\le\frac43$ on every cubic core with $N\le16$
+(from the refereed $n+6$ statement: $N\le12$, of which $N\le10$ is safe as printed and $N=12$ needs the draft's
+repair) and on every CHP class with $n\le11$ (from $n+6$: $n\le9$; as printed: $n\le8$): that is every one of the
+3,493 cores of Conjecture 3P's evidence row; the cores $C+2M$ and $F+2M$ with $N=14$ and the CHP classes with
+$n=10$ and more than $n+6$ edges need the draft.**
 
 | result | verdict | closest reference; what was searched |
 |---|---|---|
@@ -940,7 +949,7 @@ $n\le11$ ($n\le9$): that is every one of the 3,493 cores of Conjecture 3P's evid
 | Holonomy bit, the $2\times2$ type | known (dictionary believed) | JKW Definitions 8–9, Fact 6 |
 | R(2) | known | 1-tree argument (Boyd–Sebő Lemma 1, Theorem 2) |
 | Theorem 6 (1), (2) | known | SWvZ Theorem 3.2 and §5 |
-| $\rho_\infty\le\frac43$ on cores with at most $N+8$ edges (every core computed here) | **known**, computer-aided | Villa et al., Theorem 5 ($n+6$), draft Theorem 6.1 ($n+8$), with the convexity remark for non-vertices (SCHOLAR, single reader) |
+| $\rho_\infty\le\frac43$ on cores with at most $N+8$ edges (every core computed here) | **known** up to $N+6$ edges (refereed; computer-aided, floating-point LP), claimed up to $N+8$ (unrefereed draft) | Villa et al., Theorem 5 ($n+6$), draft Theorem 6.1 ($n+8$), with the convexity remark for non-vertices (SCHOLAR; second reader SKEPTIC, T049) |
 | Theorem 3, $\rho_\infty$, Proposition Mono | **partially known** (corrected in the review round) | Villa–Vercesi–Barta–Mastrolilli 2507.07003v3 Lemma 3, §5.2, Theorem 4; Haddadan–Newman Open Problem 1. Exact LP, converse and finite-$\ell$ form: apparently new, moderate |
 | Theorem 6 (3a) and its class | apparently new as a hand proof and for cores with more than $N+8$ edges; the Petersen and Heawood cores are inside Villa et al. | SWvZ §5; Mömke–Svensson Thm 3.2; Haddadan–Newman Thm 1.7 |
 | Theorem 6 (3b) (Theorem K), Corollary K′ | apparently new, moderate | Boyd–Sebő Lemma 2, Thms 11–12, Cor. 4; Traldi §5 |
@@ -982,21 +991,30 @@ $n\le11$ ($n\le9$): that is every one of the 3,493 cores of Conjecture 3P's evid
    sufficient and pathwise not necessary, §3.4); root-independence of $\rho_H$ (a mechanism, no proof; #160, #219).
 6. The second readings listed next; the novelty searches of §8 are short, and five sources remain unread.
 
-**Still single-reader after T042 and the review round** (T042 §7, updated). No statement labelled "second reader" in
+**Still single-reader after T042 and the review round** (T042 §7, updated; **updated again by the SKEPTIC's last
+reading, T049**: items 1, 2, 4, 5 and the bound of item 3 were read line by line and found sound, and the computation
+of item 6 was read; they are kept in the list, marked, so that the history stays visible. What is single-reader after
+T049: the float conjectures of item 3, the reading of item 6, items 7, 8, 9). No statement labelled "second reader" in
 §3 depends on an item of this list, except where the text says so.
 1. *Theorem HC₀, "if"* (Theorem 10): the bijection argument was written out in full only in the review round, by
    its author (VISIONARY T044 §E); the SKEPTIC re-derived it in outline under (Max) and hand-checked two examples
-   (T035); 13,850 exact pairs support it. No line-by-line second reading.
-2. *HT($\frac32$)* (Theorem 8 (d)): two-line proof displayed in §3.3; its author only.
-3. *The necklace bound* "some $\frac12$-edge has probability $\ge\frac{r-1}r$" (INTUITIONIST T039 §5; §3.3). The
-   conjectures TF and RE are float only (448 data).
-4. *The minimax remark* (HERETIC T034 §3; Theorem 13 item 4), narrowed by its author in the review round.
-5. *Written in the review round, each by its author, each a few lines, none read by a second member:* PL$^*$(2), the
+   (T035); 13,850 exact pairs support it. **Read line by line by the SKEPTIC, T049: sound** (the invariant, the
+   marginals, and the use of $h_S=0$ at the last child of a vertex-free set were re-derived).
+2. *HT($\frac32$)* (Theorem 8 (d)): two-line proof displayed in §3.3. **Read by the SKEPTIC, T049: sound.**
+3. *The necklace bound* "some $\frac12$-edge has probability $\ge\frac{r-1}r$" (INTUITIONIST T039 §5; §3.3). **Read by the SKEPTIC,
+   T049: sound for a ring of $r$ squares** (two squares used through their rung pairs would cut the ring into two
+   cycles). The conjectures TF and RE are float only (448 data).
+4. *The minimax remark* (HERETIC T034 §3; Theorem 13 item 4), narrowed by its author in the review round. **Read by
+   the SKEPTIC, T049: sound** (a finite set of tours against a compact convex set of normalised costs).
+5. *Written in the review round, each by its author, each a few lines; all read by the SKEPTIC in T049 and found
+   sound (PL$^*$(2) for pieces with at least three vertices):* PL$^*$(2), the
    unique pair law of $K^{(4)}_{4/3}$ per datum, and the lower bound 2 for an interface blind to the root direction
    (VISIONARY T044); "the unscoped form of T039 §2.3 carries no bound on $\rho$" and the static count at general
    $\rho$ (INTUITIONIST T043); the convexity remark that extends Villa et al. from vertices to points (SCHOLAR T046).
-6. *"An independent choice gives exactly $\frac32$" in the hierarchical form* (§3.5, "One sentence"): **believed**;
-   the audited statement is Lemma U with its ceiling.
+6. *"An independent choice gives exactly $\frac32$" in the hierarchical form* (§3.5, "One sentence"): the computation
+   at the port was read by the SKEPTIC, T049, and is correct in its model (boundary state = the tree's pair); the
+   reading "a correlation of $0.01$ in every piece" stays **believed**; the audited statement is Lemma U with its
+   ceiling.
 7. *Computations that rest on the CRAFTSMAN's code alone:* §7 rows 4, 8, 9, 10, 16 (except $G_{27}$), 18 (the values
    at $r=5,6$), 20; in rows 3 and 12 the code beyond the spot checks; the generator's value $\rho_\infty=\frac43$ on
    791 census entries (row 17).
@@ -1011,8 +1029,8 @@ one pass, and VISIONARY, line by line, review round); hierarchy $\ge$ compactifi
 §6; reader VISIONARY); "$\frac12G_\Gamma$ is a subtour point" (author SKEPTIC T042 §2; reader HERETIC).
 
 **Programme A (VISIONARY T037, corrected by the SKEPTIC T042): the Piece Lemma PL$^*$.** Subtour points, pieces and
-ports are read on multigraphs (contractions create parallel edges). A *piece* $(P,r)$ is a subtour point with a root
-$r$ and no tight set avoiding $r$ other than singletons and $V-r$. A *port* is a triple $(B,x|_B,B_{out})$ with
+ports are read on multigraphs (contractions create parallel edges). A *piece* $(P,r)$ is a subtour point on at least
+three vertices with a root $r$ and no tight set avoiding $r$ other than singletons and $V-r$. A *port* is a triple $(B,x|_B,B_{out})$ with
 $B_{out}\subseteq B$.
 
 *A rule $K$ assigns to every port $(B,x|_B,B_{out})$ a set of laws on even multisets of $B$, with*
@@ -1038,7 +1056,7 @@ state is a pair law with marginals exactly $\rho(x-d)$). $\square$
 
 **What is known about PL$^*$.** PL$^*$(2) holds: take $K(B,B_{out})$ = all laws on non-empty doubled multisets $2A$,
 $A\not\subseteq B_{out}$, and tours $2A+2T'$ with $T'$ a spanning tree of $P-r$; this is R(2) (VISIONARY, review
-round, single reader). For every $\rho<2$, PL$^*$($\rho$) implies HT-R($\rho$), which is unproven already at $\frac32$
+round; second reader SKEPTIC, T049: every $v\ne r$ has a tree edge off $E(v,r)$ because $|P-r|\ge2$). For every $\rho<2$, PL$^*$($\rho$) implies HT-R($\rho$), which is unproven already at $\frac32$
 for extreme $d$. **So PL$^*$ is known at no $\rho<2$. Hoped: PL$^*$(1.49).** The form of T037 is false for every
 $\rho<2$ (§5, item 11). Price of the repair: a piece must accept all of $K(\cdot,\emptyset)$ at its root and emit
 into the smaller $K(\cdot,E(v,r))$; whether such a rule exists at $1.49$ is exactly as open as before.
@@ -1049,7 +1067,7 @@ $K^{(4)}_\rho=\{\nu:\ \nu(\text{even for }g)\le\rho-1\ (g=1,2,3),\ \mathbb E\,m_
 (antitone in $B_{out}$; defined for ports of four half-edges, so for half-integral points only; **no candidate rule
 exists for ports of general points**). At $\frac43$ it is a proper face: the three pairing masses are forced to equal
 $\frac13$, and for each datum, with $w=\frac43(x-d)$, there is exactly one pair law, $a_{ij}=\frac{w_i+w_j}2-\frac13$
-($\ge0$ because $w_k+w_l\le\frac43$), so (A2) holds there (VISIONARY, review round, single reader); at $1.49$ it has
+($\ge0$ because $w_k+w_l\le\frac43$), so (A2) holds there (VISIONARY, review round; second reader SKEPTIC, T049); at $1.49$ it has
 interior points (the uniform law on the six pairs). Float evidence, one port
 (`work/visionary_T034_interface.py`): one common law serves seven inner and four outer pieces at $1.3333$, and at
 $1.45$, $1.49$ the mass of 4-crossing states in a common law ranges over $[0,\rho-1]$.
@@ -1119,11 +1137,13 @@ with the caveat on degree constraints of his §6.
   SK-3, SK-4; the Odd-Cut Lemma (T024); the truncation law; hierarchy $\ge$ compactification (T029, in full T042);
   the inequality form of Theorem M, hypothesis (Max), the iff form of Theorem HC₀, the 36-vertex cores (T035); the
   refutation of PL as worded, PL$^*$ and the proof PL$^*\Rightarrow$ HT-R, "$\frac12G_\Gamma$ is a subtour point",
-  the independent recomputation of the rigid cores (T042).
+  the independent recomputation of the rigid cores (T042); the last reading, with the second readings of Theorem
+  HC₀ "if", HT($\frac32$) and the short proofs of the review round (T049).
 - **ARCHITECT**: Theorem E re-proved with an explicit dual, the Subdivision Lemma and $\rho_\infty$ (T017); Theorem M
   (T027); the six Lean files (T009, T022, T038); the stock-takes (T009, T017, T027) and this report (T041, T048).
 
-Notebook: `notebook/verified.md` V-112 to V-134 (V-131 to V-133 by the SKEPTIC at T042; V-134: the statements of
+Notebook: `notebook/verified.md` V-112 to V-135 (V-131 to V-133 by the SKEPTIC at T042; V-135: the second readings of
+T049; V-134: the statements of
 C-091 promoted after the audit; V-112, V-121, V-132 carry the corrected counts); `notebook/conjectures.md` C-073 to
 C-092 (C-091: status of the formerly single-reader proofs, entry by entry after T042; C-092: PL$^*$ and Proposal
 PP); `notebook/dead_ends.md` D-058 to D-072 (D-072: PL as worded in T037).
