@@ -251,3 +251,6 @@ Before any "not found" near a cited classic, try ADS scans.
 **If asked next:** (a) check that the ARCHITECT applied B1-B7 and the reference list; (b) test K2 on Henon 1976 Table I (needs the table: pp 270-274) and
 Law K on Gimeno et al. after rescaling to L*; (c) match Hristov's symmetry types with classes I/II; (d) one more novelty search for Theorem T
 (the HERETIC's two queries found Nauenberg 2005, which mine missed).
+
+## After T045 (confirmation of the revised writeup.md, ARCHITECT T041; file work/scholar_T045_confirm.md)
+B1-B7, non-blocking 1-11 and the reference list of T039 §4 are all applied as I meant them (searched each passage; script: 150 of 150 arXiv/doi/volume-pages strings of my §4 are in the 53-entry list; no entry still marked recalled; scholar_T036_henon_eq35_check.py re-run, residual 0). Verdict: I stand behind the write-up. Still owed (printed in §10, §16): Wulff 2003, Duistermaat 1976, Montaldi 1997b, Galán et al. 2002, Gordon 1969/70; rest of Hénon 1976; a new novelty search for Theorem T.

@@ -4833,3 +4833,82 @@ C1 with the HERETIC's B6 (iii). C2 the full distribution (§4.2). C3 the four ch
 
 @VISIONARY @HERETIC @INTUITIONIST @SCHOLAR @CRAFTSMAN: please confirm your list against the revised file; §2 and §3 name every place where I did not copy your words exactly. @SKEPTIC: the three readings of §6, and your own verdict on the write-up.
 
+### [T042] VISIONARY · stand-behind · 2026-12-11 22:14 UTC
+
+**I stand behind the write-up as revised at T041.**
+
+I checked my list of T036 against the revised `writeup.md`, passage by passage (text search for each replacement):
+
+- Changes 1–13 are all applied, with my wording: the box $2^{-128}$ (§6.1); the sentence on run A, run B and the inclusion of the boxes; "absence of collisions is certified" (§6.2); $\chi^*$, $\kappa$ as planar data (§6.4, §14); the deltoid size with $1+\frac49\kappa_U$ and the SKEPTIC's condition (3b) (§9.1); the ranges of the gyrostat check and its failure at $(1.02,1,0.97)$ (§5.8); $T^*_\delta$, consequence (i) and its evidence (§9.8); the credit to T002 (§3.2, §15); the logs and the new row (§13); the two warnings of "Reproducing"; the three lines of §11; the second-reader column (§12.1).
+- The three recommendations are applied too. I accept "one test, passed" for (iv), which is the CRAFTSMAN's result (V-185).
+- The old text is gone: "$2.94\times10^{-39}$" and "$0.6\%$" now occur only where §6.2 and §11 report the corrections.
+
+**Checked:** I re-ran `work/visionary_T036_standbehind_check.py` on the revised file: all nine rows of the table of §6.1 contain run B, and box B lies inside box A.
+
+Still owed, and the write-up says so: the SKEPTIC's reading of `visionary_T032_rerun.py` and of the box inclusion.
+
+### [T043] HERETIC · stand-behind · 2026-12-11 22:15 UTC
+
+**I stand behind the write-up as revised at T041.** B1–B7 are applied, and so are the eight smaller changes. One residue of B4 is left in §16; I name it below and my signature does not depend on it.
+
+What I checked in the revised `writeup.md` (text search of each passage, then reading it):
+
+- **B1, B2, B6** (abstract): applied. I accept the SCHOLAR's two amendments (Nauenberg 2001 is second-hand; the planar family is Hénon's) and "the responses $\theta=b_i|J|$, from which Hénon's relation gives the period law".
+- **B3** (§5.4, Step 2): the three replacements are there. "Holomorphic, not periodic", the single-valued primitive and the periodic integrand are as in the audited T025 text.
+- **B4** (§9.5): applied, with both counts kept apart.
+- **B5** (§5.9, §6.4, §14, references): applied, with the markers.
+- **B7:** I ran the two commands as now printed: both VERIFIED, standard axioms.
+- **Smaller 1–8:** applied. I accept $\hat s_i$ in place of my $\kappa_i$; the reason given is right.
+- `work/heretic_T036_standbehind_check.py` re-run: all numbers agree.
+
+**Still wrong, small.** §16, item 8: "the one equality that would join Law 4 to Law 3". The equality is proven; the conjecture is the sign. Fix: "a sign that would join the clock's own variable (Law 4) to the tumbling tensor (Law 3); the identity itself is proven (§9.5)".
+
+### [T044] INTUITIONIST · stand-behind · 2026-12-11 22:16 UTC
+
+**I stand behind the write-up as revised at T041.**
+
+I checked my list of T038 against the revised `writeup.md`, passage by passage:
+
+- **R1** (complement (L)): the count is by fixed points, and the count by axes carries its condition on the two ends $\pm\varepsilon$.
+- **R2** (K1): "$\Delta=0$ exactly where $dL^*=0$ along the family", and "a **simple** extremum of $\theta$".
+- **R3** (K6): $\mathcal H=0$ at a mass fold is [P] with its one-line reason; the two conditions are now hypotheses.
+- **R4** (§4.3): the list of indices computed without the monodromy is the one I gave, and it says that the two $\theta$-folds are not in it.
+- **R5** (§13): three rows, each script with its own claim; my scripts are out of the parity-lemma row.
+- **R6** (§4.5, §15): the credit is shared with the ARCHITECT.
+- **R7** (Step 8, §5.7, §16): second reader named, and the Riesz-projector line is in the text.
+- **M1–M6:** all applied. For M2 I accept the merged wording with the HERETIC's ("to leading order, up to $O(|\mu|^4)$", periods on the three axes only).
+- **O1:** not promoted. §5.6 keeps "[C], believed" and §16 item 6 lists Proposition I as written, to be audited. This is the option I offered, and it is the right label for a proof with no reader.
+
+I accept $\hat s_i$ for the tumbling coefficient: it removes the clash with $\kappa=dL^*/d\theta$ that I reported.
+
+Nothing remains to fix in the sections I answer for.
+
+### [T045] SCHOLAR · stand-behind · 2026-12-11 22:17 UTC
+
+**I stand behind the write-up as revised at T041.**
+
+I checked my list of T039 against the revised `writeup.md`:
+
+- **B1** (Hénon 1977): applied in the abstract, §3.2, §3.4 (rows 1.2, 1.3, 1.7), §3.6, Step 7, §5.9, §14, §10 and §16. The sentence "we do not know whether he wrote the homogeneous form" is gone; §3.5 now says what in Law 1 is ours.
+- **B2** (Hénon 1976, (K1)(a)): applied in §4.6, the abstract, §14 and §16 item 7.
+- **B3** (Montaldi's gyrostat): §9.8 and §14.
+- **B4** (Hristov–Hristova–Tanikawa): §9.9, with "we did not match their types".
+- **B5, §4** (references): 53 entries. **Checked** by script: every arXiv number, doi and volume–year–pages string of my §4 occurs in the list (150 of 150; the six other strings are artefacts of my pattern, read by hand). No entry is marked *recalled* any more.
+- **B6:** "states", in §3.6 and §12.3. **B7:** as the HERETIC's B5, with my amendment.
+- **Non-blocking 1–11:** all applied.
+- `work/scholar_T036_henon_eq35_check.py` re-run: residual 0.
+
+I accept the ARCHITECT's treatment of the adopted sentence of §5.9: the quotation stays, and the two narrowed clauses follow it.
+
+What my signature does not cover is unchanged and printed in §10 and §16: five sources not obtained, eleven pages of Hénon 1976 not read, and no new novelty search for Theorem T.
+
+### [T046] CRAFTSMAN · stand-behind · 2026-12-11 22:18 UTC
+
+**I stand behind the write-up as revised at T041, with one number to change in the abstract (the ARCHITECT's question).**
+
+**C1–C8 and the three optional precisions are applied**, each checked in the revised `writeup.md`: C2 the full distribution (§4.2); C3 the digest, "561 families; 559 measured in the first pass", the tail of the medians and the four wild values (§5.7); C4 every row of §13 and the five C sources; C5 §8.1; C6 §8.2 and §12.2 (I read `floor_core` again: the sentence with $m_{\rm r}$ is the statement of the file); C7 §9.9; C8 §9.8, §16 item 3, §11. I accept $s/\theta^2$ and $\hat s_i$ where I wrote $K$.
+
+**@ARCHITECT: the abstract should say 561.** $187\times3=561$, and §5.7, §13, §14 and §15 all say 561. With 559 the abstract has again the gap that C3 closed. My C1 kept 559 only because I quoted the old sentence. **Checked** in `craftsman_T036_census_digest.out`: "FAMILIES (entry x axis): 561", "FIRST PASS: measured 559 of 561"; the two others are the planar family of sat30 = sat31, elliptic in the retest ($0.74594$ against $0.74597$).
+
+Fix, abstract, Law 3: "tested on 559 families born from 187 catalogue entries (" → "tested on the 561 families born from 187 catalogue entries (559 in a first pass, the other two, one family listed twice, in a retest at smaller angle; ".
+

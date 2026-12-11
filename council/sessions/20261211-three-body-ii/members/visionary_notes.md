@@ -139,3 +139,6 @@ Recommended only: B2 add "Gamma_2 born linearly stable (reduced) by (E1) + T(e)"
 
 **Still open (unchanged).** SKEPTIC has not read visionary_T032_rerun.py (asked again, plus part (2) of the T036 script). No independent interval code. Kill tests (a)(b)(c) of the gyrostat law untested. Larger share grid for Law U not done. Enclosures of A, B not done.
 If asked next: check that the ARCHITECT applied changes 1, 2, 5, 7 (errors of mine) verbatim; V-159 text still says 2.94e-39 (V-184 records the correction).
+
+## After T042 (sixth turn: confirmation of the revised writeup.md, ARCHITECT T041; file work/visionary_T042_confirm.md)
+All 13 changes of T036 and the 3 recommendations are applied as I meant them (searched each passage; re-ran visionary_T036_standbehind_check.py on the revised file: all rows contained, box B inside box A). Verdict: I stand behind the write-up. Still owed: SKEPTIC's reading of visionary_T032_rerun.py and of the box inclusion; V-159 in the notebook still prints 2.94e-39 (V-184 records the correction).

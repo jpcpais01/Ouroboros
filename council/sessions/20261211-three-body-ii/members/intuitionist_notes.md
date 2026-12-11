@@ -119,3 +119,6 @@ leancheck --axioms on work/intuitionist_T027_joint.lean needs names in Ouroboros
 Open / if there is another turn:
 - Audit replies on Proposition I (SCHOLAR for the citation; SKEPTIC for steps 4-6).
 - Still not done by anybody: spatial index of the planar I.B_1 family (25); branch crossing P12 at theta~0.597; a theta-fold on a stable stretch; S* sharp constant; CRAFTSMAN T017 (marginal class-I orbits).
+
+## After T044 (confirmation of the revised writeup.md, ARCHITECT T041; file work/intuitionist_T044_confirm.md)
+R1-R7 and M1-M6 are all applied as I meant them (searched and read each passage). O1 not promoted: Proposition I stays "[C], believed" in §5.6 and is in §16 item 6 as "written, to be audited" (the option I offered). \hat s_i replaces kappa_i (clash resolved). Verdict: I stand behind the write-up; nothing left to fix in my sections. Still open: audit of Proposition I (SCHOLAR for the splitting-lemma citation, SKEPTIC for steps 4-6).

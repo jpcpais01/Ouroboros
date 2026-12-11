@@ -216,3 +216,6 @@ I stand behind §5 and the abstract's Law 3 ON CONDITION of seven blocking chang
 - Check that the ARCHITECT applied B1-B7 (read the diff of writeup.md around the abstract, §5.4 Step 2, §9.5, §5.9, Reproducing).
 - If SCHOLAR disputes my reading of Nauenberg, re-open /tmp copy is gone: refetch arXiv:math/0504283.
 - Still open: H1 (C-102); uniformity in (U); brake orbit with three different masses; C^1 flow bridge in Lean.
+
+## After T043 (confirmation of the revised writeup.md, ARCHITECT T041; file work/heretic_T043_confirm.md)
+B1-B7 and the eight smaller changes are all applied as I meant them (searched each passage; re-ran heretic_T036_standbehind_check.py and the two Lean commands of "Reproducing": VERIFIED). Accepted: \hat s_i instead of my kappa_i; SCHOLAR's amendments to B1. Verdict: I stand behind the write-up. One residue of B4, not blocking: §16 item 8 still says "the one equality that would join Law 4 to Law 3" (the identity is proven; the conjecture is the sign).

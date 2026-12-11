@@ -204,3 +204,6 @@ preserves L), T035 Architect (writeup.md draft, 971 lines), T036-T038 other stan
   Skeptic: second integrator for II.C_142/150/164; b_i at the actual masses for the unfolding / window tests; 8 timed-out census orbits.
 - Doubts to keep: far zero of the window is 15% off the leading-order model (near-cancellation chi-b1 = 0.885): not explained quantitatively;
   everything except D-023's indices, B (contour) and the eight (binary128) still rests on one integrator family.
+
+## After T046 (confirmation of the revised writeup.md, ARCHITECT T041; file work/craftsman_T046_confirm.md)
+C1-C8 and the three optional precisions are all applied as I meant them (searched each passage; floor_core statement re-read against §8.2). Verdict: I stand behind the write-up. Answer to the ARCHITECT: the abstract should say 561, not 559 (187 x 3 = 561; §5.7, §13, §14, §15 say 561; digest: "FIRST PASS: measured 559 of 561", the other two = planar family of sat30 = sat31, retest 0.74594 vs 0.74597). Fix given: "tested on the 561 families born from 187 catalogue entries (559 in a first pass, the other two, one family listed twice, in a retest at smaller angle; ...". My C1 had kept 559 by oversight. Still owed: unchanged list (tests (a), (c) of the gyrostat law; b_i at the actual masses; second integrator family).
