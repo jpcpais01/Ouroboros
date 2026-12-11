@@ -1,0 +1,16 @@
+D. SK-2 on the envelope with inner vertices (2,1,1) [n=10], root r = inner vertex of P0 next to alpha0
+   cut sizes of S1,S2,S3,P1,P2: [4, 4, 4, 4, 4]  valid R: 442
+   R with F[S] connected on the five sets: 196; hit star(v1): 96, hit star(v2): 96, hit both: 0   => p <= 1/2 iff 'hit both' = 0
+      without set #1: R hitting both inner stars: 16
+      without set #2: R hitting both inner stars: 0
+      without set #3: R hitting both inner stars: 64
+      without set #4: R hitting both inner stars: 64
+      without set #5: R hitting both inner stars: 64
+   maximal laminar family #0 (7 non-trivial sets): p_L^R1 = 0.500000   (without R1: 0.823529)
+   maximal laminar family #1 (7 non-trivial sets): p_L^R1 = 0.500000   (without R1: 0.823529)
+   maximal laminar family #2 (7 non-trivial sets): p_L^R1 = 0.500000   (without R1: 0.823529)
+   maximal laminar family #3 (7 non-trivial sets): p_L^R1 = 0.500000   (without R1: 0.823529)
+F. Lemma J: blocks by networkx biconnected components of the subdivided cotree; law by brute force
+   K5: 125 trees (0 with >= 2 non-trivial blocks), 5 4-cuts, 625 (T,S) pairs: max |Pr[hit] - (1/2) sum m_B| = 0
+   octahedron: 384 trees (24 with >= 2 non-trivial blocks), 6 4-cuts, 2304 (T,S) pairs: max |Pr[hit] - (1/2) sum m_B| = 0
+   prism 2x: 294 trees (96 with >= 2 non-trivial blocks), 9 4-cuts, 2646 (T,S) pairs: max |Pr[hit] - (1/2) sum m_B| = 0

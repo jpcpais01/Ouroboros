@@ -86,3 +86,31 @@ Dead ends to record when the council agrees: "point patterns at the interface (E
 "p* = gap pointwise" false; "per-vertex 10-state PFP suffices" gap. Nothing written to the notebook by me yet.
 NEXT: read T016, T017; if Craftsman tested SK-2 / SK-3 / R, audit the certificates; try to prove R(3/2) at extreme d
 (join y = x/2 with e's half-mass moved to g fails only on near-tight T-odd cuts through e not g) or CB-with-two-pins.
+
+## After T024 (my third audit turn; work files are named skeptic_T020_* but the turn is T024; I have read T016, T017, T019; NOT T020-T023)
+Verdicts given (all in work/skeptic_T020_audit.py parts A-G, skeptic_T020_coreR.py, skeptic_T020_truncation.py; outputs skeptic_T020_*.out):
+- ARCHITECT T017 Theorem E: SOUND (rho_T = rho_CV = 2-p* = 1+1/(3+2H) on E(l1,l2,l3)). One missing sentence in (c) (dual feasibility
+  on non-support pairs: all y>0 => cut metric <= closure); supplied. Exact checks: 216 triples (law, dual), brute force min cost on 10
+  instances. It is a POINTWISE gap of one family, not gap(n), no new ratio. Novelty: balanced = Benoit-Boyd family (I recall
+  (4n+6)/(3n+9) for 3|n, NOT confirmed by one web search); 4/3 for triangle points = Boyd-Carr (recalled). Notebook V-117.
+  Subdivision Lemma: SOUND (core LP = direct LP on 6 cases, prism core = formula). rho_CV <= gap is right.
+- CRAFTSMAN T019: Q-kill n=27 SOUND (min cotree bridges 2 over 6000 random trees + hill climbs, min cut 4). SK-2 kill SOUND; I CONCEDED
+  SK-2 (0 of 196 R1-feasible R hit both inner stars; S_2 not needed; p^R1 = 0.5 on 4 full maximal families, 14/17 without R1).
+  tstar(): SOUND by reading (UPPER-CERT is an exact proof; HK bug can only give false 'refuted'/'float-only'). Asked him to save certs.
+  Independent re-derivation: 580 (u,d) pairs (prism, E(2,2,2), E(1,2,3), CHP n=8 #9, CHP n=9 #7,#8,#21,#35), all = rho0; teeth 20/17 at mu=1/4.
+- SCHOLAR T016 Lemma J: SOUND (5,575 (T,S) pairs with networkx blocks, deviation 0). His float table unaudited.
+MY NEW RESULTS (T024):
+- Odd-cut lemma (proven): cut of k D-edges, k odd => rho_inf >= 1+1/k.
+- Truncation law (proven, exact check; probably Boyd-Carr): Gamma bridgeless cubic, PM law with marginals 1/3, F_N = unmatched paths once,
+  matched doubled, triangle edges at the matched corner => E F_N = (4/3) x exactly. => p* >= 2/3 on the n=27 Q-kill graphs; rho_inf = 4/3
+  on truncations; R(4/3) at mid-path roots on truncations (break the matched path at the root).
+- Compactified R (float): core LP with "omit the root edge free"; value rho0 at core => R at all roots/extreme d/all finite subdivisions.
+  Holds on all 13 cores N<=8, truncated tetrahedron (root 0 + mid-paths), and N=10: 25 Hamiltonian cores (max rho_inf 5/4) + 4 cores (7,3)
+  (rho_inf = 4/3) [the turn text says "18 Hamiltonian only": the run went further after I wrote it; no violation anywhere].
+- Conjecture SK-4 (C-080): rho_inf <= 4/3 with equality iff a cut of exactly three 1-edges; companion compactified R(4/3) everywhere.
+  Prediction to test: Petersen core (C5+C5) in [6/5, 4/3).
+CAVEATS to re-check myself: (a) compact_R for a core root with d on a C-edge is exact; for the root's D-edge with partial d I use
+  "omit first edge free" (argued, not machine-checked against a finite subdivision: do one direct comparison next turn);
+  (b) coreR tests are float; (c) N=10 census incomplete (time limit), isomorphism dedupe via networkx.
+STILL OWED BY ME: SK-3 on the full n<=8 class; audit of my own T007 Proposition; val_rob table; exact rationals for T007 numbers.
+NEXT: read T020-T023; if someone computed Petersen / non-Hamiltonian N=10,12 cores, audit; direct check of compact_R vs finite subdivision.

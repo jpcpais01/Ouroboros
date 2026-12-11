@@ -46,3 +46,29 @@
   (e) continuous PFP: set-valued K(S) of admissible d on delta(S).
 - Asked: CRAFTSMAN (exact R tests on CHP points with denominators >=3, mu*), HERETIC (R(3/2) extreme d on chains),
   SKEPTIC (audit proofs, break R(3/2) extreme), SCHOLAR (novelty of rho(x-d) in Q; I searched nothing).
+
+## After T021 (my turn; work files are named visionary_T020_* because I guessed the number; I read T011-T019 fully)
+- Files: work/visionary_T020_selfrep.py (modes r1 / re / pair), work/visionary_T020_ht.py, outputs visionary_T020_{r1,re,pair,ht}.out,
+  turn text work/visionary_T020_turn.md. All float LPs, n<=12, no certificates.
+- NEW OBJECT: hierarchical tours w.r.t. root u = F[S] connected for every tight S not containing u (R1 + doubling allowed).
+  Conjecture HT-R(rho): rho(x-d) dominates hierarchical tours. Gluing Lemma PROVEN (my proof; audit asked): outer + inner
+  hierarchical tours with the same boundary MULTISET glue to a hierarchical tour; crossing tight sets handled by uncrossing.
+  => induction datum = law of boundary multiset only (A^H_rho(x,u)); no connectivity types, no Hall condition.
+- CHECKED: hierarchical value = 4/3 exactly on E(0,0,0),(0,0,1),(0,1,1),(1,1,1),(0,0,2),(2,1,1),(2,2,1),(2,2,2), all roots
+  (= Architect's rho_infty of prism core); K5/2: 1; CV8: 1, 6/5, 4/3. HT-R at mu=1/2 and 2/3: exactly target at all roots,
+  all extreme d, on all of these. So SK-2's death at 3/2 (T019) was a no-doubling artifact.
+- PROVEN: (a) universal pair/multiset-law acceptance is false for every rho<2 (root inside a 1-path, law = pendant-left 1/2,
+  pendant-right 1/2 forces all other path edges doubled). (b) convexity of {(rho, rho d)}: KKO + R(2) give R(3/2) only for
+  root mass (8/3)eps; no mixture reaches full mass. No direct proof of R(3/2-delta); said so.
+- R_E(rho): unrooted refund, any 0<=d<=x with d(E)=mu. Proven at rho=2 and spread rho>=3/2; checked on prism, E111, K5/2
+  (random extreme d anywhere, mu=1/2, .6577, 2/3). Dual: OPT <= rho(c.x - top-mu LP mass).
+- Pair-law ranges: K5/2 and octahedron 4-edge roots accept every pairing mass in [0,1] already at rho=4/3 (root marginals x).
+- Conjecture K (hoped): untyped K_rho for 4/3<rho<3/2: max-entropy pair law + 4-mass gamma <= (3/2)rho-2.
+- Wording wart in my T021 §1(a): I described the chain root in the 2x picture (4 half-edges); in x it is a degree-2 root with
+  1-edges L,R and the law is {L,L} or {R,R} w.p. 1/2 each. The claim is right.
+- NOT DONE / next: (1) HT-R on third-integral vertices and Craftsman's strict N=12 points (most likely place to die);
+  (2) compute A^H_rho of doubled-triangle and K5 pieces (29 multiset states) and iterate for Conjecture K;
+  (3) is HT(rho) equivalent to gap<=rho via a gadget that forces F[S] connected (as subdivision does for 1-edges)? unknown;
+  (4) does Heretic's "no untyped interface at 4/3" survive doubling?
+- Asked: CRAFTSMAN (exact HT-R on CHP n<=10, A^H), HERETIC (untyped with doubling), SKEPTIC (audit gluing lemma),
+  ARCHITECT (Lean: vertex replaced by connected graph), SCHOLAR (novelty of hierarchical tours / top-mu refund).

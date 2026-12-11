@@ -427,3 +427,8 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Counterexample E(1,1,2), n=10, and all 22 envelopes E(a,b,c) with a,b,c>=1, max>=2, n<=15 (CRAFTSMAN T016, work/craftsman_T016_sk2.py, exact LP certificates, confirmed with skeptic_T012_audit.lam_value): value exactly 1/2. Hand proof: root r next to alpha_0 on a path with >=2 inner vertices, L containing V-{r,r'}, that minus alpha_0, P1 u P2, P1, P2: R1 forbids the state 'R runs singly through P1 and P2', so inner vertices of P1 and P2 are hit on disjoint events, 2p <= 1. Holds at >= 2/3 on the CV class N<=12 (198 graphs, sampled families). Lesson: hierarchical trees + cotree joins give exactly 3/2 on the envelope; the split state at the child continuing a chain must be permitted (typed interface).
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [D-062] R(3/2) at extreme d (gap G2) by Wolsey's scheme with a tree-independent join vector (any tree marginals, one y with all cuts >= 1), or by the one-parameter Best-of-Many join y=(1/2-k)z0+k chi^T
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Lemma S (T023): mass count forces y(delta(v))=1 at every vertex and tau(delta(v))=2-(3/2)d_uv; infeasible by hand on E(l), l_k>=2, at a triangle root; LP values 81/52, 36/23 on prism and E_1 (float); BoM family gives 11/6 to 3. The join must depend on the tree with conditional mean != z0/2 (parity budget).

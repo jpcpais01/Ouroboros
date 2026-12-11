@@ -552,3 +552,27 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [C-079] PB (Intuitionist T023): for every subtour x, root u, d on delta(u) of mass 2/3 there is a law on (T,s,t), T spanning tree of V-u with marginals x|V-u, endpoint marginals (3/2)(x-d), with Pr[S odd for (T,s,t)] <= z0(delta S)/2 for all S in V-u, and then joins of mean <= z0/2 exist; implies G2 = R(3/2) for all d
+- Date: 2026-12-11
+- Evidence: necessity of the parity budget proven; Z0 (tree marginals exactly x|V-u) = 3/2 on 26 non-spread extreme data of K4, K33, K5/2, prism, E_1 (float LP, work/intuitionist_T020_g2_schemes.py); second half (sufficiency) untested
+- Status: open
+
+### [C-080] SK-4 (SKEPTIC T024, three-path principle): for every half-integral subtour core with D = all 1-edges, the compactified value rho_inf(x,D) (Architect's Subdivision-Lemma LP with every 1-edge an infinitely long 1-path) is <= 4/3, with equality iff the support has a cut consisting of exactly three 1-edges. Companion: compactified R(4/3) (Visionary's rooted conjecture, all subdivisions at once) holds at every core.
+- Date: 2026-12-11
+- Evidence: Proven: odd-cut lemma (a cut of k D-edges, k odd, forces rho_inf >= 1+1/k) and the truncation law (bridgeless cubic Gamma, perfect-matching law with marginals 1/3 gives E F = (4/3)x exactly on every truncation point with 1-paths of any length; exact check work/skeptic_T020_truncation.py, Gamma = prism, K33, K4, Petersen), so rho_inf = 4/3 on truncations and p* >= 2/3 on the n=27 graphs that kill Conjecture Q. Checked (float LP, full tour enumeration, work/skeptic_T020_coreR.py): all 13 cores N<=8, exactly the two with a three-1-edge cut have rho_inf = 4/3, the rest <= 6/5; truncated tetrahedron 4/3; compactified R(4/3), R(3/2) hold on all of these and on the Hamiltonian-2-factor cores tested at N=10. Untested: Petersen core, non-Hamiltonian 2-factors at N>=10.
+- Status: open
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [C-081] rho_infinity laws (Subdivision Lemma LP at l=infinity, D = all 1-edges). Law 2: for every subtour vertex / half-integral point x, rho_inf(x) <= 4/3, with equality iff some union of connected components of the fractional support has exactly three leaving 1-edges. Law 1: max over cores C+2M on N vertices of rho_inf = (4N-20)/(3N-14) = 1 + 1/(3 + 4/(N-6)), attained by the ladder core L_r (r=(N-6)/2), and rho_l(L_r) = 1 + 1/(3 + 2/r + 4/l) for r>=2.
+- Date: 2026-12-11
+- Evidence: CRAFTSMAN T020 (work/craftsman_T020_rhoinf*.py, exact rational primal+dual certificates): 1,740 cores C+2M N<=14 (max 1, 6/5, 5/4, 14/11, 9/7); all 531 CHP vertex classes n=8,9,10; 42 half-integral points n<=7; 1,180 random multi-cycle cores F+2M N<=14: zero above 4/3, Law 2 holds 3,493/3,493. Lower bound half of Law 2 PROVEN (Lemma P, parity: an odd all-ones cut of size k forces rho_inf >= 1+1/k). L_r formula certified r=1..6; finite-l formula 8/8 for r=2,3, l=1..4 (fails for r=1, l=3,4). rho_inf > 4/3 anywhere would refute the four-thirds conjecture.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [C-082] Path-tour triangle (HERETIC T025): for every s-t path-LP point z and cost c>=0 on supp(z): 2*OPT_path(c) + OPT_closedtour(c) <= 4*c.z. Equivalent to R(4/3) at roots inside a 1-chain (Prop A, proven); implies path-TSP LP ratio 3/2 (via OPT_C >= LP_path for metric c, proven) and four-thirds (s,t co-located). On compactified CV cores the critical rho* equals 1+1/k, k = smallest odd number of 1-chains leaving a union of half-cycles.
+- Date: 2026-12-11
+- Evidence: Float LPs (no certificates): 284 compactified cubic cores n<=10 + 428 even-core instances n=12: rho* <= 4/3 always, = 4/3 on 57 (all with an odd half-cycle); rho*=1+1/k on 77/77 odd-core instances. work/heretic_T020_chainroot*.py, heretic_T020_oddcut_k.py. Three instances on the line 2p+q=4: bare path, envelope cut mid-chain, envelope minus a chain.
+- Status: open

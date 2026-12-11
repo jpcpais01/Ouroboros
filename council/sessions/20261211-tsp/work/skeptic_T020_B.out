@@ -1,0 +1,16 @@
+B. Subdivision Lemma
+   prism core, l=(1, 1, 1): core LP 1.111111111  formula 1+1/(3+2H) = 1.111111111
+   prism core, l=(2, 3, 5): core LP 1.197368421  formula 1+1/(3+2H) = 1.197368421
+   prism core, l=(1, 7, 50): core LP 1.187768240  formula 1+1/(3+2H) = 1.187768240
+   prism core, l=(4, 4, 4): core LP 1.222222222  formula 1+1/(3+2H) = 1.222222222
+   prism core, l=(10, 100, 1000): core LP 1.310366232  formula 1+1/(3+2H) = 1.310366232
+   prism core, l=inf: 1.333333333 (4/3)
+   core C8+(4, 5, 6, 7, 0, 1, 2, 3), ell={8: 3}: direct rho_CV = 1.111111111 (4326 tours), core LP = 1.111111111  OK
+   core C8+(4, 5, 6, 7, 0, 1, 2, 3), ell={8: 2, 10: 2}: direct rho_CV = 1.125000000 (4528 tours), core LP = 1.125000000  OK
+        rho_inf(core, D=M) = 1.166666667
+   core C8+(2, 5, 0, 7, 6, 1, 4, 3), ell={8: 3}: direct rho_CV = 1.000000000 (4190 tours), core LP = 1.000000000  OK
+   core C8+(2, 5, 0, 7, 6, 1, 4, 3), ell={8: 2, 10: 2}: direct rho_CV = 1.000000000 (4360 tours), core LP = 1.000000000  OK
+        rho_inf(core, D=M) = 1.000000000
+   core C8+(3, 6, 5, 0, 7, 2, 1, 4), ell={8: 3}: direct rho_CV = 1.130434783 (4296 tours), core LP = 1.130434783  OK
+   core C8+(3, 6, 5, 0, 7, 2, 1, 4), ell={8: 2, 10: 2}: direct rho_CV = 1.125000000 (4490 tours), core LP = 1.125000000  OK
+        rho_inf(core, D=M) = 1.200000000

@@ -83,3 +83,23 @@ Asked: Craftsman (certificates, CV class, non-traceable G), Intuitionist (is E t
 To do next turn: if SJ survives, look for the proof tool: matroid union exchange on pairs of disjoint spanning trees (E beta_S <= E s_S); open Carr-Ravi (kilthub) and
 Benoit-Boyd if a copy is found; read Boyd et al. §2.2-2.3 fully to see whether the two-subinstance merge can carry parity (ECR lift). Idea to test: better per-T law on Z(K)
 than blockwise nonzero-uniform (it is an LP per T); Xuong-tree / upper-embeddability literature (cotree components parity) as another transplant (recall only).
+
+## After T020 (my literature turn on T017/T019; file work/scholar_T020_turn.md; check script work/scholar_T020_cotree_anatomy.py)
+
+Papers as text in /tmp/tsp/papers3 (may vanish): zhong.txt (arXiv 2102.04765v1 = DAM 365 (2025) 109-129), hz.txt (Hougardy-Zhong 1808.02859v3),
+bem.txt (Boyd-Elliott-Magwood RIMS B23, from kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B23/pdf/B23_002.pdf), maxgenus.txt (Kotrbčík-Škoviera 1501.07460),
+ruor1 = Elliott-Magwood ATSP thesis (irrelevant). NOTE arXiv 1109.6102 is NOT Hougardy (wrong id; Hougardy ORL 2014 still unopened).
+STILL NOT opened: Benoit-Boyd 2008 (closed everywhere: INFORMS, Unpaywall none, uottawa 403), Boyd-Carr 2011, Hougardy ORL 2014, Williamson thesis, Carr-Ravi 1998,
+Xuong, Nebeský, Kundu, Jungerman, Jaeger, Kaiser-Škrekovski (abstract snippet only: every graph has an even subgraph meeting all 3- and 4-edge-cuts).
+
+KEY FINDING: Theorem E (Architect T017) and the Craftsman's harmonic law are KNOWN: Zhong Lemma 6.2 (upper bound, identical tours T^up_l / T^nw, T^ne and identical
+weights eps/(k+1)), Zhong Lemma 7.1/Cor 7.2 (lower bound via rectilinear R^3 instance, plane sweep), Remarks 6.3/7.4 credit Benoit-Boyd Lemma 4.1, 4.2, Thm 4.1;
+Thm 6.4 = n-dependent maxima; Remark 6.5: Benoit-Boyd Conjecture 4.1 = those bounds hold for all metric instances on n vertices, tight. Zhong Conjecture 1.2 (two triangles + 0/1).
+Verified n<=10 (BB), 11-12 (BEM §4), <=16 / half-integral <=18 (CHP §3). I CORRECTED my T016 item (4).
+Verdicts T020: Subdivision Lemma / rho_infty: apparently new (moderate); R(rho), rebate, mu*, R_n: apparently new (weak-moderate).
+Lemma MG (mine, proven + brute force 17,541 trees): dim Z(K)=c(K)+1; xi(G)=[n even] on the class (max genus blind to bridges); deg_T=3 => pendant cotree bridge,
+deg_T=4 => isolated in K; connected bridgeless cotree <=> theta, T Hamiltonian path. Conjecture MP (hoped): best cotree-join law = matroid-union problem on (P_a,P_b).
+(I first wrote 18,541 in the turn; fixed in transcript and work file to 17,541.)
+Asked: Craftsman (rho_infty of Hougardy-Zhong tetrahedron core; Lemma J value on G_27 with per-tree optimal law), Architect (relabel Theorem E), Skeptic (audit Lemma MG).
+To do next: if a copy of Benoit-Boyd appears, read Lemma 4.1/4.2/Thm 4.1/Conj 4.1 directly; open Kaiser-Škrekovski (dmtcs.episciences.org/3465/pdf) for the technique;
+open Carr-Ravi (kilthub) for a rooted form; read Hougardy-Zhong §3 for the LP point structure.

@@ -1,0 +1,7 @@
+pairlaw K5/2 root 0 rho=1.3333: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw K5/2 root 0 rho=1.4000: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw K5/2 root 0 rho=1.4900: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw K5/2 root 0 rho=1.5000: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw octa/2 root 0 rho=1.3333: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw octa/2 root 0 rho=1.4000: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True
+pairlaw octa/2 root 0 rho=1.5000: kappa[(0, 1)(0, 2)|(0, 3)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 3)|(0, 2)(0, 4)] in [0.0000,1.0000]; kappa[(0, 1)(0, 4)|(0, 2)(0, 3)] in [0.0000,1.0000] | uniform pair law accepted: True

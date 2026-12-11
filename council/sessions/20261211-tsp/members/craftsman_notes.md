@@ -91,3 +91,39 @@ Visionary R(rho), root mass, Q = dominant of tours). Still not read in full: T00
 5. Skeptic should audit: tstar() rounding/certificate, q_and_cb(), sk2 Inst.ok_R1, and the two hand proofs.
 - T016 appended. Notebook: D-060 (Q false), D-061 (SK-2 false), C-078 (mu* law, R_n), verified entry for the R table. Totals: n=11 419 classes (25,198 + 25,417 pairs), n=12 140 classes (9,167 + 9,647), n=10 at 5/11: 20,338 pairs; max 20 tours per certificate.
 - NOTE: my turn landed as T019 (T016-T018 were appended by others in parallel: read them next time). Work files keep the label craftsman_T016_*. mustar_chp6-9.out has tracebacks for n=6,7 (files not downloaded), n=8,9 are complete.
+
+## After T020-labelled turn (breakout-result: rho_inf, p*(G27), q_B, SK-3, R structured) — 2026-12-11
+Read T016 (Scholar: Lemma J, q_J, q_B, SJ(p)), T017 (Architect: Theorem E proven, Subdivision Lemma, rho_inf), T018 (Skeptic audit, SK-3,
+acceptance polytope A_rho, M1-M3). T020 (Scholar) and T021 (Visionary: HT-R, Conjecture K, asks me for HT-R with the filter
+"F[S] connected for all tight S not containing u", A^H_rho of doubled triangle and K5 pieces, fixed point at rho=1.45): only skimmed. READ THEM NEXT.
+My turn files are craftsman_T020_* (turn number in transcript is later).
+
+### Results (all exact certificates; scripts work/craftsman_T020_*.py)
+- rho_inf (rhoinf.py = C+2M; rhoinf_chp.py = any vertex x via rho_x(n, edges, x, theta_one); rhoinf_half.py; rhoinf_2factor.py; rhoinf_ladder.py;
+  rhoinf_law.py). Columns = (O odd edges, non-O 1-edges doubled, spanning tree of doubled fractional edges of the quotient).
+  Sanity: reproduces Theorem E on the prism core at l=1,2,3,5,10,inf.
+  * 1,740 cores C+2M: max 1, 6/5, 5/4, 14/11, 9/7 (N=6..14). LAW 1: (4N-20)/(3N-14); ladder core L_r: chords 03, 1(4+r), 2(5+r),
+    i<->N+3-i (i=4..3+r): rho_inf = 1+1/(3+2/r) certified r=1..6; rho_l(L_r) = 1+1/(3+2/r+4/l) for r=2,3, l<=4 (r=1 deviates at l=3,4).
+  * CHP all vertices n=8,9,10 (531): max 4/3 (3, 7, 27 times), never above. n=11 was at 1500/4973 when I stopped looking (max 4/3, no '!!!').
+  * LAW 2: rho_inf = 4/3 iff a union of fractional components has exactly 3 leaving 1-edges; 3,493/3,493. Lemma P (proven): odd all-ones cut k
+    => rho_inf >= 1+1/k. k=5 => exactly 6/5 in 130/130; k=7: 8/7 or 20/17.
+  * 2 - p* <= rho_inf on all 1,740, equality only at 1.
+- p*(G27) = 5/6 (prism and K33 versions), p*(G18) = 5/6; pstar27.py; reduction R = (Z, digons). 54 four-cuts.
+- q_B, q_J (qB.py): CV N=8,10,12 min q_B = 10/13, 3/4, 14/19 (always at p*=1 graphs); min q_J = 3/4, 12/17, 2/3. Envelopes n<=13:
+  q_B >= 13/17 (E(0,3,4)); q_J = 2/3 exactly iff min(a,b,c)>=1 (11/11); q_J(E(0,0,c)) = 2/3 + 2/(3(2c+7)), c=1..7.
+- SK-3 (sk3.py): full class n=5,6,7: min ECR2 = 1/4 exactly (12/360, 68/1452, 196/4914). n=8 exhaustive infeasible with all_mult
+  (canon_key brute force); random labelled sample of 40 graphs (9,600 pairs): min 1/4 (244 pairs), none below (craftsman_T020_sk3_n8_random.out).
+- R(4/3), R(3/2) structured (rroot_struct.py): 19 instances n<=15, 664 + 1044 pairs, all certified.
+- Notebook: C-081 (rho_inf laws), V-118 (exact values).
+
+### Owed / next
+1. Visionary T021: HT-R(4/3), HT-R(3/2), HT-R(1.49) (pricing with hereditary filter) on CHP n<=10 + strict N=12 points; A^H_rho pieces.
+2. Derive Law 1 ("ladder of r rungs = path of r edges") and the upper bound of Law 2 at a 3-cut of chains (it is the R1/SK-2 situation).
+3. Why does k=5 give exactly 6/5 (130/130)? Conjecture: rho_inf = 1 + 1/k_odd_min whenever k_odd_min <= 5 ... but k=None cores reach 9/7, so
+   no simple formula; look at the dual of the 9/7 and 14/11 cores.
+4. q_B at N=14 (subset), G27 for q_B (needs pricing over trees); SK-3 n=8 exhaustive (write an orderly generator).
+5. Still owed from before: fixed-point iteration (Architect), val_rob table, A_{4/3} of doubled triangle / K5 piece (Skeptic).
+- Wall clock in this environment runs slower than my sense of it: check `date` before deciding to stop.
+- The turn above was appended as T026 (files keep the label craftsman_T020_*). T022-T025 by others: NOT read yet; read from T020 next time.
+- The CHP n=11 rho_inf job (craftsman_T020_rhoinf_chp.py /tmp/tsp/dl/vertices11.txt 11 all -> craftsman_T020_rhoinf_chp11.out) was still
+  running at ~1500+/4973 when I replied (about 0.5 s per vertex, 40 min in total); if the file has no summary line, rerun it.

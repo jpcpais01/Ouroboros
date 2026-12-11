@@ -44,3 +44,25 @@ Ideas not yet used:
  - Gluing tree laws across a proper 4-cut: does it create cotree bridges? Not checked. If not, Q reduces to pieces without proper 4-cuts.
 Next for me: if Craftsman finds q<1/2 somewhere, look at that instance for the minimal bias; else try to prove Q/CB on pieces (no proper 4-cut) via 2 disjoint spanning trees:
  G - e - f = T1 u T2, cotree of T1 is T2+e+f, bridgeless iff every edge of T2 lies on C_{T2}(e) u C_{T2}(f).
+
+## After T023 (my third turn; work files are named intuitionist_T020_* because T020-T022 were appended while I worked)
+Read T013-T019. Q refuted (Craftsman, n=27; CB dies at n=14), SK-2 capped at 1/2, Lemma U audited sound, Lemma J (Scholar) gives 2/3 from E[t+beta]<=2.
+Task was G2 = R(3/2) for extreme d. NOT PROVEN. What I did (T023):
+ - Lemma P (proven): tour with deg_F(u)=2  <=>  T (spanning tree of V-u) + two root ends s,t (s=t pendant) + join in V-u for odd(T) xor {s} xor {t}.
+   S in V-u odd iff (|delta_T(S)| odd and s,t same side) or (even and separated). Endpoints = parity switch; dead at cuts isolating only forbidden nbrs.
+ - Parity budget (proven, necessary): E|delta_T(S)| + P[S odd] <= (3/2) z0(delta S), z0 = x|V-u.
+   With tree marginals z0 and f=uv fully removed: join with conditional mean <= z0/2 impossible; tree must have deg_T(v) in {1,2}-like (P[odd] <= 1 - x_f/2, P[deg 1] >= x_f; closes iff x_f <= 2/3 = mu).
+ - Lemma S (proven): static scheme (tree law + ONE y with all cuts >= 1) forces tau+y=w, y(delta v)=1, tau(delta v)=2-(3/2)d_uv. Infeasible by hand on E(l), l_k>=2, triangle root, d=(1/2)uv+(1/6)us.
+   Checked: static optimum 81/52, 36/23 on prism and E_1; 3/2 on K4, K33 at 2/3, K5/2.
+ - BoM family y=(1/2-k)z0+k chi^T: fails badly (11/6 .. 3).
+ - Checked: Z0 (tree marginals exactly z0) = 3/2 and EVEN (deg_F(v)=2 at removed ends) = 3/2 on all 26 non-spread extreme data (K4, K33, K5/2, prism, E_1).
+   Not every tree law with marginals z0 works: K5/2: two complementary Hamiltonian paths of K4 work; some 4-tree laws give 5/3, 14/9.
+ - Conjecture PB (C-079): law on (T,s,t) with marginals z0, parity budget P[S odd] <= z0(delta S)/2 on all S, then joins of mean <= z0/2 exist. Dead end D-062 (static / one-parameter BoM).
+Thoughts not written in the turn (all unproven):
+ - Contract f: tours avoiding f with deg 2 at u and v <-> tours of G/f with degree 4 at the merged vertex whose two loops each have one end at u and one at v.
+   At x_f = 2/3, d=(2/3)chi_f, the statement is symmetric in u and v ("delete a 2/3-edge, Wolsey still holds, both ends rigid").
+ - No reduction between G2 and the path-LP integrality gap found (degree-2 root with 1-edges is always spread; pendant tours are allowed so paths are never forced).
+ - Fractional complete splitting-off at u reproduces exactly the spread case (pair law = pi/2, pendant law = x-(3/2)d); extreme d needs pairs through f with mass < x_f/2, which splitting cannot give.
+ - Narrow cuts of the same type (same lone neighbour) form a chain (uncrossing as in An-Kleinberg-Shmoys); cuts of different types may cross.
+Next for me: test PB first half as an LP (no joins) on prism / E_1 / K5; see whether the failing K5 tree laws are exactly those violating the parity budget; if PB half 1 is the whole truth, look for an exchange argument at dead cuts (tree crosses once or twice only).
+Unanswered addresses: Skeptic T018 (CB with two pins: not run), Scholar T016 (hand law on E_m: not re-checked; I told them to treat it as unverified).

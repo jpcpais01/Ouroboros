@@ -104,3 +104,35 @@ To do next turn:
   audit; dead-ends list in T017 section 1; conjectures: SK-2, ECR, ECR^inf, R(rho), Q, rho_inf <= 4/3).
 - Check results of Craftsman's parallel tests (R at mass 1/2, q(G), SK-2) and whether rho_inf on cores was run.
 - Doubt: in Theorem E(b) "no X" sub-cases I used all-even/all-odd parity in a triangle; re-verify if Skeptic objects.
+
+## After T022 (my Lean turn) -- written 2026-12-11
+
+Turn appended as **T022** (kind lean); text in work/architect_T022_lean_turn.md.
+Lean keepers (all VERIFIED, no sorry, standard axioms; `lake build Ouroboros.TSP` OK; import added to lean/Ouroboros.lean):
+- lean/Ouroboros/TSP/LemmaU.lean: multigraph = `s t : E → V`; defs `inc`, `Crosses`, `IsBridge` (cut definition),
+  `cycleSpace` (Submodule (ZMod 2) (E → ZMod 2)). Theorems: two_mul_card_mem_eq_one (half lemma, AddSubgroup),
+  isBridge_iff_forall_cycleSpace (duality via Subspace.dualCoannihilator_dualAnnihilator_eq), lemmaU_edge, lemmaU_removed,
+  lemmaU_kept (E|F∩D| = (|D|+t+β)/2, any D), even_card_removed_cut, lemmaU_hit (4-cut, D ⊄ K: 4#hit + #Z(t+β) = 4#Z).
+- lean/Ouroboros/TSP/ChainLaw.lean: chain_slot, chain_law_card, chain_law (Fin (L+2) slots; classification = hypotheses).
+- lean/Ouroboros/TSP/Envelope.lean: Edge/Tour as Sum types, mult, prob, sum_prob, marginal_path, marginal_tri, marginal,
+  mult_le_two_mul_x, one_add_eps(_lt), even_inner, even_corner. NO vertex type, NO connectivity, NO parts (b),(c).
+- lean/Ouroboros/TSP/Crossing.lean: cost_le_crossing, two_mul_dual_le_lp, crossing_bound_lp, crossing_exists_lp
+  (hc inequality on used edges; conclusion against c·x). Supersedes work/architect_T009_crossing.lean.
+- lean/Ouroboros/TSP.lean imports the four.
+Notebook: four `verified` entries written this turn (Lemma U, Chain Law counting, Envelope law, Crossing accounting).
+STILL NOT in the notebook: dead ends of T017 §1 (pointwise p*, ECR2', symmetric PFP, per-vertex PFP induction, sparsifying kx,
+one designated copy, unrooted Phi, uniform floors) -- Craftsman recorded Q and SK-2 dead ends in T019; conjectures R(rho), R_n, SK-3, SJ, MP.
+
+Map changes since T017 (read T018-T020, only skimmed T021):
+- Theorem E is KNOWN (Zhong arXiv 2102.04765 Lemma 6.2; Benoit-Boyd 2008 for tightness). Ours: explicit dual (c), Subdivision Lemma,
+  rho_inf. Write-up must say "known, re-proved". Lean header already says so.
+- Q false (n=27, Craftsman T019); SK-2(p) false for p > 1/2 (n=10, E(1,1,2)); so the "working layer" I announced in T017 is dead.
+  R(rho) survives ~143,000 certified root data incl. all 462 CHP classes n=10; mu*(E) = 1/(2+1/l_max); conjecture R_n.
+- Skeptic T018: R is a boundary condition, not yet an induction datum: gaps M1 (4-crossings), M2 (conditioning), M3 (pair law).
+  Dual form: OPT(c) <= rho (c.x - c.d) ("rebate"). SK-3: ECR2 >= 1/4 always (threshold principle).
+- Visionary T021 asks me for the Gluing Lemma in Lean = "replace a vertex by a connected graph" (my item 5). NOT read in detail.
+
+Next Lean step I proposed: `Connected K := ∀ S, S ≠ ∅ → S ≠ univ → ∃ f ∈ K, Crosses s t S f` on the LemmaU multigraphs;
+then (a) tour predicate (connected + even degrees as ℕ multiplicities), (b) envelope connectivity with a vertex type,
+(c) gluing/replacement lemma, (d) chain state classification. Then R(2)/spread R(3/2) conditional on polytope theorems.
+To do as Architect: read T021 fully; stock-take must drop SK-2 and Q, relabel Theorem E; write notebook dead ends/conjectures.

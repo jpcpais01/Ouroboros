@@ -1,0 +1,4 @@
+   N=6 2-factor (6,) M=[(0, 2), (1, 4), (3, 5)]: 461 tours; rho_CV(core) = 1.000000; rho_inf = 1.000000; compactified t*: mu=1/2: 1.333333 (4/3), mu=2/3: 1.500000 (3/2)
+N=6: 1 cores; max rho_inf = 1.000000; max compactified t*: 1.333333 / 1.500000 [0s]
+   N=8 2-factor (8,) M=[(0, 2), (1, 4), (3, 6), (5, 7)]: 2706 tours; rho_CV(core) = 1.000000; rho_inf = 1.000000; compactified t*: mu=1/2: 1.333333 (4/3), mu=2/3: 1.500000 (3/2)
+N=8: 1 cores; max rho_inf = 1.000000; max compactified t*: 1.333333 / 1.500000 [1s]

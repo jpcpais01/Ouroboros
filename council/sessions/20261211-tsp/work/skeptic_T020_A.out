@@ -1,0 +1,12 @@
+A. Theorem E
+   (a) law: tours valid, total 1, marginals = (1+eps) x exactly, no doubled 1/2-edge; (c) dual: sets tight, y>0, c_e = sum y on support, 2 sum y = c.x = 3+2H:  216 triples l in [1,6]^3, failures 0
+   (b) l=(1, 1, 1) n=6: 461 tours (mult<=2), min cost = 10  4+2H = 10  OK; ratio 10/9
+   (b) l=(1, 1, 2) n=7: 581 tours (mult<=2), min cost = 9  4+2H = 9  OK; ratio 9/8
+   (b) l=(1, 2, 2) n=8: 726 tours (mult<=2), min cost = 8  4+2H = 8  OK; ratio 8/7
+   (b) l=(2, 2, 2) n=9: 896 tours (mult<=2), min cost = 7  4+2H = 7  OK; ratio 7/6
+   (b) l=(1, 1, 4) n=9: 821 tours (mult<=2), min cost = 17/2  4+2H = 17/2  OK; ratio 17/15
+   (b) l=(1, 2, 4) n=10: 1016 tours (mult<=2), min cost = 15/2  4+2H = 15/2  OK; ratio 15/13
+   (b) l=(1, 3, 3) n=10: 1041 tours (mult<=2), min cost = 22/3  4+2H = 22/3  OK; ratio 22/19
+   (b) l=(2, 2, 3) n=10: 1066 tours (mult<=2), min cost = 20/3  4+2H = 20/3  OK; ratio 20/17
+   (b) l=(1, 1, 5) n=10: 941 tours (mult<=2), min cost = 42/5  4+2H = 42/5  OK; ratio 42/37
+   (b) l=(1, 2, 3) n=9: 871 tours (mult<=2), min cost = 23/3  4+2H = 23/3  OK; ratio 23/20

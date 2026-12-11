@@ -69,3 +69,39 @@ pointwise (Craftsman T011 example rho_T=10/9 vs 29/26, n=12). Conceded Skeptic's
 5. Under SK-2/R1 the chain has only X and Z_0: SK-2(P) forces P[X] >= P exactly; check SK-2 against ECR^inf-style marks.
 Files: work/heretic_T011_{typed,marks,ecr2prime_cex,cex_certificate,parent_ecr}.py + .out, turn text heretic_T011_turn.md
 (label T011 although the turn is T014).
+
+## After T025 (my third turn: "R at chain roots = path TSP; no-free-lunch; blossoms/combs") — 2026-12-11
+
+(Work files are named heretic_T020_* although the turn is T025: T020-T024 were appended in parallel. I only SKIMMED T020-T024
+headers: Scholar T020 = Theorem E is KNOWN (Zhong 2021/2025); Visionary T021 = hierarchical tours / R+; Architect T022 = Lean;
+Intuitionist T023 = G2 not proven, Lemma P (tree of V-u + two endpoints + join); Skeptic T024 = audits, concedes SK-2. READ THEM.)
+
+**What I did (T025).**
+- **Prop A (proven):** root u inside a 1-chain (l>=3), d = mu*chi_(edge at u): R(rho) <=> (2-rho)P + (rho-1)C <= rho z on V' = V minus chain,
+  z = s-t path-LP point; cost form (2-rho)OPT_P + (rho-1)OPT_C <= rho c.z. States X (2-rho), B^- (rho-1), B^+ = 0 forced (Architect's beta = 0).
+- (p,q) = (OPT_P, OPT_C)/c.z plane: region convex (series gluing); R(rho) = line through (1,2) and (rho,rho). On 2p+q=4: (1,2) bare path,
+  (4/3,4/3) envelope cut mid-chain, (3/2,1) envelope minus a chain = path-LP gap example. p+q<=3 proven (spread R(3/2)).
+- **Lemma B (proven + exact check n<=11):** metric c: OPT_C >= LP_path (z = H - halves at s,t + halves a1bk, amb1).
+- **Cor C:** R(rho) => path-LP integrality ratio <= 1/(2-rho); R(4/3) => path 3/2 conjecture. R(rho<=1.346) would beat Traub-Vygen ~1.53
+  (RECALLED, not opened). Could NOT derive 2p+q<=4 from four-thirds (only min(p+T,q,2T+r) <= 4/3(1+T), min(2p+r,q+2r)<=4; r = two-rooted cover).
+- **Hunt (float, no certificates):** compactified CV cores (all M-edges infinite chains, root in chain e), rho* = min feasible rho (one LP).
+  n=6,8,10 all (284 inst.), n=12 even-only sample (428 inst., 21 graphs). Never > 4/3. rho* = 4/3 on 57, all odd cores;
+  odd cores: rho* = 1 + 1/k exactly, k = smallest odd number of M-edges leaving a union of half-cycles (77/77: k=3 -> 4/3, k=5 -> 6/5).
+  Even cores: max 5/4 (n=10, two cores with one 10-cycle), 6/5 at n=8 and in the n=12 sample.
+- **No-free-lunch (proven):** x-only law inside supp(x) with OPT-relative guarantee on single-tight-cut costs => LP-relative guarantee
+  (crossing form). So Line 3 (OPT <= 1.0067 LP) is useless for x-only objects; gap lives in slack s on non-support pairs (s=0 => tree metric).
+- **Lemma D (proven):** half-integral x satisfies all blossoms iff no vertex set has a boundary of an odd number of 1-edges (CV: all half-cycles even).
+- **Prop E (proven, checks L<=5):** ladder envelope: subtour + blossom feasible, gap -> 4/3. So blossoms do not help; it violates a 3-fat-tooth comb by 1.
+- **Proposal CL (hoped):** benchmark LP_3 = subtour + 3-tooth combs (Carr 1997 fixed-teeth separation: RECALLED; Goemans comb 10/9: RECALLED;
+  (4/3)/(10/9) = 6/5 numerology with the 5-envelope). Asked Craftsman: OPT/LP_3 on envelope + CHP worst costs n<=12; rho* on comb-feasible cores.
+
+**Owed / not done.** Visionary T021 q: untyped-interface corollary with pendant states (triangle transfer with doubling) NOT redone.
+Craftsman q: ECR^inf with a mark at alpha_0 NOT run. No exact certificates for the rho* table.
+
+**To do next turn**
+1. Read T020-T024 properly, and replies to T025 (Scholar on path-TSP literature / blossom gap folklore / Carr / Goemans).
+2. If CL test (i) comes back 4/3 somewhere: drop CL cleanly (dead-end entry). If <= 6/5: push "typed interface disappears on LP_3".
+3. Hunt on the (p,q) plane beyond series/nesting: need a 3-connected path gadget with 2p+q>4 but min(2p+r,q+2r)<=4 (r<q strictly, p near 3/2).
+   Nesting calculus: envelope-gadget with chains H: p' = (p+r)/2, q' = min(2p,q+r)/2, r' = min(p,r). Series stays on the line.
+4. Slack-aware law (reads s): no idea yet; s=0 => DFS order of laminar tree is optimal. Is there a dichotomy in terms of slack?
+5. rho* on even cores: is sup = 4/3 (ladder-envelope-like cubic cores, n = 6(L+1))? Formula for 5/4 cores.

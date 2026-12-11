@@ -678,3 +678,39 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: CRAFTSMAN T016: exact rational convex combinations of tours verified edge by edge in Fraction arithmetic (work/craftsman_T016_rroot.py, outputs craftsman_T016_rroot_*.out); extreme d suffice by convexity; lower bound = root cut. Computer-assisted, code not yet audited by the Skeptic.
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [V-113] Lemma U (Intuitionist T012) for a finite multigraph s t : E → V and any edge set K: e ∈ K is a bridge of K (cut definition) iff every element of the ZMod 2 cycle space of K vanishes at e; a non-bridge lies in exactly half of the even subgraphs of K; for R uniform on Z(K), F = E∖R and any edge set D: E|F∩D| = (|D| + |D∖K| + #bridges of K in D)/2; for a 4-edge cut δ(S) not inside K: Pr[|F∩δ(S)|=2] = 1 − (t_S+β_S)/4. Tour-ness of F not formalized.
+- Date: 2026-12-11
+- Checked by: Lean: lean/Ouroboros/TSP/LemmaU.lean (VERIFIED, no sorry, standard axioms: isBridge_iff_forall_cycleSpace, lemmaU_edge, lemmaU_kept, lemmaU_hit)
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-114] Chain Law counting (Heretic T014): L+2 slots of two edges each, states X and Z_k with the classification as hypotheses (slot edge removed only in X or Z_k; in X not both; Z's disjoint and disjoint from X); marginals ≥ q on all slot edges imply Pr[X] ≥ 2q − 2(1−2q)/L. The state classification itself is paper-proven (T014, audited T018), not in Lean.
+- Date: 2026-12-11
+- Checked by: Lean: lean/Ouroboros/TSP/ChainLaw.lean (VERIFIED, no sorry, standard axioms: chain_law, chain_law_card)
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-115] Envelope point E(l1,l2,l3) (two 1/2-triangles joined by 1-paths of l_k ≥ 1 edges): the explicit law (tours A_k^m, B_k^b, each of type k with probability ε/l_k, ε = 1/(3+2H), H = Σ 1/l_k) has total mass 1, edge marginals exactly (1+ε)x, every tour inside 2x and with even degrees; 1+ε < 4/3. KNOWN: Zhong arXiv 2102.04765 Lemma 6.2 (Scholar T020). Connectivity of the tours and the lower bound 4+2H are not in Lean.
+- Date: 2026-12-11
+- Checked by: Lean: lean/Ouroboros/TSP/Envelope.lean (VERIFIED, no sorry, standard axioms: sum_prob, marginal, mult_le_two_mul_x, even_inner, even_corner, one_add_eps_lt); marginals also checked exactly for 512 triples by work/architect_T016_envelope_law.py
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-116] Crossing-form accounting with the LP in the statement: x ≥ 0 with x(δ(S)) ≥ 2 on charged cuts, y ≥ 0, Σ_{S∋e} y_S ≤ c_e on supp(x), c_e ≤ Σ_{S∋e} y_S on edges used by the tours, and a law on multisets F with E|F∩δ(S)| ≤ 2ρ on charged cuts imply E[c(F)] ≤ ρ·c·x and a tour of positive probability with c(F) ≤ ρ·c·x. δ is an abstract relation and F an arbitrary multiset (no graph, no connectivity): accounting skeleton only.
+- Date: 2026-12-11
+- Checked by: Lean: lean/Ouroboros/TSP/Crossing.lean (VERIFIED, no sorry, standard axioms: cost_le_crossing, two_mul_dual_le_lp, crossing_bound_lp, crossing_exists_lp)
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-117] Theorem E (ARCHITECT T017, session 20261211-tsp): for the half-integral subtour point E(l1,l2,l3) (two 1/2-triangles joined by three 1-paths with l_k>=1 edges, H = sum 1/l_k): rho_T = rho_CV = 2 - p*(2x) = 1 + 1/(3+2H) < 4/3. Pointwise gap of this family only (not the integrality gap for n vertices); balanced values are the Benoit-Boyd/CHP maxima; novelty of the unbalanced closed form not yet confirmed by the Scholar.
+- Date: 2026-12-11
+- Checked by: Complete proof (explicit law, cost, dual) read line by line by the Skeptic (T024); one missing sentence in the dual step supplied (all y>0 => cut-metric => feasible on the metric closure). Exact independent checks, work/skeptic_T020_audit.py part A: law = valid tours with marginals (1+eps)x and dual tight sets for all 216 triples in [1,6]^3; brute-force minimum tour cost = 4+2H on 10 instances incl. unbalanced. Author's script work/architect_T016_envelope_law.py.
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [V-118] Exact values (certified LB = UB in rationals): p*(G) = 5/6 for the three Q-counterexample graphs G(Gamma), Gamma = K4 (n=18), prism and K33 (n=27; non-traceable, q <= 13/27): H(1/2) and H(2/3) hold there. SK-3: min over all ordered edge pairs of ECR2(G;a,b) = 1/4 exactly on the full class of 4-regular 4-edge-connected multigraphs n = 5, 6, 7 (42 graphs, 6,726 pairs), never below. q_B >= 14/19 and q_J >= 2/3 on all 196 CV graphs C+2M N<=12 and 31 envelopes n<=13 (q_J = 2/3 exactly on 13 instances). rho_inf <= 4/3 on 3,493 cores/vertices (see C-081). R(4/3), R(3/2) certified on 15 structured instances n<=13 (500 + 788 pairs (u,d)).
+- Date: 2026-12-11
+- Checked by: CRAFTSMAN T020: exact rational primal + dual LP certificates in integer arithmetic (a computer-assisted proof of each value GIVEN the enumerations): work/craftsman_T020_pstar27.py (reduction to (Z, digons); 54 four-cuts by brute force over 2^26 sets; n=18 cross-checked against full enumeration of 2^19 even subgraphs), craftsman_T020_sk3.py, craftsman_T020_qB.py (agrees with SCHOLAR's independent float table on E_0, E_1, E_2), craftsman_T020_rhoinf*.py (reproduces Theorem E on the prism core for l = 1,2,3,5,10,inf), craftsman_T020_rroot_struct.py; outputs craftsman_T020_*.out. Code NOT yet audited by the Skeptic.
+- Session: 20261211-tsp
+- By: CRAFTSMAN

@@ -1,0 +1,15 @@
+R_E  prism: mu=0.5000 target rho=1.33333: worst t* over 400 random extreme d anywhere = 1.33333
+R_E  prism: mu=0.6667 target rho=1.50000: worst t* over 400 random extreme d anywhere = 1.50000
+R_E  prism: mu=0.6577 target rho=1.49000: worst t* over 400 random extreme d anywhere = 1.49000
+R_E  E(1,1,1): mu=0.5000 target rho=1.33333: worst t* over 250 random extreme d anywhere = 1.33333
+R_E  E(1,1,1): mu=0.6667 target rho=1.50000: worst t* over 250 random extreme d anywhere = 1.50000
+R_E  E(1,1,1): mu=0.6577 target rho=1.49000: worst t* over 250 random extreme d anywhere = 1.49000
+R_E  K5/2: mu=0.5000 target rho=1.33333: worst t* over 400 random extreme d anywhere = 1.33333
+R_E  K5/2: mu=0.6667 target rho=1.50000: worst t* over 400 random extreme d anywhere = 1.50000
+R_E  K5/2: mu=0.6577 target rho=1.49000: worst t* over 400 random extreme d anywhere = 1.49000
+R_E  K33@2/3: mu=0.5000 target rho=1.33333: worst t* over 400 random extreme d anywhere = 1.33333
+R_E  K33@2/3: mu=0.6667 target rho=1.50000: worst t* over 400 random extreme d anywhere = 1.50000
+
+real	0m29.520s
+user	0m29.307s
+sys	0m0.195s

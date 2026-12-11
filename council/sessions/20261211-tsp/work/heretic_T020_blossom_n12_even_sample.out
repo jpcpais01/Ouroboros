@@ -1,0 +1,429 @@
+n=12: 40 cubic graphs; evenonly=True
+g0 cycles=[12] e=(0, 4) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(1, 2) rho*=1.100000 oddcut=False even=True
+g0 cycles=[12] e=(3, 10) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(5, 6) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(7, 9) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(8, 11) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(0, 4) rho*=1.166667 oddcut=False even=True
+g0 cycles=[12] e=(1, 2) rho*=1.142857 oddcut=False even=True
+g0 cycles=[12] e=(3, 11) rho*=1.142857 oddcut=False even=True
+g0 cycles=[12] e=(5, 10) rho*=1.166667 oddcut=False even=True
+g0 cycles=[12] e=(6, 8) rho*=1.166667 oddcut=False even=True
+g0 cycles=[12] e=(7, 9) rho*=1.166667 oddcut=False even=True
+g0 cycles=[6, 6] e=(0, 4) rho*=1.000000 oddcut=False even=True
+g0 cycles=[6, 6] e=(1, 3) rho*=1.000000 oddcut=False even=True
+g0 cycles=[6, 6] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g0 cycles=[6, 6] e=(5, 10) rho*=1.000000 oddcut=False even=True
+g0 cycles=[6, 6] e=(6, 8) rho*=1.000000 oddcut=False even=True
+g0 cycles=[6, 6] e=(7, 9) rho*=1.000000 oddcut=False even=True
+g0 cycles=[12] e=(0, 9) rho*=1.090909 oddcut=False even=True
+g0 cycles=[12] e=(1, 2) rho*=1.090909 oddcut=False even=True
+g0 cycles=[12] e=(3, 10) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(4, 5) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(6, 7) rho*=1.111111 oddcut=False even=True
+g0 cycles=[12] e=(8, 11) rho*=1.111111 oddcut=False even=True
+g0 cycles=[4, 8] e=(0, 9) rho*=1.090909 oddcut=False even=True
+g0 cycles=[4, 8] e=(1, 7) rho*=1.090909 oddcut=False even=True
+g0 cycles=[4, 8] e=(2, 4) rho*=1.090909 oddcut=False even=True
+g0 cycles=[4, 8] e=(3, 10) rho*=1.090909 oddcut=False even=True
+g0 cycles=[4, 8] e=(5, 6) rho*=1.090909 oddcut=False even=True
+g0 cycles=[4, 8] e=(8, 11) rho*=1.090909 oddcut=False even=True
+g1 cycles=[12] e=(0, 4) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(1, 6) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(3, 9) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(5, 7) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(8, 10) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(0, 5) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(1, 4) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(2, 6) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(3, 10) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(7, 9) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(8, 11) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(0, 8) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(1, 5) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(4, 6) rho*=1.000000 oddcut=False even=True
+g1 cycles=[12] e=(9, 10) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(0, 1) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(2, 3) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(4, 10) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(5, 8) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(6, 11) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(7, 9) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(4, 8) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(5, 11) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(7, 9) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(0, 1) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(2, 6) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(3, 8) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(4, 10) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(5, 11) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(7, 9) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(1, 10) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(2, 3) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(4, 9) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(5, 8) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(6, 11) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(1, 10) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(2, 6) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(3, 8) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(4, 9) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(5, 11) rho*=1.200000 oddcut=False even=True
+g2 cycles=[12] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(1, 10) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(2, 6) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(4, 9) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(5, 8) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(1, 5) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(3, 8) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(4, 10) rho*=1.000000 oddcut=False even=True
+g2 cycles=[12] e=(6, 11) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(1, 5) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(4, 8) rho*=1.000000 oddcut=False even=True
+g2 cycles=[6, 6] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g3 cycles=[4, 8] e=(0, 4) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(3, 10) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(5, 6) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(7, 9) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(8, 11) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(0, 4) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(1, 7) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(2, 9) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(3, 10) rho*=1.200000 oddcut=False even=True
+g3 cycles=[4, 8] e=(5, 6) rho*=1.166667 oddcut=False even=True
+g3 cycles=[4, 8] e=(8, 11) rho*=1.200000 oddcut=False even=True
+g4 cycles=[12] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(1, 2) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(3, 10) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(4, 5) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(6, 7) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(8, 11) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(0, 5) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(1, 4) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(6, 8) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(7, 10) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(9, 11) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(0, 11) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(1, 7) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(2, 5) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(3, 8) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(4, 9) rho*=1.000000 oddcut=False even=True
+g4 cycles=[12] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g5 cycles=[12] e=(0, 9) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(3, 5) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(4, 7) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(6, 8) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(10, 11) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(0, 9) rho*=1.166667 oddcut=False even=True
+g5 cycles=[12] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(3, 11) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(4, 7) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(6, 8) rho*=1.166667 oddcut=False even=True
+g5 cycles=[4, 8] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g5 cycles=[4, 8] e=(1, 4) rho*=1.000000 oddcut=False even=True
+g5 cycles=[4, 8] e=(2, 8) rho*=1.000000 oddcut=False even=True
+g5 cycles=[4, 8] e=(3, 5) rho*=1.000000 oddcut=False even=True
+g5 cycles=[4, 8] e=(6, 7) rho*=1.000000 oddcut=False even=True
+g5 cycles=[4, 8] e=(10, 11) rho*=1.000000 oddcut=False even=True
+g5 cycles=[12] e=(0, 9) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(1, 4) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(2, 8) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(3, 11) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g5 cycles=[12] e=(6, 7) rho*=1.200000 oddcut=False even=True
+g6 cycles=[4, 8] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g6 cycles=[4, 8] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g6 cycles=[4, 8] e=(3, 5) rho*=1.000000 oddcut=False even=True
+g6 cycles=[4, 8] e=(4, 6) rho*=1.000000 oddcut=False even=True
+g6 cycles=[4, 8] e=(7, 8) rho*=1.000000 oddcut=False even=True
+g6 cycles=[4, 8] e=(9, 10) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(2, 6) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(3, 10) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(4, 9) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(5, 7) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(8, 11) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(0, 4) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(1, 10) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(3, 5) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(6, 9) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(7, 8) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(0, 3) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(1, 4) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(2, 9) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(5, 8) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(6, 7) rho*=1.000000 oddcut=False even=True
+g7 cycles=[12] e=(10, 11) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(4, 11) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(5, 6) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(7, 10) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(8, 9) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(1, 11) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(3, 4) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(5, 6) rho*=1.000000 oddcut=False even=True
+g8 cycles=[12] e=(8, 10) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(1, 3) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(4, 6) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(5, 8) rho*=1.000000 oddcut=False even=True
+g9 cycles=[6, 6] e=(9, 10) rho*=1.000000 oddcut=False even=True
+g9 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(1, 3) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(2, 11) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(4, 6) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(8, 9) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(0, 7) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(1, 9) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(2, 8) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(3, 11) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(4, 6) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(5, 10) rho*=1.111111 oddcut=False even=True
+g9 cycles=[12] e=(0, 7) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(1, 4) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(2, 11) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(3, 6) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(5, 8) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(9, 10) rho*=1.142857 oddcut=False even=True
+g9 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(1, 4) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(2, 11) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(3, 6) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g9 cycles=[12] e=(8, 9) rho*=1.200000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(0, 5) rho*=1.000000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(1, 9) rho*=1.000000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(2, 8) rho*=1.000000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(4, 7) rho*=1.000000 oddcut=False even=True
+g9 cycles=[4, 4, 4] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(0, 10) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(1, 4) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(3, 6) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(5, 7) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(8, 9) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(0, 3) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(1, 11) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(2, 8) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(4, 6) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(5, 9) rho*=1.000000 oddcut=False even=True
+g10 cycles=[12] e=(7, 10) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 8] e=(0, 9) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 8] e=(1, 11) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 8] e=(2, 4) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 8] e=(3, 8) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 8] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 8] e=(6, 7) rho*=1.200000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(0, 8) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(1, 11) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(2, 4) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(3, 9) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(5, 10) rho*=1.000000 oddcut=False even=True
+g11 cycles=[4, 4, 4] e=(6, 7) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(1, 2) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(3, 10) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(4, 5) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(6, 9) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(8, 11) rho*=1.000000 oddcut=False even=True
+g12 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(1, 8) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(2, 3) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(4, 5) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(6, 10) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(9, 11) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(1, 6) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(2, 10) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(3, 4) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(5, 9) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(8, 11) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(0, 4) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(1, 8) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(2, 3) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(5, 9) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(6, 10) rho*=1.200000 oddcut=False even=True
+g12 cycles=[12] e=(7, 11) rho*=1.200000 oddcut=False even=True
+g12 cycles=[4, 8] e=(0, 8) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(1, 6) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(2, 10) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(3, 4) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(5, 9) rho*=1.000000 oddcut=False even=True
+g12 cycles=[4, 8] e=(7, 11) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(2, 6) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(4, 5) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(7, 10) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(8, 9) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(1, 7) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(3, 4) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(5, 10) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(6, 8) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(0, 11) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(1, 8) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(2, 5) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(3, 4) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(6, 9) rho*=1.000000 oddcut=False even=True
+g13 cycles=[12] e=(7, 10) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(0, 11) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(1, 10) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(4, 9) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(5, 6) rho*=1.000000 oddcut=False even=True
+g14 cycles=[4, 8] e=(7, 8) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(1, 8) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(4, 10) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(5, 9) rho*=1.000000 oddcut=False even=True
+g15 cycles=[4, 8] e=(6, 11) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(1, 6) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(4, 8) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(5, 9) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(10, 11) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(0, 9) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(3, 4) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(5, 8) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(6, 7) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(10, 11) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(0, 9) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(1, 2) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(4, 10) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(5, 8) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(6, 7) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(0, 9) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(1, 6) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(2, 7) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(3, 4) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(5, 8) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(10, 11) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(0, 5) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(3, 11) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(4, 8) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(6, 7) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(9, 10) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(0, 5) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(1, 8) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(3, 4) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(6, 11) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(9, 10) rho*=1.000000 oddcut=False even=True
+g15 cycles=[12] e=(0, 5) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(1, 6) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(2, 7) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(3, 11) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(4, 8) rho*=1.200000 oddcut=False even=True
+g15 cycles=[12] e=(9, 10) rho*=1.200000 oddcut=False even=True
+g16 cycles=[4, 8] e=(0, 4) rho*=1.000000 oddcut=False even=True
+g16 cycles=[4, 8] e=(1, 7) rho*=1.000000 oddcut=False even=True
+g16 cycles=[4, 8] e=(2, 9) rho*=1.000000 oddcut=False even=True
+g16 cycles=[4, 8] e=(3, 5) rho*=1.000000 oddcut=False even=True
+g16 cycles=[4, 8] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g16 cycles=[4, 8] e=(8, 11) rho*=1.000000 oddcut=False even=True
+g16 cycles=[12] e=(0, 4) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(1, 3) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(2, 9) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(5, 7) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(6, 10) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(8, 11) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(0, 10) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(1, 7) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(2, 11) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(3, 5) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(4, 9) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(6, 8) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(0, 10) rho*=1.166667 oddcut=False even=True
+g16 cycles=[12] e=(1, 3) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(2, 11) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(4, 9) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(5, 7) rho*=1.200000 oddcut=False even=True
+g16 cycles=[12] e=(6, 8) rho*=1.166667 oddcut=False even=True
+g17 cycles=[4, 8] e=(0, 4) rho*=1.000000 oddcut=False even=True
+g17 cycles=[4, 8] e=(1, 9) rho*=1.000000 oddcut=False even=True
+g17 cycles=[4, 8] e=(2, 7) rho*=1.000000 oddcut=False even=True
+g17 cycles=[4, 8] e=(3, 11) rho*=1.000000 oddcut=False even=True
+g17 cycles=[4, 8] e=(5, 6) rho*=1.000000 oddcut=False even=True
+g17 cycles=[4, 8] e=(8, 10) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(0, 1) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(2, 3) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(4, 5) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(6, 10) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(7, 11) rho*=1.000000 oddcut=False even=True
+g18 cycles=[4, 8] e=(8, 9) rho*=1.000000 oddcut=False even=True
+g19 cycles=[12] e=(0, 11) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(1, 4) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(2, 9) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(3, 10) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(5, 6) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(7, 8) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(0, 11) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(1, 4) rho*=1.166667 oddcut=False even=True
+g19 cycles=[12] e=(2, 6) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(3, 5) rho*=1.166667 oddcut=False even=True
+g19 cycles=[12] e=(7, 8) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(9, 10) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(0, 11) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(1, 3) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(2, 6) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(4, 7) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(5, 10) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(8, 9) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(0, 6) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(1, 4) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(2, 11) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(3, 5) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(7, 8) rho*=1.200000 oddcut=False even=True
+g19 cycles=[12] e=(9, 10) rho*=1.200000 oddcut=False even=True
+g19 cycles=[6, 6] e=(0, 6) rho*=1.000000 oddcut=False even=True
+g19 cycles=[6, 6] e=(1, 3) rho*=1.000000 oddcut=False even=True
+g19 cycles=[6, 6] e=(2, 11) rho*=1.000000 oddcut=False even=True
+g19 cycles=[6, 6] e=(4, 7) rho*=1.000000 oddcut=False even=True
+g19 cycles=[6, 6] e=(5, 10) rho*=1.000000 oddcut=False even=True
+g19 cycles=[6, 6] e=(8, 9) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(0, 8) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(1, 7) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(2, 9) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(3, 10) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(4, 11) rho*=1.000000 oddcut=False even=True
+g19 cycles=[4, 8] e=(5, 6) rho*=1.000000 oddcut=False even=True
+g20 cycles=[12] e=(0, 7) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(1, 2) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(3, 6) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(4, 10) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(5, 9) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(8, 11) rho*=1.200000 oddcut=False even=True
+g20 cycles=[12] e=(0, 7) rho*=1.000000 oddcut=False even=True
+g20 cycles=[12] e=(1, 2) rho*=1.000000 oddcut=False even=True
