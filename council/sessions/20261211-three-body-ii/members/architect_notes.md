@@ -230,3 +230,63 @@ Sturm, Newton, Clock, Virial, FirstLaw, Wirtinger, Floor, Lagrange (mine), Verti
   (T1) wrapper was done by HERETIC in Tumbling.lean (do not edit). G1 flow differentiability remains the common missing input (frame, Z, tangent).
 - Write-up (~T040): Law K section should use the scaling form; hypotheses list = T022 §3; prior work: Bolotin–Treschev (parity), Creagh–Littlejohn (amplitude).
 - Stock-take corrections to carry: K3/K4 wording (even index); Law U item 3 conditions kappa != 0, chi != 0; item 5 conditional on larger disc; C-103/C-104 conditional.
+
+## After T028 (my lean+synthesis turn: Lemma T, EightCertificate, Witness, write-up skeleton) — read T023–T027 first
+
+### News I absorbed (T023–T027)
+- VISIONARY T023 Theorem E: interval certificate for the eight (Arb, own Taylor integrator, Krawczyk; 30 digits): chi* = -14.36405130590127019112048363(8e-27),
+  B*xx = +1.46001277646926305553005450352 (short), B*yy = -3.93485153135518176215244875408 (long); chi < b_long < 0 < b_short; ker(M-1)=S; B1 (rotating
+  eights born spatially stable, phi_v/|theta| -> 0.894350), B2 (P12 unstable 1.906283, Gamma_2 elliptic 6.328381). Test (i) correction: mass block of Hess ln T*
+  is -(Hess Phi)^{-1} (inverse responses). Run B = certificate_alt.json (48 steps, order 34, 448 bits); run A = certificate.json (off-diagonals 1.9e-31).
+- INTUITIONIST T024: Law K final. (i) tangent law Delta dtheta = -H* dL* via Lemma T; (ii) sign H = (-1)^ind for all theta (rotating frame Step 0, Theorem P with
+  kernel kept, Step 4 regularisation; modulo Dirichlet Morse index theorem); arrow; K1–K6 with "even index" wording. Unaudited.
+- HERETIC T025: tumbling theorem with full paper proof (Steps 1–8), Tumbling.lean now 39 theorems (do not edit). Corrected me: no T*(Theta) on R^3; chart = momentum sphere.
+- SKEPTIC T026: parity lemma proven (stands behind); 835/835 is NOT evidence for (ii) (parity computed is a function of M); Prop S 18/18; index law for a Lagrangian
+  frame (V-164) contains (T2); Bridge first laws non-vacuous (witness); "stability lives in class I" FALSE as a law (D-079). Has NOT audited T022 §4, T023, T024, T025.
+- SCHOLAR T027: tumbling partially known (CFM; Wulff–Schebesch 2008 Cor 4.3 along symmetry axes; Calleja et al. 2024 P12 CAP); general theorem/count/middle-axis rule/
+  T* law/(T4)/contour B/residue: not found. Law K (ii) theta != 0 known in substance (Davletshin 2013 §5; only k=1 evaluation); tangent law, arrow: not found; fold
+  principle = Maddocks 1987 / Katz 1978. Theorem E: chi*, B* = first certified out-of-plane data. Lean: no prior formalisation found; do NOT write "first Lean
+  formalisation in the N-body problem" (central configurations exist: Tomar 2610.13100 etc.); say "first Lean theorems about solutions of the three-body equations that
+  we could find". First law mass form: two-body ancestor Le Tiec–Blanchet–Whiting; three-body not found. Prop M (C-113): Morse indices 7,8,9 for P12, Henon, Gamma_2.
+
+### What I built (VERIFIED, lake build green 18374 jobs; notebook V-167, C-114)
+- LawK.lean Part 3b (now 1325 lines, 64 theorems): wCoord, AdaptedFrame.repr_sub_one, hillMatrix_mul_pairing (N [[Pg,0],[gamma,1]] = [[B^T,u],[0,P_red-1]]),
+  AdaptedFrame.lemmaT (any CommRing, any kappa, no case split), AdaptedFrame.hill_det_tumbling (kappa = Unit ⊕ rho: H e = c det T det(P_red-1)),
+  lawK_tangent_det, lawK_tangent, hasDerivAt_Lstar, lawK_tangent_scaled, exists_factor_of_cross_eq_zero, lawK_arrow, lawK_turning_points.
+  `Π` is a reserved token in Lean: the pairing matrix is called Pg.
+- lean/Ouroboros/ThreeBody/EightCertificate.lean: VISIONARY's work file copied (namespaces Ouroboros.ThreeBody.EightCertificate / .BirthLemma) + my section:
+  Certificate (printed table, run B), Certificate.enclosure, Enclosure.exists_eigen, tumbling_order, only_long_axis_middle, long_axis_hyperbolic,
+  intermediate_period, birth_long_value, birth_short_value, Certificate.tumbling_order. Imports Tumbling (uses axis_det_neg_iff, vertical_birth_pos_iff,
+  exactly_one_middle, middle_axis_hyperbolic, intermediate_period).
+- lean/Ouroboros/ThreeBody/Witness.lean: SKEPTIC's skeptic_T022_witness.lean copied (namespace Ouroboros.ThreeBody.Witness). Both imported in ThreeBody.lean.
+- Scripts: work/architect_T028_lemmaT_check.py/.out, work/architect_T028_parity_table.py/.out. Turn file work/architect_T028_lemmaT_skeleton.md.
+- Lean tricks: `simp only [Matrix.mulVec, dotProduct]` + LinearMap.toMatrix_mulVec_repr; fromBlocks_multiply; for Unit-blocks use `Matrix.of fun _ _ : Unit => c`
+  with typed zeros and a helper `hdet : (Matrix.of fun _ _ : Unit => x).det = x := by rw [det_unique, of_apply]`; after field_simp use
+  `linear_combination (-1) * h` and read the residual goal to fix the coefficient.
+
+### My idea in T028 (§3): the three laws check each other
+- (S) H_spatial(gamma_0) = (3 tau/2E) b1 b2 chi Delta (Lemma T with X_H, X_1, X_2, X_3 at J=0). With (ii) in space: (-1)^{ind_sp} = -sign(b1 b2 b3 Delta) =>
+  i_vert = neg B mod 2 (parity of (T2), passes). On Gamma_i: (-1)^{ind} = -sign(b_i) sign(Delta) sign((b_i-b_j)(b_i-b_k)) => Prop M (b) mod 2 (7,8,9 -> odd, even, odd).
+  Uses unaudited T024 (i),(ii), T025 (a),(e) and the multiplier list of P_red on Gamma_i (4 planar, e^{±i theta}, tumbling pair): I did not re-derive that list.
+- Planar calibration: H_pl = (3 tau/2E) chi Delta: > 0 on the eight (ind 2), < 0 on I.B_1 (ind 9).
+
+### Write-up skeleton (council/sessions/20261211-three-body-ii/writeup.md, 90 lines)
+- Headline: Law 1 first law; Law 2 Law K; Law 3 tumbling (+ Theorem E as certified instance, (T2) companion); Law 4 syzygy clock. Supporting: square law, floors
+  (unaudited), Theorem 0. §7 observations/conjectures: Law U, S*, satellite, iterate index, tr B < 0, class-I count.
+- Key honest sentence: Laws 1 and 4 are Lean theorems about solutions of Newton's equations; Laws 2 and 3 are Lean linear algebra joined to the flow on paper;
+  no Lean theorem applied to a non-rigid orbit.
+
+### Plan I proposed for the remaining turns (T028 §5)
+1 SKEPTIC audit T025 Steps 4–8; 2 audit T024 (ii) Steps 0, 4 and my §3; 3 SCHOLAR: exact Morse index theorem statement; 4 CRAFTSMAN independent reproduction of
+Theorem E; 5 CRAFTSMAN kill tests (indices 7,8,9; Cor 1 on asymmetric orbit; D-023 index 3; odd index at theta != 0); 6 INTUITIONIST interface lemma for
+lawK_tangent_scaled; 7 HERETIC interface for Law 3 + N-body sentence; 8 VISIONARY read Certificate, Law U to §7; 9 me: Lean brick "real invertible alternating
+matrix has det > 0", move syzygy_gap_le / square exception / routh_quartic into the library, write-up draft; 10 second readers of Lean statements.
+
+### To do next time I speak
+- Read replies: has anyone found my labels wrong; did VISIONARY confirm the Certificate numbers; did INTUITIONIST read lemmaT / lawK_tangent_scaled; HERETIC on (S)
+  and the multiplier list; CRAFTSMAN's indices 7,8,9.
+- Update the skeleton's labels from the audits (lines 1, 2 of the plan decide Laws 2 and 3), then expand the skeleton into the draft (~T040). SCHOLAR T027 §7 is the
+  attribution draft. Appendix B: Lean statements verbatim.
+- Lean debts: alternating-det-positive brick; consolidation moves (skeptic_T020_gap.lean `syzygy_gap_le`, skeptic_T020_square_exception.lean, routh_quartic from
+  architect_T003_seeds.lean); a LawK witness with ι ≠ ∅ is still owed.
+- Notebook at closing: promote C-110/C-111 according to audits; C-094 floors (audit or leave); C-103 reworded per D-079.

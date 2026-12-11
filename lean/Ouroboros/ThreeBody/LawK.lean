@@ -30,6 +30,15 @@ This file proves the finite-dimensional part and connects it to `FirstLaw.henon_
   and the form without a two-parameter family: `lawK_scaling`, `lawK_isoenergetic` (the scaling vector
   splits off the energy direction; only the isoenergetic family tangent is a hypothesis; no calculus);
   `scaling_vector_of_family`: the hypotheses of `lawK` imply those of `lawK_scaling`.
+* **Part 3b, Lemma T and the tangent form** (INTUITIONIST T024 §2; added at T028).  `AdaptedFrame.lemmaT`:
+  for any vectors `y_c` with `(M - 1) y_c = Σ_a B_ca X_a` and pairing matrix `Π_ac = ω(X_a, y_c)`,
+  `𝓗 · det Π = det B · det (P_red - 1)`; no invertibility hypothesis, any commutative ring.
+  `lawK_tangent`: with `y = (z', Z)` (curve tangent, scaling vector), `𝓗 (E' L + 2 E L') = 3 τ θ' det (P_red - 1)`.
+  `lawK_tangent_scaled`: `Δ · θ' = -𝓗* · (L*)'` along any differentiable curve of relative periodic orbits
+  (`𝓗* = (2E²/3T*) 𝓗`, `L* = L √(-E)`), valid through the folds of `θ` and of `L*`.  `lawK_arrow`: on an
+  immersed curve `(𝓗*, -Δ) = g · (θ', (L*)')` with `g = 0` iff `𝓗* = 0 = Δ`.  `lawK_turning_points`: (K1).
+  `AdaptedFrame.hill_det_tumbling`: Lemma T with the fixed vectors `X_H` and rotation fields `X_a` (isotropic at
+  zero angular momentum): `𝓗 · e = c · det 𝔅 · det (P_red - 1)`, the Hill determinant through the tumbling tensor.
 * **Part 4**: the chain rule behind the hypotheses (`family_tangent`, `integral_tangent`).
 * **Part 5**: a witness (`adaptedFrame_shear`, `lawK_hypotheses_consistent`): the hypotheses of Lemma A and of
   `lawK_det` are jointly satisfiable (model with `C / S = 0`).
@@ -864,6 +873,311 @@ theorem scaling_vector_of_family
   rw [this, c1, zero_smul, add_zero]
 
 end LawK
+
+/-! ## Part 3b: Lemma T and the tangent form of Law K (i) (INTUITIONIST T024 §2)
+
+Lemma T removes the last choice from Lemma A: the vectors `y_c` paired with the fixed vectors need not be
+dual to them.  For **any** `y_c` with `(M - 1) y_c = Σ_a B_ca X_a` and pairing matrix
+`Pg_ac = ω(X_a, y_c)`,
+
+  `𝓗 · det Pg = det B · det (P_red - 1)`,
+
+with no invertibility hypothesis (if `det Pg = 0` both sides vanish).  The proof is one matrix identity:
+`N · [[Pg, 0], [γ, 1]] = [[Bᵀ, u], [0, P_red - 1]]`, where `γ` holds the `w`-coordinates of the `y_c`.
+With `y = (z', Z)`, the tangent of a curve of relative periodic orbits and the scaling vector, this is the
+tangent form of Law K (i): `Δ · dθ = -𝓗* · dL*` along the curve, valid through the folds of `θ` and of
+`L*`. -/
+
+section LemmaT
+
+variable {R : Type*} [CommRing R] {W : Type*} [AddCommGroup W] [Module R W]
+variable {κ ι : Type*} [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+variable {ω : LinearMap.BilinForm R W} {M : W →ₗ[R] W} {b : Module.Basis (κ ⊕ κ ⊕ ι) R W}
+
+/-- The `w`-coordinates `γ_jc` of the vectors `y_c` in the frame. -/
+noncomputable def wCoord (b : Module.Basis (κ ⊕ κ ⊕ ι) R W) (y : κ → W) : Matrix ι κ R :=
+  Matrix.of fun j c => b.repr (y c) (Sum.inr (Sum.inr j))
+
+/-- In an adapted frame, `(M - 1) v` is computed from the pairings `ω(X_a, v)` (the `Y`-coordinates of `v`)
+and the `w`-coordinates of `v`: the `X`-coordinates of `v` do not matter. -/
+theorem AdaptedFrame.repr_sub_one (hF : AdaptedFrame ω M b) (v : W) (r : κ ⊕ κ ⊕ ι) :
+    b.repr ((M - 1) v) r
+      = ∑ a, LinearMap.toMatrix b b (M - 1) r (Sum.inr (Sum.inl a)) * ω (b (Sum.inl a)) v
+        + ∑ j, LinearMap.toMatrix b b (M - 1) r (Sum.inr (Sum.inr j))
+            * b.repr v (Sum.inr (Sum.inr j)) := by
+  have h := congrFun (LinearMap.toMatrix_mulVec_repr b b (M - 1) v) r
+  rw [← h]
+  simp only [Matrix.mulVec, dotProduct]
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+  simp only [hF.toMatrix_X_col, zero_mul, Finset.sum_const_zero, zero_add, hF.repr_Y]
+
+/-- **Lemma T, matrix form.**  `N · [[Pg, 0], [γ, 1]] = [[Bᵀ, u], [0, P_red - 1]]`. -/
+theorem AdaptedFrame.hillMatrix_mul_pairing (hF : AdaptedFrame ω M b) {y : κ → W}
+    {B Pg : Matrix κ κ R}
+    (hy : ∀ c, (M - 1) (y c) = ∑ a, B c a • b (Sum.inl a))
+    (hPg : ∀ a c, ω (b (Sum.inl a)) (y c) = Pg a c) :
+    hillMatrix b M * fromBlocks Pg 0 (wCoord b y) 1
+      = fromBlocks Bᵀ (uBlock b M) 0 (redMap b M - 1) := by
+  rw [hillMatrix_eq, fromBlocks_multiply]
+  have h11 : (tangentBlock b M)ᵀ * Pg + uBlock b M * wCoord b y = Bᵀ := by
+    ext a' c
+    have h := hF.repr_sub_one (y c) (Sum.inl a')
+    rw [hy c] at h
+    simp only [map_sum, map_smul, Module.Basis.repr_self, Finset.sum_apply', Finsupp.smul_apply,
+      Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+      Finset.mem_univ, ite_true, Sum.inl.injEq, hPg] at h
+    rw [Matrix.transpose_apply, h, Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply]
+    simp only [Matrix.transpose_apply, tangentBlock, uBlock, wCoord, Matrix.of_apply,
+      LinearMap.toMatrix_apply]
+  have h21 : lBlock b M * Pg + (redMap b M - 1) * wCoord b y = 0 := by
+    ext i c
+    have h := hF.repr_sub_one (y c) (Sum.inr (Sum.inr i))
+    rw [hy c] at h
+    simp only [map_sum, map_smul, Module.Basis.repr_self, Finset.sum_apply', Finsupp.smul_apply,
+      Finsupp.single_apply, smul_eq_mul, mul_zero, reduceCtorEq, ite_false,
+      Finset.sum_const_zero, hPg] at h
+    rw [Matrix.zero_apply, h, Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply]
+    congr 1
+    · refine Finset.sum_congr rfl fun a _ => ?_
+      simp only [lBlock, LinearMap.toMatrix_apply]
+    · refine Finset.sum_congr rfl fun j _ => ?_
+      simp [redMap, wCoord, LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  rw [h11, h21]
+  simp
+
+/-- **Lemma T (INTUITIONIST T024 §2).**  In an adapted frame `(X_a ; Y_a ; w_i)` with arbitrary duals
+`Y_a`, let `y_c` be any vectors with `(M - 1) y_c = Σ_a B_ca X_a` and let `Pg_ac = ω(X_a, y_c)`.  Then
+`𝓗 · det Pg = det B · det (P_red - 1)`.  No hypothesis on `det Pg`, `det B` or `P_red`; any commutative
+ring.  (`det_hillMatrix_of_tangent` is the case `y = Y`, `Pg = 1`.) -/
+theorem AdaptedFrame.lemmaT (hF : AdaptedFrame ω M b) {y : κ → W} {B Pg : Matrix κ κ R}
+    (hy : ∀ c, (M - 1) (y c) = ∑ a, B c a • b (Sum.inl a))
+    (hPg : ∀ a c, ω (b (Sum.inl a)) (y c) = Pg a c) :
+    (hillMatrix b M).det * Pg.det = B.det * (redMap b M - 1).det := by
+  have h := congrArg Matrix.det (hF.hillMatrix_mul_pairing hy hPg)
+  rwa [det_mul, det_fromBlocks_zero₁₂, det_one, mul_one, det_fromBlocks_zero₂₁, det_transpose] at h
+
+/-- **Lemma T with the energy direction split off: the Hill determinant and the tumbling tensor**
+(the case of T024's closing remark and of HERETIC T025, Step 5).  Fixed vectors `X_H` and `X_a`, `a ∈ ρ`
+(the rotation fields; `ρ = Fin 3` in space at zero angular momentum, where they are isotropic); a scaling
+vector `Z` with `(M - 1) Z = c X_H`, `ω(X_H, Z) = e`, `ω(X_a, Z) = 0`; variations `Y_r` with
+`ω(X_a, Y_r) = δ_ar`, `ω(X_H, Y_r) = 0` and `(M - 1) Y_r = Σ_a 𝔅_ra X_a` (no `X_H` term: the period is
+stationary, `Tumbling.period_stationary`).  Then `𝓗 · e = c · det 𝔅 · det (P_red - 1)`.
+For Newton (`c = -3τ`, `e = -2E`): `𝓗 = (3τ / 2E) · det 𝔅 · det (P_red - 1)`. -/
+theorem AdaptedFrame.hill_det_tumbling {ρ : Type*} [Fintype ρ] [DecidableEq ρ]
+    {b : Module.Basis ((Unit ⊕ ρ) ⊕ (Unit ⊕ ρ) ⊕ ι) R W} (hF : AdaptedFrame ω M b)
+    {Z : W} {Y : ρ → W} {c e : R} {T : Matrix ρ ρ R}
+    (hZ : (M - 1) Z = c • b (Sum.inl (Sum.inl ())))
+    (hY : ∀ r, (M - 1) (Y r) = ∑ a, T r a • b (Sum.inl (Sum.inr a)))
+    (heH : ω (b (Sum.inl (Sum.inl ()))) Z = e)
+    (heJ : ∀ a, ω (b (Sum.inl (Sum.inr a))) Z = 0)
+    (hYH : ∀ r, ω (b (Sum.inl (Sum.inl ()))) (Y r) = 0)
+    (hYJ : ∀ a r, ω (b (Sum.inl (Sum.inr a))) (Y r) = if a = r then 1 else 0) :
+    (hillMatrix b M).det * e = c * T.det * (redMap b M - 1).det := by
+  have h := hF.lemmaT (y := Sum.elim (fun _ : Unit => Z) Y)
+    (B := fromBlocks (Matrix.of fun _ _ : Unit => c) (0 : Matrix Unit ρ R) (0 : Matrix ρ Unit R) T)
+    (Pg := fromBlocks (Matrix.of fun _ _ : Unit => e) (0 : Matrix Unit ρ R) (0 : Matrix ρ Unit R)
+      (1 : Matrix ρ ρ R))
+    (by
+      rintro (⟨⟩ | r)
+      · simpa [Fintype.sum_sum_type, fromBlocks_apply₁₁, fromBlocks_apply₁₂] using hZ
+      · simpa [Fintype.sum_sum_type, fromBlocks_apply₂₁, fromBlocks_apply₂₂] using hY r)
+    (by
+      rintro (⟨⟩ | a) (⟨⟩ | r)
+      · simpa [fromBlocks_apply₁₁] using heH
+      · simpa [fromBlocks_apply₁₂] using hYH r
+      · simpa [fromBlocks_apply₂₁] using heJ a
+      · simpa [fromBlocks_apply₂₂, Matrix.one_apply] using hYJ a r)
+  have hdet : ∀ x : R, (Matrix.of fun _ _ : Unit => x).det = x := fun x => by
+    rw [det_unique, of_apply]
+  rw [det_fromBlocks_zero₂₁, det_fromBlocks_zero₂₁, det_one, mul_one, hdet, hdet] at h
+  exact h
+
+end LemmaT
+
+section Tangent
+
+open Real
+
+variable {W : Type*} [AddCommGroup W] [Module ℝ W] {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ω : LinearMap.BilinForm ℝ W} {M : W →ₗ[ℝ] W} {b : Module.Basis (Fin 2 ⊕ Fin 2 ⊕ ι) ℝ W}
+
+/-- **Law K (i), tangent form, general weights.**  Hypotheses: an adapted frame
+`(X_H, X_J ; Y_E, Y_L ; w_i)` (the duals `Y` are arbitrary and do not appear in the statement); a vector `z'`
+with `(M̂ - 1) z' = -τ' X_H + θ' X_J` (the tangent of a curve of relative periodic orbits, see
+`family_tangent`) and pairings `ω(X_H, z') = E'`, `ω(X_J, z') = L'`; a vector `Z` with `(M̂ - 1) Z = c X_H`
+(the scaling vector) and pairings `ω(X_H, Z) = e`, `ω(X_J, Z) = L`.  Then
+`𝓗 · (E' L - e L') = -c θ' · det (P_red - 1)`. -/
+theorem lawK_tangent_det (hF : AdaptedFrame ω M b) {z' Z : W} {τ' θ' c e L E' L' : ℝ}
+    (hz : (M - 1) z' = (-τ') • b (Sum.inl 0) + θ' • b (Sum.inl 1))
+    (hZ : (M - 1) Z = c • b (Sum.inl 0))
+    (hE' : ω (b (Sum.inl 0)) z' = E') (hL' : ω (b (Sum.inl 1)) z' = L')
+    (he : ω (b (Sum.inl 0)) Z = e) (hL : ω (b (Sum.inl 1)) Z = L) :
+    (hillMatrix b M).det * (E' * L - e * L') = -(c * θ') * (redMap b M - 1).det := by
+  have h := hF.lemmaT (y := ![z', Z]) (B := !![-τ', θ'; c, 0]) (Pg := !![E', e; L', L])
+    (by
+      intro i
+      fin_cases i
+      · simpa [Fin.sum_univ_two] using hz
+      · simpa [Fin.sum_univ_two] using hZ)
+    (by
+      intro a i
+      fin_cases a <;> fin_cases i <;> simp [hE', hL', he, hL])
+  rw [det_fin_two_of, det_fin_two_of] at h
+  linear_combination h
+
+/-- **Law K (i), tangent form, Newton's weights** (`c = -3τ`, `e = -2E`; SKEPTIC T020 §3b, ARCHITECT
+T022 §4): along any differentiable curve of relative periodic orbits,
+`𝓗 · (E' L + 2 E L') = 3 τ θ' · det (P_red - 1)`.
+No hypothesis on `𝓗`, on `det (P_red - 1)`, or on which of `θ`, `L` is a good parameter. -/
+theorem lawK_tangent (hF : AdaptedFrame ω M b) {z' Z : W} {τ τ' θ' E L E' L' : ℝ}
+    (hz : (M - 1) z' = (-τ') • b (Sum.inl 0) + θ' • b (Sum.inl 1))
+    (hZ : (M - 1) Z = (-(3 * τ)) • b (Sum.inl 0))
+    (hE' : ω (b (Sum.inl 0)) z' = E') (hL' : ω (b (Sum.inl 1)) z' = L')
+    (he : ω (b (Sum.inl 0)) Z = -(2 * E)) (hL : ω (b (Sum.inl 1)) Z = L) :
+    (hillMatrix b M).det * (E' * L + 2 * E * L') = 3 * τ * θ' * (redMap b M - 1).det := by
+  have h := lawK_tangent_det hF hz hZ hE' hL' he hL
+  linear_combination h
+
+/-- The derivative of `L* = L √(-E)` along a curve with `E < 0`:
+`dL*/ds = -(E' L + 2 E L') / (2 √(-E))`. -/
+theorem hasDerivAt_Lstar {Es Ls : ℝ → ℝ} {s₀ E' L' : ℝ} (hEs : HasDerivAt Es E' s₀)
+    (hLs : HasDerivAt Ls L' s₀) (hE : Es s₀ < 0) :
+    HasDerivAt (fun s => Ls s * √(-(Es s)))
+      (-(E' * Ls s₀ + 2 * Es s₀ * L') / (2 * √(-(Es s₀)))) s₀ := by
+  have hpos : 0 < -(Es s₀) := by linarith
+  have hs : 0 < √(-(Es s₀)) := Real.sqrt_pos.2 hpos
+  have hsq : √(-(Es s₀)) * √(-(Es s₀)) = -(Es s₀) := Real.mul_self_sqrt hpos.le
+  have hn : HasDerivAt (fun s => -(Es s)) (-E') s₀ := hEs.neg
+  have hq : HasDerivAt (fun s => √(-(Es s))) (-E' / (2 * √(-(Es s₀)))) s₀ := hn.sqrt hpos.ne'
+  have h := hLs.mul hq
+  convert h using 1
+  generalize √(-(Es s₀)) = r at hs hsq
+  have hr : r ≠ 0 := hs.ne'
+  have hEr : Es s₀ = -(r * r) := by linarith
+  rw [hEr]
+  field_simp
+  ring
+
+/-- **Law K (i), tangent form, scale-free: `Δ · dθ = -𝓗* · dL*`** (INTUITIONIST T024, Theorem K (i)).
+Along a differentiable curve `s ↦ z(s)` of relative periodic orbits with energy `E(s) < 0`, angular
+momentum `L(s)`, relative period `τ > 0` and rotation angle `θ(s)`: with `T* = τ |E|^{3/2}`,
+`L* = L |E|^{1/2}`, `𝓗* = (2E² / 3T*) 𝓗` and `Δ = det (1 - P_red)`,
+
+  `Δ · θ' = -𝓗* · (L*)'`
+
+at every point of the curve.  Hypotheses (nothing about a flow is proved here): the adapted frame;
+`hz`: the curve's tangent `z'` satisfies the differentiated relative-periodicity equation; `hE'`, `hL'`:
+`dH(z') = E'`, `dJ(z') = L'` (chain rule, `integral_tangent`); `hZ`, `he`, `hL`: the scaling vector;
+`dim C/S` even. -/
+theorem lawK_tangent_scaled (hF : AdaptedFrame ω M b) {z' Z : W} {τ τ' θ' E' L' : ℝ}
+    {Es Ls : ℝ → ℝ} {s₀ Lstar' : ℝ}
+    (hEs : HasDerivAt Es E' s₀) (hLs : HasDerivAt Ls L' s₀) (hE : Es s₀ < 0) (hτ : τ ≠ 0)
+    (hz : (M - 1) z' = (-τ') • b (Sum.inl 0) + θ' • b (Sum.inl 1))
+    (hZ : (M - 1) Z = (-(3 * τ)) • b (Sum.inl 0))
+    (hE' : ω (b (Sum.inl 0)) z' = E') (hL' : ω (b (Sum.inl 1)) z' = L')
+    (he : ω (b (Sum.inl 0)) Z = -(2 * Es s₀)) (hL : ω (b (Sum.inl 1)) Z = Ls s₀)
+    (hLstar : HasDerivAt (fun s => Ls s * √(-(Es s))) Lstar' s₀)
+    (hι : Even (Fintype.card ι)) :
+    (1 - redMap b M).det * θ'
+      = -(2 * Es s₀ ^ 2 / (3 * (τ * (-(Es s₀) * √(-(Es s₀))))) * (hillMatrix b M).det * Lstar') := by
+  have h := lawK_tangent hF hz hZ hE' hL' he hL
+  have hneg : (1 - redMap b M).det = (redMap b M - 1).det := by
+    rw [← neg_sub, det_neg, hι.neg_one_pow, one_mul]
+  have hpos : 0 < -(Es s₀) := by linarith
+  have hs : 0 < √(-(Es s₀)) := Real.sqrt_pos.2 hpos
+  have hsq : √(-(Es s₀)) * √(-(Es s₀)) = -(Es s₀) := Real.mul_self_sqrt hpos.le
+  rw [hLstar.unique (hasDerivAt_Lstar hEs hLs hE), hneg]
+  have hE0 : Es s₀ ≠ 0 := hE.ne
+  generalize √(-(Es s₀)) = r at hs hsq
+  have hr : r ≠ 0 := hs.ne'
+  have hEr : Es s₀ = -(r * r) := by linarith
+  rw [hEr] at h ⊢
+  field_simp
+  linear_combination (-1 : ℝ) * h
+
+/-- Two plane vectors with zero cross product, the second one non-zero: the first is a multiple of the
+second, and the factor vanishes iff the first vector does. -/
+theorem exists_factor_of_cross_eq_zero {H D t l : ℝ} (h : D * t = -(H * l)) (himm : t ≠ 0 ∨ l ≠ 0) :
+    ∃ g : ℝ, H = g * t ∧ -D = g * l ∧ (g = 0 ↔ H = 0 ∧ D = 0) := by
+  rcases himm with ht | hl
+  · refine ⟨H / t, by field_simp, ?_, ?_⟩
+    · field_simp; linarith
+    · constructor
+      · intro hg
+        have hH : H = 0 := by
+          rcases div_eq_zero_iff.1 hg with h0 | h0
+          · exact h0
+          · exact absurd h0 ht
+        refine ⟨hH, ?_⟩
+        rw [hH, zero_mul, neg_zero] at h
+        exact (mul_eq_zero.1 h).resolve_right ht
+      · rintro ⟨hH, -⟩; rw [hH, zero_div]
+  · refine ⟨-D / l, ?_, by field_simp, ?_⟩
+    · field_simp; linarith
+    · constructor
+      · intro hg
+        have hD : D = 0 := by
+          rcases div_eq_zero_iff.1 hg with h0 | h0
+          · exact neg_eq_zero.1 h0
+          · exact absurd h0 hl
+        refine ⟨?_, hD⟩
+        rw [hD, zero_mul] at h
+        have := mul_eq_zero.1 (neg_eq_zero.1 h.symm)
+        exact this.resolve_right hl
+      · rintro ⟨-, hD⟩; rw [hD, neg_zero, zero_div]
+
+/-- **The arrow (INTUITIONIST T024 §2, §4).**  Under the hypotheses of `lawK_tangent_scaled`, if the curve
+is immersed in the `(θ, L*)` plane at the point (`θ' ≠ 0` or `(L*)' ≠ 0`), the vector `(𝓗*, -Δ)` is a
+multiple `g` of the tangent `(θ', (L*)')`, and `g = 0` exactly when `𝓗* = 0` and `Δ = 0` together. -/
+theorem lawK_arrow (hF : AdaptedFrame ω M b) {z' Z : W} {τ τ' θ' E' L' : ℝ}
+    {Es Ls : ℝ → ℝ} {s₀ Lstar' : ℝ}
+    (hEs : HasDerivAt Es E' s₀) (hLs : HasDerivAt Ls L' s₀) (hE : Es s₀ < 0) (hτ : τ ≠ 0)
+    (hz : (M - 1) z' = (-τ') • b (Sum.inl 0) + θ' • b (Sum.inl 1))
+    (hZ : (M - 1) Z = (-(3 * τ)) • b (Sum.inl 0))
+    (hE' : ω (b (Sum.inl 0)) z' = E') (hL' : ω (b (Sum.inl 1)) z' = L')
+    (he : ω (b (Sum.inl 0)) Z = -(2 * Es s₀)) (hL : ω (b (Sum.inl 1)) Z = Ls s₀)
+    (hLstar : HasDerivAt (fun s => Ls s * √(-(Es s))) Lstar' s₀)
+    (hι : Even (Fintype.card ι)) (himm : θ' ≠ 0 ∨ Lstar' ≠ 0) :
+    ∃ g : ℝ,
+      2 * Es s₀ ^ 2 / (3 * (τ * (-(Es s₀) * √(-(Es s₀))))) * (hillMatrix b M).det = g * θ' ∧
+      -(1 - redMap b M).det = g * Lstar' ∧
+      (g = 0 ↔ 2 * Es s₀ ^ 2 / (3 * (τ * (-(Es s₀) * √(-(Es s₀))))) * (hillMatrix b M).det = 0 ∧
+        (1 - redMap b M).det = 0) :=
+  exists_factor_of_cross_eq_zero
+    (lawK_tangent_scaled hF hEs hLs hE hτ hz hZ hE' hL' he hL hLstar hι) himm
+
+/-- **(K1), the two kinds of turning point.**  Under the hypotheses of `lawK_tangent_scaled`:
+(a) at an extremum of `L*` along the curve that is not an extremum of `θ` (`(L*)' = 0`, `θ' ≠ 0`), the
+reduced map has the multiplier `+1`: `Δ = 0`;
+(b) at an extremum of `θ` that is not an extremum of `L*` (`θ' = 0`, `(L*)' ≠ 0`), the orbit is degenerate
+at fixed `(τ, θ)`: `𝓗 = 0`. -/
+theorem lawK_turning_points (hF : AdaptedFrame ω M b) {z' Z : W} {τ τ' θ' E' L' : ℝ}
+    {Es Ls : ℝ → ℝ} {s₀ Lstar' : ℝ}
+    (hEs : HasDerivAt Es E' s₀) (hLs : HasDerivAt Ls L' s₀) (hE : Es s₀ < 0) (hτ : τ ≠ 0)
+    (hz : (M - 1) z' = (-τ') • b (Sum.inl 0) + θ' • b (Sum.inl 1))
+    (hZ : (M - 1) Z = (-(3 * τ)) • b (Sum.inl 0))
+    (hE' : ω (b (Sum.inl 0)) z' = E') (hL' : ω (b (Sum.inl 1)) z' = L')
+    (he : ω (b (Sum.inl 0)) Z = -(2 * Es s₀)) (hL : ω (b (Sum.inl 1)) Z = Ls s₀)
+    (hLstar : HasDerivAt (fun s => Ls s * √(-(Es s))) Lstar' s₀)
+    (hι : Even (Fintype.card ι)) :
+    (Lstar' = 0 → θ' ≠ 0 → (1 - redMap b M).det = 0) ∧
+    (θ' = 0 → Lstar' ≠ 0 → (hillMatrix b M).det = 0) := by
+  have h := lawK_tangent_scaled hF hEs hLs hE hτ hz hZ hE' hL' he hL hLstar hι
+  have hpos : 0 < -(Es s₀) := by linarith
+  have hs : 0 < √(-(Es s₀)) := Real.sqrt_pos.2 hpos
+  constructor
+  · intro h0 hθ
+    rw [h0, mul_zero] at h
+    exact (mul_eq_zero.1 h).resolve_right hθ
+  · intro h0 hl
+    rw [h0, mul_zero] at h
+    have h1 := (mul_eq_zero.1 (neg_eq_zero.1 h.symm)).resolve_right hl
+    have hc : 2 * Es s₀ ^ 2 / (3 * (τ * (-(Es s₀) * √(-(Es s₀))))) ≠ 0 := by
+      have : Es s₀ ≠ 0 := hE.ne
+      positivity
+    exact (mul_eq_zero.1 h1).resolve_left hc
+
+end Tangent
 
 /-! ## Part 4: where the hypotheses `hYE`, `hYL` and the duality come from (chain rule) -/
 

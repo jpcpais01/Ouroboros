@@ -1,0 +1,4 @@
+start: residual 9.8e-13, smallest singular values [2.32224170e-01 1.51039051e-01 1.16834554e-12]
+   0 p=+0.002925361 th=+0.002925 T*=19.932502241 L*=+0.0189751 a=+2.344392  b=+1.867772 c=+1.999905 rmin=0.0097 res=7e-13 sy=2e-12 ds=1.0e-02
+  *** theta-fold near theta=0.007065  L*=0.080470 T*=19.932574 a=2.443536 b=1.856370 c=1.999077
+I.A_2 points 7 theta range [-0.0018, 0.0071] theta-folds 1 L*-folds 0 end rmin 0.0036

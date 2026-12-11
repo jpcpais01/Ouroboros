@@ -1,0 +1,8 @@
+I.B_1 idx  30 theta=+1.050385 L*=0.073964 a=+2.20002 b=-3.46570 Delta=-1.0933 rmin=0.0503
+      N=  6798: 9 eigenvalues below -0.03; in the window: [-2.80325e-02 -1.45294e-03 -6.40869e-06]
+      N= 13596: 9 eigenvalues below -0.03; in the window: [-1.47647e-02 -1.09955e-03 -2.74658e-06]
+      N= 27192: 9 eigenvalues below -0.03; in the window: [-5.66620e-03 -1.00983e-03 -9.15527e-07]
+I.B_1 idx  47 theta=+1.864119 L*=0.093996 a=+2.05801 b=-2.79703 Delta=-0.2783 rmin=0.0291
+      N=  6939: 9 eigenvalues below -0.03; in the window: [-2.40903e-02 -4.26727e-03 -6.40869e-06  2.81808e-02]
+      N= 13878: 9 eigenvalues below -0.03; in the window: [-1.82254e-02 -3.35724e-03 -2.74658e-06  2.88510e-02]
+      N= 27756: 9 eigenvalues below -0.03; in the window: [-1.42813e-02 -3.12836e-03 -9.15527e-07  2.90359e-02]

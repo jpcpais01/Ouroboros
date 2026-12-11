@@ -1,0 +1,8 @@
+key | T | rmin | eta | closure on the shifted line | max|Im B| | asym | |B(eta)-B(eta/2)| | |B(-eta/2)-B(eta/2)| | |B_contour - B_monodromy| (all in * units, relative to |B|) | b*_1 b*_2 (contour) | b*_1 b*_2 (monodromy)
+I.A_1      T=  6.326 rmin=0.6905 eta=1.15e-01 clo=4e-12 Im=3e-11 asym=0e+00 d_eta=6.1e-11 d_sign=5.1e-11 d_mono=6.5e-11 | -3.93485153 +1.46001278 | -3.93485153 +1.46001278  (1s)
+II.C_189   T= 13.370 rmin=0.0316 eta=1.12e-03 clo=4e-10 Im=2e-05 asym=4e-15 d_eta=6.7e-05 d_sign=4.6e-05 d_mono=7.5e-05 | -12.62645617 -1.37011098 | -12.62579032 -1.36997154  (13s)
+I.B_1      T= 14.894 rmin=0.0795 eta=4.48e-03 clo=3e-11 Im=1e-07 asym=9e-16 d_eta=1.1e-06 d_sign=2.7e-07 d_mono=1.2e-06 | -4.03347886 -2.11217016 | -4.03347637 -2.11216860  (4s)
+I.A_4      T= 26.919 rmin=0.0619 eta=3.08e-03 clo=2e-10 Im=5e-06 asym=0e+00 d_eta=1.5e-05 d_sign=1.0e-05 d_mono=1.6e-05 | -7.24713799 -1.65022795 | -7.24704251 -1.65021672  (7s)
+I.B_8      T= 42.830 rmin=0.0412 eta=1.67e-03 clo=2e-10 Im=5e-06 asym=0e+00 d_eta=7.2e-06 d_sign=9.3e-06 d_mono=6.4e-06 | -20.84188919 +3.56297280 | -20.84176952 +3.56297912  (12s)
+I.B_16     T= 59.175 rmin=0.0309 eta=1.09e-03 clo=6e-10 Im=2e-05 asym=4e-15 d_eta=2.0e-05 d_sign=3.5e-05 d_mono=1.9e-05 | -35.64120793 +9.25484907 | -35.64089812 +9.25497271  (18s)
+I.B_56     T= 68.554 rmin=0.0380 eta=1.48e-03 clo=7e-10 Im=1e-05 asym=0e+00 d_eta=1.4e-05 d_sign=2.5e-05 d_mono=7.2e-06 | -36.94769375 +9.38998026 | -36.94742658 +9.38998032  (15s)

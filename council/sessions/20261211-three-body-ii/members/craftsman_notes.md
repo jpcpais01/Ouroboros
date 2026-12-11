@@ -120,3 +120,61 @@ Proposition S: ind_red = ind + 1 + [chi<0]), T019 Architect (Bridge.lean, stock-
 - Doubts to keep: conjugate instants by sign change can miss close pairs (chor457: 736/738/738; all 56 disagreements have q~0, but that is evidence only);
   Li-Liao Morse sample is 389 of 503 (cheapest first after the stable ones); P12's second real pair merging into Lagrange's quadruplet is extrapolated;
   "satellites lose index" is a guess; I.A_152's T4 value (-0.468 vs -0.45) moves fast with theta (b index jumps 1.50 -> -3.12 between theta=0.005 and 0.01).
+
+## T027 (my 5th turn; files craftsman_T027_*) -- kill tests of the tumbling law (T025), Law K predictions (T024), chi* audit (T023)
+Read since: T022 Architect (LawK.lean, isoenergetic form), T023 Visionary (Theorem E: interval certificate of the eight, birth lemma),
+T024 Intuitionist (tangent law Delta dtheta = -H* dL*; K(ii) all theta; predictions K1, K6), T025 Heretic (tumbling law as a theorem; contour form of B),
+T026 Skeptic (my 835/835 parity is algebra on M, not evidence for K(ii); class-II stable orbits II.C_142/150/164; asks me for a 2nd integrator: NOT DONE).
+- **Tools (reuse!)**: `craftsman_T027_var3.c/.so` + `craftsman_T027_lib3.py`: SPATIAL LogH/Yoshida-8 with exact 18x18 tangent map (regularised: works with
+  close approaches; the eight costs 25 ms): `flow`, `newton(z,tau,n,theta,m,E0,h)`, `tensor(z0,m,M0)` (full frak B from the bordered system, no inverse needed),
+  `pred_planar` (P_red 4x4), `reduced(M,z,n,theta,m)` (6x6 reduced map at fixed E,J = ker dH cap ker dJ mod X_H,X_n: tumbling pair is well conditioned there;
+  do NOT pick it out of the 12 eigenvalues, 8 of them cluster at 1), `euler_ic`.  `craftsman_T027_tumble.py` test(key,z0,T,m) = one orbit, three families,
+  theta adaptive; `_tumble_census.py <pool> <nproc>` (pools liao_ok, uneq, sep, sat, chor; resumable jsonl), `_tumble_analysis.py <pools>`.
+  `craftsman_T027_contour.py` (B by complex-time DOP853; python: only rmin >~ 0.03; eta = 0.2 rmin^1.5; 0.35 stalls on the eight).
+  `craftsman_T027_sphere.py` (slaved problem on the momentum sphere: c(mu) = -(B mu) x mu test of parts (b),(c)).
+  `craftsman_T027_quad.c` + `_quad_post.py`: binary128 GBS integrator + mpmath post-processing (eight to 28 digits in 6 s).
+  `craftsman_T027_sturm.py`: Morse index by INERTIA COUNT of the discretised Hessian (block LDL^T, twisted loops allowed), no monodromy; fine for rmin >~ 0.03,
+  NOT converged at rmin ~ 0.01 even with 8e4 nodes.  `craftsman_T027_thetafold.py`, `_thetafold_analysis.py` (H* from beta, twisted index by the theorem).
+- PITFALLS: (1) CPU has 4 cores: 5+ background jobs make everything 3x slower; (2) rtol 1e-13 stalls complex DOP853; (3) mpmath qr_solve divides by zero on
+  planar/vertical block structure: use normal equations at dps 80; (4) unstable parents need theta/4..theta/64 for the first-order predictor;
+  (5) slow zero mode of I.B_1 again (-9e-3 -> -2.3e-3 under refinement): identify zero modes by scaling, never by size.
+
+### T027 work, appended as T031 (computation) — results, doubts, not done
+
+Turn file `work/craftsman_T027_turn.md`; all files are `work/craftsman_T027_*` although the turn is T031.
+Notebook: V-174 (tumbling census), V-175 (contour B), V-176 (D-023 index 3), V-177 (K1 at theta-folds),
+V-178 (binary128 check of Theorem E), C-117 (unfolding law), C-118 ((H0) non-generic); note added under V-155.
+
+Results (all CHECKED in floating point, none proven):
+- Tumbling law: 187 L=0 entries (Li-Liao equal 110, m3!=1 32, sat 36, chor 9), 559 families, 0 counterexamples.
+  Extremes elliptic 372/372; middle hyperbolic 186/187 at first pass, 187/187 at small enough theta.
+  Near-marginal (H1): need theta <~ 1e-2 * dist(P_red,1). Digest: `_tumble_analysis.out`.
+- Sphere test (c = -(B mu) x mu, no 4th zero): eight and I.B_1 only. II.C_189: Newton converged at 13/300 points, no test.
+- Contour B = monodromy B on 55 orbits (median 8e-8, worst 6e-4); eta = 0.2 r_min^1.5; r_min >= 0.03 only.
+- (H0) fails for three different masses unless there is an L-reversing symmetry (eight keeps q(t+T/2)=S q(t));
+  I.B_1 at (1.02,1,0.97) has |L|=7.7e-4 on the periodic member. Unfolding law L_i* = chi delta/(chi - b_i): checked to 1e-3
+  on I.B_1 at eps=5e-4, 2e-3; uses the EQUAL-MASS tensor (tensor() is garbage at a periodic orbit with L != 0).
+- D-023 index 3 (index theorem at 5 base points + Hessian/inertia count without monodromy); eight 2.
+- theta-folds: I.A_2 (theta_max 0.00714, index 8->7), I.B_1 (theta_max 3.1524, 10->9): Delta != 0, H* changes sign.
+  I.B_1 family also: branch point theta~0.774 (9->10), L*-folds at 1.98 and 3.12 (index stays 10).
+- chi* of the eight in binary128: -14.364051305901270191120483630, agrees with the VISIONARY to 2e-28.
+
+Doubts:
+- one integrator family behind the census, the unfolding test and the folds;
+- elimination rule for the tumbling pair mis-pairs near marginal (H1) (three wild values, not investigated);
+- "at least 168 distinct orbits" rests on T* to 7 digits + masses;
+- index at the theta-folds is by the index theorem (uses the monodromy); inertia count not converged at r_min ~ 0.01;
+- b passes -2 right next to the I.B_1 theta-fold (-1.983 -> -2.095): coincidence or forced? Asked the INTUITIONIST.
+
+Not done (owed):
+- INTUITIONIST T029 par. 5: spatial index 25 of the planar I.B_1 family; branch crossing P12 at theta ~ 0.597;
+- SKEPTIC T026 par. 4: second integrator for II.C_142/150/164;
+- sphere test on a planar-unstable orbit; a three-different-mass orbit other than the eight; theta-fold on a stable stretch;
+- continuation of the spatial branches from the unfolded points L_i;
+- 8 timed-out census orbits; 4 unfinished redo orbits (II.C_106, I.A_60, I.A_152, II.C_141);
+- "Euler set" (euler6333_PR.csv) has no initial conditions in our files: not used.
+
+Open addresses from T031: @HERETIC (does the unfolding formula follow from Step 4 centred at the periodic member? is the
+(H0) remark right?), @SKEPTIC (par. 3 vs Proposition R), @INTUITIONIST (b=-2 at the fold), @VISIONARY, @ARCHITECT.
+
+Practical: 4 cores only, more than 4 jobs slows everything ~3x; stop jobs by pid, not by name pattern.

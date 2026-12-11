@@ -1,0 +1,7 @@
+U5:II.C_1: T*=439.118192, P_red multiplier nearest 1 at distance 6.95e-03, det(1-P_red) = -1.876e-06, b* = [-1.8754 -0.5296  0.2021]
+   thscale 2e-03 axis 0 b*=-1.8754 extreme K_pred=+0.79495 | th=1.3e-04: K=+0.79500 E; th=6.3e-05: K=+0.79497 E; th=3.1e-05: K=+0.79496 E;
+   thscale 2e-03 axis 1 b*=-0.5296 middle  K_pred=-3.51116 | th=1.1e-03: K=-4.15998 H; th=5.3e-04: K=-3.64215 H; th=2.7e-04: K=-3.54250 H;
+   thscale 2e-03 axis 2 b*=+0.2021 extreme K_pred=+37.22097 | th=3.3e-04: K=+34.31122 E; th=1.6e-04: K=+36.40695 E; th=8.2e-05: K=+37.01099 E;
+   thscale 2e-04 axis 0 b*=-1.8754 extreme K_pred=+0.79495 | th=2.0e-04: K=+0.79503 E; th=1.0e-04: K=+0.79499 E; th=5.0e-05: K=+0.79496 E;
+   thscale 2e-04 axis 1 b*=-0.5296 middle  K_pred=-3.51116 | th=1.1e-04: K=-3.51612 H; th=5.3e-05: K=-3.51285 H; th=2.7e-05: K=-3.51154 H;
+   thscale 2e-04 axis 2 b*=+0.2021 extreme K_pred=+37.22097 | th=3.3e-05: K=+37.18706 E; th=1.6e-05: K=+37.21253 E; th=8.2e-06: K=+37.21889 E;

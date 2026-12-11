@@ -1,0 +1,20 @@
+
+eight (Moore): T* = 9.237681250725
+  (A) base point 0: conjugate instants 2, neg Q 0 (q = +0.0437, +0.7049), ind = 2;  a = 1.99719996, b = -0.59519334, cond B = 71
+  (A) base point 1: conjugate instants 2, neg Q 0 (q = +0.0388, +1.7973), ind = 2;  a = 1.99719996, b = -0.59519334, cond B = 146
+  (A) base point 2: conjugate instants 1, neg Q 1 (q = -13.2645, +0.0356), ind = 2;  a = 1.99719996, b = -0.59519334, cond B = 776
+  (A) base point 3: conjugate instants 2, neg Q 0 (q = +0.0397, +1.4029), ind = 2;  a = 1.99719996, b = -0.59519334, cond B = 120
+  (A) base point 4: conjugate instants 2, neg Q 0 (q = +0.0436, +0.7151), ind = 2;  a = 1.99719996, b = -0.59519334, cond B = 72
+  (B) N = 400: lowest eigenvalues / h: [-7.38974e-02 -7.38974e-02 -4.54599e-04 -6.68369e-05  1.48481e-03  1.48481e-03  9.33006e-01]
+  (B) N = 800: lowest eigenvalues / h: [-7.35829e-02 -7.35829e-02 -1.13627e-04 -1.67068e-05  1.66090e-03  1.66090e-03  9.33389e-01]   ratio to previous N: [0.996 0.996 0.25  0.25  1.119]
+  (B) N = 1600: lowest eigenvalues / h: [-7.35043e-02 -7.35043e-02 -2.84052e-05 -4.17655e-06  1.70490e-03  1.70490e-03  9.33485e-01]   ratio to previous N: [0.999 0.999 0.25  0.25  1.026]
+
+D-023 (sat 2): T* = 9.237682750851
+  (A) base point 0: conjugate instants 2, neg Q 1 (q = -0.4884, +0.1320), ind = 3;  a = 2.00838774, b = -0.58895540, cond B = 52
+  (A) base point 1: conjugate instants 2, neg Q 1 (q = -0.1399, +2.1640), ind = 3;  a = 2.00838774, b = -0.58895540, cond B = 217
+  (A) base point 2: conjugate instants 1, neg Q 2 (q = -13.5349, -0.0362), ind = 3;  a = 2.00838774, b = -0.58895540, cond B = 211
+  (A) base point 3: conjugate instants 2, neg Q 1 (q = -0.1218, +1.9166), ind = 3;  a = 2.00838774, b = -0.58895540, cond B = 172
+  (A) base point 4: conjugate instants 2, neg Q 1 (q = -0.4907, +0.1326), ind = 3;  a = 2.00838774, b = -0.58895540, cond B = 53
+  (B) N = 400: lowest eigenvalues / h: [-7.48042e-02 -7.46088e-02 -1.95070e-03 -4.67329e-04 -6.78054e-05  5.13177e-03  9.33156e-01]
+  (B) N = 800: lowest eigenvalues / h: [-7.44547e-02 -7.43133e-02 -1.75762e-03 -1.16807e-04 -1.69495e-05  5.29736e-03  9.33576e-01]   ratio to previous N: [0.995 0.996 0.901 0.25  0.25 ]
+  (B) N = 1600: lowest eigenvalues / h: [-7.43673e-02 -7.42395e-02 -1.70937e-03 -2.92001e-05 -4.23725e-06  5.33874e-03  9.33681e-01]   ratio to previous N: [0.999 0.999 0.973 0.25  0.25 ]

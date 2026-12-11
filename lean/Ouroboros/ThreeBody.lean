@@ -13,6 +13,8 @@ import Ouroboros.ThreeBody.FirstLaw
 import Ouroboros.ThreeBody.Bridge
 import Ouroboros.ThreeBody.Tumbling
 import Ouroboros.ThreeBody.LawK
+import Ouroboros.ThreeBody.EightCertificate
+import Ouroboros.ThreeBody.Witness
 
 /-!
 # Three-body problem (session 20261210-three-body): Tier I, combinatorial and algebraic core
@@ -70,4 +72,19 @@ import Ouroboros.ThreeBody.LawK
   family (`lawK_scaling`, `lawK_isoenergetic`).  The Hill brick: `det (M - 1) = (-1)^n det B det S`, `S`
   symmetric, the block-triangular Gram matrix of `ω((M - 1)u, v)` and its sign.  The frame, the family
   tangents and the scaling family (or the scaling vector) are hypotheses.
+  (T028) Lemma T (INTUITIONIST T024): for any vectors `y_c` with `(M - 1) y_c = Σ B_ca X_a` and pairing matrix
+  `Π_ac = ω(X_a, y_c)`, `𝓗 · det Π = det B · det (P_red - 1)` with no invertibility hypothesis (`lemmaT`); the
+  tangent form of Law K (i) along a curve of relative periodic orbits, `Δ · θ' = -𝓗* · (L*)'`
+  (`lawK_tangent`, `lawK_tangent_scaled`), the arrow (`lawK_arrow`), the two kinds of turning point
+  (`lawK_turning_points`), and the Hill determinant at zero angular momentum through the tumbling tensor,
+  `𝓗 · e = c · det 𝔅 · det (P_red - 1)` (`hill_det_tumbling`).
+* `Ouroboros.ThreeBody.EightCertificate` : (VISIONARY T023; last section ARCHITECT T028) the last mile of the
+  interval certificate for Moore's eight.  From enclosures of `B*` and `χ` (numbers; hypotheses): the
+  eigenvalues of `B*` exist and are located, `χ < b_long < 0 < b_short` (`Enclosure.tumbling_order`), so in the
+  terms of `Tumbling` the long axis is the middle one (hyperbolic) and the normal and short axes are extreme
+  (elliptic); the three birth coefficients are located; the birth lemma `2 - tr Q = det (Q - 1)` and its
+  limit (`BirthLemma.birth_limit`).  Nothing about a differential equation is proved in that file.
+* `Ouroboros.ThreeBody.Witness`  : (SKEPTIC T026) `IsNewton`, `NewtonFamily` and `NewtonMassFamily` are
+  inhabited (Euler's collinear circular solution and two families through it), so the first laws of
+  `Bridge` are not vacuous.  Both witnesses are rigid rotations.
 -/

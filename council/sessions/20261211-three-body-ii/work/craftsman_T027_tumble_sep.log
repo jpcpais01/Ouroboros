@@ -1,0 +1,23 @@
+22 jobs
+U0.5:I.A_1 ok 0.5s
+I.A_1 ok 0.7s
+U0.5:I.B_1 ok 0.9s
+U2:II.C_4 ok 2.3s
+U2:I.B_2 ok 3.0s
+II.C_189 ok 3.8s
+I.B_1 ok 1.8s
+U0.75:I.B_6 ok 9.2s
+U0.75:I.B_2 ok 2.1s
+U0.5:I.B_2 ok 1.6s
+U0.75:II.C_3 ok 3.3s
+U0.75:I.A_2 ok 1.2s
+I.A_4 ok 2.8s
+I.B_5 ok 2.6s
+I.A_3 ok 3.0s
+I.B_8 ok 3.8s
+U0.5:II.C_25 ok 21.4s
+U0.75:II.B_1 ok 11.3s
+U0.75:II.C_13 ok 19.8s
+I.B_16 ok 16.7s
+I.B_56 ok 16.7s
+I.B_19 ok 29.4s

@@ -1,0 +1,10 @@
+I.A_2 idx   0 theta=-0.000000 L*=-0.000000 Delta=-0.0445 rmin=0.0110 | N=4965: 12 below -0.5, window [-4.66675e-05]
+                               N=9930: 10 below -0.5, window [-4.38750e-01 -4.19653e-01  3.09646e-06]  zero modes at positions None  =>  INDEX = None
+I.A_2 idx   2 theta=+0.005755 L*=0.041189 Delta=-0.0494 rmin=0.0083 | N=4967: 12 below -0.5, window [-4.8241e-05]
+                               N=9934: 10 below -0.5, window [-3.92655e-01 -3.52309e-01  2.44081e-06]  zero modes at positions None  =>  INDEX = None
+I.A_2 idx   3 theta=+0.007139 L*=0.059911 Delta=-0.0549 rmin=0.0073 | N=4969: 12 below -0.5, window [-5.02735e-05]
+                               N=9938: 10 below -0.5, window [-3.59869e-01 -3.14693e-01  1.39177e-06]  zero modes at positions None  =>  INDEX = None
+I.A_2 idx   4 theta=+0.007065 L*=0.080470 Delta=-0.0637 rmin=0.0061 | N=4973: 12 below -0.5, window [-5.40107e-05]
+                               N=9946: 10 below -0.5, window [-3.25224e-01 -2.86946e-01 -6.40750e-07]  zero modes at positions None  =>  INDEX = None
+I.A_2 idx   5 theta=+0.004487 L*=0.102893 Delta=-0.0765 rmin=0.0049 | N=4978: 12 below -0.5, window [-6.1354e-05]
+                               N=9956: 10 below -0.5, window [-2.82120e-01 -2.79277e-01 -4.37796e-06]  zero modes at positions None  =>  INDEX = None

@@ -1,0 +1,37 @@
+J=0 orbit: E0 = 0.720000000000, T = 4.798561474266, closure |z(T)-z0| = 8.55e-13, holonomy |rho(T)| = 5.42e-13   (H0)
+   body frame at T/4 is turned by 0.6253 rad (the connection is not trivial along the orbit)
+(a) d mu(T)/d mu(0) - 1: max 1.43e-11 (body momentum returns: holonomy 1)
+    P_red (2x2): trace -1.83775752, det 1.00000000, det(P_red-1) = 3.837758   (H1: not 0)
+    tumbling tensor B (rotation vector per unit momentum, from the monodromy):
+       +4.46024246  +0.97488120  +1.35130746
+       +0.97488120  +7.22187257  -0.33283055
+       +1.35130746  -0.33283055  +2.94720347
+    asymmetry max|B - B^T| = 5.51e-10 ; period shifts c_b = [7.46e-11 1.17e-10 2.84e-10] ; residual of the overdetermined solve 2.5e-10
+    slaved shape response |u_b| = [0.4221 0.7175 0.5024] (first order in mu: not zero here)
+    principal values b = [2.03446336 5.06142836 7.53342678]   (H2: distinct)
+    naive guess int_0^T A dt (ignores gauge and slaving) has eigenvalues [2.40183 5.11903 8.52643]
+(c) eps = 0.020: 36 random starting directions, 36 converged, DISTINCT relative periodic orbits found: 6
+     direction of mu in the principal frame of B: (-0.00203, -1.00000, -0.00025)  -> axis 1, sign -1 ; tau - T = +2.186e-04 ; |s2|,|p2| = 9.70e-04 1.95e-03
+     direction of mu in the principal frame of B: (+0.00312, -0.00450, -0.99998)  -> axis 2, sign -1 ; tau - T = +7.477e-04 ; |s2|,|p2| = 1.10e-02 2.91e-03
+     direction of mu in the principal frame of B: (-0.00208, +1.00000, -0.00037)  -> axis 1, sign +1 ; tau - T = +2.186e-04 ; |s2|,|p2| = 9.23e-04 1.91e-03
+     direction of mu in the principal frame of B: (+0.00286, -0.00432, +0.99999)  -> axis 2, sign +1 ; tau - T = +7.477e-04 ; |s2|,|p2| = 1.10e-02 2.63e-03
+     direction of mu in the principal frame of B: (+0.99999, +0.00393, +0.00079)  -> axis 0, sign +1 ; tau - T = +1.632e-04 ; |s2|,|p2| = 5.68e-03 2.41e-03
+     direction of mu in the principal frame of B: (-0.99999, +0.00392, +0.00070)  -> axis 0, sign -1 ; tau - T = +1.632e-04 ; |s2|,|p2| = 5.71e-03 2.23e-03
+     set of (axis, sign) found: [(0, np.float64(-1.0)), (0, np.float64(1.0)), (1, np.float64(-1.0)), (1, np.float64(1.0)), (2, np.float64(-1.0)), (2, np.float64(1.0))]
+(d),(e)  multipliers of P_red: [-0.918879+0.39454j -0.918879-0.39454j]   (modulus [1. 1.])
+  family about axis 0 (b = +2.034463, min): det E = (b_i-b_j)(b_i-b_k) = +16.645170 -> predicted pair on the unit circle, |exponent|/eps -> 4.079849
+     eps = 0.040: resid 1.4e-14 | theta/eps = +2.034944 (b_i = +2.034463), rotation off the J axis 1.9e-14 | tumbling pair complex: |lam| - 1 = +3.1e-12, phase/eps = 4.080300 | other pair: modulus 1.000000, angle 2.738566
+     eps = 0.020: resid 2.4e-14 | theta/eps = +2.034584 (b_i = +2.034463), rotation off the J axis 2.3e-14 | tumbling pair complex: |lam| - 1 = -2.9e-11, phase/eps = 4.079962 | other pair: modulus 1.000000, angle 2.736661
+     eps = 0.010: resid 7.5e-14 | theta/eps = +2.034493 (b_i = +2.034463), rotation off the J axis 2.6e-14 | tumbling pair complex: |lam| - 1 = -2.4e-11, phase/eps = 4.079877 | other pair: modulus 1.000000, angle 2.736184
+     eps = 0.005: resid 1.8e-13 | theta/eps = +2.034471 (b_i = +2.034463), rotation off the J axis 2.6e-14 | tumbling pair complex: |lam| - 1 = -6.0e-11, phase/eps = 4.079856 | other pair: modulus 1.000000, angle 2.736065
+  family about axis 1 (b = +5.061428, MIDDLE): det E = (b_i-b_j)(b_i-b_k) = -7.482653 -> predicted REAL pair (unstable), |exponent|/eps -> 2.735444
+     eps = 0.040: resid 3.4e-14 | theta/eps = +5.061531 (b_i = +5.061428), rotation off the J axis 1.3e-14 | tumbling pair real: ln(lam)/eps = -2.736811, +2.736811 | other pair: modulus 1.000000, angle 2.736534
+     eps = 0.020: resid 4.0e-14 | theta/eps = +5.061454 (b_i = +5.061428), rotation off the J axis 1.8e-14 | tumbling pair real: ln(lam)/eps = -2.735786, +2.735786 | other pair: modulus 1.000000, angle 2.736152
+     eps = 0.010: resid 1.2e-13 | theta/eps = +5.061435 (b_i = +5.061428), rotation off the J axis 2.0e-14 | tumbling pair real: ln(lam)/eps = -2.735529, +2.735529 | other pair: modulus 1.000000, angle 2.736057
+     eps = 0.005: resid 1.6e-13 | theta/eps = +5.061430 (b_i = +5.061428), rotation off the J axis 2.1e-14 | tumbling pair real: ln(lam)/eps = -2.735465, +2.735465 | other pair: modulus 1.000000, angle 2.736033
+  family about axis 2 (b = +7.533427, max): det E = (b_i-b_j)(b_i-b_k) = +13.593429 -> predicted pair on the unit circle, |exponent|/eps -> 3.686927
+     eps = 0.040: resid 2.3e-14 | theta/eps = +7.543071 (b_i = +7.533427), rotation off the J axis 1.7e-14 | tumbling pair complex: |lam| - 1 = -6.9e-11, phase/eps = 3.694633 | other pair: modulus 1.000000, angle 2.742348
+     eps = 0.020: resid 7.0e-14 | theta/eps = +7.535838 (b_i = +7.533427), rotation off the J axis 1.8e-14 | tumbling pair complex: |lam| - 1 = -3.1e-11, phase/eps = 3.688854 | other pair: modulus 1.000000, angle 2.737605
+     eps = 0.010: resid 6.0e-14 | theta/eps = +7.534030 (b_i = +7.533427), rotation off the J axis 2.0e-14 | tumbling pair complex: |lam| - 1 = +5.6e-12, phase/eps = 3.687409 | other pair: modulus 1.000000, angle 2.736420
+     eps = 0.005: resid 5.9e-14 | theta/eps = +7.533578 (b_i = +7.533427), rotation off the J axis 1.9e-14 | tumbling pair complex: |lam| - 1 = -6.4e-11, phase/eps = 3.687047 | other pair: modulus 1.000000, angle 2.736124
+done

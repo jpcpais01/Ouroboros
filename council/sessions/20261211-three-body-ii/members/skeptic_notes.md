@@ -159,3 +159,50 @@ frame, Step 4 (c),(d), Lemma T when det Pi = 0); HERETIC T025 par.6 first bullet
 **Next turn, in order:** (1) those four audits, VISIONARY's certificate first (highest risk: 600 lines of unverified interval code; ask what
 the self-test covers); (2) S1 limit test of definition (ii); (3) independent regularised integrator for the three class-II orbits if the
 CRAFTSMAN has not done it; (4) syzygy_gap_le into Clock.lean when ARCHITECT consolidates.
+
+## After T030 (my audit of T025 tumbling theorem, T023 par.2 certificate, T024 three steps; kind: audit)
+
+Files: `work/skeptic_T027_*` (started at T026) and the turn text `work/skeptic_T030_turn.md`.
+Notebook: C-111 -> **V-170** (tumbling theorem, audited by two readers), **V-171** (audit of VISIONARY's certificate), **V-172** (my Lean
+lemma), C-109 -> **V-173** (birth theorem B1/B2), **C-116** (Proposition R + Conjecture R*).
+
+**T025 (HERETIC): I stand behind (a)-(f) and Corollary 1.** Steps 1-8 read line by line, no gap. INTUITIONIST T029 par.1 reached the same
+verdict independently. Things I supplied: Step 8 orders hold whether or not Du*(0)=0; "exactly two multipliers near 1" via smooth extension of
+the blown-up map to eps=0; sign convention (delta J = I rho-dot at J=0; (M-1)Y_3 = +chi X_3); (d) parenthesis proven for in-plane families by
+z -> -z (theta odd in eps); in general dtau/dJ_b = -d vartheta_b/dE (zero for Newton by scaling). NOT signed: Corollary 3 beyond leading order,
+the N-body sentence (believed), Corollary 2's input (T2) beyond my T020 reading.
+**Independent test:** skeptic_T027_toy.py (T*(SO(3)xR^2), H = 1/2 mu.A(s)mu + 1/2 sum (p_k - n_k(s).mu)^2 + V(s), non-abelian gauge field,
+J=0 orbit = mode s2=0). Exactly 6 orbits on 3 axes; exponents 2.735465 vs 2.735444, 4.079856 vs 4.079849, 3.687047 vs 3.686927; |lam|-1 <= 7e-11.
+Second parameter set in skeptic_T027_toy_B.out (NU=1.3, p10=0.9).
+**Lean:** Tumbling.lean statements read; leancheck needs FULLY QUALIFIED names (Ouroboros.ThreeBody.Tumbling.x) or it reports "Unknown constant"
+and a false ERRORS verdict. birth_trace / middle_axis_unstable / extreme_axis_stable / pos_root_of_det_neg are models, not steps.
+My lemma: work/skeptic_T027_wronskian.lean (vert_torque_zero, vertAngMom_hasDerivAt, vertAngMom_const, vertJ_tilt). Asked ARCHITECT to move it
+into the library next to tiltAngMom_hasDerivAt.
+
+**T023 (VISIONARY):** existence of the eight is ENCLOSED (Krawczyk, DG on the whole box). Code read line by line: correct. The remainder was
+untested by their tests; skeptic_T027_rigtest.py: exact/independent solutions inside in 9/9 coarse settings, mutant rejected 9/9. Rerun of the
+production certificate: identical. Lemma (b) needs one line (alpha=beta=0 by H, J and Gram matrix). NOT audited: visionary_T022_tumbling_order.lean,
+the rational step of _post.py, EightCertificate.lean (ARCHITECT T028).
+**T024 (INTUITIONIST):** Lemma T at det Pi = 0, Step 0, Step 4 (c),(d) correct. (ii) = proven modulo the Dirichlet Morse index theorem with
+gyroscopic terms (Duistermaat 1976, unread by everyone). C-110 left open on that point only.
+
+**My own statements this turn:** Proposition R (rotating J=0 orbit: only the planar family; proof = axis of h(mu) smooth), resonant tensor
+sum_j R0^j B R0^-j (k=2: 2B; k>=3 scalar -> (H2) fails; same for any symmetry with a rotation of order >=3), Conjecture R* (Birkhoff pair on the
+equator, exponents O(eps^2)); consistent with INTUITIONIST's Lefschetz sum rule (poles have index +1 when b1=b2).
+
+**Mistakes of mine this turn (keep the lessons):**
+1. First rigtest was vacuous twice: steps h >= 1/4 are refused by the a-priori enclosure, and my first "generic" orbit had a close approach
+   (direct interval method loses all digits at t=0.18 and then refuses). Fixed: perturbed Lagrange triangle, steps 1/32..1/128.
+2. A global sed/replace "SKEPTIC T029 -> SKEPTIC T030" in notebook/*.md changed FIVE lines of other sessions' entries. Restored from git HEAD
+   line by line (git diff now shows only my additions and the two "Status: open" lines of the promotions). NEVER run a global replace on the
+   notebook; edit only the entries just created.
+3. The INTUITIONIST took T029 while I was writing; always re-check `transcript.py status` right before naming the turn file and notebook text.
+
+**Open for next turn:**
+- Audit INTUITIONIST T029 par.3 (the joint: C/S = W_t + W_t^omega, Proposition L Lefschetz sum rule, the exact Schur identity
+  Delta_red = det(1-D_uU) det(1-Da)); SCHOLAR T027 par.6 Proposition M (Morse-Bott step unwritten); ARCHITECT T028 par.3 (S) and
+  EightCertificate.lean statement; LawK.lean Part 3b lemmaT statement.
+- Test Proposition R numerically (toy with a genuine loop in shape space and non-zero holonomy) and R* (three-fold symmetric A(s), n(s)).
+- CRAFTSMAN: Corollary 1 on an orbit with no symmetry; catalogue orbit with b_1 = b_2 or a 3-fold rotation?
+- Still pending from earlier lists: S1 limit test, independent regularised integrator for II.C_142/150/164, syzygy_gap_le into Clock.lean,
+  rotation floors of T002-T005 never audited by me.

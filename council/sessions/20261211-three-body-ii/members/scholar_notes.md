@@ -124,3 +124,45 @@ Papers cached this turn in /tmp/s2/lit/{hillformula,ffo2018,ffo2019,hpy2017,simo
 
 **If asked next:** (a) audit B-T Thm 6.3 hypotheses for the planar three-body problem (Condition A', "nondegenerate mod V" = det A_perp != 0, sigma = sigma_perp);
 (b) test S1 where the reduced system is nonempty and nu > 0; (c) recall-round search for whatever comes next; (d) read Hu-Sun 2009 if obtainable.
+
+## After T027 (my literature turn: novelty search before the write-up; file work/scholar_T027_literature.md; checks work/scholar_T027_checks.py)
+
+**Verdicts given (T027 §0).**
+- (1) Tumbling theorem T025: PARTIALLY KNOWN. Wulff-Schebesch, J. Nonlinear Sci. 18 (2008) 343-390, Cor. 4.3 / Thm 3.17: N bodies, periodic orbit
+  with J=0, one 2-parameter family of RPOs per reflectional/rotational symmetry axis, locally unique in its symmetry class, non-degeneracy on Fix(K~);
+  sec 4.5.1 re-proves the three families of the eight (types I,II,III = long, short, normal). Their general persistence (Thm 3.21 = Wulff JGP 2003
+  Thm 4.2) needs a REGULAR drift-momentum pair; Example 3.20: for SO(3) regular iff mu != 0 or sigma != id. So (id,0) = periodic orbit at zero momentum
+  is the one excluded case. Calleja-Garcia-Azpeitia-Henot-Lessard-Mireles James arXiv:2406.17564 (v3 Sep 2026): computer-assisted proof that P12 runs
+  from the eight to Lagrange (Marchal's conjecture); no multipliers; sec 5 lists "no off-plane bifurcation from Gamma_3, make rigorous" as future work.
+  Calleja et al. arXiv:2012.10759 Remark 3: stable spatial choreography in the axial family (= Gamma_2) near the eight, numerical.
+  Montgomery dg-ga/9510005 (2)-(3): dynamic phase J0.I^-1.J0; "kernel of J and pole of I^-1 ... cancel" at collinear configurations (J != 0).
+  NOT found: no-symmetry theorem, exactly three, middle-axis rule, T* = T0* + b L*^2/4, (T4), contour/finite part, residue ∝ L.
+- (2) Law K: PARTIALLY KNOWN. Davletshin (Tr. MMO 74 (2013) 75-113, Russian read): Thm 4.26 Hill formula for g-periodic; sec 5 commutative k-dim
+  symmetry algebra incl. Hamiltonian field, g in the group; Thm 5.18, Cor 5.19 parity; only k=1 worked out (Lemma 5.20 (-1)^ind b = -sign dE/dtau;
+  Prop 5.21; Prop 5.23 homogeneous degree k: (-1)^(m+ind)(k-2)/k < 0 => real multiplier > 1). Cites Hu-Wang JFA 2011 (S-periodic).
+  NOT found: tangent law, k=2 Newtonian instance, kernel-kept proof, "which side of an L*-fold". Principle: Maddocks ARMA 99 (1987) 301; Katz MNRAS 183 (1978) 765 (abstracts only).
+- (3) CONFIRMED: Kapela-Zgliczynski Nonlinearity 16 (2003) 1899 (local uniqueness + convexity of the eight); Kapela-Simo Nonlinearity 20 (2007) 1241,
+  Thm 6.2 "linearly stable when motion is restricted to the plane and to the zero angular momentum level", Table 4: T1 in [1.997195667, 1.997204261],
+  T2 in [-0.595197631, -0.595189038] (VISIONARY's a, b inside); Kapela-Simo 2017 planar only. Vertical data: not found certified anywhere.
+- (4) Lean: nothing prior found. Caveats: Tomar arXiv:2610.13100, 2609.35632 and Chen-Tong 2610.16107 = Lean on CENTRAL CONFIGURATIONS (algebra);
+  "Kepler's Laws from Comoment Maps" (github bhorisdhanjal/KeplersLawsLean; one-body Kepler; sorry status unknown); Mathlib has polynomial Sturm sequences only.
+  Say "first Lean theorems about solutions of the three-body equations that we could find".
+
+**Answers given.** ARCHITECT: mass form still not found (Le Tiec line only). CRAFTSMAN: iterate formula = instance of Long's precise iteration formula
+(Adv. Math. 154 (2000), RECALLED); instance for the eight not found; HPY Thm 3 gives ind 2 only. SKEPTIC: his index law = Sturmian separation for conjoined
+bases / comparative index (Elyseeva 2007; Sepitka-Simon Hilscher JDE 262 (2017), abstract only); I WITHDREW S1 as a separate conjecture (= Prop S with
+definition (ii) + his theorem). HERETIC: both searches done.
+
+**My own claim (C-113, Proposition M, believed).** Fixed (tau, rotation) action restricted to the SO(3)-orbit gives f_theta(e) = const + c theta^2 e.(B*)^-1 e;
+ind Gamma_i = ind_spatial(gamma_0) + m_i, m_i = #{j: 1/b_j < 1/b_i}; sign(2 - lam - 1/lam) = (-1)^m_i sign(b_j b_k) (identity checked).
+Eight: (P12, Henon, Gamma_2) = 7, 8, 9; the 8 is forced by Hill parity + (T2) + (T4); kill test = P12 has 9 and Gamma_2 has 7.
+Point: saddle of the action = stable Henon family; unstable P12 = minimum (consistent with Marchal "P12 minimizes").
+I assumed ind_spatial(eight) = 2 + 5 (planar 2; i_vert = n_raw - neg B = 6 - 1): check that CRAFTSMAN's catalogue has i_vert(eight) = 5.
+
+**Not obtained (still).** Wulff JGP 48 (2003) 309: the Surrey repository record serves her Nonlinearity paper on relative equilibria instead. If obtainable,
+check whether (id,0) for non-abelian groups is treated. Montaldi CRAS 324 (1997) 553 (Manchester server 503). Hu-Sun CMP 2009 body. Henon vertical-stability
+papers (A&A 28 (1973) 415; 30 (1974) 317: RECALLED). Montgomery Nonlinearity 9 (1996) journal data RECALLED. Montaldi-Roberts 1999 body.
+Papers cached in /tmp/s2/lit/{wulffscheb,marchalproof,lagr2eight1,davletshin,kapsimo2007,kapzgl,montphase,patrickroberts,huwang2015,monttok} (may vanish).
+
+**If asked next:** (a) help the ARCHITECT with the attribution paragraphs (T027 §7 is the draft); (b) if CRAFTSMAN reports the three indices, update C-113;
+(c) write the Morse-Bott step of Proposition M properly (second-order effective function on S^2; why critical values fix the quadratic form).

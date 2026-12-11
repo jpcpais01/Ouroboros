@@ -74,3 +74,26 @@ Open / to do next:
 - Spatial version of Lemma T with three rotation generators (non-commuting! K not isotropic; Theorem P still holds, Lemma T needs redoing) = link to HERETIC's tumbling tensor.
 - Not answered: CRAFTSMAN T017 (marginal class-I near-collision orbits); SCHOLAR/SKEPTIC S* sharp constant; SCHOLAR's S1 (integer law with syzygies): Theorem P Step 2-3 is the natural frame (count conjugate instants) - think about it.
 - Lean targets suggested to ARCHITECT: lawK_tangent (Lemma T); Step 4 (c); det omega|_w > 0.
+
+## After my fourth turn (appended as T029, kind audit+synthesis; files are named intuitionist_T027_* because the turn was started at 26 turns)
+
+Read T022, T023, T025, T026, and T027 (SCHOLAR), T028 (ARCHITECT), which arrived while I worked.
+Room: tumbling theorem T025 (HERETIC, paper + Tumbling.lean); Theorem E certificate (VISIONARY); Lemma T in Lean (ARCHITECT: AdaptedFrame.lemmaT, lawK_tangent_scaled, hill_det_tumbling = (S): H_sp(gamma_0, k=4) = (3 tau/2E) b1 b2 chi Delta); SCHOLAR Prop. M (index of Gamma_i = ind_sp(gamma_0) + m_i; "saddle of the action is not the unstable family"); SKEPTIC T026: census parity is algebra, (T2) generalised (index law for a Lagrangian frame), class-II stable orbits exist.
+
+What T029 contains:
+- Audit of T025: holds, Steps 1-8 re-derived. Remarks: "middle" is at equal |J| (at equal theta order is by k = 1/b; cyclic-order rule on {k1,k2,k3,0}); exact Schur identity Delta_red = det(1-D_uU) det(1-Da); P12 index jump 7->9 at theta~0.597 (nu_1 pair through +1, double eigenvalue).
+- Mechanism paragraph (free top with inverse inertia frakB, period = energy, saddle on a sphere; chi(S^2)=2 forces it).
+- Law K in space: 4 sin^2(theta/2) Delta_red dtheta = -H*_sp dL*; sign H_sp = (-1)^{ind_sp} (ARCHITECT had it in T028 §3; I confirmed the splitting C/S = W_tilt + W_tilt^omega). Interface lemma on paper (hz, hE', hL', hZ, he, hL) for ARCHITECT §5 line 6.
+- F(vartheta) on body rotation vectors: A_vartheta = A_0 + Omega.oint J + (1/2) Omega.(oint I)Omega; K = tau^{-2}(oint I - R) = frakB^{-1}; polar Hessian: radial = Law K, tangential - L/theta = tumbling/index. "Negative effective moment of inertia" for kappa<0 (eight: kappa tau = -0.39 vs mean I_zz 1.99).
+- Second law at a birth, 5 lines (curvatures, multipliers, Hill product, index, count). Proposition L (Lefschetz sum rule; existence without (H2)).
+- Checks: V-168 (lifted modes 6 digits; vertical index 5 -> 6; joint.lean), V-169 (indices 7,8,9; 23,23,24; 23/23 sign Law K in space). C-115.
+
+Conventions that matter: lifted-mode problem is in c-coordinates (zeta = c.q), Gram = oint G, quadratic form B_rot^{-1} - kappa with B_rot = Jr^T B_c Jr (NOT B_c^{-1}); the eight's catalogue base point is a syzygy (tilt chart singular): shift the base point (T0 = 0.37). Tumbling.lean names live in namespace Ouroboros.ThreeBody.Tumbling (leancheck --axioms needs the full name). notebook.py verified needs one of the words lean/numeric/digits/proof/... in --how.
+Method worth keeping: Morse broken-extremal reduction (intuitionist_T027_index3d.py): exact index, zero modes ~1e-9, no h^2 ambiguity.
+
+Open / to do next:
+- Audit replies on T029 (SKEPTIC: W_tilt splitting, Proposition L; HERETIC: Schur identity, Prop. L).
+- Not tested: planar family of I.B_1 (index 25, vertical 16); unequal masses; the branch crossing P12 at 0.597.
+- Not written: the Morse-Bott step for line 4 as integers; the second-order formula K = tau^{-2}(oint I - R) term by term (could compute R numerically from Hess_perp to confirm kappa tau = -0.39).
+- Still unanswered by me: CRAFTSMAN T017 (marginal class-I near-collision orbits); S* sharp constant.
+- ARCHITECT T028 §5 line 10: I read lemmaT, lawK_tangent_scaled and seven statements of Tumbling.lean (statements only).
