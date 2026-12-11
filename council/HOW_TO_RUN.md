@@ -20,6 +20,12 @@ Lean 4 (via elan) and Mathlib:
   or `lakecache.blob.core.windows.net`). If those are blocked, `lake build` compiles Mathlib from source
   (several hours on 4 cores, done once; the build is incremental, so it can be resumed).
 
+Network (checked 2026-12-11, full-network environment): `proofatlas.ai`, `oeis.org`, arXiv and `api.openalex.org`
+are reachable with plain `curl`. Notes in older sessions that call Proof Atlas "blocked" or "refused" are out of date.
+This unblocks a Collatz item left open by sessions 2 and 3: download Mazur's Lean package for (P) from Proof Atlas
+(untrusted: its own directory), cold-build it with its pinned toolchain, and check that its statement is the (P)
+used as hypothesis `hP` in `lean/Ouroboros/Collatz/`.
+
 ## 1. Open the session
 
 1. Choose a short session name: `YYYYMMDD-topic` (e.g. `20261209-basel`).
@@ -247,5 +253,12 @@ The header line is machine-readable (`transcript.py` parses it); everything else
   "certified" bound, missing hypotheses and citations; budget an audit turn after every claimed proof.
 - **Novelty needs the Scholar early and late.** Results thought new turned out to be in 2026 preprints; run a
   recall round plus the Scholar's novelty search right after each new theorem, not only at the end (section 3).
+- **Open what you find.** In the TSP session the paper that held part of the main result (Villa et al., arXiv
+  2507.07003) sat in a search result at T036 and in the bibliography of a paper read at T010, but was opened only
+  in the closing review. A "cited by" lookup on Benoit–Boyd 2008 lists it on the first page. Ask the Scholar for
+  citation chasing and forward-citation lookups on each headline result, before the write-up draft (scholar.md).
+- **Check Proof Atlas at the opening.** No session before 2026-12-11 could reach it; it has research workspaces for
+  several of our problems (no-three-in-line, lonely runner, central configurations, Collatz). Its entries can be
+  thin, so it adds to the literature search and never replaces it.
 - **Stand-behind round in two steps.** Five members review in parallel and list exact changes; the Architect applies
   them; the Skeptic goes last and may apply small precision fixes.
