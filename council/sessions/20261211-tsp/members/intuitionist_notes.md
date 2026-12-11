@@ -23,3 +23,24 @@ Open for me next:
  - Is "inside 2x" WLOG? Compare p* with p** (doubling allowed) by ILP on small graphs.
  - Proof idea H(1/2): splitting-off induction needs pair statistic P[|R cap {ab,cd}|=1] >= 1/2.
  - Heuristic: max-ent tree + join inside G\T gives ~0.63 prob of 4-crossing (> 1/2): bad; R must be chosen first, tree second.
+
+## After T012 (my second turn; work files are named intuitionist_T011_* because I guessed the turn number)
+Read T002-T010. Scholar: crossing form known (Goemans/Carr-Vempala/Klein-Taziki); H(p)/ECR(p) inside 2x apparently NEW for every p;
+Lemma CV1/2 reduces to C+2M (cubic Hamiltonian + doubled matching). Architect: 10 states per 4-cut (6 pairs, 4-connected, 3 split), PFP.
+Exact gaps (CHP): n=8: 8/7, n=10: 20/17, n=11: 19/16 (my random n=10 sample missed the extremal point).
+What I did in T012 (tree T, cotree K=G-T, t_S=|T cap delta(S)|, beta_S = # bridges of K in delta(S)):
+ - Lemma U (PROVEN): R uniform on cycle space of K => P[hit S | T] = 1 - (t_S+beta_S)/4. Ratio = 3/2 + (1/4) E beta_S at tree marginals 1/2.
+ - q(G) = max over tree laws of min_S (1 - E[t+beta]/4) <= 1/2 + 1/(2n) (PROVEN; sum_v t_v = 2n-2). Unbiased join never beats 1/2.
+ - CB(G): (1/2)chi^E dominates a convex combination of cotree-bridgeless trees => H(1/2). 
+ - CHECKED: q = 1/2+1/(2n) for all 45 graphs n<=7; q(E_1)=8/15; CB value = (n-1)/(2n) for n<=7, exactly 1/2 on E_1 (borderline!).
+ - Conjecture Q: q(G) >= 1/2 always. I expect it to FAIL on non-traceable G (needs tree degrees in {1,2,4}, bridgeless cotree). Asked Craftsman.
+ - Small proven facts: any two edges lie in a common valid R (Nash-Williams + Jaeger); forest-counting |W| >= |U|+1.
+ - NOT proven: H(p) for any p>0 on all G.
+Ideas not yet used:
+ - Bias at t_S=1 cuts is the only source of margin above 1/2: leaves must be hit w.p. 1 (J = perfect matching of odd(T) by cotree edges at vertex stars).
+ - In C+2M: R = vertex-disjoint cycles of H=C u M plus digons; F=C hits all vertex/arc cuts, misses all pure-C 4-cuts (which are the ones carrying cost after CV reduction). 
+   Cycle Z = arc + matching edge m is valid iff no M-edge has both ends inside the open arc.
+ - Splitting-off lift: "both new edges in R'" -> keep one arc of the cycle through v (v hit, other hits may be lost).
+ - Gluing tree laws across a proper 4-cut: does it create cotree bridges? Not checked. If not, Q reduces to pieces without proper 4-cuts.
+Next for me: if Craftsman finds q<1/2 somewhere, look at that instance for the minimal bias; else try to prove Q/CB on pieces (no proper 4-cut) via 2 disjoint spanning trees:
+ G - e - f = T1 u T2, cotree of T1 is T2+e+f, bridgeless iff every edge of T2 lies on C_{T2}(e) u C_{T2}(f).

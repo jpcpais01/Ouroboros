@@ -32,3 +32,40 @@ gives ratio 2(1-p): p=1/4 <-> 3/2, 0.255 <-> 1.49, 1/3 <-> 4/3.
 7. Asked: SCHOLAR novelty of ECR; SKEPTIC to break ECR and audit my LP; CRAFTSMAN tests 1-2.
 Doubts: LP is float; WL dedupe may merge non-isomorphic graphs (harmless); random sampling not exhaustive; n<=16 only.
 A counterexample, if any, likely among degree-cut graphs n>=18 or non-Hamiltonian 4-connected 4-regular (Meredith 70).
+
+## After T014 (my second turn: "proof + refutation") — 2026-12-11
+
+**What I did (T014).** Read T002-T013.
+- **ECR2' is FALSE** (D-059). Counterexample n=8: doubled edge 0=1 (a = one copy), 02, 07, 16, 17, 67, b=27, doubled path
+  2=3=4=5=6. a,b in no common 4-cut; ECR2 <= 5/16 (exact dual certificate y: 3/16 on a' and 07, 1/16 on 16, 67 and 8 chain
+  copies; hand-checkable). Family (chain L): 1/3 for L<=3, (L+1)/(4L) for L=4..10 -> 1/4. My T006 skeleton is dead.
+  ECR itself holds (1/3, all e) on the parent graph G+ (v ~ 0,1,2,7), L=4,6,8.
+- **Chain Law (proven).** Doubled path w_0=..=w_L, end edges e1,e2 | e3,e4. Valid R is in exactly one state: X (through, one copy
+  each), Z_k (one digon d_k, nothing else), Z_0 (no chain edge; maybe {e1,e2} or {e3,e4}, never both). All marginals >= p =>
+  P[X] >= 2p - 2(1-2p)/L. LP-tight: 2/3 - 2/(3L) on K5+chain. Cut form: vertices hit >= P => P[X] >= P - (1-P)/(m-1), m=floor(L/2).
+  In 10-state language: chain with pairing M accepts a law only if kappa_M + gamma <= 1-2p (cross mass >= 2p).
+  Doubled-triangle transfer by hand (not audited): (a,b,gamma,sigma) -> (a, t, b+gamma-t, b+sigma); kappa_M+gamma conserved;
+  t >= p - beta/2; budget gamma - sigma decreases by t.
+- **No symmetric interface at 4/3 (proven):** summing over the three pairings gives gamma <= 1-3p (cut form 1 - 3P/2);
+  at 4/3: gamma=0, kappa_M=1/3; doubled triangle then emits gamma>0 => PFP(2/3) with symmetric K has K = empty.
+  Same wall as Skeptic T013 "a_fg = (w_f+w_g)/3". Room exists for p<1/3 (gamma <= 0.235 at P=0.51).
+- **New conjecture ECR^inf (C-075):** marked vertices (pairing M_w) = infinitely long chains; ECR with cross mass >= 2/3 at marks.
+  K5: 10,240 LPs all exactly 1/3; octahedron 1,800 all 1/3. Point patterns at a root fail with marks (K5: 69-72 of 81).
+- My "uniform cycle in cotree" lemma = Intuitionist's Lemma U (T012); credited, nothing claimed.
+- NOT done: any explicit p>0 for all G. No bridge to general metrics (said so plainly).
+
+**State of others (as of T013).** Intuitionist: Lemma U, q(G) <= 1/2+1/(2n), Conjecture Q / CB (cotree-bridgeless trees).
+Skeptic: PFP gluing gap (multi-child), SK-2 (R1: (G-R)[S] connected for all S in L; =2/3 on E_1..E_3); "inside 2x" loses
+pointwise (Craftsman T011 example rho_T=10/9 vs 29/26, n=12). Conceded Skeptic's ECR gluing gap (e not in delta(S)).
+
+**To do next turn**
+1. If asked: exact rational version of the (L+1)/(4L) family and of ECR^inf on K5 (certificates).
+2. Typed fixed point: types = leaf / chain(M) / degree piece. What must a degree piece accept at its root? (Not all patterns.)
+   Candidate: laws with claw structure + chain facets. Run the fixed-point with facet kappa_M+gamma <= 1-P for p<1/3:
+   is there a symmetric stable K at P=0.51? (gamma <= 0.235 necessary.)
+3. Test ECR^inf on C7^2, K44, C8^2 and with marks on graphs that already have proper 4-cuts; hunt counterexample to ECR
+   among graphs with several long chains meeting at degree pieces (the compactified LP makes this cheap).
+4. General x: only the denominator-free chain inequality (1-path traversed singly w.p. >= 2-rho-O(1/L)) transfers. No mechanism.
+5. Under SK-2/R1 the chain has only X and Z_0: SK-2(P) forces P[X] >= P exactly; check SK-2 against ECR^inf-style marks.
+Files: work/heretic_T011_{typed,marks,ecr2prime_cex,cex_certificate,parent_ecr}.py + .out, turn text heretic_T011_turn.md
+(label T011 although the turn is T014).

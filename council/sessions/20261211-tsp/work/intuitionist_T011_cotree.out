@@ -1,0 +1,13 @@
+prism E_0: n=6 trees=294 ham.paths=120 tight=9  q=0.583333  1/2+1/(2n)=0.583333  p*=0.888889  formula maxdev=0.0e+00
+E_1 (n=9): n=9 trees=4800 ham.paths=864 tight=18  q=0.533333  1/2+1/(2n)=0.555556  p*=0.833333  formula maxdev=0.0e+00
+K5: n=5 trees=125 ham.paths=60 tight=5  q=0.600000  1/2+1/(2n)=0.600000  p*=1.000000  formula maxdev=0.0e+00
+n=3: 1 graphs; q min=0.666667 max=0.666667 (bound 0.666667); #with q<1/2: 0; #without Ham. path tree: 0; max formula dev=0.0e+00; min p*=1.000000
+   sorted q: [0.6667]
+n=4: 2 graphs; q min=0.625000 max=0.625000 (bound 0.625000); #with q<1/2: 0; #without Ham. path tree: 0; max formula dev=0.0e+00; min p*=1.000000
+   sorted q: [0.625, 0.625]
+n=5: 4 graphs; q min=0.600000 max=0.600000 (bound 0.600000); #with q<1/2: 0; #without Ham. path tree: 0; max formula dev=0.0e+00; min p*=1.000000
+   sorted q: [0.6, 0.6, 0.6, 0.6]
+n=6: 11 graphs; q min=0.583333 max=0.583333 (bound 0.583333); #with q<1/2: 0; #without Ham. path tree: 0; max formula dev=0.0e+00; min p*=0.888889
+   sorted q: [0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833, 0.5833]
+n=7: 27 graphs; q min=0.571429 max=0.571429 (bound 0.571429); #with q<1/2: 0; #without Ham. path tree: 0; max formula dev=0.0e+00; min p*=0.875000
+   sorted q: [0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714, 0.5714]

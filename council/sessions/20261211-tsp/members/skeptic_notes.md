@@ -29,3 +29,33 @@ TO AUDIT (my own claims, be hard on them):
 Asked CRAFTSMAN for: val_rob over all degree pieces with <= 7 children (exact rational), exact game on k-donuts.
 Asked ARCHITECT: Lean form of the gluing lemma (local feasible solutions with common floor glue on laminar family).
 Next turn: read T002-T006 first; audit others' claims against the three tripwires.
+
+## After T013 (my audit turn; I have read T002-T011, only the headline of T012)
+My verdicts (T013), all in work/skeptic_T012_audit.py (+ .out, + skeptic_T012_R1_table.py); note the file is named T012 but the turn is T013:
+1. Prop A + converse + laminar form: SOUND (re-derived). Lean file architect_T009_crossing.lean compiles; it is only
+   double counting (abstract delta, no graph/LP/tour). Suggested: hc as inequality. "Inside 2x loses nothing" FALSE
+   pointwise (Craftsman T011: C12 + chords {02,17,39,4-10,5-11,68}: rho_T 10/9 vs 2-p* 29/26; my independent code agrees;
+   no strict case for n<=7 exhaustive, 45 graphs).
+2. One-cut gluing lemma + 10 states + Hall + "pieces have no proper 4-cut": SOUND. GAP: multi-child induction.
+   Counterexample: K5 with v1,v2 -> doubled pairs; F_B = K5 - triangle xyz ("4 connected" at both), both children split
+   -> disconnected. Exact statement: inner states bottom-up, tour iff F_S^sigma connected for every piece (joint over
+   children). Top-down needs PERMISSIONS (6 + 2^3 messages).
+   R1 (inside always connected = hierarchical tree + cotree join): sound gluing, 7 states. Measured p_L with R1:
+   prism 5/6 (vs 8/9), E(0,0,1) 4/5 (7/8), E(0,1,1) 3/4 (6/7), E_1,E_2,E_3: exactly 2/3 (vs 5/6, 4/5, 7/9). Float LP,
+   one maximal L per root, top set exempt, cuts of L only.
+   MY CONJECTURE SK-2: R1-version of H(2/3) for every rooted maximal laminar L. Asked CRAFTSMAN to test on N<=14 class.
+   CAVEATS to re-check myself: (a) is min over L / over root handled right (adversary picks L? prover picks root);
+   (b) the top-set exemption; (c) E_m at 2/3 may drop below for m>=4 or unbalanced E(a,b,c) -- NOT tested;
+   (d) R1 forbids doubling too, and T011 shows doubling matters pointwise.
+   ECR gluing at a proper 4-cut with e not in delta(S): gap (conditioning on the pair destroys marginals; needs
+   outer pair law a_fg = (w_f+w_g)/3, cut hit w.p. 1). Told HERETIC.
+3. CV1/2 and ECR(p) => H(2p): SOUND. Trap: on Gbar need ALL 4-cuts, not just node stars and matched pairs.
+4. Lemma B: sound in root-edge convention (sum q = 1). In (1-1/n)x convention the number 0.5677 is false:
+   K5 76/125 = 0.608, octahedron 7/12; correct bound (1+exp(-2+4/n))/2.
+OWED BY ME: line-by-line audit of craftsman_T011_core.py (certify_maxmin, valid_R, tight_cuts); val_rob table of degree
+pieces (Craftsman says I owe it; I had asked him); audit of my own T007 Proposition (independence of T_P and B);
+read T012 (Intuitionist: Lemma U, unbiased cotree join gives exactly 1/2 + 1/(2n)?? -> check the claim "can never
+exceed", and whether Lemma U's bridge count beta_S is right: uniform on cycle space of K, edge of K in R w.p. 1/2 iff
+not a bridge of K).
+Nothing written to the notebook this turn (no verified entry earned; dead-ends to record after discussion:
+"p* = gap pointwise" false; "per-vertex 10-state PFP suffices" gap).

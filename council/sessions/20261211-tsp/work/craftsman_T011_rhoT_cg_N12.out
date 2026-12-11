@@ -1,0 +1,28 @@
+CV graph N=12, partner tuple (2, 7, 0, 9, 10, 11, 8, 1, 6, 3, 4, 5)
+   it 0: columns=224  master: rho_T <= 29/26   pricing: rho_T >= 14/13
+        new tour uses beyond 2x: {(0, 11): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 1: columns=225  master: rho_T <= 10/9   pricing: rho_T >= 29/27
+        new tour uses beyond 2x: {(5, 6): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 2: columns=226  master: rho_T <= 10/9   pricing: rho_T >= 29/27
+        new tour uses beyond 2x: {(0, 11): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 3: columns=227  master: rho_T <= 10/9   pricing: rho_T >= 10/9
+   p*(2x) = 23/26,  2 - p* = 29/26;   rho_T(x) = 10/9   [3 pricing rounds, 3 tours with doubling added]
+   ==> STRICT: doubling a half-edge helps, by 1/234 = 0.004274
+CV graph N=12, partner tuple (2, 7, 0, 11, 8, 9, 10, 1, 4, 5, 6, 3)
+   it 0: columns=220  master: rho_T <= 29/26   pricing: rho_T >= 14/13
+        new tour uses beyond 2x: {(6, 7): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 1: columns=221  master: rho_T <= 10/9   pricing: rho_T >= 1
+        new tour uses beyond 2x: {(10, 11): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 2: columns=222  master: rho_T <= 10/9   pricing: rho_T >= 10/9
+   p*(2x) = 23/26,  2 - p* = 29/26;   rho_T(x) = 10/9   [2 pricing rounds, 2 tours with doubling added]
+   ==> STRICT: doubling a half-edge helps, by 1/234 = 0.004274
+CV graph N=12, partner tuple (4, 6, 8, 9, 0, 10, 1, 11, 2, 3, 5, 7)
+   it 0: columns=241  master: rho_T <= 14/13   pricing: rho_T >= 1
+        new tour uses beyond 2x: {(4, 5): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 1: columns=242  master: rho_T <= 14/13   pricing: rho_T >= 1
+        new tour uses beyond 2x: {(6, 7): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 2: columns=243  master: rho_T <= 14/13   pricing: rho_T >= 1
+        new tour uses beyond 2x: {(10, 11): 2}  (edge: multiplicity; capacity in 2x is [1])
+   it 3: columns=244  master: rho_T <= 14/13   pricing: rho_T >= 14/13
+   p*(2x) = 12/13,  2 - p* = 14/13;   rho_T(x) = 14/13   [3 pricing rounds, 3 tours with doubling added]
+   ==> inside 2x LOSES NOTHING at this x

@@ -1,0 +1,27 @@
+A. multi-child gluing
+   G: degrees [4, 4, 4, 4, 4, 4, 4]  min cut 4  |delta{a1,b1}| = 4  |delta{a2,b2}| = 4
+   parent tour F_B: degrees [4, 4, 2, 2, 2] connected True | F_B - v1 connected: True | F_B - v2 connected: True
+   child tour (doubled triangle minus digon ab): connected True | F_c - r connected: False (split, pairing {2 edges to a | 2 edges to b})
+   glued F = G - triangle(xyz) - digon(a1b1) - digon(a2b2): degrees [2, 2, 2, 2, 2, 2, 2]  connected: False
+   glue child 1 only: connected True | but now F - v2 connected: False  <- the outer state at v2 CHANGED from '4 connected' to '4 split'
+C. Lemma B at finite n (uniform = max-entropy by symmetry, marginals (1-1/n)x)
+   K5: trees 125, Pr[deg(v) odd] = 76/125 = 0.6080  (claimed bound 0.5677; corrected bound (1+exp(-2*0.600))/2 = 0.6506)
+   octahedron: trees 384, Pr[deg(v) odd] = 7/12 = 0.5833  (claimed bound 0.5677; corrected bound (1+exp(-2*0.667))/2 = 0.6318)
+B. rho_T (doubling allowed) vs 2 - p* (inside 2x), independent code
+   CV N=12 (2,7,0,9,10,11,8,1,6,3,4,5): min cut 4  rho_T = 1.111111 ~ 10/9   2-p* = 1.115385 ~ 29/26   diff = 0.004274
+   CV N=12 (4,6,8,9,0,10,1,11,2,3,5,7): min cut 4  rho_T = 1.076923 ~ 14/13   2-p* = 1.076923 ~ 14/13   diff = 0.000000
+   exhaustive n=3: 1 4-ec multigraphs, 0 with rho_T < 2-p* 
+   exhaustive n=4: 2 4-ec multigraphs, 0 with rho_T < 2-p* 
+   exhaustive n=5: 4 4-ec multigraphs, 0 with rho_T < 2-p* 
+   exhaustive n=6: 11 4-ec multigraphs, 0 with rho_T < 2-p* 
+   exhaustive n=7: 27 4-ec multigraphs, 0 with rho_T < 2-p* 
+D. laminar game: p_L = max_mu min_{S in L} Pr[hit], all valid R  vs  R1 (F[S] connected for all S in L)
+   prism E(0,0,0): p* (all 4-cuts) = 0.88889;  worst (root, L) for R1: p_L = 0.88889, with R1 = 0.83333  loss 0.05556  (root 3, |L| = 9)
+   E(0,0,1): p* (all 4-cuts) = 0.87500;  worst (root, L) for R1: p_L = 0.87500, with R1 = 0.80000  loss 0.07500  (root 6, |L| = 11)
+   E(1,1,1): p* (all 4-cuts) = 0.83333;  worst (root, L) for R1: p_L = 0.83333, with R1 = 0.66667  loss 0.16667  (root 1, |L| = 15)
+   E(0,1,1): p* (all 4-cuts) = 0.85714;  worst (root, L) for R1: p_L = 0.85714, with R1 = 0.75000  loss 0.10714  (root 0, |L| = 13)
+Traceback (most recent call last):
+  File "/tmp/tsp/skD2.py", line 3, in <module>
+    import skeptic_T011_audit as A
+ModuleNotFoundError: No module named 'skeptic_T011_audit'
+E(3,3,3) root 0 |L| 27 p_L 0.77778 R1 0.66667

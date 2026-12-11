@@ -1,0 +1,4 @@
+n=10: 3 non-half-integral LP vertices (distinct value multisets) from 3000 random costs
+vertex values ['1', '1/3', '2/3']: n=10 m=15 tours=13991 tight=20 | rho_CV=1.11765 rho_T=1.11765 rho_T_cap4=1.11765 rho_CV_nd=1.11765 | root=1.33333 at (6, ((0.1666666667), (0.0), (0.3333333333)))
+vertex values ['1', '1/3', '2/3']: n=10 m=15 tours=15191 tight=17 | rho_CV=1.11429 rho_T=1.11429 rho_T_cap4=1.11429 rho_CV_nd=1.11429 | root=1.33333 at (1, ((0.0), (0.1666666667), (0.3333333333)))
+vertex values ['1', '1/3', '2/3']: n=10 m=17 tours=177250 tight=17 | rho_CV=1.09091 rho_T=1.09091 rho_T_cap4=1.09091 rho_CV_nd=1.09091 | root=1.33333 at (2, ((0.1666666667), (0.3333333333), (0.0)))

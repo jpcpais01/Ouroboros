@@ -1,0 +1,8 @@
+K5: n=5 |R|=38 root=0 mark assignments tested=81
+  pattern []: |R|=5 unmarked p*=0.5000  worst marked p*=0.2500 fails=69/81 worst marks=(0, 1, 0, 0)
+  pattern [(0, 1), (0, 2)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(0, 0, 0, 0)
+  pattern [(0, 1), (0, 3)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(0, 0, 1, 0)
+  pattern [(0, 1), (0, 4)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(0, 0, 0, 0)
+  pattern [(0, 2), (0, 3)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(0, 0, 2, 1)
+  pattern [(0, 2), (0, 4)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(0, 2, 1, 1)
+  pattern [(0, 3), (0, 4)]: |R|=5 unmarked p*=0.3333  worst marked p*=0.2000 fails=72/81 worst marks=(2, 2, 1, 0)

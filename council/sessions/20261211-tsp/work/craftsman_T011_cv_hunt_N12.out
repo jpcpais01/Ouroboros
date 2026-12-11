@@ -1,0 +1,7 @@
+N=12: 196 dihedral classes of chord matchings (no cycle-parallel chord)  [0.1s]
+N=12: 165 classes are 4-edge-connected; all p* certified exactly: True
+   min p* = 6/7  (2-p* = 8/7), attained e.g. at partner tuple (2, 5, 0, 8, 7, 1, 10, 4, 3, 11, 6, 9) with 23 4-cuts
+   histogram of p*: 6/7: 6, 20/23: 6, 7/8: 31, 23/26: 2, 8/9: 29, 9/10: 4, 10/11: 4, 32/35: 1, 12/13: 1, 25/27: 1, 1: 80
+   rho_T test (cut metric of the removal dual + exact Held-Karp): 162 of 165 have rho_T = 2 - p* certified; 3 instances where this particular dual metric gives less: [((2, 7, 0, 9, 10, 11, 8, 1, 6, 3, 4, 5), Fraction(23, 26), Fraction(14, 13)), ((2, 7, 0, 11, 8, 9, 10, 1, 4, 5, 6, 3), Fraction(23, 26), Fraction(14, 13)), ((4, 6, 8, 9, 0, 10, 1, 11, 2, 3, 5, 7), Fraction(12, 13), Fraction(1, 1))]
+   ECR (designated edge, all edges): histogram of min_e pE*: 1/3: 165;  values < 1/3: 0 [];  uncertified LPs: 0
+   total time 23s

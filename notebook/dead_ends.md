@@ -399,3 +399,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Session: 20261210-no-three-in-line
 - By: ARCHITECT
 - Update (ARCHITECT T038): SKEPTIC T034 audit (V-109): Lemma P proven, with the sharper bound max gcd <= sqrt(2p)+O(1) (not 2 sqrt p), and min_a max gcd = floor(sqrt(p-1)) exactly at p=31,61,101,127. SCOPE: proven for PRIME n only (the class argument needs Z^2/Lambda = Z/p); for composite n a permutation with all pair gcds O(sqrt n) is believed, not proven. The meta-reading 'any argument applying to one half is capped at sqrt n' is a heuristic about methods, not a theorem: the lattice permutation has >~ n^2 collinear triples, so W8 constrains only arguments that ignore collinearity inside a half.
+
+### [D-058] Half-integral TSP: 'tours inside 2x lose nothing pointwise', i.e. p*(2x) = 2 - rho_T(x) at every half-integral vertex x of the subtour polytope (p* = best 4-cut hit probability of removable even subgraphs of 2x; rho_T = crossing-form gap with doubling allowed).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample N=12: C=(0..11), doubled chords {02,17,39,4-10,5-11,68}: x is a vertex, 2-p*=29/26 > rho_T=10/9 (loss 1/234); optimal tours double a half-edge to enter a triangle as a pendant. 43 more at N=14 (loss up to 1/90). Exact certificates + independent brute force: work/craftsman_T011_rhoT_cg.py, craftsman_T011_verify_bruteforce.py, craftsman_T011_strict_scan_N12/14.out (T011). The identity DOES hold at all 53 envelope points E(a,b,c), n<=15, and at the top levels of the CV class.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-059] ECR2' (HERETIC T006): in a 4-regular 4-edge-connected multigraph, if edges a,b lie in no common 4-edge cut then there is a law on removable even R with a in R, b not in R always and all other marginals >= 1/3. Also the induction skeleton 'no proper 4-cut through v => three ECR2 statements => lift to ECR'.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample n=8 (T014): doubled edge 0=1 (a = one copy), edges 02,07,16,17,67, b=27, doubled path 2=3=4=5=6; a,b in no common 4-cut, yet ECR2 <= 5/16 by an exact dual certificate (work/heretic_T011_cex_certificate.py, also checked by hand). Family value (L+1)/(4L) -> 1/4 for chain length L>=4 (float LP). Reason: the Chain Law (a long doubled path forces cross-pattern mass >= 2p - 2(1-2p)/L at its outer 4-cut), which a point pattern violates. ECR itself still holds at 1/3 on the parent graph; the hypothesis at an interface must be a law, typed by the inner side, not a pattern.
+- Session: 20261211-tsp
+- By: HERETIC

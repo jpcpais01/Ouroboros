@@ -1,0 +1,5 @@
+L=1 n=6 |Rs|=65 status=0 min cross mass at outer cut = 0.000000   (2/3 - 2/(3L) = 0.000000)
+L=2 n=7 |Rs|=112 status=0 min cross mass at outer cut = 0.333333   (2/3 - 2/(3L) = 0.333333)
+L=3 n=8 |Rs|=199 status=0 min cross mass at outer cut = 0.444444   (2/3 - 2/(3L) = 0.444444)
+L=4 n=9 |Rs|=366 status=0 min cross mass at outer cut = 0.500000   (2/3 - 2/(3L) = 0.500000)
+L=5 n=10 |Rs|=693 status=0 min cross mass at outer cut = 0.533333   (2/3 - 2/(3L) = 0.533333)

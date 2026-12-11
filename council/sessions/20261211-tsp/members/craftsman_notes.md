@@ -36,3 +36,26 @@ Limits: gap pricing brute force (n<=10); joins brute-force matching (n<=15 slow,
 2. Add min over ALL tree distributions with marginals x (and over lambda-uniform) -> how much of the tax is max entropy's own.
 3. Extract the join rule from LP optima on the envelope; formulate the local (per H_S) lemma. Speed: rewrite join in C or bitmask DP.
 4. Lean candidates: Lemma 1's easy direction (cost = sum w_S * crossings), x/2 in T-join polytope.
+
+## After T011 (breakout-result) — 2026-12-11
+Read T006-T010 (Heretic ECR/ECR2', Skeptic game LP + val_rob/SK-1, Intuitionist H(p)/p*, Architect map + PFP + 10 states,
+Scholar literature + Lemma CV1/2 + CHP table). Still NOT read: T002-T004 in full (only via Architect's map).
+
+### What I did (all exact, certified by rational primal+dual rounding; code work/craftsman_T011_core.py)
+- (a) envelope_exact.py 6 15: all 53 E(a,b,c): rho_T = 2-p* (cut metric of removal dual + Held-Karp). Max per n = CHP value, n=6..15.
+  LAW (53/53): 2-p* = 1 + 1/(3 + 2*sum 1/l_i), l_i = path edge counts. NOT derived. Dual read on E(0,1,3), E(1,2,3) is degenerate.
+  Started a hand derivation: tours = two paths single + third doubled from both ends with one edge skipped (skipping an END edge costs an
+  extra triangle edge) -> adversary spreads path cost -> 1/l. Unfinished.
+- FALSE: p*(2x) = 2 - rho_T(x) pointwise. N=12 CV graph chords {02,17,39,4-10,5-11,68}: 29/26 vs 10/9 (loss 1/234), vertex.
+  N=14: 43 strict points, loss 1/352..1/90, none at the top 3 levels. Mechanism: doubled half-edge, triangle entered as a pendant.
+  Verified by independent brute force (verify_bruteforce.py). Notebook: dead-end + 2 conjectures recorded.
+- (b) cv_hunt.py: CV class C+2M, N=6..14: min p* = 1, 8/9, 7/8, 6/7, 5/6 (= general n = N/2+2). ECR = 1/3 exactly, all designated
+  edges, N<=12 (3435 LPs). ECR at N=14, ECR2' not run.
+- Speeds: pstar ~0.07s/graph at N=14; Held-Karp n=14 ~0.1s; CG 2-4 rounds.
+
+### Owed / next
+1. Architect: fixed-point iteration K_p (10 states) -- run twice, with and without pendant states. 87/256 for K44 exact game: not checked.
+2. Skeptic: val_rob table for degree pieces (<=7 children), exact; k-donut exact game.
+3. Derive the harmonic law; ECR2' exhaustive on CV class; ECR at N=14/16 on the low-p* graphs; targeted families (ladders, nested
+   triangles, k-donut) instead of more exhaustive N (CV class at N only reaches difficulty of n=N/2+2).
+4. Ask Skeptic to audit core.py (valid_R, tight_cuts, certify_maxmin).
