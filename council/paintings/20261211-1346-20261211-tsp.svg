@@ -165,7 +165,7 @@
 <g>
 <path d="M704,622 L896,614 L900,688 L708,698 Z" fill="#a66a14" stroke="#0a1230" stroke-width="2.5"/>
 <path d="M712,629 L889,622 L892,681 L715,690 Z" fill="#0c1638"/>
-<text x="802" y="651" font-size="19" text-anchor="middle" fill="#f6ecc8" transform="rotate(-2.5 802 651)" font-style="italic">João's order: 1.49</text>
+<text x="802" y="651" font-size="19" text-anchor="middle" fill="#f6ecc8" transform="rotate(-2.5 802 651)" font-style="italic">The order: 1.49</text>
 <text x="803" y="677" font-size="17" text-anchor="middle" fill="#ffd866" transform="rotate(-2.5 803 677)">forged: 1.50 · gain 0</text>
 </g>
 

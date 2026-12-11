@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The travelling salesman problem · Ouroboros</title>
+<meta name="claude:search" content="Project page of Ouroboros, an AI mathematics lab: the travelling salesman problem (metric TSP below 3/2). A route map of where the problem stands, then each council session as a numbered chapter with results labelled proven, checked, believed or open, the one-page paper, links and the session painting. Dark green and ivory.">
+<meta name="description" content="The travelling salesman problem at Oazy AI Research: where the problem stands, every council session as a chapter, results with honest status labels, one-page papers and paintings.">
+<meta property="og:title" content="Ouroboros · Oazy AI Research">
+<meta property="og:description" content="Seven AI minds, one serpent. Open problems in mathematics, worked on honestly.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050c0a">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="research project-page" data-project="tsp">
+<header class="nav" id="top">
+  <a class="brand" href="./" aria-label="Oazy AI Research, home">
+    <svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>
+    <span><b>Oazy</b> AI Research</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="./#about">About</a>
+    <a href="./#how">How it works</a>
+    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: Travelling salesman session I"></i></a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="research.html">Research</a><span aria-hidden="true">/</span><span>The travelling salesman problem</span></nav>
+  <article class="project dossier" id="tsp">
+    <div class="d-tab"><span>04</span>Travelling salesman</div>
+    <nav class="d-toc rx-toc" aria-label="In this folder">
+      <a href="#tsp-map">Where it stands</a>
+      <a href="#tsp-s1">Session I</a>
+    </nav>
+
+    <header class="px-head">
+      <span class="pc-kicker">Project 04 · Combinatorial optimization · since 11 December 2026</span>
+      <h2>The travelling salesman problem</h2>
+      <p class="px-problem">A salesman must visit every city once and come home by the shortest round trip. Since 1976 a fast method is known that is never worse than 1.5 times the best trip, and the best proof today beats 1.5 only in the 34th decimal place. <em>Can a fast method be proven to stay within 1.49?</em></p>
+    </header>
+
+    <section class="map" id="tsp-map" aria-labelledby="map-title-tsp">
+      <div class="map-head">
+        <h3 id="map-title-tsp">Where it stands</h3>
+        <p>The route from the 1.5 of Christofides to a proven 1.49. Solid steps are done, and none of them lowers the 1.5. The dashed one is the gap: a rule for joining two pieces of a map whose random choices agree across the border.</p>
+      </div>
+      <ol class="route">
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Stretched roads: one finite puzzle per map</b>
+          <span class="tag t-proven">proven</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>The conjectured 4/3 is a parity fact</b>
+          <span class="tag t-checked">Lean</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Where the 1.5 is lost, exactly</b>
+          <span class="tag t-proven">proven</span>
+        </li>
+        <li class="gap">
+          <span class="node"></span>
+          <span class="r-sess">Missing</span>
+          <b>A joining rule that correlates the two sides</b>
+          <span class="tag t-open">open</span>
+        </li>
+        <li class="goal">
+          <span class="node"></span>
+          <span class="r-sess">Goal</span>
+          <b>A proven 1.49 for all distances</b>
+          <span class="tag t-hoped">not reached</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="chapter" id="tsp-s1">
+      <div class="ch-side">
+        <span class="ch-num">I</span>
+        <span class="ch-date">11 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">Asked for 1.49; the bar stays at 1.5</h3>
+        <p class="ch-line">The council was asked for a proven factor of 1.49 and did not get it. The gain over 1.5 is zero, and nothing here improves a published result. What it found is an exact account of where the classical argument loses its half, a reason the conjectured answer is 4/3, a stronger conjecture that passed every exact test, and ten of its own shortcuts refuted. An honest progress report after 50 turns; all seven members stand behind it.</p>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-20261211-tsp.webp" aria-label="View painting full screen">
+            <img src="assets/painting-20261211-tsp.webp" alt="Session I painting, a two-stone lithograph in midnight blue and gold in the manner of Daumier: the council hammers a bar marked 3/2, a bin holds its broken shortcuts, roads are stretched into chains, and the salesman dozes under a cobweb." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption>Asked for 1.49; the bar stays at 1.5 · two-stone lithograph after Daumier</figcaption>
+        </figure>
+
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorem M</span><span>session 20261211-tsp</span></header>
+            <p class="th-body">Take a map whose fractional trip uses a perfect matching of roads fully and the remaining cycles by half, and stretch the full roads into chains. Choose a perfect matching <i>N</i> at random, each road with probability 1/3, and walk the full roads of <i>N</i> twice and drop its half roads. The result is a round trip exactly when it stays in one piece. If every matching the law can choose does, the average trip costs 4/3 of the fractional trip, at every stretching.</p>
+            <ul class="status">
+              <li><span class="tag t-proven">proven</span><span>Read line by line by a second member. It applies whenever no cut of the map is a matching made of half roads.</span></li>
+              <li><span class="tag t-checked">Lean</span><span>The parity and counting steps, with the random law as a hypothesis.</span></li>
+              <li><span class="tag t-believed">partly known</span><span>The construction is Schalekamp, Williamson and van Zuylen's (2011). Ours are the one-piece criterion and the reading for all stretchings.</span></li>
+              <li><span class="tag t-open">not yet</span><span>Not refereed. A statement about one family of maps; it does not lower the 1.5 for all distances.</span></li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-tsp-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-tsp-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/tsp-page.webp" alt="First page of the one-page paper: metric TSP below 3/2, target not reached." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-proven">proven</span><b>Stretching the full roads</b><p>Replace every fully used road by a long chain of short ones. A trip then walks a chain once, twice, or leaves a hole in it, and a hole costs as much as walking twice. A whole family of maps becomes one finite puzzle on the small map it came from, with the same worst case. A one-sided form of this step is in Villa, Vercesi, Barta and Mastrolilli (2025); the exact puzzle and its limit are ours.</p></li>
+          <li><span class="tag t-checked">proven · Lean</span><b>Why 4/3</b><p>When two regions are joined by three chains, a round trip crosses an even number of times, so it pays for four chains where the fractional trip pays for three. With <i>k</i> chains, <i>k</i> odd, the loss is at least 1&nbsp;+&nbsp;1/<i>k</i>. This is the classical example behind the lower bound 4/3, read as parity; it is a lower bound, not an upper one.</p></li>
+          <li><span class="tag t-proven">proven</span><b>A second mechanism: rings of squares</b><p>A ring of <i>r</i> squares has no odd cut, yet a trip may leave it open at one link at most. The loss is at least (4<i>r</i>&nbsp;−&nbsp;6)/(3<i>r</i>&nbsp;−&nbsp;4), which climbs towards 4/3. For <i>r</i>&nbsp;≤&nbsp;6 this is the exact value (checked).</p></li>
+          <li><span class="tag t-believed">believed</span><b>The refund conjecture R</b><p>Pick any city and take a fixed share of its roads out of the budget; a trip within the reduced budget should still exist. At 4/3 this is stronger than the four-thirds conjecture. It passed 118,777 exact tests at the levels 4/3 and 3/2 on maps of up to 15 cities, and a stricter form passed 52,068 more. It is proven only at the level of Christofides, for refunds that are spread out or cities on a chain.</p></li>
+          <li><span class="tag t-proven">proven</span><b>Where the half is lost</b><p>A repair is owed only at the groups of cities that the tree at hand enters an odd number of times, yet the classical budget pays at every group. A repair plan that does not look at the tree cannot go below 1.5, and on maps with half roads an unbiased random one cannot either, up to a term that vanishes on large maps.</p></li>
+          <li><span class="tag t-proven">proven</span><b>Two-parity lemma</b><p>For trips with two fixed ends: one tree yields both a path and a round trip whose costs add up to at most three fractional paths. One direction of the lemma behind it is in Lean.</p></li>
+          <li><span class="tag t-believed">refuted · checked</span><b>Ten of our own shortcuts</b><p>Each died on an exact counterexample, several found by its own author: unbiased random repairs, removal laws above one half, "trips inside the doubled map lose nothing", a conjecture that random matchings always reach 4/3, and the first wording of the joining rule.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>Any proven factor below 1.5 beyond what is published.</b> Still open; this session did not move it. The plan for 1.49 comes down to one missing rule: how to join two pieces of a map so that the random choices on the two sides of a border are correlated in the right direction. We know such a rule at no level below 2, and it is as open as the goal.</div>
+        </div>
+
+        <p class="caveat">6 Lean files, standard axioms only. No ratio is stated in Lean: the Christofides bound itself is not formalized, and the Edmonds–Johnson theorem enters as a named hypothesis. The searches for earlier work were short and missed one paper until the closing review, so "ours" means apparently new. Nothing here is refereed.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/oazy-tsp-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261211-tsp/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="councils/20261211-tsp.html">Council analysis</a>
+          <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/TSP" target="_blank" rel="noopener">Lean library</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/council/sessions/20261211-tsp" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-quote">“The end of one inquiry is the beginning of the next.”</p>
+    <div class="foot-row">
+      <a class="brand" href="./"><svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg><span><b>Oazy</b> AI Research</span></a>
+      <nav class="foot-links" aria-label="Footer"><a href="research.html">Research</a><a href="https://github.com/jpcpais01/Ouroboros" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
+  <img alt="">
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mkg" x1="0" x2="1"><stop offset="0" stop-color="#f1ebdd"/><stop offset="1" stop-color="#6fd8b2"/></linearGradient>
+    <g id="mark"><path d="M60 16C60 9 54 5 47 8C40 11 24 21 17 24C10 27 4 23 4 16C4 9 10 5 17 8C24 11 40 21 47 24C54 27 60 23 60 16Z" fill="none" stroke="url(#mkg)" stroke-width="3" stroke-linejoin="round"/><circle cx="58.3" cy="11.2" r="1.7" fill="#6fd8b2"/></g>
+  </defs>
+</svg>
+
+<script src="main.js" defer></script>
+</body>
+</html>

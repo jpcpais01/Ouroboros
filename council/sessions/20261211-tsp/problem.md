@@ -33,7 +33,7 @@ Around it:
   Christofides; dual charging; local search and convex-combination arguments; computer-assisted (LP / SDP / SAT)
   certification of local inequalities.
 
-**What João asks for, in his words:** *"start a council on trying to get a general TSP lower than the 1.5, like 1.49
+**What João asks for, in their own words:** *"start a council on trying to get a general TSP lower than the 1.5, like 1.49
 or something less."*
 
 **The target.** A polynomial-time algorithm for general metric TSP with a proven approximation ratio (or integrality
