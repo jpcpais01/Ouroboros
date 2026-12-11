@@ -1,0 +1,26 @@
+== A. Heretic's ECR2' counterexample
+ degrees [4, 4, 4, 4, 4, 4, 4, 4]  min cut 4
+ 4-cuts containing both a and b: 0
+ admissible R: 43
+ max_R y(R) = 5/16  (claim 5/16)
+ primal (exact, rationalised law): min marginal = 5/16
+== B. Chain Law
+ L=1: valid R 65, unclassified 0, states ['X', 'Z0', 'Z0a12', 'Z0a34', 'Z1']; min Pr[X] = 0.000000  law: 0.000000
+ L=2: valid R 112, unclassified 0, states ['X', 'Z0', 'Z0a12', 'Z0a34', 'Z1', 'Z2']; min Pr[X] = 0.333333  law: 0.333333
+ L=3: valid R 199, unclassified 0, states ['X', 'Z0', 'Z0a12', 'Z0a34', 'Z1', 'Z2', 'Z3']; min Pr[X] = 0.444444  law: 0.444444
+ L=4: valid R 366, unclassified 0, states ['X', 'Z0', 'Z0a12', 'Z0a34', 'Z1', 'Z2', 'Z3', 'Z4']; min Pr[X] = 0.500000  law: 0.500000
+== D. craftsman_T011_core.valid_R / tight_cuts vs naive
+  K5: valid R naive 38 core 38 equal True; tight cuts naive 5 core 5 equal True; p* in [1,1]
+  octahedron: valid R naive 64 core 64 equal True; tight cuts naive 6 core 6 equal True; p* in [1,1]
+  prism 2x: valid R naive 57 core 57 equal True; tight cuts naive 9 core 9 equal True; p* in [8/9,8/9]
+  doubled C5: valid R naive 38 core 38 equal True; tight cuts naive 10 core 10 equal True; p* in [1,1]
+  Heretic n=8: valid R naive 186 core 186 equal True; tight cuts naive 19 core 19 equal True; p* in [1,1]
+  certify_maxmin RPS-like (true value 1): (Fraction(1, 1), Fraction(1, 1))
+  certify_maxmin (true value 1/2): (Fraction(1, 2), Fraction(1, 2))
+  certify_maxmin (true value 3/2): (Fraction(3, 2), Fraction(3, 2))
+== C. Lemma U, including disconnected cotrees
+  K5: trees 125, with disconnected cotree 5, edge-marginal violations 0, cut-formula violations 0
+  octahedron: trees 384, with disconnected cotree 24, edge-marginal violations 0, cut-formula violations 0
+  doubled C5: trees 80, with disconnected cotree 0, edge-marginal violations 0, cut-formula violations 0
+  K5 with v->doubled pair (n=6): trees 384, with disconnected cotree 24, edge-marginal violations 0, cut-formula violations 0
+  prism 2x: trees 294, with disconnected cotree 18, edge-marginal violations 0, cut-formula violations 0

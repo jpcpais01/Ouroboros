@@ -59,3 +59,30 @@ exceed", and whether Lemma U's bridge count beta_S is right: uniform on cycle sp
 not a bridge of K).
 Nothing written to the notebook this turn (no verified entry earned; dead-ends to record after discussion:
 "p* = gap pointwise" false; "per-vertex 10-state PFP suffices" gap).
+
+## After T018 (my second audit turn; files are named skeptic_T016_* but the turn is T018; I have read T012, T014, T015; NOT T016, T017)
+Verdicts given (all in work/skeptic_T016_audit.py parts A-D exact, work/skeptic_T016_R32_attack.py float):
+- VISIONARY T015: R(2), spread R(3/2), root degree 2, convexity, concavity of 1/rho_CV, face lemma: SOUND.
+  My extension (proven): spread R(rho) for all rho in [3/2,2], d <= mu x (trees x - d/mu, join w.p. alpha = 4-2rho, else double).
+  Dual form (proven): R(rho) at (x,u,d) <=> for all c>=0 on supp(x-d): cheapest tour inside supp(x-d) <= rho (c.x - c.d).
+  Corollary: R(4/3) with d = chi_e/2 forces tours avoiding e crossing EVERY tight cut through e exactly twice.
+  R(rho) => gap <= rho trivially; not an algorithm unless constructive. Induction gap = M1 (4-crossings: no d exists),
+  M2 (conditional marginals on the 2-crossing event), M3 (pair law vs marginals when >3 support edges on delta(S)).
+  Attack on R(3/2), R(4/3) at extreme d: 45 instances (18 half-integral n<=6, Heretic chain G and G+ L=2,4, ladders k=4,5,
+  19 CV8 points mu=2/3 only, 3 non-half vertices mu=2/3 only): value exactly 2/(2-mu) always. NOT broken.
+- HERETIC T014: certificate 5/16 exact (primal too: ECR2 = 5/16); Chain Law classification exact for L<=4, tight with
+  hypotheses on the chain only; Proposition sound; Corollary sound and needs no symmetry (untyped K is what dies).
+  Check-the-check: his enumerator has 3,9,18,30 graphs for n=5..8; full class has 4, 11 for n=5,6 (mine). Told him.
+- INTUITIONIST T012: Lemma U sound incl. disconnected cotree (71 such trees brute-forced), ceiling sound (scope: scheme, stars).
+- craftsman_T011_core.py: sound (valid_R, tight_cuts = naive on 5 multigraphs; certify_maxmin bounds valid for any
+  rationalised vectors). Remarks only: ZeroDivisionError if all weights round to 0; no 4-regularity check; m<=63.
+MY CONJECTURE SK-3 (hoped): ECR2(G;a,b) >= 1/4 for every pair, 1/4 = infimum ("point pattern = exactly Christofides").
+  Evidence: Heretic's table min = 1/4 (528 times of ~12,076 pairs), family (L+1)/(4L). Sufficient condition (proven):
+  tree law with b in T, a not in T, a never a cotree bridge, every other edge a cotree non-bridge w.p. >= 1/2 ("CB with two pins").
+  Mixing over b: ECR(1/4 - O(1/n)). CAVEAT I must re-check: Heretic's table is not exhaustive; SK-3 untested on the full class.
+Also proposed: acceptance polytope A_rho(S) as the induction datum; asked CRAFTSMAN for A_{4/3} of doubled triangle and K5 piece.
+STILL OWED BY ME: audit of my own T007 Proposition (independence of T_P and B); val_rob table; exact rationals for T007 numbers.
+Dead ends to record when the council agrees: "point patterns at the interface (ECR2', SK-1) cannot beat 3/2 on chains";
+"p* = gap pointwise" false; "per-vertex 10-state PFP suffices" gap. Nothing written to the notebook by me yet.
+NEXT: read T016, T017; if Craftsman tested SK-2 / SK-3 / R, audit the certificates; try to prove R(3/2) at extreme d
+(join y = x/2 with e's half-mass moved to g fails only on near-tight T-odd cuts through e not g) or CB-with-two-pins.

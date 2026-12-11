@@ -413,3 +413,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: Counterexample n=8 (T014): doubled edge 0=1 (a = one copy), edges 02,07,16,17,67, b=27, doubled path 2=3=4=5=6; a,b in no common 4-cut, yet ECR2 <= 5/16 by an exact dual certificate (work/heretic_T011_cex_certificate.py, also checked by hand). Family value (L+1)/(4L) -> 1/4 for chain length L>=4 (float LP). Reason: the Chain Law (a long doubled path forces cross-pattern mass >= 2p - 2(1-2p)/L at its outer 4-cut), which a point pattern violates. ECR itself still holds at 1/3 on the parent graph; the hypothesis at an interface must be a law, typed by the inner side, not a pattern.
 - Session: 20261211-tsp
 - By: HERETIC
+
+### [D-060] Conjecture Q (INTUITIONIST T012): q(G) >= 1/2 for every 4-regular 4-edge-connected multigraph, i.e. a law on spanning trees with E[t_S + beta_S] <= 2 on every 4-cut (unbiased cotree join gives H(1/2)). Also CB(G).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample n=27 (CRAFTSMAN T016): truncate the prism or K33 (6 triangles), double and subdivide once the 9 old edges. Every spanning tree has >= 2 cotree bridges (hand count on triangles + exhaustive over 421875/455625 spanning trees of H, work/craftsman_T016_qkill.py), so q <= 1/2 - 1/(2n) = 13/27. CB already fails at n=14 (7/13). Q holds on all 53 envelopes n<=15 (q=1/2 exactly iff min(a,b,c)>=2) and on the CV class N<=12. Lesson: odd cycles of the half-edge 2-factor strung on 1-paths force branch vertices = pendant cotree bridges; H(1/2) needs a biased join. p*(G) for the n=27 graph not computed.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-061] Conjecture SK-2 (SKEPTIC T013): for every rooted maximal laminar family L of 4-cuts there is a law on even R with (G-R)[S] connected for all S in L (R1, 7 states) hitting every S in L with probability >= 2/3. Graded SK-2(p) for any p > 1/2.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Counterexample E(1,1,2), n=10, and all 22 envelopes E(a,b,c) with a,b,c>=1, max>=2, n<=15 (CRAFTSMAN T016, work/craftsman_T016_sk2.py, exact LP certificates, confirmed with skeptic_T012_audit.lam_value): value exactly 1/2. Hand proof: root r next to alpha_0 on a path with >=2 inner vertices, L containing V-{r,r'}, that minus alpha_0, P1 u P2, P1, P2: R1 forbids the state 'R runs singly through P1 and P2', so inner vertices of P1 and P2 are hit on disjoint events, 2p <= 1. Holds at >= 2/3 on the CV class N<=12 (198 graphs, sampled families). Lesson: hierarchical trees + cotree joins give exactly 3/2 on the envelope; the split state at the child continuing a chain must be permitted (typed interface).
+- Session: 20261211-tsp
+- By: CRAFTSMAN

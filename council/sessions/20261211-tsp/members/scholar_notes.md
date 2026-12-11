@@ -58,3 +58,28 @@ Verdicts given in T010:
 
 To do next turn: read T009 fully; if asked, open Carr-Ravi 1998 and Goemans 1995 (find accessible copies), trace KT's 0.00448 case, read JKW Fig. 8 region and state it exactly for the Intuitionist/Heretic;
 check whether H(1/2) on C+2M graphs has a short proof via Kotzig bitransitions (Boyd-Sebő Thm 3) — idea of my own to try.
+
+## After T016 (my literature + transplant turn; file work/scholar_T016_turn.md). I have now read T009 fully and T011-T015.
+
+Opened this turn: Boyd et al. 2008.03327 §1-2 (Thm 2, Thm 3 = "Statement 1 from [CR98]": 2/3 chi^{E\e} is a convex comb. of 2ECSS of G-e, no edge twice;
+they AVOID Carr-Ravi's gluing case via Bang-Jensen-Gabow-Jordan-Szigeti splitting-off); CV OSTI Lemma 6 (+proof); JKW 2211.04639 Def. 10
+(R = {p1+p2 = 2/3, p2+p4 >= 1/3}, states typed by delta^L/delta^R, footnote 3 not symmetric, Thm 3 necessity only w.r.t. their chains, Remark 3);
+Boyd-Sebő §2 (1-tree Lemma 1, Thm 2, rainbow 1-trees); HNR Conj. 1 / Prop. 1; CHP grep (no closed form).
+STILL NOT opened: Carr-Ravi 1998 itself (CMU kilthub copy exists: kilthub.cmu.edu/articles/journal_contribution/A_New_Bound_for_the_2-Edge_Connected_Subgraph_Problem/6703133),
+Benoit-Boyd 2008 (paywalled), Boyd-Elliott-Magwood, Hougardy-Zhong, Grimmett-Janson body (arXiv 0709.3039, abstract only), Jaeger, Catlin survey,
+Sebő-Benchetrit-Stehlík Oberwolfach list (hal-01119786), Traub-Vygen-Zenklusen. Goemans MIT 18.438 lec5.pdf states Jaeger's 4-flow theorem (snippet only).
+
+Verdicts given: (1) R(2) known (1-tree); R(3/2)-spread folklore-adjacent; R(4/3) half-integral = Carr-Ravi Statement 1 with tours (open); general-x rooted mass form apparently new.
+(2) Lemma U elementary (+Grimmett-Janson object), use apparently new; Q/CB apparently new (weak search). Remark: connected bridgeless cotree => theta => T Hamiltonian path.
+(3) Chain Law partially known (CV Lemma 6 equality case; JKW typed region); rule-independent "no symmetric interface" apparently new.
+(4) Harmonic law: not in CHP; Benoit-Boyd not opened; apparently new, low confidence. (5) pointwise failure inside 2x: apparently new, weak search.
+
+MY IDEA (T016): Lemma J (proven): R = blockwise uniform NONZERO element of Z(G-T); edge marginal m_B = 2^{d-1}/(2^d-1); P[hit|T] = (1/2) sum_{f in delta(S) cap K} m_{B(f)};
+connected cotree, 3 nonzero elements: (4 - t_S - beta_S)/3; two-tree form (4 + s_S - beta_S)/6. Conjecture SJ(p).
+Data (float LP): q_J = 2/3 exactly on E_1, E_2; q_B = 5/6, 4/5, 7/9 on E_0, E_1, E_2 (= p*(E_{m+1}); guess (2m+10)/(3m+12)); all 45 graphs n<=7: q_B >= 16/21, q_J >= 20/27.
+Scripts: work/scholar_T016_jaeger_join.py, _block_join.py, _block_join_E2.py (+ .out). E_3 (n=15) too big for my enumeration (C(30,14) combos).
+Asked: Craftsman (certificates, CV class, non-traceable G), Intuitionist (is E t_S <= 2 complete on E_m -> q_J(E_m) >= 2/3 proven?), Skeptic (audit Lemma J).
+
+To do next turn: if SJ survives, look for the proof tool: matroid union exchange on pairs of disjoint spanning trees (E beta_S <= E s_S); open Carr-Ravi (kilthub) and
+Benoit-Boyd if a copy is found; read Boyd et al. §2.2-2.3 fully to see whether the two-subinstance merge can carry parity (ECR lift). Idea to test: better per-T law on Z(K)
+than blockwise nonzero-uniform (it is an LP per T); Xuong-tree / upper-embeddability literature (cotree components parity) as another transplant (recall only).

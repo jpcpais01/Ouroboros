@@ -1,0 +1,5 @@
+non-half vertex n=9 n=9 m=14 tours=11632 | mu=0.6667: 1.500000 (lb 1.500000)
+non-half vertex n=10 n=10 m=15 tours=13991 | mu=0.6667: 1.500000 (lb 1.500000)
+non-half vertex n=10 n=10 m=15 tours=15191 | mu=0.6667: 1.500000 (lb 1.500000)
+skip m= 17
+== family nonhalf: 3 instances, 0 with a failure of the root bound at some tested mu

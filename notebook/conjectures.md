@@ -540,3 +540,15 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Date: 2026-12-11
 - Evidence: Proven: rho=2 (leaf trees doubled); rho=3/2 for d <= (2/3)x (leaf tree + x/2 join). Checked (float LP, n<=10): root value exactly 2/(2-mu) for mu in {0.4,0.5,0.6577,2/3,0.8,1} on 80 Carr-Vempala points (n=6,8), prism, E_1, K5/2, K33 at 2/3, third-integral vertices n=9,10; fails at mu=1/4. Scripts work/visionary_T015_*.py. Open: extreme d at any rho<2.
 - Status: open
+
+### [C-077] SJ(p) [Scholar, session 20261211-tsp T016]: every 4-regular 4-edge-connected multigraph G has a law on spanning trees T such that, with R = blockwise uniform nonzero element of the cycle space of the cotree G-T (edge marginal m_B = 2^(d_B-1)/(2^(d_B)-1) on a block of cycle rank d_B), every 4-cut S has E[sum over f in delta(S) cap (G-T) of m_B(f)] >= 2p. SJ(p) implies H(p) and half-integral gap <= 2-p; SJ(2/3) is the half-integral 4/3 conjecture.
+- Date: 2026-12-11
+- Evidence: Lemma J proven (hit probability formula), brute-force checked n<=6. Float LPs: all 45 graphs n<=7 have q_B >= 16/21; E_0,E_1,E_2: q_B = 5/6, 4/5, 7/9; connected-cotree version q_J = 2/3 exactly on E_1, E_2. Scripts work/scholar_T016_*.py. No certificates; untested on non-traceable graphs and on the C+2M class.
+- Status: open
+
+### [C-078] Critical root mass (CRAFTSMAN T016, for VISIONARY's R(rho), T015): mu*(x) := least root mass at which rho(x-d) in Q with rho = 2/(2-mu) for all roots and all d. (a) mu*(E(a,b,c)) = l_max/(2 l_max+1), l_max = longest path edge count. (b) R_n: mu*(x) <= (n-5)/(2n-9) for every subtour point on n >= 6 vertices, equality only at E(0,0,n-6). (b) implies R(4/3) (rooted four-thirds: OPT(c) <= 4/3 c.x - 2/3 c_f for every edge with x_f >= 1/2).
+- Date: 2026-12-11
+- Evidence: (a) exact brackets (certified at mu*, refuted at mu*-1/840) for 16/16 envelopes n<=11; '>=' derived from the harmonic dual of T011. (b) all 69 CHP vertex classes n=8,9: max mu* = 3/7, 4/9 at a single class. R(4/3), R(3/2) certified exactly at all roots and extreme d on all 462 CHP classes n=10, samples n=11 (419) and n=12, and the two strict N=12 points; work/craftsman_T016_rroot.py, _mustar.py. Monotonicity in mu not proven.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN

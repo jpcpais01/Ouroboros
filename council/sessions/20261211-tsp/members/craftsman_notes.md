@@ -59,3 +59,35 @@ Scholar literature + Lemma CV1/2 + CHP table). Still NOT read: T002-T004 in full
 3. Derive the harmonic law; ECR2' exhaustive on CV class; ECR at N=14/16 on the low-p* graphs; targeted families (ladders, nested
    triangles, k-donut) instead of more exhaustive N (CV class at N only reaches difficulty of n=N/2+2).
 4. Ask Skeptic to audit core.py (valid_R, tight_cuts, certify_maxmin).
+
+## After T016 (breakout-result: three kill tests) — 2026-12-11
+Read T012-T015 (Intuitionist Lemma U / q / Q / CB; Skeptic audit + SK-2 / R1; Heretic ECR2' false + Chain Law + ECR^inf;
+Visionary R(rho), root mass, Q = dominant of tours). Still not read in full: T002-T004.
+
+### Results (all exact; scripts work/craftsman_T016_*.py)
+- R(rho) (rroot.py: CG + Held-Karp pricing, exact rational upper certificates; LOWER-CERT = integer cost + exact HK):
+  R(4/3), R(3/2) certified at every root and every extreme d on: named envelopes, my 2 strict N=12 points, ALL 462 CHP classes n=10,
+  419 non-half-integral n=11 (random sample), sample n=12, R(1.49) (mass 98/149) on all n=8,9. Zero failures.
+  CHP data: doi 10.60507/FK2/JK95PC, Dataverse API https://bonndata.uni-bonn.de/api/access/datafile/<id>; ids: vertices8 16117,
+  9 16108, 10 16112, 11 16106, 12 16121 (18 MB), README 58689; half-integral lists 6..14 also there. Downloaded to /tmp/tsp/dl (not kept).
+- Critical root mass mu* (mustar.py): mu*(E(a,b,c)) = l_max/(2 l_max+1) (16/16, n<=11). ">=" derived: harmonic dual of T011
+  (paths total length 1, triangle edge 1/l_i+1/l_j), f = triangle edge between the two shorter paths. Formula:
+  mu_{c,f} = 2(OPT - c.x)/(OPT - 2 c_f). CHP n=8,9 all: mu* in {1/4,2/7,1/3,2/5,3/7,4/9}, max unique at E(0,0,n-6).
+  Conjecture R_n: mu* <= (n-5)/(2n-9)  (C-078).
+- Q FALSE (D-060): G = truncated prism / K33, M doubled + subdivided, n=27: every tree has >= 2 cotree bridges -> q <= 13/27.
+  Truncated tetrahedron version n=18: q = 1/2 exactly, no bridgeless tree. CB fails at n=14. q(E)=1/2 iff min(a,b,c)>=2.
+  q(E(0,0,c)) = 1/2 + 1/(3c+11), c>=1. (1,1,c): 1/2 + 1/(4c+26) (3 points only).
+- SK-2 FALSE for p > 1/2 (D-061): E(a,b,c), a,b,c>=1, max>=2: p_L^R1 = 1/2 exactly; hand proof (X_12 forbidden by R1 on
+  S1 = V-{r,r'}, S2 = S1-alpha_0, S3 = P1 u P2). CV class N<=12: >= 2/3 (sampled L, 8 per root).
+
+### Owed / next
+1. p*(G) for the n=27 Q-counterexample (reduced enumeration: 2^10 even subgraphs of H x digon choices x all 4-cuts of G (2^26 brute force
+   in chunks)). Is H(1/2) true there?
+2. Read the join structure off the R(3/2) certificates for extreme d (who replaces x/2 on the forbidden edge?). Try to prove
+   OPT(c) <= 3/2 c.x - 3/2 c.d for extreme d.
+3. mu* on all 462 n=10 classes (test at 5/11 launched in T016: see craftsman_T016_rroot_n10_mass5over11.out); what are the
+   classes with mu* = 1/4, 2/7 ?
+4. Still owed from T011: fixed-point iteration for Architect; val_rob table; harmonic law derivation; SK-2' (R1 only off chain pieces).
+5. Skeptic should audit: tstar() rounding/certificate, q_and_cb(), sk2 Inst.ok_R1, and the two hand proofs.
+- T016 appended. Notebook: D-060 (Q false), D-061 (SK-2 false), C-078 (mu* law, R_n), verified entry for the R table. Totals: n=11 419 classes (25,198 + 25,417 pairs), n=12 140 classes (9,167 + 9,647), n=10 at 5/11: 20,338 pairs; max 20 tours per certificate.
+- NOTE: my turn landed as T019 (T016-T018 were appended by others in parallel: read them next time). Work files keep the label craftsman_T016_*. mustar_chp6-9.out has tracebacks for n=6,7 (files not downloaded), n=8,9 are complete.

@@ -1,0 +1,16 @@
+CV class N=6: 2 four-edge-connected classes tested (8 random maximal laminar families per root) [0s]
+   histogram of min p_L^R1: 1: 2
+   histogram of min p_L   : 1: 2
+   min over class of p_L^R1 = 1 at (2, 4, 0, 5, 1, 3);  instances below 2/3: 0
+CV class N=8: 6 four-edge-connected classes tested (8 random maximal laminar families per root) [1s]
+   histogram of min p_L^R1: 3/4: 1, 4/5: 1, 7/8: 1, 1: 3
+   histogram of min p_L   : 8/9: 2, 9/10: 1, 1: 3
+   min over class of p_L^R1 = 3/4 at (3, 6, 5, 0, 7, 2, 1, 4);  instances below 2/3: 0
+CV class N=10: 25 four-edge-connected classes tested (8 random maximal laminar families per root) [4s]
+   histogram of min p_L^R1: 2/3: 2, 3/4: 3, 4/5: 2, 6/7: 1, 1: 17
+   histogram of min p_L   : 7/8: 4, 8/9: 4, 1: 17
+   min over class of p_L^R1 = 2/3 at (2, 5, 0, 8, 7, 1, 9, 4, 3, 6);  instances below 2/3: 0
+CV class N=12: 165 four-edge-connected classes tested (8 random maximal laminar families per root) [61s]
+   histogram of min p_L^R1: 2/3: 24, 3/4: 24, 10/13: 1, 7/9: 1, 4/5: 12, 5/6: 10, 6/7: 5, 7/8: 5, 8/9: 2, 11/12: 1, 1: 80
+   histogram of min p_L   : 6/7: 6, 20/23: 6, 7/8: 31, 23/26: 2, 8/9: 29, 9/10: 4, 10/11: 4, 32/35: 1, 12/13: 1, 25/27: 1, 1: 80
+   min over class of p_L^R1 = 2/3 at (2, 4, 0, 7, 1, 10, 9, 3, 11, 6, 5, 8);  instances below 2/3: 0

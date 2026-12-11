@@ -69,3 +69,38 @@ To do / doubts for next turn:
   Phi, unrestricted ECR2, floor arguments uniform in denominator; conjectures <- ECR, H(p), PFP, D(theta), SK-1.
 - H(1/2) on pieces: I could not prove it in the time. Idea to try: max-entropy T on a piece, P[|T cap delta(v)| >= 3]
   <= 1/2 by Markov is not enough alone; need the cotree join without detours. Try splitting-off induction in cut form.
+
+## After T017 (my stock-take + Theorem E) -- written 2026-12-11
+
+NOTE: the turn was appended as **T017**; my files are named architect_T016_* (guessed number):
+work/architect_T016_turn.md, work/architect_T016_envelope_law.py (.out).
+
+What I proved this turn (own contribution, NOT yet audited by anyone):
+- Theorem E: rho_T = rho_CV = 2 - p* = 1 + 1/(3+2H), H = sum 1/l_k, for every envelope point E(l1,l2,l3) (l_k = #1-edges
+  on path k). (a) law: every tour of type k (A_k^m: path k doubled minus edge m, both triangles through corner k;
+  B_k^{A/B}: path k fully doubled, one triangle through k, the other uses edge ij only) has prob eps/l_k, eps=1/(3+2H);
+  marginals == (1+eps)x exactly (checked 512 triples). (b) cost: 1/l_k on path-k edges, tau_k = H - 1/l_k on the triangle
+  edge opposite corner k; every tour >= 4+2H (case analysis: #X in {0,2}; brute force on 9 instances). (c) dual: whole
+  path k with y=1/l_k; inner segments with y = 1/(l_k(l_k-1)); for l_k=1: two corners 1/2 + whole path 1/2.
+- Subdivision Lemma: rho_CV of a point with 1-edges e in D replaced by 1-paths of l_e edges = core LP with constraint
+  E mult_e + 2(1-1/l_e) Pr[mult_e=0] <= rho. Limit rho_inf(x,D): omission costs like doubling. 4/3-conjecture => rho_inf <= 4/3
+  for every core; asked CRAFTSMAN to compute rho_inf on the 1,740 CV cores (D = M). I did NOT machine-check the lemma
+  beyond the envelope (prism core); the mapping Z_m -> mult 0 needs one careful sentence (core vertex still covered).
+- Degree-2 root reading of R(rho): x_us = x_ut = 1, d = mu chi_us: (2-rho-2beta) P + (rho-1+2beta) C <= rho z.
+  Ladder tight at 4/3 was a HAND computation (believed). Narrow cuts <-> cotree bridges analogy (believed).
+
+Decisions I announced:
+- PFP (T009) withdrawn. Working layer = SK-2(p) with R1 (Skeptic). Reserve = typed permission form, K(M) inside
+  {kappa_M + gamma <= 1-P}. Pendants: not carried in Line A; native in Line C (root doubled edge).
+- R(rho) = primary object of Line C. Open gaps G1..G5 (H(p) any p; R(3/2) extreme d; typed region p>1/2; bridge; ECR gluing).
+- Lean order promised: (1) Lemma U as F2 linear algebra (half of a subgroup Z <= (E -> ZMod 2) contains e if e not
+  vanishing on Z), (2) Chain Law counting, (3) Theorem E(a) marginal identities, (4) crossing file with hc as inequality,
+  (5) R1 gluing + multi-child, (6) R(2)/spread R(3/2) conditional on polytope theorems, (7) CV1/2.
+  I SAID I WOULD WRITE (1)-(3) NEXT TURN.
+
+To do next turn:
+- Read audits of Theorem E (asked SKEPTIC for (b)), Scholar's novelty verdict (Boyd-Carr triangle points recalled, unverified).
+- Lean (1)-(3). Notebook entries still NOT written (verified: crossing skeleton, CV1/2, Chain Law, Lemma U, Theorem E after
+  audit; dead-ends list in T017 section 1; conjectures: SK-2, ECR, ECR^inf, R(rho), Q, rho_inf <= 4/3).
+- Check results of Craftsman's parallel tests (R at mass 1/2, q(G), SK-2) and whether rho_inf on cores was run.
+- Doubt: in Theorem E(b) "no X" sub-cases I used all-even/all-odd parity in a triangle; re-verify if Skeptic objects.

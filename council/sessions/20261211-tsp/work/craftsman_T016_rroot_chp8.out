@@ -1,0 +1,4 @@
+# /tmp/tsp/dl/vertices8.txt: 13 vertices, 1 selected (mode chp: chp = some denominator >= 3, chpall = all)
+CHP n=8 #9 m=13 denoms=[1, 3] | mu=1/2 rho0=4/3: 44 (u,d) pairs: 44 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 11; pool 46 [0s]
+CHP n=8 #9 m=13 denoms=[1, 3] | mu=2/3 rho0=3/2: 38 (u,d) pairs: 38 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 10; pool 46 [0s]
+# SUMMARY n=8: 1 vertices tested; mu=1/2: {'total': 44, 'upper': 44, 'lower': 0, 'flo': 0}; mu=2/3: {'total': 38, 'upper': 38, 'lower': 0, 'flo': 0} [0s]

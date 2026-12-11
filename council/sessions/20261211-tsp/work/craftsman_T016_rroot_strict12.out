@@ -1,0 +1,4 @@
+strict N=12 (2, 7, 0, 9, 10, 11, 8, 1, 6, 3, 4, 5) | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 16; pool 83 [3s]
+strict N=12 (2, 7, 0, 9, 10, 11, 8, 1, 6, 3, 4, 5) | mu=2/3 rho0=3/2: 60 (u,d) pairs: 60 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 14; pool 83 [0s]
+strict N=12 (2, 7, 0, 11, 8, 9, 10, 1, 4, 5, 6, 3) | mu=1/2 rho0=4/3: 36 (u,d) pairs: 36 certified = rho0, 0 refuted, 0 float-only; max float value 1.333333; max #tours in a certificate 12; pool 90 [2s]
+strict N=12 (2, 7, 0, 11, 8, 9, 10, 1, 4, 5, 6, 3) | mu=2/3 rho0=3/2: 60 (u,d) pairs: 60 certified = rho0, 0 refuted, 0 float-only; max float value 1.500000; max #tours in a certificate 13; pool 90 [0s]

@@ -1,0 +1,16 @@
+CV class N=6: 2 four-edge-connected classes [0s]
+   q histogram: 7/12: 2   (ceiling 7/12)
+   min q = 7/12 at (2, 4, 0, 5, 1, 3) (CB there: 5/12)
+   CB histogram: 5/12: 2
+CV class N=8: 6 four-edge-connected classes [0s]
+   q histogram: 9/16: 6   (ceiling 9/16)
+   min q = 9/16 at (2, 4, 0, 6, 1, 7, 3, 5) (CB there: 7/16)
+   CB histogram: 7/16: 6
+CV class N=10: 25 four-edge-connected classes [1s]
+   q histogram: 35/64: 1, 23/42: 1, 11/20: 23   (ceiling 11/20)
+   min q = 35/64 at (2, 6, 0, 7, 8, 9, 1, 3, 4, 5) (CB there: 6/13)
+   CB histogram: 6/13: 2, 9/20: 23
+CV class N=12: 165 four-edge-connected classes [24s]
+   q histogram: 143/267: 1, 15/28: 4, 187/349: 1, 22/41: 1, 64/119: 1, 253/470: 1, 7/13: 3, 83/154: 1, 179/332: 1, 48/89: 1, 1501/2783: 1, 41/76: 1, 27/50: 6, 127/235: 1, 20/37: 2, 33/61: 1, 46/85: 1, 13/24: 137   (ceiling 13/24)
+   min q = 143/267 at (3, 8, 7, 0, 9, 10, 11, 2, 1, 4, 5, 6) (CB there: 30/61)
+   CB histogram: 1/2: 3, 11/24: 110, 13/28: 1, 15/32: 3, 17/37: 3, 20/41: 1, 20/43: 1, 23/50: 9, 27/58: 1, 30/61: 1, 35/76: 1, 43/93: 1, 6/13: 24, 7/15: 1, 8/17: 2, 9/19: 3

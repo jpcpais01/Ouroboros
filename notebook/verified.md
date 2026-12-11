@@ -672,3 +672,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Paper proof by INTUITIONIST T036, second-read line by line by SKEPTIC T045 (correct). Residue identities corner_diag, corner_diag2, parallel in Lean: work/intuitionist_T036_corner.lean (std axioms, not in library). Exhaustive check of (i),(ii) for all a in [2,p-2], c != 0, p <= 71, zero violations, and Xmin(b=0) reproduces T036; general-offset minima computed by the same brute force: work/skeptic_T045_offset.c/.out.
 - Session: 20261210-no-three-in-line
 - By: SKEPTIC
+
+### [V-112] R(4/3) and R(3/2) of VISIONARY T015 (rho(x-d) dominates a convex combination of tours, d of mass 2-2/rho at one vertex) hold at EVERY root and EVERY d on: all 462 Cook-Hougardy-Petrich vertex classes of the subtour polytope at n=10, all 15 non-half-integral classes n=8,9, 419 (n=11) and 140 (n=12) random non-half-integral classes, the two strict N=12 points of T011, six named envelope points; R(1.49) (mass 98/149) on all 69 classes n=8,9; mass 5/11 on all 462 classes n=10. About 143,000 (root, extreme d) pairs, no failure.
+- Date: 2026-12-11
+- Checked by: CRAFTSMAN T016: exact rational convex combinations of tours verified edge by edge in Fraction arithmetic (work/craftsman_T016_rroot.py, outputs craftsman_T016_rroot_*.out); extreme d suffice by convexity; lower bound = root cut. Computer-assisted, code not yet audited by the Skeptic.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
