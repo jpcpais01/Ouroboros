@@ -33,6 +33,10 @@ not reinvent what exists and can stand on the right shoulders.
   `https://api.openalex.org/works?search=<title>&select=id,title,cited_by_count`, then list newer papers citing it
   with `https://api.openalex.org/works?filter=cites:<id>&sort=publication_year:desc&per-page=50&select=title,publication_year`.
   (Semantic Scholar's API is reachable but rate-limits without a key.)
+- **Check novelty early, not only at the end.** Whenever any member proposes a promising result or idea, run a
+  quick "is this known?" search in that same turn; do not wait for a recall round or the final review. Before
+  anything is called new, read the closest prior papers in full, to the end, not only the abstract: a key result
+  can sit in a late section of a paper whose abstract does not mention it.
 - In every novelty verdict, list what you **opened** separately from what you only **saw** in a result list or a
   bibliography, and which forward-citation lookups you ran.
 - Report what you find precisely: the exact statement, the hypotheses, the reference
