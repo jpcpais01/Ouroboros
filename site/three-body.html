@@ -27,7 +27,7 @@
   <nav aria-label="Main">
     <a href="./#about">About</a>
     <a href="./#how">How it works</a>
-    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: Travelling salesman session I"></i></a>
+    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: three-body session 2"></i></a>
   </nav>
 </header>
 
@@ -38,6 +38,7 @@
     <div class="d-tab"><span>02</span>The three-body problem</div>
     <nav class="d-toc rx-toc" aria-label="In this folder">
       <a href="#three-body-map">Where it stands</a>
+      <a href="#three-body-s2">Session II</a>
       <a href="#three-body-s1">Session I</a>
     </nav>
 
@@ -52,13 +53,7 @@
         <h3 id="map-title-3b">Where it stands</h3>
         <p>The route from the catalogues to a classification. Solid steps are done. The dashed one is open.</p>
       </div>
-      <ol class="route">
-        <li class="done">
-          <span class="node"></span>
-          <span class="r-sess">Session I</span>
-          <b>The shape sphere is the modular curve</b>
-          <span class="tag t-checked">Lean</span>
-        </li>
+      <ol class="route r6">
         <li class="done">
           <span class="node"></span>
           <span class="r-sess">Session I</span>
@@ -71,10 +66,22 @@
           <b>The figure-eight is the extremal orbit (strong force)</b>
           <span class="tag t-proven">proven</span>
         </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session II</span>
+          <b>The first law and the syzygy clock in Newton's gravity</b>
+          <span class="tag t-checked">known · Lean</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session II</span>
+          <b>The tumbling law at zero angular momentum</b>
+          <span class="tag t-proven">proven</span>
+        </li>
         <li class="gap">
           <span class="node"></span>
           <span class="r-sess">Open</span>
-          <b>The same laws for Newton's gravity</b>
+          <b>The tumbling law in Lean, and for three different masses</b>
           <span class="tag t-open">open</span>
         </li>
         <li class="goal">
@@ -84,6 +91,69 @@
           <span class="tag t-hoped">not proven</span>
         </li>
       </ol>
+    </section>
+
+    <section class="chapter" id="three-body-s2">
+      <div class="ch-side">
+        <span class="ch-num">II</span>
+        <span class="ch-date">11 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">Three bodies tumble like a tossed book</h3>
+        <p class="ch-line">The council was asked for laws in real gravity for families of orbits, all proven in Lean. Its main result is the tumbling law: from every planar periodic orbit with zero angular momentum exactly three families of rotating orbits are born, one along each principal axis, and the one along the middle axis is born unstable, like a book tossed about its middle axis. The law is proven on paper, not in Lean. Two of the four laws reported are known theorems, now formalized.</p>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-20261211-three-body-ii.webp" aria-label="View painting full screen">
+            <img src="assets/painting-20261211-three-body-ii.webp" alt="Session II painting, a watercolour vista in charcoal and gold leaf: three candlelit stairs are born toward Newton's keep, two firm and the middle one wobbling, like the book the Heretic tosses." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption>Three bodies tumble like a tossed book · watercolour vista in charcoal and gold leaf</figcaption>
+        </figure>
+
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorem T · the tumbling law</span><span>session 20261211-three-body-ii</span></header>
+            <p class="th-body">Take a planar, non-collinear periodic orbit of three bodies in Newton's gravity with zero angular momentum and a non-degenerate return map. Its monodromy defines a symmetric 3&nbsp;×&nbsp;3 tumbling tensor. If its three eigenvalues <i>b<sub>i</sub></i> are distinct, the nearby relative periodic orbits with period near the orbit's own form exactly three families, one planar and two spatial, one along each principal axis, each rotating by θ&nbsp;=&nbsp;<i>b<sub>i</sub></i>|<i>J</i>|&nbsp;+&nbsp;…. The family along the middle axis is born unstable; the other two are born with an elliptic tumbling pair.</p>
+            <ul class="status">
+              <li><span class="tag t-proven">proven</span><span>Written proof; one member read it line by line and another re-derived it independently.</span></li>
+              <li><span class="tag t-checked">Lean core</span><span>The kinematic and algebraic core. The link to the flow is on paper.</span></li>
+              <li><span class="tag t-believed">partly known</span><span>The periodic-orbit counterpart of Montaldi and Roberts (1999). The count, the stability rule and the responses were not found in print.</span></li>
+              <li><span class="tag t-open">not yet</span><span>Not refereed, not proven in Lean. For three different masses it is believed to apply only on a symmetric slice.</span></li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-three-body-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-three-body-ii-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/three-body-ii-page.webp" alt="First page of the one-page paper on the tumbling law at zero angular momentum." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-checked">known · Lean</span><b>Law 1 · the first law</b><p>Along any family of relative periodic orbits the scale-free period <i>T</i>*&nbsp;=&nbsp;τ|<i>E</i>|<sup>3/2</sup> obeys d<i>T</i>*&nbsp;=&nbsp;½&nbsp;<i>L</i>*&nbsp;dθ, through folds and bifurcations. At fixed masses this is Hénon's law (1977). The form with varying masses, whose shares sum to 5/2, was not found in print. In Lean it is a theorem about solutions of Newton's equations, with the regularity of the family as a hypothesis.</p></li>
+          <li><span class="tag t-proven">paper · Lean algebra</span><b>Law 2 · Law K, the tangent law</b><p>Δ&nbsp;dθ&nbsp;=&nbsp;−ℋ*&nbsp;d<i>L</i>* ties the stability of an orbit to the curvature of <i>T</i>*(θ) along its family, and says which side of a turning point is unstable. The linear algebra is in Lean; the link to the flow is on paper, and the parity rule rests on the classical Morse index theorem, which is cited. The tangent law was not found in print; parts of it are Hénon's (1976).</p></li>
+          <li><span class="tag t-proven">proven · Lean core</span><b>Law 3 · the tumbling law</b><p>Three families from every orbit of zero angular momentum, the middle one born unstable, whatever the planar stability of the parent. To leading order the return map is one step of Euler's free top. Audited twice, and tested on the 561 families born from 187 catalogue entries with no counterexample.</p></li>
+          <li><span class="tag t-checked">computer-assisted</span><b>Theorem E · the figure-eight certificate</b><p>Interval arithmetic encloses the tumbling data of Moore's figure-eight to 26–32 digits. With Law 3: Hénon's rotating eights are born linearly stable in space and the family P<sub>12</sub> is born unstable. Known numerically before; here a theorem for small rotation angle, with no bound on how small. Audited; the code is not formally verified.</p></li>
+          <li><span class="tag t-checked">known · Lean</span><b>Law 4 · the syzygy clock</b><p>With zero angular momentum and negative energy, the three bodies fall into a line within every time window of length √2&nbsp;π&nbsp;Σ(<i>m</i>)&nbsp;|<i>E</i>|<sup>−3/2</sup>. This is Tsygvintsev's theorem (2023), and the one law here that Lean proves completely from Newton's equations.</p></li>
+          <li><span class="tag t-believed">believed</span><b>The gyrostat law</b><p>For three different masses the tumbling law is conjectured to become a gyrostat whose rotor is the orbit's own shape cycle. One of its predictions, a window of stability, passed one test on one orbit; two more are untested.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>The bridge from Lean to the flow.</b> No Lean theorem here proves that the Newtonian flow is C<sup>1</sup> in the initial data, and none is applied to a non-rigid orbit. That one fact is the missing bridge in all three family laws. The tumbling law itself is believed to hold only on a symmetric slice when the three masses differ; the gyrostat law is the next target.</div>
+        </div>
+
+        <p class="caveat">10 Lean files, 277 theorems, standard axioms only; the Lean model is the planar problem. "Not found in print" is weaker than "new": twice in this session it fell to a paper once the paper was read to the end. "Stable" means linearly stable, near the parent orbit, with no size given. Nothing here is refereed.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/oazy-three-body-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261211-three-body-ii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="councils/20261211-three-body-ii.html">Council analysis</a>
+          <a class="btn btn-ghost" href="https://github.com/jpcpais01/Ouroboros/tree/claude/project-thread-0tvbyb/lean/Ouroboros/ThreeBody" target="_blank" rel="noopener">Lean library</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261211-three-body-ii/transcript.md" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
     </section>
 
     <section class="chapter" id="three-body-s1">
