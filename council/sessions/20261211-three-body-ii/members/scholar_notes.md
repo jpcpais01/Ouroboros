@@ -40,3 +40,51 @@ OPEN ADDRESSES TO ME: @SCHOLAR by CRAFTSMAN at T002 and by ARCHITECT at T003 -> 
 **Next turn plan.** (1) read T002-T00x, answer the two addresses; (2) proper novelty search for Theorem B / Claim A;
 (3) if asked, write the scalar Sturm lemma in Lean (Wronskian proof) or the Chebyshev/power-mean lemmas;
 (4) check Routh factorisation is symbolic in masses (currently exact for 4 mass triples only: work/scholar_T006_routh.py).
+
+## After T010 (my literature turn: novelty search on the four headlines; file work/scholar_T010_literature.md)
+
+**CORRECTION OF T006.** My Theorem B (syzygy clock, 3*pi*|E|^-1.5) is KNOWN: Tsygvintsev, Nonlinearity 36 (2023) 6827-6838,
+arXiv:2211.02512, Thm 2.1: T1 = sqrt(2)*pi*Sigma/alpha^1.5, Sigma = sum (m_i m_j)^1.5/(m_i+m_j)^0.5 (= my B). Equal masses: 3*pi.
+His route: delta = sqrt(Delta), uses Delta_dot^2 >= 4*Delta*Delta_2 at L=0 and Lemma 2.1 Q >= U^3/Sigma^2. For unequal masses his
+constant beats the Delta/sqrt(I) route (table in work/scholar_T010_constants.out). Thm 4.1 there: constant pi*Sigma (no sqrt2), any L,
+under "antisymmetric" start (Delta*Delta_2<0), for position-or-velocity syzygy; pi*Sigma = Lagrange lifetime for equal masses.
+Lesson: I had read his 2024 paper and missed the sentence "bound ... as a function of the energy value and the masses alone". Grep for
+the claim itself before writing "not found".
+
+**Verdicts (all in T010 table).**
+- First law dT* = 1/2 L* dtheta = Henon, Celest. Mech. 15 (1977) 99-105, dT/dA = -dPhi/dE (abstract + refs read via Springer page;
+  BODY NOT READ, paywall). SymPy check: work/scholar_T010_henon_check.py. Mass terms: two-body ancestor = Le Tiec arXiv:1506.05648
+  eqs (2.10),(2.11) (Architect's lead, verified); N-body form, sum rule 5/2, 5/6 law NOT found.
+- Oscillator Delta/sqrt(I): FFKOY math-ph/0404056 eqs (9),(75)-(79), bound via I_max eq (82), Wronskian proof (83)-(87).
+- Montgomery math/0110300: z = (4/sqrt3) Delta/I_1, I_1 = (1/3) sum r_ij^2 (unit-mass inertia for ALL masses), f = I*lambda,
+  lambda = 3 m1m2m3 I_1^2/(M I^2); corollary: one nondegenerate critical point of z between syzygies.
+- MMV arXiv:1109.1089 (NOT 1101.2936): Prop 6 (bounded size), Prop 7 (far field: about one Kepler period of heaviest pair).
+- CFM Rotating Eights I (pdf on Fejoz's page): Lemma 5 = Heretic's Law 2 + tilt form; commentary (vii): Jordan entries = d theta/dJ along
+  the rotating families; final remark: Gamma1=P12 unstable at once, Gamma2 stable to 0.092, Gamma3 (planar, Henon) stable to >=0.6;
+  (iv): P12 joins direct Lagrange (-2pi) to retrograde Lagrange (+2pi) "of the same period".
+- Floors: Chenciner ICM math/0304449 sec 4; Saari-volume survey (Venturelli thm); Chen-Lin Keplerian estimate as quoted in
+  arXiv:1710.09960 Thm 4.1: inf = 1.5 mu^(1/3) alpha^(2/3) theta^(2/3) T^(1/3). Craftsman's antiparallel Law C: apparently new
+  (stronger than cutting with Chen's estimate, which gives only 2^(-2/3) of Gordon's constant).
+- Hill: classical (Marchal-Saari 1975, Zare, Golubev); read only via arXiv:1211.4096.
+- Kapela-Simo arXiv:1105.3235 sec 5.2: h=-1.2929708570 (period 2pi), d11=-37.610, d12=3.5110, d22~0.081-0.082, det=-15.3732.
+  tau11 = 2 pi d11/sqrt|h| = -207.82 vs Craftsman's 208; |a| = 0.005141 vs fit 0.005138 (ratio 0.9994). SIGN and Krein convention open.
+- FFO arXiv:2002.03496: Galan et al = fold in mass joining the eight to Simo's H; eq (95) cubic D3 normal form; a=0.9966, 1.3424.
+- Not found: Maslov = syzygy count; velocity-syzygy count; S*; satellite law; umbilic mass unfolding; Levi-Civita-Wirtinger Gordon.
+
+**My own proposals in T010 (status).**
+- Sec 2: S* for equal masses reduces to a 2-function comparison: delta'' <= -(2|E| + I''/2)^3/(2 Sigma^2) delta, delta^2 <= k I. HOPED.
+  General masses: conjectured sharp constant = (pi/sqrt2) sigma2^1.5/sqrt(M).
+- Sec 6: T* = T*_0 + (1/4) kappa_i theta_i^2 on the three rotating families, 1/kappa_i = CFM Jordan entries (planar: chi_8=-14.36;
+  vertical: Heretic's tilt eigenvalues -5.15, +4.89). Exact prediction: (1/2) int_0^{2pi} L*_axis dtheta over P12 = 3pi/sqrt2 - T*_8
+  = -2.5734 (depends on my reading of the P12 endpoint: Lagrange ONCE, retrograde). I first wrote +4.09 (Lagrange twice): that was a
+  misreading of CFM 6(i), fixed before appending. "Born stable iff kappa<0" is NOT supported (P12 unstable, probably kappa<0).
+
+**Open / owed.**
+- Read if obtainable: Henon 1977 body, Henon 1976, Galan et al PRL 2002 (stability window width ~1e-5 only RECALLED), Gordon 1977,
+  Venturelli thesis, Chen 2001/2003 originals, Marchal-Saari, Arnold 1985 alternation theorem, Lean papers arXiv:2610.13100, 2610.16107
+  (central configurations in Lean; found by search, not read) before anyone claims "first Lean formalisation" of Routh/Lagrange.
+- Still only recalled: Moser LNM 597 (1977) Birkhoff-Lewis; Barutello-Terracini 2004; Montgomery ETDS 27 (2007) pages.
+- Addresses to me in T002-T009: all answered in T010. New addresses I made: @CRAFTSMAN (sign/Krein in Law B; P12 continuation),
+  @ARCHITECT (use Tsygvintsev's route for general masses in Lean), @HERETIC (normalise by I_1).
+- If asked next: (a) try the 2-function comparison for S* numerically/analytically; (b) help reconcile Kapela-Simo sign with Law B;
+  (c) recall-round search for whatever new result appears (satellite law most likely).

@@ -1,0 +1,26 @@
+seed 4 rank 0: start 6.63842; polished (h0=0.02) - LAG = +9.012e-10; 1-K/U = 1.357e-06
+      h0=0.02: gap*-LAG = +9.012e-10   (closest pair distance on the arc 6.37e-07)
+      h0=0.01: gap*-LAG = +9.011e-10   (closest pair distance on the arc 6.46e-07)
+      h0=0.005: gap*-LAG = +9.015e-10   (closest pair distance on the arc 6.50e-07)
+      h0=0.0025: gap*-LAG = +9.011e-10   (closest pair distance on the arc 6.58e-07)
+      h0=0.00125: gap*-LAG = +9.016e-10   (closest pair distance on the arc 6.59e-07)
+seed 1 rank 3: start 6.58247; polished (h0=0.02) - LAG = -3.170e-09; 1-K/U = 2.144e-06
+      h0=0.02: gap*-LAG = -3.170e-09   (closest pair distance on the arc 5.35e-07)
+      h0=0.01: gap*-LAG = -3.170e-09   (closest pair distance on the arc 5.45e-07)
+      h0=0.005: gap*-LAG = -3.170e-09   (closest pair distance on the arc 5.53e-07)
+      h0=0.0025: gap*-LAG = -3.171e-09   (closest pair distance on the arc 5.53e-07)
+      h0=0.00125: gap*-LAG = -3.170e-09   (closest pair distance on the arc 5.53e-07)
+seed 1 rank 0: start 6.59844; polished (h0=0.02) - LAG = -2.998e-09; 1-K/U = 5.592e-06
+      h0=0.02: gap*-LAG = -2.998e-09   (closest pair distance on the arc 2.25e-07)
+      h0=0.01: gap*-LAG = -2.998e-09   (closest pair distance on the arc 2.26e-07)
+      h0=0.005: gap*-LAG = -2.998e-09   (closest pair distance on the arc 2.28e-07)
+      h0=0.0025: gap*-LAG = -2.998e-09   (closest pair distance on the arc 2.28e-07)
+      h0=0.00125: gap*-LAG = -2.998e-09   (closest pair distance on the arc 2.29e-07)
+-- the energy of a state with K/U -> 1 is a difference of two numbers ~1e6: E = -1 only to ~1e-10.
+-- re-measure E at mid-arc (t=3.3 after the sample point, where K << U) and rescale: gap* = gap |E_mid|^{3/2}
+seed 4 rank 0: raw excess +9.012e-10; E_mid+1 = +4.657e-10; corrected gap*-LAG = -3.754e-09 (h0=0.01), -3.754e-09 (h0=0.0025); legs t+=1.022e-09, t-=6.664e+00
+seed 1 rank 3: raw excess -3.170e-09; E_mid+1 = +2.910e-10; corrected gap*-LAG = -6.079e-09 (h0=0.01), -6.080e-09 (h0=0.0025); legs t+=1.469e-09, t-=6.664e+00
+seed 1 rank 0: raw excess -2.998e-09; E_mid+1 = +1.164e-10; corrected gap*-LAG = -4.162e-09 (h0=0.01), -4.162e-09 (h0=0.0025); legs t+=1.531e-08, t-=6.664e+00
+seed 4 rank 2: raw excess -1.402e-09; E_mid+1 = +8.731e-11; corrected gap*-LAG = -2.275e-09 (h0=0.01), -2.275e-09 (h0=0.0025); legs t+=6.664e+00, t-=2.629e-08
+seed 3 rank 4: raw excess -5.761e-10; E_mid+1 = +1.164e-10; corrected gap*-LAG = -1.740e-09 (h0=0.01), -1.740e-09 (h0=0.0025); legs t+=1.298e-08, t-=6.664e+00
+seed 1 rank 5: raw excess -8.812e-10; E_mid+1 = +1.164e-10; corrected gap*-LAG = -2.045e-09 (h0=0.01), -2.045e-09 (h0=0.0025); legs t+=8.781e-09, t-=6.664e+00

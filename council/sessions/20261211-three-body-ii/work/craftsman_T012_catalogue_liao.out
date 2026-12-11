@@ -1,0 +1,4 @@
+== liao2017: 695 orbits in 38s; closure < 1e-3 for 566 (median closure 5.8e-06)
+   largest single gap*: 5.12411 on II.C_5 (T*=48.6661, n_raw=32, closure 7.9e-08);  top 5: II.C_5:5.1241, II.C_2:5.1099, II.C_67:5.0910, II.A_4:5.0735, II.C_190:5.0182
+   T*/n_raw over closed orbits: max 1.539614 on I.A_1, min 1.385455 on II.C_192 (n_raw=46)
+   n_raw odd on 0 closed orbits;  smallest single gap* 9.195e-07

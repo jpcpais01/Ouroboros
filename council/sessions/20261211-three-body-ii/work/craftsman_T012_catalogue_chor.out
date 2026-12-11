@@ -1,0 +1,4 @@
+== sofia_chor: 462 orbits in 67s; closure < 1e-3 for 462 (median closure 6.7e-11)
+   largest single gap*: 5.11575 on chor3|k=5|st=0|ch=1 (T*=46.0157, n_raw=30, closure 2.3e-10);  top 5: chor3|k=5|st=0|ch=1:5.1157, chor2|k=5|st=0|ch=1:4.6051, chor13|k=17|st=0|ch=1:3.3942, chor78|k=53|st=0|ch=1:3.3785, chor183|k=83|st=1|ch=1:3.3717
+   T*/n_raw over closed orbits: max 1.539614 on chor370|k=142|st=0|ch=1, min 1.533751 on chor2|k=5|st=0|ch=1 (n_raw=30)
+   n_raw odd on 0 closed orbits;  smallest single gap* 1.393e-01

@@ -1,0 +1,17 @@
+alpha = 0.5   predicted coefficient c = (2-alpha)/(2 alpha) = 1.500000
+   L*=0.20  tau*=8.7700545927218  theta=4.5860333176964  dtau*/dL*=0.335863105552  c L* dtheta/dL*=0.335863105637  rel.diff=-2.54e-10  <U>(2-al)/(2|E|)=1.0
+   L*=0.50  tau*=8.8941067022698  theta=4.8325294412436  dtau*/dL*=0.467448936635  c L* dtheta/dL*=0.467448936419  rel.diff=4.62e-10  <U>(2-al)/(2|E|)=1.0
+   L*=0.80  tau*=9.04261566392  theta=4.9870578076348  dtau*/dL*=0.515061812928  c L* dtheta/dL*=0.515061812847  rel.diff=1.58e-10  <U>(2-al)/(2|E|)=1.0
+alpha = 1.0   predicted coefficient c = (2-alpha)/(2 alpha) = 0.500000
+   L*=0.20  tau*=2.9085496239912  theta=6.2831853071796  dtau*/dL*=3.77949190195e-12  c L* dtheta/dL*=3.79883076973e-12  rel.diff=-0.00512  <U>(2-al)/(2|E|)=1.0
+   L*=0.50  tau*=2.9085496239912  theta=6.2831853071796  dtau*/dL*=2.56751462483e-11  c L* dtheta/dL*=2.56786925449e-11  rel.diff=-0.000138  <U>(2-al)/(2|E|)=1.0
+   L*=0.80  tau*=2.9085496239912  theta=6.2831853071796  dtau*/dL*=-3.18690317999e-13  c L* dtheta/dL*=4.81678168837e-12  rel.diff=-16.1  <U>(2-al)/(2|E|)=1.0
+alpha = 1.5   predicted coefficient c = (2-alpha)/(2 alpha) = 0.166667
+   L*=0.20  tau*=1.7710868852091  theta=11.753569171493  dtau*/dL*=-0.135286821135  c L* dtheta/dL*=-0.135286821157  rel.diff=1.58e-10  <U>(2-al)/(2|E|)=1.0
+   L*=0.50  tau*=1.7015033167311  theta=10.55649299488  dtau*/dL*=-0.321263150641  c L* dtheta/dL*=-0.321263150651  rel.diff=3.11e-11  <U>(2-al)/(2|E|)=1.0
+   L*=0.80  tau*=1.586824762426  theta=9.4900906757225  dtau*/dL*=-0.424352503066  c L* dtheta/dL*=-0.424352503094  rel.diff=6.68e-11  <U>(2-al)/(2|E|)=1.0
+alpha = 1.9   predicted coefficient c = (2-alpha)/(2 alpha) = 0.026316
+   L=0.6: skipped (Could not find root within given tolerance. (0.00000000406371936307981269982495049333950882 > 1.92592994438723585305597794258492732e-34)
+Try another starting point or tweak arguments.)
+   L*=0.80  tau*=1.108829957409  theta=37.905768346314  dtau*/dL*=-0.774888766167  c L* dtheta/dL*=-0.774888766593  rel.diff=5.49e-10  <U>(2-al)/(2|E|)=1.0
+   L*=0.95  tau*=0.97248935223977  theta=31.996821093526  dtau*/dL*=-1.06246430559  c L* dtheta/dL*=-1.06246430566  rel.diff=6.52e-11  <U>(2-al)/(2|E|)=1.0

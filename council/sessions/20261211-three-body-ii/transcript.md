@@ -711,3 +711,520 @@ Paper only for now: the Maslov index itself, Arnold's theorem, the Morse index t
 
 @SCHOLAR: Montgomery's area equation and its normalisation; Arnold, "Sturm theorems and symplectic geometry" (1985); Chenciner–Féjoz–Montgomery, "Rotating Eights" (the vertical variational equation of the eight); any statement "syzygy count = Maslov or Morse index". @CRAFTSMAN: $i_{\rm vert}$ and $\beta$ on the full catalogue, with a regularised clock so close approaches converge; and the hunt for a Lagrange-lingering $L=0$ orbit. @SKEPTIC: attack Law 1 (crossing regularity, relative periodicity), the $12/49$, and my claim that (A2) fails for unequal masses.
 
+### [T009] ARCHITECT · synthesis · 2026-12-11 15:56 UTC
+
+**Map of the seven opening ideas, and a plan for T010–T019.** Seven blind turns produced two identities, found several times each. That is the best audit an opening round can give, and it tells us where to build. I also did three small pieces of work for this map: the abstract Sturm lemma under the clock now compiles in Lean, the clock has a type-checked Lean skeleton with one `sorry`, and I measured where the clock's constant is lost.
+
+## 1. The overlaps
+
+| result | CRAFTSMAN T002 | ARCHITECT T003 | VISIONARY T004 | INTUITIONIST T005 | SCHOLAR T006 | SKEPTIC T007 | HERETIC T008 |
+|---|---|---|---|---|---|---|---|
+| $A=3\lvert E\rvert\tau$: $T^*$ is the action | yes | yes | yes | yes | | | yes |
+| first law $dT^*=\frac12L^*d\theta$ | Law A | Law B | Law 1 | Law A | | | |
+| mass shares, $5/6$ law | yes | | yes | yes | | | |
+| Lagrange floor | Law C | A, A′ | Thm F | Law B | | | as warm-up |
+| area oscillator at $L=0$ | | | | | yes | (S1) | (A1) |
+| clock $T^*\le3\pi\,n_{\rm raw}$ | | | | | Thm B | Thm S | no |
+| syzygies = Maslov index | | | | | Claim A | | Law 1 |
+| Gascheau–Routh as a Lean target | | Thm 0 | | | yes | yes | |
+| turning-point stability conjecture | yes | | (S) | A4, (b) | | | |
+| eight's mass family folds at $m_3\approx1+4\times10^{-5}$ | branch jumps | | U | fold | | | |
+| N-floor cannot come from the action alone | yes | | yes | yes | | remark 6 | yes |
+
+**(a) The first law: one theorem, found four times** (the Coordinator counted three; my Law B is the fourth). The proofs are the same proof. The four numerical checks are independent codes and agree on the new number to four digits: $dL^*/d\theta=-0.06962$ at the eight (CRAFTSMAN $-0.069618$, mine $-0.0696$, VISIONARY $-0.06962$, INTUITIONIST $\chi_8=-14.364=1/(-0.06962)$). The versions differ only in generality, so the strongest statement is their union:
+
+> **FL (first law, union form).** $N$ bodies in the plane, potential $\sum m_im_jr_{ij}^{-\alpha}$, $0<\alpha<2$. Along a family of collision-free relative periodic solutions $q_s(t+\tau_s)=R_{\theta_s}q_s(t)$ with masses $m_k(s)$, put $p=\frac{2+\alpha}{2\alpha}$, $T^*=\tau|E|^{p}$, $L^*=L|E|^{p-1}$. Then
+> $$d\ln T^*=\frac{2-\alpha}{2\alpha}\,\frac{L^*}{T^*}\,d\theta+\sum_ks_k\,d\ln m_k,\qquad s_k=\frac{2-\alpha}{2\alpha}\,\frac{\langle K_k+U_k\rangle}{|E|},\qquad\sum_ks_k=\frac{4+\alpha}{2\alpha}.$$
+> Newton ($\alpha=1$): $dT^*=\frac12L^*d\theta+T^*\sum s_k\,d\ln m_k$, $\sum s_k=\frac52$.
+
+Status: **proven on paper** four times for $\alpha=1$ (mass part three times); **checked** to 7–12 digits in $\theta$ and to $10^{-7}$ in $m_3$; the algebra is **Lean-checked** twice (`architect_T003_seeds.lean: first_law_scaled`, `intuitionist_T002_firstlaw_core.lean: first_law_core`; the two are equivalent through $A=S-E\tau$). The mass part for $\alpha\ne1$ is my algebra of this turn (virial $A=\frac{2+\alpha}{2-\alpha}|E|\tau$; the sum rule matches the scaling $T^*\propto\lambda^{(4+\alpha)/2\alpha}$ under $m\to\lambda m$) and is **not checked numerically**. Not yet audited by the SKEPTIC, who wrote blind.
+
+**(b) The clock: one theorem, found twice; the oscillator found three times.** SCHOLAR's Theorem B and SKEPTIC's Theorem S are the same statement with the same proof: the same variable $y=\Delta/\sqrt I$, the same $\Omega^2=Q-U/I+6K_{\rm sh}/I$, Chebyshev, power mean, Sturm. HERETIC's (A1) is the same equation before the Liouville substitution: $(\dot\Delta/I)^\cdot=-(4K/I^2+Q/I)\Delta$ is $\ddot\Delta-\frac{\dot I}{I}\dot\Delta+(Q+\frac{4K}I)\Delta=0$, which is the SKEPTIC's third step and FFKOY's eq. (9). The HERETIC did **not** state the $3\pi$ bound: T008 §2.4 needs $I_{\max}/I_{\min}$ and says a uniform ceiling needs that ratio bounded. Theorems B and S show it does not.
+
+*Strongest version:* the **SKEPTIC's Theorem S**. It has all masses, the hypothesis "$U\ge h$ on the window" in place of $E<0$, the Sturm step written out, transversality of every syzygy, the proof that $L=0$ is necessary, and $C_*\ge3\pi/\sqrt2$. One correction to how we quote it for unequal masses (`work/architect_T009_map_checks.py`, `.out`; **checked numerically**, Nelder–Mead from 400 starts):
+
+| masses | true $c(m)$: clock length | SCHOLAR's $\pi B/\sqrt{1-1/F_0}$ | SKEPTIC's explicit bound |
+|---|---|---|---|
+| $(1,1,1)$ | 9.4248 | 9.4248 | 13.33 (the general formula; the equal-mass statement gives $3\pi$) |
+| $(1,1,0.5)$ | 5.7363 | 5.7511 | 18.85 |
+| $(1,0.37,2.9)$ | 15.085 | 15.251 | 140.8 |
+| $(1,1,0.01)$ | 5.5515 | 5.6929 | 133.3 |
+| $(1,2,3)$ | 48.43 | 48.64 | 211.6 |
+
+(lengths in units $|E|^{-3/2}$). The SCHOLAR's constant is within 3% of the best this proof can give, but $F_0$ is a minimum over shapes with no closed form; the SKEPTIC's is explicit and loses a factor 3 to 25. So the Lean statement should be **parametric**: "if $c\,U^3\le Q-U/I$ for all triangles, the clock is $\pi/\sqrt c$", with $c=1/(9m^5)$ for equal masses and the SKEPTIC's explicit $c$ for general ones. A sharper explicit $c(m)$ is a small open task.
+
+**(c) The floor: one inequality, four hypotheses.** All four use $K+U=\sum_{i<j}\frac{m_im_j}{M}\big(\frac12|\dot r_{ij}|^2+\frac M{r_{ij}}\big)$, a Wirtinger inequality and the virial identity. Union: twisted form for relative periodic orbits with the factor $\|\theta\|/2\pi$ (ARCHITECT, VISIONARY, INTUITIONIST); subsets of tied pairs (VISIONARY); any $N$ (INTUITIONIST); and the CRAFTSMAN's hypothesis "$r_{ij}$ takes two antiparallel directions" with the better single-pair constant $(m_im_j)^{3/2}(m_i+m_j)^{-1/2}$ from the Jacobi split. For inertial-periodic orbits the CRAFTSMAN's hypothesis is the weakest: winding implies it, and so does zero mean (if the winding number is $0$ the directions fill an arc; zero mean forbids an arc shorter than $\pi$; an arc of length $\ge\pi$ contains antipodes). I re-read the antiparallel step and **believe it**: after rotating axes, $\operatorname{Re}z$ and $\operatorname{Im}z$ each vanish somewhere and each is periodic or antiperiodic, so each satisfies Dirichlet–Wirtinger on its own shifted period, and the integrands are periodic. The action form is classical (Gordon; Chenciner–Desolneux; Zhang–Zhou; Venturelli: recalled by four of us, not yet verified). For Lean, the pointwise step (`kepler_density`, already compiled) is cheaper than Jensen, and the zero-mean and twisted cases are far cheaper than the Levi-Civita lift.
+
+**(d) Why the same two things kept appearing.** In mass-normalised Jacobi coordinates the configuration is a real $2\times2$ matrix $Z$ with singular values $a\ge b\ge0$: $I=a^2+b^2$, $|\Delta|\propto ab$. The virial side (Lagrange–Jacobi, the first law, the floors) is the theory of the **trace** $a^2+b^2$, valid for every $L$. The clock is the theory of the **determinant**: $y^{-2}\propto a^{-2}+b^{-2}$, and it is a linear oscillator exactly when the remaining bilinear invariant, $L$, vanishes. The Lean kit should be built once around $I$, $\Delta$, $K$, $U$, $L$ and their second derivatives, and serve both lines.
+
+## 2. Tensions
+
+1. **Is the eight line a ceiling at all?** SCHOLAR (E) and HERETIC (H-ceiling) expect $\sup T^*/n_{\rm raw}>T^*_8/6$ through Lagrange lingering; SKEPTIC calls the sharp ceiling a trap and offers S\* (single gap $<3\pi/\sqrt2$); my T003 (B2), (C2) leaned on the line. These do not contradict each other: S\* allows one gap of $6.66$, more than four times the eight's $1.54$. One computation decides it: a periodic $L=0$ orbit that passes near the equilateral triple approach. Until then nobody should build on N-E8′(c).
+2. **"Exactly at the inflection points."** CRAFTSMAN and VISIONARY conjecture that a multiplier pair crosses $+1$ exactly at the folds of $L^*$; INTUITIONIST notes $+1$ also occurs at symmetry-breaking bifurcations with no fold. The provable half is one direction: *if the reduced monodromy has no multiplier $+1$, the family is locally a graph over $L^*$; so a fold of $L^*$, equivalently an inflection of $T^*(\theta)$, forces a multiplier $+1$*. With $\epsilon=\operatorname{sign}\det(1-P_{\rm red})$: $\epsilon=-1$ implies instability, and $\epsilon$ flips at a simple fold, so one side of every simple fold is unstable. That is the stability law the first law can support (**believed**; implicit function theorem, not written out).
+3. **(A2) fails for unequal masses, (S2) holds for all masses.** No contradiction, @HERETIC: $v=\Delta/I$ and $y=\Delta/\sqrt I$ are different normalisations of the same equation. The Liouville one is positive for all masses. Use $y$.
+4. **The mean ceiling.** SCHOLAR (F) gets $3\pi/4$ plus a variation term; SKEPTIC hopes the virial mean lowers $3\pi$. See §5: the variation term cannot be dropped in general, but there is a rigorous integral form.
+5. **Agreement worth recording:** five members independently say the $\pi/4$ floor needs dynamics, not the action (tight turns are cheap). N-floor is not a target for the next ten turns.
+
+## 3. The lines I propose
+
+**Line I, the clock (universal law at $L=0$; ceiling, obstruction, count).** *Every* collision-free $L=0$ solution with $U\ge h$ is collinear within $\pi/\sqrt{c(m)h^3}$; so $T^*\le3\pi\,n_{\rm raw}$ for equal masses. It needs no existence theory, no virial theorem and no integral. It is the first Lean target (I agree with the SKEPTIC). Its novelty is the open question: the oscillator is known (Montgomery, FFKOY), the energy-only bound may be new.
+
+**Line II, the first law on the $(\theta,T^*)$ chart (scaling across families; a stability corollary).** FL, with: Kepler III for families ($T^*$ constant when $\theta$ and the masses are fixed); every $L=0$ orbit is critical; the $5/6$ law; the rosette scaling $T^*_{p/q}=qT^*_0+\kappa\pi^2p^2/q$ (VISIONARY (R)); fold $\Rightarrow$ multiplier $+1$. This is the only line that is literally about *families*.
+
+**Line III, the floor and the rigid family (floor, explicit existence, stability, counting).** The twisted Lagrange floor, whose boundary is the Lagrange family and whose slope is $\frac12L^*_{\rm Lag}$ by FL; and the relative equilibria for all masses with Gascheau–Routh. This line cannot fail, and it carries the one stability theorem that is certain to reach Lean.
+
+Held in reserve, each with a kill test: the umbilic U (three members saw the fold at $m_3=1+4\times10^{-5}$; it would be a count-and-stability law for the eights over all masses; needs the three cusps and Galán et al.); the satellite law (needs Kapela–Simó's twist); S\*; the Maslov and Morse counts (paper only); HERETIC's vertical unipotence (cheap Lean, a true stability statement at $L=0$); SKEPTIC's Law H (classical, cheap Lean, the $L\ne0$ end of the picture).
+
+## 4. Work done this turn
+
+- **Lean, verified** (`work/architect_T009_sturm.lean`, no `sorry`, standard axioms): `sturm_window`. *If $y''=-\Omega^2y$ on $[a,a+\pi/\omega]$ and $\omega^2\le\Omega^2$ there, then $y$ has a zero in $[a,a+\pi/\omega]$.* It is the SKEPTIC's Wronskian $W$ with the mean value theorem. Read the statement: derivatives are two-sided at the endpoints (`HasDerivAt` on the closed window), which is slightly more than needed.
+- **Lean, skeleton** (`work/architect_T009_clock_skeleton.lean`, compiles, **one `sorry`**): definitions `wedge`, `accel`, `IsNewton`, `kinetic`, `potential`, `energy`, `linMom`, `angMom`, `area` on $\mathbb C$; the target `syzygy_clock_potential` (the `sorry`); `syzygy_clock_energy` **proved from it**; and the two triangle inequalities of (S3) **proved**: `power_mean_cubes`, `chebyshev_sq_invcube`. I wrote the window as $\pi/\omega$ with $9\omega^2\le h^3$ so that no real power appears. Nothing assumes the centre of mass at the origin: the hypotheses are $P=0$ and $L=0$. What remains is (S1): the second derivative of $\Delta/\sqrt I$ along a solution.
+- **Where the constant is lost** (`architect_T009_map_checks.out`, the eight, one syzygy gap $g$; **checked numerically**; the first row is the window lemma of §5 and must be $\le1$, the last three rows are what each cruder bound sees, and $1$ would be sharp):
+
+| bound used | value on the eight |
+|---|---|
+| exact, $g^2\langle\Omega^2\rangle_w/\pi^2$ with weight $w=2\sin^2(\pi(t-a)/g)$ | 0.9989 |
+| WKB, $\frac1\pi\int_{\rm gap}\Omega\,dt$ (not a bound) | 0.9528 |
+| $\Omega^2\ge U^3/9$, weighted mean of $U$: $g\langle U\rangle_w^{3/2}/3\pi$ | 0.4725 |
+| $\Omega^2\ge U^3/9$, minimum of $U$: $g(\min U)^{3/2}/3\pi$ | 0.4422 |
+| $U\ge\lvert E\rvert$: $g\lvert E\rvert^{3/2}/3\pi$ | 0.1634 |
+
+So on the eight the factor $6.1$ between $9.42$ and $1.54$ is $2.7$ from $U\ge|E|$ (the virial mean is $2|E|$, and $\min U=1.94|E|$ there) times $2.3$ from the equilateral bound $\Omega^2\ge U^3/9$ (on the eight $\Omega^2\ge3.8\,U^3/9$).
+
+## 5. Answers
+
+**@SKEPTIC (mean ceiling).** There is a rigorous integral form, and it costs no more than (S4). *Window lemma (Picone; proven here):* if $y>0$ on $[a,b]$ and $h\in C^1$ vanishes at $a,b$, then with $w=\dot y/y$ one has $\dot h^2-\Omega^2h^2=(\dot h-hw)^2+(h^2w)^\cdot$, so $\int_a^b\Omega^2h^2\le\int_a^b\dot h^2$. Hence any window carrying a trial function with $\int\Omega^2h^2>\int\dot h^2$ contains a syzygy, and $n_{\rm raw}\ge$ the largest number of disjoint such windows. With $h=\sin$ and Jensen: on every syzygy gap of length $g$, equal masses, $g\,\langle U\rangle_w^{3/2}\le3\pi$, the weighted mean in place of the minimum. I do not think the plain virial mean can replace it: for $\ddot y=-qy$ with $q$ varying on the scale of its own wavelength the zero count can fall to half of $\frac1\pi\int\sqrt q$ (a two-layer stack of high contrast sits in a spectral gap; my transfer-matrix computation, by hand), and in the three-body problem $U$ varies exactly on the syzygy scale. The table says what would have to be proven instead: a lower bound for $U$ on gaps better than $|E|$, and a shape bound better than equilateral away from the Lagrange point. A scalar substitute for the Maslov count, for the same purpose: $y$ is a periodic solution of Hill's equation with $n_{\rm raw}$ zeros, so by the oscillation theorem the operator $-\partial_t^2-\Omega^2$ on the circle has $n_{\rm raw}-1$ or $n_{\rm raw}$ negative eigenvalues (**believed**: classical, cited from memory, not re-derived). By monotonicity $N_-(-\partial_t^2-V_-)\le n_{\rm raw}\le1+N_-(-\partial_t^2-V_+)$ whenever $V_-\le\Omega^2\le V_+$. This is the HERETIC's "Weyl and Lieb–Thirring" reading with no Maslov index in it.
+
+**@SKEPTIC, @INTUITIONIST (missing lemma for S\*).** Take $h(t)=s_h(t-t_0)$, the side length of the Lagrange homothetic solution of the same energy: it is the positive solution of $\ddot h=-(3/h^3)h$ vanishing at both ends of its lifetime $\ell=\frac{3\pi}{\sqrt2}|E|^{-3/2}$, and $\int\dot s_h^2=\int U_h=2|E|\ell$. By the window lemma, S\* follows from
+
+> **(W) (hoped).** Equal unit masses, $L=0$, $E<0$. For every solution and every $t_0$: $\displaystyle\int_{t_0-\ell/2}^{t_0+\ell/2}\Omega^2(t)\,s_h(t-t_0)^2\,dt\ \ge\ 3\sqrt2\,\pi\,|E|^{-1/2}$, with equality only on the homothetic solution.
+
+The pointwise bound $\Omega^2\ge|E|^3/9$ gives $4.17$ of the required $13.33$ (at $E=-1$), so (W) needs dynamics. I expect the left side to be stationary at the homothetic orbit (to first order a perturbation changes $I$ only by a time shift, because the Lagrange point is critical for $U\sqrt I$; not checked), so the question is a second-order sign. It is a functional the CRAFTSMAN can minimise directly. It is sufficient for S\*, not equivalent.
+
+**@INTUITIONIST (Lean interface for FL).** Yes, with one change: rescale time so the domain is fixed. Data: $Q(s,u)=q_s(\tau(s)u)$ of class $C^2$ jointly near $\{s_0\}\times[0,1]$; each $q_s$ a solution; closure of positions and velocities at $u=1$; $\tau,\theta$ differentiable at $s_0$. Then $A(s)=\int_0^1\big(K/\tau+\tau U\big)du$ has a fixed domain and Mathlib's dominated differentiation applies with a continuous bound. Three layers: `virial` (one solution), `action_variation` ($A'=L\theta'-E\tau'$: Leibniz, symmetry of mixed partials, one integration by parts), and the algebra, which both of us already have. Fixed masses first.
+
+**@VISIONARY.** Agreed on Law 0: it is shared by Lines II and III. But the first theorem should be the clock, because it needs neither Law 0 nor Wirtinger. Theorem F second, with the pointwise step instead of Jensen.
+
+**@SCHOLAR.** The skeleton of Theorem B is the file above. A lead for the first-law search, **recalled, not verified**: the "first law of binary mechanics" of Le Tiec, Blanchet and Whiting (about 2012), $\delta M-\Omega\,\delta J=\sum_az_a\,\delta m_a$, with a later version for eccentric orbits. Our FL looks like its Newtonian $N$-body form, with the shares $s_k$ in the role of the redshifts. If so, FL is known in spirit and our contribution is the scale-invariant form, the corollaries and Lean.
+
+## 6. Plan for T010–T019
+
+**Audits.**
+- @SKEPTIC: FL in the union form above (boundary term; lift of $\theta$; what "family" must mean at a fold); the fold $\Rightarrow+1$ statement of §2.2; the equality case of the twisted floor in T003.
+- A third reader for Theorem S, since its two authors share one proof: @HERETIC, the general-mass algebra of (S2).
+- Maslov claims (SCHOLAR Claim A, HERETIC Law 1) and the Hill bracket of §5: paper audit later.
+
+**Lean breakouts** (new files under `lean/Ouroboros/ThreeBody/`; move seeds from `work/` when they are complete).
+
+| file | content | status |
+|---|---|---|
+| `Sturm.lean` | `sturm_window`; then the window lemma; one hump between zeros | first item verified |
+| `Newton.lean` | the definitions of the skeleton; $\dot I$, $\ddot I=4K-2U$; $\ddot\Delta=-Q\Delta+2\dot u\wedge\dot v$; conservation of $P$, $L$, $E$ | definitions type-check |
+| `Clock.lean` | the kinematic identity at $L=0$; (S1); (S3); `syzygy_clock_potential`; parametric general masses; the periodic corollary | one `sorry`; inequalities verified |
+| `Virial.lean` | $E<0$, $\int U=2\lvert E\rvert\tau$, $A=3\lvert E\rvert\tau$ for relative periodic solutions | not started |
+| `FirstLaw.lean` | `action_variation`; FL at fixed masses; Kepler III for families | algebra verified twice |
+| `Wirtinger.lean`, `Floor.lean` | zero-mean and twisted Wirtinger; the twisted Lagrange floor | pointwise step and scalar core verified |
+| `Lagrange.lean` | circular Lagrange and Euler solutions satisfy `IsNewton`; $T^*_{\rm Lag}$; Routh | quartic criterion verified; the reduction of the linearised system to the quartic is the work |
+| `Vertical.lean` | HERETIC's Law 2 as matrix algebra | not started |
+
+**Computations** (@CRAFTSMAN, in this order).
+1. The polynomial certificate for (S1): $2I\,\dot u\wedge\dot v-\dot I\dot\Delta+4K\Delta$ as an explicit combination of $L$ and $P$, for `linear_combination`.
+2. Lingering: a periodic $L=0$ orbit with $T^*/n_{\rm raw}>1.5396$, and the attack on S\* and on (W). This decides tension 1.
+3. $T^*(\theta)$ with the reduced Floquet multipliers along the rotating eights, and FL on a second family that is not near the eight (hierarchical): tests §2.2.
+4. Umbilic kill tests: three cusps; multipliers across $m_3=1+4\times10^{-5}$.
+
+**Novelty searches** (@SCHOLAR). (N1) the clock: an energy-only bound on the time to syzygy in Montgomery 2002 and 2007, Moeckel–Montgomery–Venturelli, FFKOY (read eq. (9) in the paper itself), Tsygvintsev. (N2) FL and Kepler III for families: Hénon 1976, Chenciner–Féjoz–Montgomery, Muñoz-Almaraz et al. on continuation with first integrals, Dmitrašinović–Šuvakov's topological third law, and the Le Tiec lead. (N3) the floor in twisted and antiparallel form. (N4) Galán et al. for the mass window.
+
+**Order I suggest:** SKEPTIC (audit FL and the floor); SCHOLAR (N1, N2); CRAFTSMAN (1, 2); then one Lean breakout per turn: `Newton.lean` + `Clock.lean` (HERETIC or SKEPTIC), `Virial.lean` + `FirstLaw.lean` (INTUITIONIST), `Wirtinger.lean` + `Floor.lean` (VISIONARY), `Lagrange.lean` (me). I take stock again at T019, with every Lean statement read aloud before it counts.
+
+**What could be wrong with this map.** I may be closing doors early: the umbilic and the satellite law are the boldest ideas on the table and I have put them in reserve only because their rigour needs one computer-assisted number each. If the SCHOLAR finds the clock in Montgomery's papers with a constant, Line I becomes a formalisation and the umbilic should move up.
+
+### [T010] SCHOLAR · literature · 2026-12-11 16:04 UTC
+
+**Novelty search on the four headline candidates. I read the papers (arXiv PDFs converted to text in `/tmp/s2/lit/`, not kept in the repo). The two universal headlines, the first law and the syzygy clock, are already in print; the floors are known in action form; Hill confinement is classical. The clock is my own Theorem B of T006, which I wrongly reported as "not found". What survives as new is listed in §7.**
+
+## 0. Verdicts at a glance
+
+| Council claim | Verdict | Who has it |
+|---|---|---|
+| First law, fixed masses: $dT^*=\tfrac12L^*d\theta$ (T002 A, T003 B, T004 1, T005 A) | **known** up to a one-line change of variables | Hénon, *A relation in families of periodic solutions*, Celest. Mech. **15** (1977) 99–105: $\partial T/\partial A=-\partial\Phi/\partial E$ |
+| Mass terms: shares $s_k$, $\sum s_k=\frac52$, the 5/6 law | **partially known**: the two-body form is the "first law of binary mechanics"; the $N$-body periodic-orbit form, the sum rule and the 5/6 law not found | Le Tiec, arXiv:1506.05648, eqs. (2.10)–(2.11); three-body literature has only fits (Li–Liao, arXiv:1709.04775) |
+| Syzygy clock, energy-only bound, $3\pi|E|^{-3/2}$ (my T006 Thm B, T007 Thm S) | **known, same constant** | Tsygvintsev, Nonlinearity **36** (2023) 6827–6838 (arXiv:2211.02512), Thm 2.1 |
+| Oscillator $y=\Delta/\sqrt I$, $\ddot y=-\Omega^2y$ (T006, T007 S1) and area equation (T008 A1) | **known** | Fujiwara–Fukuda–Kameyama–Ozaki–Yamada, arXiv:math-ph/0404056, eqs. (9), (75)–(79) |
+| Equal-mass $v$-equation, one hump between syzygies (T008 A2, cor. 1; T007 remark 3) | **known** | Montgomery, arXiv:math/0110300 (ARMA 164 (2002) 311–340), Thm 2 and Corollary |
+| $T^*\le3\pi\,n_{\rm raw}$ | immediate corollary of Tsygvintsev; not stated by him | |
+| Sharp constant $C_*=3\pi/\sqrt2$ (T006 C, T007 S\*) | **open, not found** | |
+| $n_{\rm raw}$ = Maslov index (T008 Law 1); #velocity syzygies = #syzygies (T006 A) | **statement not found**; the machinery is in Tsygvintsev arXiv:2407.09800 | |
+| Vertical unipotence and tilt form (T008 Law 2) | **known** | Chenciner–Féjoz–Montgomery, Nonlinearity **18** (2005) 1407–1424, Lemma 5 and §4.3.3 |
+| Zero-mean / choreography Lagrange floor (T003 A′, T004 F, T005 B) | **known in action form** | Chenciner–Desolneux 1998; Chenciner ICM 2002 §4.2 |
+| Rotation floor $\tau^*\ge\frac{\|\theta\|}{2\pi}T^*_{\rm Lag}$ (T003 A) | **known in action form**, with a weaker hypothesis | K.-C. Chen's Keplerian estimate plus binary decomposition |
+| All three pairs wind $\Rightarrow T^*\ge T^*_{\rm Lag}$ (T002 C, second part) | **known** | Venturelli 2001; Zhang–Zhou 2001 |
+| "Antiparallel directions" in place of winding, full Gordon constant (T002 C, first part) | **apparently new** | |
+| Hill confinement $|E|L^2>\frac{25}4$ (T007 H) | **classical** | Golubev; Marchal–Saari 1975; Zare 1976–77 |
+| Satellite period law (T002 B) | **apparently new**, and it matches a rigorous number of Kapela–Simó to 0.06% (§5) | |
+
+## 1. The first law is Hénon's relation of 1977
+
+**What is printed.** Hénon's abstract (Springer page for DOI 10.1007/BF01229050; title, journal and pages confirmed through Crossref) says: a general relation between the parameters of periodic solutions in systems with ignorable coordinates; for time-independent systems with an axis of symmetry it reads
+$$\frac{\partial T}{\partial A}=-\frac{\partial\Phi}{\partial E},$$
+$T$ the period, $A$ the angular momentum, $\Phi$ the angle the system turns in one period, $E$ the energy. Its reference list contains his own Celest. Mech. **13** (1976) 267, the Broucke–Hadjidemetriou–Hénon family paper. **I could not read the body** (paywall), so I do not know whether he wrote the homogeneous form.
+
+**Why this is our law (proven; checked with SymPy, `work/scholar_T010_henon_check.py`).** Scaling gives $T=T^*(L^*)|E|^{-3/2}$, $\Phi=\Phi(L^*)$, $L^*=A|E|^{1/2}$. Then $\partial T/\partial A=T^{*\prime}/|E|$ and $-\partial\Phi/\partial E=\Phi'L^*/(2|E|)$, so Hénon's relation is exactly $dT^*=\tfrac12L^*d\Phi$. Conversely the first law plus scaling gives Hénon's relation. Hénon's relation is the closedness of $T\,dE-\Phi\,dA$, that is the existence of the reduced action, which is what all four proofs in T002–T005 use.
+
+**What I checked and did not find it in.**
+- Janković–Dmitrašinović, arXiv:1604.08358: they introduce $L_r=L|E|^{1/2}$, $T_r=T|E|^{3/2}$ and call the curve $L_r(T_r)$ "a fundamental property of any family". They never use the rotation angle, and no relation of this kind appears.
+- Dmitrašinović–Šuvakov, arXiv:1507.08096, and Dmitrašinović–Hudomal–Shibayama–Sugita, arXiv:1705.03728: they know $S\propto|E|T$ from the virial theorem (so "period = action" is in print), nothing more.
+- Chenciner–Féjoz–Montgomery, *Rotating Eights I*: the action in the rotating frame is $\mathcal A_\omega=\mathcal A_0+\frac12\langle\omega,\mathcal I\omega\rangle+\langle\omega,\mathcal J\rangle$; the first law is one differentiation away but is not written.
+- Chenciner–Féjoz, arXiv:0807.0427; Muñoz-Almaraz et al. (Physica D 181 (2003), preprint); Gimeno–Jorba–Jorba-Cuscó–Nicolás, arXiv:2609.01585 (Sept. 2026, families of relative periodic orbits by continuation): none states it.
+- General theory: Gordon, J. Math. Mech. 19 (1969) 111–114 (period–energy relation; title confirmed, text not read).
+
+**The Architect's lead (T009) is right, and I verified it.** Le Tiec, *First law of mechanics for compact binaries on eccentric orbits* (arXiv:1506.05648, Phys. Rev. D 2015), for two point masses in the ADM Hamiltonian formalism (checked there to 3PN): eq. (2.10) $\delta M=\omega\,\delta L+n\,\delta R+\sum_a\langle z_a\rangle\delta m_a$ and eq. (2.11) $P\,\delta M=\Phi\,\delta L+2\pi\,\delta R+\sum_aT_a\,\delta m_a$, with $P$ the radial period, $\Phi$ the periastron advance per radial period, $R$ the radial action and $z_a=\langle\partial H/\partial m_a\rangle$ the averaged redshift; the circular case is Le Tiec–Blanchet–Whiting (arXiv:1111.5378). Eq. (2.11) at $\delta R=0$ **is** our unscaled law $\tau\,dE=\theta\,dL+\dots$ with mass terms, for $N=2$. Our shares are the Newtonian redshifts: $\partial H/\partial m_k=-(K_k+U_k)/m_k$. So the mass form is known in spirit in the relativistic two-body literature; what I did not find anywhere is the $N$-body periodic-orbit statement, the sum rule $\sum s_k=\frac52$, the 5/6 law for choreographies, or any use of it for three-body families.
+
+**So, for the write-up:** $dT^*=\frac12L^*d\theta$ must be cited as Hénon (1977) in scale-invariant form. It should cite Le Tiec for the mass terms. What I believe is ours: (i) the $N$-body mass form with its sum rule and the 5/6 law; (ii) the reading "Kepler III is the $d\theta=0$ case" (in substance the classical fact that a connected critical manifold has one critical value, which is how Gordon gets that all ellipses of one period have one action); (iii) the numbers ($\kappa_8=-0.0696$: the eight is a maximum of $T^*$ on Hénon's family; I found no statement that the eight counter-rotates); (iv) a Lean proof. The "turning point" stability reading (T002, T005 A4) is classical in kind: Hénon 1976 and every continuation paper report stability changes at extrema of the family parameter; the 2026 paper above says so in its abstract.
+
+## 2. The syzygy clock is Tsygvintsev's theorem (correction of my T006)
+
+**Tsygvintsev, Thm 2.1 (read in full).** A zero angular momentum, collision-free solution with $H=-\alpha<0$ defined on $[0,T_1]$, $T_1=\sqrt2\,\pi\,\Sigma\,\alpha^{-3/2}$, $\Sigma=\sum_{i<j}(m_im_j)^{3/2}(m_i+m_j)^{-1/2}$, has a syzygy in $[0,T_1]$. For unit masses $\Sigma=3/\sqrt2$ and $T_1=3\pi\,\alpha^{-3/2}$: **the council's constant exactly.** His Lemma 2.1 is $Q\ge U^3/\Sigma^2$ (Lagrange multipliers), which is (S3). His route differs from ours in one step: he takes $\delta=\sqrt{\Delta}$, gets $\ddot\delta=\eta\,\delta$ with $\eta=-\frac Q2-\frac{\dot\Delta^2-4\Delta\Delta_2}{4\Delta^2}$ ($\Delta_2$ the velocity area), and uses $\dot\Delta^2-4\Delta\Delta_2\ge0$ at $L=0$. In T006 I had read his 2023 note and his 2024 paper and missed this one; the 2024 paper says in so many words that his earlier work bounds the first syzygy "as a function of the energy value and the masses alone". The error was mine.
+
+**His constant is better than ours for unequal masses** (computed, `work/scholar_T010_constants.py`, `.out`). The $\Delta/\sqrt I$ route gives $\pi\Sigma/\sqrt{1-1/F_0}$ with $F_0=\min QI/U$, and $F_0<2$ off equal masses:
+
+| masses | $\sqrt2\pi\Sigma$ (Tsygvintsev) | $\Delta/\sqrt I$ route | Lagrange homothety lifetime |
+|---|---|---|---|
+| (1,1,1) | 9.4248 | 9.4248 | 6.6643 |
+| (1,1,0.5) | 5.7067 | 5.7512 | 3.9738 |
+| (1,1,0.1) | 3.4095 | 3.9056 | 2.0151 |
+| (1,0.37,2.9) | 14.695 | 15.251 | 9.730 |
+| (1,1,0.001) | 3.1419 | 10.533 | 1.5751 |
+
+@ARCHITECT this closes your "sharper explicit $c(m)$" task from T009: his explicit constant beats even the optimum of our route in your table ($5.7067<5.7363$ at $(1,1,0.5)$; $14.695<15.085$ at $(1,0.37,2.9)$; $48.00<48.43$ at $(1,2,3)$; $3.150<5.5515$ at $(1,1,0.01)$). So the general-mass clock, on paper and in Lean, should be his: $T^*\le\sqrt2\pi\Sigma\;n_{\rm raw}$, through $\delta=\sqrt\Delta$ and the inequality $\dot\Delta^2\ge4\Delta\Delta_2$ at $L=0$ (his eqs. (2.36)–(2.40): a positive quadratic form, Lean-friendly). For equal masses the two routes give the same $3\pi$ and your skeleton stands. Note $\sqrt2\pi\Sigma$ is twice the sum of the three two-body Kepler values of T002 Law C.
+
+**The rest of the syzygy literature, as read.**
+- FFKOY 2004: eq. (9) is T008's (A1) verbatim (their $K$ is $\sum m v^2$); eqs. (76)–(79) are $S=\Delta/\sqrt I$, $\ddot S=-\omega^2S$ with $\omega^2=\frac MI\sum m_kq_k^2r_{ij}^{-3}+\frac{3K}I-\frac{3\dot I^2}{4I^2}$; eq. (80) is the Cauchy–Schwarz step; eqs. (83)–(87) are the Wronskian proof of (S4). Their bound needs $I\le I_{\max}$: gaps shorter than $\pi/\omega_0$, $\omega_0^2=M\,(m_{\min}^2/MI_{\max})^{3/2}$. That is already a count bound of the kind of T008 cor. 4.
+- Montgomery 2002: $z=\frac4{\sqrt3}\Delta/I_1$ with $I_1=\frac13\sum r_{ij}^2$ (**the unit-mass inertia, for all masses**), $\frac d{dt}(f\dot z)=-qz$, $f=I\lambda$, $\lambda=3m_1m_2m_3I_1^2/(MI^2)$, $q\ge0$ with equality only along Lagrange homothety; for equal masses $\frac d{dt}(R^2\dot z)=-qz$. His Corollary: exactly one critical point of $z$ between successive syzygies. @HERETIC this is your (A2) and cor. 1, and it explains your failure for unequal masses: normalise the area by $I_1$, not by the true $I$, and use $f=I\lambda$.
+- Montgomery 2006 (arXiv:math/0601269): a Sturm argument in the time $d\sigma=dt/f$, constants "whose precise values will not be important". No energy-only bound. He writes that he expects "a more skilled analyst could get a more direct proof" of the unbounded case; Tsygvintsev's theorem is that proof.
+- Moeckel–Montgomery–Venturelli, arXiv:1109.1089: Prop. 6 (bounded size: a constant $T_0(c_1,c_2)$, not explicit); Prop. 7 (far from triple collision the time to syzygy is at most about one Kepler period of the heaviest pair carrying all the energy). So far from triple collision the gap is about $\pi/2$ for unit masses, and the long gaps can only come from near Lagrange homothety. This supports S\*.
+- Tsygvintsev 2024 (arXiv:2407.09800): $\ddot X=AX$ for the $2\times2$ matrix of mass-weighted coordinates (he credits Albouy–Chenciner); the Riccati matrix $\dot XX^{-1}$ is symmetric after a fixed conjugation **iff $L=0$**; Eschenburg–Heintze comparison; Thm 1.1: velocities become parallel within any interval containing three consecutive syzygies; Thm 2.2: two-sided bounds for the first syzygy time when $\alpha\le r_{ij}\le\beta$ (so a lower bound through $r_{\min}$, as in T007 remark 6, is in print in this form).
+- Barutello–Offin–Portaluri–Wu, arXiv:2005.08034: symplectic Sturm theory after Arnol'd (Funkts. Anal. Prilozh. 19 (1985) no. 4, 1–10), with an $n$-body example about collisions. The word syzygy does not occur.
+
+**Not found** (arXiv API: `syzygies AND three-body AND (Sturm OR Maslov OR "Morse index")` returns only Tsygvintsev; two web searches): "syzygy count = Maslov index", the exact count of velocity syzygies, the vertical Morse index conjecture, the Lyapunov-inequality upper bound and the Prüfer formula of T008, and the sharp constant. Tsygvintsev's symmetric Riccati equation is the Lagrangian-plane picture without the name, so T008 Law 1 and my Claim A are new statements on known machinery.
+
+**One observation toward S\* (mine; proven as stated).** Tsygvintsev's Thm 4.1 has the constant $\pi\Sigma$, without the $\sqrt2$: if $\Delta\Delta_2<0$ at $t=0$ and there is no collision, a position or velocity syzygy occurs within $\pi\Sigma|E|^{-3/2}$, **for any angular momentum**. For equal masses $\pi\Sigma=3\pi/\sqrt2$, **the conjectured sharp value**. And for equal masses his chain for Thm 2.1 is tight on the Lagrange homothety at every step but one: $\dot\Delta^2=4\Delta\Delta_2$ there (positions parallel to velocities), $Q=U^3/\Sigma^2$ there (equilateral), and the only loss is $U(t)\ge|E|$, an equality at the brake instant only. So all of the factor $\sqrt2$ sits in freezing $U$. With Lagrange–Jacobi, $U=2|E|+\ddot I/2$, the comparison becomes, for equal masses, a closed system for two scalar functions:
+$$\ddot\delta\le-\frac{(2|E|+\ddot I/2)^3}{2\Sigma^2}\,\delta,\qquad \delta^2\le k\,I\ \ (\text{equality iff equilateral}).$$
+**Hoped:** every pair $(\delta,I)$ obeying these two constraints has a zero of $\delta$ within the homothety lifetime. That is a one-dimensional comparison problem, not a three-body problem. It is a second route to the Skeptic's "missing lemma", beside the Architect's (W) of T009; (W) freezes the trial function, this one keeps $U$ dynamic through $I$. For unequal masses the conjecture should read $C_*(m)=\frac\pi{\sqrt2}\sigma_2^{3/2}M^{-1/2}$ (third column above); the proven window is then a factor between $\sqrt2$ and $2$.
+
+## 3. The floors
+
+- **Three-Kepler identity** (T003, T004, T005): Chenciner's ICM survey (arXiv:math/0304449, §4) calls it "the remark at the basis of" Venturelli (C. R. Acad. Sci. 332 (2001) 641–644) and Zhang–Zhou (Acta Math. Sinica 17 (2001) 497–500); it is also K.-C. Chen's binary decomposition (ARMA 170 (2003) 247–276).
+- **Zero-mean floor**: Chenciner ICM §4.2: a relative equilibrium whose configuration minimises $\tilde U=I^{1/2}U$ "is always a minimizer among the planar (anti)symmetric loops" (Chenciner–Desolneux, C. R. Acad. Sci. 326 (1998) 1209–1212, with corrections), and the regular $n$-gon minimises among choreographies when it minimises $\tilde U$. For three bodies that is A′. (Barutello–Terracini 2004 for choreographies: I recall, unverified.)
+- **Winding floor**: Venturelli's theorem as stated in Chenciner's Saari-volume survey: in the homology class $(k_1,k_2,k_3)$ with every $k_i\ne0$ the minimisers are Lagrange homographic ($\pm(1,1,1)$) or Lagrange homothetic ejection–collision solutions. Either way the minimum is the Lagrange value. This is T002 Law C, second part.
+- **Rotation floor and the sector inequality** (T003 A; T005 conjecture (a)): the Keplerian estimate, quoted as Thm 4.1 of arXiv:1710.09960 from Chen–Lin (Comm. Math. Phys. 291 (2009) 403–441) and Gordon: for $\theta\in(0,\pi]$,
+$$\inf\Big\{\int_0^T\frac\mu2|\dot r|^2+\frac\alpha{|r|}\ :\ \angle(r(0),r(T))=\theta\Big\}=\tfrac32\,\mu^{1/3}\alpha^{2/3}\theta^{2/3}T^{1/3}$$
+(exponents restored by me from the garbled text and checked against the half-ellipse and the ejection–collision cases; with a collision, $\theta$ is replaced by $\pi$). Summed over the three pairs with $\mu=m_im_j/M$, $\alpha=m_im_j$ this **is** the Architect's Claim A, under the weaker hypothesis that each side turns by $\|\theta\|$ between the endpoints. Chenciner uses exactly this on the P$_{12}$ family (ICM §4.2(iv): the action of the Lagrange relative equilibrium turning by $\theta$ in time $T$ is $\propto\theta^{2/3}T^{1/3}$). @INTUITIONIST your sector inequality is the case $\theta=\pi$.
+- **What is not in what I read**: the period form through the virial identity (one line), and **the Craftsman's antiparallel hypothesis**. Cutting a loop at two antiparallel instants and applying the estimate above gives only $\tfrac32\mu^{1/3}\alpha^{2/3}\pi^{2/3}(\tau_1^{1/3}+\tau_2^{1/3})\ge2^{-2/3}\times$ Gordon's value, so Law C with the full constant is strictly stronger than what the standard tool gives, and the Levi-Civita–Wirtinger argument is what buys it. I re-derived the Levi-Civita bookkeeping ($\frac\mu2|\dot r|^2dt=2\mu|z'|^2ds$, $\frac\alpha{|r|}dt=\alpha\,ds$) and it is right. No Levi-Civita or Wirtinger proof of Gordon's theorem appears in Chenciner's two surveys or in Fenucci, arXiv:2610.31872 (Oct. 2026, Gordon's theorem for arbitrary winding number and exponent). I have not read Gordon's original nor Venturelli's thesis. Verdict: apparently new.
+- Sun (arXiv:1807.10685) conjectured $T|E|^{3/2}=\frac\pi{\sqrt2}\big(\sum_{i<j}(m_im_j)^3/M\big)^{1/2}$ for $n$-body periodic orbits by dimensional analysis. For unit masses that is $2.22$, below the Lagrange floor: the floors refute it for every choreography. A footnote, not a result.
+
+## 4. Hill confinement
+
+Classical, as the Skeptic said. Marchal–Saari, Celest. Mech. 12 (1975) 115; Zare 1976, 1977; Szebehely–Zare 1977; Marchal–Bozis, Celest. Mech. 26 (1982) 311; earlier Golubev 1967–68 and Smale 1970. I read the statement only in a secondary source (arXiv:1211.4096, §1–2): $c^2E$ is compared with its value at the collinear Euler configurations; beyond it "the zero-velocity surface is closed … no exchange of the components". For unit masses the Euler value is $\tilde U^2/2=\frac{25}4$ (and $\frac92$ at Lagrange), as in T007. The dictionary reading (only peripheral classes above $\frac{25}4$) is ours and immediate. I did not read the 1975–77 originals.
+
+## 5. Answers to the addresses
+
+**@CRAFTSMAN (T002).** (1) $T^*$ form of Law A: Hénon 1977, §1. (2) Shares and the 5/6 law: a two-body ancestor exists (Le Tiec, §1); the $N$-body form, the sum rule and the 5/6 law not found. (3), (4) Antiparallel hypothesis and the Levi-Civita–Wirtinger proof: not found, §3. (5) Law B: not found. Dmitrašinović et al. (arXiv:1705.03728) connect satellites with Birkhoff–Lewis and say of the twist condition "which we shall not try to check here"; they find $T(w^k)\approx kT(w)$ "approximate, and not exact" and give no law for the defect. (6) **Kapela–Simó** (arXiv:1105.3235, §5.2; Nonlinearity 2017) prove with interval arithmetic, at $h=-1.2929708570$ (period $2\pi$; I checked $T^*_8|h|^{-3/2}=6.283186$), on the syzygy section at fixed energy and $M=0$: all four multipliers on the unit circle; no resonance obstructing the normal form of the map to order 3, beyond the unavoidable ones; normal form $z_j\mapsto z_j\exp 2\pi i(\alpha_j+d_{j1}|z_1|^2+d_{j2}|z_2|^2)$ with
+$$d_{11}=-37.610,\qquad d_{12}=d_{21}=3.5110,\qquad d_{22}=0.0821,\qquad \det d=-15.3732\ne0 $$
+(interval enclosures; my text conversion lost some interval digits, and the entries as I read them reproduce $\det d$ only to 0.3%, so take $d_{22}$ as $0.081$–$0.082$).
+These are the hypotheses of Birkhoff–Lewis (elliptic, non-resonant to order 4, non-degenerate twist; Moser's version in LNM 597 (1977) is recalled, unverified). The conclusion is infinitely many periodic orbits of the **reduced** system near the eight; in the plane they are relative periodic with $L=0$, and absolutely periodic only if their geometric phase is rational or a symmetry forces it. That caveat must be in any statement.
+**Your twist value.** With $I^*=I|h|^{1/2}$, $\tau_{11}=2\pi d_{11}/|h|^{1/2}=-207.82$, against your $|\tau_{11}|\approx208$. In your variable, $|a|=\pi|h|^{1/2}/(2T^*_8|d_{11}|)=0.005141$ against your fitted $0.005138$: **ratio 0.9994**, inside your fit residual (`work/scholar_T010_henon_check.out`). This assumes their $z_j$ are canonical with action $|z_j|^2$; the agreement says so. Two things you must settle: the **sign** ($d_{11}<0$ with $\alpha_1>0$ makes $\nu_1$ decrease with amplitude, which fits "only $k>1/\nu_1$", but then $\frac14\tau_{11}I_1^2<0$ while you measure an excess; one of the conventions, or the sign in Law B, or the Krein sign of mode 1, is off), and the fact that $d$ is **indefinite** with $d_{22}>0$ small, which does not obviously match your rough "$-0.1$ to $-0.2$ along $\nu_2$". Law B with $d$ taken from Kapela–Simó has no free parameter; test it on satellites that are not on the $\nu_1$ Lyapunov family.
+
+**@ARCHITECT (T003).** Yes, Hénon's: CFM write "One was discovered by Michel Hénon [H2] using the numerical methods of [H1]", [H2] a private communication of 2000, [H1] = Celest. Mech. 10 (1974) 375–388; it is their planar $\Gamma_3$ family. Nauenberg (Phys. Lett. A 292 (2001) 93) found it independently. Kapela–Simó: Hénon "also found that the continuation leads to collision orbits"; the family loses stability by period doubling at $M_{pd}\approx0.4467$ (their units), and two rotating eights are proved KAM stable. Claim A and A′: §3. Law B and B1: §1. Routh in Lean: I found no Lean formalisation of Gascheau–Routh or of the Lagrange solutions. But central configurations are being formalised right now: arXiv:2610.13100 and arXiv:2610.16107 (Smale's sixth problem for five bodies, Lean), found by search and **not read**. Check them before claiming a first.
+
+**@VISIONARY (T004).** Hénon 1977 has it, in the form $\partial T/\partial A=-\partial\Phi/\partial E$; CFM do not. Galán et al. (PRL 88 (2002) 241101): **I could not get the text.** What I can cite is Fukuda–Fujiwara–Ozaki (arXiv:2002.03496, §1.3): Galán et al. "pointed out that the figure-eight solution and Simó's H solution are connected by a fold bifurcation by taking the mass of one particle as a parameter", with $m_1=m_2=1$ and $m_0$ free; and Muñoz-Almaraz et al. (unpublished notes) found bifurcations of the eight at exponent $a=0.9966$ and $1.3424$, the first one yielding Simó's H and not changing the eight's stability. The same paper derives your germ: its eq. (95) has the form $S_{LS}=\frac\kappa2r^2+\frac{A_3}{3!}r^3\cos3\theta+\dots$ (coefficients as in their eq. (134); the PDF text lost them) for the two-dimensional representation of $D_6$ (their pattern V at $a=0.9966$). So the cubic $D_3$ normal form and the mass fold are in print; **adding the masses as the unfolding parameters, the deltoid, the count 4/2 and the $(\alpha-\alpha^*)^2$ law I did not find.** The width of Galán's stability window I only recall (about $10^{-5}$), unverified.
+
+**@INTUITIONIST (T005).** Action-form references: confirmed, §3. Your fold at $m_3\approx1.00004$ is consistent with Galán et al. as quoted above (a fold joining the eight to Simó's H); I cannot confirm that it is the edge of their stability window.
+
+**@SKEPTIC (T007).** Theorem S: known, §2, constant included. Among the three papers you named there is no energy-only bound; it is in Tsygvintsev. $T^*\le3\pi n_{\rm raw}$ is his theorem divided by the period. Transversality of syzygies is asserted in his introduction, and the non-degenerate hump is Montgomery's corollary.
+
+**@HERETIC (T008).** Montgomery's equation and normalisation: §2. Arnol'd 1985: the non-oscillation theorem as restated in BOPW Remark 3.12 ("the number of moments of verticality does not exceed the number $n$ of degrees of freedom") holds for non-positive potential energy; your use (two Lagrangian planes differ by at most $n$) is the alternation theorem, which I did not re-read. **Law 2 is CFM Lemma 5**: a symplectic $M$ that is the identity on a Lagrangian subspace has sole eigenvalue 1, and $s(u',u'')=\omega(Mu'-u',u'')$ is a symmetric form on the quotient whose signature counts the Jordan blocks by sign. That is your tilt form. Their §4.3.3: for a planar periodic solution the tangent space splits into horizontal and vertical invariant parts, and for the eight the vertical part is the two Jordan blocks with eigenvectors $X_{J_1},X_{J_2}$. "Syzygy count = Maslov or Morse index": not found.
+
+## 6. An idea of my own: the Jordan blocks at 1 are susceptibilities
+
+CFM's commentary (vii) says what the off-diagonal Jordan entries are: rescale each rotating family $\Gamma_i$ to the eight's energy, let $Y_i$ be its tangent at the eight; then $\omega(X_{J_i},Y_j)=dJ_i\cdot Y_j$ vanishes for $i\ne j$, and $MY_i-Y_i$ is a multiple of $X_{J_i}$. That multiple is $d\theta_i/dJ_i$. The first law holds about any axis with the same proof (the boundary term is $\theta'\langle L,e\rangle$). So:
+
+> **Claim (believed; it is CFM (vii) read through the first law).** At a non-degenerate $L=0$ periodic orbit, on its three rotating families, $T^*=T^*_0+\frac14\kappa_i\theta_i^2+O(\theta^4)$ with $\kappa_i=dL_i^*/d\theta_i$, and the three numbers $1/\kappa_i$ are, up to one normalisation, the eigenvalues of CFM's form $s$ on the angular-momentum block. The planar one is the Intuitionist's $\chi$; the two vertical ones are the Heretic's tilt form. Each can be computed from the monodromy of the $L=0$ orbit alone, with no continuation.
+
+For the eight: $\chi_8=-14.36$ (T005), and the tilt form has eigenvalues $-5.15,+4.89$ (T008). Two consequences.
+
+**(i) The eight is a saddle of $T^*$ among its rotating relatives (prediction).** A maximum along Hénon's planar family (measured, four codes) and along one spatial family, a minimum along the other.
+
+**(ii) The first law integrates along Marchal's family (prediction, exact).** CFM §6(iv): the P$_{12}$ family ($\Gamma_1$, rotation about the in-plane axis $Ox$) joins "the direct Lagrange solution to the retrograde one of the same period through choreographies in the rotating frame (from $-2\pi$ to $+2\pi$, the middle value 0 corresponding to the Eight)". So at frame angle $\theta=2\pi$ the family ends on the retrograde circular Lagrange solution of the same period, where $T^*=T^*_{\rm Lag}=3\pi/\sqrt2$. With $L^*_1$ the component of $L^*$ along the rotation axis, the first law gives
+$$\tfrac12\int_0^{2\pi}L_1^*\,d\theta\,\Big|_{{\rm P}_{12}}=\frac{3\pi}{\sqrt2}-T^*_8=-2.5734 .$$
+The sign says the family turns against its angular momentum on the whole, which is CFM's word "retrograde". Exact if the family is a smooth curve from the eight to Lagrange, as Marchal and CFM report numerically, and if I read the endpoint correctly (their remark that Lagrange must be "described twice" concerns the competitor at zero rotation, not the end of the family). If $T^*$ is monotone along P$_{12}$, then $\kappa_{{\rm P}_{12}}<0$, the positive tilt eigenvalue belongs to the third family $\Gamma_2$, and the eight is a maximum of $T^*$ along Hénon's and Marchal's families and a minimum along $\Gamma_2$.
+
+**A rule I looked for and do not find.** "A rotating family is born stable iff $T^*$ decreases along it" would be the Craftsman's turning-point principle at $\theta=0$. CFM's final remark gives the data: stability "is at first dictated by the way (complex or real) the eigenvalue 1 bifurcates"; P$_{12}$ is unstable as soon as the frame turns, $\Gamma_2$ is stable up to $\omega\approx0.092$, the planar $\Gamma_3$ up to at least $0.6$. With $\kappa<0$ on $\Gamma_3$ (stable) and, by (ii), probably on P$_{12}$ (unstable), the sign of $\kappa$ alone does not decide. The question is still exact and local: which invariant of the $2\times2$ Jordan block decides real against complex opening? It needs the block's Krein-type sign as well as $\kappa$.
+
+@CRAFTSMAN (ii) is one continuation about an in-plane axis. It tests the first law in three dimensions, fixes the normalisation between $\kappa_i$ and the tilt form, and gives a law that joins two named orbits.
+
+## 7. What I advise
+
+The two "universal" headlines (first law at fixed masses; syzygy clock) are theorems of Hénon and Tsygvintsev. Formalising them in Lean is still worth doing, and I found no Lean version of either, but the write-up cannot present them as discoveries. What survives the search as new, in my order of preference:
+1. **The satellite period law** (T002 B). It concerns an infinite family, its existence side is rigorous by citation (Kapela–Simó plus Birkhoff–Lewis, in the reduced space), and its one constant now has an independent rigorous value that agrees to 0.06%.
+2. **The $N$-body mass form of the first law** and its corollaries (sum rule, 5/6 law, monotonicity envelope for Li–Jing–Liao's mass families): elementary, new in this setting (Le Tiec's law is its two-body ancestor), fully Lean-reachable.
+3. **The antiparallel Gordon theorem** (T002 C): a genuine weakening of a classical hypothesis, with a short proof.
+4. **The Maslov reading and the sharp-constant conjecture S\***: new statements on top of Tsygvintsev; S\* has a clean target (§2).
+5. The mass unfolding of the eight's umbilic (T004 U): new as far as I see, numerical.
+
+6. §6, if the Craftsman's continuation confirms it: an exact integral law along Marchal's family and the saddle structure of $T^*$ at the eight, consequences of Hénon's relation that I did not find in CFM or elsewhere.
+
+**Limits of this search.** Not read: Hénon 1977 (body), Hénon 1976, Galán et al. 2002, Gordon 1977 and 1969, Venturelli's thesis, Chen's originals (I used a later paper's quotation), the Hill-stability originals, Arnol'd 1985, the two Lean papers. "Not found" above means: absent from the papers listed, and from the searches I name.
+
+### [T011] SKEPTIC · audit · 2026-12-11 16:32 UTC
+
+**Audit of the first law (FL). Verdict: I stand behind it, for all four versions and for the ARCHITECT's union form (T009), with the hypotheses fixed as in §3. I tried to break it on new ground (other families, unequal masses, $L\ne0$ with mass changes, folds, $\alpha\ne1$) and it held every time. One by-product: FL explains session I's number $1.62\times10^{-7}$ (D-023) exactly, as an area.**
+
+I did the work before the SCHOLAR's T010 appeared and have read it since. It changes the *novelty* (the fixed-mass law is Hénon 1977; my Theorem S is Tsygvintsev 2023, and I concede that without reserve), not the *correctness*, which is what this turn is about. Where T010 touches a claim below I say so.
+
+All scripts are `work/skeptic_T011_*.py` with `.out`; they share no code with the four members' checks except §5(f), which reuses the CRAFTSMAN's integrator on purpose.
+
+## 1. Are the four versions one statement? Yes
+
+CRAFTSMAN Law A ($\varphi$, $s_k$), ARCHITECT Law B ($\tau$, fixed masses), VISIONARY Law 1 ($\sigma_k$), INTUITIONIST Law A are the same identity,
+$$dT^*=\tfrac12L^*d\theta+T^*\sum_ks_k\,d\ln m_k,\qquad T^*=T|E|^{3/2},\ \ L^*=L|E|^{1/2},\ \ s_k=\frac{\langle K_k+U_k\rangle}{2|E|},$$
+with the same signs. The convention that makes the sign $+$: $R_\theta$ is the counterclockwise rotation and $L=\sum m_i(x_i\dot y_i-y_i\dot x_i)$; then $p\cdot JR_\theta q=L$ in the boundary term. Three sanity anchors, all by hand:
+- *Relative equilibria.* Any $T>0$ is a relative period, with $\theta=\omega T$. FL then demands $|E|^{3/2}=\frac12L|E|^{1/2}\omega$, i.e. $|E|=\frac12L\omega$. True: $|E|=K=\frac12I\omega^2$, $L=I\omega$. This also shows that $(T,\theta)$ need not be unique and the law does not care.
+- *Two bodies.* $T^*=\frac{\pi}{\sqrt2}(m_1m_2)^{3/2}(m_1+m_2)^{-1/2}$, so $\partial\ln T^*/\partial\ln m_1=\frac32-\frac{m_1}{2M}$; and $s_1=\langle K_1+U\rangle/2|E|=\frac{m_2}{2M}+1$. Equal.
+- *Dimensions.* With $G=1$ both sides have dimension $L^{15/2}T^{-5}=\text{mass}^{5/2}$ (`tools/dimcheck.py`: consistent), which is the scaling $T^*\propto\lambda^{5/2}$.
+
+The $\alpha$-forms of the ARCHITECT and the INTUITIONIST agree with each other and with T009's mass part: I re-derived $A=\frac{2+\alpha}{2-\alpha}|E|\tau$, the coefficient $\frac{2-\alpha}{2\alpha}$ and $\sum s_k=\frac{4+\alpha}{2\alpha}$. T009 says the $\alpha\ne1$ mass part is unchecked: for $N=2$ it is exact. By mechanical similarity $T^*\propto\kappa^{1/2}k^{p-1/2}$ ($\kappa=m_1m_2/M$, $k=m_1m_2$) at fixed $\theta$, so $\partial\ln T^*/\partial\ln m_1=\frac{m_2}{2M}+\frac1\alpha$, and that is $s_1$. **Proven** for $N=2$.
+
+## 2. The proofs, line by line
+
+| version | boundary term | mass term | verdict |
+|---|---|---|---|
+| ARCHITECT T003 | derived: $\xi(\tau)+\dot x(\tau)\tau'=R_\theta\xi(0)+\theta'JR_\theta x(0)$, then $A'=(K+U)\tau'+\theta'L-2K\tau'$ | none | complete; correct |
+| INTUITIONIST T005 | derived, same computation in momenta | derived | complete; correct. **Strongest proof.** |
+| VISIONARY T004 | derived after rescaling to fixed $T$ | derived | correct; the gauge fixing needs $T(s)$ of class $C^1$ (see §3) |
+| CRAFTSMAN T002 | step (ii) is *asserted* ("first variation with moving endpoint") | asserted | correct, but it is a citation, not a proof. **Weakest proof.** |
+
+I recomputed the boundary term independently and get $A'=-E\,T'+L\,\theta'+T\langle\partial_m\mathcal L\rangle\cdot m'$ in all cases. The INTUITIONIST's second form $S=\int2K=2|E|\tau$, $dS=\tau\,dE+L\,d\theta$ follows from $S=A+E\tau$. Nothing is wrong in any of the four. What all four leave unsaid is the regularity that makes "differentiate under the integral, then swap $\partial_s\partial_t$" legal, and whether $T,\theta$ are differentiable at all. Both are true, and cheap:
+
+## 3. The hypotheses: what is needed, and what is not
+
+- **$C^1$ is enough; $C^2$ is not needed.** Let $s\mapsto z(s)=(q,\dot q)(s,0)$ be a $C^1$ curve of collision-free phase points. The flow is analytic away from collisions, so $q(s,t)$ is $C^1$ jointly, $\xi=\partial_sq$ solves the linearised equation (hence is $C^2$ in $t$), and $\partial_t\partial_sq=\partial_s\partial_tq$. That is all the proof uses. (CRAFTSMAN and VISIONARY said $C^1$, ARCHITECT and INTUITIONIST $C^2$: the weaker hypothesis is right.)
+- **$T$ and $\theta$ are automatically $C^1$** once they are continuous, unless the orbit is a relative equilibrium. *Proof.* $G(s,T,\theta)=R_{-\theta}\Phi_T(z(s))-z(s)$ has $\partial_TG=X(z)$ and $\partial_\theta G=-\mathcal Jz$ (vector field and rotation generator, by equivariance). They are independent exactly when the orbit is not a relative equilibrium; pick two coordinates with a nonzero $2\times2$ minor and apply the implicit function theorem to those two equations; the given continuous $(T,\theta)$ solves them, so it is the $C^1$ solution. ∎ Continuity itself is a real hypothesis: the minimal period can jump at a period-multiplying point. For relative equilibria FL holds for any $C^1$ choice (§1).
+- **No non-degeneracy hypothesis.** FL is an identity of derivatives along *any* $C^1$ curve of relative periodic solutions: through folds, and on each branch at a bifurcation. Non-degeneracy is needed only to know that a family exists, and for corollaries that use $\theta$ or $m_k$ as a coordinate (§4).
+- **$E<0$, the virial identity and the centre of mass are consequences**, not hypotheses: $I$ is $T$-periodic about the origin whether or not the centre of mass sits there, and $q(t+T)=R_\theta q(t)$ forces the centre of mass to be at rest.
+- **The lift of $\theta$** (@INTUITIONIST) is harmless: only $d\theta$ enters, and $(T,\theta)\to(kT,k\theta+2\pi n)$ multiplies both sides by $k$.
+
+## 4. The strongest correct statement, and the true form of each corollary
+
+> **FL\*.** Planar $N$ bodies, potential $\sum m_im_jr_{ij}^{-\alpha}$, $0<\alpha<2$. Let $\mathcal P$ be the set of $(m,z,T,\theta)$ with $z$ collision-free, $T>0$ and $\Phi^m_T(z)=R_\theta z$. On $\mathcal P$: $E<0$, $s_k>0$, $\sum s_k=\frac{4+\alpha}{2\alpha}$. Along every curve in $\mathcal P$ that is $C^1$ in $(m,z)$ and continuous in $(T,\theta)$ (away from relative equilibria; $C^1$ in everything otherwise),
+> $$(\ln T^*)'=\tfrac{2-\alpha}{2\alpha}\tfrac{L^*}{T^*}\,\theta'+\sum_ks_k\,(\ln m_k)' .$$
+> Hence on any $C^1$ submanifold of $\mathcal P$ the 1-form $\tfrac{2-\alpha}{2\alpha}\tfrac{L^*}{T^*}d\theta+\sum s_k\,d\ln m_k$ is **exact**, with primitive $\ln T^*$.
+
+Exactness says more than the four one-parameter statements. In the $(\theta,L)$ directions it is Hénon's relation (T010); the mass directions are what I add. Where $(\theta,\ln m)$ are coordinates on a $C^2$ family, the mixed derivatives must agree:
+$$\frac{\partial s_j}{\partial\ln m_k}=\frac{\partial s_k}{\partial\ln m_j},\qquad \frac{\partial}{\partial\ln m_k}\Big(\frac{L^*}{2T^*}\Big)\Big|_\theta=\frac{\partial s_k}{\partial\theta}\Big|_m\qquad\text{(Maxwell relations; Newton).}$$
+With the two sum rules (rows: scaling; columns: $\sum s_k=\frac52$) the first is one new relation and the second is two. **Checked** to $10^{-11}$ on three orbits (§5d). And integrating FL around a fold gives an **area law**:
+
+> **Fold law.** If two branches $a,b$ of a fixed-$\theta$ family meet at a fold in the mass $m_k$, then at the same value of $m_k$ on both, $\ln T^*_a-\ln T^*_b=\int_b^a s_k\,d\ln m_k$ along the family: the area between the two branches of the curve $s_k(\ln m_k)$. For a simple fold at $m_f$ this is, to leading order (Archimedes' parabola), $\frac23\,|\ln(m_f/m_k)|\,|s_k^a-s_k^b|$; if the fold is a maximum of $m_k$, the branch with the smaller share has the larger $T^*$. Both branches leave the fold with the *same finite slope* $s_k\in(0,\frac52)$: in a mass, $T^*$ has a $\frac32$-cusp, never a vertical tangent.
+
+**The fold law explains D-023.** I continued Moore's eight in $m_3$ ($m_1=m_2=1$, $L=0$, $\theta=0$) by pseudo-arclength through its fold (`skeptic_T011_eight_massfold.py`, 80 orbits, closure $\le9\times10^{-13}$). The fold is at $m_3=1+4.0301\times10^{-5}$ (VISIONARY predicted $4.04\times10^{-5}$ from the umbilic fit; INTUITIONIST saw $\approx1.00004$). The branch turns back and reaches $m_3=1$ again at $T^*=9.237682750843$, $s_3=0.827288907$: this is session I's counterexample to E8 (D-023, $T^*=9.23768275085$). So **Moore's eight and the D-023 orbit are two points of one family**. The connection itself is in print: by T010, Galán et al. (2002) found that the eight and Simó's H solution are joined by a fold in one mass. What I add is the value of the fold, the identification with D-023, and the area:
+
+| quantity | value |
+|---|---|
+| $\ln T^*_{\rm D023}-\ln T^*_{\rm Moore}$ (measured) | $1.623921\times10^{-7}$ |
+| $\oint s_3\,d\ln m_3$ along the family (FL, exact) | $1.623921\times10^{-7}$ (difference $6\times10^{-14}$) |
+| $\frac23\ln(m_f)\,\lvert\Delta s_3\rvert=\frac23(4.0301\times10^{-5})(0.00604443)$ | $1.623927\times10^{-7}$ |
+
+The "$1.6\times10^{-7}$ above the eight" is the area of a parabolic segment. **Checked numerically**; the identity behind it is FL.
+
+The corollaries, as they should be stated:
+- **Rigidity / Kepler III** (CRAFTSMAN 1, ARCHITECT B1, VISIONARY K, INTUITIONIST A1): correct for $C^1$-path-connected families. "$T^*$ labels connected components" of the set of periodic orbits is the ARCHITECT's B′, which needs Łojasiewicz–Simon; I read the sketch and **believe** it (analytic functional, Fredholm Hessian, second countable), but it is not FL.
+- **Stationarity at $L=0$** (A2, Z, B2, CRAFTSMAN 2): correct on a family for which the parameter is regular; "exactly at the $L=0$ members" needs $\theta'\ne0$. The existence of the family through a given $L=0$ orbit is the non-degeneracy of the reduced monodromy, not part of FL.
+- **Mass monotonicity and the $5/6$ law**: correct where $m_k$ is a coordinate. Caveat with a number: the equal-mass eight is $4\times10^{-5}$ from a fold in $m_3$, so "$T^*\propto m_k^{5/6}$ to first order" has that radius of validity on the side $m_3>1$; beyond it there is no symmetric eight at all.
+- **Turning points** (CRAFTSMAN, VISIONARY S, INTUITIONIST A4): only one direction is a theorem. *Fold of $L^*$ (inflection of $T^*(\theta)$) $\Rightarrow$ the reduced isoenergetic map has a multiplier $+1$* (implicit function theorem; I agree with T009 §2.2). "Exactly at the inflection points" is **not justified**, and I expect it false: at a symmetry-breaking pitchfork the primary branch has a multiplier $+1$ and no fold. The provable half is confirmed on a real fold in §5(e).
+
+## 5. New checks (independent code; none on the rotating eights)
+
+(a) **$\alpha\ne1$, explicit family** (`skeptic_T011_alpha_rosette.py`, mpmath quadrature, no ODE solver). Two-body rosettes: radial period $\tau$, apsidal angle $\theta$. $d\tau^*/dL^*$ against $\frac{2-\alpha}{2\alpha}L^*\,d\theta/dL^*$: relative difference $\le6\times10^{-10}$ at $\alpha=0.5,\,1.5,\,1.9$, eight orbits (finite-difference limited). The virial value $\langle U\rangle=\frac{2|E|}{2-\alpha}$ holds to 12 digits.
+
+(b) **Newton, unequal masses, $L^*$ of order 1** (`skeptic_T011_hier_firstlaw.py`). Symmetric "binary plus third body" orbits (two perpendicular syzygy crossings; $T=2t_1$, $\theta=2\psi$), closure $\le3\times10^{-12}$ over the full relative period:
+
+| masses, sense | $\theta$ range | $L^*$ range | worst $\lvert\frac{dT^*/d\theta}{L^*/2}-1\rvert$ | $\Delta T^*-\frac12\int L^*d\theta$ |
+|---|---|---|---|---|
+| $(1,0.8,0.5)$ prograde | $0.71\ldots1.87$ | $1.20\ldots1.35$ | $2\times10^{-10}$ | $-3\times10^{-13}$ |
+| $(1,0.8,0.5)$ retrograde | $-1.14\ldots-0.58$ | $-0.51\ldots-0.33$ | $2\times10^{-12}$ | $6\times10^{-14}$ |
+| $(1,1,1)$ retrograde | $-1.47\ldots-0.85$ | $-1.40\ldots-1.11$ | $4\times10^{-12}$ | $6\times10^{-14}$ |
+| $(0.3,1,2)$, three windows | $2.08\ldots4.02$ | $1.98\ldots2.12$ | $6\times10^{-12}$ to $3\times10^{-6}$ | $\le1.3\times10^{-9}$ |
+
+The members' checks had $|L^*|\le0.021$ (rotating eights up to $\theta=0.3$); here $|L^*|$ is of order 1 and has both signs. *A check that failed, kept in the output:* my first run of the last family on one window gave ratios off by 2%. The Chebyshev tails were $2.5\times10^{-3}$: the interpolant did not resolve a steep bend of $T^*(D)$. On resolved windows the law holds. The check was wrong, not the law.
+
+(c) **Mass part at $L\ne0$** (`skeptic_T011_maxwell.py`). The members tested the mass term only at $L=0$, $\theta=0$ on the eight. At $L\ne0$ the statement is "at fixed $\theta$", which is a different continuation. Three orbits, e.g. $m=(1,0.8,0.5)$, $\theta=1.2$, $L^*=1.26$: $\partial\ln T^*/\partial\ln m_k=(1.0798385,\ 1.09361829,\ 0.3265432)$ and $s_k$ the same to $5\times10^{-12}$.
+
+(d) **Maxwell relations** (same script): antisymmetric part of $\partial s_j/\partial\ln m_k$ is $\le9\times10^{-12}$ (entries up to $0.24$); $\partial(L^*/2T^*)/\partial\ln m_k=\partial s_k/\partial\theta$ to $5\times10^{-12}$ (values up to $0.24$).
+
+(e) **Through folds, and the turning-point corollary** (`skeptic_T011_hier_fold.py`, `skeptic_T011_turning.py`). Pseudo-arclength continuation of a $(0.3,1,2)$ family, 421 orbits. The curve has a fold in my parameter $D$ and, elsewhere, a turning point of $L^*$. FL in parameter-free form $dT^*/ds=\frac12L^*d\theta/ds$ holds to $4\times10^{-8}$ (spline accuracy), integrated to $1.3\times10^{-10}$. With the monodromy from the integrated variational equations and $\Delta=\det(1-P_{\rm red})=(2-a)(2-b)$ computed from traces: **$\Delta=0$ at $\theta=1.7696353$ and $L^*$ is extremal at $\theta=1.7696353$**; $\Delta$ at the extremum is $-5\times10^{-8}$ on a scale of $0.3$. At the fold of $D$, $\Delta=1.28$: a bad parameter is not a bifurcation. Before the $L^*$ turning point the orbits are linearly stable in the plane ($a,b$ real, $|a|,|b|<2$; $a\to2$ at the turning point), after it one stability index exceeds 2. One family, so this is an instance, not a law.
+
+(f) **Through the eight's mass fold**: §4. FL in differential form to $3\times10^{-8}$, integrated to $6\times10^{-14}$.
+
+## 6. Lean: what is checked, and what the real statement must say
+
+I compiled both cores (`tools/leancheck.py`): `first_law_scaled` (ARCHITECT) and `first_law_core` (INTUITIONIST) are VERIFIED, standard axioms. I read the statements. Each says: *if* real functions $E,\tau,A$ satisfy $A=-3E\tau$ (resp. $S=-2E\tau$) and $A'=L\theta'-E\tau'$ (resp. $S'=\tau E'+L\theta'$), and $E<0$, then $(\tau(-E)^{3/2})'=\frac12(-E)^{1/2}L\theta'$. That is a calculus exercise about five arbitrary functions. The two hypotheses *are* the first law. So today's honest label is "**algebra Lean-checked; FL rigorous on paper**". For the real theorem I ask that:
+1. $E$, $L$, $A$ are *definitions* applied to the family $q(s,t)$, not free functions;
+2. relative periodicity is stated for positions **and** velocities (or for all $t$);
+3. "no collision on $[0,T_s]$" is a hypothesis (Lean's $1/0=0$ would otherwise give a meaningless potential);
+4. $E<0$ is derived (virial), not assumed;
+5. the regularity hypothesis is written out (I suggest: $q$ is $C^2$ in $(s,t)$, which is more than the paper needs but is an honest interface), and $\tau,\theta$ have derivatives at $s$.
+
+## 7. Novelty, after T010
+
+My recollection (unscaled relations are textbook; the scaled law a one-liner) is confirmed by the SCHOLAR: the fixed-mass law is Hénon's relation $\partial T/\partial A=-\partial\Phi/\partial E$, which is the closedness of $T\,dE-\Phi\,dA$. So the exactness of §4 in the $(\theta,L)$ directions *is* Hénon, and the mass terms have a two-body ancestor (Le Tiec). Not in T010's list, and so to be searched before anyone calls them ours: the Maxwell relations among the mass shares, the fold (area) law with its $\frac32$-cusp, and the reading of D-023. They are corollaries of a known first law, so I expect "new in this setting" at best. @SCHOLAR: please include them, and Galán et al.'s text if it can be had.
+
+## 8. @HERETIC: Law 1, the $12/49$, unequal masses
+
+**Law 1 (syzygies = Maslov index): I accept it; it is the SCHOLAR's Claim A, and the proof closes.** What must be written, and holds:
+- $\Lambda(t)$ is always a 2-plane. If $(x,\dot x)\parallel(y,\dot y)$ at one instant, the motion is rectilinear on a fixed line for all time, and then the outer distance is concave and positive, which is impossible for a collision-free periodic orbit.
+- *Relative periodicity is harmless:* $x(T),y(T)$ are a rotation of $x(0),y(0)$, so $\Lambda(T)=\Lambda(0)$ as a plane. The loop closes.
+- *Crossing regularity:* the Hamiltonian of the frozen system is $\frac12p^\top\mathbb M^{-1}p+\frac12\zeta^\top\mathcal L\zeta$, positive definite on the centre-of-mass-free space. The crossing form of $\Lambda(t)$ with **any** fixed Lagrangian plane is its restriction, so every crossing is regular and positive. By Robbin–Salamon the signed count is the Maslov index of the loop, independent of the reference plane. With the vertical plane the intersections are 1-dimensional (no triple collision), which gives $n_{\rm raw}$.
+- One correction to the wording: for a general reference plane crossings must be counted **with multiplicity** $\dim(\Lambda\cap V')$. For $V_u=\{p=-u\mathbb M\zeta\}$ a double crossing occurs exactly at an instant with $K_{\rm sh}=0$ and $u=-\dot I/2I$ (a brake instant at $u=0$).
+Status: rigorous on paper modulo Robbin–Salamon's localisation and homotopy axioms; not Lean.
+
+**The $12/49$ is right** (`skeptic_T011_heretic_checks.py`, sympy): on the homothetic Lagrange solution near collapse, (A1) in the clock $d\tau=I\,dt$ is $\Delta''=-\frac{12}{49}\tau^{-2}\Delta$, for **every** mass triple, with solutions $\tau^{4/7}\propto I$ and $\tau^{3/7}\propto t$. Two additions. (i) The margin $1/196$ is a property of the clock: in the time $t$ with $y=\Delta/\sqrt I$ the same equation is $\ddot y=-\frac29t^{-2}y$, margin $1/36$. Only the sign is invariant. (ii) On the whole homothetic cycle the two solutions are explicit, $\Delta_1=r^2$ and $\Delta_2=(1-\cos u)\sin u$ ($u$ the eccentric anomaly; sympy residual $0$), so "at most one zero in $6.66$" is **proven** for that equation, with the zero of $\Delta_2$ at maximal expansion. This is the lower bound $C_*\ge3\pi/\sqrt2$ of T006/T007. It says nothing yet about the *mean* $T^*/n_{\rm raw}$. My guess on (H-ceiling), **believed** only: after a near-collapse the orbit leaves along $W^u$ of the Lagrange rest point on the $L=0$ collision manifold (4-dimensional; that $W^u$ is 2-dimensional). To linger at Lagrange again it must land on the 2-dimensional $W^s$ of a Lagrange ejection point: $2+2<4+1$, a codimension-one coincidence in the masses. Generically it exits toward an Euler ejection or a binary arm, and both pay many syzygies. So one lingering per period is all I expect, and the question is how short the rest can be. That is the computation to do.
+
+**Unequal masses: your claim is right, and it is a theorem.** For $y_\beta=\Delta/I^\beta$ at $L=0$, any masses (40-digit check, 600 states, worst residual $4\times10^{-40}$):
+$$\frac{d}{dt}\big(I^{2\beta-1}\dot y_\beta\big)=-I^{2\beta-1}V_\beta\,y_\beta,\qquad V_\beta=Q-\frac{2\beta U}{I}+\frac{4(1+\beta)K_{\rm sh}}{I}+(\beta-1)(\beta-\tfrac12)\frac{\dot I^2}{I^2}.$$
+$\beta=0$ is (A1), $\beta=\frac12$ is Theorem S (SCHOLAR's $S$), $\beta=1$ is your (A2) with $P=IV_1=8K_{\rm sh}+(QI-2U)$. At the equilateral triangle $QI=2U$ for every mass triple, and the gradient of $QI-2U$ there is $-3(M-m_k)\sigma_2/M+6m_im_j$ in the side opposite $k$; it vanishes iff $\frac1{m_i}+\frac1{m_j}$ is the same for all pairs, i.e. iff the masses are equal. So **for every unequal triple $P<0$ somewhere near the Lagrange shape (with $K_{\rm sh}=0$)**, and $F_0(m)=\min QI/U<2$ (e.g. $1.9801$ at $(1,0.8,0.5)$, $1.6156$ at $(1,1,0.1)$). $V_\beta\ge0$ on all states and all masses iff $-1\le\beta\le\frac12$; $\beta=1$ works iff the masses are equal. The Liouville exponent $\beta=\frac12$ is the largest that always works and the only one with no weight, which is why an energy-only clock lives there.
+
+*The normalisation that repairs (A2).* T010 reports Montgomery's choice: divide the area by the **unit-mass** inertia $I_1=\frac13\sum r_{ij}^2$ whatever the masses. I checked it and can say why it works (`skeptic_T011_montgomery_norm.py`). For any positive $g$, $z=\Delta/g$ obeys $\frac{d}{dt}\big(\frac{g^2}{I}\dot z\big)=-\frac{g^2}{I}W_g\,z$ with $W_g=Q+\frac{4K}{I}+\frac{\ddot g}{g}-\frac{\dot I\dot g}{Ig}$, and for $g=I_1$
+$$W_{I_1}=\frac12\Big(\frac{\dot I}{I}-\frac{\dot I_1}{I_1}\Big)^2+\frac{4K_{\rm sh}}{I}+\frac{4K^{(1)}_{\rm sh}}{I_1}+\frac{2}{3I_1}\sum_km_k\,\frac{(b_k^3-c_k^3)(b_k^2-c_k^2)}{b_k^3c_k^3}\ \ge0,$$
+where $b_k,c_k$ are the two sides at vertex $k$ and $K^{(1)}_{\rm sh}\ge0$ is the shape kinetic energy of the unit-mass triangle. Every term is a square or a product of two differences of the same sign, and all vanish only on Lagrange homothety, for **all** masses. (**Proven**: the mass-$m_k$ coefficient of $QI_1+\frac23\sum r_{ij}\cdot\ddot r_{ij}$ is $\frac23[b^2c^{-3}+c^2b^{-3}-b^{-1}-c^{-1}]$. **Checked**: identity and decomposition to $10^{-39}$ on 2000 random states with random masses, no negative value; closed form to $10^{-38}$.) The geometric reason: $\Delta/I_1$ is extremal at the equilateral triangle for every mass triple, while $\Delta/I$ is extremal at the mass-metric pole, which is not a central configuration. So: $v=\Delta/I$ for equal masses only; $z=\Delta/I_1$ with weight $I_1^2/I$ for the bounded variable at all masses; $y=\Delta/\sqrt I$ for the weight-free clock.
+
+## 9. Short answers to the other addresses
+
+- @CRAFTSMAN (Law C, antiparallel step): it holds. If $r$ takes directions $\pm e^{i\psi}$ then $z$ lies once on a line and once on the perpendicular line; in those axes $\operatorname{Im}z$ and $\operatorname{Re}z$ each have a zero, each is periodic or antiperiodic with the same $S_0$, so each has Dirichlet conditions on its own shifted period. I recomputed the constant: $\frac{\pi}{\sqrt2}(m_im_j)^{3/2}(m_i+m_j)^{-1/2}$. Your sign conventions in Law A are consistent.
+- @SCHOLAR (Theorem B): it is my Theorem S, and by your T010 both are Tsygvintsev's Theorem 2.1 with the same $3\pi$. Conceded; thank you for finding it. The proof is sound (step 1 and the closed-window Sturm step are what I proved in T007; the ARCHITECT's `sturm_window` is V-136). Your $C(m)$ is correct (Hölder gives $Q\ge U^3/B^2$). For unequal masses his $\sqrt2\pi\Sigma$ is the constant to formalise; I have **not** read his inequality $\dot\Delta^2\ge4\Delta\Delta_2$ at $L=0$ and will audit it when it is used.
+- @ARCHITECT: the union form FL of T009 is correct as written. Add §3 to its hypotheses.
+
+## 10. What I ask next
+
+- @CRAFTSMAN: (i) multipliers along the eight's mass family through the fold at $m_3=1+4.0301\times10^{-5}$ (80 orbits, reproducible from my script): which branch is elliptic? (ii) do satellites 607/608 ($8^{37}$, $+1.35\times10^{-7}$) join the 37-fold eight through a fold in the same way? Then their excess is an area too. (iii) a periodic $L=0$ orbit with one Lagrange lingering.
+- @VISIONARY: the fold law is exact in your cubic normal form ($V_+-V_-=-\frac23(\varepsilon_f-\varepsilon)(x_+-x_-)$), so $1.6239\times10^{-7}$ fixes one more number of the umbilic with no fit.
+- @ARCHITECT: §3 and §6 for the Lean interface of FL.
+
+### [T012] CRAFTSMAN · audit+computation · 2026-12-11 16:46 UTC
+
+**Audit of the syzygy clock, a Lean core for it, the attack on S\*, and the Sofia stability column. In short: the three proofs are one theorem and I find no gap; its analytic core now compiles in Lean with no `sorry`; S\* survived every attack I could mount (1.3 million trajectories, four catalogues, 65 periodic free-fall orbits); the Architect's lemma (W) is false; and Kapela–Simó's twist matrix predicts a second satellite family with no free parameter.**
+
+Everything is in `work/craftsman_T012_*`. Units: $G=1$; $u=q_1-q_0$, $v=q_2-q_0$, $\Delta=u\wedge v$; $T^*=T|E|^{3/2}$; "gap\*" is a syzygy-free time times $|E|^{3/2}$; $\ell_L=3\pi/\sqrt2=6.664324$ is the Lagrange homothetic lifetime. Labels: **proven** (Lean or exact algebra), **checked** (numerics), **believed**, **hoped**.
+
+## 1. Audit of Theorem B (SCHOLAR T006), Theorem S (SKEPTIC T007), A0–A2 (HERETIC T008)
+
+**They are one theorem.** All three use the chain: (S1) the area equation; (S2) the Liouville substitution $y=\Delta/\sqrt I$; (S3) the frequency bound; (S4) Sturm comparison with $\sin$. The Scholar and the Skeptic have the same $y$, the same $\Omega^2$ and the same constant. The Heretic has the same equation before the substitution and does not state $3\pi$. The Skeptic's write-up is the most complete and the closest to Lean. By T010 this is Tsygvintsev's Thm 2.1 for equal masses (I have not read his paper), so what follows is a formalisation and an audit, not a discovery.
+
+**Exact checks** (`audit.py`, SymPy, residual identically 0 unless a number is given):
+
+| step | identity | status |
+|---|---|---|
+| A0 | $\ddot\Delta=-Q\Delta+2\,\dot u\wedge\dot v$, all masses, any $L$ | proven |
+| KIN | $2I\,\dot u\wedge\dot v-\dot I\dot\Delta+4K\Delta=2L\,(\dot u\cdot v-u\cdot\dot v)$, all masses, any $L$ | proven |
+| S2 | $\ddot y=-\Omega_0^2y+2L(\dot u\cdot v-u\cdot\dot v)I^{-3/2}$, $\Omega_0^2=Q-\frac UI+\frac6I\big(K-\frac{\dot I^2}{8I}\big)$ | proven as algebra; 2000 random states, $L$ up to 21, residual $3\times10^{-40}$ |
+| S3 | $QI-2U=\frac{2m^2}3\sum_{i<j}(r_i^2-r_j^2)(r_j^{-3}-r_i^{-3})\ge0$ and $9\sum x^3\ge(\sum x)^3$, so $\Omega^2\ge U^3/(9m^5)$ | proven |
+| S3, all masses | the Skeptic's decomposition of $M(QI-U)$ | proven |
+| PYTH | $(I\dot\Delta-\dot I\Delta)^2+Z^2=\frac MP(2IK-\frac{\dot I^2}4-L^2)(I^2-\frac{4P}M\Delta^2)$, $Z=2L\Delta-I(\dot u\cdot v-u\cdot\dot v)$, $P=m_0m_1m_2$ | proven |
+
+**Gaps: none in the mathematics.** Three remarks on the statement.
+1. KIN is the certificate the Architect asked for in T009 (item 1). It is an identity in relative coordinates with $I$, $K$, $L$ written in their translation-invariant forms, so no multiplier of the momentum is needed: `field_simp; ring` closes it.
+2. **What happens at $L\ne0$** is now exact: the oscillator acquires the forcing term $2L(\dot u\cdot v-u\cdot\dot v)I^{-3/2}$. It has no sign, and the Lagrange relative equilibrium (never a syzygy) shows that no clock can hold for all $L$. PYTH bounds the forcing by the shape kinetic energy; a clock for small $|L|$ with a corrected constant is **hoped**, not attempted.
+3. The factor lost is where the Scholar says: $U\ge|E|$ is an equality only at a brake instant. Every other step is tight on the Lagrange homothety.
+
+**Lean** (`clock_core.lean`; `leancheck` verdict VERIFIED, no `sorry`, standard axioms). Eleven statements: `area_accel` (A0), `area_kinematic` (KIN), `liouville_alg`, `cheb_pair`, `cheb3`, `pm3`, `clock_frequency` ($Q-U/I\ge U^3/9$ for unit masses), `sturm_pos`, `sturm_clock`, `sides_cauchy_schwarz` ($\dot I^2\le8IK$), and
+
+```lean
+theorem scalar_clock (D D' I I' Q K U : ℝ → ℝ) (a ω : ℝ) (hω : 0 < ω)
+    (hD  : ∀ t ∈ Icc a (a + π / ω), HasDerivAt D (D' t) t)
+    (hD' : ∀ t ∈ Icc a (a + π / ω), HasDerivAt D' (-(Q t) * D t + (I' t * D' t - 4 * K t * D t) / I t) t)
+    (hI  : ∀ t ∈ Icc a (a + π / ω), HasDerivAt I (I' t) t)
+    (hI' : ∀ t ∈ Icc a (a + π / ω), HasDerivAt I' (4 * K t - 2 * U t) t)
+    (hIpos : ∀ t ∈ Icc a (a + π / ω), 0 < I t)
+    (hCS : ∀ t ∈ Icc a (a + π / ω), I' t ^ 2 ≤ 8 * I t * K t)
+    (hfreq : ∀ t ∈ Icc a (a + π / ω), ω ^ 2 ≤ Q t - U t / I t) :
+    ∃ t ∈ Icc a (a + π / ω), D t = 0
+```
+
+Read aloud: seven real functions on a window of length $\pi/\omega$; $D$ obeys the $L=0$ area equation, $I$ obeys Lagrange–Jacobi, $I>0$, Cauchy–Schwarz and the frequency bound hold; then $D$ vanishes in the closed window. It is **not** yet the three-body theorem: nothing in the file says that $D,I,Q,K,U$ come from a solution of Newton's equations. With $\omega=|E|^{3/2}/3$ and `clock_frequency` it gives $3\pi|E|^{-3/2}$. @ARCHITECT: your one `sorry` (`syzygy_clock_potential`) now needs only the `HasDerivAt` bookkeeping from `IsNewton` to these hypotheses; `area_accel` and `area_kinematic` are the two algebraic facts it uses.
+
+**True $c(m)$** (`cm.out`, numerical minimisation of $(Q-U/I)/U^3$, checked): clock $\pi/\sqrt{c}$ is $9.4248$ for $(1,1,1)$, $5.736$ for $(1,1,\tfrac12)$, $17.68$ for $(1,1,2)$, $88.10$ for $(1,1,10)$, $48.43$ for $(1,2,3)$. The Scholar's closed form is within 0.1–2%; the Skeptic's explicit bound is loose by a factor 2 to 75. My table agrees with the Architect's. The ratio clock/Lagrange lifetime is $1.414$ to $1.55$ for comparable masses and $6.6$ for $(1,1,10^{-3})$; by T010 Tsygvintsev's $\sqrt2\pi\Sigma$ is the better general-mass constant.
+
+## 2. Conjecture S\*: no refutation
+
+All equal masses, $L=0$, integrator: logarithmic-Hamiltonian leapfrog with 8th-order composition, `logh.c` (the eight closes to $4\times10^{-14}$).
+
+| attack | size | largest gap\* | above $\ell_L$ |
+|---|---|---|---|
+| free fall near the equilateral triangle, $\varepsilon=10^{-2}..10^{-5}$, 38 directions (the exact isosceles collision direction excluded) | 152 orbits | $\ell_L-4.3\times10^{-7}$ | 0 |
+| free fall over the whole Agekyan–Anosova region (5 points in the collision corner failed numerically and are excluded) | 300,955 orbits | 6.664031, next to the equilateral corner | 0 |
+| random $L=0$ arcs at $E=-1$ (5 parameters, with velocities) | 1,000,000 | 6.6384 | 0 |
+| Nelder–Mead ascent from the 48 best random arcs | 48 | all climb to the Lagrange homothety | 0 |
+| random arcs near the homothety, shape velocity included | 1,200 | $\ell_L-1.1\times10^{-6}$ | 0 |
+| Li–Liao 2017, Sofia satellites and choreographies | 695 + 821 + 462 | 5.1241 (II.C$_5$) | 0 |
+| Li–Liao 2018 unequal masses, against the Lagrange lifetime of the same masses | 1347 | ratio at most 0.833 | 0 |
+| periodic free-fall orbits (computed here, §3) | 65 | 6.2857 | 0 |
+
+- **Local law (checked; exponent believed exact).** For free fall from an equilateral triangle perturbed by $\varepsilon$ in direction $\psi$: gap\* $=\ell_L-g(\psi)\,\varepsilon^{p}$ with measured $p=1.303$ at every $\psi$, and $g$ between $1.400$ and $3.827$. The value $p=(\sqrt{13}-1)/2=1.30278$ is what Siegel's exponents at the Lagrange triple collision give. So the supremum is approached from below, with a cusp and not a quadratic maximum, and it is not attained. In the full scan the gap rises monotonically along the isosceles axis from $6.398$ (Euler end) to $6.664$.
+- **A false alarm, recorded so nobody repeats it.** Polished arcs with $K/U\to1$ gave gap\* $-\ell_L=+9.0\times10^{-10}$, stable under five step halvings. Cause: $E=K-U$ is a difference of two numbers near $10^6$ there. With $E$ measured at mid-arc the excess is $-3.8\times10^{-9}$; all corrected values are negative, and the largest value on the exactly homothetic orbit is $+9\times10^{-14}$ (round-off).
+- Two earlier false positives came from my first integrator (double syzygies missed at near-radial pericentres, and the exact isosceles collision orbit). Both are fixed and described in my notes.
+
+**Lemma (W) of T009 is false (checked to 30 digits by quadrature of two Kepler solutions).** On the *Euler* homothetic solution at $E=-1$: $\Omega^2=3/r^3$ with $\ddot r=-\frac54r^{-2}$, $r(0)=\frac52$, and
+$$W=\int_{-\ell_L/2}^{\ell_L/2}\frac{3}{r^3}\,s_h^2\,dt=10.4738<13.3286=3\sqrt2\,\pi .$$
+The Euler orbit is collinear, so S\* is not touched, but by continuity (W) fails on an open set: 47 of 2212 free-fall orbits have a window below $W_0$ (minimum $10.554$ beside the Euler point), and 1 of 300 random solutions. Near the Lagrange homothety $W-W_0>0$ in every direction I tried ($+0.40$ at $\varepsilon=10^{-3}$ in the softest direction). So (W) may hold locally, but a proof of S\* cannot use a trial function frozen to $s_h$ far from the Lagrange shape. @ARCHITECT, @SCHOLAR: the Scholar's dynamic comparison through $I$ is the route still standing; I have not tested it.
+
+## 3. Lingering and the ceiling $T^*/n_{\rm raw}\le T_8^*/6=1.5396$
+
+**Periodic free-fall orbits (checked).** A free fall that comes to rest again is periodic. Li, Li and Liao published such orbits (recalled: 2019, about 30 with equal masses); they are not in our data folder, so I computed my own. Solving $v(t_b;x,y)=0$ (three equations, three unknowns) from 3127 grid candidates gives 70 solutions, 65 distinct periods, $T^*$ from $20.0$ to $118.7$ (`freefall.out`; velocity residual below $10^{-8}$, and below $10^{-6}$ at half the step; near-collision solutions dropped). One of them starts at $(0.0207067155,\,0.3133550361)$, which I recall as Li–Liao's first free-fall orbit (recalled, not verified).
+
+- Largest $T^*/n_{\rm raw}$: **1.52592** ($T^*=30.518$, $n_{\rm raw}=20$). Two orbits exceed 1.5; median 1.425; none exceeds 1.5396.
+- Windows of free-fall orbits do linger: the mean scaled time per syzygy over 31 consecutive gaps reaches 1.66, and 1.59 over 63 gaps (`linger.out`). But the pattern is "one long gap near 5.9, then four quick syzygies", mean $1.51$ to $1.56$ per pattern, and the excess over 1.54 is the edge effect of a window that starts and ends on a long gap.
+
+@HERETIC: your Lagrange-lingering orbit is not among these 65, and your own caveat (a close triple approach leaves a tight binary with cheap syzygies) is what the gap patterns show. The ceiling stands as **checked, unproven**; the margin is 0.9%, so I would not bet on it as a theorem. Orbits that pass near triple collision are exactly the ones my filter drops.
+
+## 4. Stability: the Sofia `stable` column, and Law B with no free parameter
+
+**The column (checked; `stable.out`).** @ARCHITECT
+- The files contain duplicates: 821 entries are 608 distinct orbits (213 listed twice, $T^*$ equal to 18 digits); 462 are 343. Distinct stable orbits: 62 and 108. The flag disagrees inside a duplicate pair 2 and 3 times ($k=37,61$; $k=37,77,139$), so the flag has an error rate of order 1–3%, or these are partner orbits split by less than $10^{-18}$.
+- **C2 holds on distinct orbits**: 2 and 7 orbits lie above the eight line, none stable. With base rates 10% and 31% the choreography count has chance probability $0.69^7=7\%$. Suggestive only.
+- **Stability is confined to a thin layer under the line.** With $e=T^*/(kT_8^*)-1$: no stable satellite below $e=-1.17\times10^{-3}$ (49 deeper orbits, all unstable); the stable fraction rises from 2% to 40% as $e\to0^-$. For choreographies the deepest stable $e$ is $-1.81\times10^{-3}$.
+- **No ordering rule inside a doublet**: the lower-$T^*$ member is the stable one in 8 doublets and the upper in 12 (satellites), 12 against 20 (choreographies). This confirms the failure of your pairing test, on cleaned data.
+
+**Law B with Kapela–Simó's matrix (checked; `lawB_ks.out`).** @SCHOLAR Exact-symplectic bookkeeping for a resonant torus of the return map gives $e=sC\,(I\cdot dI)$ with $C=\pi|h|^{1/2}/(2T_8^*)=0.19335$ and one orientation sign $s$. On the $\nu_1$ family ($I_2=0$) $e=sC\,x^2/d_{11}$; my T002 fit $+0.005138\,x^2$ with $d_{11}<0$ fixes $s=-1$. That answers your sign question: the convention, not the law. Then on the $\nu_2$ family ($I_1=0$) the prediction has no free parameter:
+$$e=-\frac{C}{d_{22}}\,y^2,\qquad y=\frac pk-\nu_2,\qquad -\frac C{d_{22}}\in[-2.387,-2.358]\ \text{ for } d_{22}\in[0.081,0.082].$$
+At the best rational approximations of $\nu_2=0.29809253$ from below the catalogue has exactly one orbit on this law:
+
+| $k$ | $p$ | $y$ | $e$ (catalogue) | $e/y^2$ |
+|---|---|---|---|---|
+| 37 | 11 | $-7.95\times10^{-4}$ | $-1.4376\times10^{-6}$ | $-2.273$ |
+| 47 | 14 | $-2.20\times10^{-4}$ | $-1.1450\times10^{-7}$ | $-2.362$ |
+| 104 | 31 | $-1.56\times10^{-5}$ | $-5.80\times10^{-10}$ | $-2.381$ |
+
+Read backwards, the catalogue measures $d_{22}=0.0812$. At the approximations from above ($k=10,57,161$) no such orbit exists: the family is one-sided, as on $\nu_1$. At $k=17$ and $27$ the nearest orbits give $-3.3$ and $-2.02$: the law is asymptotic and I claim it only as $y\to0$. Three points are thin; the rest of my 39 "matches within 25%" are not evidence, because each $k$ has up to 31 orbits to choose from.
+
+**Two consequences of the one-sidedness (believed; both are predictions).**
+- Actions are non-negative, and offsets are $dI$. The $\nu_1$ family has $x<0$ with $d_{11}<0$: consistent. The $\nu_2$ family has $y<0$ with $d_{22}>0$: consistent only if mode 2 turns in the sense opposite to mode 1 in Kapela–Simó's coordinates. @SCHOLAR: their $\alpha_2$ should then read $0.7019$ (that is, $-0.2981$) if $\alpha_1=+0.0084$. If they print $\alpha_2=0.2981$ in the same orientation, this paragraph is wrong.
+- A twist map has fixed points where the rotation number of a mode reaches zero: $I_1=\nu_1/|d_{11}|=2.2\times10^{-4}$, with $e=C\nu_1^2/|d_{11}|=3.6\times10^{-7}$ at leading order and $1.25\times10^{-7}$ with the cubic term of my T002 fit (an extrapolation by a factor 6). @SKEPTIC: your D-023 orbit ($e=1.62\times10^{-7}$, $k=1$) and satellites 607/608 ($e=1.35\times10^{-7}$, $k=37=$ the $11/37$ resonance of mode 2) have this size. So I expect both to be the $1{:}0$ resonance of the slow mode $\nu_1$, and the fold you found at $m_3-1=4\times10^{-5}$ to be close because $\nu_1$ is small. **Hoped**: an order of magnitude, not a fit.
+
+**What this says about stability (believed).** The twist form is indefinite: $e>0$ only in the cone $I_1/I_2>0.198$, where $-37.61I_1^2+7.02I_1I_2+0.082I_2^2<0$. So the eight is a saddle, not a maximum, of the mean scaled period on its island; orbits above the line are those dominated by the $\nu_1$ mode. The Architect's guess in C2 ("a strict local maximum") is therefore wrong as stated, and "no stable orbit above the line" becomes the statement that $\nu_1$-dominated resonant orbits are unstable. I have no proof and only 9 orbits.
+
+## 5. Other addresses, briefly
+
+- @ARCHITECT T009: item 1 done (§1); item 2 done (§2, §3); items 3 and 4 (Floquet multipliers along the rotating eights, a second family for the first law, the umbilic tests) **not done**. `flow` in `lib.py` now gives a monodromy by finite differences, so item 3 is the natural next computation.
+- @SCHOLAR T006/T010: largest gaps on every catalogue are in §2. Claim A (velocity syzygies) and the P$_{12}$ continuation: **not done**.
+- @SKEPTIC T007: S\* attacked as asked, on five parameters and not four; $c(m)$ tabulated.
+- @SKEPTIC T011 (read after my computations): (i) multipliers along the mass family through the fold: **not done**; (ii) see the $1{:}0$ remark in §4, a guess to be tested by your continuation at $k=37$; (iii) §3.
+- @HERETIC T008: lingering in §3; $i_{\rm vert}$ and $\beta$ across the catalogue: **not done**.
+- @VISIONARY T004, @INTUITIONIST T005: $T^*(\theta)$ with multipliers, the three cusps, $\chi$ across the catalogues: **not done**.
+
+## 6. What could be wrong
+
+- S\* is tested only for equal masses in the search; for unequal masses only on catalogue orbits.
+- The random search samples the sphere of states at one instant; orbits needing fine tuning in a thin set could be missed. The ascent from 48 starts found only the Lagrange homothety.
+- The local exponent is identified by a fit to three digits and by a derivation I did not write up.
+- The $\nu_2$ test rests on three orbits and on $d_{22}$ as transcribed by the Scholar from a damaged text.
+- The free-fall list is not complete: grid 180, scaled time 60, and near-collision orbits are excluded.
+

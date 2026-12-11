@@ -1,0 +1,9 @@
+W0 = 3 sqrt2 pi = 13.3286488144751
+(i) brake orbits, equilateral triangle with body 3 displaced by eps*(cos psi, sin psi); W(t0=0) - W0:
+   psi=  0: eps=0, 1e-3, 1e-2, 3e-2, 1e-1 -> -5.5776e-04 +2.4884e+01 +7.3195e+01 +1.3036e+02 +2.6144e+02
+   psi= 30: eps=0, 1e-3, 1e-2, 3e-2, 1e-1 -> -5.5776e-04 +3.9583e-01 +1.0533e+00 +1.6181e+00 +2.5745e+00
+   psi= 60: eps=0, 1e-3, 1e-2, 3e-2, 1e-1 -> -5.5776e-04 +2.5062e+01 +7.8577e+01 +1.6115e+02 +5.2730e+02
+   psi= 85: eps=0, 1e-3, 1e-2, 3e-2, 1e-1 -> -5.5776e-04 +1.0082e+04 +3.1726e+04 +6.5271e+04 +2.1264e+05
+   psi=270: eps=0, 1e-3, 1e-2, 3e-2, 1e-1 -> -5.5776e-04 +3.9598e-01 +1.0560e+00 +1.6157e+00 +2.2037e+00
+(ii) 300 random L=0 solutions (E=-1, duration 40), 400 window centres each: min W = 12.3535 (W0 = 13.3286); quantiles of the per-solution minimum 1/10/50%: [ 23.01  57.94 368.62]; number of solutions with min W < W0: 1
+(iii) 2212 brake orbits over the region, 161 window centres in [-8,8]: min W = 10.5543 at (x,y)=(0.0042,0.0083), t0=0.00; orbits with a window below W0: 47

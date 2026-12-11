@@ -1,0 +1,90 @@
+===== sofia_sat821.csv: 821 entries -> 608 distinct orbits (T* to 18 digits); 213 listed twice, 0 more than twice; stable-flag disagreement inside a merged orbit: 2
+      disagreement: k=37 N=602 e=-1.4376389e-6 flags=[1, 0]
+      disagreement: k=61 N=815 e=-3.2921107e-5 flags=[0, 1]
+   distinct orbits: 608, stable 62; above the eight line (e>0): 2, of which stable 0
+   multiplets at relative tolerance 2e-06: sizes {1: 212, 2: 99, 3: 20, 4: 14, 5: 5, 7: 1, 8: 4, 18: 1}
+      size 2: stability pattern by increasing T* (0, 0) : 79 multiplets
+      size 2: stability pattern by increasing T* (0, 1) : 12 multiplets
+      size 2: stability pattern by increasing T* (1, 0) : 8 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 0) : 15 multiplets
+      size 3: stability pattern by increasing T* (1, 0, 0) : 3 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 1) : 2 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 0, 0) : 8 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 1, 0) : 2 multiplets
+      size 4: stability pattern by increasing T* (0, 1, 0, 1) : 1 multiplets
+      size 4: stability pattern by increasing T* (0, 1, 0, 0) : 1 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 0, 1) : 1 multiplets
+      size 4: stability pattern by increasing T* (1, 0, 1, 0) : 1 multiplets
+      size 5: stability pattern by increasing T* (0, 0, 0, 0, 0) : 3 multiplets
+      size 5: stability pattern by increasing T* (1, 0, 1, 0, 1) : 1 multiplets
+      size 5: stability pattern by increasing T* (1, 0, 0, 1, 0) : 1 multiplets
+      size 7: stability pattern by increasing T* (0, 0, 1, 0, 0, 1, 0) : 1 multiplets
+      size 8: stability pattern by increasing T* (1, 0, 1, 0, 0, 0, 0, 0) : 1 multiplets
+      size 8: stability pattern by increasing T* (0, 0, 0, 0, 0, 0, 0, 0) : 1 multiplets
+      size 8: stability pattern by increasing T* (0, 0, 0, 1, 0, 0, 0, 0) : 1 multiplets
+      size 8: stability pattern by increasing T* (1, 0, 0, 0, 0, 0, 1, 1) : 1 multiplets
+      size 18: stability pattern by increasing T* (0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0) : 1 multiplets
+      doublets with exactly one stable member: lower-T* stable 8, upper-T* stable 12
+      doublet splittings (relative): median 1.33e-07, min 1.85e-17, max 1.92e-06
+   multiplets at relative tolerance 2e-08: sizes {1: 475, 2: 58, 3: 3, 4: 2}
+      size 2: stability pattern by increasing T* (0, 0) : 29 multiplets
+      size 2: stability pattern by increasing T* (0, 1) : 17 multiplets
+      size 2: stability pattern by increasing T* (1, 0) : 12 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 0) : 1 multiplets
+      size 3: stability pattern by increasing T* (1, 0, 0) : 1 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 1) : 1 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 0, 0) : 1 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 0, 1) : 1 multiplets
+   deepest stable orbit: e = -1.1727e-03 (k=8); orbits deeper than that: 49 (all unstable); overall e range [-4.519e-03, 1.624e-07]
+      e in [-1.0e+00,-2.0e-03):   15 orbits, stable   0 (0%)
+      e in [-2.0e-03,-1.0e-03):   48 orbits, stable   1 (2%)
+      e in [-1.0e-03,-3.0e-04):  180 orbits, stable   4 (2%)
+      e in [-3.0e-04,-1.0e-04):  174 orbits, stable   7 (4%)
+      e in [-1.0e-04,-3.0e-05):  147 orbits, stable  35 (24%)
+      e in [-3.0e-05,-1.0e-05):   26 orbits, stable   8 (31%)
+      e in [-1.0e-05, 0.0e+00):   15 orbits, stable   6 (40%)
+      e in [ 0.0e+00, 1.0e+00):    3 orbits, stable   1 (33%)
+===== sofia_chor462.csv: 462 entries -> 343 distinct orbits (T* to 18 digits); 117 listed twice, 1 more than twice; stable-flag disagreement inside a merged orbit: 3
+      disagreement: k=37 N=48 e=-1.4376389e-6 flags=[1, 0]
+      disagreement: k=77 N=152 e=-0.00012907418 flags=[0, 0, 1]
+      disagreement: k=139 N=364 e=-7.5400924e-6 flags=[1, 0]
+   distinct orbits: 343, stable 108; above the eight line (e>0): 7, of which stable 0
+   multiplets at relative tolerance 2e-06: sizes {1: 106, 2: 48, 3: 14, 4: 9, 5: 2, 6: 3, 10: 1, 12: 1, 13: 1}
+      size 2: stability pattern by increasing T* (0, 1) : 20 multiplets
+      size 2: stability pattern by increasing T* (0, 0) : 16 multiplets
+      size 2: stability pattern by increasing T* (1, 0) : 12 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 0) : 6 multiplets
+      size 3: stability pattern by increasing T* (0, 1, 0) : 4 multiplets
+      size 3: stability pattern by increasing T* (1, 0, 1) : 2 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 1) : 1 multiplets
+      size 3: stability pattern by increasing T* (1, 1, 0) : 1 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 1, 0) : 4 multiplets
+      size 4: stability pattern by increasing T* (0, 1, 0, 0) : 3 multiplets
+      size 4: stability pattern by increasing T* (0, 0, 0, 1) : 1 multiplets
+      size 4: stability pattern by increasing T* (1, 0, 0, 0) : 1 multiplets
+      size 5: stability pattern by increasing T* (0, 0, 0, 0, 0) : 1 multiplets
+      size 5: stability pattern by increasing T* (1, 0, 0, 1, 0) : 1 multiplets
+      size 6: stability pattern by increasing T* (0, 0, 0, 1, 1, 0) : 1 multiplets
+      size 6: stability pattern by increasing T* (0, 1, 0, 0, 1, 0) : 1 multiplets
+      size 6: stability pattern by increasing T* (0, 0, 1, 0, 1, 0) : 1 multiplets
+      size 10: stability pattern by increasing T* (0, 1, 1, 0, 0, 0, 0, 0, 0, 1) : 1 multiplets
+      size 12: stability pattern by increasing T* (0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1) : 1 multiplets
+      size 13: stability pattern by increasing T* (0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0) : 1 multiplets
+      doublets with exactly one stable member: lower-T* stable 12, upper-T* stable 20
+      doublet splittings (relative): median 2.76e-09, min 4.21e-17, max 1.30e-06
+   multiplets at relative tolerance 2e-08: sizes {1: 184, 2: 75, 3: 3}
+      size 2: stability pattern by increasing T* (0, 1) : 32 multiplets
+      size 2: stability pattern by increasing T* (1, 0) : 24 multiplets
+      size 2: stability pattern by increasing T* (0, 0) : 19 multiplets
+      size 3: stability pattern by increasing T* (0, 1, 0) : 1 multiplets
+      size 3: stability pattern by increasing T* (0, 1, 1) : 1 multiplets
+      size 3: stability pattern by increasing T* (0, 0, 1) : 1 multiplets
+   deepest stable orbit: e = -1.8054e-03 (k=83); orbits deeper than that: 5 (all unstable); overall e range [-3.808e-03, 8.740e-09]
+      e in [-1.0e+00,-2.0e-03):    3 orbits, stable   0 (0%)
+      e in [-2.0e-03,-1.0e-03):   19 orbits, stable   5 (26%)
+      e in [-1.0e-03,-3.0e-04):   29 orbits, stable   9 (31%)
+      e in [-3.0e-04,-1.0e-04):   42 orbits, stable  11 (26%)
+      e in [-1.0e-04,-3.0e-05):  168 orbits, stable  53 (32%)
+      e in [-3.0e-05,-1.0e-05):   38 orbits, stable  16 (42%)
+      e in [-1.0e-05, 0.0e+00):   36 orbits, stable  13 (36%)
+      e in [ 0.0e+00, 1.0e+00):    8 orbits, stable   1 (12%)

@@ -1,0 +1,14 @@
+LAG = 6.664324407237548
+exact homothetic states: K/U, a-sign -> gap* - LAG
+  K/U=0.000001 a=+1 : +6.217e-15
+  K/U=0.000001 a=-1 : +6.217e-15
+  K/U=0.100000 a=+1 : +9.415e-14
+  K/U=0.100000 a=-1 : +9.415e-14
+  K/U=0.500000 a=+1 : +2.220e-14
+  K/U=0.500000 a=-1 : +2.220e-14
+  K/U=0.900000 a=+1 : -1.128e-13
+  K/U=0.900000 a=-1 : -1.128e-13
+perturbed (shape displaced by delta along 2 directions; shape velocity gam): gap* - LAG
+  delta=1e-02: 400 random near-homothetic arcs (random phase, random small shape displacement AND shape velocity): max -1.020e-03, min -7.664e+00, #positive 0
+  delta=1e-03: 400 random near-homothetic arcs (random phase, random small shape displacement AND shape velocity): max -2.577e-04, min -7.664e+00, #positive 0
+  delta=1e-04: 400 random near-homothetic arcs (random phase, random small shape displacement AND shape velocity): max -1.102e-06, min -7.664e+00, #positive 0

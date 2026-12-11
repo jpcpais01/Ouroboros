@@ -1,0 +1,36 @@
+masses [1.  0.8 0.5], theta = 1.2: D=3.729890, T*=2.1081730809, L*=+1.2599733177, shares s=[1.0798385  1.09361829 0.3265432 ], sum=2.500000000000, closure 1.5e-13
+  (i) mass law at fixed theta:  d lnT*/d ln m_k = [1.0798385  1.09361829 0.3265432 ]   s_k = [1.0798385  1.09361829 0.3265432 ]   max diff = 4.5e-12
+      rotation law: d lnT*/d theta = 0.2988306153   L*/2T* = 0.2988306153   diff = 3.3e-12
+  (ii) H[j,k] = d s_j/d ln m_k =
+        +0.0072085  +0.0826132  -0.0898217
+        +0.0826132  +0.0391101  -0.1217232
+        -0.0898217  -0.1217232  +0.2115449
+      row sums (scaling, must vanish):    [-0. -0. -0.]
+      column sums (sum rule, must vanish): [-0. -0. -0.]
+      Maxwell antisymmetric part H01-H10, H02-H20, H12-H21: -2.31e-12 -3.72e-12 -3.93e-12   (size of entries ~ 0.21)
+  (iii) d(L*/2T*)/d ln m_k = [-0.05106216 -0.06589917  0.11696132]    d s_k/d theta = [-0.05106216 -0.06589917  0.11696132]    max diff = 1.5e-12
+
+masses [1.  0.8 0.5], theta = -0.9: D=3.613666, T*=1.5317776505, L*=-0.3900452523, shares s=[1.07674638 1.08964431 0.3336093 ], sum=2.500000000000, closure 2.2e-14
+  (i) mass law at fixed theta:  d lnT*/d ln m_k = [1.07674638 1.08964431 0.3336093 ]   s_k = [1.07674638 1.08964431 0.3336093 ]   max diff = 1.2e-12
+      rotation law: d lnT*/d theta = -0.1273178428   L*/2T* = -0.1273178428   diff = 3.0e-12
+  (ii) H[j,k] = d s_j/d ln m_k =
+        +0.0096978  +0.0813926  -0.0910905
+        +0.0813926  +0.0420715  -0.1234642
+        -0.0910905  -0.1234642  +0.2145546
+      row sums (scaling, must vanish):    [ 0. -0.  0.]
+      column sums (sum rule, must vanish): [ 0. -0. -0.]
+      Maxwell antisymmetric part H01-H10, H02-H20, H12-H21: -8.88e-12 -7.63e-13 -1.20e-12   (size of entries ~ 0.21)
+  (iii) d(L*/2T*)/d ln m_k = [ 0.09621635  0.12406032 -0.22027668]    d s_k/d theta = [ 0.09621635  0.12406032 -0.22027668]    max diff = 3.8e-12
+
+masses [0.7 1.3 1. ], theta = -1.1: D=3.256246, T*=2.4615638003, L*=-1.2720507021, shares s=[0.95298631 1.00525147 0.54176222], sum=2.500000000000, closure 7.9e-14
+  (i) mass law at fixed theta:  d lnT*/d ln m_k = [0.95298631 1.00525147 0.54176222]   s_k = [0.95298631 1.00525147 0.54176222]   max diff = 5.8e-12
+      rotation law: d lnT*/d theta = -0.2583826391   L*/2T* = -0.2583826391   diff = -4.0e-12
+  (ii) H[j,k] = d s_j/d ln m_k =
+        +0.1689301  +0.0113162  -0.1802463
+        +0.0113162  +0.0484596  -0.0597758
+        -0.1802463  -0.0597758  +0.2400221
+      row sums (scaling, must vanish):    [-0. -0.  0.]
+      column sums (sum rule, must vanish): [ 0.  0. -0.]
+      Maxwell antisymmetric part H01-H10, H02-H20, H12-H21: +9.25e-13 -4.81e-12 -1.11e-12   (size of entries ~ 0.24)
+  (iii) d(L*/2T*)/d ln m_k = [ 0.16211571  0.0748142  -0.23692992]    d s_k/d theta = [ 0.16211571  0.0748142  -0.23692992]    max diff = 5.0e-12
+

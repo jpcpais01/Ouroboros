@@ -1,0 +1,16 @@
+== (A0) any L, any masses:  Delta'' = -Q Delta + 2 du^dv        residual: 0
+== (KIN) the kinematic identity, with its exact L-term (polynomial identity in 8 variables and 3 masses):
+   2 I (du^dv) - I' Delta' + 4 K Delta - 2 L (du.v - u.dv)  = 0
+   hence, ANY L:   Delta'' - (I'/I) Delta' + (Q + 4K/I) Delta = (2L/I) (du.v - u.dv)
+== (PYTH) shape-sphere Pythagoras: with Z = 2 L Delta - I (du.v - u.dv),
+   (I D' - I' D)^2 + Z^2 - (M/P)(2IK - I'^2/4 - L^2)(I^2 - 4 P D^2/M) = 0
+   [2IK - I'^2/4 - L^2 = 2 I K_shape >= 0 is Sundman; I^2 >= 4 P D^2/M with equality at Lagrange's triangle]
+== (LIOUVILLE) y = Delta/sqrt(I):  y'' = -Omega0^2 y + 2 L (du.v-u.dv)/I^(3/2),  Omega0^2 = Q - U/I + 6(K - I'^2/(8I))/I
+   2000 random states, random masses in [0.05,3], L up to 20.9: max relative |y'' - prediction| = 3.2e-40
+== (S2) all masses:  M(QI - U) = P*sum(1/r) + P*sum_{k!=l} (m_n/m_l) r_l^2/r_k^3 + P*[(sum r^2)(sum r^-3) - 3 sum 1/r]   (n = third index)
+   residual: 0
+   Chebyshev term = sum_{i<j} (r_i^2-r_j^2)(r_j^-3-r_i^-3):  residual 0
+== power mean, x=1/r_k: 9(x^3+y^3+z^3) >= (x+y+z)^3
+   certificate: 9 S3 - S1^3 = 3[(x+y)(x-y)^2+(x+z)(x-z)^2+(y+z)(y-z)^2] + 2[x^3+y^3+z^3-3xyz]; residual: 0
+== equal masses m: Q I - 2 U = (2 m^2/3) * Chebyshev term >= 0, and Q/2 = m sum r^-3 >= (m/9)(sum 1/r)^3 = U^3/(9 m^5): Omega^2 >= U^3/(9 m^5)
+   residual of QI-2U: 0

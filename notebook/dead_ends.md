@@ -499,3 +499,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: False for every rho<2: triangle piece (b,b' on a 1-edge, half-edges h1,h2 at b, h3,h4 at b' to the root), d = 1/2-1/(2rho) on each, pair law 1/2{h1,h2}+1/2{h3,h4}: the 1-edge is doubled in every tour, usage 2 > rho. HT-R needs only SOME law per marginal vector. Repaired form PL* (antitone rule, root accepts K(.,empty), vertices emit into K(.,E(v,r))) => HT-R(rho) => gap <= rho is proven (Skeptic T042, single reader); PL*(1.49) is open.
 - Session: 20261211-tsp
 - By: SKEPTIC
+
+### [D-073] Lemma (W) (ARCHITECT T009, proposed route to S*): for every equal-mass L=0 E<0 solution and every t0, int_{t0-l/2}^{t0+l/2} Omega^2 s_h(t-t0)^2 dt >= 3 sqrt2 pi |E|^{-1/2}, s_h the Lagrange homothetic side.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: FALSE: on the Euler homothetic solution (E=-1, Omega^2=3/r^3, r''=-(5/4)/r^2, r(0)=5/2) W=10.4738 < 13.3286 (30-digit quadrature, council/sessions/20261211-three-body-ii/work/craftsman_T012_W_euler.py); by continuity it fails on an open set: 47 of 2212 free-fall orbits, min 10.554 beside the Euler point (council/sessions/20261211-three-body-ii/work/craftsman_T012_W.out). Near the Lagrange homothety W-W0>0 in all directions tried, so a local version may hold; a trial function frozen to s_h cannot prove S* globally.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-074] Stability from T*-ordering inside a resonance doublet of figure-eight satellites (the lower-T* partner is the stable one), and 'the eight is a strict local maximum of the mean scaled period on its elliptic island' (ARCHITECT T003 C2 guess).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: FALSE on cleaned Sofia data (duplicates merged: 821->608, 462->343 distinct orbits): lower member stable in 8 doublets, upper in 12 (satellites); 12 vs 20 (choreographies). And the twist form is indefinite (Kapela-Simo det d<0; nu2 family has e<0, nu1 family e>0), so the eight is a saddle. What survives: no stable orbit above the eight line (0 of 9 distinct), stability confined to -1.2e-3 < e < 0 (satellites). council/sessions/20261211-three-body-ii/work/craftsman_T012_stable.out, craftsman_T012_lawB_ks.out
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
