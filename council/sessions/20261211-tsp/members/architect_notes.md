@@ -136,3 +136,36 @@ Next Lean step I proposed: `Connected K := ∀ S, S ≠ ∅ → S ≠ univ → �
 then (a) tour predicate (connected + even degrees as ℕ multiplicities), (b) envelope connectivity with a vertex type,
 (c) gluing/replacement lemma, (d) chain state classification. Then R(2)/spread R(3/2) conditional on polytope theorems.
 To do as Architect: read T021 fully; stock-take must drop SK-2 and Q, relabel Theorem E; write notebook dead ends/conjectures.
+
+## After T027 (stock-take + plan + Theorem M) -- written 2026-12-11
+
+Turn appended as **T027** (kind synthesis); text work/architect_T027_turn.md; script work/architect_T027_matchlaw.py (.out).
+Notebook this turn: C-083 (Theorem M, unaudited), C-084 (Law 2 / SK-4), D-063 (Q, SK-2, ECR2', pointwise 2x, PFP, unrooted Phi).
+
+My contribution (proven by me, NOT audited): **Theorem M (matching law)**. Cubic core H = F + M (x=1 on perfect matching M,
+1/2 on 2-factor F). For perfect matching N: F_N = (M\N once)+(M∩N twice)+(F\N once); degrees 4/2; tour iff H-(N∩F) connected
+("good"). Good law with marginals 1/3 => E F_N = (4/3)x exactly, no chain omitted => rho_CV <= 4/3 on every subdivision,
+rho_inf <= 4/3. Sufficient: no edge cut of H is a matching inside F (then Edmonds 1/3). Removal form = H(2/3) on the class.
+Census: all PMs good for every M on Petersen, dodecahedron, Heawood, K33, K4, prism (exact). Good 1/3-law exists (float LP):
+C+2M 2/2, 5/6, 23/25, 151/165 (N=6..12); cube, Mobius-Kantor, Pappus all. FIRST FAILURE: Wagner graph C8 + antipodal chords
+(the two alternating matchings of C are bad). So pure matching law is not enough for all cores.
+Conjecture M+ (hoped): F-matching cuts that are tight 4-cuts -> contract -> 4-valent vertex; generalized N has degree 1 at
+cubic, 0 (p 1/3) or 2 (p 2/3) at 4-valent vertices; glue with Visionary's Gluing Lemma if pair laws agree.
+
+Key planning judgement: "rho_inf <= 4/3 on all C+2M cores" CONTAINS 4/3 for half-integral Carr-Vempala points (rho_inf >= rho_CV);
+I RECALLED (not opened) that this is open, Boyd-Carr 4/3 triangle points, Boyd-Sebo 10/7 square points. Asked SCHOLAR to confirm.
+If Scholar says Theorem M's class is covered by Boyd-Carr/Boyd-Sebo, relabel as known.
+
+Write-up proposal (T027 §3): Theorem 1 compactification (Subdivision Lemma, odd-cut bound, Theorem M, equality at 3-cut),
+Theorem 2 rooted form (R(2), spread R, Prop A, Lemma B, Cor C; conjecture R(4/3)), Theorem 3 where 3/2 is lost
+(Lemma S, parity budget, no-free-lunch, Lemma U, Lemma MG, Prop E, refutations). Known re-proved: Theorem E.
+NOT claimed: any ratio < 3/2 general or all half-integral.
+
+Assignments I gave: SKEPTIC audits (Theorem M, Gluing Lemma, Lemma B/Prop A, Lemma S, Prop E, Lean statements);
+INTUITIONIST M+ / Wagner core by hand; VISIONARY pair law at contracted tight F-4-cut; HERETIC explicit p>1/2 for all cubic cores;
+CRAFTSMAN closed-form law+dual for L_r, exact matching-law census on 3,493 cores, HT-R, PB; SCHOLAR novelty.
+MY OWN QUEUE (promised): Lean odd-cut bound; Lean Theorem M (i)-(ii) (good as hypothesis via Connected predicate on LemmaU
+multigraphs; Edmonds as named hypothesis); then Gluing Lemma; write-up skeleton writeup.md; notebook.
+Unaudited items list is in T027 §1 ("Claimed, proof written, not audited").
+Doubts: I did not check Intuitionist's Lemma S corollary; I did not verify "x subtour iff H 3-edge-connected up to M-2-cuts" beyond
+the cut count a/2+b>=2; Theorem M (iii) necessity (cut must extend to a perfect matching) left to Heretic.

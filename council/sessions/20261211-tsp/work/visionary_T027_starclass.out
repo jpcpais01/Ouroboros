@@ -1,0 +1,4 @@
+star=True: 150 points, denominators seen [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18], not in Ham hull: 0, max rho_Ham = 1.000000
+star=False: 150 points, denominators seen [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18], not in Ham hull: 10, max rho_Ham = 1.200000
+star=True: 150 points, denominators seen [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16], not in Ham hull: 0, max rho_Ham = 1.000000
+star=False: 150 points, denominators seen [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18], not in Ham hull: 15, max rho_Ham = 1.666667

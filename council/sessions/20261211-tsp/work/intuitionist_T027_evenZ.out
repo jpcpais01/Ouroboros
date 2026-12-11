@@ -1,0 +1,28 @@
+cycle type (4, 4): 32 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('1', '1', '1', '1') 32
+cycle type (5, 3): 30 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('4/3', '4/3', '4/3', None) 30
+cycle type (4, 4, 4): 40 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('1', '1', '1', '1') 33
+    ('6/5', '6/5', '4/3', '4/3') 4
+    ('6/5', '6/5', '6/5', '4/3') 3
+cycle type (4, 3, 3): 40 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('4/3', '4/3', '4/3', None) 40
+cycle type (6, 4): 40 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('1', '1', '1', '1') 32
+    ('6/5', '6/5', '4/3', '2') 3
+    ('6/5', '6/5', '6/5', '2') 5
+cycle type (5, 5): 40 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('4/3', '4/3', '4/3', None) 26
+    ('6/5', '6/5', '4/3', None) 5
+    ('6/5', '6/5', '6/5', None) 7
+    ('6/5', '6/5', '8/5', None) 2
+cycle type (3, 3, 3, 3): 40 cores; cores with rho_Z != rho_inf: 0
+   (rho_inf, rho_Z, rho_PM, rho_HM): count
+    ('4/3', '4/3', '4/3', None) 40

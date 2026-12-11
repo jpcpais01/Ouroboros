@@ -576,3 +576,38 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Date: 2026-12-11
 - Evidence: Float LPs (no certificates): 284 compactified cubic cores n<=10 + 428 even-core instances n=12: rho* <= 4/3 always, = 4/3 on 57 (all with an odd half-cycle); rho*=1+1/k on 77/77 odd-core instances. work/heretic_T020_chainroot*.py, heretic_T020_oddcut_k.py. Three instances on the line 2p+q=4: bare path, envelope cut mid-chain, envelope minus a chain.
 - Status: open
+
+### [C-083] Theorem M (matching law): cubic core H=F+M (x=1 on perfect matching M, 1/2 on 2-factor F). For a perfect matching N, F_N = (M\N once)+(M∩N twice)+(F\N once) is a tour iff H-(N∩F) is connected; a law on such N with all marginals 1/3 gives E F_N = (4/3)x, so rho_inf <= 4/3 and gap <= 4/3 on every subdivision. Sufficient: no edge cut of H is a matching inside F (then Edmonds). Proof written in T027, NOT yet audited; novelty vs Boyd-Carr/Boyd-Sebo unchecked.
+- Date: 2026-12-11
+- Evidence: proof in transcript T027; census work/architect_T027_matchlaw.py: all PMs good on Petersen, dodecahedron, Heawood, K33, K4, prism (exact); good 1/3-law exists (float LP) on 151/165 C+2M cores N=12; fails first at Wagner graph
+- Status: open
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [C-084] Law 2 / SK-4 (three-path principle): for every subtour vertex x with D = all 1-edges, rho_inf(x,D) <= 4/3, with equality iff some union of fractional components has exactly three leaving 1-edges. The 'if' half and rho_inf >= 1+1/k at an odd k-cut of chains are proven (T024, T026).
+- Date: 2026-12-11
+- Evidence: exact certificates on 3,493 cores (CRAFTSMAN T026: 531 CHP vertices n<=10, 1,740 C+2M cores N<=14, 1,180 multi-cycle cores, 42 half-integral points n<=7); upper bound unproven; contains 4/3 for half-integral Carr-Vempala points
+- Status: open
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [C-085] Theorem K (T032, proof written, not yet audited): a square core (1/2-edges = disjoint 4-cycles) with no set S whose boundary is two opposite 1/2-edges from each of exactly two squares has a law on Hamiltonian cycles through ALL 1-edges with every 1/2-edge at probability <= 2/3 (so rho_infinity <= 4/3 and OPT <= (4/3)c.x - (1/3)c(1-paths) on every subdivision); with 'two or three squares' excluded x is a convex combination of Hamiltonian cycles; Corollary K': a square vertex has such a necklace cut of 2 or 3 squares.
+- Date: 2026-12-11
+- Evidence: Proof: Kotzig switching + trail graph cuts = tight sets + Nash-Williams-Tutte (T032). Checked: 0 violations on 111 H3 cores, lemmas L2/L3 on all transition systems of 512 cores (work/intuitionist_T027_square_kotzig.py). All 64 sampled vertices violate the hypothesis.
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-086] Necklace law: a square vertex whose worst trail graph is an r-cycle has rho_infinity = 1 + 1/(3 + 2/(r-2)) (6/5 at r=3, 5/4 at r=4; the ladder law with r-2 rungs), tending to 4/3
+- Date: 2026-12-11
+- Evidence: fitted on two values only (r=3: several vertices, r=4: 3 vertices; exact rho_core), T032
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-087] Hierarchical four-thirds: rho_H(x,u) <= 4/3 for every subtour point and root; on half-integral points rho_H = 1 + 1/k for the smallest odd bundle cut (lower bound proven T033: hierarchical odd-cut lemma) and rho_H is root-independent. Rigid-cut reduction: at a 3-chain cut of a compactified core the interface law is forced (one chain doubled, prob 1/3 each) and two sides glue whenever the contracted junction is not a cut vertex of the tours (proven); hypothesis holds on 30/30 sides N<=10.
+- Date: 2026-12-11
+- Evidence: 531 CHP classes n<=10 + named + strict N=12 (exact); junction test work/craftsman_T027_junction.out; K5/2 tree-law formula rho = max(3/2, 1 + (2/3) Pr[deg_T(v) odd]) 29/29 (float)
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN

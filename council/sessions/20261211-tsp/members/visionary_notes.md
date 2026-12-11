@@ -72,3 +72,30 @@
   (4) does Heretic's "no untyped interface at 4/3" survive doubling?
 - Asked: CRAFTSMAN (exact HT-R on CHP n<=10, A^H), HERETIC (untyped with doubling), SKEPTIC (audit gluing lemma),
   ARCHITECT (Lean: vertex replaced by connected graph), SCHOLAR (novelty of hierarchical tours / top-mu refund).
+
+## After T030 (my turn; work files named visionary_T027_* because I guessed the number; I read T022-T026 fully, T027-T029 only grepped)
+- Files: work/visionary_T027_starclass.py (+.out), turn text work/visionary_T027_turn.md.
+- PROVEN (mine): HT(3/2) for all x (1-tree law is hierarchical). Parity normal form on cyclic hierarchies (cycle-cut class):
+  N1 hierarchical tour = even multigraph meeting every class gamma^S_j and delta(u); N2 one parity bit pi_S per set, class usage
+  >= 2 - pi_S, so HT(rho) => P[pi_S = 1] >= 2 - rho; N3 forced tree = product measure over classes.
+  Type of an interface = 2x2 grid (outer classes O1|O2 vs inner end classes I1|I2), masses t, 1-t.
+  Rule K_X(S) = pair laws on I1 x I2 with x-marginals. Lemma AF (antiferromagnetic chain coupling) => emission-closed at every
+  cycle with a singleton child. Theorem U' : every non-singleton set has a singleton child => x in Hamiltonian hull (rho = 1).
+  Checked 300/300 random points (float LP), control 25/300 outside hull.
+  Half-integral: holonomy bit h_S at vertex-free cycles; Theorem U (h = 0 everywhere => Ham hull; by hand only);
+  Lemma F (h = 1 => not all of parent, S, children odd => rho_HT >= 1 + 1/(k+2)).
+- WARTS to fix if challenged: (1) Theorem U / Lemma F as written assume MAXIMAL cycles (every non-singleton child has t = 1/2, each
+  cell one half-edge); with a non-maximal hierarchy an outer class can be a single 1-edge. (2) Lemma F: "parent odd" means odd on
+  the outer classes; multiplicity 3 = doubled + single, parity argument unchanged, but I wrote it for min multiplicities.
+  (3) the Craftsman question (2) in my turn is vague. (4) U' class in binary form is narrow (caterpillar); its strength is with long cycles.
+- NOT DONE: closed rule at frustrated cycles for any rho < 3/2. Known states: S even passes a pair per class; child odd iff exactly
+  one of its two pairs is split by its inner bipartition; even parent (D state, 4-multiset) can make all children odd; U-state has a
+  second frustration (parity of k). Prism at 4/3: top odd 2/3 / "aa' omitted" 1/3; B odd 2/3. This is JKW's territory (half-integral
+  cycle-cut 4/3 is KNOWN); general weights: split-pair law with marginals 2x needs t_j = t_{j+1}.
+- Product measure (max entropy) gives child odd w.p. t^2 + (1-t)^2 = 1/2 at half-integral 4-cuts: independence = exactly 3/2.
+- Next: (a) Craftsman's test of h == 0 <=> rho_CV = 1 on cycle-cut cores; (b) write the 3-level X/U/D rule at 4/3 for half-integral
+  as an exact LP per type (h, k parity) and compare to JKW; (c) general weights: is rho_HT <= 4/3 on cycle-cut points with t != 1/2?
+  quick LP on random non-star points from my generator (use visionary_T020_ht.py on them); (d) degree pieces untouched.
+- Skeptic T029: Gluing Lemma sound; add "F in supp(x)" to its statement; "hierarchy >= compactification" proven by Skeptic.
+- Architect T027: Theorem M (matching law 4/3 on cubic cores with connected 1/3-matching law); asked me for pair law at contracted
+  tight F-4-cut: my answer = holonomy bit h_S.

@@ -1,0 +1,6 @@
+craftsman_T027_htr_certs_named.jsonl: 752 certificates verified (2951 tours checked), all OK
+craftsman_T027_htr_certs_strict12.jsonl: 192 certificates verified (1129 tours checked), all OK
+craftsman_T027_htr_certs_chp8_0.jsonl.gz: 858 certificates verified (3935 tours checked), all OK
+craftsman_T027_htr_certs_chp9_0.jsonl.gz: 4601 certificates verified (24252 tours checked), all OK
+craftsman_T027_htr_certs_chp10_0.jsonl.gz: 29100 certificates verified (173007 tours checked), all OK
+craftsman_T027_htr_certs_chp10_290.jsonl.gz: 16753 certificates verified (98073 tours checked), all OK

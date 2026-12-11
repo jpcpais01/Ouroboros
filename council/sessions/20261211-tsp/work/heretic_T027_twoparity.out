@@ -1,0 +1,20 @@
+n=5 kind=euclid trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 4800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.971585; max p+q = 2.906284; max p = 1.000000; max 2p+q = 3.906284; min q = 1.014358
+n=5 kind=closure trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 4800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 3.000000; max p+q = 3.000000; max p = 1.000000; max 2p+q = 4.000000; min q = 1.007810
+n=5 kind=graphic trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 4800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 3.000000; max p+q = 3.000000; max p = 1.000000; max 2p+q = 4.000000; min q = 1.000000
+n=6 kind=euclid trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 9600 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.953558; max p+q = 2.674487; max p = 1.029016; max 2p+q = 3.674487; min q = 1.010919
+n=6 kind=closure trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 9600 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.991315; max p+q = 2.991315; max p = 1.054195; max 2p+q = 3.991315; min q = 1.001778
+n=6 kind=graphic trials=300: lemma metric max (jW+jW')/LP = 1.000000000 over 9600 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 3.000000; max p+q = 3.000000; max p = 1.071429; max 2p+q = 4.000000; min q = 1.000000
+n=7 kind=euclid trials=200: lemma metric max (jW+jW')/LP = 1.000000000 over 12800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.937565; max p+q = 2.573700; max p = 1.017062; max 2p+q = 3.573700; min q = 1.003992
+n=7 kind=closure trials=200: lemma metric max (jW+jW')/LP = 1.000000000 over 12800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.912347; max p+q = 2.912347; max p = 1.000000; max 2p+q = 3.912347; min q = 1.005133
+n=7 kind=graphic trials=200: lemma metric max (jW+jW')/LP = 1.000000000 over 12800 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 3.000000; max p+q = 2.888889; max p = 1.000000; max 2p+q = 3.888889; min q = 1.000000
+n=8 kind=euclid trials=120: lemma metric max (jW+jW')/LP = 1.000000000 over 15360 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.842681; max p+q = 2.612367; max p = 1.027551; max 2p+q = 3.612367; min q = 1.015380
+n=8 kind=closure trials=120: lemma metric max (jW+jW')/LP = 1.000000000 over 15360 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.866881; max p+q = 2.678106; max p = 1.029211; max 2p+q = 3.678106; min q = 1.000000
+n=8 kind=graphic trials=120: lemma metric max (jW+jW')/LP = 1.000000000 over 15360 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.923077; max p+q = 2.857143; max p = 1.000000; max 2p+q = 3.857143; min q = 1.000000
+n=9 kind=euclid trials=40: lemma metric max (jW+jW')/LP = 1.000000000 over 10240 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.784620; max p+q = 2.662132; max p = 1.020912; max 2p+q = 3.662132; min q = 1.005950
+n=9 kind=closure trials=40: lemma metric max (jW+jW')/LP = 1.000000000 over 10240 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.717878; max p+q = 2.449349; max p = 1.034294; max 2p+q = 3.449349; min q = 1.000000
+n=9 kind=graphic trials=40: lemma metric max (jW+jW')/LP = 1.000000000 over 10240 (instance,W) pairs; support form max = 1.000000000; (c(P_H)+c(C_H))/LP max = 2.954545; max p+q = 2.777778; max p = 1.105263; max 2p+q = 3.777778; min q = 1.000000
+ALL CHECKS PASSED
+
+real	0m8.075s
+user	0m8.073s
+sys	0m0.084s

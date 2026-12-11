@@ -103,3 +103,28 @@ deg_T=4 => isolated in K; connected bridgeless cotree <=> theta, T Hamiltonian p
 Asked: Craftsman (rho_infty of Hougardy-Zhong tetrahedron core; Lemma J value on G_27 with per-tree optimal law), Architect (relabel Theorem E), Skeptic (audit Lemma MG).
 To do next: if a copy of Benoit-Boyd appears, read Lemma 4.1/4.2/Thm 4.1/Conj 4.1 directly; open Kaiser-Škrekovski (dmtcs.episciences.org/3465/pdf) for the technique;
 open Carr-Ravi (kilthub) for a rooted form; read Hougardy-Zhong §3 for the LP point structure.
+
+## After T028 (my literature turn on T021-T026; file work/scholar_T027_turn.md, appended as T028 because T027 landed meanwhile; T027 NOT read yet)
+
+Papers as text in /tmp/tsp/papers4 (may vanish): ks.txt (Kaiser-Škrekovski DMTCS Proc. AE 2005, 303-308, from dmtcs.episciences.org/3465/pdf; proofs omitted there),
+goemans95.txt (math.mit.edu/~goemans/PAPERS/Goemans-1995-WorstCaseComparisonOfValidInequalitiesForTheTSP.pdf, OCR scan), 1107.1628 (SWvZ, Boyd-Carr conjecture),
+1808.10734 (Traub-Vygen integrality ratio <1.5284, method floor ~1.5273), 1604.02486 (Sebő-van Zuylen), 1110.4604 (AKS), 1511.05514 (Gottschalk-Vygen Gao trees),
+1805.04131 (Zenklusen), 1209.3523 (Sebő 8/5). WARNING: arXiv 1912.00670 is Traub-Vygen ATSP (22+eps), NOT TVZ. TVZ ("Reducing path TSP to TSP") still unopened (id maybe 1907.10376, unverified).
+STILL NOT opened: Boyd-Carr 2011 (only SWvZ's description), Carr 1997, Boyd-Pulleyblank, Benoit-Boyd, K-Š SIAM version, Zhong's later path-ratio note (recalled only).
+
+Facts read: Goemans Table 1: comb t teeth (3t+1)/3t, combs 10/9, clique tree 8/7, k-path configuration (k+1)/k, general 4/3; §5(3): on the p-regular 3-path cost combs close <= 1/3 of gap
+(=> gap(subtour ∩ combs) >= 6/5, graphical relaxation; §6 degree-constraint caveat). SWvZ Thm 3.2: cubic graph G' from F2M (paths contracted), perfect matching with 1/3 (Naddef-Pulleyblank Lemma 3.1),
+double path if in matching, omit cycle edge if in matching -> graphical 2-matching of cost 4/3; Thm 3.3 = Boyd-Carr [4] with cut-path gadgets; Boyd-Carr [3]: half-integral, 1/2-cycles of same odd size k,
+support (k-1)-edge-connected => 2-matching <= (3k+1)/3k. K-Š: Thm 1.2, Cor 3.5 (2-factor meeting all 3-,4-cuts; any two incident edges extend), Thm 3.3(b) (degree-4 vertex: a pairing X, all even Y crossing X extend),
+{3,5} not coverable (Petersen), {3,4,6,8,...} not coverable (Prop 4.3). I CORRECTED my T020 remark: Thm 1.2 is vacuous on 4-regular graphs.
+KKO quote "tree inside Ŝ picked independently of tree on G/Ŝ" is in the overview, citing Lemma 2.23 (I first wrote §5; fixed in transcript).
+
+Verdicts T028: truncation law KNOWN (SWvZ Thm 3.2 / Boyd-Carr); odd-cut 1+1/k partially known (Goemans Thm 6); Prop A, Lemma B, 2p+q<=4, p+q<=3, Lemma D, Prop E, SK-4, Laws 1-2, HT-R, parity budget, Lemma S: apparently new
+(weak-moderate searches). Path threshold: rho < 2 - 1/1.5284 = 1.3457.
+MY IDEA: CNP (1/3 = convex comb. of perfect matchings N of the cubic core with G'-(N∩F) connected) => rho_inf <= 4/3. REFUTED by me: 46 of 801 cores n<=12 fail; smallest = Wagner graph (C8 + antipodal chords as M),
+best max-marginal 1/2; one n=12 failure has no proper F-only 4-cut. Scripts work/scholar_T027_cnp.py, _cnp2.py, _cnp2.out (float LP).
+Conjecture FKS (hoped): (i) CNP holds at every core with rho_inf = 4/3; (ii) fractional K-Š interface at tight F-only 4-cuts (empty w.p. 1/3; crossing pairs alpha, alpha, 1/3-alpha, 1/3-alpha).
+Identity (proven): z0(δ(S)) = (x(δ(S)) + x(δ(S+u)))/2 - 1 for S ⊂ V-u; narrow cuts need not form a chain.
+Asked: Craftsman (CNP on the 57+679 cores at 4/3; rho_inf of my 46 failures).
+To do next: read T027; if FKS(i) survives, try to prove CNP for cores with a 3-cut of 1-edges by induction over that 3-cut (PM meets a 3-cut in exactly one edge: clean gluing); open Boyd-Carr 2011 and TVZ if copies found;
+record CNP refutation in notebook dead-ends if the council stops pursuing (not done yet).

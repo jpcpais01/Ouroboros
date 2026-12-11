@@ -114,3 +114,25 @@ CAVEATS to re-check myself: (a) compact_R for a core root with d on a C-edge is 
   (b) coreR tests are float; (c) N=10 census incomplete (time limit), isomorphism dedupe via networkx.
 STILL OWED BY ME: SK-3 on the full n<=8 class; audit of my own T007 Proposition; val_rob table; exact rationals for T007 numbers.
 NEXT: read T020-T023; if someone computed Petersen / non-Hamiltonian N=10,12 cores, audit; direct check of compact_R vs finite subdivision.
+
+## After T029 (my fourth audit turn; work files are named skeptic_T027_* but the turn is T029; I have read T020-T023, T025, T026; NOT T027 (Architect synthesis), T028 (Scholar))
+Verdicts given (T029): nothing false.
+- Lean (T022): re-ran all four files, VERIFIED, standard axioms. Labels: LemmaU.lean = "Lemma U identities proven in Lean" (tour-ness not);
+  ChainLaw.lean = counting step only; Envelope.lean = marginal identity of Zhong's Lemma 6.2 (no vertex type, no connectivity);
+  Crossing.lean = accounting only, needs y >= 0 on singletons => parsimonious property (Goemans-Bertsimas, RECALLED, not opened) on paper.
+- Visionary Gluing Lemma (hierarchical tours): SOUND incl. crossing case; F inside supp(x) is used; doubling harmless. V-119.
+  Mine: hierarchy >= compactification (proven): HT-R(rho) => rho_inf <= rho. "Maximal laminar = full family": BELIEVED only (sketch via
+  interval structure of crossing tight sets); a full proof is owed if anyone uses it.
+- Heretic T025: Prop A, Lemma B (I added the two-loss case), Cor C, no-free-lunch (needs parsimonious), Lemma D, Prop E: SOUND. I proved
+  ladder-envelope feasibility for all L (blossom via Lemma D; subtour via contracted prism). V-120.
+- Intuitionist T023: Lemma P (tree/endpoints/join), parity budget (a),(b), Lemma S + corollary: SOUND.
+- Scholar Lemma MG: SOUND given Xuong (recalled).
+- Craftsman: odd-cut Lemma P = mine. rho_inf spot audit: 5 cores (C8, C10, C12 maxima, Petersen core 6/5, (5,3) core 4/3) + all 13 CHP n=8
+  + all 56 CHP n=9 vertices: histograms identical (float, my full enumeration all_tours2). NOT audited: pstar27, qJ/qB, his R tables, n=10,11.
+ERRATUM in my T029 text (NOT corrected in the transcript, to avoid rewriting the file while others append): I wrote that the earlier
+  "Lemma B" is "the Scholar's tree lemma (T010)". WRONG: it is the INTUITIONIST's Lemma B of T008 (Poisson-binomial cut count,
+  Pr[S odd] <= (1+e^-2)/2). Told the Coordinator. Say it at the start of my next turn.
+Name collisions flagged: Lemma P (T023 vs T026), Proposition A (T009 vs T025), Lemma B (T008 vs T025).
+STILL OWED BY ME: audit of my own T007 Proposition; val_rob table; exact rationals for T007; full proof of "maximal laminar = full";
+  direct check of compact_R vs finite subdivision (T024 caveat (a)).
+NEXT: read T027, T028; audit the Architect's choice of closing theorems against the sign list of T029 section 7.

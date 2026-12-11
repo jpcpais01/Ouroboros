@@ -714,3 +714,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: CRAFTSMAN T020: exact rational primal + dual LP certificates in integer arithmetic (a computer-assisted proof of each value GIVEN the enumerations): work/craftsman_T020_pstar27.py (reduction to (Z, digons); 54 four-cuts by brute force over 2^26 sets; n=18 cross-checked against full enumeration of 2^19 even subgraphs), craftsman_T020_sk3.py, craftsman_T020_qB.py (agrees with SCHOLAR's independent float table on E_0, E_1, E_2), craftsman_T020_rhoinf*.py (reproduces Theorem E on the prism core for l = 1,2,3,5,10,inf), craftsman_T020_rroot_struct.py; outputs craftsman_T020_*.out. Code NOT yet audited by the Skeptic.
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [V-119] Hierarchical tours (VISIONARY T021): x a subtour point, root u; a tour F inside supp(x) (doubling allowed) is hierarchical w.r.t. u if F[S] is connected for every x-tight S not containing u. Gluing Lemma: for a proper tight S not containing u, a u-hierarchical tour of x/S and an s-bar-hierarchical tour of x/(V-S) using the same multiset of edges of delta(S) glue to a u-hierarchical tour of x. Addendum (SKEPTIC T029): if all 1-paths of a subdivision x^(l) of a core (x,D) have >= 3 edges and u is a core vertex, then rho*x^(l) dominating u-hierarchical tours implies rho >= rho_inf(x,D); so HT-R(rho) implies rho_inf <= rho on every core.
+- Date: 2026-12-11
+- Checked by: Complete paper proof reviewed by the Skeptic (T029): four cases A subset S, A disjoint S, A superset S, A crossing S (both uncrossings; F inside supp(x) is used in the crossing case); addendum: two adjacent inner path vertices are a tight set, so inner edges are never omitted and their usage is the rho_inf row. Not in Lean.
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [V-120] HERETIC T025 (session 20261211-tsp): (A) R(rho) at a root inside a 1-chain of >= 3 edges with d on one chain edge <=> (2-rho)P + (rho-1)C <= rho z for a path-tour hull point P and closed-tour hull point C of z = x minus the chain; (B) for metric c, OPT_closed(c) >= LP_path(c) for every terminal pair; (C) hence R(rho) for all (x,u,d) implies path-LP integrality ratio <= 1/(2-rho) (R(4/3) => 3/2); (D) a half-integral subtour point satisfies all blossom inequalities iff no vertex set has a support boundary of an odd number of 1-edges; (E) the ladder envelope (L rungs per ladder) is in subtour ∩ blossom for every L >= 1 and every tour has rail cost >= 4(L-1)-2 against c.x = 3(L-1), so the gap of subtour ∩ blossom has supremum >= 4/3.
+- Date: 2026-12-11
+- Checked by: Paper proofs reviewed by the Skeptic (T029). (B): added the two-loss case (four distinct crossing H-edges). (E): blossom feasibility for all L by (D) since the 1/2-graph is connected and spanning; subtour feasibility for all L by contracting rungs (capacity-2 path edges on a subdivided prism); machine check min cut of 2x = 4 for L=1..6: council/sessions/20261211-tsp/work/skeptic_T027_spot.py (.out). Not in Lean.
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [V-121] HT-R(4/3) and HT-R(3/2) (VISIONARY T021: rho(x-d) dominates tours hierarchical w.r.t. the root, i.e. F[S] connected for every x-tight S avoiding u) hold at every root and every extreme datum on all 531 Cook-Hougardy-Petrich vertex classes n=8,9,10 (all denominators), 12 named instances (prism, K5/2, envelopes n<=12) and the two strict N=12 points: 52,068 pairs (u,d), zero failures. Hierarchical value rho_H <= 4/3 everywhere, values {1,9/8,8/7,20/17,6/5,5/4,4/3}; on the 259 half-integral classes only 6/5 and 4/3; root-independent on 529/531 classes (exceptions n=10 #160, #219).
+- Date: 2026-12-11
+- Checked by: CRAFTSMAN T033: exact rational primal + dual LP certificates in integer arithmetic (a computer-assisted proof GIVEN the enumeration of tours with multiplicities <=2); certificates on disk work/craftsman_T027_htr_certs_*.jsonl(.gz); independent pure-Python verifier work/craftsman_T027_htr_verify.py passes all 52,256 lines
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [V-122] Compactified cubic cores (2-factor at 1/2 + perfect matching at 1, every 1-edge an infinitely long chain), all 60 cores with N<=10 (any 2-factor): rho_inf = 4/3 iff a union of half-cycles has exactly 3 leaving chains (12 cores), 6/5 at the 4 Petersen-type cores, <= 5/4 otherwise; chain-root value rho*(core,e) (HERETIC T025) = 1+1/k on all 77 odd instances, <= 5/4 on the 207 even ones; compactified R(4/3), R(3/2) certified at all 4,544 core-vertex data; parity-only value = 1+1/k on 60/60 (Parity Theorem, proof in T033, not yet audited).
+- Date: 2026-12-11
+- Checked by: CRAFTSMAN T033: exact rational primal + dual LP certificates in integer arithmetic (computer-assisted proof of each value GIVEN the enumerations): work/craftsman_T027_corestar.py, craftsman_T027_parity.py, outputs craftsman_T027_corestar_N6-8.out, _N10.out, craftsman_T027_parity.out
+- Session: 20261211-tsp
+- By: CRAFTSMAN

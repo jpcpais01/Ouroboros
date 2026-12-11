@@ -1,0 +1,25 @@
+# N=6: 2 connected cubic graphs (random generation up to isomorphism)
+N=6: 3 cores (graph, matching) up to isomorphism, 9 chain instances; uncertified LPs: 0; complete [1s]
+  rho_inf: (k_odd, rho_inf, non-Hamiltonian 2-factor): count
+     k=3  rho_inf=4/3  several half-cycles=True: 1
+     k=None  rho_inf=1  several half-cycles=False: 2
+  rho*(core,e): (k_odd, rho*, non-Hamiltonian 2-factor): count
+     k=3  rho*=4/3  several half-cycles=True: 3   [1+1/k = 4/3]
+     k=None  rho*=1  several half-cycles=False: 6
+  compactified R at core-vertex roots, (mu, status): count: {('1/2', 'UPPER-CERT'): 54, ('2/3', 'UPPER-CERT'): 90}
+  violations (0): []
+# N=8: 5 connected cubic graphs (random generation up to isomorphism)
+N=8: 10 cores (graph, matching) up to isomorphism, 40 chain instances; uncertified LPs: 0; complete [11s]
+  rho_inf: (k_odd, rho_inf, non-Hamiltonian 2-factor): count
+     k=3  rho_inf=4/3  several half-cycles=True: 1
+     k=None  rho_inf=1  several half-cycles=False: 3
+     k=None  rho_inf=1  several half-cycles=True: 3
+     k=None  rho_inf=7/6  several half-cycles=False: 1
+     k=None  rho_inf=6/5  several half-cycles=False: 2
+  rho*(core,e): (k_odd, rho*, non-Hamiltonian 2-factor): count
+     k=3  rho*=4/3  several half-cycles=True: 4   [1+1/k = 4/3]
+     k=None  rho*=1  several half-cycles=False: 12
+     k=None  rho*=1  several half-cycles=True: 12
+     k=None  rho*=6/5  several half-cycles=False: 12
+  compactified R at core-vertex roots, (mu, status): count: {('1/2', 'UPPER-CERT'): 240, ('2/3', 'UPPER-CERT'): 400}
+  violations (0): []

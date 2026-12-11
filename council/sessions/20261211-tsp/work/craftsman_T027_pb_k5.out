@@ -1,0 +1,11 @@
+K5/2, root 0, d = 1/2 on (0,1) + 1/6 on (0,2): 29 distinct vertex tree laws (marginals 1/2 on K4)
+  (min rho with this tree law, #trees, Pr[deg_T(v)=3] at the forbidden end v=1, Pr[deg_T(v)=1], Pr[deg_T(w)=3] at the partial end w=2): count
+     (1.5, 2, 0, 0.5, 0) 6
+     (1.5, 4, 0, 0.5, 0) 5
+     (1.5, 4, 0, 0.5, 0.25) 4
+     (1.5, 6, 0, 0.5, 0) 2
+     (1.5, 6, 0, 0.5, 0.1667) 1
+     (1.55556, 6, 0.1667, 0.6667, 0) 2
+     (1.55556, 6, 0.1667, 0.6667, 0.1667) 3
+     (1.66667, 4, 0.25, 0.75, 0) 4
+     (1.66667, 4, 0.25, 0.75, 0.25) 2

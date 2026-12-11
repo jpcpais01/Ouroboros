@@ -432,3 +432,38 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Date: 2026-12-11
 - Kind: the CLAIM is false
 - Why: Lemma S (T023): mass count forces y(delta(v))=1 at every vertex and tau(delta(v))=2-(3/2)d_uv; infeasible by hand on E(l), l_k>=2, at a triangle root; LP values 81/52, 36/23 on prism and E_1 (float); BoM family gives 11/6 to 3. The join must depend on the tree with conditional mean != z0/2 (parity budget).
+
+### [D-063] Working layers of the removal line: Q (unbiased cotree join hits every vertex w.p. >= 1/2), SK-2(p) for p>1/2 (R1 inside 2x), ECR2', pointwise 2x identity, symmetric PFP interface at 4/3, unrooted Phi
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Q: n=27 truncation graphs, q <= 13/27 (T019, audited T024) although p*=5/6 there (T026); SK-2: exactly 1/2 on E(1,1,2) n=10 (T019, T024); unrooted Phi -> 3/2 on a Hamiltonian cycle (T004). Common cause: a cut of three 1-paths forces a perfect-matching law, not a tree-then-unbiased-join law.
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [D-064] On cubic cores F+2M the optimal limit law (rho_infinity) never doubles a 1/2-edge (rho_Z = rho_infinity, Z even subgraph of the support with Z u M connected)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Wagner core (C_8 + antipodal chords): rho_Z = 5/4 but rho_infinity = 7/6 (Craftsman exact). Fails on 12 of 107 sampled one-cycle cores N=8,10,12; holds on 262/262 sampled cores with >= 2 fractional cycles. Scripts work/intuitionist_T027_evenZ.py, _wagner.py (T032).
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [D-065] HERETIC's law rho*(core,e) = 1 + 1/k (k = smallest odd chain cut) as a general formula
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: 1+1/k is exactly the PARITY value (proven); connectivity adds a surcharge: at N=14 three sampled cores with k=7 have rho_inf = 20/17 > 8/7 (T026 certified) and rho* >= rho_inf. True on all odd cores N<=10 and 130/130 at k=5.
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-066] Conjecture PB second half as worded (INTUITIONIST T023): any law on (T,s,t) with tree marginals z0, endpoint marginals 3/2(x-d) and Pr[S odd] <= z0(delta S)/2 on all cuts admits joins of mean <= z0/2
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: float LP (Edmonds-Johnson join description): 23 of 1,720 random vertex laws of the first-half polytope need joins of mean up to 0.6 z0 (smallest: E(1,1,1), triangle-corner root, 7 atoms, 0.55). The existence form Z0 (some law with exact tree marginals) holds in 654/654 data. work/craftsman_T027_pb.py
+- Session: 20261211-tsp
+- By: CRAFTSMAN
+
+### [D-067] HT-R holds at every root mass mu >= 2 - 2/rho_H (refund free once the hierarchical value is paid)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: CHP n=8 #9 (denominator 3): rho_H = 6/5 but HT-R fails at masses 1/3, 2/5, 3/7, 4/9 (exact lower certificates) and holds at 1/2. work/craftsman_T027_htr_masses.out
+- Session: 20261211-tsp
+- By: CRAFTSMAN

@@ -1,0 +1,10 @@
+K4: 3 (u, extreme d) pairs at mass 2/3: first half holds 3/3 (max tau 0.00e+00); Z0 = 3/2 in 3/3 (max 1.500000); second half on random vertex laws of the first-half polytope: 12/12 [0s]
+K5/2: 12 (u, extreme d) pairs at mass 2/3: first half holds 12/12 (max tau -2.50e-01); Z0 = 3/2 in 12/12 (max 1.500000); second half on random vertex laws of the first-half polytope: 48/48 [0s]
+prism: 5 (u, extreme d) pairs at mass 2/3: first half holds 5/5 (max tau 0.00e+00); Z0 = 3/2 in 5/5 (max 1.500000); second half on random vertex laws of the first-half polytope: 20/20 [0s]
+E(0, 0, 1) n=7: 32 (u, extreme d) pairs at mass 2/3: first half holds 32/32 (max tau 0.00e+00); Z0 = 3/2 in 32/32 (max 1.500000); second half on random vertex laws of the first-half polytope: 128/128 [1s]
+E(1, 1, 1) n=9: 36 (u, extreme d) pairs at mass 2/3: first half holds 36/36 (max tau 0.00e+00); Z0 = 3/2 in 36/36 (max 1.500000); second half on random vertex laws of the first-half polytope: 143/144 [3s]
+       (5, ['0', '0', '2/3'], 'a first-half law needs joins of mean 0.60000 z0 > 1/2', 6)
+E(0, 0, 2) n=8: 34 (u, extreme d) pairs at mass 2/3: first half holds 34/34 (max tau 0.00e+00); Z0 = 3/2 in 34/34 (max 1.500000); second half on random vertex laws of the first-half polytope: 136/136 [2s]
+E(2, 2, 2) n=12: 42 (u, extreme d) pairs at mass 2/3: first half holds 42/42 (max tau 0.00e+00); second half on random vertex laws of the first-half polytope: 166/168 [14s]
+       (2, ['0', '0', '2/3'], 'a first-half law needs joins of mean 0.60000 z0 > 1/2', 4)
+       (3, ['0', '0', '2/3'], 'a first-half law needs joins of mean 0.60000 z0 > 1/2', 5)

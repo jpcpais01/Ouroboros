@@ -1,0 +1,28 @@
+== C+2M cores (Hamiltonian half-cycle) ==
+N=6: cores 2, every PM good: 2, good 1/3-law exists: 2, fails: 0
+N=8: cores 6, every PM good: 3, good 1/3-law exists: 5, fails: 1
+   fail (((0, 4), (1, 5), (2, 6), (3, 7)), 7, 5)
+N=10: cores 25, every PM good: 13, good 1/3-law exists: 23, fails: 2
+   fail (((0, 2), (1, 6), (3, 7), (4, 8), (5, 9)), 8, 6)
+   fail (((0, 3), (1, 7), (2, 6), (4, 9), (5, 8)), 11, 8)
+N=12: cores 165, every PM good: 57, good 1/3-law exists: 151, fails: 14
+   fail (((0, 2), (1, 4), (3, 8), (5, 9), (6, 10), (7, 11)), 10, 7)
+   fail (((0, 2), (1, 5), (3, 9), (4, 8), (6, 11), (7, 10)), 12, 9)
+   fail (((0, 2), (1, 6), (3, 7), (4, 8), (5, 10), (9, 11)), 9, 7)
+   fail (((0, 2), (1, 6), (3, 7), (4, 9), (5, 11), (8, 10)), 9, 7)
+   fail (((0, 2), (1, 6), (3, 8), (4, 10), (5, 11), (7, 9)), 9, 7)
+   fail (((0, 2), (1, 6), (3, 10), (4, 9), (5, 8), (7, 11)), 12, 9)
+== cubic 3-edge-connected graphs, every perfect matching M as the 1-edges ==
+Petersen: cores (labelled M) 6, every PM good: 6, law exists: 6
+K4: cores (labelled M) 3, every PM good: 3, law exists: 3
+prism: cores (labelled M) 4, every PM good: 4, law exists: 4
+cube: cores (labelled M) 9, every PM good: 0, law exists: 9
+K33: cores (labelled M) 6, every PM good: 6, law exists: 6
+Heawood: cores (labelled M) 24, every PM good: 24, law exists: 24
+dodecahedron: cores (labelled M) 36, every PM good: 36, law exists: 36
+Mobius-Kantor: cores (labelled M) 33, every PM good: 0, law exists: 33
+Pappus: cores (labelled M) 42, every PM good: 0, law exists: 42
+random cubic 3EC n=8: graphs 34, cores (labelled M) 189, every PM good: 140, law exists: 182
+random cubic 3EC n=10: graphs 31, cores (labelled M) 225, every PM good: 156, law exists: 220
+random cubic 3EC n=12: graphs 28, cores (labelled M) 280, every PM good: 128, law exists: 268
+random cubic 3EC n=14: graphs 12, cores (labelled M) 183, every PM good: 52, law exists: 179

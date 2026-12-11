@@ -105,3 +105,34 @@ Craftsman q: ECR^inf with a mark at alpha_0 NOT run. No exact certificates for t
    Nesting calculus: envelope-gadget with chains H: p' = (p+r)/2, q' = min(2p,q+r)/2, r' = min(p,r). Series stays on the line.
 4. Slack-aware law (reads s): no idea yet; s=0 => DFS order of laminar tree is optimal. Is there a dichotomy in terms of slack?
 5. rho* on even cores: is sup = 4/3 (ladder-envelope-like cubic cores, n = 6(L+1))? Formula for 5/4 cores.
+
+## After T031 (my fourth turn, kind proof: "two-parity lemma") — 2026-12-11
+
+(Work files heretic_T027_* ; the turn landed as T031. I have read T020–T024, T026. NOT read: T027–T030.)
+
+**What I did.**
+- **Thm 1 (proven, iff):** z s–t feasible (cuts >=1 separating, >=2 else) <=> for all even W: z in D(W) + D(W xor {s,t}).
+  Proof = gadget: new vertex a ~ s,t with y=1/2 each, W+ = (W xor t) + a, y = z/2; Edmonds–Johnson; degree-2 odd vertex a forces
+  exact 1/2–1/2 split. s=t is Wolsey with converse.
+- **Thm 2 (proven):** one MST, Christofides C + Hoogeveen P: c(P)+c(C) <= 3 LP_path. So p+q<=3 directly (no R detour). Tight at (1,2).
+  Family y = alpha z + beta chi^T in the gadget gives only chords a p + (1-a) q <= (4+a)/3 (= mixes of p<=5/3, p+q<=3).
+  (In the turn I wrote "static vectors" — precisely: this two-parameter family only.)
+- Checked: 2,880 instances n=5..9, all even W (161,280 pairs): max ratio 1.000000000; PT max 3.0; max 2p+q = 4.0 never above.
+- **Lemma N (proven):** any tree T, cotree K: law on Z(K) with P[e in R] >= 2/3 for every non-bridge e (E–J with y=1 bridges, 1/3 else).
+  **Reduction:** NB(pi) (tree law, each edge a non-bridge of cotree w.p. >= pi) => ratio 2 - (4/3)pi inside 2x, no doubling.
+  NB(1/2) <=> 4/3; pi > 3/8 beats 3/2. pi* <= (n+1-beta_min)/(2n): on G_27 pi* <= 13/27 (ratio >= 110/81 = 1.358 for the EDGE form;
+  the turn said only "< 1/2+1/54", true but weak). Cut form can do better (3 non-bridges at a leaf => hit w.p. 1).
+- (a) general NOT proven. Failed: splitting-off lift (halves), union bound over bonds (3^k vs 2^-k), 2-factor hypergraph, and the
+  trivial "Hamiltonian cycle crossing all tight cuts twice" (ratio 1, not a class). G - v = two disjoint spanning trees (NW-T) for every v.
+- (c) not attempted (triangle transfer with pendant states still owed to Visionary).
+- Novelty of Thm 1/2: not searched; it is spread R(3/2) at a subdivided 1-edge in path language. Asked Scholar (Sebő 2013, Sebő–van Zuylen,
+  Gottschalk–Vygen), Architect (Lean with E–J as hypothesis), Craftsman (pi*(G) LP on G_27 and C+2M).
+
+**To do next turn**
+1. Read T027–T030 and replies (Skeptic's audit of T025 Lemma B / Prop E; Scholar on novelty).
+2. NB(pi): try negative-dependence on the MINIMAL bond only; or a direct construction of path-like trees (deg_T in {1,2}) from
+   an Eulerian circuit: double-occurrence word, "clean arcs" (arc between the two occurrences of v containing no full chord) are
+   removable cycles; reversing the interior of a chord keeps a single circuit. Is there always a family of disjoint clean arcs of
+   total length >= c n for some circuit? (uses 4-ec?). This is my one unexplored idea for (a).
+3. If "forest-stuck": F = G - R with F[V_4] a forest => n_4 <= n_2 - 1, i.e. half the vertices hit (counted: 4 n_4 <= 2(n_4-1) + 2 n_2).
+4. Multi-terminal two-parity lemma (U-tours): gadget gives 2^k parity classes, not two; open.

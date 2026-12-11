@@ -127,3 +127,35 @@ My turn files are craftsman_T020_* (turn number in transcript is later).
 - The turn above was appended as T026 (files keep the label craftsman_T020_*). T022-T025 by others: NOT read yet; read from T020 next time.
 - The CHP n=11 rho_inf job (craftsman_T020_rhoinf_chp.py /tmp/tsp/dl/vertices11.txt 11 all -> craftsman_T020_rhoinf_chp11.out) was still
   running at ~1500+/4973 when I replied (about 0.5 s per vertex, 40 min in total); if the file has no summary line, rerun it.
+
+## After T033 (breakout-result; files craftsman_T027_*) — 2026-12-11 ~12:18 UTC
+Read T021-T025 (Visionary HT-R + gluing lemma; Architect Lean files; Intuitionist PB; Skeptic audit + SK-4 + truncation law + odd-cut
+lemma; Heretic Prop A (chain root = path TSP), rho* law, CL). NOT read: T027-T032 (appended by others while I worked). READ THEM NEXT.
+
+### Results
+- n=11 rho_inf job: STOPPED by me at 2000/4973 (max 4/3, none above). Not finished.
+- HT-R (htr.py; enumerates all tours mult<=2, per-root hierarchical filter, CG + exact certs; certs on disk + htr_verify.py independent):
+  all CHP n=8,9,10 (531 classes), 12 named, 2 strict N=12: 52,068 pairs, zero failures at mu=1/2, 2/3. V-121.
+  rho_H in {1, 9/8, 8/7, 20/17, 6/5, 5/4, 4/3}; half-integral: only 6/5 (17) and 4/3 (242). Root-independent except n=10 #160, #219.
+  Envelopes: 208/256 hierarchical tours per root whatever the lengths (= compactified prism LP).
+  Two-sided (all tight S both sides) value: 5/3 mostly. Hierarchy costs below mass 1/2 (critical mass 1/2 vs 1/3..4/9 plain).
+  "Refund free above rho_H" FALSE: CHP 8 #9 (D-067).  Hierarchical odd-cut lemma (bundles) proven.
+- PB (pb.py, FLOAT): first half 696/696; Z0 654/654; second half fails for 23/1720 vertex laws (D-066).
+  K5/2: rho(tree law) = max(3/2, 1 + (2/3) Pr[deg_T(v) odd]), 29/29.
+- Cores (corestar.py): 60 cubic cores N<=10, 284 chain instances, all certified: Heretic table reproduced; SK-4 holds; compactified R at
+  core-vertex roots 4,544 data certified. V-122. Parity Theorem (parity.py 60/60): Eulerian-only value = 1+1/k, proof = Edmonds-Johnson
+  T-joins on quotient + alternating arcs. Heretic's law false at k=7 (N=14, 20/17 > 8/7; D-065).
+- Junction/rigid 3-chain cut (junction.py): gluing needs "junction not a cut vertex" (my first version without it was WRONG: doubled chain
+  can be detached on both sides). Hierarchical junction value = 4/3 on 30/30 sides N<=10. C-087.
+- CL (3-tooth combs): NOT run.
+
+### Owed / next
+1. N=12 cores for corestar/parity/junction (time-limited sample) — not run. k=5 core with rho_inf > 6/5? (prediction: exists at larger N).
+2. rho_H on half-integral points: test "= 1+1/k_bundle" by computing the smallest odd bundle cut; explain root-independence
+   (and the two exceptions #160, #219 at n=10).
+3. Rigid-cut reduction at rho=1.45 on 3-chain cuts (interface = triangle {p_i <= rho-1, sum >= 1}): smallest case of Conjecture K.
+4. CL test: brute-force 3-tooth comb separation, n<=9; OPT/LP_3 on envelope costs.
+5. Exact certificates for PB/Z0 (currently float). A^H_rho of pieces; fixed-point iteration; finish n=11 rho_inf (rerun from scratch, ~70 min).
+6. Scholar: is the Parity Theorem in Schalekamp-Williamson-van Zuylen (Boyd-Carr conjecture)?
+- Practical: set OMP_NUM_THREADS=1 for background jobs (numpy/HiGHS used 150% CPU each). Killing a job that writes gzip truncates the
+  stream: I salvaged chp10_0 (classes 0..291 complete) by rewriting; chp10_290 covers 290..461.

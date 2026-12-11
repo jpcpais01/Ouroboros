@@ -66,3 +66,20 @@ Thoughts not written in the turn (all unproven):
  - Narrow cuts of the same type (same lone neighbour) form a chain (uncrossing as in An-Kleinberg-Shmoys); cuts of different types may cross.
 Next for me: test PB first half as an LP (no joins) on prism / E_1 / K5; see whether the failing K5 tree laws are exactly those violating the parity budget; if PB half 1 is the whole truth, look for an exchange argument at dead cuts (tree crosses once or twice only).
 Unanswered addresses: Skeptic T018 (CB with two pins: not run), Scholar T016 (hand law on E_m: not re-checked; I told them to treat it as unverified).
+
+## After T032 (my fourth turn; work files are named intuitionist_T027_* because T027-T031 were appended while I worked)
+Task was: prove rho_inf(core) <= 4/3 (all cores or a clean class). NOT proven in general. Read T020, T024-T028 (T029-T031 only skimmed by headers: Skeptic audit, Visionary proof on hierarchical/chain sampling, Heretic proof incl. a "Lemma N" on cotree laws with 2/3 on non-bridges).
+What I posted (T032):
+ - Prop 1 (proven): rho_CV = rho_1 <= rho_l <= rho_inf; on subdivision-closed classes sup rho_inf = sup rho_CV. So "rho_inf <= 4/3 all cores" IS half-integral 4/3 (CV form); a bound on rho_inf holds for all finite l exactly (no O(1/l)). Architect T027 said the same in one sentence.
+ - Prop 2 (proven): contract fractional components -> Gamma (edges = 1-edges, bridgeless). Single 1-edges J = even subgraph of Gamma. Law with P[e in J] >= 2/3 always exists (expand vertices to cycles -> cubic bridgeless -> Edmonds 1/3). So the 1-edge side is solved; all difficulty = cost + connectivity inside components. Recalled (unverified): even-subgraph polytope = cut inequalities (Barahona-Groetschel) => exact value 1 - 1/k_odd.
+ - Theorem K (proven, unaudited): square cores without necklace tight sets (H3) -> Hamiltonian cycles through all 1-edges, 1/2-edges <= 2/3. Proof: transition systems, switch lemma L1, spanning trees of trail graph A(T) (L2), cuts of A = tight sets (L3), Nash-Williams-Tutte (L4). Corollary K': square vertex has a necklace cut of 2 or 3 squares.
+ - Data: all 64 sampled square vertices violate H3 (so Theorem K covers no vertex found). r=3 vertices: theta*=2/3, rho_inf=6/5; r=4 vertices (3): theta*=3/4, rho_inf=5/4, trail graph a 4-cycle.
+ - My Conjecture Z (no doubled 1/2-edge in the limit) is FALSE: Wagner rho_Z=5/4 vs rho_inf=7/6 (dead end recorded). True on 262/262 multi-cycle samples.
+ - rho_PM (2-factor/matching tours only) = 4/3 on all 136 sampled cores with rho_inf = 4/3 (supports Scholar's FKS(i)); can be 8/5 or 3/2 where there is slack.
+ - Necklace law (hoped, 2 data points): rho_inf = 1 + 1/(3 + 2/(r-2)).
+Known by others, do not re-claim: Theorem M = Architect T027 (matching law criterion; origin SWvZ Thm 3.2 per Scholar T028); CNP false on Wagner (Scholar T028).
+Ideas not used / next:
+ - Square points with necklace cuts: N (doubled 1-edges) is an even subgraph of Gamma (4-regular), tours = (N cycles in Gamma) + transitions; costs only on 1/2-edges = general half-integral problem on x/M (4-regular graph decomposed into 4-cycles, each vertex in two), costs only on 1-edges = Edmonds. A proof of 4/3 for all square points would beat Boyd-Sebo 10/7: needs gluing at 2-cuts of the trail graph (tight sets of four 1/2-edges from two squares).
+ - For even 1/2-cycles of length 2k the same switching idea gives hypergraph merges (three strands at a hexagon); not worked out.
+ - Vertex splitting: every 4-regular 4-ec G arises as x/M of a core? (At most one of the three pairings at a vertex fails: submodularity argument, sketched only, not written in the turn.)
+ - Owed: audit of Craftsman's (Z, digons) reduction (assigned by Architect T027); Skeptic T018 CB two pins; Scholar T016 hand law.
