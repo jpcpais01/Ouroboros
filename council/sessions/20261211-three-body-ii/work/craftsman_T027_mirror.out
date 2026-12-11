@@ -1,0 +1,6 @@
+I.A_1 masses (1, 1, 1): |L| = 0.00e+00;  best reflection axis at 104.069 deg: |S q(0) - q(T/2)| = 5.35e-11, |S v(0) - v(T/2)| = 4.72e-11;  point reflection instead: |-q(0) - q(T/2)| = 6.88e-01
+I.A_1 masses (1.0, 1.0, 0.95): |L| = 8.43e-13;  best reflection axis at 81.426 deg: |S q(0) - q(T/2)| = 8.37e-12, |S v(0) - v(T/2)| = 5.56e-12;  point reflection instead: |-q(0) - q(T/2)| = 7.27e-01
+I.A_1 masses (1.02, 1.0, 0.97): |L| = 5.27e-16;  best reflection axis at 83.239 deg: |S q(0) - q(T/2)| = 5.08e-12, |S v(0) - v(T/2)| = 6.01e-12;  point reflection instead: |-q(0) - q(T/2)| = 6.16e-01
+I.B_1 masses (1, 1, 1): |L| = 0.00e+00;  best reflection axis at 51.477 deg: |S q(0) - q(T/2)| = 2.92e-03, |S v(0) - v(T/2)| = 2.99e+00;  point reflection instead: |-q(0) - q(T/2)| = 1.76e+00
+I.B_1 masses (1.0, 1.0, 0.95): |L| = 5.18e-16;  best reflection axis at 45.687 deg: |S q(0) - q(T/2)| = 2.96e-03, |S v(0) - v(T/2)| = 2.91e+00;  point reflection instead: |-q(0) - q(T/2)| = 2.08e+00
+I.B_1 masses (1.02, 1.0, 0.97): |L| = 7.68e-04;  best reflection axis at 46.698 deg: |S q(0) - q(T/2)| = 5.56e-02, |S v(0) - v(T/2)| = 2.95e+00;  point reflection instead: |-q(0) - q(T/2)| = 2.01e+00

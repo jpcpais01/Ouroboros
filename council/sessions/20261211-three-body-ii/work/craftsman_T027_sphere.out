@@ -1,0 +1,8 @@
+I.A_1: T*=9.23768125 closure 1e-13, b (not starred) = [-16.296344  -4.464179   1.656418], masses [1. 1. 1.]
+   eps=5e-04: 300 of 300 grid points solved (0 failed); max |c/eps^2 + (Bj)xj| = 2.18e-02 (scale |(Bj)xj|max = 8.972); max |rho/eps - Bj| = 1.25e-02;  min |c|/eps^2 outside the six caps of 0.25 rad = 1.9232 (leading-order value 1.9216)
+   eps=3e-04: 300 of 300 grid points solved (0 failed); max |c/eps^2 + (Bj)xj| = 1.09e-02 (scale |(Bj)xj|max = 8.972); max |rho/eps - Bj| = 6.23e-03;  min |c|/eps^2 outside the six caps of 0.25 rad = 1.9224 (leading-order value 1.9216)
+I.B_1: T*=24.20555041 closure 4e-13, b (not starred) = [-4.742177 -2.483286 13.907832], masses [1. 1. 1.]
+   eps=5e-04: 300 of 300 grid points solved (0 failed); max |c/eps^2 + (Bj)xj| = 2.96e-02 (scale |(Bj)xj|max = 9.322); max |rho/eps - Bj| = 9.72e-03;  min |c|/eps^2 outside the six caps of 0.25 rad = 0.9337 (leading-order value 0.9359)
+   eps=3e-04: 300 of 300 grid points solved (0 failed); max |c/eps^2 + (Bj)xj| = 1.48e-02 (scale |(Bj)xj|max = 9.322); max |rho/eps - Bj| = 4.86e-03;  min |c|/eps^2 outside the six caps of 0.25 rad = 0.9348 (leading-order value 0.9359)
+II.C_189: T*=44.58527063 closure 1e-11, b (not starred) = [-116.922062  -18.863185   -2.046765], masses [1. 1. 1.]
+   eps=5e-04: 13 of 300 grid points solved (287 failed); max |c/eps^2 + (Bj)xj| = 1.10e+00 (scale |(Bj)xj|max = 57.183); max |rho/eps - Bj| = 6.02e-01;  min |c|/eps^2 outside the six caps of 0.25 rad = 4.2577 (leading-order value 4.2293)

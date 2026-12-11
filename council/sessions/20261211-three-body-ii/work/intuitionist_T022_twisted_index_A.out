@@ -1,0 +1,33 @@
+(A) Henon's rotating eights, equal masses.  Law K: ind even and constant (= 2).
+  theta=0.0000 T*=9.237681 L*=+0.00000 rmin=0.691 det(1-P)=+0.0073: closure 1.4e-11; N=(800, 1600)
+     lowest ev/h  N1: [-1.64234e-01 -8.95287e-02 -1.70476e-04 -2.50598e-05  1.69721e-03  4.70555e-03  1.26042e+00]
+     lowest ev/h  N2: [-1.64056e-01 -8.94316e-02 -4.26101e-05 -6.26472e-06  1.74218e-03  4.83087e-03  1.26053e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 1.742e-03;  INDEX = 2
+  theta=0.4219 T*=9.234580 L*=-0.02942 rmin=0.620 det(1-P)=+0.0252: closure 1.4e-11; N=(800, 1600)
+     lowest ev/h  N1: [-1.64437e-01 -9.22726e-02 -2.05705e-04 -2.30246e-05  3.24880e-03  8.75427e-03  1.25158e+00]
+     lowest ev/h  N2: [-1.64227e-01 -9.21521e-02 -5.14179e-05 -5.75608e-06  3.29702e-03  8.88507e-03  1.25171e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 3.297e-03;  INDEX = 2
+  theta=0.8560 T*=9.224890 L*=-0.05995 rmin=0.550 det(1-P)=+0.1397: closure 1.4e-11; N=(800, 1600)
+     lowest ev/h  N1: [-1.65058e-01 -9.96075e-02 -3.33406e-04 -1.97341e-05  7.99737e-03  2.00606e-02  1.22615e+00]
+     lowest ev/h  N2: [-1.64732e-01 -9.94071e-02 -8.33364e-05 -4.93349e-06  8.05938e-03  2.02172e-02  1.22637e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 8.059e-03;  INDEX = 2
+  theta=1.4756 T*=9.199438 L*=-0.10466 rmin=0.456 det(1-P)=+0.7068: closure 7.7e-12; N=(800, 1600)
+     lowest ev/h  N1: [-1.66728e-01 -1.13873e-01 -8.68001e-04 -1.84204e-05  1.97694e-02  4.39078e-02  1.17116e+00]
+     lowest ev/h  N2: [-1.65927e-01 -1.13373e-01 -2.16927e-04 -4.60486e-06  1.99057e-02  4.41910e-02  1.17169e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 1.991e-02;  INDEX = 2
+  theta=1.9706 T*=9.168940 L*=-0.14216 rmin=0.383 det(1-P)=+1.5614: closure 1.3e-11; N=(800, 1600)
+     lowest ev/h  N1: [-1.69268e-01 -1.26581e-01 -2.19119e-03 -2.13712e-05  3.25490e-02  6.61062e-02  1.12044e+00]
+     lowest ev/h  N2: [-1.67346e-01 -1.25397e-01 -5.47478e-04 -5.34217e-06  3.29110e-02  6.66966e-02  1.12163e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 3.291e-02;  INDEX = 2
+  theta=2.5263 T*=9.123230 L*=-0.18766 rmin=0.306 det(1-P)=+2.6973: closure 8.7e-12; N=(800, 1600)
+     lowest ev/h  N1: [-1.76572e-01 -1.43295e-01 -7.51177e-03 -3.09595e-05  4.85863e-02  9.09151e-02  1.06390e+00]
+     lowest ev/h  N2: [-1.70321e-01 -1.39472e-01 -1.87619e-03 -7.73714e-06  5.00013e-02  9.26429e-02  1.06732e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 5.000e-02;  INDEX = 2
+  theta=3.0801 T*=9.064311 L*=-0.23928 rmin=0.232 det(1-P)=+3.6218: closure 1.2e-11; N=(800, 1600)
+     lowest ev/h  N1: [-2.07979e-01 -1.74907e-01 -3.40927e-02 -5.46935e-05  5.99593e-02  1.08471e-01  1.00978e+00]
+     lowest ev/h  N2: [-1.79853e-01 -1.57466e-01 -8.53448e-03 -1.36611e-05  6.68505e-02  1.15323e-01  1.02186e+00]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 6.685e-02;  INDEX = 2
+  theta=3.8138 T*=8.961409 L*=-0.32676 rmin=0.139 det(1-P)=+4.1587: closure 3.1e-11; N=(1200, 2400)
+     lowest ev/h  N1: [-4.88981e-01 -4.01326e-01 -2.21971e-01 -7.66820e-05  4.31021e-02  9.01171e-02  9.39159e-01]
+     lowest ev/h  N2: [-2.45015e-01 -2.18245e-01 -6.10018e-02 -1.91327e-05  7.40216e-02  1.25541e-01  9.85381e-01]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 7.402e-02;  INDEX = 2

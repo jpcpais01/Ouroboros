@@ -499,3 +499,55 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: False for every rho<2: triangle piece (b,b' on a 1-edge, half-edges h1,h2 at b, h3,h4 at b' to the root), d = 1/2-1/(2rho) on each, pair law 1/2{h1,h2}+1/2{h3,h4}: the 1-edge is doubled in every tour, usage 2 > rho. HT-R needs only SOME law per marginal vector. Repaired form PL* (antitone rule, root accepts K(.,empty), vertices emit into K(.,E(v,r))) => HT-R(rho) => gap <= rho is proven (Skeptic T042, single reader); PL*(1.49) is open.
 - Session: 20261211-tsp
 - By: SKEPTIC
+
+### [D-073] Lemma (W) (ARCHITECT T009, proposed route to S*): for every equal-mass L=0 E<0 solution and every t0, int_{t0-l/2}^{t0+l/2} Omega^2 s_h(t-t0)^2 dt >= 3 sqrt2 pi |E|^{-1/2}, s_h the Lagrange homothetic side.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: FALSE: on the Euler homothetic solution (E=-1, Omega^2=3/r^3, r''=-(5/4)/r^2, r(0)=5/2) W=10.4738 < 13.3286 (30-digit quadrature, council/sessions/20261211-three-body-ii/work/craftsman_T012_W_euler.py); by continuity it fails on an open set: 47 of 2212 free-fall orbits, min 10.554 beside the Euler point (council/sessions/20261211-three-body-ii/work/craftsman_T012_W.out). Near the Lagrange homothety W-W0>0 in all directions tried, so a local version may hold; a trial function frozen to s_h cannot prove S* globally.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-074] Stability from T*-ordering inside a resonance doublet of figure-eight satellites (the lower-T* partner is the stable one), and 'the eight is a strict local maximum of the mean scaled period on its elliptic island' (ARCHITECT T003 C2 guess).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: FALSE on cleaned Sofia data (duplicates merged: 821->608, 462->343 distinct orbits): lower member stable in 8 doublets, upper in 12 (satellites); 12 vs 20 (choreographies). And the twist form is indefinite (Kapela-Simo det d<0; nu2 family has e<0, nu1 family e>0), so the eight is a saddle. What survives: no stable orbit above the eight line (0 of 9 distinct), stability confined to -1.2e-3 < e < 0 (satellites). council/sessions/20261211-three-body-ii/work/craftsman_T012_stable.out, craftsman_T012_lawB_ks.out
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-075] A multiplier reaches +1 (a=2) exactly where kappa=dL*/dtheta vanishes, and epsilon=sign det(1-P_red) equals -sign(kappa) (turning-point stability criterion from kappa alone, my T002 form).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: False as stated: along the eight's mass family kappa=-0.0696 stays constant across both the fold (m3=1+4.03e-5) and the pitchfork (m3=1-1.2089e-4) where a crosses 2; and Li-Liao orbits with kappa>0 are elliptic-elliptic (I.A_8 +0.0774, I.B_1 +0.0845). The correct statement needs the Hessian factor (INTUITIONIST Law K, T015): det(1-P_red) = -(2E^2/3T*) H dL*/dtheta. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_kappa_mass.out, craftsman_T013_kappa_liao.out.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-076] The marginal (a within 1e-3 of 2) class-I.A Li-Liao orbits are near-rectilinear, satellites of a Schubart-type collinear orbit.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: False: max |2*area/I| along these orbits is 0.3-0.6, far from collinear (T017; checked on the marginal I.A orbits with the T013 integrator, one-off run, no output file kept).
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-077] Law U count (4 eights inside the deltoid, 2 outside) as tested on the share disc |w| <= 0.009 (VISIONARY T014): not established within 4 percent of the cusps
+- Date: 2026-12-11
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Degree argument is valid only for targets |zeta| < r0(rho) = min over |w|=rho of |zeta(w)|; on the computed disc r0(0.009) = 1.156e-4 < cusp radius 1.209e-4 (winding -2 for rho >= 0.0065, +1 below 0.006). With the six-term fit: targets 2.9 eps_f towards a cusp have 3 solutions in the disc (signed -1), 3.05..4 eps_f in cusp directions have 1. The fourth eight lies at |w| ~ 3A/B = 0.0089 (cubic model), outside the grid. Repair: share grid to rho ~ 0.012 (cubic model r0(0.011) ~ 2.5e-4) and state U-count for |zeta| < r0(rho). work/skeptic_T020_lawU_degree.py/.out. Also Law U item 3 needs kappa != 0 and chi != 0 (not dT/dE != 0, which is automatic by scaling).
+- Session: 20261211-three-body-ii
+- By: SKEPTIC
+
+### [D-078] Mechanism for C-104 (class-I near-collision orbits marginal): half-period reflection forces small pair angular momentum of a long-lived binary
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: The exact part holds: l_ij(t+T/2) = -l_g(i)g(j)(t) (residual 1e-10..6e-5 on I.A_1,2,5,8, I.B_1,2) and r_min = l^2/4 at closest approach within 2 percent. But on the marginal orbits I.A_5 and I.B_2 max|l_ij| is 17 and 15: pairs exchange partners, l is not nearly conserved, so nothing forces it to stay small. C-104 remains unexplained; untested alternative: Poincare-Birkhoff pairs of a nearly degenerate family (partner with same b, opposite a-2, T* equal to ~|a-2|). Also: the census 'resolved' gate (symplectic defect) does not measure accuracy; (a,b) must be converged under step halving. work/skeptic_T020_marginal.py/.out
+- Session: 20261211-three-body-ii
+- By: SKEPTIC
+
+### [D-079] Stability lives in class I as a LAW (class II => linearly unstable; C-103 strong form)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Three class-II Li-Liao orbits are linearly stable: II.C_142 (a,b)=(1.9805,1.8471), II.C_150 (1.9128,0.6053), II.C_164 (1.8492,1.2551); indices stable under step h0,h0/2,h0/4 (<=8e-5) and under Newton refinement of the orbit to closure <= 4e-8 (<=3e-4): work/skeptic_T022_classII_stepcheck.out, skeptic_T022_classII_refine.py. Same (CRAFTSMAN's regularised) integrator in both tests; an unregularised DOP853 could not reach the accuracy. II.C_142 and II.C_164 are members of one sequence. What survives: by free-group length, stable/resolved = class I 12/96, 10/116, 4/83 and class II 0/101, 0/76, 3/31 for Lf <80, 80-129, >=130. The square law does not explain the asymmetry (squaring sends I to H, not to E; half-length null model fails: work/skeptic_T022_classI.out). Selection (all orbits start on one reversing-symmetric set) not excluded.
+
+### [D-080] Stable class-II orbits are composites living in the island of the stable class-I orbit I.A_8 (T*(II.C_142) = T*(I.A_8) + 3 T*(I.B_12) to 1e-3, and +4 for II.C_164)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: SKEPTIC's own idea, refuted by own check (T026 par. 4): the words are not concatenations, and 11 of 60 random catalogue orbits with Lf in [120,170] have some two-short-orbit composite matching T* to 2e-3, because T*/Lf is nearly constant over the catalogue. The coincidence is the linear period law, not an island.

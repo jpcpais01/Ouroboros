@@ -1,0 +1,11 @@
+N=1 k=1 flag=1 T*/(k T8)-1 = +0.0000e+00  a = 1.99719996  b = -0.59519334 (b-2 = -2.595e+00)  type EE  closure 8.0e-14  vx,vy = 0.347116888119, 0.532724945388
+N=2 k=1 flag=0 T*/(k T8)-1 = +1.6239e-07  a = 2.00838774  b = -0.58895540 (b-2 = -2.589e+00)  type EH  closure 1.7e-13  vx,vy = 0.339407411991, 0.536184978151
+N=607 k=37 flag=0 T*/(k T8)-1 = +1.3491e-07  a = 60.09768763  b = 2.00000002 (b-2 = +1.695e-08)  type HH  closure 3.3e-11  vx,vy = 0.324876447570, 0.536297120015
+N=608 k=37 flag=0 T*/(k T8)-1 = +1.3491e-07  a = 60.09768763  b = 2.00000000 (b-2 = +2.287e-09)  type HH  closure 5.7e-12  vx,vy = 0.350685447119, 0.537219039938
+Moore's eight: nu2 = 0.29809253, 37 nu2 = 11.02942 (11/37 = 0.29729730); 37-fold cover: a_37 = -0.7554, b_37 = 1.965919
+D-023: nu2 = 0.29757284, 37 nu2 = 11.01019 (11/37 = 0.29729730); 37-fold cover: a_37 = 29.6241, b_37 = 1.995898
+sat N=607: distance in shape space to the eight loop (all relabellings): max 0.0206, rms 0.0076
+sat N=607: distance in shape space to the D-023 loop (all relabellings): max 0.0094, rms 0.0035
+sat N=608: distance in shape space to the eight loop (all relabellings): max 0.0206, rms 0.0076
+sat N=608: distance in shape space to the D-023 loop (all relabellings): max 0.0094, rms 0.0035
+(for scale: D-023 loop to the eight loop: max 0.0112, rms 0.0055)

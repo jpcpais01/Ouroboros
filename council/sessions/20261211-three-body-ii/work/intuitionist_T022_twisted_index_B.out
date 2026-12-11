@@ -1,0 +1,33 @@
+(B) hierarchical family, masses (0.3,1,2) (skeptic_T011).  Law K: ind even on both sides of the L* turning point, and constant.
+  idx=30 theta=1.21213 T*=1.874559 L*=2.19857302: closure 1.4e-11; N=(800, 1600)
+     lowest ev/h  N1: [-4.23977e-02 -9.94339e-03 -3.24341e-06 -5.08825e-10  7.43999e-03  3.51825e-02  3.52498e-02]
+     lowest ev/h  N2: [-4.23924e-02 -9.93866e-03 -8.10832e-07 -1.29287e-10  7.44036e-03  3.51826e-02  3.52499e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 7.440e-03;  INDEX = 2
+  idx=60 theta=1.71232 T*=2.417556 L*=2.14866937: closure 4.2e-11; N=(800, 1600)
+     lowest ev/h  N1: [-3.95451e-02 -1.24252e-03 -3.43286e-06 -1.99394e-09  1.10385e-02  1.76881e-02  1.82341e-02]
+     lowest ev/h  N2: [-3.95404e-02 -1.23961e-03 -8.58217e-07 -4.99222e-10  1.10397e-02  1.76882e-02  1.82343e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 1.240e-03;  INDEX = 2
+  idx=78 theta=1.76150 T*=2.470356 L*=2.14602964: closure 4.6e-11; N=(800, 1600)
+     lowest ev/h  N1: [-3.26684e-02 -4.90540e-04 -3.85420e-06 -2.29953e-09  9.48057e-03  1.33355e-02  1.41138e-02]
+     lowest ev/h  N2: [-3.26641e-02 -4.88115e-04 -9.63557e-07 -5.73225e-10  9.48174e-03  1.33356e-02  1.41142e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 4.881e-04;  INDEX = 2
+  idx=84 theta=1.76907 T*=2.478488 L*=2.14593800: closure 4.7e-11; N=(800, 1600)
+     lowest ev/h  N1: [-3.07344e-02 -4.22830e-04 -4.05180e-06 -2.32950e-09  8.92838e-03  1.22827e-02  1.31045e-02]
+     lowest ev/h  N2: [-3.07302e-02 -4.20490e-04 -1.01297e-06 -5.78768e-10  8.92951e-03  1.22828e-02  1.31050e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 4.205e-04;  INDEX = 2
+  idx=90 theta=1.77530 T*=2.485165 L*=2.14598380: closure 4.6e-11; N=(800, 1600)
+     lowest ev/h  N1: [-2.89720e-02 -3.90492e-04 -4.27139e-06 -2.34007e-09  8.40049e-03  1.13539e-02  1.22066e-02]
+     lowest ev/h  N2: [-2.89678e-02 -3.88214e-04 -1.06788e-06 -5.82976e-10  8.40159e-03  1.13539e-02  1.22071e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 3.882e-04;  INDEX = 2
+  idx=102 theta=1.78593 T*=2.496574 L*=2.14628770: closure 4.6e-11; N=(800, 1600)
+     lowest ev/h  N1: [-2.58972e-02 -3.84026e-04 -4.76578e-06 -2.31879e-09  7.43738e-03  9.78556e-03  1.06706e-02]
+     lowest ev/h  N2: [-2.58930e-02 -3.81823e-04 -1.19148e-06 -5.79541e-10  7.43841e-03  9.78559e-03  1.06712e-02]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 3.818e-04;  INDEX = 2
+  idx=126 theta=1.80578 T*=2.517885 L*=2.14717349: closure 4.7e-11; N=(800, 1600)
+     lowest ev/h  N1: [-2.11416e-02 -4.58614e-04 -5.92932e-06 -2.19384e-09  5.88126e-03  7.46502e-03  8.33978e-03]
+     lowest ev/h  N2: [-2.11374e-02 -4.56439e-04 -1.48239e-06 -5.51015e-10  5.88214e-03  7.46504e-03  8.34058e-03]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 4.564e-04;  INDEX = 2
+  idx=162 theta=1.83757 T*=2.552023 L*=2.14847753: closure 5.1e-11; N=(800, 1600)
+     lowest ev/h  N1: [-1.62842e-02 -5.93272e-04 -8.01602e-06 -1.96879e-09  4.26697e-03  5.22993e-03  6.00781e-03]
+     lowest ev/h  N2: [-1.62797e-02 -5.90976e-04 -2.00408e-06 -4.89881e-10  4.26769e-03  5.22994e-03  6.00878e-03]
+     zero modes found among the lowest 14: 2;  smallest genuine |ev| = 5.910e-04;  INDEX = 2

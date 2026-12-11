@@ -1,0 +1,17 @@
+71 table rows, theta from 0.7944 to 2.0724
+first law on the table: dT*/dtheta / (L*/2) in [0.999743, 1.000238]
+intervals: 70;  sign(Delta * dL*/dtheta) = -1 on 70, +1 on 0  (the interval where Delta changes sign: 1)
+stable side (Delta > 0): dL*/dtheta in [-0.25940, -0.01209]
+other side  (Delta < 0): dL*/dtheta in [+0.00778, +0.04621]
+ratio Delta / (dL*/dtheta) near the turning point (theta, ratio):
+   theta=1.69090   dL*/dtheta=-0.074010   Delta=+0.88825   ratio=-12.002
+   theta=1.72442   dL*/dtheta=-0.064394   Delta=+0.63234   ratio=-9.820
+   theta=1.74395   dL*/dtheta=-0.050613   Delta=+0.41563   ratio=-8.212
+   theta=1.75644   dL*/dtheta=-0.032500   Delta=+0.23483   ratio=-7.225
+   theta=1.76529   dL*/dtheta=-0.012091   Delta=+0.08163   ratio=-6.751
+   theta=1.77219   dL*/dtheta=+0.007361   Delta=-0.05089   ratio=-6.914   <- Delta changes sign in this interval
+   theta=1.77805   dL*/dtheta=+0.023187   Delta=-0.16781   ratio=-7.237
+   theta=1.78336   dL*/dtheta=+0.034360   Delta=-0.27275   ratio=-7.938
+   theta=1.78842   dL*/dtheta=+0.041256   Delta=-0.36833   ratio=-8.928
+   theta=1.79336   dL*/dtheta=+0.044860   Delta=-0.45647   ratio=-10.175
+   theta=1.79830   dL*/dtheta=+0.046213   Delta=-0.53862   ratio=-11.655

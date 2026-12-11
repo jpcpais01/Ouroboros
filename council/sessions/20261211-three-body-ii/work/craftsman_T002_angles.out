@@ -1,0 +1,4 @@
+pair (1,2): winding = +0.000000, oscillation of theta = 1.156320 pi
+pair (1,3): winding = +0.000000, oscillation of theta = 1.156320 pi
+pair (2,3): winding = -0.000000, oscillation of theta = 1.156320 pi
+T* = 9.237681250716449   floor 3*pi/sqrt2 = 6.664324407237548   pi/2 = 1.5707963267948966

@@ -1,0 +1,11 @@
+== liao2018_unequal: 1347 orbits in 53s; closure < 1e-3 for 826 (median closure 3.6e-04)
+   largest single gap*: 46.66536 on II.C_2|m3=10 (T*=3931.2441, n_raw=257, closure 8.7e-02);  top 5: II.C_2|m3=10:46.6654, I.A_1|m3=10:44.7235, I.A_3|m3=10:44.7231, I.B_1|m3=10:44.4599, II.C_3|m3=10:44.4120
+   T*/n_raw over closed orbits: max 12.240439 on II.C_1|m3=8, min 0.730602 on I.B_6|m3=0.5 (n_raw=28)
+   n_raw odd on 0 closed orbits;  smallest single gap* 1.430e-06
+   m3=0.5: 565 orbits, largest gap* 2.7573 (II.C_12|m3=0.5); Lagrange homothetic lifetime 3.9738; ratio 0.6939
+   m3=0.75: 401 orbits, largest gap* 4.4117 (II.C_2|m3=0.75); Lagrange homothetic lifetime 5.2952; ratio 0.8332
+   m3=2.0: 235 orbits, largest gap* 9.7418 (II.D_2|m3=2); Lagrange homothetic lifetime 12.4182; ratio 0.7845
+   m3=4.0: 85 orbits, largest gap* 14.7427 (I.A_7|m3=4); Lagrange homothetic lifetime 24.4863; ratio 0.6021
+   m3=5.0: 35 orbits, largest gap* 19.2220 (II.B_1|m3=5); Lagrange homothetic lifetime 30.6320; ratio 0.6275
+   m3=8.0: 17 orbits, largest gap* 35.8110 (I.B_1|m3=8); Lagrange homothetic lifetime 49.2389; ratio 0.7273
+   m3=10.0: 9 orbits, largest gap* 46.6654 (II.C_2|m3=10); Lagrange homothetic lifetime 61.7125; ratio 0.7562

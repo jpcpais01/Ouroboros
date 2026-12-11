@@ -1,0 +1,20 @@
+sat30: T*=64.662034, P_red multiplier nearest 1 at distance 3.01e-04, det(1-P_red) = -2.159e-06, b* = [-82.4958 -27.5894   9.9656]
+   thscale 5e-04 axis 0 b*=-82.4958 extreme K_pred=+0.74597 | th=7.8e-06: K=+0.74596 E; th=3.9e-06: K=+0.74599 E; th=2.0e-06: K=+0.74605 E;
+   thscale 5e-04 axis 1 b*=-27.5894 middle  K_pred=-2.70898 | th=3.0e-04: K=-3.30994 H; th=1.5e-04: K=-3.04935 H; th=7.6e-05: K=-2.89259 H;
+   thscale 5e-04 axis 2 b*=+9.9656 extreme K_pred=+34.96416 | th=8.5e-05: K=+43.40923 E; th=4.2e-05: K=+27.76629 E; th=2.1e-05: K=+34.33240 E;
+   thscale 1e-04 axis 0 b*=-82.4958 extreme K_pred=+0.74597 | th=2.5e-05: K=+149549.77038 C; th=1.3e-05: K=+0.74595 E; th=6.3e-06: K=+0.74594 E;
+   thscale 1e-04 axis 1 b*=-27.5894 middle  K_pred=-2.70898 | th=6.1e-05: K=-2.78849 H; th=3.0e-05: K=-2.73005 H; th=1.5e-05: K=-2.71436 H;
+   thscale 1e-04 axis 2 b*=+9.9656 extreme K_pred=+34.96416 | th=1.7e-05: K=+34.24633 E; th=8.5e-06: K=+34.79681 E; th=4.2e-06: K=+34.92322 E;
+   thscale 2e-05 axis 0 b*=-82.4958 extreme K_pred=+0.74597 | th=2.0e-05: K=+0.74597 E; th=1.0e-05: K=+0.74596 E; th=5.0e-06: K=+0.74594 E;
+   thscale 2e-05 axis 1 b*=-27.5894 middle  K_pred=-2.70898 | th=1.2e-05: K=-2.71266 H; th=6.1e-06: K=-2.70992 H; th=3.0e-06: K=-2.70932 H;
+   thscale 2e-05 axis 2 b*=+9.9656 extreme K_pred=+34.96416 | th=3.4e-06: K=+34.93752 E; th=1.7e-06: K=+34.95718 E; th=8.5e-07: K=+34.96261 E;
+U0.5:I.B_14: T*=33.958112, P_red multiplier nearest 1 at distance 1.34e-03, det(1-P_red) = 9.510e-07, b* = [-56.3706 -11.1443  12.6206]
+   thscale 5e-04 axis 0 b*=-56.3706 extreme K_pred=+0.98193 | th=5.0e-04: K=+0.98193 E; th=2.5e-04: K=+0.98193 E; th=1.3e-04: K=+171.18190 E;
+   thscale 5e-04 axis 1 b*=-11.1443 middle  K_pred=-8.65414 | th=1.7e-04: K=-8.65414 H; th=8.5e-05: K=-8.65414 H; th=4.2e-05: K=-8.65414 H;
+   thscale 5e-04 axis 2 b*=+12.6206 extreme K_pred=+10.29362 | th=1.6e-04: K=+10.29362 E; th=7.8e-05: K=+10.29362 E; th=3.9e-05: K=+10.29363 E;
+   thscale 1e-04 axis 0 b*=-56.3706 extreme K_pred=+0.98193 | th=1.0e-04: K=+0.98193 E; th=5.0e-05: K=+0.98193 E; th=2.5e-05: K=+5214.54391 E;
+   thscale 1e-04 axis 1 b*=-11.1443 middle  K_pred=-8.65414 | th=3.4e-05: K=-8.65414 H; th=1.7e-05: K=-8.65414 H; th=8.5e-06: K=-8.65414 H;
+   thscale 1e-04 axis 2 b*=+12.6206 extreme K_pred=+10.29362 | th=3.1e-05: K=+3308.17403 E; th=1.6e-05: K=+10.29362 E; th=7.8e-06: K=+10.29365 E;
+   thscale 2e-05 axis 0 b*=-56.3706 extreme K_pred=+0.98193 | th=2.0e-05: K=+0.98193 E; th=1.0e-05: K=+0.98193 E; th=5.0e-06: K=+0.98193 E;
+   thscale 2e-05 axis 1 b*=-11.1443 middle  K_pred=-8.65414 | th=6.8e-06: K=-8.65414 H; th=3.4e-06: K=-8.65414 H; th=1.7e-06: K=-8.65414 H;
+   thscale 2e-05 axis 2 b*=+12.6206 extreme K_pred=+10.29362 | th=6.2e-06: K=+10.29370 E; th=3.1e-06: K=+10.29365 E; th=1.6e-06: K=+10.29362 E;

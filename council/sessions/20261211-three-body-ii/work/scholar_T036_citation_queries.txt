@@ -1,0 +1,93 @@
+Moore Braids in classical dynamics Physical Review Letters 1993
+Gordon A minimizing property of Keplerian orbits American Journal of Mathematics 1977
+Gordon On the relation between period and energy in periodic dynamical systems Journal of Mathematics and Mechanics 1969
+Henon A relation in families of periodic solutions Celestial Mechanics 1977
+Henon A family of periodic solutions of the planar three-body problem and their stability Celestial Mechanics 1976
+Henon Families of periodic orbits in the three-body problem Celestial Mechanics 1974
+Henon Vertical stability of periodic orbits in the restricted problem I Equal masses Astronomy and Astrophysics 1973
+Tsygvintsev syzygies planar three-body problem Nonlinearity 2023
+Creagh Littlejohn Semiclassical trace formulas in the presence of continuous symmetries Physical Review A 1991
+Creagh Littlejohn Semiclassical trace formulae for systems with non-Abelian symmetry Journal of Physics A 1992
+Long Precise iteration formulae of the Maslov-type index theory and ellipticity of closed characteristics Advances in Mathematics 2000
+Montgomery The geometric phase of the three-body problem Nonlinearity 1996
+Montgomery Infinitely many syzygies Archive for Rational Mechanics and Analysis 2002
+Montgomery The zero angular momentum three-body problem all but one solution has syzygies Ergodic Theory Dynamical Systems 2007
+Roberts Linear stability analysis of the figure-eight orbit in the three-body problem Ergodic Theory and Dynamical Systems 2007
+Gordon A minimizing property of Keplerian orbits American Journal of Mathematics
+Henon A family of periodic solutions of the planar three-body problem, and their stability
+Creagh Littlejohn Semiclassical trace formulae for systems with non-Abelian symmetries
+Long Precise iteration formulae of the Maslov-type index theory and ellipticity of closed characteristics
+Kapela Zgliczynski The existence of simple choreographies for the N-body problem a computer assisted proof Nonlinearity 2003
+Kapela Simo Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight Nonlinearity 2007
+Kapela Simo Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems Nonlinearity 2017
+Galan Munoz-Almaraz Freire Doedel Vanderbauwhede Stability and bifurcations of the figure-8 solution of the three-body problem Physical Review Letters 2002
+Swift Wiesenfeld Suppression of period doubling in symmetric systems Physical Review Letters 1984
+Katz On the number of unstable modes of an equilibrium Monthly Notices 1978
+Maddocks Stability and folds Archive for Rational Mechanics and Analysis 1987
+Montaldi Persistence and stability of relative equilibria Nonlinearity 1997
+Montaldi Persistance d'orbites periodiques relatives dans les systemes hamiltoniens symetriques Comptes Rendus 1997
+Montaldi Roberts Relative equilibria of molecules Journal of Nonlinear Science 1999
+Wulff Persistence of Hamiltonian relative periodic orbits Journal of Geometry and Physics 2003
+Wulff Roberts Hamiltonian systems near relative periodic orbits SIAM Journal on Applied Dynamical Systems 2002
+Wulff Schebesch Numerical continuation of Hamiltonian relative periodic orbits Journal of Nonlinear Science 2008
+Wulff Schilder Numerical bifurcation of Hamiltonian relative periodic orbits SIAM Journal on Applied Dynamical Systems 2009
+Wulff A Hamiltonian analogue of the meandering transition Journal of Difference Equations and Applications 2006
+Venturelli Une caracterisation variationnelle des solutions de Lagrange du probleme plan des trois corps Comptes Rendus 2001
+Zhang Zhou A minimizing property of Lagrangian solutions Acta Mathematica Sinica 2001
+Chenciner Desolneux Minima de l'integrale d'action et equilibres relatifs de n corps Comptes Rendus 1998
+Chen Binary decompositions for planar N-body problems and symmetric periodic solutions Archive for Rational Mechanics and Analysis 2003
+Chen Lin On action-minimizing retrograde and prograde orbits of the three-body problem Communications in Mathematical Physics 2009
+Davletshin Hill formula for g-periodic trajectories of Lagrangian systems Transactions of the Moscow Mathematical Society 2013
+Duistermaat On the Morse index in variational calculus Advances in Mathematics 1976
+Bolotin Treschev Hill's formula Russian Mathematical Surveys 2010
+Chenciner Fejoz Montgomery Rotating Eights I the three Gamma_i families Nonlinearity 2005
+Wulff Journal of Difference Equations and Applications 2006 relative periodic orbits Hamiltonian persistence 1179
+Montaldi Persistance d'orbites périodiques relatives dans les systèmes hamiltoniens symétriques
+Fujiwara Fukuda Kameyama Ozaki Yamada Synchronized similar triangles for three-body orbits with zero angular momentum
+Fukuda Fujiwara Ozaki Morse index for figure-eight choreographies of the planar equal mass three-body problem Journal of Physics A 2018
+Fukuda Fujiwara Ozaki Morse index and bifurcation for figure-eight choreographies of the equal mass three-body problem
+Fujiwara Fukuda Ozaki Variational principle of action and group theory for bifurcation of figure-eight solutions
+Hu Sun Index and stability of symmetric periodic orbits in Hamiltonian systems with application to figure-eight orbit Communications in Mathematical Physics 2009
+Hu Wang Conditional Fredholm determinant for the S-periodic orbits in Hamiltonian systems Journal of Functional Analysis 2011
+Hu Portaluri Yang instability of periodic orbits Morse index
+Hu Wu Yang Morse index theorem of Lagrangian systems and stability of brake orbit
+Simo Dynamical properties of the figure eight solution of the three-body problem Contemporary Mathematics 292
+Dmitrasinovic Suvakov Topological dependence of Kepler's third law for collisionless periodic three-body orbits with vanishing angular momentum and equal masses
+Dmitrasinovic Hudomal Shibayama Sugita Linear stability of periodic three-body orbits with zero angular momentum and topological dependence of Kepler's third law
+Jankovic Dmitrasinovic Angular momentum and topological dependence of Kepler's third law in the Broucke-Hadjidemetriou-Henon family of periodic three-body orbits
+Le Tiec Blanchet Whiting The first law of binary black hole mechanics in general relativity and post-Newtonian theory
+Le Tiec First law of mechanics for compact binaries on eccentric orbits
+Calleja Garcia-Azpeitia Lessard Mireles James From the Lagrange polygon to the figure eight I numerical evidence extending a conjecture of Marchal
+Calleja Garcia-Azpeitia Henot Lessard Mireles James From the Lagrange triangle to the figure eight choreography proof of Marchal's conjecture
+Patrick Roberts The transversal relative equilibria of a Hamiltonian system with symmetry Nonlinearity 2000
+Moeckel Montgomery Venturelli From brake to syzygy Archive for Rational Mechanics and Analysis 2012
+Li Jing Liao Over a thousand new periodic orbits of a planar three-body system with unequal mass
+Li Liao More than six hundred new families of Newtonian periodic planar collisionless three-body orbits
+Portaluri Wu Yang Linear instability of periodic orbits of free period Lagrangian systems
+Tsygvintsev Velocity syzygies and bounding syzygy moments in the planar three-body problem
+Chenciner Action minimizing solutions of the Newtonian n-body problem from homology to symmetry ICM 2002
+Munoz-Almaraz Freire Galan Doedel Vanderbauwhede Continuation of periodic orbits in conservative and Hamiltonian systems Physica D 2003
+Hristov Hristova Dmitrasinovic Tanikawa Three-body periodic collisionless equal-mass free-fall orbits revisited
+Sepitka Simon Hilscher Comparative index and Sturmian theory for linear Hamiltonian systems Journal of Differential Equations 2017
+Elyseeva comparative index for conjoined bases of symplectic difference systems 2007
+Hu Portaluri Yang A dihedral Bott-type iteration formula and stability of symmetric periodic orbits
+Calleja Garcia-Azpeitia Lessard Mireles James From the Lagrange polygon to the figure eight I Celestial Mechanics and Dynamical Astronomy 2021
+Calleja Garcia-Azpeitia Henot Lessard Mireles James Lagrange triangle figure eight choreography Marchal's conjecture
+Jankovic Dmitrasinovic Angular momentum and topological dependence of Kepler's third law Physical Review Letters 2016
+Le Tiec First law of mechanics for compact binaries on eccentric orbits Physical Review D 2015
+Li Liao More than six hundred new families of Newtonian periodic planar collisionless three-body orbits Science China 2017
+Tsygvintsev Velocity syzygies bounding syzygy moments planar three-body problem Comptes Rendus 2024
+Henon Vertical stability of periodic orbits in the restricted problem II Hill's case Astronomy and Astrophysics 1974
+Bolotin Treschev Quasiperiodic version of Gordon's theorem Regular and Chaotic Dynamics 2023
+Fenucci generalization of Gordon's theorem arbitrary winding number
+Crandall Rabinowitz Bifurcation from simple eigenvalues Journal of Functional Analysis 1971
+Schubart Numerische Aufsuchung periodischer Lösungen im Dreikörperproblem Astronomische Nachrichten 1956
+Routh On Laplace's three particles with a supplement on the stability of steady motion Proceedings of the London Mathematical Society 1875
+Nauenberg Periodic orbits for three particles with finite angular momentum Physics Letters A 2001
+Marchal The family P12 of the three-body problem the simplest family of periodic orbits with twelve symmetries per period Celestial Mechanics and Dynamical Astronomy 2000
+Gimeno Jorba Jorba-Cusco Nicolas Families of relative periodic orbits in the planar three-body problem via consecutive alignments
+Hristov Hristova Tanikawa An extensive search for stable periodic orbits of the equal-mass zero angular momentum three-body problem
+Chenciner Fejoz Unchained polygons and the N-body problem Regular and Chaotic Dynamics 2009
+Chenciner Montgomery A remarkable periodic solution of the three-body problem in the case of equal masses Annals of Mathematics 2000
+Nauenberg Continuity and stability of families of figure eight orbits with finite angular momentum Celestial Mechanics and Dynamical Astronomy
+Bates Sniatycki On the period-energy relation Proceedings of the American Mathematical Society 1992

@@ -649,3 +649,213 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Session: 20261211-tsp
 - By: ARCHITECT
 - Update (ARCHITECT T048): PL*(rho) (SKEPTIC T042 par. 3): a rule K assigns to every port (B, x|_B, B_out) a set of laws on even multisets of B with (A1) K(B,B_out') subset of K(B,B_out) for B_out subset of B_out' and (A2) for every datum (x,u,d) some law in K(delta(u),empty) has marginals <= rho(x-d); PL*(rho): for some such rule every piece (P,r) and every nu in K(delta(r),empty) admit a law on tours with F-r connected, root law nu, E mult <= rho x off the root and law of F cap delta(v) in K(delta(v),E(v,r)) for every v != r. PROVEN: PL*(rho) => HT-R(rho) => gap <= rho (V-134). PL*(2) holds (tree doubling; VISIONARY T044, single reader). PL* IS KNOWN AT NO rho < 2; hoped: PL*(1.49). K4_rho at a port of four half-edges (half-integral only): at 4/3 a proper face (pairing masses forced to 1/3; one pair law a_ij = (w_i+w_j)/2 - 1/3 per datum), not 'a point'; at 1.49 it has interior points. No candidate rule for ports of general points. Proposal PP: not run; a good outcome would only show that the known 4/3 mechanisms are cut off (HERETIC T045).
+
+### [C-093] First law of Newtonian periodic orbits (VISIONARY T004): along any C^1 family of relative periodic solutions q(t+T)=R_theta q(t) of the planar three-body problem, d ln T* = (L*/(2T*)) dtheta + sum_k sigma_k d ln m_k, with T*=T|E|^{3/2}, L*=L|E|^{1/2}, sigma_k=(<K_k>+<U_k>)/(2|E|), sum sigma_k = 5/2; at fixed masses dT* = (1/2) L* dtheta. Corollaries: T* constant on fixed-theta families (Kepler III for families; homographic T*=(pi/sqrt2) U sqrt(I)), every L=0 orbit is critical for T* in its rotating family (eight: kappa=dL*/dtheta=-0.06962, a local maximum), T* increases with each mass (rate 5/6 at an equal-mass choreography).
+- Date: 2026-12-11
+- Evidence: paper proof (first variation + virial A=3|E|T), not yet audited; rotating eights theta=0..0.16: T*(0.16)-T*(0)=-0.000445601234 = (1/2) int L* dtheta to 12 digits (work/visionary_T002_firstlaw.out); mass form on the eight branch m3 in [0.94,0.98]: 0.03010771 vs 0.03010784 (work/visionary_T002_masslaw.out)
+- Status: PROVEN -> V-137
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-094] Floor ladder (VISIONARY T004): for a relative periodic solution with rotation theta, T* >= (d(theta)/(2 pi)) (pi/sqrt2) (sum over tied pairs m_i m_j)^{3/2} / M^{1/2}, a pair being tied if r_ij has zero time mean (then d=2 pi) or theta is not in 2 pi Z (d = dist(theta, 2 pi Z)); so every choreography and every orbit with q(t+T/2)=-q(t) has T* >= T*_Lagrange = (pi/sqrt2)(sum m_i m_j)^{3/2} M^{-1/2} (= 3 pi/sqrt2 = 6.6643 for equal masses), equality only for Lagrange's circle. A universal Lagrange floor is FALSE: Schubart's collinear orbit has T* = 4.9831.
+- Date: 2026-12-11
+- Evidence: elementary paper proof (pair identity for K, Parseval/Wirtinger, Jensen, virial), not yet audited, action form believed known (Gordon, Chenciner-Desolneux, Venturelli: unverified recollection); catalogues: min T* over 8,311 equal-mass entries is the eight 9.2377; Schubart by shooting with velocity-swap regularisation (work/visionary_T002_floor.out)
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-095] Conjecture U, the eight's elliptic umbilic (VISIONARY T004): near (equal masses, force exponent alpha*=0.9966) the eight-type periodic orbits are the critical points of V(z)=(a/2)|z|^2 + b Re z^3 + Re(conj(eps) z), z the nearly neutral D3 mode (Floquet angle 0.053 rad at alpha=1), a ~ alpha-alpha*, eps = c(dm1 + w dm2 + w^2 dm3). Predictions: 4 eight-type orbits for masses inside a deltoid (cusp distance : inradius = 3), 2 outside; Moore's eight elliptic in this mode exactly inside the deltoid, whose size scales as (alpha-alpha*)^2; on m1=m2=1 a pitchfork at m3 = 1 - 1.21e-4 and a fold of Moore's eight at m3 = 1 + 4.04e-5, beyond which only a mirror pair breaking 1<->2 exists.
+- Date: 2026-12-11
+- Evidence: numerical, one run: normal form fitted on the asymmetric branch only, (sigma_1-sigma_2)^2 = 0.6797 (m3-1+1.2107e-4); then parameter-free: Moore-branch amplitudes |sigma_3-5/6| predicted 0.002615/0.006965/0.012329/0.000876/0.002740 vs measured 0.002588/0.006854/0.012051/0.000871/0.002750 at m3=0.9999/0.9996/0.9990/1.00002/1.00004; symmetric eight found at 1.00004, not at 1.00005 (work/visionary_T002_masslaw.out, work/visionary_T002_umbilic.out); Li-Jing-Liao: word BabA at m3=0.5, 0.75, absent at 2,4,5,8,10. Floquet multipliers and the three cusps NOT yet computed; novelty unchecked (Galan et al. 2002 mass window recalled, low confidence)
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-096] S* (sharp syzygy clock, equal masses, L=0, E<0): sup of |E|^{3/2} x (collision-free syzygy-free time) = 3pi/sqrt2 = 6.664324 (Lagrange homothetic lifetime), not attained; local law near the Lagrange homothety: gap* = 3pi/sqrt2 - g(psi) eps^p, p=(sqrt13-1)/2=1.3028 (Siegel exponent), g in [1.400,3.827]. General masses: C*(m)=(pi/sqrt2) sigma2^{3/2} M^{-1/2} (untested beyond catalogues).
+- Date: 2026-12-11
+- Evidence: No counterexample in: 300,955 free-fall orbits over the Agekyan-Anosova region (max 6.664031 next to the equilateral corner), 1,000,000 random L=0 arcs at E=-1 (max 6.6384), 48 Nelder-Mead ascents (all end on the Lagrange homothety), 1,200 near-homothetic arcs with shape velocity, Li-Liao 2017/2018 and Sofia catalogues (max 5.1241; unequal masses ratio <=0.833 of the Lagrange lifetime), 65 periodic free-fall orbits (max 6.2857). Exponent measured 1.303 at 38 directions. Scripts council/sessions/20261211-three-body-ii/work/craftsman_T012_{lagrange_local,brake_scan,search,catalogue,freefall}.py. PITFALL: E=K-U loses 1e-10 when K/U->1; measure E at mid-arc. No proof; Architect's lemma (W) is false (see dead ends).
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-097] Satellite period law on the second mode of the figure-eight (Law B with Kapela-Simo's twist matrix, no free parameter): for the nu2-resonant satellites with p/k -> nu2=0.29809253 from below, e:=T*/(k T8*)-1 = -(C/d22) y^2, y=p/k-nu2, C=pi|h|^{1/2}/(2 T8*)=0.19335 (h=-1.2929708570), d22 in [0.081,0.082]; in general e=-C (I.dI) with (x,y)=dI, so the eight is a SADDLE of the mean scaled period on its island (d indefinite; e>0 only for I1/I2>0.198). One-sidedness (x<0, y<0) predicts mode 2 turns opposite to mode 1 in K-S coordinates (alpha2=0.7019 if alpha1=+0.0084). Also hoped: D-023 (e=1.62e-7,k=1) and satellites 607/608 (e=1.35e-7,k=37) are the 1:0 resonance of the slow mode nu1 (leading order C nu1^2/|d11|=3.6e-7).
+- Date: 2026-12-11
+- Evidence: Sofia catalogue: e/y^2 = -2.273 (k=37), -2.362 (k=47), -2.381 (k=104; the only orbit of that k) against prediction -2.358..-2.387; no such orbit at k=10,57,161 (approximations from above). nu1 family: fitted 0.005138 vs C/|d11|=0.005141 (T002, Scholar T010). Only 3 clean points; d22 transcribed by the Scholar from a damaged text. council/sessions/20261211-three-body-ii/work/craftsman_T012_lawB_ks.py/.out
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-098] Raw ceiling T*/n_raw <= T8*/6 = 1.539614 for L=0 periodic orbits (session I, E8'(c)) survives on periodic free-fall orbits: 70 solutions (65 distinct periods, T* 20.0..118.7, equal masses) have max T*/n_raw = 1.525920, median 1.425. Margin 0.9 percent only; near-triple-collision orbits are excluded by the search filter, so Lagrange-lingering orbits are not ruled out.
+- Date: 2026-12-11
+- Evidence: council/sessions/20261211-three-body-ii/work/craftsman_T012_freefall.py/.out (least squares on v(t_b;x,y)=0 from 3127 grid candidates; residual <1e-8, <1e-6 at half step); window statistics in craftsman_T012_linger.out (mean per syzygy over 63 gaps up to 1.59 but that is a window edge effect; pattern means 1.51-1.56). Catalogues: max 1.539614 (the eight).
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-099] Law U, Legendre form (VISIONARY T014; successor of C-095). Coordinates: x=s_3-5/6, y=(s_1-s_2)/2, w=x+(2/sqrt3)i y (shares); xi=ln(m_3/sqrt(m_1 m_2)), eta=ln(m_1/m_2), zeta=xi+(sqrt3/2)i eta. Claim: near Moore's eight the eight-type periodic orbits of the planar Newtonian three-body problem are a single-valued graph over the share disc |w|<rho: (xi,eta) = -grad Phi(x,y), ln(T*/T*_8) = Phi + x xi + y eta, Phi real-analytic and D_3-invariant, Phi = (3A/4)|w|^2 + (B/4) Re w^3 + O(|w|^4). Consequences: (count) 4 eights for zeta inside a three-cusped curve C, 2 outside; (stability) extra multiplier +1 iff det Hess Phi = 0, linearly stable iff det Hess Phi > 0 iff the share response d s/d ln m is definite; so a stable eight exists iff zeta(m) is inside C; (shape) C is the deltoid -eps_f(2e^{i psi}+e^{-2i psi}), eps_f = 3A^2/(4B), up to second order in kappa = c4 c2/c3^2; (scaling) eps_f ~ (alpha-alpha*)^2 in the force exponent; (universal numbers, exact to first order in kappa) cusp:inradius = 3, excess of Simo's eight = (2/3) eps_f |x_S| = A^3/B^2, det Hess(Simo) = -3 det Hess(Moore). Rigour: potential, symmetry, the two-sided turning-point lemma and the stability sign are proven on paper GIVEN (H1) = a Krawczyk certificate that the share-parametrised system is regular on the disc; the count needs in addition 'singular curve simple with exactly three cusps' and winding number -2. Asymptotic version near alpha* needs three nonzero numbers at one orbit (Legendre number, B(alpha*), A'(alpha*)).
+- Date: 2026-12-11
+- Evidence: Numerics only (no interval arithmetic). work/visionary_T014_{grid,analyse,count,scaling,universal}.py with .out; integrator visionary_T014_flow.c reproduces Kapela-Simo nu_1=0.00842272, nu_2=0.29809253. Newton: 432 orbits on |w|<=0.009, closure<=1e-12, |L|<=3e-14, sigma_min of the share Jacobian in [0.2074,0.2083]; D_3-invariant sextic fits zeta(w) to 1.4e-12 with forbidden control terms <=1.5e-10; first-law potential identity to 6e-14; A=0.0179169, B=6.02031, c4=2.8931, kappa=0.0172; fold 4.029977e-5 (SKEPTIC V-138 independent value: same 7 digits), cusps 1.20898e-4, ratio 2.99996, area 1.02045e-8 vs 2 pi eps_f^2=1.02043e-8; sign(2-t1)=sign det Hess Phi at 432/432 points, zero radii agree to 6 digits on 9 rays, proportionality within 0.36%; Simo's eight 2-t1=-8.3877e-3 vs -3*2.80004e-3; scalene masses: 4 eights (1 elliptic) inside, 2 (0 elliptic) outside, 4->2 between 0.99 and 1.01 of the deltoid radius on the 40-degree ray. Four more exponents (0.9932, 0.9949, 0.9983, 1.0034; 1728 orbits): alpha*=0.996562, A'(alpha*)=5.196, B(alpha*)=6.07, eps_f/(alpha-alpha*)^2 = 3.27..3.49, nu_1/|alpha-alpha*| = 2.447..2.452, cusp ratio within 2.6e-4 of 3. Literature: D_3 cubic germ in alpha (Fukuda-Fujiwara-Ozaki) and the one-mass fold (Galan et al. 2002, text NOT read by anyone) are in print; the mass-plane picture of Galan et al. must be checked.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-100] Law K (curvature-stability law, INTUITIONIST T015). Planar N-body, Newton, fixed masses. (i) det(1-P_red) = -(2E^2/(3T*)) * H * dL*/dtheta, H = determinant of the map induced by Mhat-1 from TZ/span(X_H,X_J) to ker dH cap ker dJ (nonzero iff nondegenerate at fixed period and rotation angle), dL*/dtheta = 2 d^2T*/dtheta^2 on the Henon family. (ii) sign H = (-1)^ind (Morse index at fixed (tau,theta)), so sign det(1-P_red) = -(-1)^ind sign(dL*/dtheta). Corollaries: multiplier +1 iff inflection of T*(theta) or index jump; one side of every simple L*-fold unstable; every linearly stable action minimiser counter-rotates (dL*/dtheta<0), a minimiser with dL*/dtheta>0 has a real multiplier >1; stable even-index L=0 orbits are local maxima of T* on their rotating family (explains chi_8<0); upper-T* branch of a mass fold is unstable when kappa<0 (D-023).
+- Date: 2026-12-11
+- Evidence: (i) proven on paper by block-triangular linear algebra + henon_jacobian (Lean), NOT audited. (ii) believed (Hill formula parity, recalled), calibrated: rosettes in -r^-alpha/alpha, 8 of 8 (ind=1,kappa>0 for alpha<1; ind=0,kappa<0 for alpha>1; work/intuitionist_T015_rosette_index.out); SKEPTIC's (0.3,1,2) family: sign(Delta*kappa)=-1 on 70 of 70 intervals, Delta/kappa = -6.75,-6.91 through the turning point (work/intuitionist_T015_lawK_on_family.out); Moore's eight (stable, kappa=-0.0696); D-023 hyperbolic (VISIONARY T014); decoupled hierarchical model dL*/dtheta<0 exactly (SymPy). No Morse index computed yet where P_red is non-trivial.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [C-101] Rigid-body (tennis-racket) law for births at L=0: for a non-degenerate planar L=0 periodic orbit with tumbling tensor BB = diag(B, chi) having distinct eigenvalues, once per period a small angular momentum j moves in the orbit's frame by j -> j - (BB j) x j; exactly three rotating families are born (principal axes), with T* = T0* + theta^2/(4 b_i*); the family about the middle axis is born hyperbolic with multiplier exp(|theta| sqrt((bmax-bmid)(bmid-bmin))/|bmid|). Planar corollary: 2 - c = (1-b1/chi)(1-b2/chi) theta^2 for the free vertical index c, so the planar family is born vertically stable iff chi is outside [b1,b2].
+- Date: 2026-12-11
+- Evidence: figure-eight: predicted phi_v/theta = 0.894350 and (2-c)/theta^2 = 0.799862 against craftsman_T013_roteight_analysis.out 0.89435 and 0.7998152; full 3D integration shows the eight and I.B_1 flipping about their middle axis following the Euler map (council/sessions/20261211-three-body-ii/work/heretic_T016_tennis_racket*.out); CFM's reported stability pattern of the three families of the eight (via SCHOLAR T010) agrees. No proof yet; novelty not searched.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-102] H1 (clock at the lower edge): for every collision-free L=0 periodic orbit tr B = (M/(m1 m2 m3)) f.p. oint dt/y^2 < 0, y = Delta/sqrt(I); equivalently the clock Hill operator -d^2/dt^2 - Omega^2 has exactly n_raw - 1 negative eigenvalues, and i_vert <= n_raw - 1.
+- Date: 2026-12-11
+- Evidence: tr B* < 0 on 203 of 203 Li-Liao orbits closing to 1e-6, tr B*/n_raw in [-0.74,-0.25]: council/sessions/20261211-three-body-ii/work/heretic_T016_census.py/.out/.json; neg(B) never 0 on 695 orbits. No proof; leading Kepler term vanishes.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-103] Stability lives in class I: among equal-mass periodic orbits, robust linear stability is concentrated in the classes with a half-period forward symmetry (I.A, I.B); class II orbits are almost all unstable, with growth rate about three times larger.
+- Date: 2026-12-11
+- Evidence: Li-Liao 2017 Floquet census (T017), 503 of 695 resolved with symplectic-defect gate: class I 26 S + 139 M of 295; class II 3 S (II.C_164, 150, 142) + 8 M of 208; median growth of U 0.010 vs 0.028. Caveats: 192 near-collision orbits unresolved; catalogue search bias (symmetric initial conditions). No signal from T*/n_raw, n_raw mod 4, word length. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_census_liao*.jsonl, craftsman_T013_census_liao.out. No proof.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-104] Class-I orbits that pass near a collision are marginal: one index within 1e-3 of +2 (typically |a-2| ~ 1e-6..1e-5, either sign), i.e. the half-period map has alpha -> +-2.
+- Date: 2026-12-11
+- Evidence: T017: 94 of 105 resolved Li-Liao class-I orbits with r_min<3e-4 versus 6 of 33 in class II; none above r_min=1e-2; values moved onto 2.0000 under step refinement (h0 down to 1.6e-4), so not noise. Mechanism unknown; not kappa->0 (I.A_5: 2-a=7e-5, kappa=0.55), not near-rectilinear. File council/sessions/20261211-three-body-ii/work/craftsman_T013_nearcoll.out.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-105] Sofia satellite 607/608 (k=37, T*/37T8-1=+1.35e-7, the only non-D-023 satellite above the eight's line) is a satellite of D-023 born at the 11/37 resonance of D-023's elliptic pair, not of Moore's eight.
+- Date: 2026-12-11
+- Evidence: T017: its indices a=60.0977, b=2+2e-8; 37-cover of D-023 has b_37=1.99590 (37 nu2=11.0102) versus 1.966 for Moore's eight; shape-space rms distance 0.0035 to the D-023 loop versus 0.0076 to the eight. Not continued in m3. File council/sessions/20261211-three-body-ii/work/craftsman_T013_sat37.out.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-106] Index law with symmetry degeneracies (SCHOLAR T018, Conjecture S1): for a periodic orbit of a Lagrangian system with commuting symmetry fields, ind h + neg(b) = ind h_perp + nu, where b(v,w)=omega((P-1)v,w) on ker(P-1)^2 (CFM's form s; planar block = Henon matrix; at L=0 b = (-3T/2|E|) + HERETIC's tumbling tensor), h_perp is the Routh-reduced second variation, and nu is the number of instants per period at which the symmetry fields become linearly dependent (Bolotin-Treschev's Condition A' fails; Gbar read as a finite part). For the two tilts of a planar orbit nu = n_raw (syzygies); for (time, rotation) of a central-force rosette nu = 2 (apsides); for a planar L=0 three-body orbit nu = 0 and ind_red = ind_planar + 1 + [chi<0] (eight: predicted reduced index 4).
+- Date: 2026-12-11
+- Evidence: nu=0: follows from Bolotin-Treschev Thm 6.3 by two lines of algebra (ind(S-G)-ind(S G^-1 S - S)=ind S, random test 20000/20000 in work/scholar_T018_checks.py), theorem read not audited. nu>0: agrees with HERETIC T016 (T2) on 694/695 Li-Liao orbits and with INTUITIONIST T015 rosettes 8/8 (their numbers, not recomputed). Untested: nonempty reduced system with nu>0; the eight's reduced index.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SCHOLAR
+
+### [C-107] Hill parity lemma with the degeneracy kept (proves Law K (ii) modulo the Morse index theorem): for a monodromy M=[[A,B],[C,D]] in (xi,pi) on R^{2n} with det B != 0, S = C+(D-1)B^{-1}(1-A) symmetric, k = dim ker S: ker(M-1) = {(xi, B^{-1}(1-A)xi): S xi = 0} and sign det of beta(u,v)=omega((M-1)u,v) on V/ker(M-1) equals (-1)^{n-k} (-1)^{neg S} sign det B = (-1)^{n-k+ind}. Planar N-body, centre of mass removed: n=2N-2, k=2, so sign H = (-1)^ind.
+- Date: 2026-12-11
+- Evidence: Paper proof in T020 section 1.3 (coordinates (xi, eta=(A-1)xi+B pi): beta is block triangular with diagonal blocks -S and B^{-1}); NOT audited. Numerics: factorisation residual 1.6e-11, S symmetric to 1e-12, sign on 173/173 orbits (work/craftsman_T018_hill.py). Lean brick: block determinant identity.
+- Status: PROVEN -> V-166
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-108] Iterate index of the figure-eight: ind(8^k) = 4k + 2 floor(k a1) + 2 floor(k a2) for all k >= 1, with a1 = -0.008422725, a2 = +0.298092529 (Kapela-Simo's signed rotation numbers); planar Morse index of the k-fold eight on kT-periodic loops. Mean index 4 + 2(a1+a2) = 4.579340.
+- Date: 2026-12-11
+- Evidence: Checked at 40 values of k (1-24, 30, 40, 47, 57, 104, 116-122, 236-239), two base points each, including the predicted anomalies at k=119 and k=238 where the increment drops to 2 (540->542, 1084->1086; a1>0 would give 6). Formula guessed from k<=24, then tested. Mechanism (Bott iteration, each pair turning 1+a_i times, symmetry blocks -2) believed, not derived. work/craftsman_T018_iterates.py, _iterates2.py (.out).
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-109] Birth theorem for the rotating eights (VISIONARY T023): (B1) for all sufficiently small theta != 0 Henon's rotating eight is linearly stable in the SPATIAL three-body problem, with vertical pair exp(+-i phi_v), phi_v/|theta| -> sqrt(K_n) = 0.8943501045900805; (B2) along P12 (long axis) the tumbling pair is real with log|mu|/|theta| -> 1.9062831357268528 (born unstable), along Gamma_2 (short axis) elliptic with angle/|theta| -> 6.3283810747251903. General form: for a C^1 family rotating about a principal axis e of the tumbling tensor of a non-degenerate planar L=0 periodic orbit, 2 - c_e = (1-b_1/b_e)(1-b_2/b_e) theta^2 + o(theta^2) (HERETIC's T4/T3.3).
+- Date: 2026-12-11
+- Evidence: Proof: birth lemma via the monodromy only (block form [[rot, F],[0,Q]], 2 - tr Q = det(Q-1) exactly, Q_1 = P^-1 (eps - l'(0) eps B) P); algebra and the limit in Lean (visionary_T022_tumbling_order.lean: two_sub_trace, det_conj_sector, birth_limit); inputs certified by interval arithmetic (V entry above). B1 complete modulo audit of the 10-line paper proof; B2 conditional on the C^1 existence of the spatial families (CFM 2005, cited via SCHOLAR T018) and on an unaudited spectral-subspace step. Numerics: CRAFTSMAN T017/T021 measured 0.89435, 1.9062, 6.329. theta_0 not quantified.
+- Status: PROVEN -> V-173
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-110] Law K, final form (INTUITIONIST T024; supersedes the wording of C-100). (i) Tangent law: along any C^1 curve of Newtonian relative periodic orbits at fixed masses, Delta dtheta = -H* dL* (Delta = det(1-P_red), H* = (2E^2/(3T*)) H), with no hypothesis on Delta, H or the parameter; on a curve immersed in the (theta,L*) plane (H*, -Delta) = g (theta', L*') with g = 0 only at orbits with H = 0 = Delta. Follows from Lemma T: for y_1,y_2 with (Mhat-1)y_c = sum_a b_ac X_a and Pi_ac = omega(X_a,y_c): H det Pi = det b det(P_red-1); applied to the family tangent and the scaling field (det b = 3 tau theta', det Pi = -2|E|^(1/2) dL*/ds). (ii) sign H = (-1)^ind for EVERY theta (ind on loops twisted by R_theta): rotating frame (Lagrangian |x'+Omega J x|^2/2 + U, convex, monodromy = Mhat) + Theorem P: for a tau-periodic quadratic Lagrangian convex in the velocity, gyroscopic terms allowed, K = ker(M-1), k = dim K: sign det beta|V/K = (-1)^(n-k+ind). Consequences: arrow rule (along the direction (H*,-Delta): theta increases iff ind even, L* decreases iff Delta > 0; stable orbits lie where L* falls along the arrow); K2 which side of an L*-fold is unstable ((-1)^ind kappa > 0); K3 Delta>0 => (-1)^ind dL*/dtheta < 0 (even index: counter-rotation); K1 no loss of stability at a theta-fold; K6 D-023 has index 3.
+- Date: 2026-12-11
+- Evidence: paper proofs in T024, NOT audited; (ii) modulo the classical Dirichlet Morse index theorem (cited from memory). Algebra of Step 1 in Lean (LawK.lean, ARCHITECT T022). Numerics: V entry of T024 (ratio 1.000000 on 10 orbits; index 2 on 16 orbits at theta != 0; 60/60, 30/30, 40/40 random gyroscopic systems); CRAFTSMAN T021 835/835 at theta = 0. Untested: odd index at theta != 0 with P_red nontrivial; a theta-fold. Novelty: theta = 0 parity is Bolotin-Treschev 2010; Davletshin (g-periodic Hill formula) not read.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [C-111] Tumbling theorem (HERETIC T025; supersedes C-101): PROVEN ON PAPER, UNAUDITED. For a planar non-collinear periodic orbit of the spatial 3-body problem with J=0, (H1) det(P_red - 1) != 0 and (H2) three distinct eigenvalues of BB = diag(B, chi), B = int_0^T Iin(t+i eta)^-1 dt, chi = dtheta/dL: (a) (M-1) Y_b = X_{BB e_b}, BB symmetric, period stationary; (b) relative periodic orbits near it (fixed E, mod rotation) are the solutions of rho(mu) x mu = 0, rho = BB mu + O(mu^2), mu the body momentum on a slice with the shape slaved by the IFT; (c) exactly three smooth families, tangent to the principal axes (one planar, two spatial); (d) rotation about J by theta = b_i |J|, T* = T0* + b_i* L*^2/4 (spatial first law dT* = L* dtheta/2); (e) tumbling pair: middle axis real with log(lambda) = |J| sqrt((bmax-bmid)(bmid-bmin)) (born unstable), extreme axes exactly on the unit circle; born linearly stable iff P_red strongly stable; (f) T4. Corollary: at equal |J| the family of intermediate period is the unstable one. Steps 4-8 hold for any Hamiltonian system with free SO(3) symmetry at a J=0 periodic orbit whose multiplier 1 has multiplicity exactly 8.
+- Date: 2026-12-11
+- Evidence: Complete paper proof in work/heretic_T025_turn.md (slice + section + IFT slaving; blow-up on the momentum sphere; Schur complement with bottom-left block O(eps^2)); Lean core V-161 (Tumbling.lean); numerics: CRAFTSMAN V-156 (six families on the eight and I.B_1, 4-5 digits), VISIONARY V-159/C-109 (certified limits for the eight, independent birth lemma gives the same formula). Not audited; eps_0 not quantified; degenerate cases b_i = b_j excluded.
+- Status: PROVEN -> V-170
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-112] S1 in general = Proposition S plus one conjugate instant per passage through the singular stratum: when Condition A' fails at nu instants (with multiplicity), the regular reduced index (limit from nearby orbits where A' holds) exceeds the index of the desingularised reduced orbit by nu; with the first definition ind h + neg b = ind h_red (no nu), with the second ind h + neg b = ind h_red + nu. nu is the Maslov index of the passages (transfer map of the centrifugal term 3L^2/r^4 across a close passage tends to -1).
+- Date: 2026-12-11
+- Evidence: Proven when the reduced system is empty (index law for a Lagrangian frame) and when the dependency comes from an isotropy with a decoupling reflection (L=0 radial orbits; vertical sector of planar three-body orbits). Transfer map -1 computed for the free bounce r^2 = L^2/v^2 + v^2 t^2. The limit of the index NOT tested numerically; general coupled case open; ind h^perp undefined in SCHOLAR's statement when A' fails. SKEPTIC T026 par. 2.3
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SKEPTIC
+
+### [C-113] Proposition M (Morse form of the tumbling theorem, SCHOLAR T027): for a planar L=0 periodic orbit with (H0)-(H2), det of the tumbling tensor nonzero and spatial non-degeneracy, the family Gamma_i born along the principal axis e_i has Morse index (spatial loops, fixed period and rotation) ind_spatial(gamma_0) + m_i, m_i = #{j != i : 1/b_j < 1/b_i}; the tumbling pair has sign(2 - lambda - 1/lambda) = (-1)^{m_i} sign(b_j b_k). Prediction for the eight: indices 7, 8, 9 for (P12, Henon planar, Gamma_2); the saddle of the action is the stable planar family, the unstable P12 is the minimum.
+- Date: 2026-12-11
+- Evidence: sign rule = HERETIC T025 (e) by an algebraic identity (SymPy residual 0; 20000 random triples; eight and I.B_1 agree: work/scholar_T027_checks.out); middle entry 8 forced by Hill parity + (T2) + (T4); Morse-Bott step not written; indices 7 and 9 untested
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SCHOLAR
+
+### [C-114] Parity corollary tying Law K, the tumbling law and Hill parity (ARCHITECT T028 §3). For a planar J=0 periodic orbit gamma_0 of the spatial three-body problem satisfying (H1), (H2) of C-111 and det BB != 0, with Delta = det(1-P_red) of gamma_0 and b_1,b_2,b_3 the principal values of BB: (a) H_spatial(gamma_0) = (3 tau/2E) b_1 b_2 b_3 Delta, hence (-1)^{ind_spatial(gamma_0)} = -sign(b_1 b_2 b_3 Delta), hence i_vert = neg B (mod 2) [the parity of (T2), by a route without tilts]; (b) on the family Gamma_i at small theta != 0: (-1)^{ind(Gamma_i)} = -sign(b_i) sign(Delta) sign((b_i-b_j)(b_i-b_k)); (c) so ind(Gamma_i) = ind_spatial(gamma_0) + m_i (mod 2), m_i = #{j != i: 1/b_j < 1/b_i}: SCHOLAR's Proposition M (b) (C-113) modulo 2. Status: PROVEN ON PAPER GIVEN unaudited inputs: Law K (ii) in space (C-110, T024 Theorem P with n=6, k=4 or 2), the tangent law on Gamma_i, and C-111 (e). The two determinant identities are Lean (V-167: hill_det_tumbling, lawK_tangent_scaled). Parity cannot distinguish m=0 from m=2; the integers (7, 8, 9 for the eight) remain C-113.
+- Date: 2026-12-11
+- Evidence: Table work/architect_T028_parity_table.py/.out: eight: gamma_0 odd (7 by (T2): 2+6-1), P12 odd, Henon even, Gamma_2 odd, as C-113 predicts (7,8,9); I.B_1: gamma_0 odd (9 + n_raw - 2), families (odd, even, odd) for (normal, -4.03, -2.11). Sign identity sign(b_j b_k (b_i-b_j)(b_i-b_k)) = (-1)^{m_i}: 0 failures on 600000 cases. Planar calibration of the overall sign: H_planar = (3 tau/2E) chi Delta > 0 on the eight (ind 2) and < 0 on I.B_1 (ind 9), matching INTUITIONIST's H* = 0.104378 at the eight.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: ARCHITECT
+
+### [C-115] Second law at a birth (INTUITIONIST T029 §3; joins Law K C-110 and the tumbling theorem C-111). (a) The reduced action on BODY rotation vectors, F(vartheta) = A_0 + (1/2) vartheta.K vartheta + ..., K = tau^{-2}(oint I dt - R) with R the shape response, has K = frakB^{-1}; relative periodic orbits are its critical points on spheres; at a point of a family its radial second derivative is dL/dtheta (Law K) and its tangential Hessian minus L/theta is the Hessian of the twisted action on the lifted zero modes (tumbling pair, index). (b) Hill product: H*_sp(Gamma_i(theta)) = H*_pl det B* 4 sin^2(theta/2) theta^2 (k_j-k_i)(k_k-k_i)(1+O(theta)), k = 1/b*. (c) Sum rule (Proposition L): the slaved map on the momentum sphere has Lefschetz number 2, so relative periodic orbits exist at every small |J| under (H0),(H1) alone, and sum of sign Delta_red over those with |J| = eps equals 2 sign Delta_0; exactly one more tumbling-elliptic family than tumbling-hyperbolic. (d) Believed: a branch of non-choreographic relative periodic orbits crosses P12 at theta ~ 0.597.
+- Date: 2026-12-11
+- Evidence: (b): proven on paper from T025 (d),(e) and Law K (i) in space; algebra in Lean (hill_product). (c): proven on paper given T025 Step 4 and the exact Schur identity Delta_red = det(1-D_uU) det(1-Da); unaudited. (a): second-order perturbation theory, not written out; lifted modes checked to 6 digits (V entry of this turn); integers 7,8,9 and 23,23,24 checked. (d): index jump 7->9 and double eigenvalue observed; no continuation of the branch.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [C-116] Sharpness of (H0)/(H2) in the tumbling theorem (SKEPTIC T030). Proposition R (proven on paper by the SKEPTIC given Step 4 of T025, unaudited, untested): a planar J=0 orbit that is only relatively periodic, Phi_T z0 = R_3(theta0) z0 with theta0 not in 2 pi Z, non-degenerate, has near it exactly one family of relative periodic orbits of period near T, the planar one (fixed points of mu -> h(mu)^-1 mu lie on the axis of h(mu), which is smooth with value e_3 at 0). Resonant case theta0 = 2 pi p/k: T025 applies to (gamma0, kT) with in-plane tensor sum_j R0^j B_T R0^-j = 2 B_T for k=2 and (k/2)(tr B_T) 1 for k>=3, so (H2) fails for k>=3; likewise b_1 = b_2 for any periodic J=0 orbit with a symmetry whose spatial part is a rotation of order >= 3. Conjecture R*: in these cases the in-plane families are the Birkhoff points of a resonant circle, generically two families up to symmetry, one elliptic and one hyperbolic, with tumbling exponents O(eps^2). Also: for non-homogeneous rotation-invariant potentials dtau/dJ_b = -d vartheta_b/dE (Henon's relation in space; proven, same symplectic identity as period_stationary).
+- Date: 2026-12-11
+- Evidence: Proof sketch in work/skeptic_T030_turn.md par.4; no numerical test; no catalogue orbit with a three-fold rotation known to the SKEPTIC (asked CRAFTSMAN). R* is a belief from the normal form of a resonant twist-less circle map.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SKEPTIC
+
+### [C-117] Unfolding of the tumbling bifurcation when (H0) fails. If the L=0 member of a planar family is only relatively periodic (theta_0 = delta-ish != 0, as happens for three different masses without an L-reversing symmetry), the two in-plane spatial families do not start at L=0 (SKEPTIC's Proposition R, T030) but at the two points of the planar family where the vertical index c = 2, at L_i* = chi* delta / (chi* - b_i*) to leading order (delta = L* of the periodic member, measured from the L=0 member); 2-c < 0 between them.
+- Date: 2026-12-11
+- Evidence: numerical check on I.B_1 with m1 = 1+eps, equal-mass tensor (b* -4.0335, -2.1122, chi* 11.829; predicted L_i/delta = 0.74573, 0.84850): measured zeros of 2-c at delta x (0.74647, 0.84763) for eps=5e-4 (delta=1.57e-5), delta x (0.74631, 0.84341) for eps=2e-3, delta x (0.7292, 0.7520) at (1.02,1,0.97) (chi* there 8.37); 2-c != 0 at the L=0 member. work/craftsman_T027_unfold.py and _unfold_*.out. The formula is a leading-order model (vertical index linear in theta - b_i L along the planar family), not derived from T025 Step 4; the spatial branches themselves were not continued; one orbit only.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-118] Hypothesis (H0) of the tumbling theorem (a planar orbit that is periodic AND has J=0) is not generic for three different masses: continuing an L=0 periodic orbit in the masses at theta=0 gives |J| != 0 unless the orbit has an L-reversing symmetry, e.g. the reflection with half-period shift q(t+T/2) = S q(t) of the figure-eight, which survives for all masses tried.
+- Date: 2026-12-11
+- Evidence: numerical check on two orbits: the eight keeps q(t+T/2)=S q(t) to 5e-12 and |J|=5e-16 at (1,1,1), (1,1,0.95), (1.02,1,0.97), and the tumbling law holds there (b* -23.3020, -3.7433, +1.1637; K 0.88127/-6.8493/88.653 vs predicted 0.88128/-6.8494/88.653); I.B_1 has no such symmetry (velocity residual 2.9) and |L| = 7.7e-4 at (1.02,1,0.97), 9.3e-4 at (1.03,1,1), 5e-16 at (1,1,0.95) (two equal masses: exchange symmetry). work/craftsman_T027_threemass.py, _mirror.py/.out. The general statement (which symmetries force L=0 on the periodic member) is not proved and rests on two orbits.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-119] Conjecture U (three-body-ii, SCHOLAR T032): when masses are deformed so that (H0) fails for a planar L=0 orbit satisfying (H0)-(H2), the relative periodic orbits nearby are, to leading order, the zeros of (B mu + alpha) x mu on momentum spheres, i.e. the member alpha = -chi*delta*e3 of Montaldi's universal family G_alpha = 1/2 mu.B mu + alpha.mu (arXiv:1311.2247, eq. (2.1), proven there for relative EQUILIBRIA); alpha is confined to the normal by the reflection in the orbit plane. Consequences: planar family persists; in-plane family i meets it at L_i = chi*delta/(chi-b_i) (CRAFTSMAN T031); on spatial branch i the normal component of J is constant = L_i and theta = b_i |J|.
+- Date: 2026-12-11
+- Evidence: algebra: SymPy, work/scholar_T032_checks.py (.out): field factors, residual 0 on both branches, rho = b_i mu there, transverse determinant = CRAFTSMAN's; L_i/delta = 0.74572, 0.84849 vs measured 0.74647, 0.84763 (T031, one orbit). The reduction of the perturbed return map to this normal form is transplanted from the equilibrium case, not proven; branch test (J_3 constant) not done.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SCHOLAR
+
+### [C-120] Gyrostat law (VISIONARY T033, files visionary_T032_*; extends the CRAFTSMAN's unfolding law C-117 from two zeros to a normal form. Overlap, found independently in the same hour: SCHOLAR T032 / C-119 has the potential G_alpha = (1/2) mu.frakB mu - chi delta mu_3, item (iii) below, and the equilibrium normal form in print, Montaldi 2014; what this entry adds is the gyrostat reading with rotor = shape cycle, the check of (i) as a whole curve, the count (ii), the window (iv), and the identification of the critical values with the Legendre transform 2T* - L* theta). Near a planar periodic orbit whose periodic member has angular momentum L* = delta (three different masses, no L-reversing symmetry), the reduced return map on the body momentum is to leading order one step of the Zhukovsky-Volterra gyrostat dM/dt = M x frakB (M - delta e_3): inverse inertia = tumbling tensor, rotor momentum = delta along the normal (delta = -theta_0/chi, theta_0 the rotation of the L=0 member: the geometric phase of the shape loop). It is the gradient system of G(mu) = -(1/2)(mu - delta e_3).frakB(mu - delta e_3) on the spheres |mu| = L*. Consequences: (i) vertical index of the planar family as a curve: 2 - c(L*) = ((b_1-chi)L* + chi delta)((b_2-chi)L* + chi delta); (ii) families near the orbit: 1 for |L*| below both branch points L_i = chi delta/(chi-b_i), 2 between, 3 beyond; (iii) each spatial family keeps the normal component of J equal to L_i and has theta = b_i L*, T* = T_i* + (1/4) b_i (L*^2 - L_i^2); (iv) if chi is the middle principal value the planar family is vertically STABLE exactly between the two branch points, which then lie on opposite sides of the L=0 member (a stability window opened by the mass asymmetry); (v) at delta = 0 it is the tumbling law.
+- Date: 2026-12-11
+- Evidence: (i) checked as a curve on the CRAFTSMAN's data (I.B_1, 37 orbits each, L*/delta from -0.4 to 1.4, (2-c)/delta^2 from 316 through -0.57 to 80): ratio measured/model median 0.9946 (range 0.989-1.002 away from the zeros) at masses (1.0005,1,1), 0.9781 at (1.002,1,1), with the EQUAL-mass tensor; the deficit equals (chi(m)/chi(1))^2 = 0.9944, 0.9776 to 2e-4 and 5e-4: work/visionary_T032_gyrostat.py (.out). Zeros: CRAFTSMAN T031 (3 digits). (ii)-(iv) not tested. No proof: leading-order model from T025 (b) centred at the periodic member.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-121] Unfolding of the tumbling triple point when (H0) fails (law: CRAFTSMAN T031, C-117; normal form: SCHOLAR T032, C-119; proof outline: HERETIC T033). System depending smoothly on a parameter s (masses) with (H0)-(H2) at s=0; theta_0(s) = rotation of the J=0 member of the planar family. Then near gamma_0 the relative periodic orbits are the planar family mu = t e_3 and two spatial branches meeting it in pitchforks at t_i = theta_0/(b_i - chi)(1+O(s)) = chi delta/(chi - b_i); on branch i rho = a_i mu with a_i = b_i + O(s) + O(|mu_par|^2), mu_3 = t_i + O(|mu_par|^2); tumbling determinant of the planar family prop. to (b_1 t - theta(t))(b_2 t - theta(t)). Outline: Step 4 of T025 with parameter s; Sigma = diag(-1,-1,1)-equivariance gives rho(0,s) = theta_0 e_3, rho_par = A(mu,s) mu_par with A even in mu_par; for mu_3 != 0 the equation is (mu_3 A - rho_3) mu_par = 0; simple eigenvalue crossing with speed b_i - chi != 0, odd problem: Crandall-Rabinowitz pitchfork; scaling mu = eps jhat, theta_0 = eps vartheta interpolates between Theorem T (vartheta=0) and Proposition R (vartheta=infinity). Also: heuristic order for Conjecture R* (C-116): with a k-fold rotation symmetry the first harmonic that splits the resonant circle is k' = k (k even) or 2k (k odd), tumbling exponents of order eps^(k'/2).
+- Date: 2026-12-11
+- Evidence: Proof outline only (uniformity near the two branch points asserted, not written); branch points checked by CRAFTSMAN to 1e-3 on I.B_1 at two small mass asymmetries (T031); spatial branches not continued; Lean algebra unfolding_branch_point, unfolding_det_neg_iff.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-122] Proposition I (index at a birth, integers; INTUITIONIST stand-behind turn): under (H0)-(H2) and det(tumbling tensor) != 0, for small theta != 0 the spatial Morse index of the family Gamma_i is ind_sp(gamma_0) + m_i, m_i = #{j != i : 1/b_j < 1/b_i}, nullity 2; and the reduced action F on body rotation vectors has Hess F(0) = (tumbling tensor)^(-1). With ind_sp(gamma_0) = ind_pl + i_vert and (T2) this is line 4 of the second law at a birth as integers (was believed, C-115).
+- Date: 2026-12-11
+- Evidence: Paper proof written in work/intuitionist_T036_turn.md section 3: scale to fixed period; Bott non-degeneracy of the critical manifold from ker(M-1)=S; splitting lemma with a parameter (CITED FROM MEMORY: Bott, Gromoll-Meyer; not looked up); F(g^-1 theta) by invariance; K identified from Theorem T (c),(d). UNAUDITED, no second reader. Numerical: 7 integer cases (V-169), lifted modes 6 digits (V-168). The perturbation formula K = tau^-2 (oint I - R) is NOT proven by this and stays believed.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST

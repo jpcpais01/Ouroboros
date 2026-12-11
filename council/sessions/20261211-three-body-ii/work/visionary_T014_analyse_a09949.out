@@ -1,0 +1,45 @@
+grid 'a09949': 432 orbits, rho <= 0.0045;  max|L| = 2.7e-14;  sigma_min of the share-parametrised Jacobian in [0.2097, 0.2101]
+
+(1) D_3-invariant fits of zeta = xi + i(sqrt3/2) eta = -2 dPhi/d conj(w):
+  2 terms: max residual 3.75e-07 (of 1.50e-04)   |w|^2: -0.0063971515  Re w^3: 1.5233373
+  4 terms: max residual 1.32e-11 (of 1.50e-04)   |w|^2: -0.0064680273  Re w^3: 1.5232136  |w|^4: 2.7658849  |w|^2 Re w^3: 6.0864927
+  6 terms: max residual 2.93e-14 (of 1.50e-04)   |w|^2: -0.0064680256  Re w^3: 1.5232136  |w|^4: 2.7657038  |w|^2 Re w^3: 6.0864927  |w|^6: 4.3956967  (Re w^3)^2: 1.4183979
+  9 terms: max residual 2.90e-14 (of 1.50e-04)   |w|^2: -0.0064680256  Re w^3: 1.5232136  |w|^4: 2.7657038  |w|^2 Re w^3: 6.0864927  |w|^6: 4.3956967  (Re w^3)^2: 1.4183979  Im w^3: 3.1298427e-12  Re w^2: -4.0070138e-14  Re w^4: 3.1268136e-09
+  => A = -0.00862403, B = 6.092855  (cubic model Phi = (A/2) sum s_k^2 + B s_1 s_2 s_3);  A/B = -0.001415434
+
+(2) from SKEPTIC T011 (x_Simo, fold):  A0 = 0.01777936, B0 = 5.882896;  predicted excess A0^3/B0^2 = 1.623926e-07 (measured 1.623921e-07)
+   rho=0.0005: max|zeta_pred - zeta| / max|zeta| = 2.61e+00   (max|zeta| = 7.609e-06)
+   rho=0.0010: max|zeta_pred - zeta| / max|zeta| = 2.27e+00   (max|zeta| = 1.749e-05)
+   rho=0.0015: max|zeta_pred - zeta| / max|zeta| = 2.01e+00   (max|zeta| = 2.965e-05)
+   rho=0.0020: max|zeta_pred - zeta| / max|zeta| = 1.81e+00   (max|zeta| = 4.406e-05)
+   rho=0.0025: max|zeta_pred - zeta| / max|zeta| = 1.64e+00   (max|zeta| = 6.073e-05)
+   rho=0.0030: max|zeta_pred - zeta| / max|zeta| = 1.51e+00   (max|zeta| = 7.964e-05)
+   rho=0.0035: max|zeta_pred - zeta| / max|zeta| = 1.39e+00   (max|zeta| = 1.008e-04)
+   rho=0.0040: max|zeta_pred - zeta| / max|zeta| = 1.29e+00   (max|zeta| = 1.242e-04)
+   rho=0.0045: max|zeta_pred - zeta| / max|zeta| = 1.20e+00   (max|zeta| = 1.498e-04)
+
+(3) first law on the 2-parameter family: Phi := ln(T*/T*_8) - x xi - y eta  vs the potential of the fitted gradient:
+    max |Phi_data - Phi_fit| = 8.79e-14   (max |Phi| = 2.69e-07)
+
+(4) stability index of mode 1 against the Hessian of Phi:   prediction  (2 - t1) / (2 - t1)_Moore = det Hess Phi / det Hess Phi(0)
+    det Hess Phi(0) = 2.231219e-04 (= 3A^2 = 2.231219e-04);  (2-t1)_Moore = 6.536277864e-04
+    ratio over the 408 grid points with |D/D0| > 0.15:  min 0.99914  max 1.00000
+    sign(2 - t1) == sign(det Hess Phi) at 432 of 432 grid points
+    ray: rho where t1 = 2 | rho where det Hess Phi = 0 | cubic model A/B = -0.001415
+      psi=  0.0:  0.001403 | 0.001403
+      psi= 15.0:  0.001404 | 0.001404
+      psi= 30.0:  0.001405 | 0.001405
+      psi= 45.0:  0.001407 | 0.001407
+      psi= 60.0:  0.001408 | 0.001408
+      psi= 75.0:  0.001407 | 0.001407
+      psi= 90.0:  0.001405 | 0.001405
+      psi=105.0:  0.001404 | 0.001404
+      psi=120.0:  0.001403 | 0.001403
+
+(5) caustic (image of det Hess Phi = 0) in the plane zeta = xi + i(sqrt3/2) eta, xi = ln m3 - ln sqrt(m1 m2), eta = ln(m1/m2):
+    cusps  (psi = 0, 120, 240):  zeta = 9.1238e-06+0.0000e+00i, -4.5619e-06+7.9015e-06i, -4.5619e-06-7.9015e-06i   |zeta| = 9.12381e-06
+    folds  (psi = 180, 300, 60): zeta = -2.7371e-05+4.0612e-32i, 1.3686e-05-2.3704e-05i, 1.3686e-05+2.3704e-05i   |zeta| = 2.73714e-05
+    cusp radius / inradius = 0.33333   (deltoid: 3);   SKEPTIC's fold: ln m3 = 4.02998e-05;  VISIONARY T004 pitchfork fit: -1.2107e-4
+    max distance from the caustic to the exact deltoid of the same inradius: 5.59e-10  (= 0.0061% of the inradius)
+    SUMMARY alpha=0.994900 A=-0.00862403 B=6.092855 nu1=0.00406909 inradius=9.123812e-06 cuspratio=2.999997 c4=2.76570
+    area enclosed = 5.23050e-10  (deltoid 2 pi eps_f^2 = 4.70732e-09)

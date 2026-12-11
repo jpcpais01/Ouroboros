@@ -1,0 +1,27 @@
+pools ['liao_ok', 'uneq', 'sep', 'sat', 'chor'] : orbits 199  failed orbits 8 [('uneq', 'U0.75:II.C_11', 'timeout'), ('uneq', 'U0.5:I.B_17', 'timeout'), ('uneq', 'U2:I.A_5', 'timeout'), ('uneq', 'U5:I.B_1', 'timeout'), ('uneq', 'U0.75:II.A_1', 'timeout'), ('uneq', 'U0.5:II.C_45', 'timeout'), ('uneq', 'U0.5:II.C_46', 'timeout'), ('chor', 'chor13', 'timeout')]
+families (orbit x axis): 597  measured: 595  not converged (Newton): 2 [('sat30', 0), ('sat31', 0)]
+role x measured type of the tumbling pair: {('extreme', 'E'): 396, ('middle', 'H'): 198, ('middle', 'C'): 1}
+  by position of the axis: {('normal', 'extreme', 'E'): 185, ('in-plane', 'middle', 'H'): 186, ('in-plane', 'extreme', 'E'): 211, ('normal', 'middle', 'H'): 12, ('in-plane', 'middle', 'C'): 1}
+  by planar stability of the parent: {('planar-stable', 'extreme', 'E'): 44, ('planar-stable', 'middle', 'H'): 22, ('planar-unstable', 'extreme', 'E'): 352, ('planar-unstable', 'middle', 'H'): 176, ('planar-unstable', 'middle', 'C'): 1}
+  MISMATCH {'key': 'U5:II.C_1', 'axis': 1, 'role': 'middle', 'typ': 'C', 'bstar': -0.5295777208875645, 'K': -3.511150564878596, 'theta': 0.002668365259173442, 'eK': -0.383003501041145, 'dother': 0.005922160736604252, 'dist1': 0.006954691050044093, 'H2': 0.39013032315337937}
+roles per orbit: {('extreme', 'extreme', 'middle'): 199}
+  |eK| at the smallest theta: median 8.4e-06, 90% 3.9e-04, max 3.8e-01 (n=595);   Richardson: median 2.4e-05, 90% 1.4e-02, max 6.9e+02 (n=288)
+  |eb| at the smallest theta: median 3.1e-07, 90% 8.2e-05, max 1.6e-01 (n=595);   Richardson: median 3.9e-07, 90% 4.1e-05, max 7.9e-02 (n=288)
+  |eT| at the smallest theta: median 7.3e-05, 90% 2.7e-03, max 3.0e-01 (n=595);   Richardson: median 4.7e-05, 90% 6.4e-03, max 5.3e-01 (n=288)
+worst 12 (smallest theta):
+   U5:II.C_1      ax1 middle  C b*=  -0.5296 K=    -3.511 th=2.7e-03  eK=-3.8e-01 (prev -1.1e+00) eb=-5.5e-08 (prev -2.2e-07) eT=+8.8e-05 (prev +2.2e-05)  H2=3.9e-01 dist1=7.0e-03 |M|=9e+01
+   U5:II.C_1      ax0 extreme E b*=   -1.875 K=    +0.795 th=7.8e-05  eK=+3.0e-05 (prev +9.8e-05) eb=+1.0e-04 (prev +3.3e-04) eT=+3.0e-01 (prev +1.9e-01)  H2=3.9e-01 dist1=7.0e-03 |M|=9e+01
+   U5:II.C_1      ax2 extreme E b*=  +0.2021 K=    +37.22 th=8.2e-04  eK=-3.0e-01 (prev -5.4e-01) eb=+1.4e-06 (prev +5.5e-06) eT=-2.0e-04 (prev +5.6e-05)  H2=3.9e-01 dist1=7.0e-03 |M|=9e+01
+   sat30          ax1 middle  H b*=   -27.59 K=    -2.709 th=3.0e-03  eK=+2.9e-01 (prev +2.9e-01) eb=+1.0e-08 (prev +4.0e-08) eT=+7.6e-06 (prev +1.6e-06)  H2=4.6e-01 dist1=3.0e-04 |M|=2e+02
+   sat31          ax1 middle  H b*=   -27.59 K=    -2.709 th=3.0e-03  eK=+2.9e-01 (prev +2.9e-01) eb=+1.0e-08 (prev +4.0e-08) eT=-1.5e-06 (prev +6.4e-07)  H2=4.6e-01 dist1=3.0e-04 |M|=3e+02
+   sat9           ax2 extreme E b*=   +1.511 K=    +236.5 th=5.1e-06  eK=+4.8e-07 (prev -1.5e-07) eb=-4.1e-10 (prev -1.9e-09) eT=-2.9e-01 (prev -4.2e-02)  H2=4.0e-01 dist1=1.0e+00 |M|=3e+05
+   U0.5:I.B_21    ax0 extreme E b*=    -2046 K=    +0.926 th=5.0e-03  eK=-2.9e-06 (prev -1.2e-05) eb=-9.6e-06 (prev -3.9e-05) eT=+2.7e-01 (prev +7.1e-02)  H2=3.0e-03 dist1=8.8e-01 |M|=1e+02
+   II.C_101       ax2 extreme E b*=     +610 K=    +1.092 th=9.6e-03  eK=+1.6e-02 (prev -1.6e+03) eb=-1.6e-01 (prev -3.6e-01) eT=-2.2e-01 (prev -4.6e-01)  H2=3.0e-02 dist1=4.0e-01 |M|=5e+02
+   I.A_73         ax1 middle  H b*=   +1.748 K= -2.78e+04 th=6.0e-05  eK=+1.4e-06 (prev +5.7e-06) eb=+3.6e-08 (prev +1.5e-07) eT=-2.2e-01 (prev -6.7e-02)  H2=6.1e-02 dist1=9.9e-02 |M|=2e+03
+   sat30          ax2 extreme E b*=   +9.966 K=    +34.96 th=8.5e-04  eK=+1.7e-01 (prev +1.7e-01) eb=-4.0e-09 (prev -1.6e-08) eT=+5.2e-05 (prev +4.4e-06)  H2=4.6e-01 dist1=3.0e-04 |M|=2e+02
+   sat31          ax2 extreme E b*=   +9.966 K=    +34.96 th=8.5e-04  eK=+1.7e-01 (prev +1.7e-01) eb=-4.0e-09 (prev -1.6e-08) eT=+2.9e-05 (prev -2.6e-05)  H2=4.6e-01 dist1=3.0e-04 |M|=3e+02
+   sat26          ax1 middle  H b*=   -4.601 K=    -16.04 th=1.2e-03  eK=-1.4e-01 (prev -3.4e-01) eb=+8.4e-02 (prev +2.5e-01) eT=+1.3e-01 (prev +3.7e-01)  H2=5.1e-01 dist1=6.5e-01 |M|=1e+02
+orbit classes: {'I.A': 29, 'I.B': 32, 'II.C': 66, 'II.B': 3, 'II.A': 2, 'sep': 22, 'sat': 36, 'chor': 9}
+middle axis position: {'in-plane': 187, 'normal': 12}
+signature of frak B (neg count): {2: 122, 1: 22, 3: 55}  H2 min 1.68e-04, |H1| min 9.51e-07
+planar-stable parents: 22  asym max 4.3e-10  max period shift |tau_b| 1.1e-06

@@ -1,0 +1,11 @@
+min over shapes of Pot*sqrt(I_1)  (value at the equilateral triangle is 0 for every m if the claim holds):
+   m = [1. 1. 1.]:  min = -2.665e-15 at third vertex (+0.500000,+0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +0.0e+00
+   m = [1.  1.  0.9]:  min = -2.665e-15 at third vertex (+0.500000,-0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +8.9e-16
+   m = [1.  0.8 0.5]:  min = -1.776e-15 at third vertex (+0.500000,-0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +0.0e+00
+   m = [1.  1.  0.1]:  min = -1.776e-15 at third vertex (+0.500000,-0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +8.9e-16
+   m = [1.  0.1 0.1]:  min = -8.882e-16 at third vertex (+0.500000,+0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +0.0e+00
+   m = [1.    0.01  0.001]:  min = -1.332e-15 at third vertex (+0.500000,-0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +8.9e-16
+   m = [3. 2. 1.]:  min = -5.329e-15 at third vertex (+0.500000,-0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +0.0e+00
+   m = [0.05 2.7  1.3 ]:  min = -3.553e-15 at third vertex (+0.500000,+0.866025)   [equilateral: (0.5, +-0.866025)];  Pot at equilateral = +0.0e+00
+2000 random L=0 states, random masses in [0.05,3]: worst relative residual of the identity and of the decomposition 1.19e-39;  states with W<0 or Ksh_1<0 or Pot<0: 0;  min W*I_1^(3/2) = 0.47766
+closed form Pot = (2/3) sum_k m_k (b^3-c^3)(b^2-c^2)/(bc)^3: worst relative residual on 500 random states 1.97e-38

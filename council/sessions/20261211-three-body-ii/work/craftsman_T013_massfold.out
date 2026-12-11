@@ -1,0 +1,43 @@
+up branch: 401 orbits, max residual 6.3e-13, max |L| 2.0e-14; down branch: 601 orbits, max residual 2.9e-12
+FOLD: max m3 = 1 + 4.030058e-05 at arclength index 39.6478; T* = 9.237991113; a there = 2 +1.64e-11
+      a = 2 at index 39.6478, where m3 = 1 + 4.030058e-05  (m3 difference from the fold: 2.2e-16)
+      near the fold: (m3-1, a-2, b): [('3.9961e-05', '-4.903e-04', '-0.59391'), ('4.0231e-05', '-2.273e-04', '-0.59376'), ('4.0297e-05', '+4.982e-05', '-0.59361'), ('4.0160e-05', '+3.410e-04', '-0.59344'), ('3.9818e-05', '+6.461e-04', '-0.59327')]
+      (2-a)^2/(m_f-m3) on Moore's side: [np.float64(0.2147), np.float64(0.2812), np.float64(0.3565), np.float64(0.4407), np.float64(0.5339), np.float64(0.6366)]
+      (a-2)^2/(m_f-m3) on the other side: [np.float64(0.8894), np.float64(1.0158), np.float64(1.153), np.float64(1.2991), np.float64(1.4538), np.float64(1.6168)]
+second orbit at m3 = 1 (D-023): T* = 9.237682750852, a = 2.00838774 (lambda = 1.095874), b = -0.58895540, type EH
+Moore's eight: T* = 9.237681250725, a = 1.99719996, b = -0.59519334;   2-a(Moore) = 2.800036e-03,  a(D-023)-2 = 8.387735e-03, ratio 2.9956
+LOWER EDGE: a = 2 at m3 = 1 - 1.208903e-04 (h/2: a-2 = 1.8e-11); T* = 9.236748764; b = -0.593638;  ratio (1-m_p)/(m_f-1) = 2.99972
+      singular values of the fixed-m3 Jacobian at the lower edge (smallest 3): [1.45547782e-01 1.32060916e-01 1.73859468e-11]  -> the orbit is degenerate there, with NO fold in m3 (m3 is monotone on this branch): True
+      (a-2)/(m_p - m3) just below / above: [('+5.06e-05', np.float64(31.477)), ('+1.89e-05', np.float64(33.653)), ('-2.63e-05', np.float64(36.042)), ('-7.78e-05', np.float64(38.128))]
+      down branch sign changes of a-2: at m3 in [(np.float64(0.999881), np.float64(0.999872))]
+      down branch sign changes of b+2: at m3 in []
+      down branch sign changes of b-2: at m3 in [(np.float64(0.903464), np.float64(0.903134))]
+STABILITY WINDOW of the symmetric eight on the line m1 = m2 = 1:  1 - 1.2089e-04 < m3 < 1 + 4.0301e-05   (width 1.6119e-04)
+branch from the lower edge, direction +1: 233 orbits, m3-1 from -1.209e-04 to 2.528e-04, max residual 2.7e-12, max |L*| 3.79e-13
+     m3-1 = -1.2088e-04  T* = 9.2367488229  L* = +1.11e-14  a = 2.000001  b = -0.593638  dist from sym. branch |x-x_p| = 2.000e-04
+     m3-1 = -1.1690e-04  T* = 9.2367796259  L* = +4.87e-15  a = 2.000277  b = -0.593483  dist from sym. branch |x-x_p| = 4.800e-03
+     m3-1 = -1.0560e-04  T* = 9.2368668604  L* = +1.14e-14  a = 2.001062  b = -0.593046  dist from sym. branch |x-x_p| = 9.400e-03
+     m3-1 = -8.7014e-05  T* = 9.2370104889  L* = +9.46e-15  a = 2.002352  b = -0.592325  dist from sym. branch |x-x_p| = 1.400e-02
+     m3-1 = -6.1132e-05  T* = 9.2372104499  L* = +3.01e-15  a = 2.004149  b = -0.591323  dist from sym. branch |x-x_p| = 1.860e-02
+     m3-1 = -2.7970e-05  T* = 9.2374666580  L* = +3.37e-15  a = 2.006449  b = -0.590038  dist from sym. branch |x-x_p| = 2.319e-02
+     m3-1 = +1.2458e-05  T* = 9.2377790039  L* = +8.95e-15  a = 2.009251  b = -0.588473  dist from sym. branch |x-x_p| = 2.779e-02
+     m3-1 = +6.0135e-05  T* = 9.2381473548  L* = +1.01e-14  a = 2.012553  b = -0.586628  dist from sym. branch |x-x_p| = 3.238e-02
+     m3-1 = +1.1504e-04  T* = 9.2385715545  L* = +1.04e-14  a = 2.016351  b = -0.584504  dist from sym. branch |x-x_p| = 3.697e-02
+     m3-1 = +1.7715e-04  T* = 9.2390514242  L* = +2.59e-15  a = 2.020643  b = -0.582102  dist from sym. branch |x-x_p| = 4.156e-02
+     m3-1 = +2.4644e-04  T* = 9.2395867624  L* = +1.25e-14  a = 2.025425  b = -0.579424  dist from sym. branch |x-x_p| = 4.614e-02
+   at m3 = 1 this branch gives T* = 9.237682750845, a = 2.00838774, b = -0.58895540;  D-023 on the symmetric line: T* = 9.237682750852, a = 2.00838774, b = -0.58895540
+   difference in T*: -7.07e-12; in a: -3.58e-11
+branch from the lower edge, direction -1: 233 orbits, m3-1 from -1.209e-04 to 2.525e-04, max residual 2.6e-12, max |L*| 3.81e-13
+     m3-1 = -1.2088e-04  T* = 9.2367488119  L* = +2.66e-15  a = 2.000000  b = -0.593638  dist from sym. branch |x-x_p| = 2.000e-04
+     m3-1 = -1.1693e-04  T* = 9.2367793617  L* = +1.59e-14  a = 2.000275  b = -0.593485  dist from sym. branch |x-x_p| = 4.800e-03
+     m3-1 = -1.0567e-04  T* = 9.2368663430  L* = +1.48e-14  a = 2.001057  b = -0.593048  dist from sym. branch |x-x_p| = 9.400e-03
+     m3-1 = -8.7113e-05  T* = 9.2370097186  L* = +7.90e-15  a = 2.002346  b = -0.592329  dist from sym. branch |x-x_p| = 1.400e-02
+     m3-1 = -6.1264e-05  T* = 9.2372094270  L* = +8.75e-15  a = 2.004140  b = -0.591328  dist from sym. branch |x-x_p| = 1.860e-02
+     m3-1 = -2.8135e-05  T* = 9.2374653830  L* = +6.81e-15  a = 2.006437  b = -0.590045  dist from sym. branch |x-x_p| = 2.319e-02
+     m3-1 = +1.2261e-05  T* = 9.2377774772  L* = +1.00e-14  a = 2.009237  b = -0.588481  dist from sym. branch |x-x_p| = 2.779e-02
+     m3-1 = +5.9905e-05  T* = 9.2381455771  L* = +7.09e-15  a = 2.012537  b = -0.586637  dist from sym. branch |x-x_p| = 3.238e-02
+     m3-1 = +1.1478e-04  T* = 9.2385695267  L* = +9.82e-15  a = 2.016333  b = -0.584514  dist from sym. branch |x-x_p| = 3.697e-02
+     m3-1 = +1.7685e-04  T* = 9.2390491470  L* = +9.62e-15  a = 2.020623  b = -0.582113  dist from sym. branch |x-x_p| = 4.156e-02
+     m3-1 = +2.4611e-04  T* = 9.2395842368  L* = +3.58e-16  a = 2.025402  b = -0.579437  dist from sym. branch |x-x_p| = 4.614e-02
+   at m3 = 1 this branch gives T* = 9.237682750841, a = 2.00838773, b = -0.58895540;  D-023 on the symmetric line: T* = 9.237682750852, a = 2.00838774, b = -0.58895540
+   difference in T*: -1.13e-11; in a: -8.63e-11

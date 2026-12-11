@@ -1,0 +1,45 @@
+=== skeptic_T020_gap
+AXIOMS: 'Ouroboros.ThreeBody.Newton.IsNewton.mono' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Newton.syzygy_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Newton.syzygy_gap_le_unit' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== skeptic_T020_square_exception
+AXIOMS: 'square_index_lt_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'square_index_not_inverse_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'square_index_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== craftsman_T013_index
+AXIOMS: 'CraftsmanT013.square_index' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'CraftsmanT013.square_index_ge' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'CraftsmanT013.cube_index' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'CraftsmanT013.cube_index_eq_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== intuitionist_T027_joint
+AXIOMS: 'Ouroboros.ThreeBody.Joint.tumbling_factor_curv' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Joint.tumbling_neg_iff_curv' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Joint.hill_product' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Joint.tumbling_sign_of_indices' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Joint.one_saddle_axis' depends on axioms: [propext]   (standard) 
+AXIOMS: 'Ouroboros.ThreeBody.Joint.lefschetz_axes' depends on axioms: [propext, Quot.sound]   (standard)  warning at line 40: Variable name `hi` is not explicitly referenced.  Hint: The binding can be removed (if unused)
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== visionary_T014_umbilic_core
+AXIOMS: 'UmbilicCore.jacobian_det' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'UmbilicCore.caustic_is_deltoid' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'UmbilicCore.symmetric_eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'UmbilicCore.asymmetric_eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'UmbilicCore.simo_excess' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'UmbilicCore.simo_hessian_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== architect_T003_seeds
+AXIOMS: 'routh_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'kepler_density' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'first_law_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== craftsman_T002_floor_core
+AXIOMS: 'amgm_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'floor_core' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard) 
+AXIOMS: 'floor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  warning at line 21: Variable name `hE` is not explicitly referenced.  Hint: The binding can be removed (if unused) or named `_
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 
+=== craftsman_T012_clock_core
+AXIOMS: 'area_kinematic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)  
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the 

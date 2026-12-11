@@ -1,0 +1,26 @@
+(1) clock constants, length = pi/sqrt(c) in units |E|^{-3/2}
+   masses                c_true      c_scholar   c_skeptic   len_true  len_scholar  len_skeptic
+   (1.0, 1.0, 1.0)    1.111111e-01 1.111111e-01 5.555556e-02     9.4248    9.4248     13.3286   F0=2.000000
+   (1.0, 1.0, 0.5)    2.999375e-01 2.983945e-01 2.777778e-02     5.7363    5.7511     18.8496   F0=1.969668
+   (1.0, 0.37, 2.9)   4.337196e-02 4.243244e-02 4.977002e-04    15.0850   15.2511    140.8205   F0=1.866486
+   (1.0, 1.0, 0.01)   3.202380e-01 3.045349e-01 5.555556e-04     5.5515    5.6929    133.2865   F0=1.180813
+   (1.0, 2.0, 3.0)    4.208026e-03 4.172159e-03 2.204586e-04    48.4296   48.6373    211.5857   F0=1.949233
+
+(2) figure-eight (equal unit masses): slack budget of the clock, per syzygy gap
+   E = -1.28714199, T* = 9.237681, first syzygy times: [1.054319 2.108638 3.162957 4.217276 5.271595 6.325914 7.380233]
+   gap 0: g = 1.054319, g|E|^1.5 = 1.5396
+      exact Picone   g^2 <Omega^2>_w / pi^2      = 0.9989   (must be <= 1)
+      equilateral    g^2 <U^3/9>_w / pi^2        = 0.2234
+      Jensen         g (<U>_w)^1.5 / (3 pi)      = 0.4725
+      Sturm, min U   g (min U)^1.5 / (3 pi)      = 0.4422
+      energy only    g |E|^1.5 / (3 pi)          = 0.1634
+      WKB            (1/pi) int_gap Omega dt     = 0.9528   (1 = one syzygy per gap)
+      <U>/|E| on gap = 2.0000, min U/|E| = 1.9423, min Omega^2/(U^3/9) = 3.824
+   gap 1: g = 1.054319, g|E|^1.5 = 1.5396
+      exact Picone   g^2 <Omega^2>_w / pi^2      = 0.9989   (must be <= 1)
+      equilateral    g^2 <U^3/9>_w / pi^2        = 0.2234
+      Jensen         g (<U>_w)^1.5 / (3 pi)      = 0.4725
+      Sturm, min U   g (min U)^1.5 / (3 pi)      = 0.4422
+      energy only    g |E|^1.5 / (3 pi)          = 0.1634
+      WKB            (1/pi) int_gap Omega dt     = 0.9528   (1 = one syzygy per gap)
+      <U>/|E| on gap = 2.0000, min U/|E| = 1.9423, min Omega^2/(U^3/9) = 3.824

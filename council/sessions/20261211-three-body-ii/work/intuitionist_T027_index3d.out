@@ -1,0 +1,30 @@
+eight                              theta=+0.0000 K=  52 rmin=0.691 closure=2.6e-12  INDEX=  7 nullity=4  predicted 7  OK   six eigenvalues nearest 0: [-8.275e-12 -3.123e-13  8.244e-13  1.574e-12  1.721e-03  1.721e-03]
+Henon planar family (normal axis)  theta=+0.0894 K=  52 rmin=0.675 closure=3.4e-12  INDEX=  8 nullity=2  predicted 8  OK   six eigenvalues nearest 0: [-1.130e-04 -2.249e-12  6.452e-13  1.789e-03  1.789e-03  4.714e-03]
+Henon planar family (normal axis)  theta=+0.2359 K=  52 rmin=0.651 closure=3.4e-12  INDEX=  8 nullity=2  predicted 8  OK   six eigenvalues nearest 0: [-7.863e-04 -2.700e-11 -8.429e-13  2.193e-03  2.193e-03  3.208e-02]
+Henon planar family (normal axis)  theta=+0.4840 K=  53 rmin=0.610 closure=3.7e-12  INDEX=  8 nullity=2  predicted 8  OK   six eigenvalues nearest 0: [-7.439e-02 -3.306e-03 -1.661e-11  1.191e-11  3.683e-03  3.683e-03]
+Henon planar family (normal axis)  theta=+0.8560 K=  53 rmin=0.550 closure=2.7e-12  INDEX=  8 nullity=2  predicted 8  OK   six eigenvalues nearest 0: [-7.618e-02 -1.030e-02 -9.437e-12  6.310e-12  7.665e-03  7.665e-03]
+P12 (long axis, b*=-3.93)          theta=+0.0700 K=  52 rmin=0.691 closure=3.9e-12  INDEX=  7 nullity=2  predicted 7  OK   six eigenvalues nearest 0: [-6.247e-12  1.180e-12  6.929e-05  3.214e-04  1.698e-03  1.698e-03]
+P12 (long axis, b*=-3.93)          theta=+0.2200 K=  52 rmin=0.691 closure=2.2e-12  INDEX=  7 nullity=2  predicted 7  OK   six eigenvalues nearest 0: [6.511e-13 1.791e-12 6.841e-04 1.489e-03 1.489e-03 3.182e-03]
+P12 (long axis, b*=-3.93)          theta=+0.4200 K=  52 rmin=0.692 closure=2.2e-12  INDEX=  7 nullity=2  predicted 7  OK   six eigenvalues nearest 0: [-7.760e-12  1.721e-12  8.724e-04  8.724e-04  2.491e-03  1.168e-02]
+P12 (long axis, b*=-3.93)          theta=+0.8200 K=  52 rmin=0.697 closure=2.1e-12  INDEX=  9 nullity=2  predicted 7  MISMATCH   six eigenvalues nearest 0: [-1.529e-03 -1.529e-03 -1.154e-11  4.849e-13  9.457e-03  4.572e-02]
+Gamma_2 (short axis, b*=+1.46)     theta=+0.0800 K=  52 rmin=0.691 closure=1.5e-12  INDEX=  9 nullity=2  predicted 9  OK   six eigenvalues nearest 0: [-3.781e-03 -4.195e-04 -2.522e-14  7.997e-12  2.020e-03  2.020e-03]
+Gamma_2 (short axis, b*=+1.46)     theta=+0.2000 K=  52 rmin=0.691 closure=1.3e-12  INDEX=  9 nullity=2  predicted 9  OK   six eigenvalues nearest 0: [-2.336e-02 -2.616e-03 -9.534e-12  2.417e-13  3.580e-03  3.580e-03]
+Gamma_2 (short axis, b*=+1.46)     theta=+0.4200 K=  52 rmin=0.693 closure=1.8e-12  INDEX=  9 nullity=2  predicted 9  OK   six eigenvalues nearest 0: [-7.467e-02 -1.144e-02 -1.758e-11  1.339e-13  9.819e-03  9.819e-03]
+Gamma_2 (short axis, b*=+1.46)     theta=+0.8000 K=  52 rmin=0.699 closure=4.1e-12  INDEX=  9 nullity=2  predicted 9  OK   six eigenvalues nearest 0: [-7.767e-02 -4.042e-02  1.843e-13  4.913e-12  2.989e-02  2.989e-02]
+I.B_1                              theta=+0.0000 K= 196 rmin=0.079 closure=1.2e-10  INDEX= 23 nullity=4  predicted 23  OK   six eigenvalues nearest 0: [-3.602e-02 -8.100e-11 -2.008e-11 -2.964e-12  1.384e-09  1.682e-03]
+I.B_1 'hi' (b*=-2.11, middle)      theta=+0.0600 K= 196 rmin=0.080 closure=8.8e-11  INDEX= 23 nullity=2  predicted 23  OK   six eigenvalues nearest 0: [-3.608e-02 -9.602e-09  4.092e-12  2.108e-05  8.063e-05  1.639e-03]
+I.B_1 'hi' (b*=-2.11, middle)      theta=+0.1200 K= 196 rmin=0.081 closure=6.6e-11  INDEX= 23 nullity=2  predicted 23  OK   six eigenvalues nearest 0: [-3.626e-02 -2.477e-11  9.256e-09  8.271e-05  3.235e-04  1.512e-03]
+I.B_1 'hi' (b*=-2.11, middle)      theta=+0.2000 K= 195 rmin=0.083 closure=6.1e-11  INDEX= 23 nullity=2  predicted 23  OK   six eigenvalues nearest 0: [-3.671e-02 -8.939e-11  2.283e-09  2.175e-04  9.058e-04  1.217e-03]
+I.B_1 'lo' (b*=-4.03)              theta=+0.0600 K= 196 rmin=0.080 closure=1.1e-10  INDEX= 24 nullity=2  predicted 24  OK   six eigenvalues nearest 0: [-3.599e-02 -2.139e-05 -1.527e-11  2.109e-09  8.975e-05  1.693e-03]
+I.B_1 'lo' (b*=-4.03)              theta=+0.1200 K= 196 rmin=0.080 closure=8.3e-11  INDEX= 24 nullity=2  predicted 24  OK   six eigenvalues nearest 0: [-3.591e-02 -8.767e-05 -1.375e-11  1.058e-08  3.593e-04  1.725e-03]
+I.B_1 'lo' (b*=-4.03)              theta=+0.2000 K= 196 rmin=0.080 closure=1.0e-10  INDEX= 24 nullity=2  predicted 24  OK   six eigenvalues nearest 0: [-3.571e-02 -2.580e-04 -3.127e-09  7.791e-13  9.997e-04  1.802e-03]
+angle of the nu_1 pair: 0.01213   kappa=L*/theta=-0.25302
+P12 (long axis)                    theta=+0.5200 K=  52 rmin=0.693 closure=3.8e-12  INDEX=  7 nullity=2  predicted 7  OK   six eigenvalues nearest 0: [-1.342e-11  2.559e-12  4.188e-04  4.188e-04  3.815e-03  1.799e-02]
+angle of the nu_1 pair: 0.00445   kappa=L*/theta=-0.25280
+P12 (long axis)                    theta=+0.5700 K=  52 rmin=0.694 closure=2.2e-12  INDEX=  7 nullity=2  predicted 7  OK   six eigenvalues nearest 0: [-5.631e-12  2.270e-12  1.554e-04  1.554e-04  4.582e-03  2.168e-02]
+angle of the nu_1 pair: 0.00375   kappa=L*/theta=-0.25256
+P12 (long axis)                    theta=+0.6200 K=  52 rmin=0.695 closure=2.0e-12  INDEX=  9 nullity=2  predicted 7  MISMATCH   six eigenvalues nearest 0: [-1.325e-04 -1.325e-04 -1.437e-11  2.929e-12  5.418e-03  2.573e-02]
+angle of the nu_1 pair: 0.01242   kappa=L*/theta=-0.25231
+P12 (long axis)                    theta=+0.6700 K=  52 rmin=0.695 closure=2.5e-12  INDEX=  9 nullity=2  predicted 7  MISMATCH   six eigenvalues nearest 0: [-4.448e-04 -4.448e-04 -1.439e-11  1.601e-12  6.324e-03  3.016e-02]
+angle of the nu_1 pair: 0.12698   kappa=L*/theta=-0.24866
+P12 (long axis)                    theta=+1.2200 K=  51 rmin=0.706 closure=1.9e-12  INDEX=  9 nullity=2  predicted 7  MISMATCH   six eigenvalues nearest 0: [-7.227e-02 -5.498e-03 -5.498e-03 -5.974e-12  1.968e-12  2.082e-02]

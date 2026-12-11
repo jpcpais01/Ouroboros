@@ -1,0 +1,44 @@
+(1) Lean `Certificate` as typed in EightCertificate.lean:
+    xx   centre 1460012776469263055530054503517/10^30   radius 3e-32
+    yy   centre -39348515313551817621524487540837/10^31   radius 5e-32
+    xy   centre 0/10^0   radius 1.1e-32
+    yx   centre 0/10^0   radius 1.1e-32
+    chi  centre -1436405130590127019112048363/10^26   radius 8e-27
+    Lean `Enclosure` numerals found verbatim in the file: True
+(3) printed ball  subset  Lean `Certificate` ball:
+    run B: xx True (slack 0.40 of the radius), yy True (slack 0.35 of the radius), xy True (slack 0.12 of the radius), yx True (slack 0.00 of the radius), chi True (slack 0.10 of the radius)
+    run A: xx False (slack -2.67 of the radius), yy False (slack -19.50 of the radius), xy False (slack -16.45 of the radius), yx False (slack -18.73 of the radius), chi False (slack -107.62 of the radius)
+    eigenvalue balls of run B inside the same Certificate balls (the T023 table prints these):  True True
+    printed ball  subset  Lean `Enclosure` (15 digits):
+    run B: [True, True, True, True, True, True, True, True]   smallest margin 5.55e-17
+    run A: [True, True, True, True, True, True, True, True]   smallest margin 5.55e-17
+    T023 table, chi: centre and radius identical to Lean `Certificate.chi`: True
+    T023 table, xx : centre and radius identical to Lean `Certificate.xx`: True
+    T023 table, yy : centre and radius identical to Lean `Certificate.yy`: True
+    T023 table, xy/yx: bound identical to Lean: True
+(4) the T022 JSON certificate of run B against the EXACT endpoints of the same run
+    (visionary_T032_certificate_exact.json: re-run by visionary_T032_rerun.py, log identical to run B's;
+     endpoints = exact dyadic endpoints of the Arb balls, written with 60 places, floor / ceil):
+    20 intervals; T022 JSON interval does NOT contain the exact ball: 18 of them
+        /x_star/q1x, /x_star/q1y, /x_star/v1y, /E, /Tstar, /chi, /kappa, /a, /b, /two_minus_a, /Bstar/xx, /Bstar/xy, /Bstar/yx, /Bstar/yy, /b_short, /b_long, /T4_coefficient, /T3_exponent
+    after moving each T022 bound outward by one unit of its last digit, not contained: none
+    exact endpoints (run B) imply Lean `Certificate`: {'xx': True, 'yy': True, 'xy': True, 'yx': True, 'chi': True}
+    fraction of each Certificate radius used: xx 0.409, yy 0.646, xy 0.884, yx 0.992, chi 0.897
+    exact endpoints (run B) imply Lean `Enclosure`: True
+    other rows of the T023 table (E, T*, a, b, 2-a, kappa: centre +/- radius as printed in the turn) contain the exact balls: {'/E': True, '/Tstar': True, '/a': True, '/b': True, '/two_minus_a': True, '/kappa': True}
+(5) CRAFTSMAN T031 section 6 (binary128, no interval arithmetic, no shared code) minus Certificate centre:
+    chi difference +0.00e+00   (his spread 4e-27; inside: True)
+    xx  difference -7.00e-30   (his spread 9e-29; inside: True)
+    yy  difference -2.63e-29   (his spread 4e-28; inside: True)
+(6) derived enclosures from the exact endpoints (replaces part (3) of visionary_T022_post.out):
+    K_n = [0.799862109580287945933914291 +/- 4.37e-28]   sqrt = [0.894350104590080509224002552 +/- 9.97e-29]
+    K_l = [-3.63391539355660274445766942 +/- 6.49e-27]   sqrt(-K_l) = [1.906283135726852813217946872 +/- 8.05e-28]
+    K_s = [40.0484070269399548964584369 +/- 5.55e-26]   sqrt(K_s) = [6.32838107472519032218543480 +/- 4.75e-27]
+    exponent of the long-axis family per unit of L*: sqrt((b_s-b_l)(b_l-chi)) = [7.50094111581136459321125451 +/- 3.60e-27] ; per unit of angle (divide by |b_l|): [1.906283135726852813217946872 +/- 8.05e-28]
+    1/(4 b*): normal [-0.01740456050148546781666192134 +/- 9.76e-30], long [-0.06353479871040999595876123260738 +/- 1.01e-33], short [0.17123137826545117864950232172527 +/- 2.33e-33]
+    the T022 post.out ball for 1/(4 b*) normal contains the rigorous one: True
+    the T022 post.out ball for 1/(4 b*) long   contains the rigorous one: False
+    the T022 post.out ball for 1/(4 b*) short  contains the rigorous one: False
+    the T022 post.out ball for K_n contains the rigorous one: True
+    the T022 post.out ball for K_l contains the rigorous one: True
+    the T022 post.out ball for K_s contains the rigorous one: True

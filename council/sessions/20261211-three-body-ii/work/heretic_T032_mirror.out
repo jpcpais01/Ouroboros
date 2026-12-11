@@ -1,0 +1,49 @@
+orbit T | closure | floor (point reflection) | min mirror asym at phi (deg) | B axes (deg mod 90) | b1* b2* | verdict
+I.A_2 6.23 | 4e-08 | 1.2e-08 | 1.72e-08 at 1.99 | 1.99 | -7.035 0.120 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_1 6.33 | 5e-09 | 7.3e-10 | 1.26e-08 at 104.07 | 14.07 | -3.935 1.460 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_7 15.74 | 9e-07 | 2.0e-07 | 1.85e-07 at 157.60 | 67.60 | -15.178 -12.451 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_5 20.75 | 6e-07 | 2.1e-07 | 1.60e-07 at 10.70 | 10.70 | -8.851 -0.563 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_4 26.92 | 2e-07 | 4.2e-08 | 5.83e-08 at 71.04 | 71.04 | -7.247 -1.650 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_8 33.87 | 1e-06 | 4.3e-07 | 2.98e-07 at 33.99 | 33.99 | -10.694 -5.546 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_10 34.25 | 2e-06 | 6.4e-07 | 4.74e-07 at 9.11 | 9.11 | -13.630 -2.056 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_14 34.71 | 3e-06 | 1.0e-06 | 7.97e-07 at 8.82 | 8.82 | -16.569 0.562 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_6 35.83 | 6e-07 | 1.5e-07 | 1.47e-07 at 49.08 | 49.08 | -12.346 -2.907 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_48 37.03 | 8e-06 | 2.6e-06 | 2.01e-06 at 10.90 | 10.90 | -12.273 -11.132 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_3 37.32 | 4e-07 | 1.8e-08 | 4.78e-08 at 61.25 | 61.25 | -4.836 -0.719 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_9 43.87 | 3e-06 | 5.6e-07 | 4.88e-07 at 10.94 | 10.94 | -8.703 -7.594 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_15 46.13 | 5e-06 | 1.5e-06 | 1.47e-06 at 122.80 | 32.80 | -16.083 -6.474 | MIRROR, axis of B off mirror by 0.000 deg
+I.A_19 47.93 | 3e-06 | 1.1e-06 | 7.55e-07 at 6.42 | 6.42 | -18.103 -3.847 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_3 10.46 | 1e-07 | 6.9e-08 | 7.48e-08 at 66.72 | 66.72 | -11.891 -8.801 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_2 13.87 | 2e-07 | 7.6e-08 | 7.55e-08 at 99.76 | 9.76 | -6.354 0.028 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_1 14.89 | 5e-08 | 1.7e-08 | 2.89e-08 at 51.54 | 51.54 | -4.033 -2.112 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_4 21.27 | 4e-07 | 1.2e-07 | 9.38e-08 at 66.73 | 66.73 | -15.398 3.111 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_6 25.84 | 8e-07 | 2.9e-07 | 2.20e-07 at 118.82 | 28.82 | -7.603 -5.821 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_9 27.66 | 1e-06 | 4.5e-07 | 3.28e-07 at 100.45 | 10.45 | -11.275 -1.268 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_10 27.82 | 3e-06 | 1.2e-06 | 8.72e-07 at 97.18 | 7.18 | -14.269 0.949 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_5 28.67 | 2e-07 | 4.3e-08 | 4.63e-08 at 65.25 | 65.25 | -12.451 0.550 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_7 33.64 | 5e-07 | 1.4e-07 | 1.09e-07 at 42.99 | 42.99 | -21.171 4.401 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_15 41.13 | 3e-06 | 9.9e-07 | 7.03e-07 at 97.93 | 7.93 | -15.902 -2.916 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_17 41.79 | 8e-06 | 2.6e-06 | 1.95e-06 at 96.18 | 6.18 | -22.655 1.784 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_12 42.36 | 1e-06 | 3.6e-07 | 3.66e-07 at 39.32 | 39.32 | -13.337 -5.886 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_8 42.83 | 3e-07 | 7.3e-08 | 5.77e-08 at 167.26 | 77.26 | -20.842 3.563 | MIRROR, axis of B off mirror by 0.000 deg
+I.B_11 46.07 | 5e-07 | 1.6e-07 | 1.30e-07 at 37.70 | 37.70 | -28.194 6.669 | MIRROR, axis of B off mirror by 0.000 deg
+II.A_4 46.58 | closure 3.3e-05 SKIPPED
+II.C_1 10.96 | 1e-07 | 5.3e-08 | 4.57e-02 at 175.14 | 36.74 | -4.717 -2.229 | NO MIRROR
+II.C_189 13.37 | 1e-07 | 5.9e-08 | 5.35e-02 at 151.74 | 24.59 | -12.626 -1.370 | NO MIRROR
+II.C_190 15.28 | 3e-06 | 8.2e-07 | 6.68e-02 at 44.64 | 15.88 | -20.960 4.930 | NO MIRROR
+II.C_62 15.59 | 9e-07 | 1.9e-07 | 5.42e-02 at 111.77 | 28.47 | -22.026 -2.904 | NO MIRROR
+II.C_192 16.82 | closure 3.0e-04 SKIPPED
+II.C_4 21.02 | closure 1.8e-05 SKIPPED
+II.C_64 21.46 | 2e-06 | 1.4e-06 | 3.30e-02 at 106.81 | 50.98 | -27.602 -7.046 | NO MIRROR
+II.C_9 21.75 | 9e-06 | 1.5e-06 | 4.69e-02 at 128.12 | 49.30 | -33.920 -4.831 | NO MIRROR
+II.C_8 22.33 | closure 5.1e-05 SKIPPED
+II.C_193 22.40 | 2e-07 | 1.4e-07 | 3.70e-02 at 1.07 | 15.52 | -17.217 -4.434 | NO MIRROR
+II.C_197 25.84 | closure 2.8e-05 SKIPPED
+II.C_3 26.32 | 4e-07 | 1.1e-07 | 2.66e-02 at 104.65 | 15.44 | -6.772 -3.229 | NO MIRROR
+II.C_66 26.92 | closure 3.3e-05 SKIPPED
+II.C_19 27.73 | closure 1.6e-05 SKIPPED
+
+class: mirror / no mirror
+I.A 14 / 0
+I.B 14 / 0
+II.C 0 / 8

@@ -1,0 +1,14 @@
+seed 3: 250000 samples in 62s; max|L|=3.6e-14; failures 0; max|E+1|=5.8e-11; mean gap* 2.0005; quantiles 50/90/99/99.9/max: [1.7205 4.3443 5.8148 6.3163 6.5918]
+   count above 6.0: 1410, above 6.5: 30, above LAG=6.6643: 0
+   start 6.59182 -> polished 6.664324  (polished - LAG = -4.72e-10); K/U=1.00000, |normalised area| at the sample point=0.92908, a/|d|=+0.9739
+   start 6.58481 -> polished 6.664324  (polished - LAG = +1.36e-13); K/U=0.27937, |normalised area| at the sample point=1.00000, a/|d|=-1.0000
+   start 6.58108 -> polished 6.664324  (polished - LAG = -1.21e-13); K/U=0.00000, |normalised area| at the sample point=1.00000, a/|d|=+0.4589
+   start 6.57178 -> polished 6.664324  (polished - LAG = -1.03e-13); K/U=0.00000, |normalised area| at the sample point=1.00000, a/|d|=+0.9927
+   start 6.57108 -> polished 6.664324  (polished - LAG = +5.61e-11); K/U=1.00000, |normalised area| at the sample point=0.91453, a/|d|=-0.9744
+   start 6.55178 -> polished 6.664324  (polished - LAG = +7.55e-14); K/U=0.12492, |normalised area| at the sample point=1.00000, a/|d|=+1.0000
+   start 6.55029 -> polished 6.664324  (polished - LAG = -2.87e-13); K/U=0.00000, |normalised area| at the sample point=1.00000, a/|d|=-0.4824
+   start 6.54528 -> polished 6.664324  (polished - LAG = +1.07e-13); K/U=0.21658, |normalised area| at the sample point=1.00000, a/|d|=-1.0000
+   start 6.54286 -> polished 6.664324  (polished - LAG = +6.75e-14); K/U=0.00416, |normalised area| at the sample point=1.00000, a/|d|=+1.0000
+   start 6.54206 -> polished 6.664324  (polished - LAG = +2.49e-14); K/U=0.63126, |normalised area| at the sample point=1.00000, a/|d|=+1.0000
+   start 6.54073 -> polished 6.664324  (polished - LAG = -4.26e-14); K/U=0.00000, |normalised area| at the sample point=1.00000, a/|d|=-0.9204
+   start 6.53963 -> polished 6.664324  (polished - LAG = +7.37e-14); K/U=0.04006, |normalised area| at the sample point=1.00000, a/|d|=+1.0000

@@ -1,0 +1,10 @@
+I.A_1: closure 2.9e-13; prediction 2-c = 0.799862 theta^2
+   theta=0.005 res=2e-13  (2-c)/theta^2 = +0.79986   L*/theta = -0.069618  a=+1.997199 b=-0.595202
+   theta=0.010 res=2e-13  (2-c)/theta^2 = +0.79986   L*/theta = -0.069618  a=+1.997197 b=-0.595230
+   theta=0.020 res=4e-13  (2-c)/theta^2 = +0.79984   L*/theta = -0.069618  a=+1.997189 b=-0.595338
+   theta=0.040 res=2e-13  (2-c)/theta^2 = +0.79978   L*/theta = -0.069619  a=+1.997156 b=-0.595772
+I.B_1: closure 5.6e-13; prediction 2-c = 1.58 theta^2
+   theta=0.005 res=5e-13  (2-c)/theta^2 = +1.58040   L*/theta = +0.084535  a=+1.082189 b=-1.997499
+   theta=0.010 res=6e-13  (2-c)/theta^2 = +1.58038   L*/theta = +0.084534  a=+1.082437 b=-1.997800
+   theta=0.020 res=7e-13  (2-c)/theta^2 = +1.58028   L*/theta = +0.084529  a=+1.083430 b=-1.999004
+   theta=0.040 res=8e-13  (2-c)/theta^2 = +1.57991   L*/theta = +0.084511  a=+1.087389 b=-2.003808

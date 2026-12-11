@@ -1,0 +1,17 @@
+omega(X,Y) = L = 0.0   |(V-1)X|, |(V-1)Y| = 4.214842946842065e-14 9.880174048851923e-14
+   (V-1)u1 = +1.29474226 X +1.44321198 Y, residual 8.3e-14
+   (V-1)u2 = +1.44321198 X -4.10250327 Y, residual 2.6e-13
+tilt matrix n = [[1.2947422638373596, 1.4432119767996108], [1.4432119767994736, -4.102503270571345]]  eigenvalues [ 1.65641779+0.j -4.4641788 +0.j]  (HERETIC T008 tilt form: -5.15, +4.89 in their normalisation)
+kappa = dL/dtheta at the eight (energy of the Suvakov normalisation) = -0.06136313902337109    kappa* = dL*/dtheta = -0.06961788062372795
+   det(1 - kappa n) = 0.79986329
+   det(1 + kappa n) = 1.14444935
+measured lim (2-c)/theta^2 = 0.7998329460877173   sqrt = 0.89433380014831
+direct ratios (2-c)/theta^2 at the smallest theta:
+   theta=0.009886  (2-c)/theta^2=0.79985698   L/theta=-0.06136350
+   theta=0.022738  (2-c)/theta^2=0.79983496   L/theta=-0.06136370
+   theta=0.039446  (2-c)/theta^2=0.79978041   L/theta=-0.06136420
+   theta=0.061166  (2-c)/theta^2=0.79966569   L/theta=-0.06136525
+   theta=0.089402  (2-c)/theta^2=0.79944252   L/theta=-0.06136728
+   theta=0.126108  (2-c)/theta^2=0.79902741   L/theta=-0.06137107
+   theta=0.173827  (2-c)/theta^2=0.79827677   L/theta=-0.06137793
+extrapolated to theta=0: 0.799862109354173   prediction det(1 - kappa n) = 0.79986329

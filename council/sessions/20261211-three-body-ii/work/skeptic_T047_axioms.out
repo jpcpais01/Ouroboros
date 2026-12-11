@@ -1,0 +1,151 @@
+File: /home/user/Ouroboros/council/sessions/20261211-three-body-ii/work/skeptic_T047_axioms.lean  (14.4s)
+AXIOMS: 'Ouroboros.ThreeBody.Sturm.sturm_window' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.linMom_const' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.angMom_const' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.energy_const' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.lagrange_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.area_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.areaDot_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.syzygy_clock_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.syzygy_clock_unit_masses' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.disc_le_relAngMom_sq' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.four_area_mul_le_areaDot_sq' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.potential_cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Newton.sqrt_area_oscillator' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.first_law_unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.RelPeriodicFamily.first_law' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.RelPeriodicFamily.first_law_newton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.RelPeriodicFamily.kepler_third' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.henon_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.RelPeriodicFamily.stationary_of_angMom_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.FirstLaw.energy_neg_of_relPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.isSolution_of_isNewton' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.energy_neg_of_relPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.virial_of_relPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.NewtonFamily.first_law' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.NewtonFamily.kepler_third' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.NewtonFamily.stationary_of_angMom_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.NewtonMassFamily.first_law' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.NewtonMassFamily.five_halves' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Bridge.sum_integral_shareEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.hillS_symm' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.det_sub_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.det_gram_hillFrame_sign' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.AdaptedFrame.det_hillMatrix_indep' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.AdaptedFrame.det_betaGram' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.henon_relation' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_isoenergetic' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.multiplier_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.AdaptedFrame.lemmaT' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.AdaptedFrame.hill_det_tumbling' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_tangent_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_turning_points' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.LawK.lawK_hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tilt_equation' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tiltMom_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tiltMom_const' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tiltAngMom_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertAngMom_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertAngMom_const' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tilt_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.inertiaDet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.angMom_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertJ_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.syzygy_residue' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.syzygy_no_residue' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertAccel_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.euler_form' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tumbling_symm' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tumbling_symm_energy' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.period_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.eulerField_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.eulerField_axis' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.axis_det' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.axis_det_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.axis_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.exactly_one_middle' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.slaving_det' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tumbling_pair_real_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.tumbling_pair_unit_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.norm_eq_one_of_reciprocal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.hyperbolic_of_trace_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.intermediate_period' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertical_birth_form' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertical_birth_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.period_birth_form' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.mirror_pins_axes' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.rotation_forces_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.unfolding_branch_point' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.unfolding_det_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertForce_term_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Tumbling.vertAccel_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Certificate.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.exists_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.tumbling_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Certificate.tumbling_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.only_long_axis_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.long_axis_hyperbolic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.intermediate_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.birth_long_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.Enclosure.birth_short_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.BirthLemma.birth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.certificate_of_runB' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.runB_tumbling_order' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.certificate_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.EightCertificate.certificate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.isNewton_E' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.newtonFamily_E' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.first_law_E' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.isNewton_M' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.newtonMassFamily_M' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+AXIOMS: 'Ouroboros.ThreeBody.Witness.first_law_M' depends on axioms: [propext, Classical.choice, Quot.sound]   (standard)
+
+STATEMENTS in this file (check they say what was meant):
+
+VERDICT: VERIFIED: compiles with no errors and no sorry and standard axioms only. Now check the STATEMENTS above mean what was claimed.
+
+=== direct run: lake env lean work/skeptic_T047_axioms.lean (the info message of #audit_threebody_axioms) ===
+theorem constants in Ouroboros.ThreeBody.*: 984
+per module: [Ouroboros.ThreeBody.Bridge: 148,
+ Ouroboros.ThreeBody.Clock: 47,
+ Ouroboros.ThreeBody.EightCertificate: 71,
+ Ouroboros.ThreeBody.EightCertificateRunB: 4,
+ Ouroboros.ThreeBody.FirstLaw: 53,
+ Ouroboros.ThreeBody.LawK: 145,
+ Ouroboros.ThreeBody.Letters: 90,
+ Ouroboros.ThreeBody.Modular: 40,
+ Ouroboros.ThreeBody.Newton: 53,
+ Ouroboros.ThreeBody.OddPeriod: 59,
+ Ouroboros.ThreeBody.Pants: 42,
+ Ouroboros.ThreeBody.Parity: 23,
+ Ouroboros.ThreeBody.Reversor: 16,
+ Ouroboros.ThreeBody.Sturm: 2,
+ Ouroboros.ThreeBody.Symmetry: 44,
+ Ouroboros.ThreeBody.Syzygy: 31,
+ Ouroboros.ThreeBody.Tumbling: 86,
+ Ouroboros.ThreeBody.Witness: 30]
+non-standard axioms: []

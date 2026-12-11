@@ -1,0 +1,19 @@
+E_fixedT     -1.2871419960287911178727624102263   spread over 4 runs 4.9e-29   | mine - VISIONARY = 1.08e-30  (rel 8.36e-31)
+Tstar        9.2376812507245496961702104423794   spread over 4 runs 5.28e-28   | mine - VISIONARY = -1.16e-29  (rel 1.25e-30)
+a            1.9971999641840767770304987536585   spread over 4 runs 2.99e-26   | mine - VISIONARY = -1.34e-27  (rel 6.72e-28)
+b            -0.59519333503742589736993944254121   spread over 4 runs 4.84e-27   | mine - VISIONARY = 4.59e-28  (rel 7.71e-28)
+two_minus_a  0.0028000358159232229695012463414744   spread over 4 runs 2.99e-26   | mine - VISIONARY = 1.34e-27  (rel 4.79e-25)
+nu1          0.0084227247081313779825595717555053   spread over 4 runs 4.5e-26   | mine - VISIONARY = 1.76e-27  (rel 2.08e-25)
+nu2          0.29809252900475012242375921754071   spread over 4 runs 4.03e-28   | mine - VISIONARY = -5.93e-29  (rel 1.99e-28)
+chi_star     -14.364051305901270191120483630225   spread over 4 runs 4.3e-27   | mine - VISIONARY = -2.25e-28  (rel 1.56e-29)
+kappa        -0.069618242005941871266647685370536   spread over 4 runs 2.09e-29   | mine - VISIONARY = 2.95e-29  (rel 4.23e-28)
+b_short      1.4600127764692630555300545035149   spread over 4 runs 9.48e-29   | mine - VISIONARY = -2.09e-30  (rel 1.43e-30)
+b_long       -3.9348515313551817621524487541097   spread over 4 runs 3.95e-28   | mine - VISIONARY = -2.6e-29  (rel 6.62e-30)
+K_n          0.79986210958028794593391429072081   spread over 4 runs 9.12e-29   | mine - VISIONARY = -2.79e-28  (rel 3.49e-28)
+K_l          -3.6339153935566027444576694155232   spread over 4 runs 1.93e-27   | mine - VISIONARY = -4.45e-17  (rel 1.22e-17)
+K_s          40.048407026939954896458436859756   spread over 4 runs 9.82e-27   | mine - VISIONARY = 4.28e-26  (rel 1.07e-27)
+asym         2.4249518731016285250123918082991e-29   spread over 4 runs 4.64e-28
+offblock     0.0   spread over 4 runs 0.0
+taus         2.105998606598957351015688585884e-28   spread over 4 runs 1.24e-27
+residual     4.4239667870857006116292585380899e-28   spread over 4 runs 6.93e-27
+closure      2.777977705190698347234908419305e-29   spread over 4 runs 4.17e-28

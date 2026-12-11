@@ -1,0 +1,4 @@
+== sofia_sat: 821 orbits in 44s; closure < 1e-3 for 821 (median closure 1.8e-11)
+   largest single gap*: 5.11575 on sat8|k=5|st=0|ch=1 (T*=46.0157, n_raw=30, closure 2.3e-10);  top 5: sat8|k=5|st=0|ch=1:5.1157, sat15|k=6|st=0|ch=0:4.8312, sat7|k=5|st=0|ch=1:4.6051, sat9|k=5|st=0|ch=0:4.4916, sat10|k=5|st=0|ch=0:4.3043
+   T*/n_raw over closed orbits: max 1.539614 on sat2|k=1|st=0|ch=0, min 1.532656 on sat15|k=6|st=0|ch=0 (n_raw=36)
+   n_raw odd on 0 closed orbits;  smallest single gap* 2.408e-02

@@ -1,0 +1,7 @@
+I.A_1 rtol=1e-12  a=+1.99719996+0.0e+00i  b=-0.59519334+0.0e+00i  closure 1.74e-11  sympl defect 5.0e-11  |M| 1.8e+01  steps 220  (0s)
+I.A_1 rtol=1e-13  a=+1.99719996+0.0e+00i  b=-0.59519334+0.0e+00i  closure 1.73e-11  sympl defect 4.4e-12  |M| 1.8e+01  steps 296  (0s)
+I.A_1 rtol=3e-14  a=+1.99719996+0.0e+00i  b=-0.59519334+0.0e+00i  closure 1.73e-11  sympl defect 1.6e-12  |M| 1.8e+01  steps 344  (0s)
+II.C_164 rtol=1e-12  a=+1.41063236+3.8e-02i  b=+1.41063236-3.8e-02i  closure 1.52e-07  sympl defect 7.7e-02  |M| 2.1e+03  steps 22389  (14s)
+II.C_164 rtol=1e-13  a=+2.14612723+0.0e+00i  b=+1.20731370+0.0e+00i  closure 1.89e-07  sympl defect 2.8e-02  |M| 2.1e+03  steps 30002  (18s)
+II.C_164 rtol=3e-14  a=+1.55166468+0.0e+00i  b=+1.38968524+0.0e+00i  closure 5.53e-07  sympl defect 4.3e-02  |M| 2.1e+03  steps 34989  (21s)
+II.C_142 rtol=1e-12  a=+1.98695736+0.0e+00i  b=+1.82237200+0.0e+00i  closure 2.32e-07  sympl defect 1.1e-02  |M| 4.7e+02  steps 17792  (11s)

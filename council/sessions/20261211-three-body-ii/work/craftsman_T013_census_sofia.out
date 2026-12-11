@@ -1,0 +1,120 @@
+===== Sofia sat: 821 orbits computed, 0 skipped []
+   closure: median 3.2e-11, max 6.0e-07;  symplectic defect: median 3.2e-11, max 3.9e-07;  polished 1
+   trace-vs-eigenvalue indices: max relative difference 5.0e+01
+   types (E elliptic, H hyperbolic >2, I inverse hyperbolic <-2, CU complex quadruplet): {'EE': 79, 'EH': 261, 'HH': 175, 'HI': 117, 'II': 29, 'EI': 124, 'CU': 36}
+   S / M / U at TOL=1e-3: 32 82 707    at TOL=1e-5: [46, 54, 721]
+   epsilon = sign det(1-P_red): {1: 443, -1: 378}   max |c_vert - 2| = 5.3e-06
+   catalogue flag vs my category (flag, mine):  {(1, 'S'): 32, (0, 'U'): 707, (1, 'M'): 50, (0, 'M'): 32}
+   hard disagreements: 0
+   distinct orbits: 604;  duplicated: 217;  duplicates whose catalogue flags disagree: 6
+      k=17 e=-4.740e-05 flags=[0, 1]  mine: [('EH', 2e-06), ('EE', -2e-06)]
+      k=17 e=-2.377e-05 flags=[1, 0]  mine: [('EE', -0.0), ('EH', 0.0)]
+      k=31 e=-6.437e-05 flags=[1, 0]  mine: [('EE', -0.0), ('EH', 0.0)]
+      k=37 e=-1.438e-06 flags=[0, 1]  mine: [('EH', 0.0), ('EH', 0.0)]
+      k=61 e=-3.303e-05 flags=[0, 1]  mine: [('CU', inf), ('EH', 7.1e-05)]
+      k=61 e=-3.292e-05 flags=[0, 1]  mine: [('EH', 0.0), ('EE', -0.0)]
+   distinct orbits S/M/U: 25 57 522   types: {'EE': 59, 'EH': 187, 'HH': 130, 'HI': 85, 'II': 25, 'EI': 90, 'CU': 28}
+   by choreography flag:   (S robustly stable / M marginal / U unstable)
+      0                            n= 556  S=  22 (  4.0%)  M=  51  U= 483
+      1                            n=  48  S=   3 (  6.2%)  M=   6  U=  39
+   by k mod 3:   (S robustly stable / M marginal / U unstable)
+      k mod 3 = 0                  n= 163  S=   4 (  2.5%)  M=  17  U= 142
+      k mod 3 = 1                  n= 229  S=  13 (  5.7%)  M=  23  U= 193
+      k mod 3 = 2                  n= 212  S=   8 (  3.8%)  M=  17  U= 187
+   by e = T*/(k T8) - 1:   (S robustly stable / M marginal / U unstable)
+      -1..-0.002                   n=  15  S=   0 (  0.0%)  M=   0  U=  15
+      -0.002..-0.001               n=  48  S=   1 (  2.1%)  M=   0  U=  47
+      -0.001..-0.0003              n= 180  S=   3 (  1.7%)  M=   3  U= 174
+      -0.0003..-0.0001             n= 174  S=   4 (  2.3%)  M=   4  U= 166
+      -0.0001..-3e-05              n= 144  S=  16 ( 11.1%)  M=  31  U=  97
+      -3e-05..-1e-05               n=  25  S=   0 (  0.0%)  M=  10  U=  15
+      -1e-05..0                    n=  16  S=   1 (  6.2%)  M=   9  U=   6
+      0..1                         n=   2  S=   0 (  0.0%)  M=   0  U=   2
+   above / below the eight line:   (S robustly stable / M marginal / U unstable)
+      above                        n=   2  S=   0 (  0.0%)  M=   0  U=   2
+      below                        n= 602  S=  25 (  4.2%)  M=  57  U= 520
+      above: k=1 e=+1.624e-07 type=EH a=+2.008388 b=-0.588955 choreo=0
+      above: k=37 e=+1.349e-07 type=HH a=+60.097688 b=+2.000000 choreo=0
+   stable orbits: e range [-1.173e-03, 0.000e+00]; k range [1, 58]; overall e range [-4.519e-03, 1.624e-07]
+   multiplets at relative tolerance 1e-09: sizes {1: 560, 2: 22}
+      (size, sum of epsilon): {(2, 0): 20, (2, 2): 2}
+      doublet type pairs: {('EE', 'EH'): 11, ('EH', 'HH'): 6, ('CU', 'EH'): 3, ('EE', 'HH'): 2}
+      doublets: 22; opposite epsilon in 20; exactly one EE member in 13; two EE members in 0
+         e.g. k=11 e=-9.529e-05 split=1.5e-10: [('EH', '1.92e+03', '1.9998'), ('HH', '1.92e+03', '2.0002')]
+         e.g. k=17 e=-5.358e-05 split=7.3e-12: [('EE', '-1.57e-04', '-1.6740'), ('EH', '1.57e-04', '-1.6742')]
+         e.g. k=17 e=-4.873e-05 split=1.0e-10: [('EH', '1.14e-02', '1.8660'), ('EE', '-1.21e-02', '1.8738')]
+         e.g. k=21 e=-1.288e-04 split=2.6e-10: [('HH', '1.21e-01', '2.0039'), ('EH', '1.19e-01', '1.9962')]
+         e.g. k=27 e=-9.110e-04 split=3.1e-12: [('EE', '-4.60e-04', '-0.3130'), ('EH', '4.60e-04', '-0.3122')]
+         e.g. k=27 e=-4.738e-06 split=8.3e-12: [('EH', '4.62e-04', '2.0000'), ('EE', '-7.13e-07', '1.9995')]
+   multiplets at relative tolerance 2e-08: sizes {1: 478, 2: 56, 3: 2, 4: 2}
+      (size, sum of epsilon): {(2, -2): 2, (2, 0): 38, (2, 2): 16, (3, -1): 2, (4, 0): 1, (4, 2): 1}
+      doublet type pairs: {('EE', 'EH'): 16, ('EH', 'HH'): 9, ('EE', 'HH'): 9, ('CU', 'EH'): 6, ('EH', 'EI'): 4, ('EH', 'EH'): 2, ('EI', 'HI'): 2, ('EI', 'HH'): 2, ('HH', 'HI'): 1, ('EI', 'II'): 1, ('CU', 'II'): 1, ('EE', 'EI'): 1}
+      doublets: 56; opposite epsilon in 38; exactly one EE member in 27; two EE members in 0
+   multiplets at relative tolerance 2e-06: sizes {1: 214, 2: 97, 3: 21, 4: 13, 5: 5, 6: 1, 8: 4, 18: 1}
+      (size, sum of epsilon): {(2, -2): 14, (2, 0): 57, (2, 2): 26, (3, -3): 1, (3, -1): 10, (3, 1): 9, (3, 3): 1, (4, -2): 2, (4, 0): 7, (4, 2): 4, (5, -3): 1, (5, -1): 2, (5, 1): 1, (5, 3): 1, (6, 2): 1, (8, 0): 2, (8, 2): 2, (18, 2): 1}
+      doublet type pairs: {('EH', 'HH'): 15, ('EH', 'EI'): 13, ('EE', 'EH'): 11, ('EI', 'HH'): 9, ('CU', 'EH'): 6, ('HI', 'HI'): 5, ('EE', 'HH'): 5, ('EH', 'EH'): 5, ('EI', 'HI'): 4, ('EH', 'HI'): 4, ('EI', 'EI'): 4, ('CU', 'HH'): 3}
+      doublets: 97; opposite epsilon in 57; exactly one EE member in 17; two EE members in 0
+===== Sofia chor: 462 orbits computed, 0 skipped []
+   closure: median 1.3e-10, max 3.0e-08;  symplectic defect: median 1.2e-10, max 1.8e-07;  polished 2
+   trace-vs-eigenvalue indices: max relative difference 7.7e-03
+   types (E elliptic, H hyperbolic >2, I inverse hyperbolic <-2, CU complex quadruplet): {'EE': 148, 'EH': 181, 'HH': 60, 'HI': 17, 'CU': 30, 'EI': 25, 'II': 1}
+   S / M / U at TOL=1e-3: 75 143 244    at TOL=1e-5: [99, 89, 274]
+   epsilon = sign det(1-P_red): {1: 264, -1: 198}   max |c_vert - 2| = 2.0e-06
+   catalogue flag vs my category (flag, mine):  {(1, 'S'): 75, (0, 'U'): 244, (0, 'M'): 68, (1, 'M'): 75}
+   hard disagreements: 0
+   distinct orbits: 334;  duplicated: 124;  duplicates whose catalogue flags disagree: 11
+      k=37 e=-1.438e-06 flags=[0, 1]  mine: [('EH', 0.0), ('EH', 0.0)]
+      k=65 e=-4.172e-05 flags=[1, 0]  mine: [('EH', 0.0), ('EE', -0.0)]
+      k=77 e=-1.291e-04 flags=[0, 0, 1]  mine: [('EE', -0.0), ('EH', 0.0), ('EH', 0.0)]
+      k=79 e=-5.470e-05 flags=[1, 0]  mine: [('EE', -0.0), ('EE', -0.0)]
+      k=95 e=-3.860e-05 flags=[0, 0, 1, 1]  mine: [('EH', 4e-06), ('EH', 4e-06), ('EE', -3e-06), ('EE', -3e-06)]
+      k=125 e=-2.582e-06 flags=[1, 0]  mine: [('EH', 1e-06), ('EH', 0.0)]
+      k=133 e=-1.290e-04 flags=[0, 1]  mine: [('EH', 2e-06), ('EE', -1e-06)]
+      k=139 e=-3.473e-05 flags=[0, 1, 0]  mine: [('CU', inf), ('CU', inf), ('CU', inf)]
+      k=139 e=-7.540e-06 flags=[1, 0]  mine: [('EE', -0.0), ('EH', 0.0)]
+      k=146 e=-4.214e-05 flags=[0, 1]  mine: [('EH', 1e-06), ('EE', -0.0)]
+      k=155 e=-2.796e-06 flags=[0, 1]  mine: [('EH', 0.000475), ('EH', 0.000494)]
+   distinct orbits S/M/U: 57 94 183   types: {'EE': 105, 'EH': 132, 'HH': 45, 'HI': 12, 'CU': 22, 'EI': 17, 'II': 1}
+   by choreography flag:   (S robustly stable / M marginal / U unstable)
+      1                            n= 334  S=  57 ( 17.1%)  M=  94  U= 183
+   by k mod 3:   (S robustly stable / M marginal / U unstable)
+      k mod 3 = 1                  n= 171  S=  33 ( 19.3%)  M=  48  U=  90
+      k mod 3 = 2                  n= 163  S=  24 ( 14.7%)  M=  46  U=  93
+   by e = T*/(k T8) - 1:   (S robustly stable / M marginal / U unstable)
+      -1..-0.002                   n=   3  S=   0 (  0.0%)  M=   0  U=   3
+      -0.002..-0.001               n=  19  S=   5 ( 26.3%)  M=   1  U=  13
+      -0.001..-0.0003              n=  29  S=   8 ( 27.6%)  M=   1  U=  20
+      -0.0003..-0.0001             n=  41  S=   7 ( 17.1%)  M=   7  U=  27
+      -0.0001..-3e-05              n= 162  S=  29 ( 17.9%)  M=  39  U=  94
+      -3e-05..-1e-05               n=  38  S=   7 ( 18.4%)  M=  17  U=  14
+      -1e-05..0                    n=  35  S=   1 (  2.9%)  M=  22  U=  12
+      0..1                         n=   7  S=   0 (  0.0%)  M=   7  U=   0
+   above / below the eight line:   (S robustly stable / M marginal / U unstable)
+      above                        n=   7  S=   0 (  0.0%)  M=   7  U=   0
+      below                        n= 327  S=  57 ( 17.4%)  M=  87  U= 183
+      above: k=121 e=+1.272e-10 type=EH a=+2.000000 b=+1.823188 choreo=1
+      above: k=124 e=+6.411e-10 type=EH a=+2.000000 b=+1.935334 choreo=1
+      above: k=127 e=+1.481e-09 type=EH a=+2.000000 b=+1.190387 choreo=1
+      above: k=136 e=+5.391e-09 type=EE a=+1.999999 b=-1.969409 choreo=1
+      above: k=133 e=+3.903e-09 type=EH a=+2.000000 b=-1.316078 choreo=1
+      above: k=139 e=+7.013e-09 type=EH a=+2.000001 b=-1.753155 choreo=1
+      above: k=142 e=+8.740e-09 type=EE a=+2.000000 b=-0.763533 choreo=1
+   stable orbits: e range [-1.805e-03, 0.000e+00]; k range [1, 181]; overall e range [-3.808e-03, 8.740e-09]
+   multiplets at relative tolerance 1e-09: sizes {1: 252, 2: 41}
+      (size, sum of epsilon): {(2, -2): 1, (2, 0): 29, (2, 2): 11}
+      doublet type pairs: {('EE', 'EH'): 18, ('EE', 'HH'): 8, ('CU', 'EH'): 5, ('EH', 'HH'): 5, ('CU', 'CU'): 3, ('EH', 'EH'): 1, ('EE', 'HI'): 1}
+      doublets: 41; opposite epsilon in 29; exactly one EE member in 27; two EE members in 0
+         e.g. k=58 e=-6.524e-05 split=5.5e-10: [('EH', '1.41e+00', '-0.2510'), ('CU', '-1.46e+00', '0.5353')]
+         e.g. k=65 e=-1.809e-05 split=2.0e-13: [('EH', '2.31e+03', '2.0000'), ('HH', '2.31e+03', '2.0000')]
+         e.g. k=65 e=-1.744e-05 split=2.2e-12: [('EE', '-1.33e-04', '-0.8501'), ('EH', '1.34e-04', '-0.8503')]
+         e.g. k=70 e=-1.290e-04 split=9.3e-14: [('EH', '9.51e-05', '0.5806'), ('EE', '-9.51e-05', '0.5807')]
+         e.g. k=71 e=-6.846e-04 split=1.3e-11: [('EE', '-1.88e-02', '1.7460'), ('EH', '1.88e-02', '1.7894')]
+         e.g. k=79 e=-1.193e-04 split=5.5e-13: [('EE', '-6.05e-04', '1.0383'), ('EH', '6.05e-04', '1.0384')]
+   multiplets at relative tolerance 2e-08: sizes {1: 191, 2: 70, 3: 1}
+      (size, sum of epsilon): {(2, -2): 6, (2, 0): 43, (2, 2): 21, (3, 3): 1}
+      doublet type pairs: {('EE', 'EH'): 28, ('EE', 'HH'): 17, ('EH', 'HH'): 7, ('CU', 'EH'): 6, ('EH', 'EH'): 5, ('CU', 'CU'): 3, ('EH', 'EI'): 1, ('EH', 'HI'): 1, ('EE', 'HI'): 1, ('CU', 'EE'): 1}
+      doublets: 70; opposite epsilon in 43; exactly one EE member in 47; two EE members in 0
+   multiplets at relative tolerance 2e-06: sizes {1: 108, 2: 47, 3: 13, 4: 9, 5: 4, 6: 1, 8: 1, 11: 1, 12: 1}
+      (size, sum of epsilon): {(2, -2): 5, (2, 0): 27, (2, 2): 15, (3, -1): 8, (3, 1): 4, (3, 3): 1, (4, -2): 1, (4, 0): 6, (4, 2): 2, (5, -3): 1, (5, -1): 1, (5, 1): 1, (5, 3): 1, (6, 4): 1, (8, 6): 1, (11, 1): 1, (12, 0): 1}
+      doublet type pairs: {('EE', 'EH'): 18, ('EE', 'HH'): 10, ('EH', 'EH'): 5, ('EI', 'HH'): 4, ('EH', 'EI'): 4, ('EH', 'HH'): 2, ('CU', 'EH'): 2, ('EE', 'HI'): 1, ('CU', 'EE'): 1}
+      doublets: 47; opposite epsilon in 27; exactly one EE member in 30; two EE members in 0

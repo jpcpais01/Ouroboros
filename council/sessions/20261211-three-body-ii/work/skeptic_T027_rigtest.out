@@ -1,0 +1,30 @@
+Test 0  Arb semantics (9 assertions): True [True, True, True, True, True, True, True, True, True]
+Test 1  Lagrange orbit, coarse steps (remainder dominant):
+   rig    h=1/8  order 3  steps 16: exact inside = True   true error of midpoint 6.74e-04, radius 2.85e-01, ratio 422.7
+   rig    h=1/8  order 10 steps 16: exact inside = True   true error of midpoint 2.18e-10, radius 2.45e-06, ratio 11215.9
+   rig    h=1/5  order 6  steps 10: exact inside = True   true error of midpoint 7.81e-04, radius 9.90e+01, ratio 126790.3
+   rig    h=1/16 order 2  steps 32: exact inside = True   true error of midpoint 1.40e-03, radius 2.65e-01, ratio 188.9
+   rig    h=1/32 order 5  steps 64: exact inside = True   true error of midpoint 6.03e-11, radius 1.19e-06, ratio 19655.9
+Test 2  generic orbit, t = 1/2, 72 components; reference by mpmath odefun (5 s); r12,r13,r23 at t=1/2 = ['1.6558', '1.7519', '1.6653']
+        reference: |E(1/2)-E(0)| = 5.25e-46, |L(1/2)-L(0)| = 3.5e-46
+   rig    steps 64 order 2 : reference inside = True   |mid - ref| 4.66e-06, radius 2.97e-04, ratio 63.7
+   rig    steps 64 order 4 : reference inside = True   |mid - ref| 1.73e-10, radius 2.72e-08, ratio 157.4
+   rig    steps 32 order 6 : reference inside = True   |mid - ref| 2.11e-13, radius 1.26e-10, ratio 596.2
+   rig    steps 16 order 10: reference inside = True   |mid - ref| 6.18e-19, radius 1.24e-14, ratio 20088.8
+   rig    steps 128 order 30: reference inside = True   |mid - ref| 1.69e-44, radius 1.02e-74, ratio 0.0
+Test 3  mutant (remainder evaluated at Y0 instead of D): the tests must FAIL
+   mutant h=1/8  order 3  steps 16: exact inside = False  true error of midpoint 1.13e-04, radius 4.86e-113, ratio 0.0
+   mutant h=1/8  order 10 steps 16: exact inside = False  true error of midpoint 2.10e-18, radius 1.13e-112, ratio 0.0
+   mutant h=1/5  order 6  steps 10: exact inside = False  true error of midpoint 3.41e-09, radius 6.12e-113, ratio 0.0
+   mutant h=1/16 order 2  steps 32: exact inside = False  true error of midpoint 5.52e-04, radius 5.43e-113, ratio 0.0
+   mutant h=1/32 order 5  steps 64: exact inside = False  true error of midpoint 3.43e-11, radius 1.97e-112, ratio 0.0
+   mutant steps 64 order 2 : reference inside = False  |mid - ref| 9.40e-06, radius 1.76e-113, ratio 0.0
+   mutant steps 64 order 4 : reference inside = False  |mid - ref| 1.15e-10, radius 3.45e-113, ratio 0.0
+   mutant steps 32 order 6 : reference inside = False  |mid - ref| 7.99e-14, radius 2.58e-113, ratio 0.0
+   mutant steps 16 order 10: reference inside = False  |mid - ref| 8.50e-20, radius 2.13e-113, ratio 0.0
+   mutant steps 128 order 30: reference inside = True   |mid - ref| 1.69e-44, radius 5.07e-112, ratio 0.0
+SUMMARY  Test 0 True | Test 1 (exact inside, all cases) True | Test 2 (reference inside, all cases) True | mutant detected: True
+
+real	0m24.589s
+user	0m24.373s
+sys	0m0.032s

@@ -1,0 +1,12 @@
+thscale 0.0001: base Newton residual 9.0e-13, symplectic defect of the base monodromy 1.9e-12, step h = 0.01; axis 0 (extreme, normal component 1.00), attempt 1
+   theta = 2.50e-05: Newton residual 1.9e-09, leak 1.2e-04, |J_perp| 5.2e-16, distance from the parent 4.98e-03;  K (pair nearest 1) = +12201.98018;  pairing defect of the six values 6.2e-02;  big pair -23.7787, -23.5984
+   theta = 1.25e-05: Newton residual 1.5e-09, leak 9.6e-11, |J_perp| 2.6e-22, distance from the parent 2.47e-03;  K (pair nearest 1) = +0.78785;  pairing defect of the six values 1.5e-06;  big pair -23.7787, -23.7787
+   theta = 6.25e-06: Newton residual 6.0e-12, leak 2.5e-12, |J_perp| 2.3e-22, distance from the parent 1.23e-03;  K (pair nearest 1) = +0.73902;  pairing defect of the six values 3.4e-08;  big pair -23.7787, -23.7787
+thscale 0.0002: base Newton residual 9.0e-13, symplectic defect of the base monodromy 1.9e-12, step h = 0.01; axis 0 (extreme, normal component 1.00), attempt 2
+   theta = 1.25e-05: Newton residual 1.5e-09, leak 9.6e-11, |J_perp| 2.6e-22, distance from the parent 2.47e-03;  K (pair nearest 1) = +0.78785;  pairing defect of the six values 1.5e-06;  big pair -23.7787, -23.7787
+   theta = 6.25e-06: Newton residual 6.0e-12, leak 2.5e-12, |J_perp| 2.3e-22, distance from the parent 1.23e-03;  K (pair nearest 1) = +0.73902;  pairing defect of the six values 3.4e-08;  big pair -23.7787, -23.7787
+   theta = 3.13e-06: Newton residual 8.8e-12, leak 7.9e-12, |J_perp| 1.3e-21, distance from the parent 6.17e-04;  K (pair nearest 1) = +0.82412;  pairing defect of the six values 1.1e-07;  big pair -23.7787, -23.7787
+thscale 5e-05: base Newton residual 9.0e-13, symplectic defect of the base monodromy 1.9e-12, step h = 0.01; axis 0 (extreme, normal component 1.00), attempt 1
+   theta = 1.25e-05: Newton residual 1.5e-09, leak 9.6e-11, |J_perp| 2.6e-22, distance from the parent 2.47e-03;  K (pair nearest 1) = +0.78785;  pairing defect of the six values 1.5e-06;  big pair -23.7787, -23.7787
+   theta = 6.25e-06: Newton residual 6.0e-12, leak 2.5e-12, |J_perp| 2.3e-22, distance from the parent 1.23e-03;  K (pair nearest 1) = +0.73902;  pairing defect of the six values 3.4e-08;  big pair -23.7787, -23.7787
+   theta = 3.13e-06: Newton residual 8.8e-12, leak 7.9e-12, |J_perp| 1.3e-21, distance from the parent 6.17e-04;  K (pair nearest 1) = +0.82412;  pairing defect of the six values 1.1e-07;  big pair -23.7787, -23.7787

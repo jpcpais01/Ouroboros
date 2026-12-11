@@ -1,0 +1,3 @@
+worst relative residual  (W): 2.17e-36   (V): 3.38e-39
+equal masses: min of sqrt(I)*G over 2000 random shapes = 0.00611503 (>=0, =0 only at Lagrange)
+unequal masses: G<0 in 130 of 2000 random states; P<0 in 40

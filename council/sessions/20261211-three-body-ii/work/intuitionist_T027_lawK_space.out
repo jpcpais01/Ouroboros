@@ -1,0 +1,24 @@
+P12 (long axis, b*=-3.93)        theta=0.070 ind= 7 dL*/dtheta=-0.25407 Delta_red=-1.2562e-04  OK
+P12 (long axis, b*=-3.93)        theta=0.220 ind= 7 dL*/dtheta=-0.25351 Delta_red=-9.3680e-04  OK
+P12 (long axis, b*=-3.93)        theta=0.420 ind= 7 dL*/dtheta=-0.25194 Delta_red=-1.1118e-03  OK
+P12 (long axis, b*=-3.93)        theta=0.820 ind= 9 dL*/dtheta=-0.24645 Delta_red=-1.0666e-02  OK
+P12 (long axis)                  theta=0.520 ind= 7 dL*/dtheta=-0.25082 Delta_red=-3.7777e-04  OK
+P12 (long axis)                  theta=0.570 ind= 7 dL*/dtheta=-0.25019 Delta_red=-6.1112e-05  OK
+P12 (long axis)                  theta=0.620 ind= 9 dL*/dtheta=-0.24952 Delta_red=-5.1311e-05  OK
+P12 (long axis)                  theta=0.670 ind= 9 dL*/dtheta=-0.24880 Delta_red=-6.5828e-04  OK
+P12 (long axis)                  theta=1.220 ind= 9 dL*/dtheta=-0.23928 Delta_red=-2.2473e-01  OK
+Gamma_2 (short axis, b*=+1.46)   theta=0.080 ind= 9 dL*/dtheta=+0.68436 Delta_red=+2.5657e-03  OK
+Gamma_2 (short axis, b*=+1.46)   theta=0.200 ind= 9 dL*/dtheta=+0.68147 Delta_red=+5.0566e-02  OK
+Gamma_2 (short axis, b*=+1.46)   theta=0.420 ind= 9 dL*/dtheta=+0.66988 Delta_red=+1.7006e+00  OK
+Gamma_2 (short axis, b*=+1.46)   theta=0.800 ind= 9 dL*/dtheta=+0.63238 Delta_red=+5.9627e+01  OK
+I.B_1 'hi' (b*=-2.11, middle)    theta=0.060 ind=23 dL*/dtheta=-0.47498 Delta_red=-7.6322e-02  OK
+I.B_1 'hi' (b*=-2.11, middle)    theta=0.120 ind=23 dL*/dtheta=-0.47960 Delta_red=-2.7076e-01  OK
+I.B_1 'hi' (b*=-2.11, middle)    theta=0.200 ind=23 dL*/dtheta=-0.48967 Delta_red=-5.4652e-01  OK
+I.B_1 'lo' (b*=-4.03)            theta=0.060 ind=24 dL*/dtheta=-0.24815 Delta_red=+2.4933e-02  OK
+I.B_1 'lo' (b*=-4.03)            theta=0.120 ind=24 dL*/dtheta=-0.24881 Delta_red=+1.0200e-01  OK
+I.B_1 'lo' (b*=-4.03)            theta=0.200 ind=24 dL*/dtheta=-0.25013 Delta_red=+2.9837e-01  OK
+Henon planar family (normal axis) theta=0.089 ind= 8 dL*/dtheta=-0.06963 Delta_red=+5.0160e-05  OK
+Henon planar family (normal axis) theta=0.236 ind= 8 dL*/dtheta=-0.06971 Delta_red=+5.2195e-04  OK
+Henon planar family (normal axis) theta=0.484 ind= 8 dL*/dtheta=-0.07001 Delta_red=+6.0863e-03  OK
+Henon planar family (normal axis) theta=0.856 ind= 8 dL*/dtheta=-0.07088 Delta_red=+7.8014e-02  OK
+Law K in space, sign form: 23 of 23

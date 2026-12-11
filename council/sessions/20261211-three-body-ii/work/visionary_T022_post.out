@@ -1,0 +1,38 @@
+(1) consistency of the two runs  [run A: 32 steps/T12, order 40, 512 bits; run B: 48, 34, 448]
+    /x_star/q1x            overlap True   width of the union 2.02e-42
+    /x_star/q1y            overlap True   width of the union 1.69e-42
+    /x_star/v1x            overlap True   width of the union 1.10e-42
+    /x_star/v1y            overlap True   width of the union 2.83e-42
+    /E                     overlap True   width of the union 0.00e+00
+    /Tstar                 overlap True   width of the union 0.00e+00
+    /chi                   overlap True   width of the union 2.93e-25
+    /chi_star              overlap True   width of the union 2.58e-25
+    /kappa                 overlap True   width of the union 1.25e-27
+    /a                     overlap True   width of the union 4.21e-27
+    /b                     overlap True   width of the union 4.22e-27
+    /two_minus_a           overlap True   width of the union 4.22e-27
+    /Bstar/xx              overlap True   width of the union 0.00e+00
+    /Bstar/xy              overlap True   width of the union 3.84e-31
+    /Bstar/yx              overlap True   width of the union 4.32e-31
+    /Bstar/yy              overlap True   width of the union 0.00e+00
+    /b_short               overlap True   width of the union 0.00e+00
+    /b_long                overlap True   width of the union 0.00e+00
+    /T4_coefficient        overlap True   width of the union 6.76e-27
+    /T3_exponent           overlap True   width of the union 2.36e-26
+    ALL OVERLAP: True
+(2) hypotheses of Lean `Enclosure` implied by BOTH certificates:
+    [True, True, True, True, True, True, True, True]
+    [True, True, True, True, True, True, True, True]
+    ALL IMPLIED: True
+(3) derived enclosures (from the tighter run B):
+    normal axis  (Henon's planar family): K_n = (1-b_s/chi)(1-b_l/chi) = [0.799862109580287945933914291 +/- 4.37e-28]
+        vertical pair elliptic, phi_v/|theta| -> sqrt(K_n)          = [0.894350104590080509224002552 +/- 1.01e-28]
+    long axis x  (P12)                 : K_l = (1-b_s/b_l)(1-chi/b_l) = [-3.63391539355660274445766942 +/- 6.50e-27]  < 0: True
+        tumbling pair hyperbolic, log|mu|/|theta| -> sqrt(-K_l)     = [1.906283135726852813217946872 +/- 8.08e-28]
+    short axis y (Gamma_2)             : K_s = (1-b_l/b_s)(1-chi/b_s) = [40.0484070269399548964584369 +/- 5.57e-26]  > 0: True
+        tumbling pair elliptic, angle/|theta| -> sqrt(K_s)          = [6.32838107472519032218543480 +/- 4.75e-27]
+    T* curvature about the normal axis: 1/(4 b*) = [-0.01740456050148546781666192134 +/- 9.82e-30]
+    T* curvature about the long   axis: 1/(4 b*) = [-0.06353479871040999595876123261 +/- 2.57e-30]
+    T* curvature about the short  axis: 1/(4 b*) = [0.1712313782654511786495023217 +/- 2.50e-29]
+    Hess_Theta ln T* = (1/2T*) diag(1/b_l, 1/b_s, 1/chi) = diag([-0.0137555728512340 +/- 3.75e-18], [0.0370723720851530 +/- 3.36e-17], [-0.00376816649743578 +/- 3.66e-18])
+    signature of the Bolotin-Treschev/CFM form  diag(-3T/2|E|, b_l, b_s, chi):  (-, -, +, -)  i.e. (1,3)

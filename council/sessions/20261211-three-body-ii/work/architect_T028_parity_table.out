@@ -1,0 +1,9 @@
+sign identity failures on 200000 random triples x 3 axes: 0
+eight: (-1)^ind_sp(gamma_0) = -1   [(T2): ind_sp = ind_pl + n_raw - negB = 2 + 6 - 1 = 7]
+   axis normal (Henon)   b*=  -14.3641  tumbling pair elliptic    (-1)^ind(Gamma_i) = +1   m_i = 1   p0*(-1)^m = +1
+   axis long (P12)       b*=   -3.9349  tumbling pair hyperbolic  (-1)^ind(Gamma_i) = -1   m_i = 0   p0*(-1)^m = -1
+   axis short (Gamma_2)  b*=   +1.4600  tumbling pair elliptic    (-1)^ind(Gamma_i) = -1   m_i = 2   p0*(-1)^m = -1
+I.B_1: (-1)^ind_sp(gamma_0) = -1   [(T2): ind_sp = 9 + n_raw - 2, n_raw even => parity -1]
+   axis normal           b*=  +11.8300  tumbling pair elliptic    (-1)^ind(Gamma_i) = -1   m_i = 2   p0*(-1)^m = -1
+   axis b*=-4.03         b*=   -4.0300  tumbling pair elliptic    (-1)^ind(Gamma_i) = +1   m_i = 1   p0*(-1)^m = +1
+   axis b*=-2.11         b*=   -2.1100  tumbling pair hyperbolic  (-1)^ind(Gamma_i) = -1   m_i = 0   p0*(-1)^m = -1

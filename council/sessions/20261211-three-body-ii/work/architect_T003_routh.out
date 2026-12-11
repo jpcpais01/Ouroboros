@@ -1,0 +1,6 @@
+m=[1.894 2.697 2.338] alpha=1.0  charpoly rel.err=1.3e-09  27*s2/M^2=8.9091  stable: predicted False, numeric False
+m=[1. 1. 1.] alpha=1.0  charpoly rel.err=2.0e-10  27*s2/M^2=9.0000  stable: predicted False, numeric False
+m=[100.    1.    0.5] alpha=1.0  charpoly rel.err=2.1e-09  27*s2/M^2=0.3944  stable: predicted True, numeric True
+m=[1.43  0.944 0.871] alpha=0.5  charpoly rel.err=1.6e-10  27*s2/M^2=8.7632  stable: predicted False, numeric False
+m=[0.802 1.363 1.538] alpha=1.5  charpoly rel.err=5.3e-10  27*s2/M^2=8.7086  stable: predicted False, numeric False
+m=[1.683 2.987 2.388] alpha=1.9  charpoly rel.err=9.7e-10  27*s2/M^2=8.7691  stable: predicted False, numeric False

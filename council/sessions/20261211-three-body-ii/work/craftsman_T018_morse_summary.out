@@ -1,0 +1,22 @@
+orbits processed: {'liao': 389, 'sat': 821, 'chor': 462}  distinct: 1264  pass all gates: 835
+gate failures: index/base-point/Dirichlet/|q|<1e-4: 313; chi* unreliable: 152; eps unreliable or marginal: 223
+LAW K (sign form):  sign (2-a)(2-b) = -(-1)^ind sign chi*   holds on 835 of 835
+
+   (index parity, sign chi*)   ->  eps=+1   eps=-1        [Law K allows only:  (even,-)->+1, (odd,+)->+1, (even,+)->-1, (odd,-)->-1]
+   (even, -)                   385         0
+   (even, +)                     0        64
+   (odd , -)                     0       309
+   (odd , +)                    77         0
+
+K3 on the robustly stable orbits (S), by catalogue:  (even index, chi*<0) / (odd index, chi*>0) / forbidden
+   liao  n= 22:     8 /  14 / 0
+   sat   n= 23:    23 /   0 / 0
+   chor  n= 50:    49 /   1 / 0
+   stable orbits with chi* > 0 (co-rotating; all have odd index): [('I.B_1', 9, 11.8), ('I.B_5', 17, 337.9), ('I.A_8', 29, 12.9), ('I.A_13', 37, 35.0), ('I.A_17', 43, 74.0), ('I.B_64', 89, 630.5), ('I.A_23', 57, 4.0), ('I.B_163', 113, 18831.0), ('I.B_27', 65, 76.8), ('I.B_61', 85, 131.9), ('I.A_79', 113, 145.6), ('I.B_146', 245, 4.9), ('I.B_151', 265, 3.9), ('II.C_164', 183, 60.7), ('chor129', 281, 784.9)]
+   elliptic-elliptic but index parity odd would need chi*>0: stable total 95, of which chi*<0: 80
+
+Sofia orbits (period ~ k eights): defect  ind(8^k) - ind(orbit),  by stability
+   S n= 73: {0: 1, 2: 2, 4: 2, 6: 6, 8: 1, 10: 7, 12: 5, 14: 8, 16: 4, 18: 3, 20: 5, 22: 3, 23: 1, 24: 3, 26: 3, 28: 4, 30: 2, 32: 1, 36: 1, 38: 1, 40: 1, 46: 1, 48: 2, 54: 1, 62: 2, 66: 1, 72: 1, 74: 1}
+   U n=557: {-2: 1, -1: 6, 0: 7, 1: 15, 2: 40, 3: 34, 4: 39, 5: 36, 6: 46, 7: 29, 8: 31, 9: 29, 10: 28, 11: 33, 12: 14, 13: 20, 14: 20, 15: 18, 16: 11, 17: 13, 18: 4, 19: 5, 20: 6, 21: 7, 22: 2, 23: 10, 24: 3, 25: 5, 26: 3, 27: 3, 28: 2, 29: 2, 30: 1, 31: 2, 32: 4, 33: 1, 34: 3, 35: 2, 37: 1, 39: 1, 44: 2, 47: 1, 49: 2, 51: 2, 54: 1, 55: 2, 57: 1, 59: 1, 61: 1, 62: 1, 63: 1, 66: 1, 80: 1, 84: 1, 85: 1, 86: 1}
+   parity of the defect x stability: {(0, 'M'): 5, (0, 'S'): 72, (0, 'U'): 273, (1, 'S'): 1, (1, 'U'): 284}
+   chi*/k for stable Sofia orbits: median -12.46, quartiles [-13.22 -11.84]   (eight: -14.364)

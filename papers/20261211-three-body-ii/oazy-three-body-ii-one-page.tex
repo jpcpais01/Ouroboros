@@ -1,0 +1,189 @@
+% One-page paper, Ouroboros council session 20261211-three-body-ii. Build: pdflatex oazy-three-body-ii-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+
+\newcommand{\fB}{\mathfrak B}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,celestial mechanics}{Report 2026-7\quad 11 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+The tumbling law: three families of rotating orbits are born\\
+at every three-body orbit of zero angular momentum}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261211-three-body-ii}}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} We were asked for laws in real (Newtonian) gravity for families of three-body orbits, all proven in Lean. We report
+four laws and one certificate. Two laws are known theorems that we formalised: the first
+law at fixed masses (H\'enon 1977) and the syzygy clock (Tsygvintsev 2023). The main result, the \emph{tumbling law}, is partially
+known and is \textbf{proven on paper, not in Lean}: near a planar periodic orbit with zero angular momentum the rotating (relative
+periodic) orbits form exactly three families, one along each principal axis of a symmetric $3\times3$ tensor read off the monodromy,
+and the family along the middle axis is born unstable. Lean checks the algebra of the laws, and the clock completely; the bridge to the flow is on paper.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{Setting}
+Three masses $m_i>0$ move under Newton's law, centre of mass at rest, with energy $E<0$ and angular momentum $J$
+($L$ in the plane). An orbit is \emph{relative periodic} if $q(t+\tau)=R\,q(t)$ for a rotation $R$ by an angle $\theta$; a
+\emph{family} is a $C^1$ curve of such orbits. We use the scale-free period $T^*=\tau|E|^{3/2}$ and $L^*=L|E|^{1/2}$. ``Stable'' means linearly stable, in the reduced sense (fixed $E$ and $|J|$).
+
+Let $\gamma_0$ be a planar, non-collinear orbit with $J=0$ that is periodic in the inertial frame, with period $T$ and monodromy $M$
+\textbf{(H0)}, whose reduced Poincar\'e map $P_{\rm red}$ has no multiplier $1$ \textbf{(H1)}. With $X_H$ the flow field, $X_a$ the
+three rotation fields and $S$ their span, there are vectors $Y_b$, unique modulo $S$, with $dJ(Y_b)=e_b$, $dH(Y_b)=0$ and
+\[
+  (M-1)\,Y_b=\textstyle\sum_a \fB_{ab}X_a-\tau_bX_H .
+\]
+$\fB$ is the \emph{tumbling tensor}, with eigenvalues $b_1,b_2,b_3$ and $b_i^*=b_i|E|^{-1/2}$. \textbf{(H2)}: the $b_i$ are distinct.
+
+\section{The tumbling law}
+\begin{thm}{Theorem T}
+Assume \textup{(H0)}, \textup{(H1)}.
+\textup{(a)} $\fB$ is symmetric, $\tau_b=0$, and $\fB=\mathrm{diag}(B,\chi)$ on plane $\oplus$ normal, where $\chi=\partial\theta/\partial L$ is
+H\'enon's response of the planar family and $B=\int_0^T\mathbb I_\parallel(t+i\eta)^{-1}dt$, with $\mathbb I_\parallel$ the in-plane
+inertia tensor of $\gamma_0$ and $\eta\neq0$ small.
+\textup{(b)} At fixed energy, the relative periodic orbits near $\gamma_0$ with relative period near $T$ are, up to rotation and time
+shift, the zeros of $\rho(\mu)\times\mu$, with $\mu\in\mathbb R^3$ the body angular momentum and $\rho(\mu)=\fB\mu+O(|\mu|^2)$;
+each turns about its own angular momentum.
+\textup{(c)} Under \textup{(H2)} they form \emph{exactly} three smooth families, one along each eigenvector of $\fB$: one planar, two
+spatial.
+\textup{(d)} On the $i$-th family $\theta=b_i|J|+O(|J|^2)$ and $T^*=T_0^*+\tfrac14 b_i^*L^{*2}+O(L^{*3})$.
+\textup{(e)} Under \textup{(H2)}, with $|J|=\varepsilon$ small, four of its six multipliers tend to those of $P_{\rm red}$ and two form a
+reciprocal pair $\lambda^{\pm1}$ near $1$ with
+\[
+  2-\lambda-\lambda^{-1}=(b_i-b_j)(b_i-b_k)\,\varepsilon^2\,(1+O(\varepsilon)).
+\]
+The family along the \textbf{middle} axis is born unstable, whatever the planar stability of $\gamma_0$; on the extreme axes
+$|\lambda|=1$, and those families are born stable if the multipliers of $P_{\rm red}$ are simple and unimodular.
+\end{thm}
+
+\noindent\textbf{Proof idea.} A vertical displacement of a planar triangle is a tilt, and at $L=0$ the tilt momentum is conserved between
+syzygies: Euler's kinematics with the orbit's own inertia tensor. Analyticity in a strip of complex time carries the integral past
+the syzygies (zero residue) and gives $B$. On a slice for the rotation group, (H1) and the implicit function theorem slave the shape
+to $\mu$, and the return map becomes $\mu\mapsto e^{-\hat\rho(\mu)}\mu$: to leading order one step of Euler's free top with inverse
+inertia tensor $\fB$ (which need not be positive). Its fixed points solve $\rho\times\mu=0$; with $\mu=\varepsilon\hat\jmath$ this is
+a tangent field on the sphere whose zeros at $\varepsilon=0$ are the eigenvectors of $\fB$, with linearisation of determinant
+$(b_i-b_j)(b_i-b_k)\ne0$. This gives the count and, by a Schur complement, the pair. (d) integrates H\'enon's $dT^*=\tfrac12L^*d\theta$. \qed
+
+\smallskip
+This is the tennis-racket instability: at equal angular momentum the family of \emph{intermediate} period is the unstable one.
+Only the linear statement (e) is proven.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.2cm]
+  \draw[black!55,->] (0,-4.4)--(0,2.0) node[right,inner sep=2pt] {\scriptsize $T^*-T^*_0$};
+  \draw[black!55,->] (0,0)--(1.9,0) node[right,inner sep=1pt] {\scriptsize $L^*$};
+  \draw[hypA,line width=0.9pt,domain=0:1.7,samples=30] plot (\x,{0.365*\x*\x});
+  \draw[hypB,line width=0.9pt,densely dashed,domain=0:1.7,samples=30] plot (\x,{-0.984*\x*\x});
+  \draw[oazyink,line width=0.9pt,domain=0:1.08,samples=30] plot (\x,{-3.591*\x*\x});
+  \fill[oazyink] (0,0) circle (1.6pt);
+  \node[anchor=west,inner sep=0] at (2.5,1.3) {\scriptsize\color{hypA}short axis, $b^*=+1.46$: stable};
+  \node[anchor=west,inner sep=0] at (2.5,-1.4) {\scriptsize\color{hypB}long axis (P$_{12}$), $b^*=-3.93$: \textbf{unstable}};
+  \node[anchor=west,inner sep=0] at (2.5,-4.0) {\scriptsize\color{oazyink}planar (H\'enon), $\chi^*=-14.36$: stable};
+\end{tikzpicture}\\[1pt]
+{\scriptsize The three families born at the figure-eight, to leading order (values from Theorem~E).\par}
+\end{center}
+
+\section{Other results, in brief}
+\begin{itemize}
+\item \textbf{First law.} Along a $C^1$ family, masses allowed to vary,
+$d\ln T^*=\frac{L^*}{2T^*}d\theta+\sum_k\sigma_k\,d\ln m_k$, where $\sigma_k=\langle K_k+U_k\rangle/2|E|$ is the share of body $k$ and
+$\sum_k\sigma_k=\tfrac52$. Fixed masses: H\'enon (1977).
+\item \textbf{Law K (tangent law).} Along a planar $C^1$ family at fixed masses,
+$\Delta\,d\theta=-\mathcal H^*\,dL^*$, with $\Delta=\det(1-P_{\rm red})$ and $\mathcal H^*$ the scaled Hill determinant, whose sign is
+$(-1)^{\rm ind}$ (Morse index). So a multiplier $+1$ appears where $dL^*=0$, $d\theta\ne0$, and since $dL^*/d\theta=2\,d^2T^*/d\theta^2$
+stability is tied to the curvature of $T^*(\theta)$.
+\item \textbf{Theorem E (certificate).} For the figure-eight, interval arithmetic encloses
+$\chi^*=-14.364\ldots$, $b^*_{\rm long}=-3.934\ldots$, $b^*_{\rm short}=+1.460\ldots$ to $26$--$32$ digits, so
+$\chi^*<b^*_{\rm long}<0<b^*_{\rm short}$. With Theorem~T: H\'enon's rotating eights and the short-axis family are born stable in
+space, P$_{12}$ (long axis) unstable, for small angle (not quantified).
+\item \textbf{Syzygy clock} (Tsygvintsev 2023). A collision-free planar solution with zero momentum, $L=0$ and $E<0$ is collinear at
+some time of every closed window of length $3\pi|E|^{-3/2}$ (unit masses).
+\end{itemize}
+
+\section{Status and novelty}
+\textbf{Lean-checked} (10 files, 277 theorems, no \texttt{sorry}, standard axioms): the clock, completely, from Newton's
+equations; the first law, with the family's regularity as a hypothesis; for Law~K and Theorem~T \emph{only} the linear algebra and
+kinematics (tilts, symmetry of $\fB$, the axis determinant, the dichotomy for the pair), and the last step of the certificate. The Lean model is planar; no Lean theorem proves that the flow is $C^1$ in the initial
+point or is applied to a non-rigid orbit: the bridge from Lean to the flow is on paper. \textbf{The tumbling law and Law~K are not
+proven in Lean.}
+\textbf{Proven on paper, audited}: Theorem~T (read line by line by one member, re-derived independently by another), modulo standard
+theorems; the first law; the tangent law. The parity in Law~K is proven modulo the
+classical Morse index theorem.
+\textbf{Computer-assisted}: Theorem~E (code audited and tested, not formally verified; one orbit).
+\textbf{Numerical}: Theorem~T on $561$ families born from $187$ catalogue orbits, no counterexample (one integrator).
+\textbf{Conjectured}: what replaces the law for generic unequal masses, where (H0) is believed to~fail.
+
+\emph{Known}: the first law at fixed masses (H\'enon 1977); the clock (Tsygvintsev 2023); a multiplier
+$+1$ at an extremum of $L^*$ (H\'enon 1976); the parity, in substance (Bolotin--Treschev 2010). Theorem~T is \emph{partially
+known}: it is the periodic-orbit counterpart of Montaldi--Roberts' theorem for relative equilibria (1999); the eight's three families
+and their stability pattern were computed before (H\'enon; Chenciner--F\'ejoz--Montgomery; Nauenberg), and the in-plane block is CFM's Lemma~5. \emph{Not found in print} (weaker than ``new''): in Theorem~T, the tensor as linearisation of the return map with its quadrature, the count, the in-plane families without
+symmetry, the stability rule with its rates, the responses $b_i$; the mass form of the first law; the tangent law with its constant;
+the certified $\chi^*$, $B^*$; a Lean formalisation. Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members, 47 turns; record in \texttt{council/sessions/20261211-three-body-ii/}. \emph{Theorem~T}: proved by the Heretic, read line by line by
+the Skeptic, re-derived by the Intuitionist, tested by the Craftsman. \emph{Lean~4 + Mathlib} (\texttt{lean/Ouroboros/ThreeBody/}): the
+clock and the abstract first law read line by line by the Skeptic; elsewhere a second member read statements. \emph{Theorem~E}: Arb interval arithmetic
+(Visionary), two runs, code audited by the Skeptic, reproduced in binary128 by the Craftsman. \emph{Literature}: the Scholar. All seven reviewed the write-up.}
+
+\vspace{3pt}
+{\scriptsize\noindent\textbf{References.}
+M.~H\'enon, Celest.\ Mech.\ 13 (1976) 267; 15 (1977) 99.
+A.~Tsygvintsev, Nonlinearity 36 (2023) 6827.
+J.~Montaldi, M.~Roberts, J.\ Nonlinear Sci.\ 9 (1999) 53.
+A.~Chenciner, J.~F\'ejoz, R.~Montgomery, Nonlinearity 18 (2005) 1407.
+M.~Nauenberg, arXiv:math/0504283.
+S.~Bolotin, D.~Treschev, arXiv:1006.1532.\par
+}
+
+\end{document}

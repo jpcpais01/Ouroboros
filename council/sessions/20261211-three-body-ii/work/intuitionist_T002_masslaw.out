@@ -1,0 +1,11 @@
+Mass law on the figure-eight family in m3 (m1=m2=1, L=0, relative periodic, theta free)
+  m3=1.00 T*=9.237681251 theta=+0.000000 resid=5e-03 | dlnT*/dlnm3: FD=0.6367503 law=0.8333333 diff=-2.0e-01 | sum=2.5000000 (5/2)
+  m3=1.02 T*=9.340308131 theta=-0.040099 resid=1e-01 | dlnT*/dlnm3: FD=0.7884986 law=0.8244914 diff=-3.6e-02 | sum=2.5120623 (5/2)
+  m3=1.04 T*=9.557918988 theta=-0.219874 resid=2e-01 | dlnT*/dlnm3: FD=1.3924260 law=0.7891165 diff=+6.0e-01 | sum=2.4951633 (5/2)
+  m3=1.06 T*=9.832499293 theta=-0.421154 resid=2e-01 | dlnT*/dlnm3: FD=1.6217624 law=0.7523222 diff=+8.7e-01 | sum=2.4567350 (5/2)
+  m3=1.08 T*=10.086585969 theta=-0.545638 resid=2e-01 | dlnT*/dlnm3: FD=1.1753690 law=0.7257108 diff=+4.5e-01 | sum=2.4200744 (5/2)
+  m3=1.10 T*=10.291663149 theta=-0.597932 resid=3e-01 | dlnT*/dlnm3: FD=1.0400283 law=0.7141789 diff=+3.3e-01 | sum=2.3987525 (5/2)
+
+real	3m45.859s
+user	3m18.002s
+sys	0m0.128s

@@ -1,0 +1,6 @@
+Henon residual dT/dA + dPhi/dE for a family obeying the first law: 0
+same residual when Phi is changed by L*^2 (first law violated):    -A**2
+tau_11 = 2 pi d11 / sqrt|h| = -207.821   (CRAFTSMAN's prediction from the satellite fit: |tau_11| ~ 208)
+|a| predicted from Kapela-Simo d11: pi sqrt|h| / (2 T8 |d11|) = 0.005141   (CRAFTSMAN's fitted a = 0.005138)
+ratio fitted/predicted = 0.99942
+T at this h = 6.283186 (2 pi = 6.283185)

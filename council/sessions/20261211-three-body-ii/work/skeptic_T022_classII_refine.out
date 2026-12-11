@@ -1,0 +1,9 @@
+II.C_142 catalogue: closure 3.96e-07  a=1.98024537 b=1.84713973  |M|=4.7e+02  L=0.0e+00
+   refined (h=1.56e-04): closure 5.05e-09  |dx|=2.99e-07  dT=1.94e-07  a=+1.98050008+0e+00i b=+1.84712517+0e+00i  rmin=3.10e-04  (112s)
+   same orbit at h/2: closure 3.35e-09  a=+1.98048729+0e+00i b=+1.84713326+0e+00i   max|eigenvalue|=1.000781  cat=S
+II.C_150 catalogue: closure 8.26e-08  a=1.91276430 b=0.60528609  |M|=2.4e+02  L=0.0e+00
+   refined (h=1.56e-04): closure 7.31e-09  |dx|=1.20e-09  dT=3.40e-08  a=+1.91278833+0e+00i b=+0.60526184+0e+00i  rmin=1.82e-05  (114s)
+   same orbit at h/2: closure 4.01e-08  a=+1.91277679+0e+00i b=+0.60527574+0e+00i   max|eigenvalue|=1.006005  cat=S
+II.C_164 catalogue: closure 2.05e-07  a=1.84921344 b=1.25513088  |M|=2.1e+03  L=0.0e+00
+   refined (h=1.56e-04): closure 1.26e-08  |dx|=9.44e-08  dT=-1.17e-07  a=+1.84929037+0e+00i b=+1.25512420+0e+00i  rmin=2.68e-04  (141s)
+   same orbit at h/2: closure 7.51e-09  a=+1.84924362+0e+00i b=+1.25511916+0e+00i   max|eigenvalue|=1.001827  cat=S

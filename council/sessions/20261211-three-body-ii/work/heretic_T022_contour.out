@@ -1,0 +1,36 @@
+polished eight: p1 = 0.3471168881189, p2 = 0.5327249453881, T = 6.325913982926, closure 4.2e-13
+E = -1.2871419956317305  L = 0.0  T* = T|E|^1.5 = 9.237681250722474
+
+eta = +0.04: closure 1.4e-12; max|Im B| = 3.3e-11; asym = 2.5e-15; |B - B(0.04)| = 0.0e+00
+  B_par = [[-4.1025032702 -1.4432119768]
+ [-1.4432119768  1.2947422638]]
+  eigenvalues b = [-4.4641788   1.65641779]   b* = b/sqrt|E| = [-3.93485153  1.46001278]
+  axes (columns) = [[-0.970004  0.243088]  [-0.243088 -0.970004]]
+
+eta = +0.08: closure 1.5e-12; max|Im B| = 9.7e-12; asym = 2.4e-15; |B - B(0.04)| = 2.5e-10
+  B_par = [[-4.1025032705 -1.4432119768]
+ [-1.4432119768  1.2947422638]]
+  eigenvalues b = [-4.4641788   1.65641779]   b* = b/sqrt|E| = [-3.93485153  1.46001278]
+  axes (columns) = [[-0.970004  0.243088]  [-0.243088 -0.970004]]
+
+eta = -0.08: closure 1.5e-12; max|Im B| = 9.7e-12; asym = 2.4e-15; |B - B(0.04)| = 2.5e-10
+  B_par = [[-4.1025032705 -1.4432119768]
+ [-1.4432119768  1.2947422638]]
+  eigenvalues b = [-4.4641788   1.65641779]   b* = b/sqrt|E| = [-3.93485153  1.46001278]
+  axes (columns) = [[-0.970004  0.243088]  [-0.243088 -0.970004]]
+
+eta = +0.15: closure 1.6e-12; max|Im B| = 2.2e-12; asym = 5.2e-16; |B - B(0.04)| = 3.1e-10
+  B_par = [[-4.1025032705 -1.4432119768]
+ [-1.4432119768  1.2947422638]]
+  eigenvalues b = [-4.4641788   1.65641779]   b* = b/sqrt|E| = [-3.93485153  1.46001278]
+  axes (columns) = [[-0.970004  0.243088]  [-0.243088 -0.970004]]
+
+6 syzygies per period at t = [1.054319 2.108638 3.162957 4.217276 5.271595 0.      ]
+  t_s = 1.054319: |residue| = 1.2e-12   (double-pole coefficient ~ 0.459)
+  t_s = 2.108638: |residue| = 7.4e-13   (double-pole coefficient ~ 0.589)
+  t_s = 3.162957: |residue| = 5.6e-13   (double-pole coefficient ~ 0.459)
+  t_s = 4.217276: |residue| = 9.5e-13   (double-pole coefficient ~ 0.589)
+  t_s = 5.271595: |residue| = 1.1e-12   (double-pole coefficient ~ 0.459)
+  t_s = 0.000000: |residue| = 6.6e-13   (double-pole coefficient ~ 0.589)
+
+rigid part of chi: oint dt/I = 3.169784060492314  ; in * units: 2.7939359577655805  (chi* of the eight = -14.364051: the rest is the shape response)

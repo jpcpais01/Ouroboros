@@ -1,0 +1,14 @@
+1. a in KS interval: True   b in KS interval: True
+   a/2 = 0.9985999820920384  (KS/Simo real part 0.99859998);  b/2 = -0.29759666751871294  (-0.29759667)
+   KS half-widths: 4.297e-06 4.2965e-06  VISIONARY: 4e-28, 5e-28
+2. identity residual (sympy): 0
+   eight (T023 enclosure)
+     axis long    b*=  -3.9349 1/b*= -0.2541  m_i=0  (b_i-b_j)(b_i-b_k)=  -56.264  -> HYPERBOLIC;  rule sign=-1  agree=True
+     axis short   b*=  +1.4600 1/b*= +0.6849  m_i=2  (b_i-b_j)(b_i-b_k)=  +85.369  -> elliptic;  rule sign=+1  agree=True
+     axis normal  b*= -14.3641 1/b*= -0.0696  m_i=1  (b_i-b_j)(b_i-b_k)= +165.032  -> elliptic;  rule sign=+1  agree=True
+   I.B_1 (T021)
+     axis b=-4.03 b*=  -4.0335 1/b*= -0.2479  m_i=1  (b_i-b_j)(b_i-b_k)=  +30.477  -> elliptic;  rule sign=+1  agree=True
+     axis b=-2.11 b*=  -2.1122 1/b*= -0.4734  m_i=0  (b_i-b_j)(b_i-b_k)=  -26.786  -> HYPERBOLIC;  rule sign=-1  agree=True
+     axis normal  b*= +11.8294 1/b*= +0.0845  m_i=2  (b_i-b_j)(b_i-b_k)= +221.152  -> elliptic;  rule sign=+1  agree=True
+   random triples: failures of the sign rule = 0
+   number of saddles of 1/b on the sphere per triple is always 1; of b: always 1; they coincide iff all b_i have one sign
