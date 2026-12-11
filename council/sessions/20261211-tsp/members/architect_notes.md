@@ -202,3 +202,25 @@ corollary of M (my proposal: one Theorem M with two corollaries, K keeps its nam
 conjecture entries for R_n, Z0, FKS(i) if not added by others; verified entries for audited paper results of T030-T035 (check
 what Skeptic/Craftsman already recorded: V-119..V-122, C-085..C-087, D-064..D-069 exist).
 Lean not done from my queue: Gluing Lemma; envelope connectivity with a vertex type; hierarchical odd-cut; inequality form of Theorem M.
+
+## After T041 (write-up draft) -- written 2026-12-11
+
+Turn appended as **T041** (kind writeup); text work/architect_T041_writeup_turn.md. NOTE: the Coordinator's label
+"audit pending T041" meant the SKEPTIC's audit, but MY turn took number T041; the audit (files work/skeptic_T041_*)
+will have a later number. The legend of writeup.md says so. When folding verdicts in, replace the label row by row
+and cite the audit's real turn number.
+
+writeup.md (67 KB) structure: legend; story; §1 target; §2 setting; §3 results = Theorems 1-14 (1 two-parity, 2 Half-root,
+3 Subdivision, 4/4H odd-cut, 5 Parity, 6 Theorem M with (3a) matching-cut-free and (3b) Theorem K, 7 necklaces/square
+parity/vertex criterion, 8 rooted form, 9 Gluing + hierarchy>=compactification, 10 cycle-cut normal form HC/HC0/Fr with (Max),
+11 G3/D/C3/D_H, 12 three-pairings, 13 structural lemmas, 14 Lemma N/NB/Theorem T); §4 conjectures; §5 refutations (10 items);
+§6 Lean; §7 certification (21 rows); §8 novelty; §9 open + Programmes A (PL), B (TF by exchange), C (PP); §10 credits.
+
+Single-reader rows to update after the audit (§3.0): Thm 1 "if" + Cor 1', Thm 2 (+ consequences in §3.5, Prop SO),
+Thm 4H, Thm 7 (a)(b)(c), Thm 8(b) Half-root reading, 8(c) corollary of Thm 1, 8(d) HT(3/2) [NOT on the audit list],
+Thm 9(b), Thm 11, Thm 12, Thm 14, root-row lift of compactified R (§4 row 1, §7 row 12), PL => HT-R, minimax remark,
+"independence gives exactly 3/2", (r-1)/r necklace bound, Lemma TC [NOT on the audit list].
+Notebook added: V-129, V-130, C-091 (single-reader proofs; promote entry by entry), C-092 (PL + PP).
+Lean build re-run OK at draft time. Not re-run: leancheck --axioms (last at T038).
+Least-sure list is in the T041 turn (11 items). If the review round asks: Craftsman to confirm §7 counts
+("about 145,000" not re-added by me); Scholar for novelty of Thms 2, 7, 11, 12, T, SO (not searched).

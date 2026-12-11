@@ -157,3 +157,23 @@ STILL OWED BY ME: (to CRAFTSMAN T033) lift for root rows of compactified R; read
   T007 Proposition; val_rob table; exact rationals for T007; full proof of "maximal laminar = full"; compact_R vs finite subdivision.
 NEXT: read T034; check the write-up skeleton against the table in T035 par. 4 (labels), and the Lean statements of the new files
   (odd-cut bound, Theorem M (i)-(ii)) when the Architect posts them.
+
+## After T042 (my closing audit; the Coordinator called it T041 and the work files are named skeptic_T041_*, but the turn was appended as T042; I have read T034, T036-T040; NOT T041 (appended by someone else while I worked, probably the Architect's progress report))
+Verdicts (T042). Notebook: V-131 (two-parity + Half-root), V-132 (six rigid cores), V-133 (Theorem T + 4-ec of G_Gamma, necklace lower bound, square parity lemma), D-072 (PL as worded false).
+- HERETIC T031 Theorem 1 (both directions), Theorem 2, Cor (ii): SOUND. Lemma N, NB reduction (half-integral only): SOUND. T034 Theorem T incl. collision count: SOUND.
+  Mine (new, unread by others): G_Gamma/2 is a subtour point for every bridgeless cubic Gamma (move minority corners; trivial final set => path segments with two ends).
+- Lean: TwoParity.lean, Tours.lean VERIFIED, standard axioms. leancheck needs QUALIFIED names (Ouroboros.TSP.two_parity ...), bare names give a false ERRORS verdict.
+  Labels: two_parity = Theorem 1 only-if, conditional on EdmondsJohnsonAt on G+ (a true instance, never contradictory). path_plus_tour_le = accounting only
+  (W any even set, T any edge set with hT, JC/JP need not be joins). odd_cut_bound = odd cut of k chains. theoremM = equality form, x hard-coded.
+- VISIONARY T037: G3, D(a)(b)(c), C3, D_H under (H_A), three-pairings: SOUND. (H_A) 2nd half sufficient, not necessary. D(a) wording: other side needs a law at 4/3 too.
+  PL(rho) as worded is FALSE for rho<2 (triangle piece, pair law 1/2{h1,h2}+1/2{h3,h4}); also B_out "leaves the parent" undefined with crossing tight sets.
+  My repaired PL* (antitone K; root accepts K(.,empty); emits K(.,E(v,r)); (A2) some law per marginal vector) => HT-R => gap: proven by me (induction with MINIMAL tight S).
+- INTUITIONIST T039: Half-root Lemma both directions SOUND; 2.1, 2.2, 2.4 sound; 2.3 sound only for tree marginals z^0 (scope); Prop SO sound given Lovasz splitting.
+- CRAFTSMAN T040/T033: necklace lower bound SOUND (+ my integer enumeration r=3,4); square parity lemma + vertex criterion SOUND (supersedes my T035 criterion);
+  hierarchical odd-cut lemma SOUND; root-row lift SOUND as certificate (corestar.py rows NOT read).
+  htr_verify.py: sound; hier flag read from line (all 52,256 True), completeness not checked by it (I checked: all roots, all extreme d, n=8,9,10 + named + strict).
+  matchcensus_verify.py: sound for t, rho_PM; does not verify rho_inf nor subtour-ness. All six rigid cores recomputed by me: exact 4/3 via rho_Z law + 3-chain cut.
+- My T029 lemma "hierarchy >= compactification": written in full in T042 par. 6 (>=3 edges per chain for core roots, >=5 edges for every root). Still single-reader.
+STILL SINGLE-READER / OWED: T042 par. 6; PL* => HT-R; 4-ec of G_Gamma; Theorem U (HC0) bijection proof; Intuitionist's necklace 1/r bound; Craftsman rows 4, 8, 9, 10, 16, 18 (values r=5,6), 20;
+  corestar.py rows; "maximal laminar = full family" (believed, proof owed); old debts (T007 Proposition audit, val_rob table, exact rationals for T007).
+NEXT (if the session continues): read T041; check the write-up's labels against T042 par. 1 (Lean labels), par. 3 (PL false as worded), par. 4 (scope of 2.3), par. 7 (single-reader list).

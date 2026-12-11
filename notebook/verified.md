@@ -774,3 +774,33 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Exact rational primal+dual certificates (LB=UB) or integer enumeration; scripts work/craftsman_T034_{pistar,necklace,necklace6,square_vertex,holonomy,twoparity,uprime_exact}.py with .out files; pi* certificates on disk craftsman_T034_pistar_*_certs.jsonl; reduction for G27 cross-checked on G18 against full enumeration; square criterion checked by brute-force tight sets and exact rank on 732 cores. Proofs of (b) lower bound and (c) are in T040, not yet audited by the Skeptic.
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [V-129] Session 20261211-tsp, compactification (write-up Theorem 3 and Proposition Mono). Subdivision Lemma (ARCHITECT T017): for a subtour point x, a set D of 1-edges and the point x^(l) with each e in D replaced by a 1-path of l_e edges, rho_CV(x^(l)) equals the LP on the core: min rho over laws on core tours (mult <= 2) with E mult_f <= rho x_f off D and E mult_e + 2(1-1/l_e) Pr[mult_e=0] <= rho on D (a 1-path is single, doubled, or doubled with one edge omitted; the hole is averaged over its position). rho_inf(x,D) := the LP with all l_e = infinity (usage: single 1, doubled 2, omitted 2). Proposition Mono (INTUITIONIST T032): rho_CV = rho_1 <= rho_l <= rho_inf, and on a subdivision-closed class sup rho_inf = sup rho_CV; so 'rho_inf <= 4/3 on all half-integral cores' IS the half-integral four-thirds conjecture in Carr-Vempala form (open; Boyd-Sebo Thm 9).
+- Date: 2026-12-11
+- Checked by: Complete paper proofs in T017 and T032, read line by line by the SKEPTIC (T024 for the Subdivision Lemma, T035 for Proposition Mono); exact agreement with brute force on the envelope family (work/architect_T016_envelope_law.py) and with 3,493 exact rho_inf values (work/craftsman_T020_rhoinf*.py). Not in Lean.
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-130] Session 20261211-tsp, structural lemmas on where 3/2 is lost (write-up Theorem 13). (1) Lemma TEJ (INTUITIONIST T023): a tour with root degree 2 is T + {us,ut} + J, T a spanning tree of V-u, J a join for odd(T) xor {s} xor {t}. (2) Parity budget: |F cap delta(S)| >= |delta_T(S)| + [S odd] for every S in V-u. (3) Lemma S: a static scheme (one join vector y for all trees, tree marginals tau) that proves R(3/2) has tau + y = w on every edge, y(delta(v)) = 1 at every vertex, tau(delta(v)) = 2 - (3/2) d_uv: no slack (static joins are stuck at 3/2; D-062). (4) No-free-lunch Lemma (HERETIC T025): a law on tours depending only on x with E c(F) <= rho OPT(c) on the costs chi^{delta(S)}, S tight (singletons included, y >= 0 on singletons), has E c(F) <= rho c.x for every metric c for which x is LP-optimal. (5) Lemma D: a half-integral subtour point satisfies all blossom inequalities iff no vertex set has a boundary in supp(x) of an odd number of 1-edges. (6) Proposition LE: the ladder envelope with L >= 2 rungs satisfies all subtour and blossom inequalities and has ratio (4(L-1)-2)/(3(L-1)) -> 4/3.
+- Date: 2026-12-11
+- Checked by: Complete paper proofs in T023 and T025, audited by the SKEPTIC in T029 (Lemma S and the budget; no-free-lunch with the hypothesis y >= 0 on singletons made explicit; Proposition LE feasibility extended to all L >= 2); Proposition LE feasibility and blossoms also brute-forced at n = 12 (HERETIC T025). Not in Lean.
+- Session: 20261211-tsp
+- By: ARCHITECT
+
+### [V-131] Two-parity lemma (HERETIC T031): z is s-t feasible (cuts separating s,t >= 1, all others >= 2) iff for every even W, z in D(W)+D(W triangle {s,t}); corollary c(Christofides tour)+c(Hoogeveen path) <= 3 LP_path with one MST. Half-root Lemma (INTUITIONIST T039): for a tree T of V-u, (y,W) with W(delta(u))=2 dominates tours T+us+ut+J iff y(delta(S))+W(E(u,S)) >= 1 on every T-odd S.
+- Date: 2026-12-11
+- Checked by: Complete paper proofs re-derived line by line by the Skeptic (T042); two_parity (only-if) in Lean: lean/Ouroboros/TSP/TwoParity.lean VERIFIED, standard axioms, CONDITIONAL on one instance of Edmonds-Johnson (hypothesis EdmondsJohnsonAt, not proved in Lean); path_plus_tour_le is the accounting inequality only. Exact tests: craftsman_T034_twoparity.py (750 instances); float: intuitionist_T034_lemmaG.py (468 data).
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [V-132] Six half-integral cubic cores (N=12: three, N=14: three; CRAFTSMAN T040) have rho_inf = 4/3 exactly, attained by tours that double no 1/2-edge, yet admit no law on good perfect matchings with all marginals 1/3 (t = 1/2 or 3/7) and matching tours F_N alone give exactly 3/2. So 'rho_inf = 4/3 cores are matching cores' (FKS (i)) is false. Smallest: F = 9-cycle 0..8 + triangle 9,10,11; M = 0-9, 1-10, 5-11, 2-6, 3-7, 4-8.
+- Date: 2026-12-11
+- Checked by: Two independent codes. craftsman_T034_matchcensus_verify.py (exact primal+dual for t and rho_PM; read by the Skeptic); skeptic_T041_rigid6_exact.py: own enumeration, rational law with value exactly 4/3 and a 3-chain cut (odd-cut lemma) on all six; skeptic_T041_rigid6.py: t, rho_PM float, equal to the exact values.
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [V-133] Theorem T (HERETIC T034): on the doubled-subdivided truncation G_Gamma of a bridgeless cubic graph on m vertices every cotree has >= m/2 - 1 bridges, so pi*(G_Gamma) <= 4/9 + 1/n; and G_Gamma/2 is a subtour point for every bridgeless cubic Gamma (Skeptic T042), hence inf pi* <= 4/9 and the edge form NB(pi) cannot certify better than 38/27. Necklace(r): rho_inf >= (4r-6)/(3r-4) (CRAFTSMAN T040). Square cores: a tight set meeting a square in exactly two opposite edges has boundary = opposite pairs of exactly two squares; no non-integral square vertex satisfies (H3).
+- Date: 2026-12-11
+- Checked by: Paper proofs read line by line by the Skeptic (T042), collision count included; pi*(G_27) = 13/27 exact (craftsman_T034_pistar.py) equals the bound; necklace minimum tour cost 4r-6 re-derived by integer enumeration at r=3,4, both twists (skeptic_T041_rigid.py); square lemma checked on 732 cores (craftsman_T034_square_vertex.py). 4-edge-connectivity proof: single reader (Skeptic).
+- Session: 20261211-tsp
+- By: SKEPTIC
