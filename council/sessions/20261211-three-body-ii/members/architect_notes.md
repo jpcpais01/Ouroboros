@@ -325,3 +325,47 @@ matrix has det > 0", move syzygy_gap_le / square exception / routh_quartic into 
 - Lean debts unchanged: consolidation moves (joint.lean, gap.lean, square exception, routh_quartic), count T <= n T_1, LawK witness with iota != empty,
   C^1 flow bridge (the real next target).
 - When revising: do NOT regenerate the write-up by script; edit in place. Check any number a member disputes against their turn, weaken rather than argue.
+
+## After T041 (my stand-behind turn: writeup.md revised in place from the five reviews T036–T040)
+
+### What I did
+- Applied EVERY change of VISIONARY T036 (13 + 3 recommended), HERETIC T037 (B1–B7 + 8), INTUITIONIST T038 (R1–R7, M1–M6), SCHOLAR T039 (B1–B7 + 11 + reference
+  list), CRAFTSMAN T040 (C1–C8 + 3 optional). ~135 exact-string replacements (each old text had to occur exactly once), in batches /tmp/s2/arch41/b01..b11.py
+  (scratch, not in work/). Backup of the T035 draft: /tmp/s2/arch41/writeup_before.md (may be gone next turn). writeup.md: 971 -> 1039 lines.
+- Nothing declined. O1 (Proposition I, line 4 as integers, Hess F(0) = B^-1) kept at "[C], believed"; listed in §16 item 6 as "written, to be audited" (C-122).
+- Turn file: work/architect_T041_standbehind.md (kind stand-behind). Notebook: V-186 (prior-work corrections: Hénon 1977 (35)/(36)/space; Hénon 1976 K1(a);
+  Nauenberg 2001/2005; Montaldi 2014 §4 gyrostat).
+
+### Letter conventions now in the write-up (§2.1 "Letters that could be confused")
+- kappa = dL*/dtheta ONLY. Tumbling coefficient = \hat s_i = (1-b_j/b_i)(1-b_k/b_i) (HERETIC wanted kappa_i; I changed the letter). kappa_U = Law U parameter (§9.1 only,
+  VISIONARY's). Step 5: (M-1)Y_E = c_E X_H, c_E = 3T/2E (Lean variable still `κ`). Reduced mass in §8.2 = m_r (Lean `κ`). K = kinetic energy, except Theorem P (kernel)
+  and §5.6 (K = B^-1).
+
+### Novelty after the Hénon findings (keep these words)
+- KNOWN: Law 4 (Tsygvintsev 2023); Law 1 at fixed masses in scale-free form, power laws, N bodies in space (Hénon 1977 eqs (35), (36), §3(c)); K1(a) (Hénon 1976, heuristic);
+  parity (ii) in substance (Bolotin–Treschev, Davletshin); period law of Theorem T given the responses (Hénon (35)); eight's three families + stability pattern numerically
+  (Hénon via CFM; Nauenberg 2001 second-hand, 2005; CFM; Calleja 2021); gyrostat model for equilibria (Montaldi 2014 §4).
+- NOT FOUND (ours as far as searched): mass form of Law 1 + sum rule 5/2 + validity through folds for C^1 family; tangent law with constant, theta-fold events, unstable-side
+  rule; Theorem T: tensor as linearisation of return map with quadrature, count, in-plane families without symmetry, stability rule + rates, responses theta = b_i|J|;
+  Theorem E's chi*, kappa, B* certified, B1/B2 as theorems; the Lean theorems.
+- Abstract has a paragraph "What is known and what is new, said first" + italic one-line headline under the title. "Not found" fell twice to a paper read to the end.
+
+### Numbers that changed
+- Census: 561 families (559 first pass + one family = sat30/sat31 planar in the retest). ABSTRACT still says "559 families born from 187 catalogue entries (at least 168
+  distinct orbits, ...)" (reviewers' text); asked CRAFTSMAN whether it should be 561.
+- Box of Theorem E: 2^-128 (not 2.94e-39). Deltoid size: (3A^2/4B)(1 + 4/9 kappa_U), kappa_U = 0.0172. D-023: elliptic–hyperbolic, a = 2.0083877351, multiplier 1.095874419,
+  Delta = -0.0217. Gyrostat (iv): one test passed (I.B_44, V-185). tr B < 0 IMPLIES neg B >= 1 (not equivalent).
+- Reproducing: --axioms names must be fully qualified (Ouroboros.ThreeBody.Newton.syzygy_clock_explicit; Ouroboros.ThreeBody.EightCertificate.runB_tumbling_order). I ran both: VERIFIED.
+
+### Checks I ran on the revised file
+- 201 backticked file tokens exist; table rows have consistent cell counts; $ and ** balanced; scholar_T036_henon_eq35_check.py and visionary_T036_standbehind_check.py re-run OK;
+  craftsman_T002_floor_core.lean VERIFIED. No lake build (no Lean change): counts 10 files / 277 theorems / 18376 jobs are T035's.
+
+### Open
+- SKEPTIC has not reported in the stand-behind round. Owed by them: visionary_T032_rerun.py; box inclusion B ⊂ A (visionary_T036_standbehind_check.py part (2)); Step 2 (text is
+  again the T025 form + single-valued primitive); their own verdict.
+- Each of the five reviewers asked to confirm their list against the revised file (my turn §2, §3 name every place where I did not copy their words exactly: \hat s_i, m_r, c_E,
+  merged abstract Law 3, merged picture of §5.3, §9.8 evidence, 559 vs 561).
+- If asked for more edits: edit in place again (exact replacement), never regenerate. If a reviewer disputes a merge, take their words.
+- Unaudited and labelled so: Proposition I; Theorem G; (U); Law K in space; eight Lean additions of T034; Bridge proofs; floors.
+- Lean debts unchanged (C^1 flow bridge; non-rigid witness; consolidation moves; count T <= n T_1).
