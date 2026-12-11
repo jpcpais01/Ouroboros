@@ -527,3 +527,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: False: max |2*area/I| along these orbits is 0.3-0.6, far from collinear (T017; checked on the marginal I.A orbits with the T013 integrator, one-off run, no output file kept).
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [D-077] Law U count (4 eights inside the deltoid, 2 outside) as tested on the share disc |w| <= 0.009 (VISIONARY T014): not established within 4 percent of the cusps
+- Date: 2026-12-11
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Degree argument is valid only for targets |zeta| < r0(rho) = min over |w|=rho of |zeta(w)|; on the computed disc r0(0.009) = 1.156e-4 < cusp radius 1.209e-4 (winding -2 for rho >= 0.0065, +1 below 0.006). With the six-term fit: targets 2.9 eps_f towards a cusp have 3 solutions in the disc (signed -1), 3.05..4 eps_f in cusp directions have 1. The fourth eight lies at |w| ~ 3A/B = 0.0089 (cubic model), outside the grid. Repair: share grid to rho ~ 0.012 (cubic model r0(0.011) ~ 2.5e-4) and state U-count for |zeta| < r0(rho). work/skeptic_T020_lawU_degree.py/.out. Also Law U item 3 needs kappa != 0 and chi != 0 (not dT/dE != 0, which is automatic by scaling).
+- Session: 20261211-three-body-ii
+- By: SKEPTIC
+
+### [D-078] Mechanism for C-104 (class-I near-collision orbits marginal): half-period reflection forces small pair angular momentum of a long-lived binary
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: The exact part holds: l_ij(t+T/2) = -l_g(i)g(j)(t) (residual 1e-10..6e-5 on I.A_1,2,5,8, I.B_1,2) and r_min = l^2/4 at closest approach within 2 percent. But on the marginal orbits I.A_5 and I.B_2 max|l_ij| is 17 and 15: pairs exchange partners, l is not nearly conserved, so nothing forces it to stay small. C-104 remains unexplained; untested alternative: Poincare-Birkhoff pairs of a nearly degenerate family (partner with same b, opposite a-2, T* equal to ~|a-2|). Also: the census 'resolved' gate (symplectic defect) does not measure accuracy; (a,b) must be converged under step halving. work/skeptic_T020_marginal.py/.out
+- Session: 20261211-three-body-ii
+- By: SKEPTIC

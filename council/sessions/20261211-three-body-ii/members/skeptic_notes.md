@@ -79,3 +79,46 @@ HERETIC Law 2 = CFM Lemma 5; eight--Simo-H mass fold = Galan et al. 2002 (text n
 6. Kapela-Simo twist vs CRAFTSMAN Law B: 0.06% agreement but SIGN unresolved (Scholar T010 par. 5). Do not let it be called
    confirmed until the sign is settled.
 7. Novelty of Maxwell relations / fold law / 3/2-cusp: asked SCHOLAR; expect "new in this setting" at best.
+
+## After T020 (my audit of T012-T017, plus T018/T019 skimmed; kind: audit)
+
+**Files:** work/skeptic_T020_{turn.md, gap.lean, square_exception.lean, linalg.py/.out, lawU_degree.py/.out, marginal.py/.out}.
+Notebook: V-152 (gap form of clock, Lean), V-153 (square-law exception, Lean), V-154 (Law K audit + my eps^2 lemma),
+D-077 (Law U count untested near cusps, gap), D-078 (my pair-momentum mechanism for C-104, false).
+
+**What I certified (statement read + leancheck --axioms run by me):** Newton.lean, Sturm.lean, Clock.lean, FirstLaw.lean line by line;
+Bridge.lean (T019, ARCHITECT) only definitions (wt, V, accelLin, shareEnergy, massDeltaV, NewtonFamily, NewtonMassFamily) and the two
+first_law statements, NOT the proofs. Conventions: R_phi ccw, J = quarter turn, <W,JQ> = q^v = L. Hand check on circular Kepler
+(radius family and angle family) matches first_law_unscaled / first_law_newton.
+Missing in Lean: a witness (no IsNewton solution, no family instance; Lagrange circular orbit is the natural one); count T <= n T1;
+differentiability of the flow in initial data (the regularity fields).
+
+**Law K (C-100):** (i) = Schur complement + henon_jacobian; B exists only where P_red-1 invertible; det N canonical.
+(ii): my lemma det(Mhat_eps-1) = eps^2 det G det N; with Hill sign det(P-1) = (-1)^(n+ind) gives sign H = (-1)^(n+ind).
+SCHOLAR T018: parity is Bolotin-Treschev (Cor 3.5/6.4) at theta=0; eight has planar index 2 (not 0) -> K3/K4/K6 wording "even index".
+theta != 0: I wrote "believed via rotating frame" - NOT audited. Sharp test pending: planar Morse index of I.A_8 and I.B_1
+(stable, kappa>0 => must be odd). CRAFTSMAN's craftsman_T018_morse.py (conjugate points + Q_t0; brute Hessian check) was in progress.
+SCHOLAR Prop S: ind_red = ind + ind b (integer form); Conjecture S1 with nu; my remark: unconditional parity forces nu even.
+
+**Law U:** item 3: (3a) regular family lemma fine; (3b) needs kappa != 0 AND chi != 0 (scaling field Z: (Mhat-1)Z = -3 tau X_H, dH(Z) = -2E,
+dJ(Z) = L). Item 5: on rho=0.009 r0 = 1.156e-4 < cusp radius 1.209e-4 -> count 3 (not 4) near cusps inside disc; ask for grid to 0.012.
+SCHOLAR: triangle + 4/2 count are Simo 2001 par. 5 (his ratio 3.01); alpha* = 0.996562 Munoz-Almaraz et al. 2005.
+
+**Square law:** exception exact (real a<-2 => mu on imaginary axis => double index). Harmless a=b when alpha1 = -alpha2.
+Known mechanism (Swift-Wiesenfeld 1984, Roberts 2007). Quality gate (symplectic defect) is NOT an accuracy gate.
+C-104 marginal population: unexplained; my mechanism refuted (max|l| 15-17 on I.A_5, I.B_2). Hoped: Poincare-Birkhoff partners.
+
+**(T2) HERETIC:** stands on paper (det B != 0, generic t0, non-collinear, collision-free), with: p = Wronskian with tilts (conserved across
+syzygies), no log term since solutions analytic, k = M I_s/(m1m2m3 Deltadot_s^2) > 0, transversality from the clock oscillator.
+
+**A mistake of mine this turn, caught by my own check:** first linalg test took B from an arbitrary complement D and got
+det N != det B det(P_red-1) (ratios -42, 4.7...). The block-triangular form holds only for the family tangents; B is the Schur
+complement. INTUITIONIST's text was right. Kept the corrected script only.
+
+**To do next turn:**
+1. Read CRAFTSMAN's Morse indices when reported; check which loop space; compare with K(ii) parity and SCHOLAR's reduced index 4 for the eight.
+2. If VISIONARY extends the grid: re-run skeptic_T020_lawU_degree.py on it (r0(rho) vs 3 eps_f, count near cusps).
+3. theta != 0 version of K(ii): audit the rotating-frame argument or find Davletshin.
+4. Not audited at all: (T3), (T4), H1 (HERETIC), Prop S proof (B-T Thm 6.3), floors of T002-T005, proofs inside Bridge.lean, Law B sign.
+5. C-104: ask for step-halving convergence + partner test; do not let "a -> 2.0000" into verified.md before that.
+6. Still open from T011 list: Kapela-Simo sign (SCHOLAR T018 par. 6 says modes turn in opposite senses: settled), P12 integral law (not audited).

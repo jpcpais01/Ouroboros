@@ -1,0 +1,16 @@
+I.A_152: closure 9.3e-11; prediction 2-c = -0.45 theta^2
+   theta=0.005 res=4e-11  (2-c)/theta^2 = -0.46846   L*/theta = -0.019680  a=+32.614158 b=+1.501212
+   theta=0.010 res=2e-10  (2-c)/theta^2 = -0.53120   L*/theta = -0.020326  a=+34.303467 b=-3.124330
+ ** On entry to DLASCL parameter number  4 had an illegal value
+ ** On entry to DLASCL parameter number  4 had an illegal value
+I.A_152 failed: SVD did not converge in Linear Least Squares
+I.A_187: closure 1.6e-10; prediction 2-c = -0.63 theta^2
+   theta=0.005 res=2e-10  (2-c)/theta^2 = -0.62886   L*/theta = -0.044532  a=+72.705838 b=+12.502781
+   theta=0.010 res=2e-10  (2-c)/theta^2 = -0.62949   L*/theta = -0.044532  a=+72.716581 b=+12.513311
+   theta=0.020 res=8e-11  (2-c)/theta^2 = -0.62928   L*/theta = -0.044530  a=+72.759588 b=+12.555507
+   theta=0.040 res=3e-10  (2-c)/theta^2 = -0.62884   L*/theta = -0.044524  a=+72.932228 b=+12.725529
+I.B_44: closure 1.6e-11; prediction 2-c = -0.018 theta^2
+   theta=0.005 res=2e-11  (2-c)/theta^2 = -0.01761   L*/theta = -0.030171  a=+2.040343 b=+1.848064
+   theta=0.010 res=3e-11  (2-c)/theta^2 = -0.01780   L*/theta = -0.030182  a=+2.041578 b=+1.847669
+   theta=0.020 res=7e-12  (2-c)/theta^2 = -0.01872   L*/theta = -0.030226  a=+2.046534 b=+1.846054
+   theta=0.040 res=6e-11  (2-c)/theta^2 = -0.02199   L*/theta = -0.030386  a=+2.066558 b=+1.839188

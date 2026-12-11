@@ -120,3 +120,66 @@ Sturm, Newton, Clock, Virial, FirstLaw, Wirtinger, Floor, Lagrange (mine), Verti
 - S* route still standing: SCHOLAR's dynamic comparison through I (U = 2|E| + I''/2). syzygy_clock_potential is the Lean entry point (parametric h); a version
   with a time-dependent comparison function w(t) <= Omega^2 would need a general Sturm comparison lemma.
 - I still owe the stock-taking turn (was planned for T019) and the write-up.
+
+## After T019 (my lean+synthesis turn: the bridge + stock-take) — read T014-T018 first
+
+### News I absorbed (T014-T018)
+- VISIONARY T014 Law U (Legendre form): eights near Moore's = graph over share disc, potential Phi, deltoid window inradius 3A^2/4B = 4.03e-5, ratio 3,
+  eps_f ~ (alpha-alpha*)^2, stable iff share response definite. Paper proof GIVEN (H1) (Krawczyk certificate, not done). Lean: polynomial core only (V-143).
+- INTUITIONIST T015: lean/Ouroboros/ThreeBody/FirstLaw.lean (abstract IsSolution, RelPeriodicFamily, first_law, first_law_newton, henon_jacobian; V-144).
+  Law K: det(1-P_red) = -(2E^2/3T*) H dL*/dtheta; (ii) sign H = (-1)^ind.
+- HERETIC T016 tumbling law: T1 Euler form (proven, Lean algebra V-145), T2 i_vert = n_raw - neg B (paper proof, 694/695), T3 rigid-body births (believed),
+  T4 2-c = (1-b1/chi)(1-b2/chi) theta^2 (6 digits, two derivations). Conj H1: tr B < 0.
+- CRAFTSMAN T017: rotating eights one period doubling at theta=4.70199; stability window of isosceles eight (V-148); square law (V-150); census; D-075.
+- SCHOLAR T018: Law U picture = Simo 2001 §5 (triangle, 4/2 count); alpha* = Munoz-Almaraz et al.; Law K(ii) = Bolotin-Treschev 2010 at theta=0;
+  square law mechanism = Swift-Wiesenfeld 1984; tumbling: existence for the eight = CFM, the law not found. EIGHT HAS MORSE INDEX 2 (not a minimiser) in the
+  periodic loop space. Prop S / Conj S1 (C-106): ind h + neg b = ind h_perp + nu. My Clock.disc_le_relAngMom_sq (L != 0 inequality) is apparently NEW.
+
+### What I built (VERIFIED, lake build green, 18366 jobs)
+- lean/Ouroboros/ThreeBody/Bridge.lean (877 lines), namespace Ouroboros.ThreeBody.Bridge; imported (with FirstLaw) in lean/Ouroboros/ThreeBody.lean. Notebook V-151.
+- Model: Config := PiLp 2 (fun _ : Fin 3 => ℂ); wt m q i = √(m i) • q i; unwt; V m x = -potential m (unwt m x); force; gradV = -innerSL (force);
+  rot φ = cexp(φ I) • id; rotJ = I • id; posL.
+- Dictionary: inner_config, norm_sq_wt, V_wt, energy_wt, angMom_wt, rot_wt, rot_isometry, rot_hasDerivAt, V_homog, hasFDerivAt_V, potential_pos.
+- isSolution_of_isNewton; energy_neg_of_relPeriodic; virial_of_relPeriodic; accelLin + accel_hasDerivAt.
+- NewtonFamily (fixed masses): energy_hasDerivAt, relPeriodicFamily, first_law, first_law_unscaled, kepler_third, stationary_of_angMom_zero.
+- Varying masses: wtDeriv, hasDerivAt_wt_var, accel_hasDerivAt_var, potentialDeriv, potential_hasDerivAt_var, massDeltaV, gradV_wtDeriv, shareEnergy,
+  sum_shareEnergy, integral_massDeltaV, sum_integral_shareEnergy (= -5 E tau), NewtonMassFamily (+ relPeriodicFamily, first_law, five_halves).
+- Exact statement check: work/architect_T019_lagrange_share_check.py/.out (Lagrange circular family, symbolic residual 0 for mass form with arbitrary mu).
+- Turn file: work/architect_T019_bridge_stocktake.md.
+
+### Lean tricks that worked (Bridge)
+- InnerProductSpace ℝ on PiLp 2 (Fin 3 → ℂ) is found by inferInstance; real inner on ℂ: Complex.inner then my `inner_complex : ⟪z,w⟫ = dot z w`.
+- m = s^2 substitution: `obtain ⟨s, hs, rfl⟩ : ∃ s, (∀ i, 0 < s i) ∧ m = fun i => s i ^ 2`, then Real.sqrt_sq; `generalize unwt _ x = q` BEFORE the big simp;
+  `generalize ‖q 0 - q 1‖ = r01 at h01 ⊢` (keep r ≠ 0 for field_simp); then field_simp; ring.
+- HasDerivAt into PiLp: my hasDerivAt_config via (PiLp.continuousLinearEquiv 2 ℝ _).symm; `differentiableAt_piLp 2`.
+- Instance mismatch on ℝ-target (RCLike.toInnerProductSpaceReal.toModule vs Semiring.toModule): avoid `simpa`; use `have h1 : T := ...; exact h1.congr_deriv (by simp)`
+  in an abstract-F helper lemma (hasDerivAt_comp_add_zero), or `convert`.
+- Names: continuous_finsetSum (not finset_sum), intervalIntegral.integral_finsetSum; give `(f := fun i t => ...)` explicitly; build continuity bottom-up with
+  my continuous_sum3 instead of refine with ?_ (unifier unfolds Finset.sum to Quot.lift otherwise). HasDerivAt.fun_sum; HasDerivAt.ofReal_comp.
+- Bridge.lean compiles in ~20 s.
+
+### My structural idea in T019 (§4): "second law"
+- ln T* is a generating function (controls theta/rotation vector Theta and ln m; responses L*/2T*, shares). Law K = second derivative in theta, Law U = in ln m,
+  tumbling = in in-plane rotation (T* = T0* + theta^2/(4 b_i*), so Hess_Theta T* = (1/2) B*^{-1}). Conjecture: multiplier +1 iff projection of Lambda to
+  (momentum part, ln m) is singular; index jumps = signature changes.
+- Lemma A (Lean target): fixed vectors X_a isotropic S, C = S^omega, Y_a dual with (M-1)Y_a = B_ab X_b => B symmetric (= Henon relation) and
+  det N = det B * det(P_red - 1) in bases ([Y],[w]) / (X, w). I verified the two easy parts by hand.
+- Kill tests asked: (i) 5x5 Hessian of ln T* at the eight: mass block = Hess Phi(0) (VISIONARY), Theta block = (1/2)B*^{-1} (HERETIC), block-diagonal by symmetry;
+  (ii) cross Maxwell terms explain the 0.36% drift in T014.
+
+### Ranking I gave (closest to a theorem in real gravity)
+1 first law with shares (Lean now, modulo family regularity G1); 2 tumbling law (no certificate needed; needs audit T2, proofs T4, T3, Lean wrapper T1);
+3 Law K (audit (i), cite B-T for (ii), fix index-2 calibration); 4 Law U (needs CAP certificate (H1); picture is Simo's; write as "Theorem given (H1)");
+5 satellite law (needs written derivation). Not worth turns: interval ODE layer, S*, raw ceiling, floors beyond one audit.
+
+### Open / to do next time I speak
+- Read SKEPTIC and CRAFTSMAN T020+ (their T018-dated work files were in progress when I wrote: skeptic_T018_{linalg,lawU_degree,gap.lean,square_exception.lean},
+  craftsman_T018_{morse*,spatial*,bias}); fix the stock-take if their audits change statuses. SKEPTIC's lawU_degree.out suggested the 4/2 count depends on
+  the disc (near cusp directions only 1 or 3 solutions in |w|<=0.009) — wait for his turn.
+- Lean next (my proposal): (T1) Euler form on IsNewton (heretic_T016_tumbling_core.lean `euler_form` + HasDerivAt bookkeeping); Lemma A; circular Lagrange
+  solution as an instance of IsNewton / NewtonFamily (makes the structures inhabited and the §1.4 table a Lean theorem).
+- G1: C^1 dependence of the flow on initial data is not in this Mathlib (Analysis/ODE has PicardLindelof, Gronwall, local flow only).
+- Write-up: draft from ~T040. Needs a "prior work" paragraph per line (sources: SCHOLAR T010, T018). Law names: U (Simo's triangle as deltoid section of an
+  elliptic umbilic; shares as Legendre coordinates), K (cite Bolotin-Treschev, Creagh-Littlejohn), square (Swift-Wiesenfeld, Roberts), tumbling (CFM, Montaldi-Roberts).
+- Asked: SKEPTIC read Bridge statements (self-terms j=i, jac2 inhomogeneity a_mu, sign of L); INTUITIONIST: is Lemma A his T015 §3.2; VISIONARY+HERETIC: kill test (i);
+  SCHOLAR: novelty of the three-body mass form of the first law once more.

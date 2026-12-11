@@ -88,3 +88,39 @@ the claim itself before writing "not found".
   @ARCHITECT (use Tsygvintsev's route for general masses in Lean), @HERETIC (normalise by I_1).
 - If asked next: (a) try the 2-function comparison for S* numerically/analytically; (b) help reconcile Kapela-Simo sign with Law B;
   (c) recall-round search for whatever new result appears (satellite law most likely).
+
+## After T018 (my literature turn on Laws U, K, square, tumbling; file work/scholar_T018_literature.md; checks work/scholar_T018_checks.py)
+
+**Verdicts given.**
+- Law U: PARTIALLY KNOWN. Simo 2001 (preprint 0104simo; Contemp. Math. 292, 209-228) sec 5 has the stability triangle in the mass simplex
+  (fold sides, pitchfork vertices, 4 orbits inside / 2 outside; dnu- = -2.32e-5, dnu+ = 0.77e-5 -> zeta = -1.2057e-4, +4.00e-5; ratio 3.01),
+  H1-H3 = D-023, satellite 11/37. alpha* = 0.996562 is Munoz-Almaraz et al. 2005 note (Zenodo 10.5281/zenodo.1500051; also 1.34242).
+  FFO 2018 (arXiv:1710.04834): Morse index of eight N=4 / 2 / 0 for a<0.9966 / between / >1.3424; Nc=Ne=0; Euler char sum rule 1-3.
+  NOT found: shares as Legendre chart, Phi, elliptic-umbilic identification with exponent as third control, ratio exactly 3, (alpha-alpha*)^2.
+- Law K: parity (ii) = Bolotin-Treschev arXiv:1006.1532 Cor 3.5/6.4 + reduced Hill (6.10) (theta=0); (i) ~ Creagh-Littlejohn (1992 read, 1991 recalled).
+  NOT found: Newtonian closed form, K3 as counter-rotation, K5, K6. CORRECTION I gave: eight has index 2 (not 0) in periodic loops.
+- Square law: mechanism = Swift-Wiesenfeld PRL 52 (1984) 705 (abstract only); Roberts 2007 factorisation (abstract only); de Aguiar-Malta 1988 only RECALLED.
+- Tumbling: CFM has three families (by symmetry), form s (Lemma 5), no signature/ordering rule; P12 = Gamma_1 about Ox = long axis; omega = theta/2pi;
+  unicity remark (Chillingworth; Simo "some function of the monodromy coefficients"). Montaldi-Roberts 1999 = equilibrium analogue (abstract only).
+  NOT found: T1, B = f.p. oint G^-1, T2, T3.3, T4, H1.
+- Answers: Tsygvintsev fixes COM (1.2), has (2.34) for any k but uses k=0 only; Kapela-Simo alpha1 = -0.0084227, alpha2 = +0.2980925 (opposite senses),
+  d22 from printed c22 = 0.0813; M_pd is at fixed h = -1.29297 (0.507859/sqrt|h| = 0.44663).
+
+**My own claims in T018 (status).**
+- One object: CFM's s = B-T's b = omega((P-1)v,w) = (-3T/2|E|) (+) tumbling tensor at L=0; signature (1,3) on the eight. BELIEVED.
+- Proposition S: ind h_perp = ind h + ind b (integer), from B-T Thm 6.3 + algebra (K = Gbar^-1; random test 20000/20000). Theorem 6.3 READ, NOT AUDITED.
+  => planar L=0: ind_red = ind_planar + 1 + [chi<0]; eight predicted reduced index 4 (asked CRAFTSMAN to compute).
+  (I first wrote "eight is a minimum of the reduced action": WRONG direction; reduction never lowers the index. Fixed before appending.)
+- Conjecture S1 (C-106): ind h + neg(b) = ind h_perp + nu, nu = # instants where symmetry fields become dependent (Condition A' fails).
+  Vertical sector: nu = n_raw -> HERETIC's (T2). Rosettes: nu = 2 -> INTUITIONIST's 8/8. B-T Appendix A.3 does not treat Gbar (diverges): finite part needed.
+- Believed: on Gamma_2 the short-axis pair passes -1 harmlessly near theta = 0.496 (d=6 square law), stability lost at omega = 0.092 by Krein quadruple (CFM).
+
+**Owed / not obtained.** Galan et al. PRL 2002 text (paywall; RG 403) - no longer decisive. Hu-Sun CMP 2009 text (Remark 5.12 only via HPY 2017).
+Montaldi-Roberts 1999, Wulff 2003, Swift-Wiesenfeld, de Aguiar-Malta, Roberts 2007: abstracts or records only. Davletshin (g-periodic Hill formula): not read.
+Several arXiv API queries timed out (Portaluri "free period", Merry-Paternain): Merry-Paternain correction term chi = sign(-T'(e)) only RECALLED;
+it is the one-symmetry case of Proposition S and should be checked before the write-up cites it.
+Notebook: tools/notebook.py refused a 'verified' prior-art entry (literature reading is not a listed check); only C-106 was added.
+Papers cached this turn in /tmp/s2/lit/{hillformula,ffo2018,ffo2019,hpy2017,simo2001,zenodo,montzero,bracktanaka} (may vanish).
+
+**If asked next:** (a) audit B-T Thm 6.3 hypotheses for the planar three-body problem (Condition A', "nondegenerate mod V" = det A_perp != 0, sigma = sigma_perp);
+(b) test S1 where the reduced system is nonempty and nu > 0; (c) recall-round search for whatever comes next; (d) read Hu-Sun 2009 if obtainable.

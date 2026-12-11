@@ -1,0 +1,9 @@
+choreography check: max |q_perm(i)(t+shift) - q_i(t)| = 1.6e-11 with perm (1, 2, 0), shift 400/600 of a period
+lowest eigenvalues / h: [-7.3660e-02 -7.3660e-02 -2.0000e-04 -3.0000e-05  1.6200e-03  1.6200e-03
+  9.3329e-01  9.3329e-01]
+  mode 0  eig/h = -0.07366   |choreographic part|^2 = 2.31e-22   <v, sigma v> = -0.5000  (cos 120 deg = -0.5: the 2-dim rotation sector)
+  mode 1  eig/h = -0.07366   |choreographic part|^2 = 2.44e-21   <v, sigma v> = -0.5000  (cos 120 deg = -0.5: the 2-dim rotation sector)
+  mode 2  eig/h = -0.00020   |choreographic part|^2 = 1.00e+00   <v, sigma v> = +1.0000  (cos 120 deg = -0.5: the 2-dim rotation sector)
+  mode 3  eig/h = -0.00003   |choreographic part|^2 = 1.00e+00   <v, sigma v> = +1.0000  (cos 120 deg = -0.5: the 2-dim rotation sector)
+  mode 4  eig/h = +0.00162   |choreographic part|^2 = 9.31e-18   <v, sigma v> = -0.5000  (cos 120 deg = -0.5: the 2-dim rotation sector)
+  mode 5  eig/h = +0.00162   |choreographic part|^2 = 9.96e-18   <v, sigma v> = -0.5000  (cos 120 deg = -0.5: the 2-dim rotation sector)

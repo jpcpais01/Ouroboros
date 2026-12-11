@@ -740,3 +740,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [C-106] Index law with symmetry degeneracies (SCHOLAR T018, Conjecture S1): for a periodic orbit of a Lagrangian system with commuting symmetry fields, ind h + neg(b) = ind h_perp + nu, where b(v,w)=omega((P-1)v,w) on ker(P-1)^2 (CFM's form s; planar block = Henon matrix; at L=0 b = (-3T/2|E|) + HERETIC's tumbling tensor), h_perp is the Routh-reduced second variation, and nu is the number of instants per period at which the symmetry fields become linearly dependent (Bolotin-Treschev's Condition A' fails; Gbar read as a finite part). For the two tilts of a planar orbit nu = n_raw (syzygies); for (time, rotation) of a central-force rosette nu = 2 (apsides); for a planar L=0 three-body orbit nu = 0 and ind_red = ind_planar + 1 + [chi<0] (eight: predicted reduced index 4).
+- Date: 2026-12-11
+- Evidence: nu=0: follows from Bolotin-Treschev Thm 6.3 by two lines of algebra (ind(S-G)-ind(S G^-1 S - S)=ind S, random test 20000/20000 in work/scholar_T018_checks.py), theorem read not audited. nu>0: agrees with HERETIC T016 (T2) on 694/695 Li-Liao orbits and with INTUITIONIST T015 rosettes 8/8 (their numbers, not recomputed). Untested: nonempty reduced system with nu>0; the eight's reduced index.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SCHOLAR
+
+### [C-107] Hill parity lemma with the degeneracy kept (proves Law K (ii) modulo the Morse index theorem): for a monodromy M=[[A,B],[C,D]] in (xi,pi) on R^{2n} with det B != 0, S = C+(D-1)B^{-1}(1-A) symmetric, k = dim ker S: ker(M-1) = {(xi, B^{-1}(1-A)xi): S xi = 0} and sign det of beta(u,v)=omega((M-1)u,v) on V/ker(M-1) equals (-1)^{n-k} (-1)^{neg S} sign det B = (-1)^{n-k+ind}. Planar N-body, centre of mass removed: n=2N-2, k=2, so sign H = (-1)^ind.
+- Date: 2026-12-11
+- Evidence: Paper proof in T020 section 1.3 (coordinates (xi, eta=(A-1)xi+B pi): beta is block triangular with diagonal blocks -S and B^{-1}); NOT audited. Numerics: factorisation residual 1.6e-11, S symmetric to 1e-12, sign on 173/173 orbits (work/craftsman_T018_hill.py). Lean brick: block determinant identity.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-108] Iterate index of the figure-eight: ind(8^k) = 4k + 2 floor(k a1) + 2 floor(k a2) for all k >= 1, with a1 = -0.008422725, a2 = +0.298092529 (Kapela-Simo's signed rotation numbers); planar Morse index of the k-fold eight on kT-periodic loops. Mean index 4 + 2(a1+a2) = 4.579340.
+- Date: 2026-12-11
+- Evidence: Checked at 40 values of k (1-24, 30, 40, 47, 57, 104, 116-122, 236-239), two base points each, including the predicted anomalies at k=119 and k=238 where the increment drops to 2 (540->542, 1084->1086; a1>0 would give 6). Formula guessed from k<=24, then tested. Mechanism (Bott iteration, each pair turning 1+a_i times, symmetry blocks -2) believed, not derived. work/craftsman_T018_iterates.py, _iterates2.py (.out).
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN

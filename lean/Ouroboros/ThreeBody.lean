@@ -9,6 +9,8 @@ import Ouroboros.ThreeBody.OddPeriod
 import Ouroboros.ThreeBody.Sturm
 import Ouroboros.ThreeBody.Newton
 import Ouroboros.ThreeBody.Clock
+import Ouroboros.ThreeBody.FirstLaw
+import Ouroboros.ThreeBody.Bridge
 
 /-!
 # Three-body problem (session 20261210-three-body): Tier I, combinatorial and algebraic core
@@ -44,4 +46,11 @@ import Ouroboros.ThreeBody.Clock
 * `Ouroboros.ThreeBody.Clock`    : the syzygy clock (Tsygvintsev 2023, Thm 2.1), all positive masses: a
   collision-free solution with `P = 0`, `L = 0`, `E < 0` has a syzygy in every closed window of length
   `√2 π Σ(m) |E|^{-3/2}` (`3π |E|^{-3/2}` for unit masses).
+* `Ouroboros.ThreeBody.FirstLaw` : (INTUITIONIST) abstract homogeneous potential on an inner product
+  space: Euler, Lagrange–Jacobi, energy, `E < 0`, virial; the scaling Noether identity for Jacobi fields
+  and the first law of relative periodic families `dT*/ds = |E|^{p-1} ((2-α)/(2α)) (L θ' - ∫₀^τ δV dt)`, `p = (2+α)/(2α)`; Hénon's
+  relation and the period–angle Jacobian.
+* `Ouroboros.ThreeBody.Bridge`   : `IsNewton ⇒ IsSolution` in mass-weighted coordinates; the first law,
+  `E < 0`, the virial theorem and Kepler III as theorems about three-body orbits; the mass form of the
+  first law with the shares `⟨K_i + U_i⟩`, and the sum rule `Σ ∫(K_i + U_i) = 5|E|τ`.
 -/

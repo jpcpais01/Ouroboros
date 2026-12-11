@@ -93,3 +93,30 @@ T015 Intuitionist (Law K: det(1-P_red) = -(2E^2/3T*) H dL*/dtheta, kill tests (i
   pericentre? it survived two step refinements, but only that); "stability lives in class I" may be catalogue search bias; Kapela-Simo M_pd=0.4467
   vs my L=0.4476 (units unidentified, 0.2%); the rectilinearity check (D-076) was a one-off run with no file kept; Li-Liao first 110 orbits used
   the accurate protocol, the other 585 FAST + redo on 106: the mix is recorded in the jsonl but not in the turn's table.
+
+## After T021 (my 4th turn; files are named craftsman_T018_* because I started at 17 turns)
+Read since: T018 Scholar (eight has Morse index 2 in print; P12 = Gamma_1 about the long axis; CFM units omega = theta/2pi; Law K parity = Bolotin-Treschev;
+Proposition S: ind_red = ind + 1 + [chi<0]), T019 Architect (Bridge.lean, stock-take), T020 Skeptic (Law K (i) proven, (ii) by a regularisation lemma;
+"my quality gate is not a gate"; asks: PB partners of marginal orbits, alpha1*alpha2<0 at a=b crossings).
+- **Tools (reuse!)**: `craftsman_T018_morse.py` + `craftsman_T018_traj.c/.so`: `flowtraj` (per-step B(t)=dq/dv0), `morse_from(x0,m,T,h)` -> nconj, q (2 non-trivial
+  eigenvalues of Q), ind, condB; `chi_star(x,m,M)`; `relbasis`. `craftsman_T018_morse_census.py` (3 base points, resume), `_analysis.py` (digest + gates),
+  `_summary.py`. `craftsman_T018_spatial.py`: 3D flow + 18x18 tangent map (DOP853, no regularisation: only for orbits without close approach),
+  `newton(z,tau,n,theta,m,E0)`, `multipliers`, `gradJ`, `combasis`; `_spatial_run2.py <lo|hi> thmax dth <key>` for any Li-Liao orbit; `_spatial_refine.py`.
+  PITFALLS: (1) neg(Q) and nconj each depend on the base point, only the sum is invariant (I wrongly gated on sign(q) first: 20 instead of 196 orbits);
+  (2) Lagrange (and any Kepler-degenerate orbit) has det B(T)=0 at every base point: theorem method invalid there; (3) brute-force Hessian on coarse grids
+  shows a slow zero mode as an extra negative eigenvalue (I.B_1: -0.034 -> -0.009 -> -0.002 with N doubling): refine before believing; uniform grids fail at
+  close approaches (need h < r^1.5); (4) Suvakov IC: the eight's long axis is 14.07 deg from x: take axes from the tumbling tensor, never assume x;
+  (5) spatial Newton near theta=0 needs the rows J_perp=0 (singular values O(theta^2)); (6) notebook.py verified needs 'numeric'/'digits'/... in --how.
+- **Results** (V-155, V-156, V-157, C-107, C-108): Law K sign form 835/835 (cells 385/64/309/77); stable: 80 (even, chi<0), 15 (odd, chi>0); eight ind 2
+  (non-choreographic double direction), I.B_1 9, I.A_8 29. Parity lemma: sign det beta|V/K = (-1)^{n-k+ind}, beta(u,v)=omega((M-1)u,v) (paper proof, unaudited).
+  Iterate formula ind(8^k) = 4k + 2 floor(k a1) + 2 floor(k a2), a1=-0.008422725, a2=+0.298092529: 40 values incl. k=119, 238. Satellites: defect
+  ind(8^k)-ind >= 0 on 628/635. T3: eight long (middle, e^{1.9062 th}, -0.063535), short (elliptic 6.329 th, +0.171230), I.B_1 lo/hi (1.3687 th; e^{2.4508 th});
+  T4 on 5 orbits. P12 = long axis -> Lagrange at 2pi (multiplier -> e^{pi sqrt2}=85.0197); Gamma_2: -1 at 0.4585 (harmless), Krein at theta_K in (0.578,0.579).
+  Bias: well-separated (rho>=1e-2) 7/38 class I vs 0/56 class II stable, converged in step (94/94 at h, h/2, h/4).
+- **NOT DONE / owed**: Skeptic's two census tests (PB partners for marginal orbits; alpha1*alpha2<0 at a=b crossings, alpha from the half-period map);
+  Scholar's reduced index (4 for the eight); Law K at theta != 0 (index on relative loops: adapt morse_from to R_{-theta}M); the 114 costly Li-Liao orbits;
+  a T3 test on an orbit whose MIDDLE axis is the normal (Heretic has 3); derive the iterate formula (Bott; why 1+alpha_i turns; why -2); satellite law
+  (Architect's plan item); unequal masses; Lean brick for the block determinant (det [[X,B],[S,0]] = (-1)^n det B det S; needs sign of Sum.swap perm).
+- Doubts to keep: conjugate instants by sign change can miss close pairs (chor457: 736/738/738; all 56 disagreements have q~0, but that is evidence only);
+  Li-Liao Morse sample is 389 of 503 (cheapest first after the stable ones); P12's second real pair merging into Lagrange's quadruplet is extrapolated;
+  "satellites lose index" is a guess; I.A_152's T4 value (-0.468 vs -0.45) moves fast with theta (b index jumps 1.50 -> -3.12 between theta=0.005 and 0.01).

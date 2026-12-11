@@ -1,0 +1,9 @@
+  I.A_1    ind=  2 eps=+1 sign chi=-1 sign det beta=+1  cond(beta)=4.2e+03
+  I.B_1    ind=  9 eps=+1 sign chi=+1 sign det beta=-1  cond(beta)=7.6e+02
+  I.B_11   ind= 32 eps=+1 sign chi=-1 sign det beta=+1  cond(beta)=1.3e+03
+  I.A_17   ind= 43 eps=+1 sign chi=+1 sign det beta=-1  cond(beta)=2.0e+04
+  sat28    ind= 28 eps=+1 sign chi=-1 sign det beta=+1  cond(beta)=9.8e+03
+173 orbits (53 stable, rest unstable with T < 120):
+  c1 = sign det beta / (-eps sign chi*):  +1 on 173, -1 on 0
+  c2 = sign det beta / (-1)^ind:          +1 on 173, -1 on 0
+  factorisation M-1 = [[1,0],[(D-1)B^-1,1]] [[A-1,B],[S,0]]: max relative residual 1.6e-11

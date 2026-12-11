@@ -1,0 +1,19 @@
+(A) Law K block identity and the eps^2 lemma
+  trial 0: zero blocks 1.3e-14; |l| = 10.73 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = +1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 3.09247 1.205631 1.0204982
+  trial 1: zero blocks 2.4e-15; |l| = 2.50 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = -1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 0.80763 0.981415 0.9981497
+  trial 2: zero blocks 4.5e-14; |l| = 48.64 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = +1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 0.84171 0.983763 0.9983729
+  trial 3: zero blocks 3.0e-14; |l| = 9.69 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = -1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 1.54007 1.049410 1.0048957
+  trial 4: zero blocks 1.1e-14; |l| = 8.75 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = -1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 0.63975 0.959723 0.9959298
+  trial 5: zero blocks 1.2e-14; |l| = 10.17 (generic complement is not triangular); det N / (det B det(P_red-1)) = 1.000000000000; sign H = -1;  det(Mh_eps-1)/(eps^2 det(X'K'X) H) at eps=1e-2,1e-3,1e-4: 0.75293 0.973702 0.9973548
+  worst |ratio-1| at eps = 1e-4: 2.0e-02
+
+(B) square law: random real symplectic 4x4 Q, indices of P = Q^2
+  scale 0.3, 400000 samples: real index pairs of Q^2: 336114, complex pairs: 63886; real indices of Q^2 below -2: 0 (smallest real index -2.000000000);
+       control: Q itself (not a square) has a real index below -2 in 19702 samples; Q^2 complex with Re a < -2 in 140 samples
+  scale 1.0, 400000 samples: real index pairs of Q^2: 318333, complex pairs: 81667; real indices of Q^2 below -2: 0 (smallest real index -2.000000000);
+       control: Q itself (not a square) has a real index below -2 in 197200 samples; Q^2 complex with Re a < -2 in 43508 samples
+  exception: Q symplectic: True; eig Q = [0.+1.3j    0.-1.3j    0.+0.7692j 0.-0.7692j];  indices of Q^2: a = -2.281716, b = -2.281716  (= -(r^2+r^-2) = -2.281716, double)
+  a = b collision of Q^2, alpha_1 = -alpha_2 (Q angles phi, pi - phi)                   : complex index pairs after 100000 random symplectic perturbations of size 1e-3: 0  (largest |Im a| = 0.0e+00)
+  a = b collision of Q^2, alpha_1 = -alpha_2 (Q angles phi, phi - pi)                   : complex index pairs after 100000 random symplectic perturbations of size 1e-3: 1  (largest |Im a| = 2.6e-08)
+  a = b collision of Q^2, alpha_1 = alpha_2, same Krein sign (Q angles phi, phi)        : complex index pairs after 100000 random symplectic perturbations of size 1e-3: 0  (largest |Im a| = 0.0e+00)
+  a = b collision of Q^2, alpha_1 = alpha_2, opposite Krein signs (Q angles phi, -phi)  : complex index pairs after 100000 random symplectic perturbations of size 1e-3: 64843  (largest |Im a| = 1.8e-02)
