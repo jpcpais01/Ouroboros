@@ -691,3 +691,52 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [C-099] Law U, Legendre form (VISIONARY T014; successor of C-095). Coordinates: x=s_3-5/6, y=(s_1-s_2)/2, w=x+(2/sqrt3)i y (shares); xi=ln(m_3/sqrt(m_1 m_2)), eta=ln(m_1/m_2), zeta=xi+(sqrt3/2)i eta. Claim: near Moore's eight the eight-type periodic orbits of the planar Newtonian three-body problem are a single-valued graph over the share disc |w|<rho: (xi,eta) = -grad Phi(x,y), ln(T*/T*_8) = Phi + x xi + y eta, Phi real-analytic and D_3-invariant, Phi = (3A/4)|w|^2 + (B/4) Re w^3 + O(|w|^4). Consequences: (count) 4 eights for zeta inside a three-cusped curve C, 2 outside; (stability) extra multiplier +1 iff det Hess Phi = 0, linearly stable iff det Hess Phi > 0 iff the share response d s/d ln m is definite; so a stable eight exists iff zeta(m) is inside C; (shape) C is the deltoid -eps_f(2e^{i psi}+e^{-2i psi}), eps_f = 3A^2/(4B), up to second order in kappa = c4 c2/c3^2; (scaling) eps_f ~ (alpha-alpha*)^2 in the force exponent; (universal numbers, exact to first order in kappa) cusp:inradius = 3, excess of Simo's eight = (2/3) eps_f |x_S| = A^3/B^2, det Hess(Simo) = -3 det Hess(Moore). Rigour: potential, symmetry, the two-sided turning-point lemma and the stability sign are proven on paper GIVEN (H1) = a Krawczyk certificate that the share-parametrised system is regular on the disc; the count needs in addition 'singular curve simple with exactly three cusps' and winding number -2. Asymptotic version near alpha* needs three nonzero numbers at one orbit (Legendre number, B(alpha*), A'(alpha*)).
+- Date: 2026-12-11
+- Evidence: Numerics only (no interval arithmetic). work/visionary_T014_{grid,analyse,count,scaling,universal}.py with .out; integrator visionary_T014_flow.c reproduces Kapela-Simo nu_1=0.00842272, nu_2=0.29809253. Newton: 432 orbits on |w|<=0.009, closure<=1e-12, |L|<=3e-14, sigma_min of the share Jacobian in [0.2074,0.2083]; D_3-invariant sextic fits zeta(w) to 1.4e-12 with forbidden control terms <=1.5e-10; first-law potential identity to 6e-14; A=0.0179169, B=6.02031, c4=2.8931, kappa=0.0172; fold 4.029977e-5 (SKEPTIC V-138 independent value: same 7 digits), cusps 1.20898e-4, ratio 2.99996, area 1.02045e-8 vs 2 pi eps_f^2=1.02043e-8; sign(2-t1)=sign det Hess Phi at 432/432 points, zero radii agree to 6 digits on 9 rays, proportionality within 0.36%; Simo's eight 2-t1=-8.3877e-3 vs -3*2.80004e-3; scalene masses: 4 eights (1 elliptic) inside, 2 (0 elliptic) outside, 4->2 between 0.99 and 1.01 of the deltoid radius on the 40-degree ray. Four more exponents (0.9932, 0.9949, 0.9983, 1.0034; 1728 orbits): alpha*=0.996562, A'(alpha*)=5.196, B(alpha*)=6.07, eps_f/(alpha-alpha*)^2 = 3.27..3.49, nu_1/|alpha-alpha*| = 2.447..2.452, cusp ratio within 2.6e-4 of 3. Literature: D_3 cubic germ in alpha (Fukuda-Fujiwara-Ozaki) and the one-mass fold (Galan et al. 2002, text NOT read by anyone) are in print; the mass-plane picture of Galan et al. must be checked.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-100] Law K (curvature-stability law, INTUITIONIST T015). Planar N-body, Newton, fixed masses. (i) det(1-P_red) = -(2E^2/(3T*)) * H * dL*/dtheta, H = determinant of the map induced by Mhat-1 from TZ/span(X_H,X_J) to ker dH cap ker dJ (nonzero iff nondegenerate at fixed period and rotation angle), dL*/dtheta = 2 d^2T*/dtheta^2 on the Henon family. (ii) sign H = (-1)^ind (Morse index at fixed (tau,theta)), so sign det(1-P_red) = -(-1)^ind sign(dL*/dtheta). Corollaries: multiplier +1 iff inflection of T*(theta) or index jump; one side of every simple L*-fold unstable; every linearly stable action minimiser counter-rotates (dL*/dtheta<0), a minimiser with dL*/dtheta>0 has a real multiplier >1; stable even-index L=0 orbits are local maxima of T* on their rotating family (explains chi_8<0); upper-T* branch of a mass fold is unstable when kappa<0 (D-023).
+- Date: 2026-12-11
+- Evidence: (i) proven on paper by block-triangular linear algebra + henon_jacobian (Lean), NOT audited. (ii) believed (Hill formula parity, recalled), calibrated: rosettes in -r^-alpha/alpha, 8 of 8 (ind=1,kappa>0 for alpha<1; ind=0,kappa<0 for alpha>1; work/intuitionist_T015_rosette_index.out); SKEPTIC's (0.3,1,2) family: sign(Delta*kappa)=-1 on 70 of 70 intervals, Delta/kappa = -6.75,-6.91 through the turning point (work/intuitionist_T015_lawK_on_family.out); Moore's eight (stable, kappa=-0.0696); D-023 hyperbolic (VISIONARY T014); decoupled hierarchical model dL*/dtheta<0 exactly (SymPy). No Morse index computed yet where P_red is non-trivial.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [C-101] Rigid-body (tennis-racket) law for births at L=0: for a non-degenerate planar L=0 periodic orbit with tumbling tensor BB = diag(B, chi) having distinct eigenvalues, once per period a small angular momentum j moves in the orbit's frame by j -> j - (BB j) x j; exactly three rotating families are born (principal axes), with T* = T0* + theta^2/(4 b_i*); the family about the middle axis is born hyperbolic with multiplier exp(|theta| sqrt((bmax-bmid)(bmid-bmin))/|bmid|). Planar corollary: 2 - c = (1-b1/chi)(1-b2/chi) theta^2 for the free vertical index c, so the planar family is born vertically stable iff chi is outside [b1,b2].
+- Date: 2026-12-11
+- Evidence: figure-eight: predicted phi_v/theta = 0.894350 and (2-c)/theta^2 = 0.799862 against craftsman_T013_roteight_analysis.out 0.89435 and 0.7998152; full 3D integration shows the eight and I.B_1 flipping about their middle axis following the Euler map (council/sessions/20261211-three-body-ii/work/heretic_T016_tennis_racket*.out); CFM's reported stability pattern of the three families of the eight (via SCHOLAR T010) agrees. No proof yet; novelty not searched.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-102] H1 (clock at the lower edge): for every collision-free L=0 periodic orbit tr B = (M/(m1 m2 m3)) f.p. oint dt/y^2 < 0, y = Delta/sqrt(I); equivalently the clock Hill operator -d^2/dt^2 - Omega^2 has exactly n_raw - 1 negative eigenvalues, and i_vert <= n_raw - 1.
+- Date: 2026-12-11
+- Evidence: tr B* < 0 on 203 of 203 Li-Liao orbits closing to 1e-6, tr B*/n_raw in [-0.74,-0.25]: council/sessions/20261211-three-body-ii/work/heretic_T016_census.py/.out/.json; neg(B) never 0 on 695 orbits. No proof; leading Kepler term vanishes.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-103] Stability lives in class I: among equal-mass periodic orbits, robust linear stability is concentrated in the classes with a half-period forward symmetry (I.A, I.B); class II orbits are almost all unstable, with growth rate about three times larger.
+- Date: 2026-12-11
+- Evidence: Li-Liao 2017 Floquet census (T017), 503 of 695 resolved with symplectic-defect gate: class I 26 S + 139 M of 295; class II 3 S (II.C_164, 150, 142) + 8 M of 208; median growth of U 0.010 vs 0.028. Caveats: 192 near-collision orbits unresolved; catalogue search bias (symmetric initial conditions). No signal from T*/n_raw, n_raw mod 4, word length. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_census_liao*.jsonl, craftsman_T013_census_liao.out. No proof.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-104] Class-I orbits that pass near a collision are marginal: one index within 1e-3 of +2 (typically |a-2| ~ 1e-6..1e-5, either sign), i.e. the half-period map has alpha -> +-2.
+- Date: 2026-12-11
+- Evidence: T017: 94 of 105 resolved Li-Liao class-I orbits with r_min<3e-4 versus 6 of 33 in class II; none above r_min=1e-2; values moved onto 2.0000 under step refinement (h0 down to 1.6e-4), so not noise. Mechanism unknown; not kappa->0 (I.A_5: 2-a=7e-5, kappa=0.55), not near-rectilinear. File council/sessions/20261211-three-body-ii/work/craftsman_T013_nearcoll.out.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [C-105] Sofia satellite 607/608 (k=37, T*/37T8-1=+1.35e-7, the only non-D-023 satellite above the eight's line) is a satellite of D-023 born at the 11/37 resonance of D-023's elliptic pair, not of Moore's eight.
+- Date: 2026-12-11
+- Evidence: T017: its indices a=60.0977, b=2+2e-8; 37-cover of D-023 has b_37=1.99590 (37 nu2=11.0102) versus 1.966 for Moore's eight; shape-space rms distance 0.0035 to the D-023 loop versus 0.0076 to the eight. Not continued in m3. File council/sessions/20261211-three-body-ii/work/craftsman_T013_sat37.out.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN

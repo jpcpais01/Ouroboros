@@ -513,3 +513,17 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: FALSE on cleaned Sofia data (duplicates merged: 821->608, 462->343 distinct orbits): lower member stable in 8 doublets, upper in 12 (satellites); 12 vs 20 (choreographies). And the twist form is indefinite (Kapela-Simo det d<0; nu2 family has e<0, nu1 family e>0), so the eight is a saddle. What survives: no stable orbit above the eight line (0 of 9 distinct), stability confined to -1.2e-3 < e < 0 (satellites). council/sessions/20261211-three-body-ii/work/craftsman_T012_stable.out, craftsman_T012_lawB_ks.out
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [D-075] A multiplier reaches +1 (a=2) exactly where kappa=dL*/dtheta vanishes, and epsilon=sign det(1-P_red) equals -sign(kappa) (turning-point stability criterion from kappa alone, my T002 form).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: False as stated: along the eight's mass family kappa=-0.0696 stays constant across both the fold (m3=1+4.03e-5) and the pitchfork (m3=1-1.2089e-4) where a crosses 2; and Li-Liao orbits with kappa>0 are elliptic-elliptic (I.A_8 +0.0774, I.B_1 +0.0845). The correct statement needs the Hessian factor (INTUITIONIST Law K, T015): det(1-P_red) = -(2E^2/3T*) H dL*/dtheta. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_kappa_mass.out, craftsman_T013_kappa_liao.out.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [D-076] The marginal (a within 1e-3 of 2) class-I.A Li-Liao orbits are near-rectilinear, satellites of a Schubart-type collinear orbit.
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: False: max |2*area/I| along these orbits is 0.3-0.6, far from collinear (T017; checked on the marginal I.A orbits with the T013 integrator, one-off run, no output file kept).
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN

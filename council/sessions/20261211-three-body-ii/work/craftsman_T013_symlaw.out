@@ -1,0 +1,33 @@
+499 orbits with resolved monodromy and symmetry group; forward-symmetry orders: {6: 1, 2: 292, 1: 206}
+(1) square law: number of indices below -2 (inverse hyperbolic), and of complex quadruplets, by forward order d
+    d=1: 206 orbits, 412 indices: 115 inverse hyperbolic, 18 complex quadruplets; smallest real index -24957.8782; types {'HH': 43, 'EI': 16, 'HI': 75, 'EH': 37, 'II': 12, 'CU': 18, 'EE': 5}
+    d=2: 292 orbits, 584 indices: 0 inverse hyperbolic, 13 complex quadruplets; smallest real index -1.9998; types {'EH': 142, 'HH': 45, 'EE': 92, 'CU': 13}
+    d=6: 1 orbits, 2 indices: 0 inverse hyperbolic, 0 complex quadruplets; smallest real index -0.5952; types {'EE': 1}
+(2) reduced length T*_red = T*/d:  robustly stable S / marginal M / unstable U
+   d = 1 (class II)
+      T*_red in [  25,  50): n=   8  S=  0 (  0.0%)  M=  0  U=  8   median growth ln|lambda|max =   5.55   median per unit T*_red = 0.1517
+      T*_red in [  50,  75): n=  11  S=  0 (  0.0%)  M=  0  U= 11   median growth ln|lambda|max =   5.04   median per unit T*_red = 0.0818
+      T*_red in [  75, 100): n=  14  S=  0 (  0.0%)  M=  0  U= 14   median growth ln|lambda|max =   5.96   median per unit T*_red = 0.0737
+      T*_red in [ 100, 150): n=  37  S=  0 (  0.0%)  M=  3  U= 34   median growth ln|lambda|max =   4.62   median per unit T*_red = 0.0390
+      T*_red in [ 150, 200): n=  44  S=  0 (  0.0%)  M=  1  U= 43   median growth ln|lambda|max =   5.57   median per unit T*_red = 0.0322
+      T*_red in [ 200, 300): n=  58  S=  0 (  0.0%)  M=  0  U= 58   median growth ln|lambda|max =   4.58   median per unit T*_red = 0.0188
+      T*_red in [ 300,1000): n=  34  S=  3 (  8.8%)  M=  3  U= 28   median growth ln|lambda|max =   1.84   median per unit T*_red = 0.0044
+   d = 2 (class I)
+      T*_red in [   0,  25): n=   9  S=  2 ( 22.2%)  M=  2  U=  5   median growth ln|lambda|max =   0.27   median per unit T*_red = 0.0148
+      T*_red in [  25,  50): n=  24  S=  4 ( 16.7%)  M=  5  U= 15   median growth ln|lambda|max =   0.68   median per unit T*_red = 0.0240
+      T*_red in [  50,  75): n=  34  S=  3 (  8.8%)  M= 11  U= 20   median growth ln|lambda|max =   1.17   median per unit T*_red = 0.0183
+      T*_red in [  75, 100): n=  41  S=  3 (  7.3%)  M= 13  U= 25   median growth ln|lambda|max =   0.06   median per unit T*_red = 0.0007
+      T*_red in [ 100, 150): n=  90  S=  9 ( 10.0%)  M= 44  U= 37   median growth ln|lambda|max =   0.01   median per unit T*_red = 0.0000
+      T*_red in [ 150, 200): n=  58  S=  1 (  1.7%)  M= 40  U= 17   median growth ln|lambda|max =   0.00   median per unit T*_red = 0.0000
+      T*_red in [ 200, 300): n=  36  S=  3 (  8.3%)  M= 22  U= 11   median growth ln|lambda|max =   0.00   median per unit T*_red = 0.0000
+   all
+      T*_red in [   0,  25): n=  10  S=  3 ( 30.0%)  M=  2  U=  5   median growth ln|lambda|max =   0.14   median per unit T*_red = 0.0074
+      T*_red in [  25,  50): n=  32  S=  4 ( 12.5%)  M=  5  U= 23   median growth ln|lambda|max =   1.68   median per unit T*_red = 0.0413
+      T*_red in [  50,  75): n=  45  S=  3 (  6.7%)  M= 11  U= 31   median growth ln|lambda|max =   2.86   median per unit T*_red = 0.0448
+      T*_red in [  75, 100): n=  55  S=  3 (  5.5%)  M= 13  U= 39   median growth ln|lambda|max =   1.02   median per unit T*_red = 0.0103
+      T*_red in [ 100, 150): n= 127  S=  9 (  7.1%)  M= 47  U= 71   median growth ln|lambda|max =   0.20   median per unit T*_red = 0.0018
+      T*_red in [ 150, 200): n= 102  S=  1 (  1.0%)  M= 41  U= 60   median growth ln|lambda|max =   0.24   median per unit T*_red = 0.0015
+      T*_red in [ 200, 300): n=  94  S=  3 (  3.2%)  M= 22  U= 69   median growth ln|lambda|max =   2.77   median per unit T*_red = 0.0120
+      T*_red in [ 300,1000): n=  34  S=  3 (  8.8%)  M=  3  U= 28   median growth ln|lambda|max =   1.84   median per unit T*_red = 0.0044
+   unstable orbits, d=1: median ln|lambda|max / T* = 0.0282;  / T*_red = 0.0282   (n=196)
+   unstable orbits, d=2: median ln|lambda|max / T* = 0.0097;  / T*_red = 0.0194   (n=130)

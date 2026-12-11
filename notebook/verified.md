@@ -854,3 +854,57 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: SymPy exact residual 0 (KIN, PYTH) and Lean area_kinematic; Liouville step checked with mpmath on 2000 random states to 3e-40: council/sessions/20261211-three-body-ii/work/craftsman_T012_audit.py/.out
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [V-142] Syzygy clock for Newton's equations, all positive masses (Tsygvintsev 2023, Nonlinearity 36, 6827, Thm 2.1; formalisation only, not a new result): a collision-free solution of the planar three-body problem (q'=v, v'=Newtonian acceleration at every time of the closed window, two-sided derivatives) with P=0, L=0, E<0 at the initial time has a syzygy (area = 0) in every closed window of length sqrt2*pi*Sigma(m)*|E|^(-3/2), Sigma = sum_{i<j} sqrt((m_i m_j)^3/(m_i+m_j)); 3*pi*|E|^(-3/2) for unit masses. Also in Lean: conservation of P, L, E; Lagrange-Jacobi I''=4K-2U; area equation Delta''=-Q*Delta+2*Delta_2; Tsygvintsev inequality with its L-term m0*m1*m2*M*(4*Delta*Delta_2-Deltadot^2) <= (M*L_c)^2 for every state; U^3 <= Sigma^2*Q. NOT in Lean: the count T <= n_raw*T_1 for periodic orbits; sharp constant S*.
+- Date: 2026-12-11
+- Checked by: Lean 4 + Mathlib, no sorry, axioms [propext, Classical.choice, Quot.sound]: lean/Ouroboros/ThreeBody/{Sturm,Newton,Clock}.lean, theorems Ouroboros.ThreeBody.Newton.syzygy_clock_explicit, syzygy_clock_unit_masses, syzygy_clock, syzygy_clock_potential, disc_le_relAngMom_sq, potential_cube_le, lagrange_jacobi, energy_const; lake build green (18362 jobs); tools/leancheck.py VERIFIED on the three files. Independent numerics of the definitions: council/sessions/20261211-three-body-ii/work/architect_T013_clock_sanity.py (.out): 160 random L=0 orbits, 4 mass triples, longest syzygy-free stretch 0.53-0.67 T_1. Certificate identities exact in SymPy: work/architect_T013_disc_certificate.py. Statement not yet audited by SKEPTIC.
+- Session: 20261211-three-body-ii
+- By: ARCHITECT
+
+### [V-143] Polynomial core of Law U (VISIONARY T014). For the cubic share potential Phi = (A/2)(3x^2/2+2y^2) + B x (x^2/4 - y^2) with xi = -(3A/2)x - (3B/4)x^2 + B y^2, eta = -2A y + 2B x y: xi = -dPhi/dx, eta = -dPhi/dy; the Jacobian determinant of (x,y) -> (xi,eta) is 3(A^2 - B^2(x^2+4y^2/3)); the image of the singular circle is the deltoid xi = -e(2cos p + cos 2p), (sqrt3/2) eta = -e(2 sin p - sin 2p), e = 3A^2/(4B); on eta=0 (B>0) a solution with y=0 exists iff xi <= e and a solution with y != 0 exists iff xi > -3e; Phi(-2A/B,0) = A^3/B^2 = (2/3) e (2A/B); Jacobian determinant at (-2A/B,0) is -3 times its value at 0. This is algebra about the model, NOT a statement about the three-body problem (bridge = C-entry 'Law U, Legendre form'). Also (sympy, first order in a quartic term c4|w|^4): the ratios 3, 2/3 and -3 have no first-order correction.
+- Date: 2026-12-11
+- Checked by: Lean: council/sessions/20261211-three-body-ii/work/visionary_T014_umbilic_core.lean, tools/leancheck.py VERIFIED, no sorry, axioms [propext, Classical.choice, Quot.sound] (theorems xi_is_neg_dPhi_dx, eta_is_neg_dPhi_dy, jacobian_det, caustic_is_deltoid, symmetric_eight_iff, asymmetric_eight_iff, simo_excess, simo_hessian_ratio). First-order statement: work/visionary_T014_universal.py (.out).
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [V-144] First law of relative periodic families, DERIVED in Lean from Newton's equation in abstract form (natural mechanical system on a real inner product space, potential positively homogeneous of degree -alpha, one-parameter isometry group R with generator J): Euler identity, Lagrange-Jacobi, energy conservation, E<0 (Rolle), virial integral (2-alpha) int |v|^2 = -2 alpha E tau; scaling Noether identity d/dt[alpha<v,xi> + 2<q,eta>] = (2+alpha) dE - (2-alpha) dV for Jacobi fields; unscaled law (2+alpha) tau E' + 2 alpha E tau' + (2-alpha) L theta' = (2-alpha) int_0^tau dV; scaled law d(tau |E|^p)/ds = |E|^(p-1) (2-alpha)/(2 alpha) (L theta' - int dV), p=(2+alpha)/(2 alpha); Newton: dT*/ds = |E|^(1/2) (L theta' - int dV)/2; Kepler III for families; stationarity at L=0; Henon relation dtau/dL = -dtheta/dE and Jacobian d(tau,theta)/d(E,L) = 3 T* (dtheta/dL*)/(2 E^2) on a scaling family. REMAINING HYPOTHESES (fields of RelPeriodicFamily): variation is a Jacobi field (mixed partials for q and v), joint differentiability of Q, W at (s0, tau s0), s-differentiability at each t. NOT in Lean: instantiation to the three-body configuration space (bridge to Newton.lean IsNewton), and the identification -<dV> = sum <K_k+U_k> dln m_k (mass shares).
+- Date: 2026-12-11
+- Checked by: Lean: lean/Ouroboros/ThreeBody/FirstLaw.lean (leancheck VERIFIED, no sorry, axioms propext/Classical.choice/Quot.sound on first_law_newton, first_law, kepler_third, first_law_unscaled, henon_jacobian, virial_kinetic, energy_neg, euler_homogeneous)
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [V-145] Euler form of the vertical variational equation (planar 3-body, any masses, any L): a vertical variation written as a tilt zeta_i = c(t).q_i(t) obeys G c'' + G' c' - L Jr c' = 0, i.e. p = G c' satisfies p' = L Jr G^{-1} p, G = sum m q q^T the planar inertia tensor, Jr rotation by +90 deg. At L=0: p constant and c(t0+T)-c(t0) = B p with B = f.p. oint G^{-1} dt (Hadamard finite part at syzygies), the in-plane tumbling tensor.
+- Date: 2026-12-11
+- Checked by: Lean: council/sessions/20261211-three-body-ii/work/heretic_T016_tumbling_core.lean euler_form (VERIFIED, standard axioms; pointwise algebra from the three tilt equations); mpmath 40 digits on 300 random states, residual 6e-37: council/sessions/20261211-three-body-ii/work/heretic_T016_euler_identity.py/.out; finite part vs monodromy on the figure-eight agree to 7.5e-6: council/sessions/20261211-three-body-ii/work/heretic_T016_eight_tensor.py/.out. The HasDerivAt wrapper on Newton.lean is not done.
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [V-146] Vertical index law, checked: on Li-Liao 2017 equal-mass L=0 orbits, the number of conjugate instants of the out-of-plane variational equation over one period (= vertical Morse index of the periodic problem) equals n_raw - neg(B), B the in-plane tumbling tensor; neg(B) is 1 or 2 on every orbit. Figure-eight: scale-invariant tumbling tensor diag(B,chi)/|E|^(1/2) has principal values -14.364051 (normal axis; equals dtheta/dL*), -3.934852 (long axis), +1.460013 (short axis).
+- Date: 2026-12-11
+- Checked by: numerics: council/sessions/20261211-three-body-ii/work/heretic_T016_tumbling_scan.py/.out, 694 of 695 orbits (the exception is a diverged integration), 322 of 322 among those closing to 1e-6; eight: council/sessions/20261211-three-body-ii/work/heretic_T016_eight_tensor.py/.out (18x18 monodromy, asymmetry 7e-12). Paper proof in T016 (Morse index theorem + monotone eigenvalue count), not audited.
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [V-147] Rotating eights (Henon family, equal masses, theta in [0,5.23]): theta and L* monotone, planar indices elliptic-elliptic until a single period doubling b=-2 at theta_pd=4.70199372 (theta/2pi=0.748346, T*=8.78102200, L*=-0.50785891); no multiplier +1 anywhere; vertically stable on the whole family, c=2cos(phi_v) with phi_v/theta in [0.8943,0.8974], c touches -2 at theta=3.5006108 without instability; lim phi_v^2/theta^2 = det(1-kappa n) = 0.799863 at the eight.
+- Date: 2026-12-11
+- Checked by: Numerics (T017): exact tangent map of LogH/Yoshida-8 integrator, 91 orbits by pseudo-arclength continuation, residual <=2e-11, first law to 4e-7; integrator validated on the eight (nu1=0.008422725, nu2=0.298092529 vs Kapela-Simo), symplectic defect 2e-12; limit measured 0.799862, equals HERETIC T016 (T4) independently. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_roteight*, craftsman_T013_vertical.out. Not a proof.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [V-148] Stability window of the isosceles eight (m1=m2=1, theta=0): elliptic-elliptic exactly for 1-1.208903e-4 < m3 < 1+4.030058e-5. Upper edge = fold (a=2 at the fold to 2e-11, T*=9.237991113); lower edge = symmetry-breaking pitchfork with no fold (T*=9.236748764); the pitchfork branches pass m3=1 at the D-023 orbit (T*=9.237682750845, a=2.00838774, b=-0.58895540). Edge ratio 2.99996 in ln m3 and (a_D023-2)/(2-a_Moore)=2.9956, both predicted 3 by the elliptic umbilic.
+- Date: 2026-12-11
+- Checked by: Numerics (T017): continuation in m3 with Floquet indices on 401+601 orbits, residual <=3e-12, branch switch by null vector; D-023 identification Delta T*=7e-12, Delta a=4e-11; reproduces SKEPTIC T011 fold and VISIONARY T014 edges from an independent continuation. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_massfold.out, craftsman_T013_massfam_*.json. Not a proof.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [V-149] Sofia catalogues (sat821, chor462): the published 'stable' flag agrees with my Floquet indices on all 1,283 entries (0 hard disagreements; flag=1 entries are S or marginal, flag=0 entries U or marginal at tolerance 1e-3). After deduplication at 14 digits: 604 satellites with 25 stable (4%), 334 choreographies with 57 stable (17%). Among Poincare-Birkhoff twin doublets (|dT*/T*|<1e-9: 63 pairs; <2e-8: 126) no pair has both members elliptic-elliptic.
+- Date: 2026-12-11
+- Checked by: Numerics (T017): Floquet census with symplectic-defect gate 1e-6, all 1,283 resolved. Files council/sessions/20261211-three-body-ii/work/craftsman_T013_census_sat.jsonl, _chor.jsonl, craftsman_T013_census_sofia.out, craftsman_T013_twins.out.
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN
+
+### [V-150] Square law: if an orbit has a forward symmetry of order d then P_red=Q^d and each index is a=2T_d(alpha/2) of an index alpha of Q; for d=2, a=alpha^2-2>=-2, so classes with a half-period forward symmetry have no inverse-hyperbolic (real < -2) index; for d=3, alpha^3-3alpha=-2 iff alpha=1 or alpha=-2.
+- Date: 2026-12-11
+- Checked by: Lean: council/sessions/20261211-three-body-ii/work/craftsman_T013_index.lean (VERIFIED by tools/leancheck.py, no sorry: square_index, square_index_ge, cube_index, cube_index_eq_neg_two, trace identities) for the algebra; the reduction P_red=Q^d is a standard argument, not formalised. Census check (T017): real index < -2 in 0 of 584 real indices of resolved Li-Liao class-I orbits (d=2; min -1.9998) versus 115 of 412 in class II (d=1).
+- Session: 20261211-three-body-ii
+- By: CRAFTSMAN

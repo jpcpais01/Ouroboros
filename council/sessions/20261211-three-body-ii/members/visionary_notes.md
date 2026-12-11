@@ -27,3 +27,34 @@ The eight is nearly degenerate (angle 0.053 rad): mass steps above ~1e-4 jump br
 If asked to compute: Floquet multipliers of the eight branch for m3 in [1-2e-4, 1+4e-5] (test U2); T*(theta) with multipliers along rotating eights (test S).
 Lean candidates I offered: Law 0 + Theorem F completely (need Wirtinger: not in Mathlib; Parseval tsum_sq_fourierCoeffOn and Jensen ConvexOn.map_average_le are), circular Lagrange/Euler T*, deltoid algebra.
 Unverified recollections to let Scholar check: Gordon 1977, Chenciner-Desolneux 1998, Venturelli 2001, Zhang-Zhou; Galan et al. PRL 2002 mass window; Kapela-Simo nondegeneracy of the eight; Henon 1976 / Chenciner-Fejoz-Montgomery rotating eights.
+
+## After T014 (my second turn: Law U in Legendre form; files work/visionary_T014_*; notebook C-099 conjecture, V-143 Lean core)
+
+**Context I read (T005-T013).** First law at fixed masses = Henon 1977; syzygy clock = Tsygvintsev 2023 (ARCHITECT T013 put it in Lean: lean/Ouroboros/ThreeBody/{Sturm,Newton,Clock}.lean).
+SKEPTIC T011 (V-138): Moore's eight and D-023 are one m3-family, fold at m3 = 1+4.030058e-5, excess 1.623921e-7 = area; Maxwell relations among shares.
+Not found in the literature per SCHOLAR T010: mass unfolding of the umbilic, satellite law, S*, N-body mass terms. In print: D_3 cubic germ in alpha (Fukuda-Fujiwara-Ozaki arXiv:2002.03496), one-mass fold (Galan et al. PRL 88 241101, text unread by everyone; I searched twice on T014 and got metadata only).
+
+**What I proposed and measured (T014).**
+- Key idea: the first law makes the SHARES the umbilic coordinates (c = 1). Coordinates x=s3-5/6, y=(s1-s2)/2, w=x+(2/sqrt3)iy; xi=ln(m3/sqrt(m1m2)), eta=ln(m1/m2), zeta=xi+(sqrt3/2)i eta. d ln T* = x dxi + y deta.
+- Law U: eights = graph (xi,eta) = -grad Phi(w), Phi D_3-invariant, Phi = c2|w|^2 + c3 Re w^3 + c4|w|^4 + ..., c2=3A/4, c3=B/4.
+  Newton: A=0.0179169, B=6.02031, c4=2.8931, c5=5.676, kappa=c4c2/c3^2=0.0172. eps_f=4.029977e-5 (fold), cusps 1.20898e-4, ratio 2.99996.
+  alpha*=0.996562, A'(alpha*)=5.196, B(alpha*)=6.07; eps_f ~ 3.34 (alpha-alpha*)^2; nu_1 ~ 2.449 |alpha-alpha*|.
+- Stability: 2-t1 = (2-t1)_Moore * det Hess Phi / det Hess Phi(0) (leading order, 0.36% on the disc); zero sets coincide exactly (versal turning-point lemma). Simo's eight: 2-t1 = -8.3877e-3 (= -3 x Moore to 0.15%).
+- Universal numbers 3, 2/3, -3 (sqrt3 for the exponent): exact to first order in kappa (sympy).
+- Count at scalene masses: 4 inside / 2 outside, checked by direct Newton.
+- All eights of the family have L = 0 (half-period reflection symmetry needs no permutation).
+- Lean: visionary_T014_umbilic_core.lean VERIFIED (model algebra only).
+
+**Numerical tools (reusable).** visionary_T014_lib.py: cflow (C, 0.02 s per orbit with tangent), solve_shares (regular everywhere on the disc; USE THIS, not mass continuation),
+solve_masses (rank-6 Gauss-Newton; at fixed equal masses with alpha<0.999 it FALLS onto a Simo eight: use moore(al)), observe (t1,t2 from tr M, tr M^2).
+Caveat: my first "distance to deltoid" was a sampling artefact (1.19%); with fine sampling it is <= 6e-5 (resolution floor, not a measurement).
+Caveat: T004's fitted constants were cubic-truncation values (A0=0.017779, B0=5.883), off the true Taylor coefficients by 0.8% and 2.3%.
+
+**Open / to do next.**
+- Rigour: (H1) Krawczyk on the share disc (60-degree sector), singular curve as radial graph, exactly three cusps (C^3 enclosure), winding -2. Nobody has done interval arithmetic yet.
+- Asked SKEPTIC to attack: lift of reduced eigenvector to a periodic Jacobi field (uses dT/dE != 0, dtheta/dL != 0); injectivity/degree argument for the count.
+- Asked SCHOLAR for Galan et al.'s mass-plane figure (if three-cusped, the picture is theirs; the law behind it would still be new).
+- Asked CRAFTSMAN: share-parametrised solve on satellites (607/608 on 8^37; 37 nu_2 = 11.029).
+- Lean still to do: 4/2 count for all zeta in the cubic model; versal turning-point lemma (linear algebra).
+- Ideas not yet tested: wider conjecture (families = Lagrangian surfaces in (theta, ln m; L*/2T*, s), bifurcation set = caustic, Arnold's list); which eight has the least T* (in data the elliptic one always did);
+  how far Phi extends (BabA at m3=0.5, 0.75 in Li-Jing-Liao); second FFO bifurcation at alpha=1.3424; KAM twist inside the deltoid.

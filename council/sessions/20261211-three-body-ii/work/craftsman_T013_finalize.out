@@ -1,0 +1,25 @@
+RESOLVED_N = 503
+LIAO_UNRES = 192
+LIAO_S_I = 26
+LIAO_S_ALL = 29
+LIAO_N_I = 295
+LIAO_M_I = 139
+LIAO_S_II = 3
+LIAO_N_II = 208
+LIAO_M_II = 8
+MARG_FRAC = 94 of 105
+MARG_II = 6 of 33
+SQ_I_IDX = 584
+SQ_MIN = -1.9998
+SQ_II_I = 115
+SQ_II_IDX = 412
+GROW_I = 0.010
+GROW_II = 0.028
+| class | orbits | resolved | S (robustly stable) | M (marginal) | U | indices $<-2$ / indices | median $\ln\lvert\lambda\rvert_{\max}/T^*$ of U |
+|---|---|---|---|---|---|---|---|
+| I.A | 190 | 152 | 10 (7%) | 65 | 77 | 0 / 304 | 0.009 |
+| I.B | 191 | 143 | 16 (11%) | 74 | 53 | 0 / 286 | 0.012 |
+| II.A | 4 | 4 | 0 (0%) | 0 | 4 | 4 / 8 | 0.030 |
+| II.B | 10 | 5 | 0 (0%) | 0 | 5 | 4 / 10 | 0.028 |
+| II.C | 300 | 199 | 3 (2%) | 8 | 188 | 107 / 398 | 0.028 |
+stable class II orbits: [('II.C_164', 1.8492, 1.2551, '3e-04', '1e-07'), ('II.C_150', 1.9128, 0.6053, '2e-05', '6e-07'), ('II.C_142', 1.9802, 1.8471, '3e-04', '7e-08')]

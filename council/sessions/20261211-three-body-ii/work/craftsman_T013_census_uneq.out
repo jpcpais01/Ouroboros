@@ -1,0 +1,28 @@
+===== Li-Jing-Liao 2018 (m1 = m2 = 1, m3 varies; 1347): 195 orbits pass the quality gate (symplectic defect < 1e-06), 415 unresolved ['I.B_82|m3=0.75', 'I.A_1|m3=10', 'I.B_89|m3=0.5', 'I.B_77|m3=0.5', 'II.C_140|m3=0.5', 'I.A_111|m3=0.5', 'II.C_41|m3=2', 'II.C_33|m3=2']
+   closure: median 8.0e-08, max 3.1e-05;  symplectic defect: median 5.4e-10, max 8.1e-07;  polished 0
+   trace-vs-eigenvalue indices: max relative difference 1.7e-03
+   types (E elliptic, H hyperbolic >2, I inverse hyperbolic <-2, CU complex quadruplet): {'EH': 49, 'HI': 37, 'CU': 20, 'HH': 52, 'EE': 16, 'II': 17, 'EI': 4}
+   S / M / U at TOL=1e-3: 11 13 171    at TOL=1e-5: [12, 6, 177]
+   epsilon = sign det(1-P_red): {-1: 86, 1: 109}   max |c_vert - 2| = 2.2e-03
+   by m3:   (S robustly stable / M marginal / U unstable)
+      m3=0.5                       n=  68  S=   0 (  0.0%)  M=   6  U=  62
+      m3=0.75                      n=  90  S=   4 (  4.4%)  M=   2  U=  84
+      m3=2                         n=  31  S=   3 (  9.7%)  M=   3  U=  25
+      m3=4                         n=   5  S=   3 ( 60.0%)  M=   2  U=   0
+      m3=5                         n=   1  S=   1 (100.0%)  M=   0  U=   0
+   by class:   (S robustly stable / M marginal / U unstable)
+      I.A                          n=  36  S=   1 (  2.8%)  M=   4  U=  31
+      I.B                          n=  57  S=   6 ( 10.5%)  M=   8  U=  43
+      II.A                         n=   2  S=   1 ( 50.0%)  M=   1  U=   0
+      II.B                         n=   6  S=   0 (  0.0%)  M=   0  U=   6
+      II.C                         n=  92  S=   3 (  3.3%)  M=   0  U=  89
+      II.D                         n=   2  S=   0 (  0.0%)  M=   0  U=   2
+   by r_min:   (S robustly stable / M marginal / U unstable)
+      0e+00-1e-03                  n=  77  S=   7 (  9.1%)  M=   8  U=  62
+      1e-01-3e-01                  n=   2  S=   0 (  0.0%)  M=   0  U=   2
+      1e-02-3e-02                  n=  19  S=   0 (  0.0%)  M=   0  U=  19
+      1e-03-3e-03                  n=  56  S=   3 (  5.4%)  M=   4  U=  49
+      3e-01-1e+00                  n=   3  S=   0 (  0.0%)  M=   0  U=   3
+      3e-02-1e-01                  n=   8  S=   0 (  0.0%)  M=   0  U=   8
+      3e-03-1e-02                  n=  30  S=   1 (  3.3%)  M=   1  U=  28
+   epsilon by m3: {0.5: {-1: 32, 1: 36}, 0.75: {-1: 36, 1: 54}, 2.0: {1: 14, -1: 17}, 4.0: {1: 4, -1: 1}, 5.0: {1: 1}}

@@ -1,0 +1,8 @@
+(0)  Lr = M21 - M12                         : True
+(0)  det g = m0 m1 m2 M                     : True
+(0)  S11 = sum of squares                   : True
+(i)  det S = D^2 det g                      : True
+(ii) D^2 detg^2 (D1^2-4 D D2) = tr(M adj S)^2 - 4 det M det S (any L): True
+(iii) s^2 E = square + 4 det S * square     : True
+(iv) any L: D^2 detg^2 (D1^2-4 D D2) = E_sym - Lr^2 D^2 detg : True
+(v)  C^3 sum c y^3 - C (sum c y)^3 = sum c (C y - S)^2 (C y + 2 S): True

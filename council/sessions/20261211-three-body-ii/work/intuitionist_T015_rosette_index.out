@@ -1,0 +1,40 @@
+alpha=0.5 v0=1.05: tau=5.594712 theta=5.129004 (circular limit 5.130199)
+    first-law ratio 0.99999999   dL*/dtheta = +5.13995
+    lowest Hessian eigenvalues (w/h) N=400: [-3.377e-04 -1.732e-05 -1.060e-05  1.845e+00]
+    lowest Hessian eigenvalues (w/h) N=800: [-3.258e-04 -4.329e-06 -2.649e-06  1.846e+00]
+    smallest genuine eigenvalue = -3.2583e-04;  Morse index = 1;  (-1)^ind = -1;  Law K predicts -sign(kappa) = -1
+alpha=0.5 v0=1.15: tau=6.802955 theta=5.119222 (circular limit 5.130199)
+    first-law ratio 0.99999999   dL*/dtheta = +5.00607
+    lowest Hessian eigenvalues (w/h) N=400: [-2.076e-03 -1.914e-05 -5.588e-06  1.252e+00]
+    lowest Hessian eigenvalues (w/h) N=800: [-2.067e-03 -4.784e-06 -1.397e-06  1.252e+00]
+    smallest genuine eigenvalue = -2.0666e-03;  Morse index = 1;  (-1)^ind = -1;  Law K predicts -sign(kappa) = -1
+alpha=0.8 v0=1.05: tau=6.490989 theta=5.734779 (circular limit 5.735737)
+    first-law ratio 0.99999998   dL*/dtheta = +3.59794
+    lowest Hessian eigenvalues (w/h) N=400: [-1.666e-04 -2.403e-05 -1.196e-05  1.250e+00]
+    lowest Hessian eigenvalues (w/h) N=800: [-1.506e-04 -6.008e-06 -2.990e-06  1.250e+00]
+    smallest genuine eigenvalue = -1.5062e-04;  Morse index = 1;  (-1)^ind = -1;  Law K predicts -sign(kappa) = -1
+alpha=0.8 v0=1.15: tau=8.747337 theta=5.726420 (circular limit 5.735737)
+    first-law ratio 0.99999998   dL*/dtheta = +3.46915
+    lowest Hessian eigenvalues (w/h) N=400: [-8.361e-04 -2.928e-05 -4.890e-06  6.929e-01]
+    lowest Hessian eigenvalues (w/h) N=800: [-8.232e-04 -7.321e-06 -1.222e-06  6.929e-01]
+    smallest genuine eigenvalue = -8.2323e-04;  Morse index = 1;  (-1)^ind = -1;  Law K predicts -sign(kappa) = -1
+alpha=1.2 v0=1.05: tau=8.780133 theta=7.028026 (circular limit 7.024815)
+    first-law ratio 0.99999997   dL*/dtheta = -1.47010
+    lowest Hessian eigenvalues (w/h) N=400: [-4.002e-05 -1.314e-05  1.276e-04  5.654e-01]
+    lowest Hessian eigenvalues (w/h) N=800: [-1.001e-05 -3.284e-06  1.506e-04  5.654e-01]
+    smallest genuine eigenvalue = +1.5056e-04;  Morse index = 0;  (-1)^ind = +1;  Law K predicts -sign(kappa) = +1
+alpha=1.2 v0=1.15: tau=17.050073 theta=7.062593 (circular limit 7.024815)
+    first-law ratio 0.99999991   dL*/dtheta = -1.36555
+    lowest Hessian eigenvalues (w/h) N=400: [-8.079e-05 -2.792e-06  5.415e-04  1.542e-01]
+    lowest Hessian eigenvalues (w/h) N=800: [-2.019e-05 -6.981e-07  5.621e-04  1.543e-01]
+    smallest genuine eigenvalue = +5.6211e-04;  Morse index = 0;  (-1)^ind = +1;  Law K predicts -sign(kappa) = +1
+alpha=1.5 v0=1.05: tau=13.691079 theta=8.918063 (circular limit 8.885766)
+    first-law ratio 0.99999992   dL*/dtheta = -0.28223
+    lowest Hessian eigenvalues (w/h) N=400: [-7.607e-05 -1.093e-05  3.141e-04  1.808e-01]
+    lowest Hessian eigenvalues (w/h) N=800: [-1.901e-05 -2.733e-06  3.445e-04  1.808e-01]
+    smallest genuine eigenvalue = +3.4453e-04;  Morse index = 0;  (-1)^ind = +1;  Law K predicts -sign(kappa) = +1
+alpha=1.5 v0=1.1: tau=28.907826 theta=9.068859 (circular limit 8.885766)
+    first-law ratio 0.99999972   dL*/dtheta = -0.26534
+    lowest Hessian eigenvalues (w/h) N=400: [-2.020e-04 -2.757e-06  4.975e-04  4.268e-02]
+    lowest Hessian eigenvalues (w/h) N=800: [-5.041e-05 -6.888e-07  5.303e-04  4.275e-02]
+    smallest genuine eigenvalue = +5.3025e-04;  Morse index = 0;  (-1)^ind = +1;  Law K predicts -sign(kappa) = +1

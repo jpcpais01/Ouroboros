@@ -1,0 +1,10 @@
+sat: 604 distinct orbits, 22 tight doublets; EE members per doublet: {0: 9, 1: 13}; real-index doublets: 19
+   ratio of (index-2) between partners (index nearest +2): negative in 13 of 19; |ratio+1| < 0.05 in 8; < 0.3 in 10;  median ratio -0.9797
+   the other index differs between partners by: median 7.5e-02, max 4.4e+00
+   ratios: [-1.478e+00 -1.321e+00 -1.128e+00 -1.044e+00 -1.015e+00 -1.006e+00 -1.000e+00 -1.000e+00 -1.000e+00 -9.797e-01 -9.658e-01 -9.425e-01 -2.470e-01  5.877e-01  7.450e-01  9.413e-01  3.658e+00  7.686e+00
+  7.177e+03]
+chor: 334 distinct orbits, 41 tight doublets; EE members per doublet: {0: 14, 1: 27}; real-index doublets: 33
+   ratio of (index-2) between partners (index nearest +2): negative in 24 of 33; |ratio+1| < 0.05 in 14; < 0.3 in 17;  median ratio -0.9667
+   the other index differs between partners by: median 8.4e-02, max 6.5e+00
+   ratios: [-1.859 -1.827 -1.609 -1.077 -1.001 -1.001 -1.    -0.999 -0.998 -0.997 -0.997 -0.993 -0.993 -0.985 -0.981 -0.971 -0.967 -0.965 -0.856 -0.854 -0.432 -0.382 -0.126 -0.034  0.322  0.674  0.941  0.95
+  0.982  1.033  1.087  1.41   3.662]

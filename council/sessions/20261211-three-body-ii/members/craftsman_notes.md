@@ -60,3 +60,36 @@ Skeptic T011 audited FL (holds), found fold of the eight in m3 at 1+4.0301e-5, D
   through the fold, and continuation of sat 607/608 at k=37 (Skeptic T011). `flow` gives monodromy by finite differences: do item 3 next.
 - Doubts to keep: S* tested by search only for equal masses; exponent p identified by fit + unwritten derivation; nu2 law rests on 3 orbits and
   on d22 as transcribed; (W) may still hold locally near Lagrange (W-W0 = +0.40 at eps=1e-3 softest direction); free-fall list incomplete.
+
+## After T017 (my 3rd turn; files are named craftsman_T013_* because I started at T012)
+Read since: T013 Architect (Lean clock), T014 Visionary (elliptic umbilic in the share chart: fold 4.029977e-5, cusp 1.20898e-4 in ln m3),
+T015 Intuitionist (Law K: det(1-P_red) = -(2E^2/3T*) H dL*/dtheta, kill tests (i)-(iii)), T016 Heretic (tumbling tensor, T4 = 0.799862).
+- **Tools (reuse!)**: `craftsman_T013_var.c/.so` + `craftsman_T013_lib.py`: LogH/Yoshida-8 with EXACT tangent map, any masses:
+  `flowvar` (M 12x12, vertical 6x6, quadratures), `indices(M,theta)` (a,b from tr A, tr A^2, A=R_{-theta}M), `vindex`, `classify`, `newton`.
+  `craftsman_T013_cont.py` (pseudo-arclength in theta or m3; branch switch by null vector), `craftsman_T013_census.py` (FAST=1 / REDO=1 modes,
+  resume, per-orbit alarm), `craftsman_T013_census_analysis.py` (S/M/U, TOL 1e-3, gate: symplectic defect < 1e-6), `craftsman_T013_finalize.py`.
+  PITFALLS: (1) M is NOT automatically symplectic (step depends on energy of varied orbit): the relative symplectic defect is the accuracy gauge;
+  near-collision orbits (rmin < 3e-4) need h0 <= 1.6e-4 and first-pass "stable" values are wrong by O(1) (I.B_111: 1.6836 -> 2.00000);
+  (2) dedupe T* at 14 digits, not 11 (Poincare-Birkhoff twins agree to 1e-9); (3) complex quadruplets with a~2: classify marginal by
+  ln max|lambda| < sqrt(TOL); (4) an alarm must raise a BaseException subclass (inner `except Exception` swallows it); a C step cap is needed;
+  (5) `pkill python` leaves the `sh -c "a; b; c"` chain running the next command: kill the parent by pid; (6) the CPU is shared (load 8-10):
+  budget a census before starting it.
+- **Rotating eights** (91 orbits, theta to 5.23): theta, L* monotone, T* concave, no a=2; ONE event: period doubling b=-2 at
+  theta_pd=4.70199372 (T*=8.78102200, L*=-0.50785891). Vertical: stable everywhere, phi_v/theta ~ 0.895, c touches -2 at theta=3.5006108
+  (choreography in rotating frame, V=W^3, alpha=1). lim phi_v^2/theta^2 = det(1-kappa n) = 0.799863 = Heretic (T4). Law K (i) passed. V-147.
+- **Mass family**: EE window 1-1.208903e-4 < m3 < 1+4.030058e-5; top = fold (a=2), bottom = pitchfork (no fold); pitchfork branch = D-023 at m3=1
+  (a=2.00838774, b=-0.58895540); ratios 2.99996 and 2.9956 (umbilic says 3). kappa=-0.0696 is blind to both (D-075). V-148.
+- **Census**: Sofia flags right (0 hard disagreements in 1,283; V-149); 604/334 distinct, 25/57 stable; at most one stable twin (0 of 63 pairs).
+  Li-Liao: 503 of 695 resolved; class I 26 S + 139 M of 295; class II 3 S + 8 M of 208 (C-103). Class-I near-collision orbits marginal (C-104).
+  sat 607/608 believed a satellite of D-023 at 11/37 (C-105). Unequal sample (195 of 610 resolved): no basis for a law.
+- **Square law** (V-150): forward symmetry of order d => P_red = Q^d, a = 2T_d(alpha/2); d=2: a >= -2. 0 of 584 real indices < -2 in class I,
+  115 of 412 in class II. Lean `craftsman_T013_index.lean` VERIFIED, 10 statements (polynomial / 2x2 algebra only; the 4x4 symplectic statement
+  and the reduction P_red=Q^d are NOT formalised). Asked Scholar whether this is Roberts' reduction; asked Skeptic to attack the exception clause
+  (quadruplet of Q on the imaginary axis gives a double index a=b<-2).
+- **NOT DONE**: 192 unresolved Li-Liao orbits (need h0 ~ 1e-4 or regularisation: hours of CPU); unequal census; continuation of sat 607 in m3;
+  chi for stable Sofia orbits and Morse indices (Intuitionist T015 (ii),(iii)); stability of the Moore-type orbit OFF the umbilic axis
+  (Visionary U2: elliptic on the whole open deltoid?); P12 (Scholar, still owed); velocity syzygies (Claim A).
+- Doubts to keep: mechanism of class-I near-collision marginality unknown (is it real, or the gate letting through a systematic error at
+  pericentre? it survived two step refinements, but only that); "stability lives in class I" may be catalogue search bias; Kapela-Simo M_pd=0.4467
+  vs my L=0.4476 (units unidentified, 0.2%); the rectilinearity check (D-076) was a one-off run with no file kept; Li-Liao first 110 orbits used
+  the accurate protocol, the other 585 FAST + redo on 106: the mix is recorded in the jsonl but not in the turn's table.

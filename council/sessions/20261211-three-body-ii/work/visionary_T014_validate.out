@@ -1,0 +1,17 @@
+Moore's eight: closure 1.3e-13  (0.02s)
+T* = 9.237681250725   (SKEPTIC T011: 9.237681250716)   E=-1.287141996029  L=1.7e-15
+shares - 5/6 = [ 2.77555756e-15  3.32178729e-13 -3.37618822e-13]  sum-5/2 = -2.7e-15
+mode 1: trace 1.997199964183  rotation number 0.00842272
+mode 2: trace -0.595193335036  rotation number 0.29809253
+Kapela-Simo (arXiv:1105.3235): nu_1 = 0.00842272, nu_2 = 0.29809253
+N=750: closure 1.0e-12  T*-T*_ref 0.0e+00  t1 1.997199964136  x -4.53e-13
+N=1500: closure 1.3e-13  T*-T*_ref 0.0e+00  t1 1.997199964183  x -3.38e-13
+N=3000: closure 1.8e-13  T*-T*_ref 0.0e+00  t1 1.997199964195  x -3.32e-13
+tangent vs finite differences (state): max diff 2.5e-07
+tangent vs finite differences (mass):  max diff 3.1e-07
+   it 0  |F|=1.3e-13  |g|=1.1e-03
+   it 1  |F|=2.9e-04  |g|=6.7e-06
+   it 2  |F|=1.8e-08  |g|=2.6e-11
+   it 3  |F|=6.6e-13  |g|=3.8e-14
+share solve: 0.22s, sigma_min 2.080e-01
+xi=2.388066e-05 eta=-2.394756e-05  x=-0.001000000 y=0.000500000  L=-3.81e-15  t1=1.997615194

@@ -1,0 +1,6 @@
+min of (M L_c)^2 - m0m1m2M(4 D D2 - Ddot^2) over 20000 random states: 0.0006900907079873016
+min of Sigma^2 Q / U^3 - 1 over 20000 random states             : 2.8694093103354135e-05
+m=[1. 1. 1.]: Sigma=2.1213 sqrt2*pi*Sigma=9.4248 | 40 orbits, 968 syzygies | area-eq residual 2.7e-11 | min(Ddot^2-4 D D2) rel 8.4e-12 | longest syzygy-free stretch / T1 = 0.6710
+m=[1. 2. 3.]: Sigma=10.8037 sqrt2*pi*Sigma=47.9998 | 40 orbits, 1241 syzygies | area-eq residual 4.6e-10 | min(Ddot^2-4 D D2) rel 1.7e-12 | longest syzygy-free stretch / T1 = 0.5282
+m=[1.  1.  0.1]: Sigma=0.7674 sqrt2*pi*Sigma=3.4095 | 40 orbits, 1146 syzygies | area-eq residual 7.1e-12 | min(Ddot^2-4 D D2) rel 2.6e-13 | longest syzygy-free stretch / T1 = 0.5514
+m=[1.   0.37 2.9 ]: Sigma=3.3076 sqrt2*pi*Sigma=14.6955 | 40 orbits, 1390 syzygies | area-eq residual 1.6e-09 | min(Ddot^2-4 D D2) rel 9.2e-11 | longest syzygy-free stretch / T1 = 0.6286

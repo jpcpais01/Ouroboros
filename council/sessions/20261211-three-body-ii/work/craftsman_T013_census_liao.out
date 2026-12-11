@@ -1,0 +1,85 @@
+===== Li-Liao 2017 (equal masses, 695): 503 orbits pass the quality gate (symplectic defect < 1e-06), 192 unresolved ['I.A_176', 'II.C_173', 'I.A_168', 'II.C_288', 'II.C_175', 'I.A_135', 'I.A_170', 'I.A_119']
+   closure: median 5.8e-08, max 1.8e-05;  symplectic defect: median 9.7e-10, max 8.7e-07;  polished 34
+   trace-vs-eigenvalue indices: max relative difference 3.8e-02
+   types (E elliptic, H hyperbolic >2, I inverse hyperbolic <-2, CU complex quadruplet): {'EE': 100, 'EH': 180, 'HH': 88, 'CU': 32, 'EI': 16, 'HI': 75, 'II': 12}
+   S / M / U at TOL=1e-3: 29 147 327    at TOL=1e-5: [73, 66, 364]
+   epsilon = sign det(1-P_red): {1: 248, -1: 255}   max |c_vert - 2| = 1.1e-03
+   by class:   (S robustly stable / M marginal / U unstable)
+      I.A                          n= 152  S=  10 (  6.6%)  M=  65  U=  77
+      I.B                          n= 143  S=  16 ( 11.2%)  M=  74  U=  53
+      II.A                         n=   4  S=   0 (  0.0%)  M=   0  U=   4
+      II.B                         n=   5  S=   0 (  0.0%)  M=   0  U=   5
+      II.C                         n= 199  S=   3 (  1.5%)  M=   8  U= 188
+   by order of the symmetry group Sym(x):   (S robustly stable / M marginal / U unstable)
+      |Sym|=12                     n=   1  S=   1 (100.0%)  M=   0  U=   0
+      |Sym|=2                      n= 206  S=   3 (  1.5%)  M=   7  U= 196
+      |Sym|=3                      n=   1  S=   0 (  0.0%)  M=   1  U=   0
+      |Sym|=4                      n= 291  S=  25 (  8.6%)  M= 136  U= 130
+      |Sym|=None                   n=   4  S=   0 (  0.0%)  M=   3  U=   1
+   by time-reversal symmetry:   (S robustly stable / M marginal / U unstable)
+      n/a                          n=   4  S=   0 (  0.0%)  M=   3  U=   1
+      reversor                     n= 499  S=  29 (  5.8%)  M= 144  U= 326
+   by symmetry type (non-trivial elements):   (S robustly stable / M marginal / U unstable)
+      ('(ij)R', '(ij)R', '(ij)R', '(ij)mR', '(ij)mR', '(ij)mR', 'idm', 'sig', 'sig', 'sigm', 'sigm') n=   1  S=   1 (100.0%)  M=   0  U=   0
+      ('(ij)R', '(ij)m', 'idmR')   n= 141  S=  16 ( 11.3%)  M=  72  U=  53
+      ('(ij)R', '(ij)mR', 'idm')   n= 150  S=   9 (  6.0%)  M=  64  U=  77
+      ('(ij)R',)                   n= 206  S=   3 (  1.5%)  M=   7  U= 196
+      ('(ij)m', 'idmR')            n=   1  S=   0 (  0.0%)  M=   1  U=   0
+      None                         n=   4  S=   0 (  0.0%)  M=   3  U=   1
+   by symmetry deficiency:   (S robustly stable / M marginal / U unstable)
+      Sym<Stab                     n=  10  S=   0 (  0.0%)  M=   1  U=   9
+      Sym=Stab                     n= 489  S=  29 (  5.9%)  M= 143  U= 317
+      n/a                          n=   4  S=   0 (  0.0%)  M=   3  U=   1
+   by T*/n_raw:   (S robustly stable / M marginal / U unstable)
+      1.2-1.4                      n=   1  S=   0 (  0.0%)  M=   0  U=   1
+      1.4-1.5                      n= 289  S=  12 (  4.2%)  M= 124  U= 153
+      1.5-1.6                      n= 213  S=  17 (  8.0%)  M=  23  U= 173
+   by r_min (minimum mutual distance, Suvakov scale):   (S robustly stable / M marginal / U unstable)
+      0e+00-1e-03                  n= 261  S=  11 (  4.2%)  M= 121  U= 129
+      1e-02-3e-02                  n=  47  S=   2 (  4.3%)  M=   0  U=  45
+      1e-03-3e-03                  n= 100  S=   8 (  8.0%)  M=  22  U=  70
+      3e-01-1e+00                  n=   3  S=   1 ( 33.3%)  M=   0  U=   2
+      3e-02-1e-01                  n=  19  S=   2 ( 10.5%)  M=   0  U=  17
+      3e-03-1e-02                  n=  73  S=   5 (  6.8%)  M=   4  U=  64
+   by n_raw mod 4:   (S robustly stable / M marginal / U unstable)
+      n_raw mod 4 = 0              n= 234  S=  16 (  6.8%)  M=  77  U= 141
+      n_raw mod 4 = 2              n= 267  S=  13 (  4.9%)  M=  68  U= 186
+      n_raw mod 4 = 3              n=   2  S=   0 (  0.0%)  M=   2  U=   0
+   by word length:   (S robustly stable / M marginal / U unstable)
+      Lf mod 4 = 2                 n= 220  S=  15 (  6.8%)  M=  70  U= 135
+      Lf/4 parity 0                n= 131  S=   5 (  3.8%)  M=  41  U=  85
+      Lf/4 parity 1                n= 152  S=   9 (  5.9%)  M=  36  U= 107
+   epsilon by class: {'I.A': {1: 68, -1: 84}, 'I.B': {-1: 59, 1: 84}, 'II.A': {1: 1, -1: 3}, 'II.B': {-1: 5}, 'II.C': {1: 95, -1: 104}}
+   epsilon by n_raw mod 4: {0: {1: 122, -1: 112}, 1: {}, 2: {1: 124, -1: 143}, 3: {1: 2}}
+   epsilon by Lf mod 8: {0: {-1: 68, 1: 63}, 1: {}, 2: {-1: 51, 1: 54}, 3: {}, 4: {1: 69, -1: 83}, 5: {}, 6: {1: 62, -1: 53}, 7: {}}
+   orbits with an index within 1e-3 of +2: 162;  median r_min 2.0e-04 vs 1.7e-03 for the rest;  by class {'I.A': 73, 'II.C': 11, 'I.B': 78}
+   stable (S) list:
+      I.A_1      T*=   9.2377 n_raw=6 T*/n=1.5396 a=+1.997200 b=-0.595193 rmin=0.6905 |Sym|=12 ('(ij)R', '(ij)R', '(ij)R', '(ij)mR', '(ij)mR', '(ij)mR', 'idm', 'sig', 'sig', 'sigm', 'sigm')
+      I.B_1      T*=  24.2056 n_raw=16 T*/n=1.5128 a=+1.082106 b=-1.997398 rmin=0.0795 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_5      T*=  42.7821 n_raw=28 T*/n=1.5279 a=+1.697771 b=+1.553406 rmin=0.0497 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.A_8      T*=  68.6734 n_raw=46 T*/n=1.4929 a=+1.948934 b=-0.344231 rmin=0.0059 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.B_11     T*=  73.6623 n_raw=48 T*/n=1.5346 a=-0.373168 b=-0.496023 rmin=0.0294 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.A_13     T*=  87.4837 n_raw=58 T*/n=1.5083 a=+1.866601 b=+0.418427 rmin=0.0067 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.A_15     T*=  98.2894 n_raw=66 T*/n=1.4892 a=+1.982982 b=-1.840927 rmin=0.0012 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.A_17     T*= 101.1842 n_raw=66 T*/n=1.5331 a=+1.958429 b=+1.302259 rmin=0.0119 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.A_18     T*= 106.1467 n_raw=70 T*/n=1.5164 a=+1.996902 b=-1.729322 rmin=0.0031 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.A_23     T*= 127.8999 n_raw=86 T*/n=1.4872 a=+1.992062 b=-1.849478 rmin=0.0021 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.B_27     T*= 150.7592 n_raw=100 T*/n=1.5076 a=+1.957324 b=-0.844296 rmin=0.0024 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_61     T*= 188.0853 n_raw=124 T*/n=1.5168 a=+1.987887 b=-0.425944 rmin=0.0010 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_64     T*= 195.3792 n_raw=128 T*/n=1.5264 a=+1.784669 b=-0.347332 rmin=0.0076 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_67     T*= 202.5239 n_raw=132 T*/n=1.5343 a=+0.330212 b=-1.872829 rmin=0.0026 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_40     T*= 203.6871 n_raw=140 T*/n=1.4549 a=+1.321840 b=+0.619856 rmin=0.0000 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_69     T*= 220.6932 n_raw=144 T*/n=1.5326 a=+1.992589 b=+1.263538 rmin=0.0007 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_159    T*= 231.5228 n_raw=156 T*/n=1.4841 a=+1.987010 b=-1.802548 rmin=0.0014 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_72     T*= 232.4315 n_raw=152 T*/n=1.5292 a=+1.998437 b=+1.444864 rmin=0.0016 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.B_163    T*= 250.9414 n_raw=164 T*/n=1.5301 a=-0.234841 b=-0.727117 rmin=0.0089 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.A_79     T*= 251.3877 n_raw=166 T*/n=1.5144 a=+1.961174 b=+0.742785 rmin=0.0002 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.B_165    T*= 284.9157 n_raw=188 T*/n=1.5155 a=+1.995231 b=-1.441693 rmin=0.0005 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.A_97     T*= 285.1091 n_raw=186 T*/n=1.5328 a=+1.946676 b=+0.421730 rmin=0.0006 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      II.C_142   T*= 319.1249 n_raw=214 T*/n=1.4912 a=+1.980245 b=+1.847140 rmin=0.0003 |Sym|=2 ('(ij)R',)
+      II.C_150   T*= 343.4229 n_raw=238 T*/n=1.4430 a=+1.912764 b=+0.605286 rmin=0.0000 |Sym|=2 ('(ij)R',)
+      I.B_169    T*= 363.3735 n_raw=252 T*/n=1.4420 a=+1.970820 b=+1.379793 rmin=0.0001 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      II.C_164   T*= 402.6084 n_raw=270 T*/n=1.4911 a=+1.849213 b=+1.255131 rmin=0.0003 |Sym|=2 ('(ij)R',)
+      I.B_146    T*= 511.7754 n_raw=352 T*/n=1.4539 a=+1.996299 b=+1.930523 rmin=0.0000 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')
+      I.A_145    T*= 525.2008 n_raw=358 T*/n=1.4670 a=+0.997996 b=-1.588017 rmin=0.0011 |Sym|=4 ('(ij)R', '(ij)mR', 'idm')
+      I.B_151    T*= 551.7207 n_raw=380 T*/n=1.4519 a=+1.966719 b=-0.662388 rmin=0.0000 |Sym|=4 ('(ij)R', '(ij)m', 'idmR')

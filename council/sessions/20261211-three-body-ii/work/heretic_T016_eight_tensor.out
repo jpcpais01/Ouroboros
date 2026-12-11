@@ -1,0 +1,26 @@
+base point t0=0.31, closure 5.8e-11, E=-1.2871419956, |J|=1.7e-14, lstsq residuals [0. 0. 0.]
+(a) tumbling tensor BB (rotation vector per period = BB J), from the 18x18 monodromy:
+ [[ -4.102503  -1.443212  -0.      ]
+ [ -1.443212   1.294742  -0.      ]
+ [ -0.         0.       -16.296344]]
+    asymmetry 6.6e-12
+    principal values: [-16.296344  -4.464179   1.656418] 
+    principal axes (columns):
+ [[ 0.        0.970004 -0.243088]
+ [ 0.        0.243088  0.970004]
+ [ 1.       -0.        0.      ]]
+    scale-invariant principal values BB/|E|^(1/2): [-14.364051  -3.934852   1.460013]
+(c) planar chi* = BB_zz/|E|^(1/2) = -14.3641   (members: dtheta/dL* = -14.364)
+(b) syzygies in one period: 6 at t-t0 = [0.744319 1.798638 2.852957 3.907276 4.961595 6.015914]
+    eps=4e-02  excised integral minus sum 2 P_k/eps = [ 1.103696  1.508048  1.508048 -4.536019]
+    eps=2e-02  excised integral minus sum 2 P_k/eps = [ 1.199252  1.475572  1.475572 -4.319011]
+    eps=1e-02  excised integral minus sum 2 P_k/eps = [ 1.247     1.459387  1.459387 -4.210736]
+    eps=5e-03  excised integral minus sum 2 P_k/eps = [ 1.270869  1.451303  1.451303 -4.156636]
+    Richardson (eps -> 0): f.p. = [ 1.294738  1.44322   1.44322  -4.102537]
+    Jrot^T (f.p.) Jrot =
+ [[-4.102537 -1.44322 ]
+ [-1.44322   1.294738]] 
+    in-plane block of (a):
+ [[-4.102503 -1.443212]
+ [-1.443212  1.294742]]
+    relative difference 7.5e-06

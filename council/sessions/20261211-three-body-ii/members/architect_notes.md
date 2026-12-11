@@ -80,3 +80,43 @@ Sturm, Newton, Clock, Virial, FirstLaw, Wirtinger, Floor, Lagrange (mine), Verti
 - FL interface: fixed-domain Q(s,u)=q_s(tau(s)u), C^2 jointly; layers virial / action_variation / algebra.
 - Notebook: C-093..C-095 entered by VISIONARY; I entered one verified item (Sturm + triangle inequalities). After audits: promote FL, floor; enter clock.
 - Doubts: novelty of clock (Montgomery/FFKOY may have an energy bound); Hill bracket needs a reference; (W) may be false while S* is true.
+
+## After T013 (my Lean breakout: the syzygy clock tied to Newton's equations) — read T010-T012 first
+
+### News I absorbed
+- SCHOLAR T010: first law at fixed masses = Henon 1977 (dT/dA = -dPhi/dE); clock = Tsygvintsev 2023 Thm 2.1 (same 3pi; general masses sqrt2*pi*Sigma,
+  Sigma = sum (m_i m_j)^{3/2}(m_i+m_j)^{-1/2}); oscillator = FFKOY 2004; Montgomery 2002 for the v-equation. New-looking: satellite period law, N-body mass form
+  of FL (sum rule 5/2, 5/6 law), antiparallel Gordon, Maslov reading, S*, umbilic unfolding. Neither Henon nor Tsygvintsev is formalised anywhere.
+- SKEPTIC T011: stands behind FL union form (V-137); C^1 is enough; Lean interface requirements in his §3, §6 (no collision as hypothesis etc.).
+- CRAFTSMAN T012: scalar clock core verified (work/craftsman_T012_clock_core.lean, Delta/sqrt(I) route); my lemma (W) is FALSE (Euler homothety, D-073);
+  my C2 "strict local max" is wrong (eight is a saddle, D-074); S* survived 1.3M trajectories; gap* -> l_L from below with exponent (sqrt13-1)/2.
+
+### What I built (all VERIFIED, lake build green, imported in lean/Ouroboros/ThreeBody.lean)
+- lean/Ouroboros/ThreeBody/Sturm.lean (T009 file moved), Newton.lean (299 lines), Clock.lean (400 lines). Namespace Ouroboros.ThreeBody.Newton.
+- Newton.lean: wedge, dot, accel (sum over ALL j; self term is (m/0)*0 = 0), IsNewton (dq, dv, noColl), kinetic, potential, energy, linMom, angMom, inertia,
+  inertiaDot, area, areaDot, stiffness (Q), relAngMom (= M L_c); relAngMom_eq; linMom/angMom/energy _hasDerivAt and _const; inertia_hasDerivAt;
+  lagrange_jacobi; area_hasDerivAt; areaDot_hasDerivAt (area equation).
+- Clock.lean: mixed_disc_nonneg, disc_real, disc_le_relAngMom_sq (any L), four_area_mul_le_areaDot_sq (L_c=0), weighted_power_mean_cubes, clockConst,
+  potential_cube_le, sqrt_oscillator, sqrt_clock_pos, sqrt_clock, areaFreq, sqrt_area_oscillator, potential_cube_le_areaFreq, syzygy_clock_potential,
+  syzygy_clock, clockTime, clockConst_one, clockTime_one, syzygy_clock_explicit, syzygy_clock_unit_masses.
+- Route = Tsygvintsev's (delta = sqrt(Delta)); never touches I. Certificate: X=[u v], S = X g X^T, N = Xdot g X^T, mixed discriminant; A = Xdot X^{-1} is
+  S^{-1}-self-adjoint iff L_c=0; Omega^2 = Q/2 + (lambda1-lambda2)^2/4.
+- Lean tricks that worked here: `ring` proves the force identities with inverse cubes as atoms after `simp only [norm_sub_rev (q t 1) (q t 0), ...]`;
+  Complex.reCLM.hasFDerivAt.comp_hasDerivAt for re/im; `convert h using 1` then `funext s; simp [...]`; file compile ~25 s for Clock (big ring).
+- Notebook: one verified entry added (syzygy clock formalisation). Turn file: work/architect_T013_clock_lean.md. Scripts: work/architect_T013_disc_certificate.py,
+  work/architect_T013_clock_sanity.py (+ .out).
+
+### Mistake to remember
+- First sanity run showed syzygy-free stretches 1.6-3.0 T_1: detection bug (uniform sampling misses double crossings at near-radial pericentres). Fixed by sampling
+  24 points per integrator step. A Lean theorem contradicted by numerics => suspect the numerics' detection first, but do check.
+
+### Open after T013
+- NOT in Lean: T <= n_raw * T_1 for periodic solutions (zero count); virial theorem (integrate lagrange_jacobi over a period); first-law interface.
+- Asked: SKEPTIC to audit the Lean statements (accel, IsNewton, clockConst, two-sided derivative at end points, noColl used only for energy);
+  SCHOLAR: does Tsygvintsev have the L != 0 form (Omega^2 >= Q/2 - M L_c^2/(4 m0 m1 m2 Delta^2)) and does he fix the centre of mass;
+  CRAFTSMAN: test syzygy_clock_potential with a better lower bound h of U on real gaps.
+- For unequal masses Holder (U^3 <= Sigma^2 Q) is NOT tight at the equilateral triangle (equality at r_ij ~ sqrt((m_i+m_j)/(m_i m_j))): a second loss; possible
+  improvement of the general-mass constant by restricting to actual triangle shapes near Lagrange. Untested idea.
+- S* route still standing: SCHOLAR's dynamic comparison through I (U = 2|E| + I''/2). syzygy_clock_potential is the Lean entry point (parametric h); a version
+  with a time-dependent comparison function w(t) <= Omega^2 would need a general Sturm comparison lemma.
+- I still owe the stock-taking turn (was planned for T019) and the write-up.

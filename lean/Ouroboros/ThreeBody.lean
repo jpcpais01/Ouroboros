@@ -6,6 +6,9 @@ import Ouroboros.ThreeBody.Pants
 import Ouroboros.ThreeBody.Symmetry
 import Ouroboros.ThreeBody.Parity
 import Ouroboros.ThreeBody.OddPeriod
+import Ouroboros.ThreeBody.Sturm
+import Ouroboros.ThreeBody.Newton
+import Ouroboros.ThreeBody.Clock
 
 /-!
 # Three-body problem (session 20261210-three-body): Tier I, combinatorial and algebraic core
@@ -31,4 +34,14 @@ import Ouroboros.ThreeBody.OddPeriod
 * `Ouroboros.ThreeBody.OddPeriod`: (B2a) without reduction theory (ARCHITECT, L5): an antiholomorphic half
   period (class A: `π = id`, `n_s/2` odd; class B: `π` a transposition, `n_s/2` even) makes the cutting word
   anti-periodic, so the CF digit (run-length) sequence has odd primitive period; `det h_α = -1`.
+
+## Session 20261211-three-body-ii: analytic core (Newton's equations)
+
+* `Ouroboros.ThreeBody.Sturm`    : Sturm comparison on a closed window (`sturm_window`).
+* `Ouroboros.ThreeBody.Newton`   : the planar three-body equations (`IsNewton`), `K`, `U`, `E`, `P`, `L`, `I`,
+  the area `Δ`; conservation of `P`, `L`, `E`; Lagrange–Jacobi `Ï = 4K - 2U`; the area equation
+  `Δ̈ = -Q Δ + 2 Δ₂`.
+* `Ouroboros.ThreeBody.Clock`    : the syzygy clock (Tsygvintsev 2023, Thm 2.1), all positive masses: a
+  collision-free solution with `P = 0`, `L = 0`, `E < 0` has a syzygy in every closed window of length
+  `√2 π Σ(m) |E|^{-3/2}` (`3π |E|^{-3/2}` for unit masses).
 -/

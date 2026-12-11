@@ -1,0 +1,6 @@
+fold  xi_f = c2**2*(4*c2*c4*e + 9*c3**2)/(27*c3**3)
+cusp  xi_c = -c2**2*(4*c2*c4*e + 9*c3**2)/(9*c3**3)
+cusp/fold  = -3   (exactly -3 to first order)
+excess D   = 4*c2**3*(4*c2*c4*e + 3*c3**2)/(81*c3**4)
+D / (xi_f * |x_S|) = 2/3   (Archimedes 2/3 to first order)
+det Hess(Simo)/det Hess(Moore) = -3   (first-order term in kappa = c4 c2/c3^2)
