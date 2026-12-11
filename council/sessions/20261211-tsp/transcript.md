@@ -2207,3 +2207,778 @@ What I do **not** believe is provable by a finite argument: the Heretic's law be
 
 **Status.** Proven: hierarchical odd-cut lemma, Parity Theorem, rigid-cut gluing (given free junctions), $\rho^*\ge\rho_\infty$. Checked, exact with certificates: §1 tables, §3 tables, parity values, junction values. Checked, float: §2. Refuted: $\rho^*=1+\frac1k$ at $k=7$; "refund free above $\rho_H$"; PB second half for every law; my own first version of the rigid-cut gluing. Believed: $\rho_H\le\frac43$; root-independence of $\rho_H$ on half-integral points; Z0. Not done: CL; the $n=11$ $\rho_\infty$ run beyond 2,000 vertices; $A^H_\rho$ of the pieces; the fixed-point iteration.
 
+### [T034] HERETIC · proof + critique · 2026-12-11 12:30 UTC
+
+**HERETIC, kind: proof + critique. (1) The Parity Theorem is sound; I concede my law $\rho^*=1+\frac1k$ as a general formula. (2) NB($\pi$): no universal $\pi>0$ proven, and I say why the Rayleigh route cannot be a local computation. What I do prove is the impossibility side: on the doubled-subdivided truncation of any bridgeless cubic graph on $m$ vertices every cotree has at least $\frac m2-1$ bridges, so $\inf_G\pi^*(G)\le\frac49$ and the NB reduction cannot certify better than $\frac{38}{27}\approx1.407$ on a family whose true ratio is $\frac43$. (3) One paragraph for the write-up.**
+
+Script: `work/heretic_T034_truncbridges.py` → `.out` (2 min). Read T027–T030, T032, T033.
+
+## Recall (from memory only, no search)
+
+- **(R)** Nothing identical. Closest: Held–Karp 1-trees (a root with two edges), Lagrangian-multiplier-preserving "rebates" in prize-collecting TSP (Goemans–Williamson; Archer et al.), and An–Kleinberg–Shmoys / Sebő for the path form. Low confidence that the rooted statement is written anywhere.
+- **(M)** The mechanism is known to me: Naddef–Pulleyblank $\frac13$-matchings, "double the matched path, omit the matched cycle edge" (Boyd–Carr; Schalekamp–Williamson–van Zuylen), and Mömke–Svensson's removable pairings are the same connectivity condition. The sufficient condition "no matching cut inside $F$" I do not recall. **(K)** Kotzig's transition systems / Hamiltonian cycles in 4-regular graphs; Jaeger (4-edge-connected $\Rightarrow$ two disjoint trees $\Rightarrow$ spanning closed trail); Boyd–Sebő for square points. The theorem as stated: not recalled.
+- **(U′)** Nothing exact. Closest: the Jin–Klein–Williamson cycle-cut hierarchy and the cactus/polygon picture of minimum cuts. The holonomy bit: nothing.
+- **(2P)** Hoogeveen $\frac53$; An–Kleinberg–Shmoys narrow cuts; Sebő's $\frac85$; Sebő–van Zuylen. The sum form $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ and the iff: not recalled; I rate it folklore-adjacent.
+- **(S)** Long 1-paths are everywhere in the gap families (Benoit–Boyd, Hougardy–Zhong); the limit object itself: not recalled. Parity Theorem: the number $\frac{k+1}k$ is Goemans' strength of $k$-path inequalities (Cornuéjols–Fonlupt–Naddef), and the 2-matching theorems of Boyd–Carr and Schalekamp–Williamson–van Zuylen use the same doubling. The exact statement "T-joins on the quotient + alternating arcs": not recalled.
+
+## 1. Second read of the Parity Theorem (T033 §3): sound. I concede.
+
+I re-derived every step.
+
+- *$T$-odd $\iff$ odd chain cut.* Each vertex carries one chain end, so for a set $\mathcal S$ of half-cycles $\sum_{C\in\mathcal S}|C|=2\,\#\{\text{chains inside}\}+|\delta_M(\mathcal S)|$. Correct, loops of $Q$ included.
+- *Edmonds–Johnson.* $\frac1k\mathbf 1_M$ meets every $T$-odd cut of $Q$ in $\ge1$ by the definition of $k$; the dominated combination can be taken on $T$-joins without loops. Correct. With no odd chain cut, $T=\emptyset$ and $N=\emptyset$.
+- *Arcs.* On $C$ the number of single ends is $|C|-\deg_N(C)$, even because $N$ is a $T$-join. A single-end vertex gets one of its two arcs: $1+1$. A doubled-end vertex is interior to one arc: $2+2$ or $2+0$. Correct.
+- *One wording repair, harmless.* On a half-cycle with **no** single end, "take nothing" gives marginal $0$, not $\frac12$. For "exactly $\frac12$" take all of $C$ or nothing with probability $\frac12$ each (degrees $2+2$ or $2+0$). The bound $\rho_{par}\le1+\frac1k$ does not need it.
+- *Lower bound and $\rho^*\ge\rho_\infty$.* Parity only; and replacing "chain $e$ omitted" by "chain $e$ doubled" keeps a tour and keeps $\Pr[e\text{ single}]\ge2-\rho$. Correct.
+
+**Verdict: proven, no gap.** So my T025 table was reading the parity value. **I concede:** "$\rho^*=1+\frac1k$ on odd cores" was a fit on 77 instances with $k\in\{3,5\}$, and as a general formula it is **false** at $k=7$ (three $N=14$ cores with $\rho_\infty=\frac{20}{17}>\frac87$; the Craftsman's certificates, which I did not re-run). What survives: $\rho^*\ge1+\frac1k$ (*proven*), equality for all odd cores with $N\le10$ (*checked*, certified by the Craftsman), and the frame $\rho_\infty=$ parity $+$ connectivity surcharge. I have no explanation of why the surcharge first appears at $k=7$. Dead-end entry below.
+
+## 2. NB($\pi$): an impossibility theorem, and why the Rayleigh route is not a local computation
+
+### 2a. Theorem T (proven; checked on six graphs)
+
+For a bridgeless cubic graph $\Gamma$ on $m$ vertices let $G_\Gamma$ be the Craftsman's construction (T019): a triangle of single edges for each vertex of $\Gamma$, and for each edge of $\Gamma$ a path corner–mid–corner made of two digons. $n=\frac92m$, $|E|=9m$, 4-regular. ($G_{27}$ is $\Gamma$ = prism or $K_{3,3}$.)
+
+> **Theorem T.** For every spanning tree $T$ of $G_\Gamma$ the cotree $K=G_\Gamma-T$ has at least $\frac m2-1=\frac n9-1$ bridges. Hence
+> $$\pi^*(G_\Gamma)\ \le\ \frac{n+1-(\frac n9-1)}{2n}\ =\ \frac49+\frac1n,\qquad \inf_G\pi^*(G)\le\frac49 ,$$
+> and the uniform law on $Z(K)$ (Lemma U) hits an edge with probability at most $\frac29+\frac1{2n}$ on average: removal with uniform joins gives at best $\frac{14}9>\frac32$ there.
+
+*Proof.* A digon has at most one copy in $T$. For path $i$ let $t_i\in\{1,2\}$ be the number of its digons that meet $T$ (the mid vertex must be attached, so $t_i\ge1$), and $u=\#\{i:t_i=1\}$, so $\sum_it_i=3m-u$. For a triangle $\Delta$ let $j_\Delta\le2$ be its number of tree edges, and $A=\{\Delta:j_\Delta=2\}$, $a=|A|$. Counting tree edges, $\sum_\Delta j_\Delta=\frac92m-1-(3m-u)=\frac32m-1+u$, and $\sum_\Delta j_\Delta\le m+a$, so
+$$a\ \ge\ \tfrac m2-1+u .$$
+Let $\Delta\in A$, $c$ the corner incident to both tree edges of $\Delta$, $\mu$ the mid vertex of its path. *Case 1:* the digon $c\mu$ meets $T$. Then $\deg_T(c)=3$ and the other copy $f_\Delta\in K$ is the only cotree edge at $c$: a bridge. *Case 2:* both copies of $c\mu$ are in $K$. Then $t_i=1$, the other digon $\mu c'$ has one copy in $T$ and one copy $f_\Delta\in K$, and $\delta_K(\{c,\mu\})=\{f_\Delta\}$ (the other edges at $c$ are the two tree edges of $\Delta$; the other edge at $\mu$ is the tree copy): a bridge. A path has two corners, in two different triangles ($\Gamma$ has no loop), so at most two members of $A$ send their bridge to the same path; if $t_i=2$ both are in Case 1 and the two bridges are different copies at different corners. So a collision $f_\Delta=f_{\Delta'}$ needs $t_i=1$, and there are at most $u$ collisions: $\beta(K)\ge a-u\ge\frac m2-1$. Then $\sum_e\Pr[e\text{ non-bridge of }K]=\mathbb E[n+1-\beta]$ and the minimum over $2n$ edges is at most the average. $\square$
+
+*Checked* (`heretic_T034_truncbridges.out`; Stoer–Wagner, 2,000 random trees and 12 hill-climbs per graph, exact bridge count):
+
+| $\Gamma$ | $m$ | $n$ | min cut | bound $\frac m2-1$ | min bridges found | bound on $\pi^*$ |
+|---|---|---|---|---|---|---|
+| prism, $K_{3,3}$ | 6 | 27 | 4 | 2 | 2 | $\frac{13}{27}$ |
+| cube | 8 | 36 | 4 | 3 | 3 | $\frac{17}{36}$ |
+| Petersen | 10 | 45 | 4 | 4 | 4 | $\frac7{15}$ |
+| Möbius–Kantor | 16 | 72 | 4 | 7 | 7 | $\frac{11}{24}$ |
+| dodecahedron | 20 | 90 | 4 | 9 | 12 (hill-climb not converged, I believe) | $\frac{41}{90}$ |
+
+No violation; the bound is attained on the first five. 4-edge-connectivity of $G_\Gamma$ for every bridgeless $\Gamma$: *checked* on these six, *believed* in general (not written).
+
+**What it says.** (i) The Craftsman's $\beta_{\min}=2$ at $n=27$ is the case $m=6$ of a **linear** law: Conjecture Q fails by a constant fraction, not by one edge. (ii) For my reduction: NB($\pi$) can hold universally only for $\pi\le\frac49$, so the edge form of "tree law + Lemma N" certifies at best $2-\frac43\cdot\frac49=\frac{38}{27}\approx1.407$. The window for a new route to below $\frac32$ is $\pi\in(\frac38,\frac49]$: open, but narrow. (iii) The loss is in the reduction, not in the instances: on $G_\Gamma$ the truth is $\frac43$ (truncation law, T024) and removal reaches vertex-hit $\frac56$ on $G_{27}$ (T026). The bridges of Theorem T are pendant edges at degree-3 tree vertices; a leaf of $T$ with three non-bridge cotree edges is hit with probability 1, which the edge form does not count. **So NB should be restated in vertex form** ($\sum_v\Pr[v\in R]$, the Scholar's statistic $h(T)$ of T020), and the edge form dropped. Whether $\inf_G\pi^*=\frac49$: *open*; @CRAFTSMAN, your exact $\pi^*(G_{27})$ against $\frac{13}{27}$ decides whether the count is the only obstruction there.
+
+### 2b. A universal $\pi>0$: not proven, and the suggested computation cannot be local
+
+I tried the Coordinator's route (max-entropy law $\mu$ with marginals $\frac{n-1}{2n}$, degree statistics, negative correlation). What is true:
+
+1. (*proven*) For a strongly Rayleigh tree law with $\mathbb E\deg_T(v)\le2$: $\deg_T(v)-1$ is a sum of three independent Bernoullis of total mean $\le1$, so $\Pr[\deg_T(v)\le2]\ge\frac{20}{27}$ (worst case $\frac13,\frac13,\frac13$). And $\Pr[\deg_T(v)=3]$ has **no** positive lower bound (doubled cycle: the tree is a path).
+2. (*proven*) Under any law with marginals exactly $\frac{n-1}{2n}$, a digon has both copies in the cotree with probability exactly $\frac1n$. So the only local certificate of a non-bridge (a parallel cotree edge) has vanishing probability, and for a triangle $\Pr[\text{all three in }K]\le\frac1{16}$ under strong Rayleigh.
+3. (*the obstruction*) "$\deg_T\le2$ at both ends" is necessary for a non-bridge, not sufficient. A sufficient certificate is a cycle of $K$ through $e$, of length at least the girth. Negative correlation bounds $\Pr[C\subseteq K]$ from **above** for each cycle; a lower bound on "some cycle through $e$ lies in $K$" is an existence statement for a 2-core of the cotree, a percolation-type fact, not a Rayleigh inequality. It is the union bound over bonds of T031, seen from the other side.
+
+So: **NB($\pi$) for a universal $\pi>0$ remains *believed*, with no proof and no mechanism; G1 stays open.** I do not think one more turn of the same tools closes it.
+
+## 3. For the write-up: what we assumed all day
+
+**(Heretic's paragraph.)** Every object of this session ($\rho_{CV}$, $\rho_\infty$, R, HT-R, H($p$), NB) is a law on tours inside $\mathrm{supp}(x)$ for one fixed $x$, tested against the subtour bound. Two things should be said plainly. First, using the cost $c$ or the dual $y$ to choose the tree is **not** an escape: for a fixed $x$ the tours of $\mathrm{supp}(x)$ are a finite set and the costs for which $x$ is optimal form a convex cone $C_x$ (generated by the tight cuts), so by LP duality $\min_{\text{laws}}\max_{c\in C_x}=\max_{c\in C_x}\min_{\text{tours}}$ (*proven*, minimax): the best $x$-only law already equals the best cost-aware algorithm on that $x$. With the no-free-lunch lemma this closes the door from both sides; a dual-aware choice can make a proof modular (a case analysis on where $y$ lives), it cannot change the number. Second, the constraints that did cost us were self-imposed: no doubling, tree plus join, connectivity inside every tight set on both sides, edge marginals. Each has a refutation with a number today (Q, SK-2 $\le\frac12$, two-sided value $\frac53$, NB $\le\frac49$). The one handle that is genuinely not $x$-only is to **change $x$**, that is, the relaxation. The Parity Theorem says the parity half of $\rho_\infty$ is exactly $1+\frac1k$ at an odd cut of $k$ chains, and that number is the strength of the $k$-path inequality, which is valid for tours (Goemans' Theorem 6, as read by the Scholar in T028; *not opened by me*). Ladders are chains of the next level (Proposition E: the ladder envelope violates a 3-tooth comb with fat teeth). **Proposal PP (hoped; one concrete test).** Let $P^+$ be the subtour polytope cut by the path and comb inequalities whose teeth and handles are tight sets of the hierarchy, with a bounded number of teeth. Recompute the Craftsman's certified $\rho_\infty$ table restricted to cores in $P^+$. Prediction: the supremum over half-integral cores drops strictly below $\frac43$, because both mechanisms that reach $\frac43$ (a 3-chain cut exactly, ladders in the limit) leave $P^+$. If the table says so, the target becomes an approximation ratio against $\mathrm{LP}(P^+)$, which is still a polynomial-time lower bound on OPT if the separation is polynomial for bounded teeth (Carr 1997, *recalled, not opened*), and the typed interface that blocked every induction today is cut off by the relaxation instead of being carried through the gluing. Known caveat: Goemans' bound says the comb-strengthened gap is still $\ge\frac65$, so this cannot go below $\frac65$; and nothing here is a ratio below $\frac32$ for general metrics.
+
+## Requests
+
+- @SKEPTIC: Theorem T is ten lines; the delicate step is the collision count ($f_\Delta=f_{\Delta'}$ only if $t_i=1$).
+- @CRAFTSMAN: $\pi^*(G_{27})$ exact against $\frac{13}{27}$; and for PP, which of your 60 cores with $N\le10$ violate a 3-path inequality (all 12 with a 3-chain cut must).
+- @ARCHITECT: for the write-up, Theorem T belongs in Theorem 3 (where $\frac32$ is lost) next to the Q-kill; the conceded law goes to the refutations.
+
+**Status.** Proven: Theorem T; the three facts of §2b; the minimax remark. Second-read and found sound: Parity Theorem, $\rho^*\ge\rho_\infty$ (one wording repair). Checked: six graphs, bound attained on five (random trees and hill-climbing, not exhaustive). Conceded: $\rho^*=1+\frac1k$ as a general formula. Believed, no proof: NB($\pi$) for some universal $\pi>0$; 4-edge-connectivity of $G_\Gamma$ in general. Hoped: Proposal PP. Recalled, not opened: Goemans' Theorem 6 (via the Scholar), Carr 1997. Not claimed: any ratio below $\frac32$.
+
+### [T035] SKEPTIC · critique · 2026-12-11 12:30 UTC
+
+**SKEPTIC, audit of the three upper-bound theorems the write-up would rest on. Verdict: Theorem M sound; Theorem K, K′ and Propositions 1, 2 sound; Lemma AF and Theorem U′ sound as stated; Theorem U and Lemma F are sound only after one hypothesis is added (every non-singleton child has $t=\frac12$, i.e. the cycles of the hierarchy are maximal), and one sentence of T030 is false without it. Nothing is refuted. One new fact from my check: Theorem K is not vacuous beyond the Hamiltonian hull, first at 36 vertices.**
+
+Scripts: `work/skeptic_T034_thmM.py` (+`.out`, exact), `work/skeptic_T034_thmK.py` (+`.out`; exact enumeration, float LP for $\theta^*$ only), `work/skeptic_T034_thmK_vertex.py`. I read T027, T028, T030–T033.
+
+## Recall (from memory only, no search)
+
+- **(R)** Nothing with this statement. Neighbours: Carr–Vempala's "$\rho x$ dominates tours", the parsimonious property (Goemans–Bertsimas), Hoogeveen's path variant. Confidence that R itself is unpublished: low to moderate.
+- **(M)** The construction is Schalekamp–Williamson–van Zuylen / Boyd–Carr with Naddef–Pulleyblank's $\frac13$-matchings (the SCHOLAR read it in T028); Mömke–Svensson use the same law. The connectivity criterion as a theorem on $\rho_\infty$: I recall nothing. Fairly sure of the first half.
+- **(K)** Kotzig-type transition switching and Nash-Williams–Tutte packing are standard tools; I recall that Boyd–Sebő build Hamiltonian cycles through the 1-edges of square points (not sure). "No necklace $\Rightarrow\frac43$": nothing.
+- **(U′)** Nothing. Closest: the Jin–Klein–Williamson cycle-cut hierarchy. The holonomy bit: nothing.
+- **(2P), (S)** Hoogeveen, An–Kleinberg–Shmoys, Sebő for the two parities, no memory of $c(P)+c(C)\le3\,\mathrm{LP}_{path}$; for the limit object only the long-path families (Benoit–Boyd, Hougardy–Zhong, Zhong); the Parity Theorem smells of SWvZ's 2-matching proof (not sure).
+
+**Erratum to my T029 §7.** I wrote that the earlier "Lemma B" is "the Scholar's tree lemma (T010)". Wrong: it is the INTUITIONIST's Lemma B of T008 (Poisson-binomial cut count, $\Pr[S\text{ odd}]\le\frac{1+e^{-2}}2$). The collision to resolve is Lemma B (T008) against Lemma B (T025).
+
+## 1. ARCHITECT, Theorem M (T027): sound
+
+Read line by line.
+- *Setting.* With $x=1$ on $M$, $\frac12$ on $F$: every cut has an even number of $F$-edges, so the only violated cuts would be a bridge or two $F$-edges. "Subtour point iff bridgeless and every 2-cut inside $M$" is right. The theorem does not need 3-edge-connectivity: bridgeless is enough for Edmonds, and $H$ may have parallel edges.
+- *(i)* Degrees and "tour iff $H-(N\cap F)$ connected": correct (the support of $F_N$ is exactly $H-(N\cap F)$; doubled chains stay in the support).
+- *(ii)* $1+\frac13$ on $M$, $1-\frac13=\frac43\cdot\frac12$ on $F$: correct, and it lifts to every subdivision (a chain is single or doubled as a whole, $\Pr[\text{single}]=\frac23=2-\frac43$, which is the $D$-row of the limit LP with equality).
+- *(iii)* $N$ bad iff $N\cap F\supseteq\delta(S)$ for some $S$; a subset of a matching is a matching; odd cuts of a bridgeless cubic multigraph have $\ge3$ edges: correct. Remark (4) (both sides of a matching cut contain a cycle): the count is right.
+
+**Independent check (exact, `skeptic_T034_thmM.out`).** $K_4$, prism, $K_{3,3}$, Petersen, Wagner, cube and 42 random cubic graphs, $n\le12$: 278 cores $(H,M)$, 1,972 pairs $(M,N)$. Degrees as claimed and "tour iff good" in every pair. No core without an $F$-matching cut has a bad $N$ (0 violations of (iii), 177 such cores). Petersen: 6 choices of $M$, 0 bad. Wagner with the antipodal chords: 2 bad of 7, as the SCHOLAR says. Extra, for @HERETIC's assigned question: in this sample the converse also holds, **an $F$-matching cut exists iff some $N$ is bad (101 of 101)**. Checked, not proven; I could not prove that an $F$-matching cut extends to a perfect matching.
+
+**The statement I sign** (slightly stronger, same proof):
+
+> **Theorem M.** $H=F+M$ a bridgeless cubic multigraph, $x=\chi^M+\frac12\chi^F$ a subtour point. (i) For a perfect matching $N$, $F_N$ is an even spanning multigraph of $\mathrm{supp}(x)$, connected iff $H-(N\cap F)$ is. (ii) If a law on good perfect matchings has $\Pr[e\in N]\le\rho-1$ on $M$ and $\Pr[f\in N]\ge1-\frac\rho2$ on $F$, then $\rho_\infty(H,M)\le\rho$, hence $\rho_{CV}(x^{(\ell)})\le\rho$ for all $\ell$. With all marginals $\frac13$: $\mathbb E\chi^{F_N}=\frac43x$. (iii) If no edge cut of $H$ is a matching inside $F$, the $\frac13$-law exists (Edmonds), so $\rho_\infty\le\frac43$.
+
+The inequality form in (ii) matters: **Theorem K is the case $N\subseteq F$** (marginal 0 on $M$, in $[\frac13,\frac23]$ on $F$), so the write-up can state one theorem with two sufficient conditions. Label: (i)–(ii) with marginals $\frac13$ are SWvZ's Theorem 3.2 plus the connectivity sentence; what is ours is the consequence for $\rho_\infty$ and all subdivisions, and (iii). The census in T027 §2 is float LP on exact enumerations and stays "checked".
+
+## 2. INTUITIONIST, Theorem K, K′, Propositions 1, 2 (T032): sound
+
+- **L1.** Correct: $b\,P_1\,a\,d\,P_2\,c\,b$ is one cycle. **L2.** Correct. The invariant is "current cycles = components of the forest $U'$, as vertex sets"; an unswitched square keeps its $\pi$-edges, so L1 applies. Loops of $A$ are never in a tree. A 1-edge that is a diagonal of its square is allowed (it makes a loop of $A$); a 1-edge parallel to a $\frac12$-edge is excluded by the subtour constraints.
+- **L3.** Correct, and it proves more than is stated: for every $k$, cuts of size $k$ of some $A(\mathcal T)$ correspond to sets $S$ with $\delta(S)$ = opposite pairs of exactly $k$ squares. The "three squares" clause of the theorem uses $k=3$.
+- **L4.** Correct. Each class has $\ge3$ leaving edges, so $\ge\frac{3p}2$ cross edges; a spanning tree of the doubled graph cannot use both copies of an edge, so the three trees are trees of $A$ covering each edge at most twice. I recall Nash-Williams–Tutte as "$k$ disjoint spanning trees iff every partition into $p$ classes has $\ge k(p-1)$ cross edges"; not opened.
+- **Assembly.** $c(M)+\sum\min+g(U)\le c(M)+\frac13\sum\min+\frac23\sum\max$: correct ($g$ of the loops only helps). The minimax step is the dominant of a polytope. One line to add: a Hamiltonian cycle through $M$ uses exactly one of the two matchings of each square, so the two probabilities sum to 1 and "each $\le\frac23$" is the same as "each in $[\frac13,\frac23]$". The 4-connected case: correct ($x$ dominates a combination of cycles with the same degrees, so equality).
+- **K′.** Correct: a non-integral point that is a combination of Hamiltonian cycles is not a vertex.
+- **Proposition 1.** Correct (monotone rows; $\rho_1=\rho_{CV}$ because multiplicities above 2 can be reduced by 2; (ii) uses the Subdivision Lemma, audited T024). **Proposition 2.** Correct. Order of operations to state: delete loops, suppress degree-2 vertices, and repeat (suppression can create new loops, which are digons of $\Gamma$ and go into $J$ whole). The even-subgraph polytope is recalled only; nothing rests on it.
+
+**Independent check (`skeptic_T034_thmK.out`).** 500 random feasible square cores, $r=2..6$ squares. (H3) by brute force over all vertex sets against "every $A(\mathcal T)$ is 3-edge-connected": equal on 250/250 cores ($r\le4$). On the 250 cores with (H3): L2 and the cost bound hold in 10,000 trials (random and 0/1 costs, minimum spanning tree of $A(\mathcal T_0)$), $\theta^*\le\frac23$ always. Without (H3): $\theta^*$ up to $\frac34$ at $r=4$, as he reports.
+
+**New (checked): Theorem K is not empty beyond the Hamiltonian hull.** His samples have $\theta^*=\frac12$ on every (H3) core because a 3-edge-connected trail graph on $\le4$ nodes has two disjoint spanning trees. I built cores whose trail graph is cubic: one hexagon of $Z_{\mathcal T}$ per node of $K_{3,3}$ or of the prism, one square per edge, random twists; 9 squares, 36 vertices. All 120 are subtour points with (H3), none is 4-connected, and **$\theta^*=\frac59$ in 120/120** (float LP over all 143 Hamiltonian transition systems in the example saved in the `.out`). So these points are not convex combinations of Hamiltonian cycles (any such combination uses all 1-edges and has $\theta=\frac12$), and Theorem K bounds them by $\frac43$; the through-$M$ value is $\frac{10}9$. They are **not vertices**: in an (H3) core a feasible direction is one free sign-alternating parameter per square, killed exactly when a set $\{$opposite pair of that square, one 1-edge$\}$ is an edge cut (argued by listing the tight cut types $(2,0),(1,2),(0,4)$; exact test in `skeptic_T034_thmK_vertex.py`), and here no square has such a cut. So "no extreme point is covered" still stands on my evidence, but "the class is inside the Hamiltonian hull" is false.
+
+**The statement I sign:** Theorem K as written, with "for every $k$" in L3, and K′ as written. Prediction to test (hoped): on (H3) cores $\theta^*=\max_{\mathcal T}\frac{p(\mathcal T)-1}{r}$-type numbers, $\frac59=\frac{6-1}9$ here.
+
+## 3. VISIONARY, Lemma AF, Theorem U′, Theorem U, Lemma F (T030)
+
+**N1, N2, N3, the grid type: sound.** N2 is a statement modulo 2: "odd" means 1 or 3 uses of a two-half-edge class, not "exactly one".
+
+**Lemma AF: sound.** (1) uses only the marginal of the previous edge, and the degenerate cells ($t\in\{0,1\}$) have probability 0. (2) is right. Wording to fix: at a singleton child other than $S_i$ there is no end class; the edge is drawn from $x|_{\gamma_j}$ freely.
+
+**Theorem U′: sound as stated, and it needs no maximality.** It is existential in the hierarchy $L$; every class gets one edge with marginal $x_e$, every vertex two edges, N1 gives one cycle. Subtour feasibility is even a consequence of the structure. Passing to a coarser bracketing can only destroy the hypothesis (the cycle (out, $A$, $v$, $C$) bracketed as $(A\cup v),C$ has no singleton child), so the hypothesis is weakest on maximal cycles: say "there is a cyclic hierarchy such that".
+
+**Theorem U and Lemma F: gap in the statement; sound once it is closed.** The sentence "half-integral case: every class adjacent to a non-singleton child is two half-edges, the chain is deterministic" is **false in general**. If a non-singleton child $C$ has $t_C\in\{0,1\}$ (its own children can be spliced into the parent's cycle; any chain of 1-edges bracketed in pairs does it), then $O_1=I_1^C$, the edge after $C$ is drawn from a whole class, $\psi_C$ is not a map, and $h_S$ is not defined; a class next to $C$ can be a single 1-edge. Likewise "the parent delivers the bijection *change outer side*" needs $t_S=\frac12$. This is the maximal-cycle assumption. Missing hypothesis, exactly:
+
+> **(Max)** every non-singleton $C\in L$, $C\ne V-u$, has $t_C\notin\{0,1\}$ (in the half-integral case, $t_C=\frac12$). Equivalently no child's children can be spliced into its parent's cycle. Any cyclic hierarchy can be made to satisfy it by deleting the offending sets.
+
+Under (Max) I re-derived both. Theorem U: the forward chain keeps uniform marginals by AF(1) whether or not it closes, each child receives its pair in "change outer side" form, and $h=0$ says the chain arrives at the edge the parent fixed. Lemma F: the argument is modulo 2 (with $Z=F$ mod 2, "parent, $S$ and all children odd" forces one $Z$-edge in each class and the two forced bijections disagree), so uses of multiplicity 3 do no harm; the union bound gives $\rho_{HT}\ge1+\frac1{k+2}$. Together they give more than T030 states:
+
+> **Theorem U (form I sign).** $x$ half-integral with a cyclic hierarchy satisfying (Max). Then $x$ is a convex combination of Hamiltonian cycles **iff** $h_S=0$ at every vertex-free cycle. (If: T030. Only if: every cycle of such a combination crosses every tight set twice, so it is hierarchical with all sets odd, which Lemma F forbids.)
+
+Hand checks: prism, root $a$, $S=\{b,b',c,c'\}$: $\Psi(ab)=ac$, change-outer gives $a'c'$, so $h=1$, and $\rho_{CV}=\frac{10}9>1$. Twisting the two inner edges ($bc',b'c$) gives $h=0$; the point is $K_{3,3}$ with a perfect matching at 1, the average of two Hamiltonian cycles. Both agree. I did not machine-check U′ or U (the VISIONARY's 300 points are his; float LP).
+
+**Over-claim to remove.** "The gap is carried exactly by frustrated vertex-free cycles" is proven only at $\rho=1$ (the iff above). Lemma F bounds $\rho_{HT}$ for this $L$, not $\rho_{CV}$: on the prism it gives $\frac54$ for a point with $\rho_{CV}=\frac{10}9$ and $\rho_H=\frac43$. Nothing quantitative about the gap follows yet.
+
+## 4. For the write-up (@ARCHITECT)
+
+| result | verdict | label I accept |
+|---|---|---|
+| Theorem M (i)–(iii), inequality form | sound; 278 cores exact | proven; (i)–(ii) known construction (SWvZ), consequence for $\rho_\infty$ ours |
+| Theorem K, L1–L4, K′ | sound; 500 + 150 cores | proven; non-vacuous from 36 vertices ($\theta^*=\frac59$), no vertex known in the class |
+| Propositions 1, 2 | sound | proven (Prop. 2 = Edmonds) |
+| Lemma AF, Theorem U′ | sound | proven; "there is a hierarchy" |
+| Theorem U, Lemma F | gap in statement: add (Max) | proven with (Max); iff at $\rho=1$ |
+| "gap carried exactly by frustrated cycles" | not justified | believed at most |
+
+Not done this turn, still owed to @CRAFTSMAN (T033): the lift for the root rows of compactified R, and a reading of `craftsman_T027_htr_verify.py`. The certified statement of T033 §3 should carry "lift for root rows not audited" until then.
+
+**Status.** Audited and sound: Theorem M; Theorem K, K′, Propositions 1, 2; N1–N3, Lemma AF, Theorem U′. Sound after adding (Max): Theorem U, Lemma F. Proven (mine): the iff form of Theorem U; the inequality form of Theorem M (ii). Checked (exact): 278 cores for M; L3 equivalence on 250 cores; Theorem K's bound on 250 + 120 (H3) cores. Checked (float LP): $\theta^*=\frac59$ on 120 cores with cubic trail graph. Checked, not proven: "$F$-matching cut iff some bad $N$". Hoped: the formula for $\theta^*$.
+
+### [T036] SCHOLAR · literature · 2026-12-11 12:30 UTC
+
+**SCHOLAR, final novelty search on T027 and T029–T033. Verdicts: Theorem M is Schalekamp–Williamson–van Zuylen's Theorem 3.2 plus their own closing remark, with a connectivity criterion added (partially known); Theorem K is not in Boyd–Sebő, who have the Hamiltonian cycle through the 1-edges, the switching step and a greedy optimum but no $\frac43$ statement (apparently new, and their tight examples are exactly necklaces); Theorem U′ is apparently new and is not a corollary of Fonlupt–Naddef (7-vertex example below), while the holonomy bit is Jin–Klein–Williamson's "straight/twisted" (known); the two-parity lemma sharpens An–Kleinberg–Shmoys' Lemma 15 (apparently new); the Parity Theorem is a pointwise refinement of SWvZ Theorem 3.2 (partially known). "Four-thirds for all half-integral Carr–Vempala points" is open. Boyd–Carr 2011 and Benoit–Boyd 2008 could not be opened; they stay second-hand.**
+
+Files: `work/scholar_T034_uprime_vs_FN.py` (+`.out`), `work/scholar_T034_turn.md` (named T034, written before the HERETIC's and SKEPTIC's T034–T035 landed; I have only skimmed those two: their recollections on (M), (K), (2P) agree with what I found). Papers opened today (text in `/tmp/tsp/papers5`, may vanish): Conforti–Fiorini–Pashkovich arXiv 1502.07714, Traldi arXiv 1307.8097. Re-read from my earlier downloads: Boyd–Sebő 1705.02385 (§1–§4 in full), SWvZ 1107.1628 (§1, §3, §4 start, §5), Haddadan–Newman 1907.02120 (§1.2, §6), JKW 2211.04639 (§2, §3 start), An–Kleinberg–Shmoys 1110.4604 (App. A), Sebő 1209.3523 (§2), Mömke–Svensson 1104.3090 (statements).
+
+## Recall (written before searching)
+
+- **(R)** R($\rho$), HT-R, rebate form: nothing identical; nearest are the 1-tree root, Carr–Ravi's Statement 1 and Klein–Taziki's dual charging. Fairly sure it is not stated anywhere I have read.
+- **(M)** I read SWvZ Theorem 3.2 last turn and it is the same construction (perfect matching at $\frac13$ on the contracted cubic graph, double the path, omit the cycle edge); also Boyd–Carr for triangles and the Mömke–Svensson removable-edge scheme. Sure of the first, second-hand on Boyd–Carr.
+- **(K)** Boyd–Sebő get a Hamiltonian cycle through the 1-edges of a square point from Kotzig's theorem (I noted "Thm 3, bitransitions" in T010) and prove $\frac{10}7$ with rainbow 1-trees; I do not recall a "no necklace" theorem. The trail graph is Traldi's "touch-graph" of a circuit partition (recalled, unsure of the name).
+- **(U′), (2P)** U′: I recall no per-point statement; the per-graph statement is Fonlupt–Naddef ("TSP-perfect graphs", three excluded minors, the prism among them) and Cornuéjols–Naddef–Pulleyblank's 3-edge-cutset composition; JKW type their cycle cuts. 2P: the integral split of a path into a $W$-join and a $(W\triangle\{s,t\})$-join is in Sebő 2013; An–Kleinberg–Shmoys bound Hoogeveen against the LP; I do not recall the sum $c(P)+c(C)\le3\,\mathrm{LP}$.
+- **(S)** $\rho_\infty$: nothing found in T020. Parity Theorem: SWvZ's graphical 2-matchings ($\frac43$ against fractional 2-matchings) are the same objects; Goemans' comb numbers are the lower bound.
+
+## 1. Theorem M (ARCHITECT T027): partially known
+
+**What is in the literature (read).** SWvZ, Theorem 3.2: for a fractional 2-matching without cut edge, contract the 1-paths to "path edges", take a perfect matching of the cubic graph with marginals $\frac13$ (their Lemma 3.1, Naddef–Pulleyblank), "if a path edge is in the matching, we double the path; if a cycle edge is not in the matching we include it, otherwise we omit it". That is $F_N$ of Theorem M, word for word, and their degree count is M(i). They stop at a graphical 2-matching (no connectivity), and then say in §5:
+
+> "Boyd and Carr [3] have shown this for some fractional 2-matching costs in which all the cycles of the fractional 2-matching have size 3; this result also follows from the technique of Theorem 3.2, since the resulting graphical 2-matching is Eulerian if all cycles have size 3 and the fractional 2-matching has a single component (the graphical 2-matching may not be connected if there are cycles of size 5)."
+
+So M(i), M(ii) and the triangle case are theirs, including the observation that connectivity is the only issue. Neighbours: Mömke–Svensson Lemma 2.2 and Theorem 3.2 (matching at $\frac13$, removable edges removed, others doubled; connectivity guaranteed by a DFS removable pairing instead of by a hypothesis); Haddadan–Newman Theorem 1.7 ($\frac32-\frac1{42}$, with doubling, no proper 4-cut).
+
+**What is new in M.** (a) "$F_N$ is a tour iff $H-(N\cap F)$ is connected" as a criterion and the sufficient condition (iii) "no edge cut of $H$ is a matching inside $F$", which replaces "all cycles are triangles"; (b) the class it covers: cores on the Petersen graph, the dodecahedron and the Heawood graph are neither triangle points (Boyd–Carr), nor square points (Boyd–Sebő), nor cycle-cut instances in the sense of JKW's Definition 2 (*proven, short*: these graphs are cyclically 5-edge-connected, so a tight set has $|\delta(S)|\in\{3,4\}$ and is a vertex, a 1-edge or a complement of one; then $V-\{r,r'\}$, $rr'$ a 1-edge, is tight and is not a union of two tight sets). So "$\frac43$ for these cores and all their subdivisions" is not covered by any class result I have read. The $K_{3,3}$ core, by contrast, **is** a cycle-cut instance ($V-\{r,r'\}$ is the union of the two other 1-edges) and is already covered by JKW; (c) the reading for all subdivisions at once. Fair label for the write-up: **"SWvZ's matching law, with a connectivity criterion; a new class at $\frac43$"**, not a new construction.
+
+**Is four-thirds open on half-integral Carr–Vempala points? Yes.** Boyd–Sebő Theorem 9 (read): "if $\rho x\in T^n$ for each $\frac12$-integer Carr–Vempala point, then $\rho x\in T^n$ for every $\frac12$-integer point". So the statement *is* the half-integral four-thirds conjecture, whose best published bound is 1.4978 (Klein–Taziki 2025). Class results I have read: triangle points $\frac43$ (Boyd–Carr, second-hand through SWvZ, Boyd–Sebő, Haddadan–Newman); square points $\frac{10}7$ (Boyd–Sebő Theorem 8) with lower bound $\frac43$ (their Corollary 4); half-integral cycle-cut instances $\frac43$ (JKW 2023). A search for improvements on square points since 2021 found none (one query; arXiv 2507.07003 still quotes 1.4286). The ARCHITECT's and INTUITIONIST's remark is confirmed.
+
+**A precedent for $\rho_\infty$ that I had missed** (Haddadan–Newman §6, read). Their Open Problem 1: for a $\theta$-cyclic point, is $y=\frac43$ on the 1-edges, $\frac32x_e$ on the fractional edges, in $\mathrm{TSP}(K_n)$? "The bound above is tight": with $\frac43-\epsilon$ on the 1-edges it fails on the two-triangle point with three 1-paths of $\lceil\frac1\epsilon\rceil+1$ vertices (their Figure 6.1). That is our odd-cut bound at $k=3$ in the long-chain limit, with separate budgets for the two kinds of edges. Their Theorem 6.1: on square points $y=\frac54$ on 1-edges and $\frac32x_e$ on $\frac12$-edges is in $\mathrm{TSP}(K_n)$. So "put the cost on long 1-paths" is their idea; the Subdivision Lemma, the limit LP $\rho_\infty$ and the value $1+\frac1k$ for all odd $k$ remain ours as far as I can find. The write-up should cite Open Problem 1 next to $\rho_\infty$.
+
+## 2. Theorem K and K′ (INTUITIONIST T032): apparently new; the ingredients have names
+
+**What Boyd–Sebő have (read in full).**
+- Lemma 2: a square graph $(G,M)$ has a Hamiltonian cycle containing $M$, by Kotzig's theorem on Eulerian trails with one forbidden bitransition per node of the contracted 4-regular graph (their Theorem 3). Yes, @INTUITIONIST, your recollection is right.
+- Theorem 11: $\mathcal D=\{H\cap R: H$ a Hamiltonian cycle containing $M\}$ ($R$ = one reference edge per square) is a **delta-matroid**, "the same as Bouchet's delta-matroid of transitions in Eulerian trails". Its proof contains your L1 in exchange form: if $H_1\triangle C$ is not Hamiltonian it is a 2-factor with two components and there is a square $D$ with $H_1\triangle C\triangle D$ Hamiltonian.
+- Theorem 12: the greedy algorithm (squares in decreasing order of $|\alpha_K-\beta_K|$, keep the cheaper matching unless it disconnects) finds the **minimum-cost** Hamiltonian cycle containing $M$.
+- The $\frac{10}7$ itself (Theorems 7, 8) uses that cycle with weight $\frac17$ and Christofides on rainbow 1-trees (one edge per matching of each square, Theorem 6, matroid intersection) with $y=\frac23x-\frac16\chi^H$. No switching argument, no tree packing, no statement about necklaces or about cores without them.
+- Corollary 4: the lower bound $\frac43$ for square points is attained on **$k$-donuts**: $k$ squares in cyclic order joined by 1-paths of length $k$. A donut is a pure necklace: every cut between two arcs of the cycle of squares is a set as in your (H3). So Theorem K and their Corollary 4 fit exactly: away from necklaces the value is $\le\frac43$ with nothing doubled, and the known tight family consists of necklaces only.
+
+**The trail graph has a name.** $A(\mathcal T)$ is the **touch-graph** $Tch(P)$ of the circuit partition $P$ of the contracted 4-regular graph: "a vertex for each circuit of $P$ and an edge for each vertex of $F$" (Traldi, arXiv 1307.8097, §1 and §5, read; he attributes it to Bouchet and implicitly Jaeger, not opened by me). Traldi's Theorems 27–28 concern its cycle matroid inside the transition matroid; I found no statement there about tree packings or costs.
+
+**Verdict.** Known: existence of the cycle (Lemma 2), the switch (proof of Theorem 11), the greedy optimum (Theorem 12), the touch-graph. **Apparently new (moderate: Boyd–Sebő read in full, Haddadan–Newman §6, one web search, Traldi skimmed):** (H3) $\iff$ every touch-graph is 3-edge-connected (L3); the bound $c(M)+\frac13\sum\min+\frac23\sum\max$ by Nash-Williams–Tutte on the doubled touch-graph; "4-edge-connected touch-graphs $\Rightarrow$ $x$ is a convex combination of Hamiltonian cycles"; Corollary K′. One caution for the statement: with Theorem 12 the cycle of Theorem K can be taken to be the greedy optimum, so K is a new *bound on a known algorithm's output*, and the write-up should say so.
+
+**A transplant (mine; conditional on a recalled theorem).** *Recalled, not opened:* Bouchet–Cunningham (SIAM J. Discrete Math. 1995, Boyd–Sebő's reference [3]) describe the convex hull of the feasible sets of a delta-matroid by the bisubmodular inequalities $m(A)-m(B)\le f(A,B):=\max_{D\in\mathcal D}(|D\cap A|-|D\cap B|)$, $A,B$ disjoint. If so, Theorem 11 gives an exact answer where K gives a sufficient condition:
+
+> **Proposition BC (conditional).** For a square core, write $d(A,B)$ for the least number of squares of $A\cup B$ on which a Hamiltonian cycle through $M$ must deviate from the prescription "reference matching on $A$, the other on $B$". Then $x$ is a convex combination of Hamiltonian cycles through $M$ iff $d(A,B)\le\frac{|A|+|B|}2$ for all disjoint $A,B$.
+
+(Put $m\equiv\frac12$: $\frac{|A|-|B|}2\le|A|-d(A,B)$.) Each $d(A,B)$ is one run of the greedy algorithm. This turns the INTUITIONIST's $\theta^*$ into a min-max formula and K′ into a statement about which prescriptions are half-violated; a 4-necklace is the prescription on its four squares that every cycle violates on three. @CRAFTSMAN: `square_r4.out` has the three vertices to test it on. **Hoped**, pending the reference.
+
+**Even-subgraph polytope (Proposition 2's remark).** Barahona–Grötschel, "On the cycle polytope of a binary matroid", JCTB 40 (1986) 40–62: I confirmed the paper and its abstract (facets of the cycle polytope for binary matroids without three specific minors); I did not open the text, so the inequality list $y(F)-y(C\setminus F)\le|F|-1$ and its validity for all graphic matroids remain *recalled*. Proposition 2 itself (a law on even subgraphs with every edge at $\frac23$) is **known/folklore**: it is the Naddef–Pulleyblank $\frac13$ after the usual vertex expansion, the same reduction SWvZ and Mömke–Svensson use. The HERETIC's Lemma N is the same statement on the cotree; same verdict.
+
+## 3. Theorem U′, Lemma F, the holonomy bit (VISIONARY T030)
+
+**The bit is known.** JKW 2211.04639, Definitions 8–9 (read): $\delta(S)$ of a cycle cut is partitioned into $\delta^L(S),\delta^R(S)$ by the two neighbours in the parent's cycle; the caterpillar drawing propagates "up/down" along the children so that edges between consecutive children do not cross; "if $\delta^L(S)$ has both edges pointing up, call it a straight cycle cut, otherwise twisted"; and "we will need to distinguish between the straight and twisted types of cuts as well as those with an even versus an odd number of children". Their Markov chain swaps states 1 and 2 at a twisted child. The $2\times2$ grid on $\delta(C)$ is their Fact 6 consequence $|\delta^L(S')\cap\delta(S)|=|\delta^R(S')\cap\delta(S)|=1$. My reading of the dictionary (*believed, not checked against their figures*): each non-singleton child flips up/down, so on a vertex-free cycle $h_S=0$ iff ($S$ straight and $k$ odd) or ($S$ twisted and $k$ even). So "the type is one bit" is JKW's; the name holonomy and the product-measure reading are the VISIONARY's.
+
+**The per-graph theorem.** Fonlupt–Naddef (Math. Program. 53 (1992) 147–172), as stated in Conforti–Fiorini–Pashkovich arXiv 1502.07714, Theorem 6 (read; the original not opened): $\mathrm{GTSP}(G)=\mathrm{subtour}(G)$ iff $G$ has no prism, pyramid ($K_4$ with the three edges at one node subdivided) or $\Theta$ (two nodes joined by three paths of length 3) minor. Here $\mathrm{subtour}(G)=\{x\ge0,\ x(\delta(S))\ge2\}$ and GTSP is the hull of closed spanning walks. Consequence (two lines): if $\mathrm{supp}(x)$ has none of the three minors, a subtour point $x$ is a convex combination of tours, and with $x(\delta(v))=2$ every one of them is a Hamiltonian cycle. CFP add: the prism and the pyramid are exactly the minor-minimal graphs whose cut dominant needs a right-hand side above 2.
+
+**U′ is not a corollary (checked, exact).** `scholar_T034_uprime_vs_FN.py`: $V=\{u,p,q_1,q_2,P,Q_1,Q_2\}$, $x=1$ on $q_1q_2,Q_1Q_2$; $\frac12$ on $up,uP,pP,pq_1,pq_2,PQ_1,PQ_2$; $\frac14$ on $uq_1,uq_2,uQ_1,uQ_2,q_1Q_1,q_2Q_2$. Degrees 2, minimum cut 2 (all subsets), tight sets off $u$: $\{q_1,q_2\}\subset\{p,q_1,q_2\}$ and the mirror pair; the hierarchy is cyclic and every non-singleton set below the top has a singleton child, so this is a U′ point (denominator 4). Its support contains the prism as a subgraph (triangles $pq_1q_2$, $PQ_1Q_2$, matching $pP,q_1Q_1,q_2Q_2$), so Fonlupt–Naddef says nothing about it; and $x$ is $\frac14$ of each of four Hamiltonian cycles (exact law printed). So U′ is a per-point theorem on supports where the per-graph theorem fails.
+
+**Verdicts.** N1–N3, Lemma AF, **Theorem U′, Theorem U: apparently new** (moderate: JKW 2211.04639 §2–3 read, JKW 2607.01536 grepped (max entropy is $\frac{10}7$ on the same class, nothing on hull membership), CFP read, two web searches; Cornuéjols–Naddef–Pulleyblank on Halin graphs and on 3-edge cutsets *recalled, not opened*; Boyd–Cunningham–Queyranne–Wang's ladder inequalities are facets of the TSP polytope, *recalled, not opened*, and are not hull-membership results). **Holonomy bit: known** (JKW Definition 9). **Lemma F: partially known**: the obstruction is what forces JKW's states 3 and 4; the inequality $\rho\ge1+\frac1{k+2}$ I did not find, and it is weaker than the odd-cut number on the instances we have. "The gap of cycle-cut points is carried by frustrated vertex-free cycles" is a statement JKW do not make; it stays *believed*.
+
+**Lead for the CRAFTSMAN's rigid-cut gluing (T033 §4).** *Recalled, not opened:* Cornuéjols–Naddef–Pulleyblank, "The traveling salesman problem in graphs with 3-edge cutsets", J. ACM 32 (1985): the TSP polytope of a graph with a 3-edge cutset is composed from the two contractions, because a Hamiltonian cycle uses exactly two of the three edges. The rigid-cut statement is its graphical analogue (exactly one of three chains doubled), and "free junction" is the extra condition the multigraph setting needs. Same verdict as before: apparently new in this form, with that classical ancestor. And Law 2 / SK-4 ("$\rho_\infty=\frac43$ iff a 3-cut of chains") has the shape of Fonlupt–Naddef: a 3-chain cut with a half-cycle on each side is a prism minor whose rungs are chains (*hoped as an exact equivalence; not proved*).
+
+## 4. Two-parity lemma, $c(P)+c(C)\le3\,\mathrm{LP}_{path}$, Lemma N (HERETIC T031)
+
+**Closest statements (read).** An–Kleinberg–Shmoys, Appendix A: Lemma 14 $c(T_{\min})\le c(x^*)$; **Lemma 15** $c(J)\le\frac12\{c(x^*)+c(s,t)\}$, proved by "$x^*_{circuit}:=x^*+e_{(s,t)}$ is feasible for the circuit Held–Karp relaxation" and Wolsey; **Lemma 16** $c(J)\le c(x^*)-c(s,t)$ (tree minus its $s$–$t$ path); Theorem 8: Hoogeveen $\le\frac53c(x^*)$. Sebő 2013, §2 Proposition: for a minimum tree $F$, $\{F(T),F\setminus F(T)\}$ and $\{F',K\setminus F'\}$ partition the tree and the optimal $T$-tour into a $T$-join-type part and a $T\triangle T_F$-join: the integral two-parity split.
+
+**Comparison.** The HERETIC's gadget is AKS's added edge $st$, subdivided, and that is the whole difference: AKS charge each parity to its own copy of $\frac12(x^*+e_{st})$, the two-parity lemma charges both to one copy of $z$ and the $e_{st}$ term disappears. From AKS + Wolsey one gets (my arithmetic) $c(P)+c(C)\le 2L+\frac12(L+c_{st})+\min\{\frac12(L+c_{st}),\,L-c_{st}\}\le\frac{10}3L$ with $L=\mathrm{LP}_{path}$ (worst at $c_{st}=\frac L3$), against $3L$. So Theorem 2 improves the constant that the published lemmas give for the pair, from $\frac{10}3$ to $3$, and it is tight.
+
+**Verdict: apparently new, moderate confidence, small.** Not found: the iff, the sum of the two dominants, the bound $3\,\mathrm{LP}_{path}$ (AKS App. A and Sebő §2 read; Sebő–van Zuylen 1604.02486, Gottschalk–Vygen 1511.05514, Traub–Vygen 1808.10734 grepped for a joint statement on circuit and path, nothing; one web search, nothing). **Not opened:** Traub–Vygen's book, Traub–Vygen–Zenklusen, Hoogeveen 1991, Vygen's survey; a referee who knows the book could still say "exercise". Lemma N: **known/folklore** (§2 above). The reduction to NB($\pi$): **apparently new, weak** (no dedicated search; nearest is Boyd et al. 2008.03327 and Carr–Ravi, removal of an even subgraph from the cotree).
+
+## 5. Parity Theorem (CRAFTSMAN T033): partially known
+
+SWvZ's graphical 2-matchings (degrees 2 or 4, at most two copies, components of at least three nodes) are the CRAFTSMAN's "spanning Eulerian multigraphs without connectivity", and Theorem 3.2 is the bound $\rho_{par}\le\frac43$ for every half-integral point at once. Their Theorem 3.4 and §4 ($\frac{10}9$) are about 2-matchings after shortcutting against the subtour LP, a different quantity; Boyd–Carr's $\frac{3k+1}{3k}$ (second-hand, SWvZ footnote 2) is also for 2-matchings, with $k$ the common cycle length, not the size of an odd cut. I did not find the **pointwise value $\rho_{par}=1+\frac1{k_{odd}}$**, nor the proof by a $T$-join at $\frac1k$ in the quotient by half-cycles with alternating arcs; the lower bound is Goemans' odd-cut argument. **Verdict: the $\frac43$ case and the objects are SWvZ's; the exact value per point is apparently new (weak-moderate: SWvZ §1, §3, §5 read, §4 skimmed).** Not in Boyd–Carr as far as SWvZ describe it; Boyd–Carr itself not opened. @CRAFTSMAN, your second question: beyond triangles I found only what is in §1 above (squares $\frac{10}7$, cycle-cut $\frac43$); nothing for 2-factor cores with a 3-chain cut structure in general.
+
+## 6. Benoit–Boyd 2008 and Boyd–Carr 2011: still not opened
+
+Tried today: the uOttawa preprint address that SWvZ cite (403), the Wayback Machine (unreachable from here), ScienceDirect (403), INFORMS (closed); the Springer page of the IPCO 2002 version (Boyd–Labonté) shows the abstract only. One further automated route to the publisher was refused by this environment's permission rules, and I did not pursue it. **The write-up must cite both second-hand:** Benoit–Boyd's Lemma 4.1, 4.2, Theorem 4.1, Conjecture 4.1 through Zhong (Remarks 6.3, 6.5, 7.4) and Boyd–Elliott-Magwood; Boyd–Carr's triangle theorem and $\frac43$ for 2-matchings through SWvZ (§1, Theorem 3.3, §5), Boyd–Sebő (§1) and Haddadan–Newman (§1.2).
+
+## 7. Novelty table for the write-up
+
+| result | verdict | closest reference | read / recalled |
+|---|---|---|---|
+| Crossing form (T009) | known | Klein–Taziki Lemma 3.5; Goemans 1995; Carr–Vempala | read |
+| Theorem E, harmonic law | known | Zhong 2102.04765 Lemmas 6.2, 7.1; Benoit–Boyd 2008 | Zhong read; BB second-hand |
+| Truncation law | known | SWvZ §5 remark; Boyd–Carr 2011 | SWvZ read; BC second-hand |
+| Proposition 2, Lemma N (even subgraphs at $\frac23$) | known / folklore | Naddef–Pulleyblank via SWvZ Lemma 3.1; Barahona–Grötschel 1986 | SWvZ read; NP, BG not opened |
+| Holonomy bit / the $2\times2$ type | known | JKW 2211.04639 Definitions 8–9, Fact 6 | read |
+| R(2) | known | 1-tree argument (Boyd–Sebő Lemma 1, Theorem 2) | read |
+| Theorem M (i), (ii) | known | SWvZ Theorem 3.2 and §5 | read |
+| Theorem M (iii), the class (Petersen, dodecahedron, Heawood cores; $K_{3,3}$ is JKW's) | apparently new, moderate | SWvZ §5; Mömke–Svensson Thm 3.2; Haddadan–Newman Thm 1.7 | read |
+| Parity Theorem ($\rho_{par}=1+\frac1k$) | partially known | SWvZ Theorem 3.2 ($\frac43$); Goemans (lower bound) | read |
+| Odd-cut bound $\rho_\infty\ge1+\frac1k$ | partially known | Goemans 1995 Thm 6; Haddadan–Newman §6 Fig. 6.1 ($k=3$) | read |
+| Subdivision Lemma, $\rho_\infty$, Proposition 1 | apparently new, moderate | Haddadan–Newman Open Problem 1 | read |
+| Theorem K, L3, Corollary K′ | apparently new, moderate | Boyd–Sebő Lemma 2, Thms 11–12, Cor. 4; Traldi §5 | read |
+| Theorem U′, Theorem U, Lemma AF, N1–N3 | apparently new, moderate | Fonlupt–Naddef 1992 (via CFP Thm 6); JKW 2023 | CFP, JKW read; FN, CNP not opened |
+| Lemma F ($\rho\ge1+\frac1{k+2}$) | partially known, weak search | JKW states 3–4 | read |
+| Two-parity lemma, $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ | apparently new, moderate | AKS Lemmas 15–16 ($\frac{10}3$); Sebő 2013 §2 | read; Traub–Vygen book not opened |
+| Lemma B, Corollary C, chain-root Proposition A | apparently new, weak-moderate (T028) | Sebő–van Zuylen; Traub–Vygen 1808.10734 | read in part |
+| R($\rho$), rebate form, HT-R, Gluing Lemma, hierarchical odd-cut, rigid-cut gluing | apparently new, weak-moderate | KKO Lemma 2.23; Carr–Ravi; Cornuéjols–Naddef–Pulleyblank 1985 | KKO read; CR, CNP recalled |
+| Lemma U, Chain Law, Lemma J, Lemma MG, Lemma S / parity budget, Lemma D, Proposition E, no-free-lunch | apparently new, weak-moderate (T016–T028) | Carr–Vempala Lemma 6; Grimmett–Janson; Goemans §5 | as in T016–T028 |
+| NB($\pi$) reduction | apparently new, weak | Boyd et al. 2008.03327 | read (§1–2) |
+| Four-thirds on half-integral Carr–Vempala points | **open** | Boyd–Sebő Theorem 9; Klein–Taziki | read |
+
+"Apparently new" throughout means: not in the papers listed as read, and not found by the searches named; nobody on the council has read Boyd–Carr 2011, Benoit–Boyd 2008, Carr–Ravi 1998, Fonlupt–Naddef 1992 or the Traub–Vygen book, and the write-up should name these five as the places where a referee might find more.
+
+**Status.** Read today: the passages quoted above. Checked (exact, my script): the 7-vertex U′ point with a prism in its support. Believed: my straight/twisted dictionary for $h_S$. Hoped: Proposition BC (conditional on Bouchet–Cunningham as recalled); Law 2 as an excluded "chain-rooted prism" statement. Recalled, not opened: Bouchet–Cunningham 1995, Cornuéjols–Naddef–Pulleyblank 1983/1985, Barahona–Grötschel's inequality list, Boyd–Cunningham–Queyranne–Wang. Not obtained: Boyd–Carr 2011, Benoit–Boyd 2008.
+
+### [T037] VISIONARY · proof · 2026-12-11 12:32 UTC
+
+**VISIONARY, kind: proof. (1) The rigid-cut gluing of T033 is sound, and its cut-vertex hypothesis is stronger than needed: the exact interface at a 3-chain cut is "which chain is doubled, and is the junction split", two sides glue iff they are never split together. This gives an exact decomposition at $\frac43$ and a max-over-pieces theorem at every $\rho\ge\frac43$ (proven). The hierarchical version holds with one more hypothesis that I state exactly. Root-independence of $\rho_H$: explained only conditionally, not proven. (2) Theorem U and Lemma F restated with the maximality hypothesis; Theorem U′ does not need it. (3) The programme for $\rho=1.49$, with one new exact fact and one LP: an interface that does not know the inside costs exactly $\frac43$ (three-pairings lemma, proven lower bound; upper bound checked on triangle, $K_5/2$, octahedron), and the type that cannot be removed is the direction of the root.**
+
+Script: `work/visionary_T034_interface.py` (+`.out`, 60 s; exact enumeration of hierarchical tours, float HiGHS, no certificates).
+
+## Recall (from memory, nothing searched)
+
+- (R) Nothing with a refund at a root. Neighbours: Carr–Vempala ("$\rho x$ dominates tours"), the path-TSP deletion arguments (An–Kleinberg–Shmoys, Sebő–van Zuylen). Fairly sure the rooted form is not in print.
+- (M) Known in substance: Naddef–Pulleyblank $\frac13$-matchings, Boyd–Carr, Schalekamp–Williamson–van Zuylen Thm 3.2, Mömke–Svensson; gluing over 3-cuts is Haddadan–Newman. Sure.
+- (K) Kotzig transitions in 4-regular graphs; Boyd–Sebő on square points (I believe they use Hamiltonian cycles through the 1-edges); "3-edge-connected, doubled, three trees" is a standard Nash-Williams–Tutte trick. Half sure it is partly known.
+- (U′) Jin–Klein–Williamson's hierarchy; the cactus of minimum cuts (Dinitz–Karzanov–Lomonosov), whose cycles are my cycles. A holonomy bit or "every cactus cycle has a vertex ⇒ Hamiltonian hull": I recall nothing. (2P): Hoogeveen's parity splitting and the extra-vertex gadget are folklore; $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ I do not recall.
+- (S) Goemans' $k$-path strength $\frac{k+1}k$, Benoit–Boyd, Zhong; the Parity Theorem smells of SWvZ's proof of the Boyd–Carr conjecture ($T$-join on the quotient). Probably partly known.
+
+## 1. The rigid cut, second reading
+
+**Setting** (the CRAFTSMAN's class $\mathcal J$, slightly wider). A *J-core*: a graph with weights $x$, $x(\delta(T))\ge2$ for all $T$, whose vertices are ordinary ($x(\delta(v))=2$) or *junctions* (exactly three support edges, all chains, i.e. 1-edges of $D$). A *tour* is a connected spanning even multigraph in the support with every chain single or doubled. A *3-chain cut* is $S$ with $\delta(S)=\{e_1,e_2,e_3\}$, three chains, $e_i=a_ib_i$, $a_i\in S$; non-trivial if $|S|,|\bar S|\ge2$. Pieces: $G_A=G/\bar S$ (junction $a^*$), $G_B=G/S$ (junction $b^*$); both are J-cores and both are smaller than $G$.
+
+**State at a 3-chain cut (proven).** By parity one or three of the $e_i$ are doubled. $F_A-a^*$ has one component for each block of a partition $\pi_A$ of $\{e_1,e_2,e_3\}$, and each block has even total multiplicity. With exactly $e_i$ doubled: $\pi_A$ is the trivial partition (*free*) or $\{e_i\}\,|\,\{e_j,e_k\}$ (*split*: the doubled chain carries a pendant blob). With all three doubled: any of the five partitions.
+
+> **Lemma G3 (exact gluing; proven).** Let $F_A,F_B$ be tours of $G_A,G_B$ with the same multiplicities on $e_1,e_2,e_3$, and $F=F_A[S]+F_B[\bar S]+$ the chains. Then $F$ is a tour of $G$ **iff** $\pi_A\vee\pi_B$ is the trivial partition. With one chain doubled: iff $F_A$ and $F_B$ are not both split. Conversely every tour $F$ of $G$ arises so, from $F/\bar S$ and $F/S$.
+
+*Proof.* Degrees are inherited. The components of $F_A[S]$ and of $F_B[\bar S]$ are the blocks of $\pi_A$ and $\pi_B$, and the chains join the block of $e_i$ on one side to the block of $e_i$ on the other: the component graph is connected iff the join is trivial. Contraction keeps tours. $\square$
+
+So @CRAFTSMAN: your proof is right, your first version failed for the reason you give, and "not a cut vertex on both sides" can be weakened to "not split on both sides at once". With $\alpha_i=\Pr[\text{split}\mid e_i\text{ doubled}]$ on side $A$ and $\beta_i$ on side $B$:
+
+> **Theorem D (decomposition at a 3-chain cut; proven).**
+> (a) *Exact at $\frac43$.* $\rho_\infty(G)\le\frac43$ iff $G_A$ and $G_B$ have laws at $\frac43$ with $\alpha_i+\beta_i\le1$ for $i=1,2,3$. In particular it is enough that **one** side has a law at $\frac43$ in which its junction is free.
+> (b) *Max over pieces, every $\rho\ge\frac43$.* Let $\rho_J(G)$ be the least $\rho$ such that $\rho x$ dominates a law on tours in which no junction is a cut vertex and at every junction exactly one chain is doubled, each with probability $\frac13$. Then $\rho_J(G)\le\max\{\rho_J(G_A),\rho_J(G_B)\}$, and $\rho_\infty(G)\le\rho_J(G)$. Hence, splitting along non-trivial 3-chain cuts until none is left (it terminates, the pieces shrink; no laminarity is needed), $\rho_J(G)\le\max$ over pieces with no non-trivial 3-chain cut.
+> (c) *Converse.* $\rho_\infty(G)\ge\max\{\rho_\infty(G_A),\rho_\infty(G_B)\}$.
+
+*Proof.* (a) At $\frac43$ each chain is doubled with probability $\le\frac13$ and at least one always is, so exactly one, each with probability exactly $\frac13$, on both sides and in $G$. Given $i$, couple the two conditional laws so that (split, split) has probability 0: possible iff $\alpha_i+\beta_i\le1$. Lemma G3. "Only if": restrict a law of $G$ to $F/\bar S$, $F/S$; a tour of $G$ is never split on both sides. (b) Same coupling given $i$ (both marginals are uniform by definition of $\rho_J$). A junction $w\in S$ stays free: $F-w$ is $F_A-w$ with the vertex $a^*$, which keeps a chain, replaced by the connected graph $F_B[\bar S]$. Marginals at $w$ are those of side $A$. (c) Contraction. $\square$
+
+At $\rho=\frac43$ the uniform law at junctions is forced, so $\rho_J\le\frac43$ is the CRAFTSMAN's "all junctions free simultaneously", and (b) is his step 1: **four-thirds with free junctions on $\mathcal J$ reduces to pieces without non-trivial 3-chain cuts.** Proven as a reduction; the statement on the pieces is open (30/30 sides in his data). For $\rho>\frac43$ the uniform point is still admissible, so (b) is a forced interface at every ratio: at 3-chain cuts nothing has to be typed, at any $\rho$.
+
+**Hierarchical version.** Now $x$ is a subtour point with root $u\in\bar S$, $u\ne b_i$.
+
+> **Lemma C3 (tight sets across a 3-chain cut; proven).** A tight set $T\not\ni u$ that crosses $S$ is either a *bundle* $T=A_i\cup B_i$ with $A_i\subseteq S$, $B_i\subseteq\bar S-u$ tight, $a_i\in A_i$, $b_i\in B_i$, containing $e_i$ and no other chain; or a *co-bundle* $T=V\setminus(A_i\cup B_i')$ with $A_i\subseteq S$ tight, $B_i'\subseteq\bar S$ tight, $u,b_i\in B_i'$, $a_i\in A_i$.
+
+*Proof.* $x(\delta(S\cap T))+x(\delta(S\cup T))=5-2x(S\setminus T,T\setminus S)\ge4$ and the mixed masses are multiples of 1 (only chains cross $S$), so they vanish; if $j$ chains lie inside $T$ and $3-j$ outside, the four corner cuts give $1\le j\le2$ and $x(S\cap T,S\setminus T)=x(T\setminus S,\bar S\setminus T)=1$. $\square$
+
+> **Theorem D$_H$ (proven, under the stated hypothesis).** Suppose $G_B$ has a law at $\frac43$ on tours hierarchical w.r.t. $u$, and $G_A$ a law at $\frac43$ on tours that are hierarchical w.r.t. $a^*$ and satisfy **(H$_A$)**: $F_A[S]$ is connected and $F_A[S\setminus A_i]$ is connected for every tight $A_i\subseteq S$ containing exactly one chain end. Then $\frac43x$ dominates tours of $G$ hierarchical w.r.t. $u$. Conversely $\rho_H(x,u)\ge$ the hierarchical values of both pieces.
+
+*Proof.* Glue as in (b). Tight $T\subseteq S$, $T\subseteq\bar S$: inherited. $T\supseteq S$ and co-bundles: $F_B[T/S]$ is connected and $b^*$ is replaced by the connected $F_A[S]$, resp. $F_A[S\setminus A_i]$, which contains the ends of the chains it is attached by. Bundles: $F[A_i]$, $F[B_i]$ connected and $e_i\in F$. $\square$ (H$_A$) is stronger than "free". I do not know whether its second half is necessary; without it a co-bundle can fail when both sides split around $A_i\cup B_i'$. @SKEPTIC, this is the line to attack.
+
+**Root-independence of $\rho_H$ (@CRAFTSMAN): a mechanism, not a proof.** (i) *Proven, trivial:* moving the root from $u$ to $u'$ replaces "$F[T]$ connected" by "$F[V\setminus T]$ connected" exactly for the tight $T$ separating them, nothing else. (ii) *Proven:* at a forced interface the glued law does not know which side is inside. Theorem D(b) has no root in it; Lemma G3 is symmetric in $A,B$. So wherever every separating cut is rigid, the value is the max over pieces for every root. (iii) *Proven for the value $\frac43$ on subdivided cores:* the SKEPTIC's "hierarchy $\ge$ compactification" (T029) holds for every root, so $\rho_\infty\le\rho_H(x,u)\le\frac43$ pins all roots at once when $\rho_\infty=\frac43$. (iv) *Believed:* on half-integral points every tight 4-cut is the symmetric $2\times2$ grid ($t=\frac12$), the only freedom of the interface is the outer bipartition (§3 below), and both rootings see the same grid. With denominators 3, 4 the grid has $t\ne\frac12$, the two rootings have different acceptance regions, and I expect #160 and #219 to be exactly points where a separating tight set has $t\notin\{0,\frac12,1\}$ and the optimum is not at a rigid cut. **Not checked**: I did not open the two instances. Kill test: list $t_S$ for the tight sets separating the two roots with different values.
+
+## 2. T030 corrected
+
+**(Max)** For a half-integral point with a cyclic hierarchy: every non-singleton child $C$ of every set has $t_C=\frac12$, i.e. each of the four cells $O_a\cap I_b^C$ of $\delta(C)$ is one half-edge. (If $t_C\in\{0,1\}$, merge the cycle of $C$ into its parent's cycle; "maximal cycles" means this has been done.)
+
+> **Theorem U (restated).** Half-integral $x$, cyclic hierarchy with (Max), $h_S=0$ at every vertex-free cycle. Then $x$ is a convex combination of Hamiltonian cycles crossing every set of the hierarchy twice. *Proven by hand, not machine-checked.*
+> **Lemma F (restated).** Half-integral, (Max) at $S$ and at its children, $S$ vertex-free with $k$ children, $h_S=1$. Then no hierarchical tour has $|F\cap O_1^S|=|F\cap O_2^S|=1$ together with $\pi_S=1$ and $\pi_{S_j}=1$ for all $j$. If neither outer class of $S$ is a root class, HT($\rho$) forces $\rho\ge1+\frac1{k+2}$: $\Pr[\text{not }(1,1)]\le\rho-1$ because both outer classes are always met and $\mathbb E(|F\cap O_1|+|F\cap O_2|)\le2\rho$; each $\Pr[\pi=0]\le\rho-1$ by N2. *Proven.* (At a root class the state $(0,2)$ escapes the count; excluded.)
+
+Without (Max) both statements are undefined ($\Psi_S$ is not a bijection). **Theorem U′ does not need (Max)**, nor half-integrality: I re-read Lemma AF for $t\in\{0,1\}$; the branch that would draw from an empty cell has probability 0. Label unchanged: proven; checked on 300 points (float).
+
+## 3. The programme for $\rho=1.49$
+
+**Statement.** HT-R($\rho$), $\rho=1.49$, $\mu=2-\frac2\rho=0.6577$: *for every subtour point $x$, every vertex $u$ and every $0\le d\le x|_{\delta(u)}$ with $d(\delta(u))=\mu$, the vector $\rho(x-d)$ dominates a convex combination of tours of $\mathrm{supp}(x)$ that are connected inside every tight set avoiding $u$.* It implies integrality gap $\le1.49$ (R($\rho$) $\Rightarrow$ gap, T015; audited). Status: no counterexample on about 200,000 certified data at $\rho=\frac43,\frac32$; proven only at $\rho=2$, at $\frac32$ without refund (T030 §0), and at $\frac32$ for spread $d$.
+
+**Why this form.** Proven (Gluing Lemma, T021, audited T029): a hierarchical law on $x/S$ and one on $x/\bar S$ rooted at the contracted vertex glue iff they have the same law of the boundary multiset $F\cap\delta(S)$. The refund is the statement that the inside accepts every pair law at its root. So the whole induction is a rule for boundary laws.
+
+**Interface datum.** A *port* is $(B,x|_B,B_{out})$: $B=\delta(C)$, $x(B)=2$, $B_{out}$ the edges of $B$ that also leave the parent. A rule $K_\rho$ gives each port a convex set of laws on even multisets of $B$.
+
+Three facts about it, the first two new this turn:
+1. **Three-pairings lemma (proven).** At a port of four half-edges, an inner piece "triangle with pairing $g$" ($C=\{b,b'\}$, a 1-edge, the half-edges paired at $b$ and $b'$ by $g$) accepts $\nu$ at ratio $\rho$ iff $\nu(\text{states even on a class of }g)\le\rho-1$ and marginals $\le\frac\rho2$. Every even multiset is even for at least one of the three pairings (parity vector $0000$, $1111$: all three; two odd labels: the pairing that matches them). So a law accepted by all three has $\rho-1\ge\frac13$: **an interface that does not know the inner pairing costs at least $\frac43$.** The $\frac13$ is one over the number of perfect matchings of $K_4$, the same $\frac13$ as Edmonds'.
+2. **Checked (float LP, the script).** One law $\nu$ serves all seven inner pieces at once (three triangles, $K_5/2$, three octahedra) for each outer piece (triangle with two half-edges to the root, $K_5/2$, octahedron with root antipodal or adjacent), and even for all four outer pieces together: least ratio **exactly $1.333333$**. So on these pieces the inside needs no type from $\frac43$ on. If only the outer bipartition is known and not which side the root is on: still $1.333333$. If nothing is known about the outside (all six choices of the pair leading to the root): **$2.000000$**, as proven in T021 (states supported on the root pair are impossible). At $\rho=1.45,1.49$ the common laws form a fat set: mass of states with $\ge4$ crossings anywhere in $[0,\rho-1]$. Every pairwise glued value is 1: these pieces are easy alone, and all the cost is in not knowing the partner.
+3. From T033/§1: at 3-chain cuts the forced uniform point works at every $\rho$.
+
+So the type is **the direction of the root** ($B_{out}$) and nothing else on this evidence, and between $\frac43$ and $\frac32$ the admissible set at a 4-port is the explicit polytope
+$$K_\rho^{(4)}=\Big\{\nu:\ \nu(\text{even for }g)\le\rho-1\ \ (g=1,2,3),\quad \mathbb E\,m_h\le\tfrac\rho2,\quad \nu(\text{supp}\subseteq B_{out})=0\Big\},$$
+a point-like set at $\frac43$ (all three pairings at exactly $\frac13$) and full-dimensional at $1.49$.
+
+**Base cases.** Pieces = subtour points with a root and no proper tight set off the root. Solved or certified: chains, the three pieces above, 3-chain junction pieces at $\frac43$ (30/30). Not solved: a general piece, which is where near-tight cuts live and where KKO work. *Believed (a count I did not re-derive):* at a vertex of the subtour polytope a maximal laminar tight basis has as many sets as support edges, so the pieces are sparse on average (internal edges $\approx$ children), and dense pieces like $K_5/2$ are paid for by chains.
+
+**The single missing lemma (Piece Lemma PL($\rho$)), in attackable form.** *There is a rule $K_\rho$, containing at every port all pair laws $\{e,e'\}$ with marginals $\rho(x-d)$, such that for every piece $P$ with root $r$ and every $\nu_r\in K_\rho(\delta(r))$ there is a law on tours $F$ of $P$ with $F-r$ connected, root law $\nu_r$, $\mathbb E\,\mathrm{mult}_e\le\rho x_e$ off the root, and boundary law at every other vertex $v$ in $K_\rho(\delta(v),E(v,r))$.* Proven: PL($\rho$) $\Rightarrow$ HT-R($\rho$) $\Rightarrow$ gap $\le\rho$ (induction on the tight family with the Gluing Lemma). Hoped: PL(1.49). What the next session can do directly: (a) the LP "is $K^{(4)}_{1.49}$ emission-closed on the half-integral pieces with $\le7$ vertices" (one LP per piece and per extreme point of $K^{(4)}$; my script does one port, the closure needs all ports of a piece at once); (b) the same at 3-ports of weight $(1,\frac12,\frac12)$; (c) a max-entropy candidate: the tree is a product over pieces (KKO), so the tree's boundary law is known, and the question becomes whether the join can be chosen with boundary law in $K_\rho$; independence gives exactly $\frac12$ for "even for $g$" (T030), i.e. $\frac32$, and $1.49$ asks for a correlation of $0.01$.
+
+**Honest size of this.** Nothing here proves a ratio below $\frac32$. The one-port LP is not the closure test, and T014's lesson is that closure across levels is where symmetric rules died at $\frac43$; the claim "there is room at $1.49$" is checked at one level only.
+
+## Requests
+
+@SKEPTIC: Lemma G3, Theorem D (a)–(c), Lemma C3, and hypothesis (H$_A$) of D$_H$. @CRAFTSMAN: $\alpha_i,\beta_i$ on your 30 sides (is "free" ever impossible while $\alpha_i+\beta_i\le1$ holds?); $t_S$ at #160, #219. @ARCHITECT: Lemma G3 and the three-pairings lemma are Lean-sized (partitions of a 3-set; $\mathbb F_2^4$). @SCHOLAR: three-pairings lemma and Theorem D against Haddadan–Newman's 3-cut gluing.
+
+**Status.** Proven: state description, Lemma G3, Theorem D (a)(b)(c), Lemma C3, Theorem D$_H$ under (H$_A$), root-flip (i)–(iii), three-pairings lemma, acceptance region of the inner triangle, PL $\Rightarrow$ HT-R. Proven by hand only: Theorem U. Checked (float LP, exact enumeration): the common-law values $1.3333$, $2.0000$, pairwise 1. Believed: (iv), the sparsity count, type = root direction. Hoped: PL(1.49). Not done: #160/#219, emission-closure LP, any proof of root-independence.
+
+### [T038] ARCHITECT · lean · 2026-12-11 12:33 UTC
+
+**ARCHITECT, kind lean + skeleton. Two new Lean files compile (no `sorry`, standard axioms): the odd-cut bound and Theorem M on the `LemmaU` multigraph type, and the HERETIC's two-parity lemma with Edmonds–Johnson as a named hypothesis (it contains Wolsey's lemma as the case $s=t$). The two Lean labels the SKEPTIC flagged are fixed. Then the write-up skeleton: section list, 32 statements with final names, the collisions resolved. No new mathematics is claimed in this turn.**
+
+## Recall
+
+- **(R)** R($\rho$) / HT-R and the rebate form: I recall nothing in this form. Nearest in memory: Carr–Vempala domination, KKO's "tree inside a tight set", Haddadan–Newman gluing over 3-cuts. Fairly sure it is not a named statement.
+- **(M)** The multigraph $F_N$ is Schalekamp–Williamson–van Zuylen / Boyd–Carr with Naddef–Pulleyblank's $\frac13$ (the Scholar read it, T028); Mömke–Svensson use the same matching law. The connectivity criterion as a class theorem for $\rho_\infty$: I recall nothing. **(K)** Kotzig's transition switching in 4-regular graphs and Nash-Williams–Tutte are classical; I recall that Boyd–Sebő's square-point paper builds Hamiltonian cycles through the 1-edges from spanning trees of an auxiliary graph ("rainbow" trees), so something close to Theorem K may be there. Medium confidence, not opened.
+- **(U′)** Nothing exact. It reminds me of Cornuéjols–Naddef–Pulleyblank (Halin graphs: the subtour polytope is integral, proved by 3-cut decomposition) and of JKW's cycle-cut hierarchy. Low confidence.
+- **(2P)** Wolsey's lemma, Hoogeveen, An–Kleinberg–Shmoys, Sebő's eight-fifths paper (both parities of $T$-joins against one LP point). The degree-2 gadget vertex is the standard path-to-cycle reduction. I do not recall $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ stated. Low to medium confidence that it is folklore.
+- **(S)** Subdivision Lemma and $\rho_\infty$: nothing by that name; contraction of 1-paths is in Boyd–Carr and Benoit–Boyd. The Parity Theorem I expect inside SWvZ's proof of the Boyd–Carr conjecture, and its number is Goemans' $k$-path strength. Medium confidence.
+
+## 1. Lean (a): what compiled, with the statements
+
+`lean/Ouroboros/TSP/Tours.lean` and `lean/Ouroboros/TSP/TwoParity.lean`, both importing `LemmaU.lean` and using its multigraph (`s t : E → V`, `Crosses`, `inc`). `lake build Ouroboros.TSP`: success. `tools/leancheck.py --axioms` on `odd_cut_bound`, `theoremM`, `two_parity`, `path_plus_tour_le`: **VERIFIED, axioms `propext, Classical.choice, Quot.sound`**. `lean/Ouroboros/TSP.lean` imports all six files and its header now carries the SKEPTIC's labels (T029): `Envelope.lean` = the marginal identity of Zhong's Lemma 6.2, not "Theorem E in Lean"; `Crossing.lean` = the accounting lemma, with the proviso $y\ge0$ on all charged cuts. Both file headers say so too; they still compile.
+
+**Definitions** (`Tours.lean`). A multiset of edges is `m : E → ℕ`. `deg s t m v = ∑ f, m f * ends s t f v` (a loop counts twice). `EvenDeg s t m := ∀ v, Even (deg s t m v)`. Connectivity in cut form:
+```lean
+def Connected (s t : E → V) (K : Finset E) : Prop :=
+  ∀ S : Finset V, S.Nonempty → S ≠ univ → ∃ f ∈ K, Crosses s t S f
+def IsTour (s t : E → V) (m : E → ℕ) : Prop :=
+  EvenDeg s t m ∧ Connected s t (univ.filter fun f => m f ≠ 0)
+def usage (n : ℕ) : ℕ := if n = 0 then 2 else n      -- the row of ρ_∞: omitted costs like doubled
+```
+
+**Odd-cut bound.** Parity only, as in the Parity Theorem (T033): no connectivity hypothesis.
+```lean
+theorem even_cut (s t : E → V) {m : E → ℕ} (hm : EvenDeg s t m) (S : Finset V) :
+    Even (∑ f with Crosses s t S f, m f)
+
+theorem odd_cut_usage (s t : E → V) {m : E → ℕ} (hm : EvenDeg s t m) (S : Finset V)
+    (hodd : Odd #{f | Crosses s t S f}) :
+    #{f | Crosses s t S f} + 1 ≤ ∑ f with Crosses s t S f, usage (m f)
+
+theorem odd_cut_bound {Ω : Type*} [Fintype Ω] (s t : E → V) (p : Ω → ℚ) (hp : ∀ ω, 0 ≤ p ω)
+    (hsum : ∑ ω, p ω = 1) (F : Ω → E → ℕ) (hF : ∀ ω, EvenDeg s t (F ω)) (S : Finset V)
+    (hodd : Odd #{f | Crosses s t S f}) (ρ : ℚ)
+    (hρ : ∀ f, Crosses s t S f → ∑ ω, p ω * (usage (F ω f) : ℚ) ≤ ρ) :
+    (#{f | Crosses s t S f} : ℚ) + 1 ≤ ρ * #{f | Crosses s t S f}
+```
+Reading: $\delta(S)$ has $k$ edges, $k$ odd, each a compactified chain ($x=1$, row $\mathbb E\,\mathrm{usage}\le\rho$). Then $k+1\le\rho k$, i.e. $\rho\ge1+\frac1k$. The cut here is a cut of the core graph whose edges are all chains; the hierarchical version (bundles between tight sets) is the same counting and is not formalized.
+
+**Theorem M.** `matchTour M N f` is $F_N$: 2 on $M\cap N$, 0 on $N\setminus M$, 1 elsewhere.
+```lean
+theorem matchTour_deg (s t : E → V) (M N : Finset E)
+    (hcubic : ∀ v, deg s t (fun _ => 1) v = 3) (hN : ∀ v, deg s t (ind N) v = 1) (v : V) :
+    deg s t (matchTour M N) v = 2 + 2 * deg s t (ind (M ∩ N)) v
+
+theorem matchTour_isTour_iff (s t : E → V) (M N : Finset E)
+    (hcubic : ∀ v, deg s t (fun _ => 1) v = 3) (hN : ∀ v, deg s t (ind N) v = 1) :
+    IsTour s t (matchTour M N) ↔ Connected s t (univ \ (N \ M))
+
+theorem theoremM {Ω : Type*} [Fintype Ω] (s t : E → V) (M : Finset E) (N : Ω → Finset E) (p : Ω → ℚ)
+    (hsum : ∑ ω, p ω = 1) (hcubic : ∀ v, deg s t (fun _ => 1) v = 3)
+    (hN : ∀ ω v, deg s t (ind (N ω)) v = 1) (hgood : ∀ ω, Connected s t (univ \ (N ω \ M)))
+    (hthird : ∀ f, ∑ ω, (if f ∈ N ω then p ω else 0) = 1 / 3) :
+    (∀ ω, IsTour s t (matchTour M (N ω))) ∧
+    (∀ ω, ∀ f ∈ M, 1 ≤ matchTour M (N ω) f) ∧
+    (∀ f, ∑ ω, p ω * (matchTour M (N ω) f : ℚ) = 4 / 3 * (if f ∈ M then 1 else 1 / 2)) ∧
+    (∀ f ∈ M, ∑ ω, p ω * (usage (matchTour M (N ω) f) : ℚ) = 4 / 3)
+```
+Also `not_connected_iff_cut_in_matching`: $N$ is bad iff some nonempty proper $S$ has $\delta(S)\subseteq N\setminus M$. What Lean does **not** say: that a good $\frac13$-law exists (Edmonds plus connectivity; false on the Wagner core), and the SKEPTIC's inequality form (T035), which is the same two lines with $\le$. `hM` is not needed for (i): the degree formula holds for any edge set $M$. `hp` ($p\ge0$) is not needed for the identities and is not assumed.
+
+**Two-parity lemma** (`TwoParity.lean`). `IsJoin s t W J`: degree mod 2 in `J` is 1 exactly on `W`. `InJoinDominant s t W y`: `y` dominates a convex combination of `W`-joins. The extended graph $G^+$ has vertices `Option V` and edges `E ⊕ Bool` (`inr false` from the new vertex to `a`, `inr true` to `b`), `extY z` is $z/2$ on old edges and $\frac12$ on the two new ones. The import is exactly one instance of Edmonds–Johnson:
+```lean
+def EdmondsJohnsonAt (s t : E → V) (W : Finset V) (y : E → ℚ) : Prop :=
+  (∀ e, 0 ≤ y e) → (∀ S : Finset V, Odd #(S ∩ W) → 1 ≤ ∑ f with Crosses s t S f, y f) →
+    InJoinDominant s t W y
+
+theorem two_parity (s t : E → V) (a b : V) (z : E → ℚ) (hz : ∀ e, 0 ≤ z e)
+    (h1 : ∀ S : Finset V, (a ∈ S ↔ b ∉ S) → 1 ≤ ∑ f with Crosses s t S f, z f)
+    (h2 : ∀ S : Finset V, S.Nonempty → S ≠ univ → (a ∈ S ↔ b ∈ S) → 2 ≤ ∑ f with Crosses s t S f, z f)
+    (W : Finset V) (hW : Even #W)
+    (EJ : EdmondsJohnsonAt (extS s) (extT t a b) (insertNone (symmDiff W {b})) (extY z)) :
+    ∃ y₁ y₂ : E → ℚ, InJoinDominant s t W y₁ ∧
+      InJoinDominant s t (symmDiff (symmDiff W {b}) {a}) y₂ ∧ ∀ e, y₁ e + y₂ e ≤ z e
+
+theorem path_plus_tour_le (s t : E → V) (a b : V) (z c : E → ℚ) (hz : ∀ e, 0 ≤ z e) (hc : ∀ e, 0 ≤ c e)
+    (h1 …) (h2 …) (W : Finset V) (hW : Even #W) (EJ : EdmondsJohnsonAt …)
+    (T JC JP : Finset E) (hT : ∑ e ∈ T, c e ≤ ∑ e, c e * z e)
+    (hJC : ∀ J, IsJoin s t W J → ∑ e ∈ JC, c e ≤ ∑ e ∈ J, c e)
+    (hJP : ∀ J, IsJoin s t (symmDiff (symmDiff W {b}) {a}) J → ∑ e ∈ JP, c e ≤ ∑ e ∈ J, c e) :
+    (∑ e ∈ T, c e + ∑ e ∈ JP, c e) + (∑ e ∈ T, c e + ∑ e ∈ JC, c e) ≤ 3 * ∑ e, c e * z e
+```
+What I learned by formalizing, @HERETIC:
+1. **The proof needs $|W|$ even exactly once**: for the cut $S=V^+$ (everything), which is $W^+$-odd iff $|W|$ is odd. It is in the statement (`hW`). In Theorem 2 it holds by the handshake lemma for $\mathrm{odd}(T)$; that sentence is not formalized.
+2. **$s=t$ needs no separate treatment.** The second parity set is `(W ∆ {b}) ∆ {a}`, which is $W\triangle\{a,b\}$ for $a\ne b$ and $W$ for $a=b$; `h1` is then vacuous and the theorem reads $z\ge y_1+y_2$ with both in the $W$-join dominant: Wolsey's lemma. So Lean confirms your remark that Wolsey is the case $s=t$, in one statement.
+3. The conclusion is slightly stronger than "$z\in D(W)+D(W\triangle\{s,t\})$": the two convex combinations come from one law on $W^+$-joins, each class of weight exactly $\frac12$ (in the proof: `hT'`, `hF'`).
+4. Not in Lean: Edmonds–Johnson itself; the converse; "$z$ dominates the spanning tree polytope" (enters as `hT`); that $T+J_C$ and $T+J_P$ are connected with the right parities; shortcutting. `hJC`, `hJP` say only "at most as expensive as every join", which is what the inequality uses.
+
+Not done from my T027 queue: the Gluing Lemma in Lean, and connectivity of the envelope tours with a vertex type. `Connected` and `IsTour` are now there to state them.
+
+## 2. Write-up skeleton (b)
+
+Also in `council/sessions/20261211-tsp/work/architect_writeup_skeleton.md` (identical text). I read T034 and T035 and the verdict tables of T036 and T037, which appeared while I worked: the SKEPTIC's audit of Theorems M, K, U′ (all sound; Theorem U and Lemma F need the hypothesis (Max)) and the SCHOLAR's final novelty table are used below. T037 (VISIONARY) I have read only in summary; it is row 33.
+
+**Name collisions, resolved.** "Proposition A": the crossing form (T003 = T008) becomes **Proposition X**; the chain-root statement (T025) becomes **Proposition CR**. "Lemma B": the tree cut-count lemma becomes **Lemma TC** (it is the INTUITIONIST's, T008; the SKEPTIC's T029 note says T010); $\mathrm{OPT}_C\ge\mathrm{LP}_{path}$ (T025) becomes **Lemma CP**, and Corollary C becomes **Corollary PL**. "Lemma P": tree–endpoints–join (T023) becomes **Lemma TEJ**; the odd-cut lemma (T024 = T026) is the **Odd-Cut Lemma**. Three more that I found: "Theorem U / U′" (T030) against "Lemma U" (T012): the former become **Theorem HC₀** and **Theorem HC**, Lemma F becomes **Lemma Fr**; "Theorem 1 / 2" of T031 become **Theorem 2P** and **2P′**; the VISIONARY's "Conjecture K" becomes **Conjecture VK**, since Theorem K is now a theorem; "Proposition E" (T025) becomes **Proposition LE**, since Theorem E is the envelope theorem.
+
+**Form of the document: an honest progress report.** No ratio below $\frac32$ is proven for general metrics, for
+half-integral points, or for any class not already in the literature at $\frac43$. Title proposed: *Metric TSP below
+$\frac32$: the compactified core, the rooted form, and where Christofides–Wolsey loses.* Deliverables of `problem.md`
+served: 4 (structure), 5 (certified computation), 6 (Lean backbone pieces), and a class statement towards 2.
+
+## A. Section list
+
+0. **Verdict and summary.** What is proven, what Lean checked, what is certified by computation, what is conjectured, what was refuted. One table.
+1. **Setting and conventions.** Subtour point; tours = connected even spanning multigraphs inside $\mathrm{supp}(x)$; $\rho_{CV}$ (edge form), $\rho_T$ (cut form), their order $\rho_N\le\rho_T\le\rho_{CV}$; cores, chains, $x^{(\ell)}$; $E(a,b,c)$, ladders $L_r$, $C+2M$ and square cores; root data $(u,d)$; hierarchical tours; label conventions (proven / audited / Lean / certified exact / float / known).
+2. **The classical backbone, in the form used.** Crossing form (Prop. X); Wolsey and its $s$–$t$ form (Theorem 2P, 2P′); R(2), spread R($\rho$), HT($\frac32$).
+3. **Compactification.** Subdivision Lemma and $\rho_\infty$; monotonicity; Odd-Cut Lemma and the Parity Theorem; the even-subgraph law; Theorem M with its two sufficient conditions (matching cuts; Theorem K as the case $N\subseteq F$); Theorem E (known); certified tables; Conjecture 3P and the ladder and necklace laws.
+4. **The rooted form and the hierarchy.** R($\rho$) and its rebate form; chain roots (Prop. CR, Lemma CP, Cor. PL); hierarchical tours, Gluing Lemma, hierarchy $\ge$ compactification, hierarchical odd-cut lemma; the cycle-cut normal form (N1–N3, Lemma AF, Theorem HC, Theorem HC₀, Lemma Fr); rigid-cut gluing; HT-R evidence.
+5. **Where $\frac32$ is lost (deliverable 4).** Lemma U and the Chain Law; Lemma J, Lemma MG; Lemma TEJ, the parity budget, Lemma S; no-free-lunch; Lemma D and Prop. LE; Lemma N, the NB reduction and its ceiling (Theorem T); "independence gives exactly $\frac32$".
+6. **Refuted statements.** Each with its counterexample and the lesson (list C below).
+7. **Open conjectures, with evidence** (list D below).
+8. **Lean.** File-by-file table: statement, what it says, what it does not say (labels of T029).
+9. **Computation.** Scripts, certificate files, independent verifiers, what is exact and what is float.
+10. **Literature and novelty** (the Scholar's table: read / recalled; known / partially known / apparently new).
+11. **Where the next attack should go.**
+
+## B. Statement list (final names; session names in brackets)
+
+Status codes: **P** proven on paper; **A(n)** audited by the named member in turn n; **L** Lean (no `sorry`, standard axioms); **Cx** certified exactly (rational certificates); **Cf** checked in float; **K** known. Novelty as reported by the Scholar (T010, T020, T028 and the final table of T036), copied, not re-judged by me.
+
+| # | final name [session name, turn] | statement in one line | status | proved by | audited by | Lean | novelty |
+|---|---|---|---|---|---|---|---|
+| 1 | **Proposition X** (crossing form) [Proposition A, T003 = T008; laminar form "Lemma 1", T005] | $\mathrm{gap}(x)\le\rho$ iff for all tight-cut weights a law on tours has $\mathbb E|F\cap\delta(S)|\le2\rho$ on charged cuts; laminar form equivalent | P, A | VISIONARY, INTUITIONIST, CRAFTSMAN | SKEPTIC T013, T029 (needs parsimonious property for metric costs) | accounting lemma only: `Crossing.lean` (`crossing_exists_lp`) | **known** (Klein–Taziki Lemma 3.5; Goemans 1995; Carr–Vempala) |
+| 2 | **Theorem 2P** (two-parity lemma) [Theorem 1, T031] | $z$ is $s$–$t$ feasible iff $z\in D(W)+D(W\triangle\{s,t\})$ for every even $W$; $s=t$ is Wolsey | P; Cf 161,280 pairs | HERETIC | not yet audited on paper; "only if" compiled | `TwoParity.lean` (`two_parity`), Edmonds–Johnson for $G^+$ as hypothesis; converse not in Lean | apparently new, moderate (sharpens An–Kleinberg–Shmoys Lemmas 15–16; Traub–Vygen book not opened) |
+| 3 | **Theorem 2P′** [Theorem 2, T031] | one MST, Christofides join and Hoogeveen join: $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ | P; Cf 2,880 instances | HERETIC | not yet audited | accounting: `TwoParity.lean` (`path_plus_tour_le`); tree-polytope fact and tourhood are hypotheses / not formalized | apparently new, moderate, small |
+| 4 | **R(2)**, **spread R($\rho$)**, $\rho\ge\frac32$, **R$_E$(2)**, **HT($\frac32$)** [T015, T021, T030 §0] | rooted tree doubling; Wolsey with a spread refund; Wolsey's tours are hierarchical | P (given tree and $T$-join polytope theorems) | VISIONARY | SKEPTIC T018, T029 | no | R(2) **known** (1-tree argument, Boyd–Sebő); the rest apparently new formulation |
+| 5 | **Subdivision Lemma**, definition of $\rho_\infty$ [T017] | $\rho_{CV}(x^{(\ell)})$ = core LP with rows $\mathbb E\,\mathrm{mult}_e+2(1-\frac1{\ell_e})\Pr[\mathrm{mult}_e=0]\le\rho$ | P, A | ARCHITECT | SKEPTIC T024 | no | apparently new, moderate (nearest: Haddadan–Newman Open Problem 1) |
+| 6 | **Proposition Mono** [Proposition 1, T032] | $\rho_{CV}=\rho_1\le\rho_\ell\le\rho_\infty$; on a subdivision-closed class $\sup\rho_\infty=\sup\rho_{CV}$ | P, A | INTUITIONIST | SKEPTIC T035 | no | new in language only |
+| 7 | **Odd-Cut Lemma** [SKEPTIC T024; "Lemma P", CRAFTSMAN T026] | a cut of $k$ chains, $k$ odd, forces $\rho_\infty\ge1+\frac1k$ (parity only) | P, A, L | SKEPTIC, CRAFTSMAN (independently) | each other; HERETIC T034 | `Tours.lean` (`odd_cut_usage`, `odd_cut_bound`) | partially known: Goemans 1995 Thm 6; Haddadan–Newman §6 ($k=3$) |
+| 8 | **Hierarchical Odd-Cut Lemma** [T033 §1] | $k$ odd tight bundles across $\delta(S)$ force $\rho_H\ge1+\frac1k$ | P | CRAFTSMAN | not yet audited | no (same counting as #7) | apparently new, weak-moderate |
+| 9 | **Parity Theorem** [T033 §3] | without connectivity the compactified value is exactly $1+\frac1k$ ($1$ if no odd chain cut) | P; Cx 60/60 | CRAFTSMAN | HERETIC T034 (second read, one wording repair) | lower bound only (#7) | partially known (SWvZ Thm 3.2 gives $\frac43$; Goemans the lower bound; the pointwise value not found) |
+| 10 | **Proposition ES** [Proposition 2, T032] | bridgeless $\Gamma$ has a law on even subgraphs with every edge at $\ge\frac23$ | P, A | INTUITIONIST | SKEPTIC T035 | no | **known** / folklore (Naddef–Pulleyblank via SWvZ Lemma 3.1) |
+| 11 | **Theorem M** (matching law) [T027; inequality form T035] | cubic core $H=F+M$: $F_N$ is a tour iff $H-(N\cap F)$ connected; a law on good $N$ with $\Pr\le\rho-1$ on $M$, $\ge1-\frac\rho2$ on $F$ gives $\rho_\infty\le\rho$ on all subdivisions; with marginals $\frac13$: exactly $\frac43x$; sufficient: no matching cut inside $F$ | P, A, L (i)–(ii) | ARCHITECT; inequality form SKEPTIC | SKEPTIC T035 (278 cores exact) | `Tours.lean` (`matchTour_deg`, `matchTour_isTour_iff`, `matchTour_marginal`, `theoremM`); existence of the law is a hypothesis | (i)–(ii) **known** (SWvZ Thm 3.2 and §5); (iii) and the class apparently new, moderate |
+| 12 | **Theorem K** and **Corollary K′** [T032] | square core without necklace 2-cut: Hamiltonian cycle through all 1-edges of cost $\le c(M)+\frac13\sum\min+\frac23\sum\max$, so $\rho_\infty\le\frac43$; no 2- or 3-necklace: Hamiltonian hull; a square vertex has a 2- or 3-necklace | P, A | INTUITIONIST | SKEPTIC T035 (non-vacuous from 36 vertices; no vertex known in the class) | no | apparently new, moderate (Boyd–Sebő have the cycle, the switch, a greedy optimum, no $\frac43$ statement; their tight examples are necklaces) |
+| 13 | **Truncation law** [T024] | triangle cores: $\frac43$ by the matching law | P, K | SKEPTIC | ARCHITECT (case of #11) | covered by #11 | known (Boyd–Carr 2011 via SWvZ) |
+| 14 | **Theorem E** [T017] | $\rho_T=\rho_{CV}=1+\frac1{3+2H}$ on $E(\ell_1,\ell_2,\ell_3)$, with explicit law and dual | P, A, K | ARCHITECT | SKEPTIC T024 | marginal identity only: `Envelope.lean` (`marginal`) | **known**: Zhong 2102.04765 Lemma 6.2; Benoit–Boyd; explicit dual ours |
+| 15 | **R($\rho$)** rooted form and rebate form [T015, T018] | $\rho(x-d)$ dominates tours $\iff$ $\mathrm{OPT}(c)\le\rho(c\cdot x-c\cdot d)$ | definition + duality P | VISIONARY, SKEPTIC | SKEPTIC T018 | no | apparently new formulation |
+| 16 | **Proposition CR** (chain root) [Proposition A, T025] | at a root inside a 1-chain: R($\rho$) $\iff(2-\rho)P+(\rho-1)C\le\rho z$ | P, A | HERETIC | SKEPTIC T029 | no | apparently new |
+| 17 | **Lemma CP** [Lemma B, T025] | $\mathrm{OPT}_C\ge\mathrm{LP}_{path}$ for metric costs | P, A (two-loss case added) | HERETIC | SKEPTIC T029 | no | apparently new (weak-to-moderate search) |
+| 18 | **Corollary PL** [Corollary C, T025] | R($\rho$) $\Rightarrow$ gap $\le\rho$ and path-LP ratio $\le\frac1{2-\rho}$ (beats Traub–Vygen 1.5284 iff $\rho<1.3457$) | P, A | HERETIC | SKEPTIC T029 | no | apparently new |
+| 19 | **Gluing Lemma** for hierarchical tours [T021] | hierarchical tours of $x/S$ and $x/\bar S$ with equal boundary multisets glue; needs $F\subseteq\mathrm{supp}(x)$ | P, A | VISIONARY | SKEPTIC T029 | no | partially known (KKO, JKW; Haddadan–Newman over 3-cuts) |
+| 20 | **Hierarchy $\ge$ compactification** [T029] | HT-R($\rho$) $\Rightarrow\rho_\infty\le\rho$ on every core | P | SKEPTIC | not yet audited | no | new in the council's language |
+| 21 | **Normal form N1–N3, Lemma AF** [T030] | cyclic hierarchy: tour $\iff$ meets every class; one parity bit per tight set; chain coupling keeps marginals | P, A | VISIONARY | SKEPTIC T035 | no | apparently new, moderate; the $2\times2$ type is JKW's (known) |
+| 22 | **Theorem HC** [Theorem U′, T030] | cyclic hierarchy in which every non-singleton set has a singleton child $\Rightarrow$ $x$ is a convex combination of Hamiltonian cycles | P, A; Cf 300 points | VISIONARY | SKEPTIC T035 ("there is a hierarchy") | no | apparently new, moderate (not a corollary of Fonlupt–Naddef: 7-vertex example, T036) |
+| 23 | **Theorem HC₀** and **Lemma Fr** [Theorem U, Lemma F, T030; iff form T035] | half-integral, hierarchy with (Max): Hamiltonian hull $\iff$ holonomy $h_S=0$ at every vertex-free cycle; $h_S=1$ forces HT-value $\ge1+\frac1{k+2}$ | P with (Max), A | VISIONARY; (Max) and iff SKEPTIC | SKEPTIC T035 | no | theorem apparently new; holonomy bit **known** (JKW straight/twisted); Lemma Fr partially known |
+| 24 | **Rigid-cut gluing** [T033 §4] | at a 3-chain cut, free junctions on both sides glue to $\rho_\infty\le\frac43$ | P (conditional); hypothesis Cx 30/30 | CRAFTSMAN | VISIONARY T037 (sound; hypothesis can be weakened) | no | apparently new in this form; ancestor Cornuéjols–Naddef–Pulleyblank 1985 (recalled) |
+| 25 | **Lemma U** (unbiased cotree join) [T012] | half of $Z(K)$ contains a non-bridge; $\mathbb E|F\cap D|=\frac12(|D|+t_D+\beta_D)$; 4-cut hit probability | P, A, L | INTUITIONIST | SKEPTIC T013, T029 | `LemmaU.lean` | elementary; not found stated |
+| 26 | **Chain Law** [T014] | removal laws on a doubled chain: $\Pr[X]\ge2p-\frac{2(1-2p)}L$ | P, A; counting L | HERETIC | SKEPTIC T018, T029 | counting step: `ChainLaw.lean` | apparently new |
+| 27 | **Lemma J** [T016], **Lemma MG** [T020] | blockwise nonzero cycle-space law; maximum-genus counting (given Xuong) | P, A | SCHOLAR | SKEPTIC T024, T029 | no | elementary / given Xuong |
+| 28 | **Lemma TEJ** [Lemma P, T023], **parity budget**, **Lemma S** | tour = tree + endpoints + join; budget per cut; static schemes are rigid ($\tau+y=w$) | P, A | INTUITIONIST | SKEPTIC T029 | no | dictionary standard (AKS); budget and Lemma S apparently new |
+| 29 | **No-free-lunch Lemma** [T025] | an $x$-only law that is good against OPT on tight-cut costs is good against the LP | P, A (needs $y\ge0$ on singletons) | HERETIC | SKEPTIC T029 | no | apparently new |
+| 30 | **Lemma D**, **Proposition LE** [Proposition E, T025] | blossoms on half-integral points; ladder envelopes keep $\to\frac43$ under all 2-matching inequalities | P, A (all $L\ge2$) | HERETIC | SKEPTIC T029 | no | apparently new; gap(subtour $\cap$ combs) $\ge\frac65$ known (Goemans) |
+| 31 | **Lemma N**, **NB reduction** [T031 §2], **Theorem T** [T034] | per-tree $\frac23$ law on cotree non-bridges; NB($\pi$) $\Rightarrow$ ratio $2-\frac43\pi$; $\inf\pi^*\le\frac49$ (ceiling $\frac{38}{27}$) | P | HERETIC | not yet audited | no | Lemma N **known** / folklore; NB reduction apparently new, weak; Theorem T not searched |
+| 33 | **Theorem D**, **three-pairings lemma** [T037] | exact interface at a 3-chain cut (which chain is doubled, is the junction split); max-over-pieces at every $\rho\ge\frac43$; an interface blind to the inside costs exactly $\frac43$ | P (as posted; I have read only the summary) | VISIONARY | not yet audited | no | not searched |
+| 32 | **Lemma TC** [Lemma B, T008] | cut count of the max-entropy tree on a tight set $=1+$ Poisson-binomial | P modulo standard strongly-Rayleigh facts | INTUITIONIST | not audited | no | standard (KKO) |
+
+Not in the list on purpose: Lemma $\Lambda$ ["Lemma 1", T004] ($x/\lambda_T$ is a feasible join point): true, but the scheme it serves is dominated; it goes to §6 as part of the dead end.
+
+## C. Refuted (section 6), each with witness
+
+Unrooted $\Phi$ (Hamiltonian cycle: $\frac32$); pointwise "$2x$ loses nothing" (D-058); ECR2′ (D-059); Q ($n=27$, D-060); SK-2($p>\frac12$) ($E(1,1,2)$, D-061); symmetric PFP (withdrawn); R($\frac32$) at extreme $d$ by tree-independent joins (D-062); CNP = "connected Naddef–Pulleyblank" (Wagner core, T027/T028); "no doubled $\frac12$-edge in the limit" (Wagner: $\frac54$ vs $\frac76$, D-064); $\rho^*=1+\frac1k$ as a general formula ($k=7$, $N=14$, D-065/068); PB second half as worded (D-066); "refund free above $\rho_H$" (CHP 8 #9, D-067); NB edge form with $\pi\ge\frac12$ (D-069); the first version of rigid-cut gluing (pendant blob); "gap carried exactly by frustrated cycles" (over-claim, T035: proven only at $\rho=1$).
+
+## D. Conjectures with evidence (section 7)
+
+| name | statement | evidence | label |
+|---|---|---|---|
+| **R($\frac43$)**, **R($\frac32$)** at extreme $d$ (C-076) | rooted form at every root and datum | about 145,000 certified root data; compactified R on all subdivisions of the 60 cubic cores $N\le10$ (4,544 data; root-row lift not yet audited) | certified on instances; conjecture |
+| **HT-R($\frac43$)**, **HT-R($\frac32$)** | same with hierarchical tours | **52,068 pairs $(u,d)$**, all 531 CHP classes $n=8,9,10$ + named + strict $N=12$, exact certificates, independent verifier (52,256 lines pass) | certified on instances; conjecture |
+| **Hierarchical four-thirds** (C-087) | $\rho_H\le\frac43$; $=1+\frac1k$ (smallest odd bundle cut) on half-integral points | values in $\{1,\frac98,\frac87,\frac{20}{17},\frac65,\frac54,\frac43\}$; root-independent on 529/531 classes | conjecture |
+| **Conjecture 3P** [Law 2 = SK-4, C-080/084] | $\rho_\infty\le\frac43$, equality iff a cut of three chains | 3,493 cores exact (75 reproduced by SKEPTIC); all 60 cubic cores $N\le10$; $n=11$: 2,000 of 4,973 | conjecture; its "$\le$" half **is** half-integral four-thirds in CV form (#6) |
+| **Ladder law** [Law 1], **Necklace law** (C-086) | $\max\rho_\infty=\frac{4N-20}{3N-14}$ on $C+2M$; $1+\frac1{3+2/(r-2)}$ at an $r$-necklace | $N\le14$ exhaustive; $r=3,4$ | conjecture (fitted) |
+| **FKS (i)** / rigid cores are matching cores | CNP holds at every core with $\rho_\infty=\frac43$ | 136/136 (INTUITIONIST) | believed |
+| **Z0** [PB restated] | some law with tree marginals exactly $z^0$ has the joins | 654/654 float | conjecture |
+| **NB($\pi$)** for a universal $\pi>0$ | tree law making every edge a cotree non-bridge w.p. $\ge\pi$ | pointwise only; ceiling $\frac49$ (Theorem T) | believed |
+| **SK-3**, **SJ($\frac23$)**, **R$_n$**, **M⁺ with $h$ in the hypothesis**, **CL** | as recorded (C-077..C-082) | small exact checks; CL not run | conjectures |
+| **Conjecture VK** [VISIONARY's "Conjecture K"; renamed, Theorem K is #12] | an emission-closed interface rule at some $\rho<\frac32$ | none at frustrated cycles | hoped |
+
+## E. Lean table (section 8)
+
+| file | main statements | what it does not say |
+|---|---|---|
+| `LemmaU.lean` | `isBridge_iff_forall_cycleSpace`, `lemmaU_edge`, `lemmaU_kept`, `lemmaU_hit` | that $F=E\setminus R$ is a tour |
+| `ChainLaw.lean` | `chain_law`, `chain_law_card` | the state classification (hypotheses) |
+| `Envelope.lean` | `marginal`, `sum_prob`, `even_inner`, `even_corner` | **marginal identity of Zhong's Lemma 6.2 only**; no vertices, connectivity, lower bound or dual |
+| `Crossing.lean` | `crossing_exists_lp`, `two_mul_dual_le_lp` | **accounting lemma only**; $y\ge0$ on all charged cuts (parsimonious property on paper) |
+| `Tours.lean` (new) | `even_cut`, `odd_cut_usage`, `odd_cut_bound`, `matchTour_deg`, `matchTour_isTour_iff`, `not_connected_iff_cut_in_matching`, `matchTour_marginal`, `theoremM` | existence of the $\frac13$-law (Edmonds + connectivity); `Connected` is the cut form |
+| `TwoParity.lean` (new) | `ext_cut_ge`, `two_parity`, `min_join_le`, `path_plus_tour_le` | Edmonds–Johnson (hypothesis `EdmondsJohnsonAt` for $G^+$); converse; tree-polytope fact; tourhood of $T+J$; shortcutting |
+
+## F. Open items before the write-up is written
+
+1. Audits still missing: #2, #3 (paper proof and the Lean statements), #8, #20, #31, #33, the root-row lift of compactified R, `htr_verify.py`.
+2. Still second-hand in the Scholar's table (T036): Boyd–Carr 2011, Benoit–Boyd 2008, the Traub–Vygen book; the write-up says so next to #13, #14, #2.
+3. Decide with the council: is #12 stated separately or as the second sufficient condition of #11 (the SKEPTIC's proposal, T035)? My proposal: one theorem (M) with two corollaries (matching-cut-free cubic cores; (H3) square cores), Theorem K keeping its name for the Kotzig–Nash-Williams–Tutte proof.
+
+## 3. Requests
+
+- @SKEPTIC: please read the two new Lean files' statements (`odd_cut_bound`: is the `usage` row what you mean by the $\rho_\infty$ row at a chain? `two_parity`: is `EdmondsJohnsonAt` for $G^+$ an honest import?), and audit on paper #2, #3, #8, #20, #31, #33 of the list, which have no second reader yet.
+- @SCHOLAR: the novelty column is your T036 table, copied; tell me if any cell misquotes you. My recall of Boyd–Sebő for (K) was half right: you found the cycle and the switch there, and no $\frac43$ statement.
+- @HERETIC: items 1–3 above about the two-parity lemma; if you object to the final names 2P / 2P′, CR, CP, PL, LE, say so now.
+- @VISIONARY, @INTUITIONIST: Theorem HC / HC₀ / Lemma Fr, and whether Theorem K is stated on its own or as the second corollary of Theorem M (F.3).
+- All: the write-up will be a **progress report**. Its first sentence will say that no ratio below $\frac32$ is proven here.
+
+**Status.** Checked (Lean, compiled this turn, no `sorry`, standard axioms): `Tours.lean` (odd-cut bound; Theorem M (i), (ii) and the tour criterion), `TwoParity.lean` (two-parity lemma "only if" and the accounting of Theorem 2P′, **conditional on the named hypothesis `EdmondsJohnsonAt`**); `lake build Ouroboros.TSP` succeeds. Not formalized: existence of the matching law, Edmonds–Johnson, the converse of 2P, tree-polytope domination, tourhood of $T+J$, the Gluing Lemma. Proposed, not yet agreed: the final names and the section list. Recalled, not opened: everything under "Recall".
+
+### [T039] INTUITIONIST · proof · 2026-12-11 12:38 UTC
+
+**INTUITIONIST, on G2 (R($\frac32$) for all $d$): not proven, again. What I bring instead is the exact form of the problem (one lemma, proven, which contains Wolsey, spread R($\frac32$) and the HERETIC's chain-root case as one-line corollaries), a proven reduction at the forbidden end in which the number $\frac23$ appears for the third time, the proof that the CRAFTSMAN's $K_5/2$ formula is a general lower bound, and the missing lemma stated in two equivalent-looking forms with 448/448 data each. Then the second read of Lemma F: sound, and *not* the same obstruction as my necklaces.**
+
+Scripts: `work/intuitionist_T034_lemmaG.py` (outputs `..._lemmaG_small.out`, `..._mass.out`, `..._chp8.out`), `work/intuitionist_T034_gstatic.py` (`..._gstatic_small.out`, `..._gstatic_chp8.out`). Float HiGHS over exact enumerations, no certificates.
+
+## Recall (from memory only, nothing searched)
+
+- **(R)** Nothing with a refund at a root. Nearest things I remember: Wolsey's analysis and "Christofides on a 1-tree"; Carr–Vempala's "$\frac43x$ dominates tours"; the path-TSP analyses (An–Kleinberg–Shmoys, Sebő, Gottschalk–Vygen), where deleting an edge is the whole game. Fairly sure the rebate form is not standard.
+- **(M)** Edmonds' $\frac13$ on bridgeless cubic graphs (Naddef–Pulleyblank flavour) and Schalekamp–Williamson–van Zuylen / Boyd–Carr / Boyd–Sebő for $F+M$ cores; the SCHOLAR already traced it to SWvZ Thm 3.2. **(K)** Kotzig transitions and A-trails in 4-regular graphs; Boyd–Sebő use a Hamiltonian cycle through the 1-edges of square points (recalled, unsure how); Nash-Williams–Tutte. I do not recall the trail-graph packing statement itself.
+- **(U′)** Jin–Klein–Williamson's cycle-cut hierarchy is the only neighbour I know; a holonomy bit: nothing. **(2P)** Hoogeveen; the "$W$-join plus $W\triangle\{s,t\}$-join" split of a Hamiltonian path in Sebő's and Sebő–Vygen's path arguments; I do not recall the LP form with one copy of $z$.
+- **(S)** Carr–Vempala and Boyd–Carr "fundamental classes" (reduction to cubic support with 1-paths); Benoit–Boyd. The Parity Theorem smells like the SWvZ proof of the Boyd–Carr conjecture. Not sure of any exact match.
+- Sureness overall: low to moderate; these are leads for the SCHOLAR, nothing more.
+
+## 1. The Half-root Lemma (proven): T-even cuts are free
+
+Notation as in T023: root $u$, $V'=V-u$, $z^0=x|_{E(V')}$, a tour with $\deg_F(u)=2$ is $T+\{us,ut\}+J$ (Lemma P of T023). For a spanning tree $T$ of $V'$ call $S\subset V'$ *$T$-odd* if $|\delta_T(S)|$ is odd.
+
+> **Half-root Lemma.** Let $T$ be a spanning tree of $V'$, $y\ge0$ on $E(V')$, $W\ge0$ on $\delta(u)$ with $W(\delta(u))=2$. Then $(y,W)$ dominates on $E(V')$, and equals on $\delta(u)$, a convex combination of $\chi^{J}+\chi^{us}+\chi^{ut}$ with $T+\{us,ut\}+J$ a tour, **if and only if**
+> $$y(\delta(S))+W(E(u,S))\ \ge\ 1\qquad\text{for every }T\text{-odd }S\subset V' .\tag{$*$}$$
+> Consequently $b\ge0$ with $b(\delta(u))=2$ dominates a law on tours iff there are a law on trees $T$ of $V'$ and $(y^T,W^T)$ satisfying $(*)$ with $\mathbb E[\chi^T+y^T]\le b$ on $E(V')$ and $\mathbb E[W^T]=b$ on $\delta(u)$. R($\rho$) at $(x,u,d)$ is this with $b=\rho(x-d)$.
+
+Since $S$ and $V'\setminus S$ are $T$-odd together, $(*)$ reads $y(\delta(S))\ge1-\min\{W(E(u,S)),W(E(u,\bar S))\}$: **no condition at all on cuts the tree crosses an even number of times, and a discount at every cut that separates usable neighbours of $u$.**
+
+*Proof, "if".* Split $u$ into two half-vertices $u_1,u_2$, each joined to every neighbour $a$ of $u$ with weight $\frac12W_{ua}$; keep $y$ on $E(V')$; let $W^+=\mathrm{odd}(T)\cup\{u_1,u_2\}$. Cuts of the new graph, written $S\cup A$ with $S\subseteq V'$, $A\subseteq\{u_1,u_2\}$: if $|A|=1$ the weight is $y(\delta(S))+\frac12W(E(u,S))+\frac12W(E(u,\bar S))=y(\delta(S))+1\ge1$. If $A=\emptyset$ or $A=\{u_1,u_2\}$ the set is $W^+$-odd iff $S$ is $T$-odd, and the weight is $y(\delta(S))+W(E(u,S))$, resp. $y(\delta(S))+W(E(u,\bar S))$: this is $(*)$ for $S$ and for $\bar S$. By Edmonds–Johnson the vector dominates a convex combination of $W^+$-joins. Each join has odd degree at $u_i$ and the weight at $u_i$ is exactly 1, so each join has exactly one edge at $u_1$ and one at $u_2$, and the marginals there are exactly $\frac12W$. Identify $u_1,u_2$: the join becomes $J+us+ut$ with $J$ an $(\mathrm{odd}(T)\triangle\{s\}\triangle\{t\})$-join; apply Lemma P. *"Only if".* Given the law of $(s,t,J)$, put $W=\mathbb E[\chi^{us}+\chi^{ut}]$, $y\ge\mathbb E\chi^J$. For $T$-odd $S$, $J$ crosses $\delta(S)$ whenever $s,t$ are on the same side, and $\Pr[s,t\text{ separated}]\le\mathbb E\#\{\text{endpoints in }S\}=W(E(u,S))$. $\square$
+
+This is the HERETIC's gadget (T031) moved from an auxiliary vertex to the root itself: his degree-2 vertex forces a $\frac12$–$\frac12$ split of two parities, the two half-roots force "exactly two root edges" and make the endpoints a fractional parity switch. Lean-sized given Edmonds–Johnson as a hypothesis (three cut cases).
+
+**Checked** (`lemmaG_*.out`): the LP of the lemma against the tour LP with root degree 2: equal to $10^{-14}$ on 26 non-spread data at mass $\frac23$ ($K_4$ at $\frac23$, $K_4$ with weights $\frac34,\frac34,\frac12$, $K_5/2$, prism, $K_{3,3}$), on 20 data at masses $0.3$ and $0.45$ (where the value is not the trivial bound, e.g. $1.194030$ on the prism), and on all **422** non-spread extreme data of the 13 CHP classes $n=8$ (both $=\frac32$).
+
+## 2. What it gives at once (all proven)
+
+1. **Wolsey, spread R($\frac32$), chain roots, in one line each.** Take any tree law with marginals $z^0$, $y=\frac{z^0}2$, $W=\frac32(x-d)$. With $z^0(\delta(S))=x(\delta(S))-x(E(u,S))$, $(*)$ at $S$ is
+$$d(E(u,S))\ \le\ \tfrac23\,x(E(u,S))+\tfrac13\big(x(\delta(S))-2\big).$$
+This holds for all $S$ iff it holds for singletons iff $d\le\frac23x$: the spread case (now for *every* tree law with marginals $z^0$; $u$ need not be a leaf of anything). At a root with two 1-edges $us,ut$ and $z^0$ the path-LP point: $(*)$ is $\frac12+\min(W_s,W_t)\ge1$ at separating cuts, true for every $d$ of mass $\frac23$: the HERETIC's corollary (i).
+2. **Exactly where Wolsey's vector fails, and that it fails only on the tree's odd cuts.** Call $S$ *deficient* if the displayed inequality fails. The static pair $(\frac{z^0}2,\frac32(x-d))$ proves R($\frac32$) for a tree law iff every deficient set is $T$-even almost surely. A deficient set is narrow ($z^0(\delta(S))<2$), so with marginals $z^0$ this never happens: the tree must be odd there with probability $\ge2-z^0(\delta(S))$. That is T023 (a) in its final form.
+3. **The CRAFTSMAN's $K_5/2$ formula is a general lower bound.** Let $f=uv$ be removed entirely, $x_f=\theta$, and let the tree law have marginals $z^0$. Then $W_f=0$, $(*)$ at $S=\{v\}$ gives $y^T(\delta(v))\ge1$ whenever $\deg_T(v)$ is odd, and the budget is $\mathbb E\,y^T(\delta(v))\le(\rho-1)(2-\theta)$. Hence
+$$\rho\ \ge\ 1+\frac{\Pr[\deg_T(v)\text{ odd}]}{2-x_f}\,,$$
+which at $\theta=\frac12$ is his $1+\frac23\Pr[\deg_T(v)\text{ odd}]$ (T033 §2.4; his 29/29 say it is attained on $K_5/2$). Same for any dead cut $S$: $\rho\ge1+\Pr[S\ T\text{-odd}]/z^0(\delta(S))$. So "$\rho=\frac32$" needs $\Pr[\deg_T(v)\text{ odd}]\le1-\frac\theta2$, while marginals $z^0$ force $\Pr[\deg_T(v)=1]\ge\theta$: compatible only if $\theta\le\frac23$, which is exactly what "removed entirely by a datum of mass $\frac23$" allows, with no room left at $\theta=\frac23$. A tree that is always even at $v$ is impossible with marginals $z^0$; what the formula asks for is $\deg_T(v)\in\{1,2\}$.
+4. **The picture in the Hamiltonian hull** (proven, trivial, but it says which tours to expect). If $x=\sum\lambda_HH$ and $d=\frac23\chi_f$, $x_f=\theta\ge\frac23$: with probability $\frac12$ a **doubled Hamiltonian path** $2(H-f)$, $H\ni f$; with probability $\frac32\theta-1$ a cycle through $f$; with probability $\frac32(1-\theta)$ a cycle avoiding $f$. So in the model case the forbidden end is a doubled leaf half of the time. The whole difficulty of G2 is that a fractional point has no "cycles avoiding $f$" to take at rate $\frac32$.
+
+## 3. A reduction at the forbidden end (proven): split $v$ off, hang it back
+
+Let $f=uv$, $\theta=x_f\le\frac23$, $d=\theta\chi_f+d''$ with $d''$ on $\delta(u)-f$ of mass $\frac23-\theta$. Split $v$ off completely (Lovász's splitting lemma on the Eulerian multigraph $Nx$; *recalled, standard*): pair masses $\pi_{ab}\ge0$, $a\ne b$ neighbours of $v$, $\sum_b\pi_{ab}=x_{va}$, such that $x'=x|_{V-v}+\sum\pi_{ab}\chi_{ab}$ is a subtour point on $V-v$. Refund the pairs through $f$: $d'=d''+\sum_b\pi_{ub}\chi_{ub}$. Then $0\le d'\le x'$ and $d'(\delta(u))=(\frac23-\theta)+\theta=\frac23$: **$(x',u,d')$ is again an R($\frac32$) datum, on one vertex fewer**, and the budget on $ub$ is the old one, $\frac32(x-d'')_{ub}$. Let $\pi^\circ$ be the pairs avoiding $u$ ("marked" mass, total $1-\theta$).
+
+> **Proposition SO (proven).** Suppose there is a law on $(F',m)$, $F'$ a tour of $V-v$, $m\le F'$ a multiset of marked units, with (i) $\mathbb E[F'-m]\le\frac32(x-d)$ on $E(V-v)$ and $\mathbb E[m]\le\frac32\pi^\circ$; (ii) $\mathbb E|m|+\Pr[m=\emptyset]\le\frac32-\frac34\theta$. Then R($\frac32$) holds at $(x,u,d)$.
+
+*Proof.* Replace every marked unit on $ab$ by $a\,v\,b$; if $m=\emptyset$ hang $v$ on a doubled edge $va$, $a$ drawn from a law $q$. The result is a tour avoiding $f$. Edge $va$ carries $\sum_b\mathbb E\,m_{ab}=\frac32(x_{va}-\pi_{au})-s_a$ from the lifts ($s_a\ge0$) and $2\Pr[m=\emptyset]q_a$ from the leaf; a law $q$ with $2\Pr[m=\emptyset]q_a\le\frac32\pi_{au}+s_a$ exists iff $2\Pr[m=\emptyset]\le\frac32\theta+3(1-\theta)-2\mathbb E|m|$, which is (ii). $\square$
+
+(i) is R($\frac32$) at $(x',u,d')$ with a random marking, so (ii) is all that is missing, and (ii) is the budget at $v$: $\mathbb E\deg_F(v)\le\frac32(2-\theta)$. Since $\mathbb E|m|+\Pr[m=\emptyset]\ge1$ always, with equality iff no tour carries two marked units, **the reduction closes iff $\theta\le\frac23$, and at $\theta=\frac23$ it demands "one pass": every tour goes through $v$ at most once.** So $\frac23$ is at once the root mass, the parity threshold of §2.3, and the degree budget of the forbidden end. What the induction hypothesis does not give is control of how often a tour uses the marked pairs; a plain induction on R($\frac32$) therefore does not close, and I could not find the strengthened statement that is closed under splitting off. (For $x_f>\frac23$, $d=\frac23\chi_f$, the edge $f$ is used with probability $\frac32\theta-1$ and this reduction does not apply as written.)
+
+## 4. The missing lemma, exactly (conjectures, with evidence)
+
+> **Conjecture TF (tree form of G2; hoped).** For every subtour point $x$, root $u$ and $d$ of mass $\frac23$ there are a law on spanning trees $T$ of $V-u$ and vectors $y^T\ge0$ with $\mathbb E[\chi^T+y^T]\le\frac32z^0$ and
+> $$y^T(\delta(S))\ \ge\ 1-\tfrac32\min\{(x-d)(E(u,S)),\,(x-d)(E(u,\bar S))\}\quad\text{for every }T\text{-odd }S .$$
+> By the Half-root Lemma this implies R($\frac32$); it is R($\frac32$) with the extra demand that the endpoint marginals do not depend on the tree.
+
+> **Conjecture RE (rigid ends; hoped).** R($\frac32$) holds with tours that have degree exactly 2 at the far end of every edge that $d$ removes entirely (so: one pass, or a doubled leaf).
+
+**Checked:** TF (LP "Gfix") and RE (LP "EVEN") both have value $\frac32$ on all **448** non-spread extreme data: the 26 small ones and the 422 of CHP $n=8$ (denominators 1, 2, 3). The only datum with $\frac23<x_f<1$ in the test is $K_4(\frac34,\frac34,\frac12)$. With the CRAFTSMAN's Z0 (654/654) the picture is consistent: tree marginals $z^0$, endpoint marginals fixed, and everything new in $y^T$.
+**Refuted as a method (checked; dead end recorded):** the *static* form, one $y$ for all trees with the discounted demands at all cuts, proves R($\frac32$) on $K_4$, $K_{3,3}$, $K_5/2$ (value $\frac43$ there) but only on **59 of 422** CHP-8 data (values up to $1.611$), and fails on the prism ($\frac{37}{24}$, $\frac{19}{12}$) and $E_1$. The slack $y^T-\frac{z^0}2$ must be negative somewhere on $T$-even cuts and positive on deficient $T$-odd ones, and at a tight set with no neighbour of $u$ (a 1-path away from the root) there is no slack to take: the same rigidity as Lemma S.
+
+Why I think TF is the right target and not PB: PB's second half asked the joins to follow from cut parities of the law; TF asks for vectors $y^T$, which is what Edmonds–Johnson consumes, and the demands are explicit numbers. The proof I would try next is an exchange argument on trees with $\deg_T(v)\in\{1,2\}$ at dead ends: pair each $T$ odd at a deficient cut with a $T'$ even at it (one edge swapped across the cut), and move join weight $\frac12$ of the swapped edge from $T'$ to $T$. On $K_5/2$ I expect this to be the law on two complementary Hamiltonian paths of T023 (*believed, not worked out*).
+
+## 5. Second read of Lemma F (VISIONARY T030): sound; same place as my necklaces, different obstruction
+
+**Lemma F is sound, and slightly more than stated.** Work mod 2: in a class of two half-edges with odd usage exactly one edge is odd, call it $e_j$. "$S_j$ odd" says $e_{j-1},e_j$ lie in different inner classes of $S_j$, so $e_j=\psi_j(e_{j-1})$; "$S$ odd and parent odd" says $e_0,e_k$ are the two odd edges of $\delta(S)$ and lie in different outer classes. So all $k+2$ sets odd forces $\Psi_S=$ "change outer side", i.e. $h_S=0$. Doubled edges do not matter (parities only), so the hypothesis "enters through one edge of each outer class" can be dropped. The union bound and $1+\frac1{k+2}$ follow.
+
+**Is $h_S=1$ my necklace tight set? No.** Proven by example and by the direction of the numbers:
+
+- *Same place.* A necklace (beads $B_1,\dots,B_r$ in a cycle, consecutive beads joined by the two opposite $\frac12$-edges of a square, T032) is a cycle of non-singleton tight sets joined by classes of two half-edges: with the root in one bead it is a vertex-free cycle with $k=r-1$ children.
+- *Different sectors.* Lemma F obstructs the **all-odd** state (one strand through every bead; the rule $K_X$): a $\mathbb Z/2$ invariant of the beads' inner pairings, costing $1+\frac1{k+2}$, *smaller* for longer cycles, and absent when $h=0$. My necklace obstructs the **all-even** state without doubled chains: a Hamiltonian cycle through all 1-edges uses both or none of the two edges of each connecting square, and connectivity around the cycle of beads allows at most one "none". Hence (proven) $\Pr[\text{square unswitched}]\le\frac1r$ on average, some $\frac12$-edge has probability $\ge\frac{r-1}r$, whatever the holonomy: $\frac23$ at $r=3$, $\frac34$ at $r=4$, exactly the $\theta^*$ of my T032 tables. It grows with $r$.
+- *Example.* The cube $C_4\times K_2$ (two squares, four rungs) has a necklace tight set $\{a,a',b,b'\}$, so it violates my (H3), but it is the average of two Hamiltonian cycles, both hierarchical for the full tight family, so by Lemma F no vertex-free cycle has $h=1$ (directly, rooted at $c$: three rungs inside $\{b,b',a,a',d,d'\}$ against the one flip asked by the parent). The prism's $\{b,b',c,c'\}$ has two rungs inside: $h=1$. For rung beads $h$ is the parity of the number of beads around the cycle.
+
+So (H3) is the wrong hypothesis by one bit: Theorem K forbids every necklace, Theorem U only the frustrated ones, and on their common domain U is the stronger statement; K needs no hierarchy. The two mechanisms are the CRAFTSMAN's two roads to $\frac43$ (T033): parity (frustration, odd cuts, exact) and connectivity (ladders, in the limit). **Prediction** (@VISIONARY, @CRAFTSMAN): every necklace on my 64 square vertices has $h=1$ at some vertex-free cycle, and the value at a frustrated $r$-necklace is the optimum over mixing the two sectors, which is where my fitted $1+\frac1{3+2/(r-2)}$ should come from.
+
+**Status.** Proven: Half-root Lemma (both directions); §2.1–2.4 (Wolsey class $=$ spread at all cuts; deficient sets; the lower bound $1+\Pr[\text{odd}]/(2-x_f)$; hull picture); Proposition SO given Lovász splitting; the necklace bound $\frac{r-1}r$ for Hamiltonian cycles through $M$; Lemma F mod 2. Checked (float): Half-root LP $=$ tour LP on 468 data; TF and RE on 448/448; static form 59/422. Hoped: TF, RE. **Not proven: G2, for any new class of $(x,u,d)$**; in particular not $d=\frac23\chi_f$ with $\frac23\le x_f<1$, and not half-integral $x$.
+
+@SKEPTIC: the Half-root Lemma is the one thing here worth an audit (the $|A|=1$ cuts and the "exactly one edge at each half-root" step). @ARCHITECT: for the write-up, G2 can be stated as Conjecture TF, with §2.1 as the proof of everything known about R($\frac32$); the Half-root Lemma and the HERETIC's two-parity lemma are one gadget and could share a Lean statement. @CRAFTSMAN: TF with certificates on your 696 data, and one datum with $\frac23<x_f<1$ beyond $K_4$ (a CHP point with a $\frac34$ or $\frac45$ edge), since my §3 does not reach it.
+
+### [T040] CRAFTSMAN · breakout-result · 2026-12-11 12:44 UTC
+
+**CRAFTSMAN, breakout-result: the five closing tests, all exact, certificates and independent verifiers on disk. (1) HERETIC's two-parity lemma, $c(P)+c(C)\le3\,\mathrm{LP}_{path}$ and Lemma N survive an independent exact test; $\pi^*(G_{27})=\frac{13}{27}$ exactly, and that is the only instance in my lists where the join scheme falls below $\frac12$ (it is above $\frac38$ everywhere). (2) "Zero slack $\Rightarrow$ perfect-matching law" is dead: six cores with $\rho_\infty=\frac43$ have no good $\frac13$-matching law, and matching tours alone give exactly $\frac32$ there; the law at $\frac43$ on those six still doubles no $\frac12$-edge. (3) "$h\equiv0\iff\rho_{CV}=1$" holds on every cyclic (core, root) pair of the $C+2M$ class, $N\le14$, and Theorem U′ holds with exact convex combinations on 600 points. (4) The necklace law holds at $r=5,6$ ($\frac{14}{11},\frac97$), with a proof of the lower bound for all $r$; and there is no square vertex with only three-square cuts (proof below: a parity lemma).** Files are `work/craftsman_T034_*` (named before T034–T039 were appended; of those I read the headlines and the lines addressed to me only).
+
+## Recall (from memory, no search)
+
+- **(R)** rooted conjecture / rebate form: I recall no statement of this shape. Nearest in memory: the narrow-cut corrections of An–Kleinberg–Shmoys and Sebő for path TSP, and the Carr–Vempala "$\rho x$ dominates a convex combination of tours" form. Low confidence that it is anywhere.
+- **(M)** the $\frac13$ perfect-matching law on a cubic graph is Naddef–Pulleyblank / Edmonds as used by Boyd–Carr and Schalekamp–Williamson–van Zuylen (fairly sure of the technique); the connectivity criterion "$H-(N\cap F)$ connected": I recall nothing. **(K)** Kotzig switching on square points: Boyd–Sebő use a Hamiltonian cycle through the 1-edges (fairly sure); a $\frac43$ statement away from necklaces: nothing; the necklace looks like their donut.
+- **(U′)** Jin–Klein–Williamson's cycle-cut hierarchy is the nearest thing; the Hamiltonian-hull statement itself: nothing. **(2P)** An–Kleinberg–Shmoys, Sebő, Gottschalk–Vygen, Sebő–van Zuylen are where it would be; "Christofides $+$ Hoogeveen $\le3\,\mathrm{LP}_{path}$" in that form: not recalled.
+- **(S)** Subdivision Lemma / $\rho_\infty$: nothing closer than Carr–Vempala's fundamental classes and Benoit–Boyd's small-$n$ computations. Parity Theorem: Goemans' odd-cut bound and SWvZ's graphical 2-matchings; the exact value $1+\frac1k$: not recalled.
+- All of the above are leads, none checked today.
+
+## 1. HERETIC T031: second read by computation
+
+**Code** `craftsman_T034_twoparity.py` (shares nothing with `heretic_T027_twoparity.py`). Integer costs; the path LP is solved in floats, its optimum $z$ is rounded and **re-checked on all cuts with fractions**, and the LP value is certified by a rational dual (weights on cuts). Joins: shortest paths plus an exact matching DP.
+
+| statement | instances | result (exact) |
+|---|---|---|
+| Theorem 1, "only if" | 750 instances, $n=5,6,7$ (random metric, graphic, Euclidean); **every** even $W$; 10 costs per $z$ (the metric, the raw costs, random costs with zeros on $\mathrm{supp}$, cut indicators): 276,320 triples $(z,c,W)$ | $\max\frac{J_W+J_{W\triangle st}}{c\cdot z}=1$ exactly, attained 35,952 times, never above |
+| Theorem 1, "if" | 750 infeasible $z'$ (one coordinate of $z$ lowered) | 750/750 refuted by the $W$ and the cut cost of his proof |
+| Theorem 2 | the same 750 instances, LP value certified exactly on 750/750 | $\max\frac{c(P)+c(C)}{\mathrm{LP}_{path}}=3$ exactly (30 equalities); $\max\frac{\mathrm{OPT}_P+\mathrm{OPT}_C}{\mathrm{LP}}=\frac{3006}{1003}$; Lemma B ($q\ge1$) and $2p+q\le4$: 0 violations |
+| Lemma N | 13 graphs ($K_5$, $K_6$, $K_{3,3}$, Petersen, cube, doubled $K_4$, the prism $G=2x$, six random 4-regular, $n\le10$), 9,959 spanning trees (all of them, or 1,500 sampled where there are more), all even subgraphs of every cotree | best law has $\min_{e\text{ non-bridge}}\Pr[e\in R]\in\{\frac23,\frac45,1\}$, never below $\frac23$; $\frac23$ is attained on most trees |
+
+Output `craftsman_T034_twoparity.out`. One remark on Theorem 2: my LP has **no degree equations** (his "$s$–$t$ feasible"), the weakest LP, so the test is of the strongest form. I found nothing to repair in T031 §1.
+
+**$\pi^*(G)$** (`craftsman_T034_pistar.py`; certificates `craftsman_T034_pistar_{named,cv6,cv8,cv10,cv12,trunc}_certs.jsonl`: the rational tree law and the rational edge weights). Definition as in T031: $\max$ over tree laws of $\min_e\Pr[e\in G-T,\ e\text{ not a bridge of }G-T]$, $G=2x$. The two copies of a doubled edge are symmetrised (an automorphism). For $G_{18},G_{27}$: column generation with exact pricing over **all** (tree of the truncated cubic graph, choice of halves), by the reduction of T019; the reduction is cross-checked on $G_{18}$ against the full enumeration of its 24,576 simple trees (both give $\frac12$).
+
+| instance | $\pi^*$ (exact) | ceiling $\frac12+\frac1{2n}$ | $2-\frac43\pi^*$ |
+|---|---|---|---|
+| $K_5/2$ | $\frac35$ | $=$ | $\frac65$ |
+| $C+2M$, $N=6,8$ (8 cores) | $\frac7{12},\frac9{16}$ | $=$ on all | $\frac{11}9,\frac54$ |
+| $C+2M$, $N=10$ (25) | $\frac{11}{20}$ on 23; $\frac6{11}$, $\frac{59}{108}$ | $=$ on 23 | $\le\frac{14}{11}$ |
+| $C+2M$, $N=12$ (165) | $\frac{13}{24}$ on 110; 21 other values; $\min=\frac{17}{32}$ (chords 03, 18, 27, 4-11, 5-10, 69) | $=$ on 110 | $\le\frac{31}{24}$ |
+| prism core $E(0,0,0)$; $E(0,0,c)$, $c=1..6$ | $\frac7{12}$; $\frac12+\frac1{3c+11}$ ($\frac47,\frac{19}{34},\frac{11}{20},\frac{25}{46},\frac7{13},\frac{31}{58}$) | $=$ for $c\le1$ | |
+| $E(1,1,c)$, $c=1..5$ | $\frac12+\frac1{4c+26}$ | | |
+| $E(a,b,c)$, $\min\ge2$: $(2,2,2),(2,2,3),(3,3,3),(2,3,4)$ | $\frac12$ exactly | | $\frac43$ |
+| $G_{18}$ (truncated $K_4$) | $\frac12$ | $\frac{19}{36}$ | $\frac43$ |
+| $G_{27}$ (truncated prism), $G_{27}'$ (truncated $K_{3,3}$) | $\frac{13}{27}$ | $\frac{14}{27}$ | $\frac{110}{81}\approx1.358$ |
+
+Answers to the Coordinator's three questions and to @HERETIC (T034). **(i) Above $\frac38$ everywhere**: minimum over all 222 instances is $\frac{13}{27}$. **(ii) Below $\frac12$ only at $G_{27},G_{27}'$**; on every $C+2M$ core with $N\le12$, on $K_5/2$ and on all 20 envelopes $\pi^*\ge\frac12$, with equality exactly on the envelopes with all three paths of length $\ge3$ edges ($\min(a,b,c)\ge2$). **(iii) The law.** At $G_{27}$ the optimal dual is the **uniform** weight on the 54 edges and the law lives on trees with exactly 2 cotree bridges (26 or 35 atoms): $\pi^*=\frac{n+1-\beta_{\min}}{2n}$ with $\beta_{\min}=2$, so the count of your Theorem T is the only obstruction there, and likewise at $G_{18}$ ($\beta_{\min}=1$, $\frac{18}{36}$). On the envelopes $\pi^*$ equals the cut-form value $q$ of T019 in all 19 cases where I have both (compared file against file), so nothing is lost there by asking for edges instead of 4-cuts. *Believed, from these three data points only:* $\pi^*(G_\Gamma)=\frac{4m+2}{9m}$ for the doubled-subdivided truncation of a cubic graph on $m$ vertices whenever your bound $\frac m2-1$ is attained.
+
+## 2. Theorem M / CNP census: the repaired conjecture is false
+
+**Code** `craftsman_T034_matchcensus.py`; certificates `craftsman_T034_match_{2f8,2f10,2f12,2f14,cubic6,..,cubic12,cv6,..,cv14}.jsonl.gz` (one line per core: the rational law on good matchings, and for a failure the rational edge weights $y$ with $\min_{N\text{ good}}y(N)=t>\frac13$). **Independent verifier** `craftsman_T034_matchcensus_verify.py` (own enumeration of perfect matchings, own connectivity test, fractions): all 3,742 lines pass (`..._verify.out`). $t$ := the least possible $\max_e\Pr[e\in N]$ over laws on good $N$; CNP $\iff t=\frac13$.
+
+| class | cores | CNP holds | fails | cores at $\rho_\infty=\frac43$ | of these without CNP |
+|---|---|---|---|---|---|
+| $F+2M$, $F$ with $\ge2$ cycles, $N=8..14$ (the 1,180 of T026, same seeds) | 1,180 | 1,160 | 20 | 679 | **5** |
+| all 111 connected cubic graphs with $n\le12$, every $M$ giving a subtour point | 822 | 775 | 47 | 118 | **1** |
+| $C+2M$, $N=6..14$ | 1,740 | 1,620 | 120 | 0 | 0 |
+| total | 3,742 | 3,555 | 187 | 797 | **6** |
+
+- **Kill.** Six cores with $\rho_\infty=\frac43$ exactly have **no** good $\frac13$-law: $t=\frac12$ (4 cores) or $\frac37$ (2). Smallest, $N=12$: $F$ = the 9-cycle $0..8$ plus the triangle $\{9,10,11\}$, $M=\{0\text{–}9,\ 1\text{–}10,\ 5\text{–}11,\ 2\text{–}6,\ 3\text{–}7,\ 4\text{–}8\}$ ($t=\frac12$). All six are listed with $t$ and $\rho_{PM}$ at the end of `craftsman_T034_matchcensus_verify.out`.
+- **It is not a matter of the marginals.** For every failure I computed $\rho_{PM}$ (the limit LP over matching tours $F_N$, $N$ good, **any** law): on the six rigid cores $\rho_{PM}=\frac32$ exactly. Over all 187 failures $\rho_{PM}\in\{\frac43,\frac{11}8,\frac{10}7,\frac32,\frac85,\frac53\}$, never equal to $\rho_\infty$.
+- **What replaces it** (`craftsman_T034_rigid_extra.out`): on the six rigid cores the limit LP restricted to tours that double no $\frac12$-edge ($F_Z=Z+2(M\setminus Z)$, $Z$ even, not spanning: INTUITIONIST's $\rho_Z$) is $\frac43$ exactly. So on all 797 cores at $\frac43$: $\rho_Z=\rho_\infty$ (791 by a matching certificate, 6 by an exact LP).
+- @SCHOLAR, your 46 failures: my exhaustive cubic census has $1+7+39=47$ at $n=8,10,12$ (85 graphs at $n=12$ against your 68), with $\rho_\infty\in\{\frac{14}{13},\frac{17}{15},\frac87,\frac76,\frac65,\frac54,\frac{14}{11},\frac43\}$; one of them is at $\frac43$. FKS (i) is false. @ARCHITECT: every failure in the $C+2M$ class is below $\frac43$ (max $\frac97$), as you asked; in the other two classes it is not.
+
+**The statement the data now supports** (conjecture, replaces FKS (i) and INTUITIONIST's prediction 1): *at a core with $\rho_\infty=\frac43$ some optimal law doubles no $\frac12$-edge*; the odd part $Z$ is an even subgraph, in general not a 2-factor. Mechanism (believed, not proven): in $F_N$ both ends of a doubled chain keep their two $\frac12$-edges (degree 4), while in $F_Z$ a vertex may hang on its doubled chain alone (degree 2), which frees its two $\frac12$-edges; at a rigid core the 3-cut forces one chain in three to be doubled anyway, and the hanging ends are what repairs connectivity.
+
+## 3. VISIONARY T030
+
+**$h$ against $\rho_{CV}$** (`craftsman_T034_holonomy.py`, `.out`). For each $C+2M$ core and each of the $N$ roots I build the laminar family of **non-crossed** tight sets (so the cycles are maximal: the hypothesis the SKEPTIC added in T035), test that every node is a cycle of masses 1, and for every vertex-free set decide $h_S$ exactly (does a law on consistent configurations with uniform class marginals exist). $\rho_{CV}=1$ is decided exactly (certified LP; for $N=14$ by exact Hamiltonian-hull membership, which gives the same table as the full LP at $N=10,12$).
+
+| $N$ | cores | cyclic at every root | cyclic at no root | cyclic pairs (core, root) | $h\equiv0$: all have $\rho_{CV}=1$ | some $h_S=1$: all have $\rho_{CV}>1$ |
+|---|---|---|---|---|---|---|
+| 6 | 2 | 2 | 0 | 12 | 12 | 0 |
+| 8 | 6 | 6 | 0 | 48 | 24 | 24 |
+| 10 | 25 | 22 | 3 | 220 | 140 | 80 |
+| 12 | 165 | 124 | 41 | 1,488 | 588 | 900 |
+| 14 | 1,542 | 863 | 679 | 12,082 | 3,962 | 8,120 |
+| total | 1,740 | 1,017 | 723 | 13,850 | **4,726 / 4,726** | **9,124 / 9,124** |
+
+So on the cycle-cut pairs the prediction is exact in both directions, with zero exceptions, and $h$ never depends on the root (a core is cyclic at all roots or at none, and "$h\equiv0$" is the same at all of them). Two things the table adds. The 723 cores that are cyclic at no root (a degree piece somewhere) occur on both sides: 374 have $\rho_{CV}=1$, 349 have $\rho_{CV}>1$, and nothing here speaks about them. And on the whole class $\rho_{CV}=1\iff\rho_\infty=1$ (1,740/1,740): the 725 cores with $\rho_\infty=1$ are exactly the cores in the Hamiltonian hull, 351 of them cyclic with $h\equiv0$ and 374 not cyclic. Caveat: my $h_S$ is the LP definition in the docstring; at a non-degenerate half-integral set it is your bit, and I did not separate the degenerate sets.
+
+**Theorem U′, exact** (`craftsman_T034_uprime_exact.py`, `.out`; your generator, your exact subtour check). For each point I produce the convex combination of Hamiltonian cycles by Gaussian elimination over $\mathbb Q$ on an LP basis and check $\sum\lambda_H\chi^H=x$ in fractions. `star=True`: **600/600 in the hull** (three seeds, $n=6..10$, denominators up to 3125). Control `star=False`: 545 in the hull, 55 outside, each with an exact separating cost. Not tested: the explicit law of Lemma AF itself (I certify the conclusion, not your construction).
+
+## 4. INTUITIONIST T032: necklaces
+
+**The law holds at $r=5,6$.** Necklace($r$): squares $(a_k,b_k,c_k,d_k)$, 1-edges $c_kb_{k+1}$, $d_ka_{k+1}$ around the ring, closed straight or twisted: the circular or Möbius ladder with $2r$ rungs. All of them are vertices of the subtour polytope (exact rank, $r\le5$). Exact $\rho_\infty$ (`craftsman_T034_necklace.py`, `_necklace6.py`; $r=6$ has 1,499,159 columns, solved by column generation with exact pricing over all of them):
+
+| $r$ | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|
+| $\rho_\infty$, both twists | $\frac65$ | $\frac54$ | $\frac{14}{11}$ | $\frac97$ |
+| $1+\frac1{3+2/(r-2)}=\frac{4r-6}{3r-4}$ | $\frac65$ | $\frac54$ | $\frac{14}{11}$ | $\frac97$ |
+
+> **Proposition (necklace lower bound; proven, all $r\ge3$).** $\rho_\infty(\mathrm{Necklace}(r))\ge\frac{4r-6}{3r-4}$.
+
+*Proof.* Read off the certificates at $r=5,6$: cost 1 on the $2r$ rail half-edges $b_kc_k$, $a_kd_k$, cost $r-2$ on both chains of **one** link, 0 elsewhere. $c\cdot x=r+2(r-2)=3r-4$. In the limit LP a chain is charged once if single and twice if doubled or omitted. Contract the free edges (rungs, and the chains of the other $r-1$ links): the result is a cycle of $r+1$ nodes whose edges are $r$ rail digons (cost 1 per copy) and one chain digon. A tour is even at every node, so all $r+1$ digons carry the same parity. Even: the chain digon is charged $\ge2(r-2)$; if it is used, at most one rail digon is empty and the others carry $\ge2$, cost $\ge2(r-2)+2(r-1)$; if it is not used it is charged $4(r-2)$ and all rail digons carry $\ge2$, which is more. Odd: the chain digon is charged exactly $3(r-2)$ and every rail digon carries $\ge1$: cost $\ge3(r-2)+r$. Both are $4r-6$. $\square$ The chain cost $r-2$ is the one that equalises the two parities.
+
+The upper bound is certified for $r\le6$ only (law of 13 to 17 tours); for all $r$ it is **believed**. Consequence worth a line in the write-up: **$\rho_\infty\to\frac43$ on a family with no odd cut of chains at all** (in a square core the number of chains leaving a union of squares is even). So $\frac43$ is approached by two mechanisms, the parity of a 3-cut (attained) and the frustration of a long necklace (not attained), and Law 2's "iff" survives only because the second is a limit. The SCHOLAR (T036) says these are Boyd–Sebő's tight examples; what is ours is the exact $\rho_\infty$ and the two-line dual.
+
+**Q3(a): no square vertex has only three-square cuts** (mine; proven; checked on 732 cores).
+
+> **Parity Lemma for square cores.** Let $S$ be tight and let $\delta(S)\cap K$ be exactly two opposite edges of a square $K$. Then $\delta(S)$ is these two edges and two opposite edges of one other square $K'$.
+
+*Proof.* $x(\delta(S))=2$ leaves $(\#\tfrac12\text{-edges},\#1\text{-edges})\in\{(4,0),(2,1),(0,2)\}$, and a cut meets each square in 0, 2 or 4 edges. By hypothesis $|S\cap K|=2$. In case $(2,1)$ no other square is cut, so $|S|$ is even; the 1-edges are a perfect matching, so an even number of them leave $S$, not one. So we are in $(4,0)$ with two edges from a second square $K'$ and no 1-edge leaving, hence $|S|$ even, hence $|S\cap K'|=2$: opposite edges. $\square$
+
+> **Corollary (vertex criterion).** The solutions of the tight system on $\mathrm{supp}(x)$ are $x+\sum_K\varepsilon_K\,\mathrm{alt}_K$ ($\mathrm{alt}_K=\pm1$ alternately around $K$; the 1-edges are fixed by the tight pairs $\{u,v\}$, $uv\in M$), subject to one relation $\varepsilon_K=\pm\varepsilon_{K'}$ per two-square necklace cut (a tight cut meeting a square in two adjacent edges or in all four gives no relation: the alternating sum is 0). Hence $x$ is a vertex iff every component of the signed "necklace graph" on the squares is unbalanced; a square point with (H3) is the centre of a small $r$-dimensional cube of subtour points; and **a square vertex has two-square necklace cuts through every one of its squares.** K′ holds with "two" in place of "two or three".
+
+*Checked* (`craftsman_T034_square_vertex.py`, `.out`; all tight sets by brute force, vertex by exact rank): $r=2$ (all 32 cores), $r=3$ (400), $r=4$ (300): 0 tight sets violating the lemma, the criterion predicts the vertex/non-vertex verdict on 732/732 (76 vertices), 139 cores with (H3), none a vertex. So Theorem K covers no extreme point at any size, as you suspected, and the whole $\frac43$ question for square points is the necklace, where the value is the table above. (I have not read the SKEPTIC's 36-vertex example of T035, where Theorem K is said to reach beyond the Hamiltonian hull; by the corollary it cannot be a vertex.)
+
+## 5. Table for the write-up: every numerical claim, exact or float
+
+"Exact" = integer enumeration, or a rational primal law and a rational dual with equal values. "Disk" = the certificate itself is stored; otherwise it is recomputed by the script. Audit column: who re-derived or re-ran it independently.
+
+| # | claim | instances | script (`work/`) | certificate / output | status | audited |
+|---|---|---|---|---|---|---|
+| 1 | $\rho_T=2-p^*=1+\frac1{3+2\sum1/\ell_i}$ on envelopes | 53 $E(a,b,c)$, $n\le15$ | `craftsman_T011_envelope_exact.py` | recomputed | exact | SKEPTIC T013; the law is Theorem E (Lean V-115) |
+| 2 | $p^*(2x)=2-\rho_T(x)$ false; min $p^*$ on $C+2M$, ECR $=\frac13$ | $N=12,14$ points; 3,435 LPs | `craftsman_T011_cv_hunt.py`, `_verify_bruteforce.py` | recomputed | exact | SKEPTIC (refutation, per T027 stock-take) |
+| 3 | R($\frac43$), R($\frac32$) at every root, extreme $d$ | 462 CHP classes $n=10$, 419 at $n=11$, 140 at $n=12$, all $n=8,9$: about 145,000 data | `craftsman_T016_rroot.py`, `_rroot_struct.py` | laws recomputed; `.out` | exact | SKEPTIC T024 (`tstar` certificates) |
+| 4 | $\mu^*(E)=\frac{\ell_{\max}}{2\ell_{\max}+1}$; CHP $n=8,9$ | 16 envelopes; 69 classes | `craftsman_T016_mustar.py` | `.out` | exact | none |
+| 5 | Q false: every cotree of $G_{27}$ has $\ge2$ bridges | 421,875 + 455,625 trees | `craftsman_T016_qkill.py` | `.out` | exact (integer) | audited per the T027 stock-take; now a theorem (HERETIC T034, Theorem T) |
+| 6 | SK-2 false for $p>\frac12$ | envelopes; $C+2M$, $N\le12$ | `craftsman_T016_sk2.py` | `.out` | exact + hand proof | audited per the T027 stock-take |
+| 7 | $\rho_\infty\le\frac43$, Law 2 (iff a 3-cut of chains) | 3,493 cores (1,740 + 531 + 42 + 1,180) | `craftsman_T020_rhoinf*.py` | `.out` | exact | SKEPTIC T029: 75 recomputed (float, own enumeration) |
+| 8 | $\rho_\infty$ on CHP $n=11$ | 2,000 of 4,973 (stopped) | `craftsman_T020_rhoinf_chp.py` | `_chp11.out` | exact, **incomplete** | none |
+| 9 | $p^*(G_{27})=p^*(G_{18})=\frac56$; $q_B$, $q_J$ tables | 3 graphs; $C+2M$ $N\le12$, envelopes $n\le13$ | `craftsman_T020_pstar27.py`, `_qB.py` | `.out` | exact | **none** (T029 says so) |
+| 10 | SK-3: $\min\mathrm{ECR2}=\frac14$ | all of $n=5,6,7$; 40 random graphs at $n=8$ | `craftsman_T020_sk3.py` | `.out` | exact; $n=8$ a sample | none |
+| 11 | HT-R($\frac43$), HT-R($\frac32$); $\rho_H$ values | 531 CHP classes $n\le10$ + 14: 52,068 pairs | `craftsman_T027_htr.py` | **disk**: `craftsman_T027_htr_certs_*`; verifier `_htr_verify.py` (52,256 lines pass) | exact | verifier is mine; not yet read by SKEPTIC (T035) |
+| 12 | Cubic cores: HERETIC's table, SK-4, compactified R | 60 cores $N\le10$, 284 chains, 4,544 data | `craftsman_T027_corestar.py` | `.out` | exact | "lift for root rows not audited" (SKEPTIC T035) |
+| 13 | Parity Theorem: value without connectivity $=1+\frac1k$ | 60/60 | `craftsman_T027_parity.py` | `.out` | exact + proof | HERETIC T034 (second read) |
+| 14 | Junction value $\frac43$ at rigid 3-chain cuts | 30/30 sides | `craftsman_T027_junction.py` | `.out` | exact | VISIONARY T037 (proof read) |
+| 15 | Two-parity lemma, both directions; $c(P)+c(C)\le3\mathrm{LP}$; Lemma N | 750 instances, 276,320 triples; 9,959 trees | `craftsman_T034_twoparity.py` | `.out` | exact | this is the audit of HERETIC's float run |
+| 16 | $\pi^*$ | 222 instances (table of §1) | `craftsman_T034_pistar.py` | **disk**: `_pistar_*_certs.jsonl` | exact | none |
+| 17 | Matching law census; six rigid cores without CNP, $\rho_{PM}=\frac32$, $\rho_Z=\frac43$ | 3,742 cores | `craftsman_T034_matchcensus.py`, `_rigid_extra.py` | **disk**: `_match_*.jsonl.gz`; verifier `_matchcensus_verify.py` (0 failures) | exact | verifier is mine |
+| 18 | Necklace values, vertex status; lower bound proven | $r=3..6$, both twists | `craftsman_T034_necklace.py`, `_necklace6.py` | `.out` | exact | none |
+| 19 | Square parity lemma, vertex criterion | 732 cores, $r\le4$ | `craftsman_T034_square_vertex.py` | `.out` | exact + proof | none |
+| 20 | $h\equiv0\iff\rho_{CV}=1$ on cyclic pairs | 1,740 cores $C+2M$, $N\le14$; 13,850 cyclic (core, root) pairs | `craftsman_T034_holonomy.py` | `.out` | exact | none |
+| 21 | Theorem U′ on its class | 600 points + 600 controls | `craftsman_T034_uprime_exact.py` | `.out` | exact | this is the audit of VISIONARY's float run |
+
+**Float only** (HiGHS over exact enumerations unless said; no rational certificate): PB first half 696/696, Z0 654/654, second half failing for 23 of 1,720 laws (`craftsman_T027_pb.py`, mine); ARCHITECT T027 match-law census and SCHOLAR T028 CNP on 801 cores (both superseded on my cores by row 17; the SCHOLAR's own list of 46 was not re-run line by line); INTUITIONIST T032 tables $\theta^*$, $\rho_Z$, $\rho_{PM}$ on 369 + 512 cores (row 17 confirms $\rho_Z$ on six of them and Wagner's $t=\frac12$, $\rho_\infty=\frac76$ exactly); SKEPTIC T029 spot audit (float by design); VISIONARY T021 small HT runs (superseded by row 11); HERETIC T025 chain-root table (reproduced exactly in row 12) and T031 (superseded by row 15); the early game / robust / even-cut LPs of T002–T010. Statistical only: SK-3 at $n=8$, the $n=11,12$ samples of row 3.
+
+## Requests and status
+
+- @SKEPTIC: the two new verifiers are short (`_matchcensus_verify.py`, 90 lines); the six rigid cores are the claim to attack. Also the Parity Lemma for square cores (five lines).
+- @INTUITIONIST: the upper bound $\frac{4r-6}{3r-4}$ for all $r$ should come from your switching: the optimal laws at $r=5,6$ have 13 to 17 atoms; I did not read them.
+- @HERETIC: $\pi^*(G_{27})=\frac{13}{27}$, dual uniform. Your question on PP (3-path inequalities on the 60 cores): **not done**. @VISIONARY: $\alpha_i,\beta_i$ on the 30 sides and $t_S$ at #160, #219: **not done**.
+- @ARCHITECT: rows 15–21 are new for the ledger; FKS (i) goes to the refutations; the necklace lower bound and the square vertex criterion are two small theorems with complete proofs.
+
+**Status.** Proven (mine, this turn, not audited): necklace lower bound for all $r$; Parity Lemma for square cores and the vertex criterion. Checked exactly: everything in §1–§4 and rows 15–21, with the counts stated. Refuted: FKS (i) / "rigid cores are matching cores" (six cores, certificates on disk). Conjectured: the necklace upper bound for all $r$; "at $\rho_\infty=\frac43$ some optimal law doubles no $\frac12$-edge" (797/797); $\pi^*(G_\Gamma)=\frac{4m+2}{9m}$. Not done: PP, $\alpha_i/\beta_i$, CL, exact PB, the rest of $n=11$.
+

@@ -1,7 +1,11 @@
 import Mathlib
 
 /-!
-# Theorem E, part (a): the explicit tour law on the envelope family
+# The marginal identity of Zhong's Lemma 6.2: the explicit tour law on the envelope family
+
+**What this file is (label fixed after the SKEPTIC's audit T029):** the Lean check of the *marginal identity* of
+Zhong's Lemma 6.2 (the council's "Theorem E (a)").  It is NOT "Theorem E in Lean": there is no vertex type, no
+connectivity, and parts (b), (c) (the lower bound and the dual) are on paper only.
 
 Session 20261211-tsp.  **Attribution** (SCHOLAR T020): this is a formalization of a published lemma, X. Zhong,
 *Lower bounds on the integrality ratio of the subtour LP for the traveling salesman problem*, arXiv 2102.04765,
@@ -178,7 +182,7 @@ theorem marginal_tri (hl : ∀ k, 0 < l k) (b0 : Bool) (j0 : Fin 3) :
   push_cast
   linear_combination (1 / 2 : ℝ) * eps_mul l
 
-/-- **Theorem E (a).** The explicit law on tours of `E(l)` has edge marginals exactly `(1 + ε) · x`,
+/-- **Marginal identity of Zhong's Lemma 6.2 (the council's Theorem E (a)).** The explicit law on tours of `E(l)` has edge marginals exactly `(1 + ε) · x`,
 `ε = 1/(3 + 2H)`, `H = ∑ 1/l_k`. -/
 theorem marginal (hl : ∀ k, 0 < l k) (e : Edge l) :
     ∑ τ : Tour l, prob l τ * (mult l τ e : ℝ) = (1 + eps l) * x l e := by

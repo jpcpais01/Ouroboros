@@ -1,7 +1,12 @@
 import Mathlib
 
 /-!
-# Crossing form: the accounting, with the LP in the statement
+# Crossing form: the accounting lemma, with the LP in the statement
+
+**What this file is (label fixed after the SKEPTIC's audit T029):** the *accounting lemma* of the crossing form
+(double counting plus weak duality).  It is NOT "the crossing-form proposition in Lean": `y ≥ 0` is required on
+every charged cut, singletons included, so for metric costs the paper proof needs in addition the parsimonious
+property (Goemans–Bertsimas) and complementary slackness; and `C` must be instantiated as the set of charged cuts.
 
 Session 20261211-tsp (ARCHITECT T009, restated after the SKEPTIC's audit T013).
 

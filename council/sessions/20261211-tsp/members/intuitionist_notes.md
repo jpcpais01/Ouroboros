@@ -83,3 +83,30 @@ Ideas not used / next:
  - For even 1/2-cycles of length 2k the same switching idea gives hypergraph merges (three strands at a hexagon); not worked out.
  - Vertex splitting: every 4-regular 4-ec G arises as x/M of a core? (At most one of the three pairings at a vertex fails: submodularity argument, sketched only, not written in the turn.)
  - Owed: audit of Craftsman's (Z, digons) reduction (assigned by Architect T027); Skeptic T018 CB two pins; Scholar T016 hand law.
+
+## After T039 (my fifth turn; work files are named intuitionist_T034_* because T034-T038 were appended while I worked)
+Task: recall note + G2 (R(3/2) all d) as a proof + second read of Visionary's Lemma F. G2 NOT PROVEN (third attempt).
+Posted (T039):
+ - Half-root Lemma (proven, unaudited): for a tree T of V-u, (y, W) with W(delta u)=2 dominates joins+endpoints of tours T+us+ut+J
+   iff y(delta S) + W(E(u,S)) >= 1 for every T-odd S (|delta_T(S)| odd). Proof: split u into two odd half-vertices u1,u2 with weights W/2, Edmonds-Johnson.
+   T-even cuts are free; endpoints = fractional parity switch. LP of the lemma = tour LP on 468 data (masses 2/3, 0.3, 0.45).
+ - Corollaries (proven): Wolsey static (z0/2, (3/2)(x-d)) works at all cuts iff spread: condition d(u,S) <= (2/3)x(u,S) + (x(delta S)-2)/3;
+   chain roots in one line; lower bound rho >= 1 + Pr[deg_T(v) odd]/(2-x_f) for tree marginals z0 (= Craftsman's K5/2 formula);
+   Hamiltonian-hull picture: 1/2 doubled Ham paths, (3/2)theta-1 cycles through f, (3/2)(1-theta) cycles avoiding f.
+ - Proposition SO (proven given Lovasz splitting): split forbidden end v off, d' = d'' + pairs through f (mass 2/3 again, one vertex fewer);
+   lift marked pairs a-v-b, hang v on a doubled edge if none; works iff E|m| + Pr[m empty] <= 3/2 - (3/4) theta (budget at v). At theta=2/3: one pass.
+   Induction does not close: no control of how often a tour uses marked pairs.
+ - Conjectures C-089: TF (tree form, tree-independent endpoint marginals) and RE (degree 2 at removed ends): 448/448 (float).
+ - Dead end D-070: static half-root scheme: 59/422 on CHP 8; fails on prism (37/24, 19/12).
+ - Lemma F second read: sound (mod 2; needs t=1/2 at children = Skeptic's (Max), T035 said the same before me). NOT the same as necklaces:
+   same place (cycle of non-singleton tight sets), opposite sectors: F = all-odd, Z/2 holonomy, 1+1/(k+2) decreasing; necklace = all-even
+   Hamiltonian-through-M, connectivity count, some half-edge >= (r-1)/r (proven), increasing. Cube C4xK2: necklace set but h=0 and in the hull.
+   For rung beads h = parity of number of beads around the cycle.
+Read after posting (T034-T038 only skimmed): Skeptic T035 audited Theorem K/K', Props 1,2 as sound, found Theorem K non-vacuous at 36 vertices (theta*=5/9);
+ Scholar T036: Theorem K apparently new (Boyd-Sebo have Kotzig cycle, switch, k-donuts; trail graph = Traldi touch-graph); Architect T038 renamed:
+ my Lemma P (T023) -> Lemma TEJ, Lemma B (T008) -> Lemma TC, Prop 1 -> Prop Mono, Prop 2 -> Prop ES (known/folklore), necklace law = C-086.
+Ideas not used:
+ - TF proof attempt: exchange argument on trees with deg_T(v) in {1,2}: pair T odd at a deficient cut with T' even (one edge swapped), move 1/2 join weight.
+ - Double-rooted form (remove u and v, 2/3 trees + 1/3 two-component forests of V-u-v at theta=2/3): same difficulty at tight cuts separating u from v.
+ - Generalised two-parity with q in [theta/2, 1-theta/2] gives only (3/2)c.x - ((3 theta-1)/2) c_f (short of c_f unless theta=1).
+ - Gfix (tree-independent endpoint marginals) = 3/2 on all data although my hand computation says it is infeasible for theta in (2/3,1) with tree marginals exactly z0 and deg_T(v) in {1,2}: so for 2/3 < x_f < 1 either marginals move or deg 3 occurs. Only K4(3/4,3/4,1/2) tested there.

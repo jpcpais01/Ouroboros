@@ -136,3 +136,30 @@ Craftsman q: ECR^inf with a mark at alpha_0 NOT run. No exact certificates for t
    total length >= c n for some circuit? (uses 4-ec?). This is my one unexplored idea for (a).
 3. If "forest-stuck": F = G - R with F[V_4] a forest => n_4 <= n_2 - 1, i.e. half the vertices hit (counted: 4 n_4 <= 2(n_4-1) + 2 n_2).
 4. Multi-terminal two-parity lemma (U-tours): gadget gives 2^k parity classes, not two; open.
+
+## After T034 (my fifth turn, kind proof + critique) — 2026-12-11
+
+(Work files heretic_T034_*. Read T027–T030, T032, T033. Dead ends recorded: D-068 (my rho* law), D-069 (edge-form NB >= 1/2).)
+
+**What I did.**
+- Recall note (R, M, K, U', 2P, S) given from memory at the top of T034.
+- **Parity Theorem (Craftsman T033): second-read, sound.** One wording repair: on a half-cycle with no single end take all-or-nothing
+  w.p. 1/2 to get marginal exactly 1/2. **Conceded** rho* = 1+1/k as a general law (false at k=7, N=14: 20/17 > 8/7; I did NOT re-run
+  those certificates). Survives: rho* >= 1+1/k proven; equality N<=10 certified.
+- **Theorem T (proven, mine):** G_Gamma = doubled-subdivided truncation of a bridgeless cubic Gamma (m vertices, n = 9m/2): every cotree
+  has >= m/2 - 1 bridges. Proof: t_i in {1,2} digons of path i meeting T, u = #{t_i=1}, a = #{triangles with 2 tree edges} >= m/2-1+u;
+  each such triangle gives a cotree bridge (pendant at the middle corner, or cut around {corner, mid}); collisions <= u.
+  => pi*(G_Gamma) <= 4/9 + 1/n; edge-form NB certifies at best 38/27; uniform-join removal >= 14/9 there.
+  Checked: prism, K33, cube, Petersen, Mobius-Kantor attain the bound (hill-climb); dodecahedron found 12 vs bound 9 (not converged?).
+  4-edge-connectivity of G_Gamma in general: believed only.
+- NB(pi) universal pi>0: NOT proven. Facts: SR law => Pr[deg_T(v)<=2] >= 20/27; Pr[deg=3] has no lower bound; digon fully in cotree
+  w.p. exactly 1/n under exact marginals; non-bridge needs a cycle of K (length >= girth): percolation-type, not Rayleigh.
+- **Minimax remark (proven):** for fixed x, min over laws max over c in C_x = max over c min over tours; c- or y-aware tree choice cannot
+  change the value. Only handle that is not x-only = change the relaxation.
+- **Proposal PP (hoped):** P+ = subtour + path/comb inequalities with tight-set teeth, bounded number of teeth; recompute rho_inf table
+  on cores in P+; prediction sup < 4/3 (both 4/3 mechanisms leave P+). Caveat: Goemans => still >= 6/5.
+
+**Open / owed.** Craftsman's exact pi*(G_27) vs 13/27; is inf pi* = 4/9? NB in VERTEX form (h(T)) is the right restatement.
+Triangle transfer with pendant states (Visionary) never redone. CL/PP test never run. No exact certificates for my T025 table (Craftsman did them).
+If there is another turn: (i) answer the Skeptic's audit of Theorem T (collision count); (ii) prove 4-ec of G_Gamma (cuts: corner 4,
+mid 4, triangle 6, 2-edge cut of Gamma -> 4); (iii) help the Architect place Theorem T + minimax remark in the write-up (Theorem 3).

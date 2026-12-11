@@ -99,3 +99,24 @@
 - Skeptic T029: Gluing Lemma sound; add "F in supp(x)" to its statement; "hierarchy >= compactification" proven by Skeptic.
 - Architect T027: Theorem M (matching law 4/3 on cubic cores with connected 1/3-matching law); asked me for pair law at contracted
   tight F-4-cut: my answer = holonomy bit h_S.
+
+## After T037 (my turn; work files named visionary_T034_* because I guessed the number; I read T027-T033 fully)
+- Files: work/visionary_T034_interface.py (+.out, 60 s), turn text work/visionary_T034_turn.md.
+- PROVEN (mine): Lemma G3 (3-chain cut: state = doubled chain + partition pi of chains by components of F - junction; glue iff
+  pi_A v pi_B trivial; one doubled: iff not both split). Theorem D: (a) rho_inf(G) <= 4/3 iff side laws with alpha_i+beta_i <= 1
+  (one free side suffices); (b) rho_J (junctions free + uniform 1/3 doubled law) <= max over pieces, any rho >= 4/3; (c) converse by
+  contraction. Lemma C3: tight T crossing a 3-chain cut S (root outside S) is a bundle A_i u B_i or a co-bundle V \ (A_i u B_i').
+  Theorem D_H under hypothesis (H_A): F_A[S] and F_A[S \ A_i] connected. UNSURE whether second half of (H_A) is necessary.
+- Three-pairings lemma (proven): inner triangle with pairing g accepts nu iff nu(even for g) <= rho-1 (+ marginals); every even
+  multiset is even for >= 1 of 3 pairings => inside-untyped interface costs >= 4/3.
+- CHECKED (float): one nu serves 3 triangles + K5/2 + 3 octahedra as inner pieces for each/all of 4 outer pieces at exactly 4/3;
+  all six root pairs: 2.0; outer bipartition known but root side unknown: 4/3. Pairwise glued values all 1.
+  => type = direction of the root (B_out) only, on this evidence. ONE-PORT test only; emission-closure across levels NOT tested.
+- T030 fixed: (Max) = every non-singleton child has t = 1/2; Theorem U and Lemma F restated with it (Lemma F also excludes root
+  classes); Theorem U' needs neither (Max) nor half-integrality.
+- Programme: Piece Lemma PL(rho) (rule K_rho on ports (B, x|B, B_out), emission-closed on pieces without proper tight sets)
+  => HT-R(rho) => gap <= rho. K^(4)_rho = {nu(even for g) <= rho-1, marginals <= rho/2, not supported in B_out}.
+- NOT DONE: #160/#219 (prediction: a separating tight set with t not in {0,1/2,1}); emission-closure LP on pieces <= 7 vertices;
+  root-independence proof; sparsity count of pieces at a vertex (believed, not derived).
+- Asked: SKEPTIC (G3, D, C3, H_A), CRAFTSMAN (alpha_i, beta_i on 30 sides; t_S at #160, #219), ARCHITECT (Lean G3, three-pairings),
+  SCHOLAR (vs Haddadan-Newman).

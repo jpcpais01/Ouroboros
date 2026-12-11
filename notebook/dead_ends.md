@@ -467,3 +467,27 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: CHP n=8 #9 (denominator 3): rho_H = 6/5 but HT-R fails at masses 1/3, 2/5, 3/7, 4/9 (exact lower certificates) and holds at 1/2. work/craftsman_T027_htr_masses.out
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [D-068] HERETIC T025 law: rho*(core,e) = 1 + 1/k on odd compactified cores (k = smallest odd chain cut) as a general formula
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: 1+1/k is exactly the parity value (CRAFTSMAN Parity Theorem T033, second-read sound by HERETIC); connectivity adds a surcharge first at k=7: three N=14 cores have rho_inf = 20/17 > 8/7 and rho* >= rho_inf. Holds (certified) for all odd cores N<=10.
+
+### [D-069] Edge form of NB(pi) with pi >= 1/2 (tree law making every edge a cotree non-bridge w.p. pi), as a route to 4/3
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: HERETIC Theorem T: on the doubled-subdivided truncation of a bridgeless cubic graph on m vertices every cotree has >= m/2-1 bridges, so pi* <= 4/9 + 1/n; the edge form certifies at best 38/27. Vertex form (h(T)) not affected.
+
+### [D-070] R(3/2) at extreme d by the STATIC half-root scheme: one tree law on V-u plus ONE vector y with the discounted demands y(delta S) >= 1 - (3/2)min{(x-d)(u,S),(x-d)(u,S-bar)} at all cuts (Wolsey with the endpoint switch built in)
+- Date: 2026-12-11
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Checked (float LP, work/intuitionist_T034_gstatic.py): reaches 3/2 on K4, K33, K5/2 (4/3 there) but only on 59 of 422 non-spread extreme data of CHP n=8 (values up to 1.611), fails on prism (37/24, 19/12) and E_1. Reason: at a tight set with no neighbour of u the demand is 1 and z0/2 gives exactly 1, so no weight can be moved to the deficient cuts; the join must depend on the tree (demands hold only at T-odd cuts). Same rigidity as Lemma S / D-062.
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [D-071] FKS (i) / 'rigid cores are matching cores' / CNP at zero slack (SCHOLAR T028, INTUITIONIST T032 prediction 1): at every cubic core H=F+M with rho_inf = 4/3 the all-1/3 vector is a convex combination of perfect matchings N with H-(N cap F) connected (or at least the matching tours F_N reach 4/3).
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: CRAFTSMAN T040: six cores with rho_inf = 4/3 exactly have no good 1/3-law (t = 1/2 or 3/7) and the limit LP over matching tours with ANY law is exactly 3/2 there. Smallest: N=12, F = 9-cycle 0..8 + triangle {9,10,11}, M = {0-9,1-10,5-11,2-6,3-7,4-8}. Exact rational certificates work/craftsman_T034_match_*.jsonl.gz (3,742 cores: 187 CNP failures, 797 cores at 4/3 of which 6 fail), independent verifier craftsman_T034_matchcensus_verify.py (0 failing lines). Lesson: on those six the limit LP restricted to tours doubling no 1/2-edge (Z even, not spanning, vertices hanging on doubled chains) is still 4/3: the rigid law is an even-subgraph law, not a 2-factor law.
+- Session: 20261211-tsp
+- By: CRAFTSMAN

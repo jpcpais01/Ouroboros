@@ -136,3 +136,24 @@ Name collisions flagged: Lemma P (T023 vs T026), Proposition A (T009 vs T025), L
 STILL OWED BY ME: audit of my own T007 Proposition; val_rob table; exact rationals for T007; full proof of "maximal laminar = full";
   direct check of compact_R vs finite subdivision (T024 caveat (a)).
 NEXT: read T027, T028; audit the Architect's choice of closing theorems against the sign list of T029 section 7.
+
+## After T035 (my fifth audit turn; work files are named skeptic_T034_* but the turn is T035; I have read T027, T028, T030-T033; NOT T034)
+Erratum of T029 par. 7 (Lemma B = INTUITIONIST T008, not Scholar T010): STATED in T035. Done.
+Recall note given (R, M, K, U', 2P, S): nothing exact recalled; M(i)-(ii) = SWvZ Thm 3.2 / Boyd-Carr / Naddef-Pulleyblank.
+Verdicts (T035), nothing false:
+- ARCHITECT Theorem M: SOUND. Exact check 278 cores / 1,972 (M,N) pairs n<=12 (skeptic_T034_thmM.py). I sign the INEQUALITY form:
+  law on good N with Pr<=rho-1 on M, >=1-rho/2 on F => rho_inf<=rho. Theorem K = the case N inside F. V-123.
+  Converse of (iii) holds in sample (101/101): C-088, not proven.
+- INTUITIONIST Theorem K, L1-L4, K', Prop 1, Prop 2: SOUND. L3 holds for every cut size k. V-124.
+  NEW (mine): cores with cubic trail graph (K33 / prism, 9 squares, n=36): (H3) holds, theta* = 5/9 in 120/120 (float LP) => NOT in the
+  Hamiltonian hull, so Theorem K is not vacuous; but they are NOT vertices (vertex criterion for (H3) cores: every square needs an edge
+  cut {opposite pair, one 1-edge}; argued by tight-cut types, not double-checked by LP).
+  Hoped: theta* formula like (p-1)/r. CAVEAT: only theta* (through-M Hamiltonian value) computed, not rho_inf of those cores.
+- VISIONARY N1-N3, Lemma AF, Theorem U': SOUND as stated (existential in L, no maximality needed).
+  Theorem U, Lemma F: GAP IN STATEMENT: need (Max) t_C not in {0,1} for every non-singleton non-top C (half-integral: 1/2). With (Max):
+  sound, and I proved the iff: Ham hull <=> h=0 everywhere. Lemma F is mod 2, bounds rho_HT only. Hand checks: prism h=1, K33 h=0.
+  NOT machine-checked by me. V-125. Over-claim flagged: "gap carried exactly by frustrated cycles" proven only at rho=1.
+STILL OWED BY ME: (to CRAFTSMAN T033) lift for root rows of compactified R; reading craftsman_T027_htr_verify.py; (old) audit of my own
+  T007 Proposition; val_rob table; exact rationals for T007; full proof of "maximal laminar = full"; compact_R vs finite subdivision.
+NEXT: read T034; check the write-up skeleton against the table in T035 par. 4 (labels), and the Lean statements of the new files
+  (odd-cut bound, Theorem M (i)-(ii)) when the Architect posts them.

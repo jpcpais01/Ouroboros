@@ -1,0 +1,25 @@
+K5 half mu=0.3 u=0 d=[0.0, 0.0, 0.0, 0.3] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=16 tours=780
+K5 half mu=0.3 u=0 d=[0.0, 0.0, 0.3, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=16 tours=780
+K5 half mu=0.3 u=0 d=[0.0, 0.3, 0.0, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=16 tours=780
+K5 half mu=0.3 u=0 d=[0.3, 0.0, 0.0, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=16 tours=780
+prism mu=0.3 u=0 d=[0.0, 0.0, 0.3] x_u=[0.5, 0.5, 1.0] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=11 tours=162
+prism mu=0.3 u=0 d=[0.0, 0.3, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.194030 G=1.194030 Gfix=inf EVEN=1.194030 | trees(V-u)=11 tours=162
+prism mu=0.3 u=0 d=[0.3, 0.0, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.194030 G=1.194030 Gfix=inf EVEN=1.194030 | trees(V-u)=11 tours=162
+prism mu=0.3 u=3 d=[0.0, 0.0, 0.3] x_u=[0.5, 0.5, 1.0] | R=1.176471 G=1.176471 Gfix=inf EVEN=1.176471 | trees(V-u)=11 tours=162
+prism mu=0.3 u=3 d=[0.0, 0.3, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.194030 G=1.194030 Gfix=inf EVEN=1.194030 | trees(V-u)=11 tours=162
+prism mu=0.3 u=3 d=[0.3, 0.0, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.194030 G=1.194030 Gfix=inf EVEN=1.194030 | trees(V-u)=11 tours=162
+K5 half mu=0.45 u=0 d=[0.0, 0.0, 0.0, 0.45] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=16 tours=780
+K5 half mu=0.45 u=0 d=[0.0, 0.0, 0.45, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=16 tours=780
+K5 half mu=0.45 u=0 d=[0.0, 0.45, 0.0, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=16 tours=780
+K5 half mu=0.45 u=0 d=[0.45, 0.0, 0.0, 0.0] x_u=[0.5, 0.5, 0.5, 0.5] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=16 tours=780
+prism mu=0.45 u=0 d=[0.0, 0.0, 0.45] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+prism mu=0.45 u=0 d=[0.0, 0.45, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+prism mu=0.45 u=0 d=[0.45, 0.0, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+prism mu=0.45 u=3 d=[0.0, 0.0, 0.45] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+prism mu=0.45 u=3 d=[0.0, 0.45, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+prism mu=0.45 u=3 d=[0.45, 0.0, 0.0] x_u=[0.5, 0.5, 1.0] | R=1.290323 G=1.290323 Gfix=inf EVEN=1.290323 | trees(V-u)=11 tours=162
+# data=20  max|R-G|=4.66e-15  max R=1.290323  max EVEN=1.290323  #(Gfix > R + 1e-6)=20  max Gfix=inf
+
+real	0m0.794s
+user	0m1.110s
+sys	0m0.053s

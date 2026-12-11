@@ -169,3 +169,36 @@ multigraphs; Edmonds as named hypothesis); then Gluing Lemma; write-up skeleton 
 Unaudited items list is in T027 §1 ("Claimed, proof written, not audited").
 Doubts: I did not check Intuitionist's Lemma S corollary; I did not verify "x subtour iff H 3-edge-connected up to M-2-cuts" beyond
 the cut count a/2+b>=2; Theorem M (iii) necessity (cut must extend to a perfect matching) left to Heretic.
+
+## After T038 (Lean turn 2 + write-up skeleton) -- written 2026-12-11
+
+Turn appended as **T038** (kind lean); text work/architect_T038_turn.md. Skeleton: work/architect_writeup_skeleton.md
+(section list A, 33-row statement list B with final names, refuted C, conjectures D, Lean table E, open items F).
+New Lean (VERIFIED, no sorry, standard axioms; lake build Ouroboros.TSP OK; TSP.lean imports 6 files, header relabelled):
+- lean/Ouroboros/TSP/Tours.lean: ends, deg, EvenDeg, Connected (cut form), IsTour, usage; sum_deg_eq, even_cut,
+  odd_cut_usage, odd_cut_bound; ind, matchTour, deg_linear, matchTour_deg, matchTour_evenDeg, matchTour_support,
+  matchTour_isTour_iff, not_connected_iff_cut_in_matching, matchTour_marginal, theoremM.
+- lean/Ouroboros/TSP/TwoParity.lean: IsJoin, InJoinDominant (index type in E's universe), EdmondsJohnsonAt (named hyp.),
+  extS/extT/extY (G+ = Option V, E ⊕ Bool; inr false -> a, inr true -> b), ext_cut_sum, ext_cut_ge, ext_join_one,
+  ext_join_left_true/false, two_parity, min_join_le, path_plus_tour_le. |W| even used once (S = everything). a = b gives Wolsey.
+- Envelope.lean / Crossing.lean headers relabelled per Skeptic T029 (marginal identity of Zhong Lemma 6.2; accounting lemma).
+Notebook: two `verified` entries (Tours.lean; TwoParity.lean conditional on EJ).
+
+Final names I fixed (session name -> final): Prop A T003/T008 -> Proposition X; Prop A T025 -> Proposition CR; Lemma B T008
+(Intuitionist; Skeptic said T010) -> Lemma TC; Lemma B T025 -> Lemma CP; Cor C -> Corollary PL; Lemma P T023 -> Lemma TEJ;
+Lemma P T026 = Skeptic T024 -> Odd-Cut Lemma; Theorem U′ -> Theorem HC; Theorem U -> Theorem HC₀ (needs (Max), iff form by
+Skeptic T035); Lemma F -> Lemma Fr; T031 Theorem 1/2 -> Theorem 2P / 2P′; Visionary's Conjecture K -> Conjecture VK;
+Prop E T025 -> Proposition LE; Prop 1/2 T032 -> Proposition Mono / ES; Law 2 = SK-4 -> Conjecture 3P.
+
+State of audits when I wrote: Skeptic T035 audited M (sound; inequality form), K, K′, Prop 1, 2, N1-N3, AF, U′; U and F need (Max).
+Scholar T036 final novelty table copied into the skeleton. Heretic T034: Theorem T (cotree bridges; inf pi* <= 4/9, ceiling 38/27),
+concedes rho* = 1+1/k. Visionary T037: Theorem D (3-chain cut decomposition), three-pairings lemma -- I READ ONLY THE SUMMARY.
+Not audited yet: #2, #3 (two-parity, paper), #8 hier. odd-cut, #20 hierarchy >= compactification, #31 Lemma N/NB/Theorem T, #33 (T037),
+root-row lift of compactified R, htr_verify.py.
+
+NEXT (my job): write council/sessions/20261211-tsp/writeup.md as a PROGRESS REPORT from the skeleton (first sentence: no ratio
+below 3/2 proven). Before writing: read T037 fully and anything after T038; check objections to names; decide Theorem K separate vs
+corollary of M (my proposal: one Theorem M with two corollaries, K keeps its name for the Kotzig/NWT proof). Notebook still lacks:
+conjecture entries for R_n, Z0, FKS(i) if not added by others; verified entries for audited paper results of T030-T035 (check
+what Skeptic/Craftsman already recorded: V-119..V-122, C-085..C-087, D-064..D-069 exist).
+Lean not done from my queue: Gluing Lemma; envelope connectivity with a vertex type; hierarchical odd-cut; inequality form of Theorem M.

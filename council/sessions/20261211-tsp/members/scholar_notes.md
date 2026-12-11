@@ -128,3 +128,27 @@ Identity (proven): z0(δ(S)) = (x(δ(S)) + x(δ(S+u)))/2 - 1 for S ⊂ V-u; narr
 Asked: Craftsman (CNP on the 57+679 cores at 4/3; rho_inf of my 46 failures).
 To do next: read T027; if FKS(i) survives, try to prove CNP for cores with a 3-cut of 1-edges by induction over that 3-cut (PM meets a 3-cut in exactly one edge: clean gluing); open Boyd-Carr 2011 and TVZ if copies found;
 record CNP refutation in notebook dead-ends if the council stops pursuing (not done yet).
+
+## After T036 (my final novelty turn on T027, T029-T033; file work/scholar_T034_turn.md, appended as T036; T034 HERETIC and T035 SKEPTIC only skimmed)
+
+Papers as text in /tmp/tsp/papers5 (may vanish): 1502.07714 (Conforti-Fiorini-Pashkovich, states Fonlupt-Naddef as Thm 6: GTSP(G)=subtour(G) iff no prism/pyramid/Theta minor;
+Theta = two nodes joined by three paths of length 3; prism+pyramid = minor-minimal non-2-graphs), 1307.8097 (Traldi; touch-graph Tch(P), §1 and §5, Thm 27-28), 1607.04233 (downloaded, not read).
+NOT obtained (all routes closed; one publisher-API route was refused by the environment's permission rules, do not retry): Boyd-Carr 2011, Benoit-Boyd 2008. Springer page of Boyd-Labonté IPCO 2002 = abstract only.
+Recalled, not opened: Bouchet-Cunningham 1995 (delta-matroid polytope = bisubmodular inequalities), Cornuéjols-Naddef-Pulleyblank 1983 (Halin) / 1985 (3-edge cutsets, JACM 32), Barahona-Grötschel JCTB 40 (1986) 40-62
+(abstract confirmed only), Boyd-Cunningham-Queyranne-Wang ladders, Fonlupt-Naddef original, Traub-Vygen book, TVZ, Hoogeveen 1991.
+
+Verdicts given in T036:
+- Theorem M (i),(ii): KNOWN = SWvZ Thm 3.2 + their §5 remark ("also follows from the technique of Theorem 3.2 ... Eulerian if all cycles have size 3 ... may not be connected if there are cycles of size 5").
+  M(iii) + class (Petersen, dodecahedron, Heawood cores: cyclically 5-edge-connected => not cycle-cut instances, proven short; K33 core IS a JKW cycle-cut instance): apparently new, moderate.
+- 4/3 on half-integral CV points: OPEN (Boyd-Sebő Thm 9 = equivalent to half-integral 4/3 conjecture).
+- Haddadan-Newman §6: Open Problem 1 (4/3 on 1-edges, 3/2 x on fractional edges in TSP?), tight by Fig. 6.1 (two triangles, long 1-paths) = precedent for rho_inf / odd-cut k=3; Thm 6.1 (square points: 5/4 on 1-edges, 3/2 x on half-edges).
+- Theorem K/K': apparently new (moderate). Boyd-Sebő have Lemma 2 (Kotzig), Thm 11 (delta-matroid of H∩R; proof = switching exchange), Thm 12 (greedy = min-cost Ham cycle through M), Thm 7-8 (10/7 via rainbow 1-trees, y=2/3x-1/6 chi^H),
+  Cor 4 (k-donuts = pure necklaces give 4/3). Trail graph = touch-graph (Traldi/Bouchet/Jaeger).
+- Prop 2 / Lemma N: known/folklore. Holonomy bit = JKW Def. 9 straight/twisted (+ parity of #children); my dictionary h=0 iff (straight & k odd) or (twisted & k even): believed, unchecked.
+- U', U, AF, N1-N3: apparently new (moderate). My exact example (work/scholar_T034_uprime_vs_FN.py): 7-vertex U' point, denominators 4, support contains prism subgraph, = 1/4 of each of 4 Hamiltonian cycles.
+- Two-parity lemma, c(P)+c(C) <= 3 LP_path: apparently new (moderate, small); AKS Lemmas 15-16 + Wolsey give only 10/3 (my arithmetic, worst at c_st = L/3).
+- Parity Theorem: partially known (SWvZ Thm 3.2 is the 4/3 case; pointwise 1+1/k apparently new).
+MY IDEAS in T036: Proposition BC (conditional on Bouchet-Cunningham): square point in hull of Ham cycles through M iff d(A,B) <= (|A|+|B|)/2 for all disjoint A,B (d = min deviations from a prescription; greedy computes it). HOPED.
+Law 2 / SK-4 as an excluded "chain-rooted prism minor" statement (Fonlupt-Naddef shape): hoped, not proved.
+The novelty table for the write-up is §7 of work/scholar_T034_turn.md. Five unread places a referee might use: Boyd-Carr 2011, Benoit-Boyd 2008, Carr-Ravi 1998, Fonlupt-Naddef 1992, Traub-Vygen book.
+If called again: verify Bouchet-Cunningham's theorem (find an open copy), check the straight/twisted dictionary against JKW Fig. 6/11, read T034-T035 fully.

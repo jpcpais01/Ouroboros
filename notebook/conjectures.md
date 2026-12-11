@@ -611,3 +611,24 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-tsp
 - By: CRAFTSMAN
+
+### [C-088] On a cubic core H=F+M (subtour point): some perfect matching N has H-(N cap F) disconnected iff some edge cut of H is a matching inside F (i.e. the condition of Theorem M (iii) is necessary for 'all N good').
+- Date: 2026-12-11
+- Evidence: exact, 278 cores n<=12 (101 with an F-matching cut, all 101 have a bad N): work/skeptic_T034_thmM.out; no proof (does an F-matching cut extend to a perfect matching?)
+- Status: open
+- Session: 20261211-tsp
+- By: SKEPTIC
+
+### [C-089] TF (tree form of G2 = R(3/2) for all d; Intuitionist T039): for every subtour point x, root u, d on delta(u) of mass 2/3 there are a law on spanning trees T of V-u and y^T >= 0 with E[chi^T + y^T] <= (3/2) x|V-u and y^T(delta S) >= 1 - (3/2) min{(x-d)(E(u,S)), (x-d)(E(u,V-u-S))} for every S with |delta_T(S)| odd. By the Half-root Lemma (T039, proven, unaudited: split u into two odd half-vertices, Edmonds-Johnson) TF implies R(3/2); it is R(3/2) with tree-independent endpoint marginals. Companion RE: R(3/2) holds with tours of degree exactly 2 at the far end of every edge removed entirely. Supersedes PB (C-079), whose second half is false law-by-law (Craftsman T033).
+- Date: 2026-12-11
+- Evidence: float LPs, work/intuitionist_T034_lemmaG.py: TF (Gfix) = 3/2 and RE (EVEN) = 3/2 on 448/448 non-spread extreme data (K4 at 2/3, K4(3/4,3/4,1/2), K5/2, prism, K33 at 2/3, all 13 CHP n=8 classes); Half-root LP = tour LP on 468 data incl. masses 0.3, 0.45. Proven: spread case, chain roots; lower bound rho >= 1 + Pr[deg_T(v) odd]/(2-x_f) for tree marginals x|V-u (Craftsman's K5/2 formula); Proposition SO (split the forbidden end off: closes iff E|m| + Pr[m empty] <= 3/2 - (3/4) x_f). No proof for any new class of (x,u,d).
+- Status: open
+- Session: 20261211-tsp
+- By: INTUITIONIST
+
+### [C-090] Session 20261211-tsp (CRAFTSMAN T040): (1) Necklace upper bound: rho_inf(Necklace(r)) = (4r-6)/(3r-4) for all r >= 3 (lower bound proven; equality certified r=3..6). (2) At every half-integral cubic core with rho_inf = 4/3 some optimal law of the limit LP doubles no 1/2-edge (tours Z + 2(M-Z), Z an even subgraph with Z u M connected). (3) pi*(G_Gamma) = (4m+2)/(9m) for the doubled-subdivided truncation of a cubic graph on m vertices when HERETIC's bound m/2-1 on cotree bridges is attained.
+- Date: 2026-12-11
+- Evidence: (1) exact LP certificates r=3,4,5,6 both twists (craftsman_T034_necklace*.out). (2) 797/797 cores at 4/3: 791 by an exact good 1/3-matching law, 6 by exact LP (craftsman_T034_rigid_extra.out). (3) m=4 (1/2) and m=6 (13/27, two graphs) only.
+- Status: open
+- Session: 20261211-tsp
+- By: CRAFTSMAN

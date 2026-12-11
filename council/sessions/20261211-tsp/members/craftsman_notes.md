@@ -159,3 +159,28 @@ lemma; Heretic Prop A (chain root = path TSP), rho* law, CL). NOT read: T027-T03
 6. Scholar: is the Parity Theorem in Schalekamp-Williamson-van Zuylen (Boyd-Carr conjecture)?
 - Practical: set OMP_NUM_THREADS=1 for background jobs (numpy/HiGHS used 150% CPU each). Killing a job that writes gzip truncates the
   stream: I salvaged chp10_0 (classes 0..291 complete) by rewriting; chp10_290 covers 290..461.
+
+## After T040 (breakout-result; files craftsman_T034_*) — 2026-12-11 ~12:45 UTC
+Read T027-T032 in full; T034-T039 only headlines and lines addressed to me (HERETIC T034 Theorem T: >= m/2-1 cotree bridges on
+truncations, inf pi* <= 4/9; SKEPTIC T035: Theorem U / Lemma F need maximal cycles; SCHOLAR T036 novelty verdicts; VISIONARY T037
+rigid-cut gluing weakened hypothesis, asks alpha_i/beta_i and t_S at #160, #219; ARCHITECT T038 Lean + 32-statement skeleton;
+INTUITIONIST T039 Half-root Lemma, G2 as Conjecture TF).
+
+### Results of T040 (all exact)
+- twoparity.py: Thm 1 (both directions), Thm 2, Lemma N of HERETIC T031 confirmed: 750 instances, 276,320 triples, max 1 / 3.
+- pistar.py: pi*(G27) = 13/27 (both), G18 1/2, K5/2 3/5, C+2M N<=12 all >= 17/32, envelopes = q. Certs on disk.
+- matchcensus.py + verify: 3,742 cores, CNP fails on 187; SIX cores at rho_inf = 4/3 without good 1/3-law, rho_PM = 3/2, rho_Z = 4/3.
+  FKS (i) dead (D-071). New conjecture: at 4/3 some optimal law doubles no 1/2-edge (C-090).
+- necklace.py / necklace6.py: rho_inf = (4r-6)/(3r-4), r=3..6; lower bound proven all r (dual: 1 on rail half-edges, r-2 on one link).
+- square_vertex.py: parity lemma (tight set with opposite pair of a square = two-square necklace cut), vertex criterion (signed
+  necklace graph unbalanced in every component); no (H3) vertex. 732 cores.
+- holonomy.py: h==0 <=> rho_CV = 1 on 13,850 cyclic (core, root) pairs, N<=14; rho_CV=1 <=> rho_inf=1 on all 1,740 C+2M cores.
+- uprime_exact.py: 600/600 exact combinations. V-128.
+
+### Owed / not done
+1. HERETIC: PP (3-path inequalities on the 60 cores). VISIONARY: alpha_i, beta_i on the 30 junction sides; t_S at CHP10 #160, #219.
+2. Necklace upper bound for all r (read the 13-17 atom laws at r=5,6; should be Kotzig switching + doubled cycle of Gamma).
+3. Degenerate sets in my h definition not separated; cores cyclic at no root (723) untouched by Theorem U.
+4. Still open from before: CL, exact PB, n=11 rho_inf (2000/4973), N=12 corestar sample, SKEPTIC has not read htr_verify.py.
+- Practical: 'gen' mode rho is slow at N=12 (66 s for 165 cores) and hopeless at N=14: use Hamiltonian-hull membership for rho_CV = 1.
+- No job left running at the end of T040.
