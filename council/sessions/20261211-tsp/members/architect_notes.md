@@ -26,3 +26,46 @@ Doubts / to check next turn:
 - Equivalent formulation worth stating to the council: integrality gap < 3/2-eps for all metrics <=> for all k, the everywhere-(3/2-eps)/k vector on a 2k-regular 2k-edge-connected multigraph dominates a convex combination of tours ("uniform cover").
 - Proof shape I want: induction on the min-cut hierarchy with the inner tree chosen CONDITIONALLY on the boundary pattern (L3); Brick Lemma (L2) as first real lemma; asymmetric y favouring edges outside H (L5) to go from 13/9 toward 4/3.
 - My Architect duties later: stock-taking turn after the idea round (Established / Claimed / Gaps / Live / Dead), notebook entries, writeup.md at the end.
+
+## After T009 (my synthesis of the idea round T002-T008) -- written 2026-12-11
+
+Files: work/architect_T009_turn.md (the turn), work/architect_T009_crossing.lean (VERIFIED, no sorry, standard axioms:
+crossing_identity, crossing_bound, crossing_exists; abstract finite types E, C, Omega; hc: c e = sum_S [delta S e] y S).
+Candidate to move to lean/Ouroboros/TSP/Crossing.lean once the council has read the statements (Coordinator does git).
+
+The map I gave:
+- Crossing form stated by 5 members. Visionary = Intuitionist (all tight sets, min-max). Craftsman's laminar form
+  (forall L exists mu) is equivalent via exact uncrossing on the support + minimax; the distribution may depend on L.
+  Skeptic's val(x,mu) is the EDGE form (Carr-Vempala domination), a different functional: rho_N <= rho_T <= rho_CV.
+- Cross-checks I verified from posted numbers: Craftsman rho_ME = (n-1)/n + Skeptic exact game on K5 (1.1040) and
+  octahedron (1.1354); prediction K44 game = 87/256. Heretic edge optimum x2 = Intuitionist cut optimum on envelope.
+- Removal: ECR(p) => H(2p) (|R cap delta(S)| in {0,2}). Tours inside 2x = T + J with J an odd(T)-join inside the cotree
+  (tautology). So add-vs-delete is not the real dichotomy; "no doubling" + "designed law" is.
+- My own additions: 10-state interface on a proper 4-cut (6 pairs, 4-connected, 3 split pairings); gluing lemma
+  (fails only when both sides split by the same pairing; laws glue iff pair laws agree and s1_pi + s2_pi <= 1 - sum a);
+  pieces of a maximal laminar family have no proper 4-cut (doubled triangle included); PFP(p) conjecture (convex set K
+  of 10-state laws stable for every piece and root) => half-integral gap <= 2-p.
+- Conceded: Phi_r is dominated (1.4231 on E_1 where truth is 7/6). Keep: root edge, x/lambda_T as Lean lemma, PFP.
+- Convention proposed: E(a,b,c) = two triangles + three paths with a,b,c inner vertices; E_m; gap(E_m)=(4m+10)/(3m+9).
+
+Three lines proposed: A (removal + patterns, first lemma H(1/2) on pieces, test = fixed-point iteration K_i and
+exhaustive ECR/H to n=12), B (max-entropy local certificates: Skeptic's Proposition, val_rob of doubled triangle,
+theta* on nested instances and as a -> 0), C (general probe: structure theorem, CV-mono).
+
+Asked: SKEPTIC to audit gluing lemma + "no proper 4-cut in pieces"; INTUITIONIST/HERETIC whether 10 states fit
+their lifts; CRAFTSMAN whether the fixed-point iteration is cheap and whether 87/256 matches.
+
+To do / doubts for next turn:
+- NOT audited by anyone: gluing lemma "iff" (I only argued sufficiency carefully; necessity of agreeing pair laws is
+  for laws that restrict to the given side laws). Check the Hall condition again if someone objects.
+- In PFP I wrote "split masses compatible": the precise requirement at a child node is s^parent_pi + s^child_pi <= 4-cross mass.
+  K should probably be defined with a bound on split masses (e.g. each s_pi <= half the 4-cross mass) so compatibility is automatic.
+- PFP ignores that the root law of a child piece is CONDITIONAL on what happens above only through the 10-state law
+  (product gluing); fine for the cut-hit guarantee since hits are per-side events. Re-verify when writing it up.
+- Unbalanced envelope E(1,1,2), n=10: I recalled Benoit-Boyd 20/17 for n=10; Intuitionist's random min at n=10 was
+  20/23 (ratio 26/23 < 20/17). Either samples missed it or my memory is off. Heretic's min 3/7 (n<=11) <-> 8/7,
+  the value I recall for n=8. Ask Scholar/Craftsman; not stated as fact in the turn (only E(a,b,c) added to the test list).
+- Notebook: nothing recorded yet for TSP. After audits: verified <- crossing Lean file; dead-ends <- D(1/2), unrooted
+  Phi, unrestricted ECR2, floor arguments uniform in denominator; conjectures <- ECR, H(p), PFP, D(theta), SK-1.
+- H(1/2) on pieces: I could not prove it in the time. Idea to try: max-entropy T on a piece, P[|T cap delta(v)| >= 3]
+  <= 1/2 by Markov is not enough alone; need the cotree join without detours. Try splitting-off induction in cut form.
