@@ -1,0 +1,13 @@
+doubled C6 (x = Ham. cycle)    n= 6 m=12 rooted trees=  1280  Phi_r = 1.0000
+doubled C8 (x = Ham. cycle)    n= 8 m=16 rooted trees=  7168  Phi_r = 1.0000
+K5                             n= 5 m=10 rooted trees=   864  Phi_r = 1.0000
+octahedron                     n= 6 m=12 rooted trees=  2800  Phi_r = 1.0000
+C8(1,2)                        n= 8 m=16 rooted trees= 27456  Phi_r = 1.0000
+K44                            n= 8 m=16 rooted trees= 32000  Phi_r = 1.0000
+worst random of seed 1         n= 8 m=16 rooted trees= 16800  Phi_r = 1.2857
+gap example L=1, root 0        n= 6 m=12 rooted trees=  2080  Phi_r = 1.2727
+gap example L=2, root 0        n= 9 m=18 rooted trees= 38912  Phi_r = 1.4231
+gap example L=2, root 1        n= 9 m=18 rooted trees= 30720  Phi_r = 1.4167
+Petersen x=2/3                 n=10 m=15 rooted trees= 11760  Phi_r = 1.4067
+K33 x=2/3                      n= 6 m= 9 rooted trees=   432  Phi_r = 1.0000
+cube x=2/3                     n= 8 m=12 rooted trees=  2178  Phi_r = 1.0000
