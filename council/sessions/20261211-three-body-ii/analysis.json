@@ -1,0 +1,1155 @@
+{
+  "schema": "ouroboros-council-analysis/1",
+  "title": "Laws for families of periodic orbits of the Newtonian three-body problem: the scale-free period as a potential, a curvature–stability law, and the tumbling law at zero angular momentum",
+  "project": "Three-body",
+  "label": "Three-body · Session II",
+  "question": "Find laws in real Newtonian gravity for whole families of periodic three-body orbits (existence, stability, scaling), proven, and in Lean as far as it can go.",
+  "read_by": "Claude (for the session's coordinator), from the write-up (stand-behind revision), the notebook entries V-136…V-187, C-093…C-122, D-073…D-080, the T009 synthesis in full and the opening of every turn T001–T048. Smaller in-turn corrections may be missing. In the novelty column 'new' means 'not found in print by the searches named', which the write-up says is weaker than new",
+  "verdict": {
+    "kind": "partial",
+    "headline": "Four family laws and one certificate, all seven stand behind them. Two laws are known theorems now in Lean; the stability law and the tumbling law are proven on paper with a Lean core. 'All proven in Lean' was not reached.",
+    "summary": "The syzygy clock (Tsygvintsev 2023) is a complete Lean theorem about Newton's equations, and the first law (Hénon 1977) is one with the family's regularity as a hypothesis; neither is claimed as a discovery. Law K ties stability to the curvature of T*(θ): its algebra is in Lean, its parity rests on the cited Morse index theorem. The tumbling law, the session's main theorem, is a paper proof with two independent audits, a Lean core and 561 families without a counterexample; it is partially known and is believed to hold only on a symmetric slice when the masses differ. The same bridge is missing each time: no Lean theorem proves that the Newtonian flow is C¹ in the initial point, and none is applied to a non-rigid orbit.",
+    "stood_behind": 7
+  },
+  "phases": [
+    {
+      "name": "Openings",
+      "from": 1,
+      "to": 8,
+      "summary": "Independent idea round. Four members find the same first law, two the same syzygy clock, four the same floor; the Heretic proposes Sturm laws for the orbit's own linear equation and the Scholar maps the frontier."
+    },
+    {
+      "name": "Novelty shock",
+      "from": 9,
+      "to": 13,
+      "summary": "The Architect merges seven openings into three lines. The Scholar reads the papers: the first law is Hénon's (1977) and the clock is Tsygvintsev's (2023). The audits hold, lemma (W) dies, and the clock becomes a Lean theorem about Newton's equations."
+    },
+    {
+      "name": "Pivot to stability",
+      "from": 14,
+      "to": 21,
+      "summary": "With the two universal laws known, the council turns to what was never studied: Law U, Law K, and the Heretic's tumbling law at zero angular momentum. Floquet censuses, the square law, Bridge.lean, a second novelty search and the first kill tests."
+    },
+    {
+      "name": "Theorems",
+      "from": 22,
+      "to": 28,
+      "summary": "Law K (i) in Lean, the interval certificate for the eight, Law K in final form, and the tumbling law as a theorem with a written proof (T025). Lemma T in Lean; the Scholar finds the tumbling theorem partially known."
+    },
+    {
+      "name": "Audits, kill tests",
+      "from": 29,
+      "to": 34,
+      "summary": "Two independent readings of the tumbling proof, the certificate audited, 559 families tested, the Morse index theorem read. The hypothesis (H0) turns out not to be generic for different masses, and the gyrostat law is proposed for it."
+    },
+    {
+      "name": "Write-up and stand-behind",
+      "from": 35,
+      "to": 48,
+      "summary": "Draft, five conditional reviews, Hénon's papers of 1976 and 1977 read to the end and Nauenberg's found, every change applied, six confirmations, the Skeptic's last reading, closing."
+    }
+  ],
+  "pivots": [
+    {
+      "turn": 9,
+      "by": "ARCHITECT",
+      "what": "Seven blind openings are two identities found several times: three lines (the clock, the first law on the (θ, T*) chart, the floor), with the umbilic and the satellite law in reserve."
+    },
+    {
+      "turn": 10,
+      "by": "SCHOLAR",
+      "what": "The two universal headlines are already in print: the first law is Hénon 1977 and the syzygy clock is Tsygvintsev 2023. They become formalisations, not discoveries."
+    },
+    {
+      "turn": 15,
+      "by": "INTUITIONIST",
+      "what": "First new law after the shock: Law K, the stability determinant as the curvature of T*(θ) times a Hill determinant. The council turns to stability."
+    },
+    {
+      "turn": 16,
+      "by": "HERETIC",
+      "what": "'Our universal laws were cheap to find, so they had been found.' Births at L = 0 and the out-of-plane problem: the tumbling law is proposed as a fourth line."
+    },
+    {
+      "turn": 19,
+      "by": "ARCHITECT",
+      "what": "Stock-take with Bridge.lean built: the first law is a Lean theorem about Newtonian orbits, and the stability laws are read as one second law."
+    },
+    {
+      "turn": 25,
+      "by": "HERETIC",
+      "what": "The tumbling law becomes a theorem with a written proof that uses neither CFM's numerics nor the eight's symmetry."
+    },
+    {
+      "turn": 31,
+      "by": "CRAFTSMAN",
+      "what": "The hunt for a counterexample shows the hypothesis 'periodic with J = 0' is not generic for three different masses; an unfolding law replaces the triple point."
+    },
+    {
+      "turn": 33,
+      "by": "VISIONARY",
+      "what": "The laws are the first and second derivatives of one potential, T*; the next direction is named: the gyrostat law for three different masses."
+    },
+    {
+      "turn": 39,
+      "by": "SCHOLAR",
+      "what": "Stand-behind round: Hénon's papers of 1977 and 1976, read to the end, move the scale-free first law and (K1)(a) from 'not found' to 'known'; the Heretic finds Nauenberg's rotating eights (T037)."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "action",
+      "name": "T* is the scale-free action (virial: the action is 3|E|τ)",
+      "by": [
+        "CRAFTSMAN",
+        "ARCHITECT",
+        "VISIONARY",
+        "INTUITIONIST",
+        "HERETIC"
+      ],
+      "turn": 2,
+      "area": "setting",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "Said five times in the opening round. E < 0 and the virial theorem for every collision-free relative periodic solution are Lean theorems (Bridge.lean); 'period = action' is in print (Dmitrašinović–Šuvakov 2015).",
+      "leads_to": [
+        "firstlaw",
+        "floorC"
+      ]
+    },
+    {
+      "id": "firstlaw",
+      "name": "Law 1, fixed masses: dT* = ½ L* dθ along any family",
+      "by": [
+        "CRAFTSMAN",
+        "ARCHITECT",
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 2,
+      "area": "scaling",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "Found four times independently (T002–T005), audited T011. Hénon's relation of 1977 (T010), in this scale-free form (T039). A Lean theorem about solutions of Newton's equations with the family's regularity as a hypothesis; Kepler's third law for families follows.",
+      "leads_to": [
+        "massform",
+        "lawKi",
+        "D075"
+      ]
+    },
+    {
+      "id": "massform",
+      "name": "Law 1, mass form: shares σ_k with sum rule 5/2, the 5/6 law",
+      "by": [
+        "CRAFTSMAN",
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 2,
+      "area": "scaling",
+      "fate": "proven-lean",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Proven on paper and audited (T011); Lean in Bridge.lean (T019), family regularity assumed. Two-body ancestor in print (first law of binary mechanics); the three-body form and the sum rule were not found, which is weaker than new.",
+      "leads_to": [
+        "fold",
+        "lawU"
+      ]
+    },
+    {
+      "id": "floorC",
+      "name": "Antiparallel floor: T* above the pair and Lagrange constants",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 2,
+      "area": "floors",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Paper proof, never audited as a whole (the antiparallel step was re-derived at T009 and T011). Known in action form; the antiparallel hypothesis was not found. Only the scalar core is in Lean, in a work file. A universal Lagrange floor is false (Schubart's orbit)."
+    },
+    {
+      "id": "ladder",
+      "name": "Floor ladder for rotating orbits (twisted Lagrange floor)",
+      "by": [
+        "VISIONARY",
+        "ARCHITECT",
+        "INTUITIONIST"
+      ],
+      "turn": 3,
+      "area": "floors",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Same inequality under four hypotheses (T009). Paper proof, not audited as a whole; still filed as C-094 in the notebook."
+    },
+    {
+      "id": "satlaw",
+      "name": "Satellite period law with Kapela–Simó's twist matrix, no free parameter",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 2,
+      "area": "scaling",
+      "fate": "believed",
+      "novelty": "new",
+      "lean": false,
+      "note": "Three clean points only, and d22 was transcribed from a damaged text (C-097). Not found in print. The eight is a saddle of the mean scaled period on its island."
+    },
+    {
+      "id": "D075",
+      "name": "A multiplier reaches +1 exactly where κ = dL*/dθ vanishes",
+      "by": [
+        "CRAFTSMAN",
+        "VISIONARY"
+      ],
+      "turn": 2,
+      "area": "stability",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "False (D-075): κ stays −0.0696 across the fold and the pitchfork of the eight's mass family. The Hill factor was missing; Law K repairs it.",
+      "leads_to": [
+        "lawKi"
+      ]
+    },
+    {
+      "id": "releq",
+      "name": "Relative equilibria and Gascheau–Routh as the rigid end of the chart",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 3,
+      "area": "stability",
+      "fate": "checked",
+      "novelty": "known",
+      "lean": false,
+      "note": "Classical. Only the quartic criterion is in Lean (work file); the characteristic polynomial was checked numerically, not derived."
+    },
+    {
+      "id": "D074",
+      "name": "In a resonance doublet the lower-T* member is stable; the eight is a strict local maximum",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 3,
+      "area": "stability",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "False on the cleaned Sofia data (8 against 12 doublets); the twist form is indefinite (D-074, T012)."
+    },
+    {
+      "id": "lawU",
+      "name": "Law U: Simó's triangle as an elliptic umbilic in the share coordinates",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 4,
+      "area": "masses",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Numerical and conditional: 432 orbits, deltoid ratio 2.99996, sign rule 432 of 432 (T014). Rigorous only for the polynomial core (Lean, work file). The triangle, its count and α* are in print (Simó 2001; Muñoz-Almaraz et al.).",
+      "leads_to": [
+        "Ucount"
+      ]
+    },
+    {
+      "id": "Ucount",
+      "name": "Law U count: four eights inside the deltoid, two outside",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 14,
+      "area": "masses",
+      "fate": "gap",
+      "novelty": "known",
+      "lean": false,
+      "note": "The degree argument covers only |ζ| < 1.156e-4, less than the cusp radius (SKEPTIC T020, D-077). The grid was not enlarged. The count itself is Simó's."
+    },
+    {
+      "id": "clock",
+      "name": "Law 4, the syzygy clock: a syzygy in every window √2·π·Σ(m)·|E|^(−3/2)",
+      "by": [
+        "SCHOLAR",
+        "SKEPTIC"
+      ],
+      "turn": 6,
+      "area": "clock",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "Found twice in the opening round, reported as not found, then identified as Tsygvintsev 2023 (T010). Formalised at T013: the one law Lean proves completely from Newton's equations. By-product not found in print: disc_le_relAngMom_sq.",
+      "leads_to": [
+        "Sstar"
+      ]
+    },
+    {
+      "id": "sturm",
+      "name": "The orbit's own linear equation: area oscillator, syzygies as conjugate points",
+      "by": [
+        "HERETIC",
+        "SCHOLAR"
+      ],
+      "turn": 6,
+      "area": "clock",
+      "fate": "superseded",
+      "novelty": "known",
+      "lean": true,
+      "note": "The oscillator is FFKOY 2004 and Montgomery 2002, the vertical unipotence is CFM's Lemma 5 (T010; conceded T016). It became the engine of the clock proof and the first rung of the tumbling law.",
+      "leads_to": [
+        "clock",
+        "T2",
+        "tumbling"
+      ]
+    },
+    {
+      "id": "Sstar",
+      "name": "S*: the sharp clock constant 3π/√2, the Lagrange homothetic lifetime",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 7,
+      "area": "clock",
+      "fate": "believed",
+      "novelty": "new",
+      "lean": false,
+      "note": "No counterexample in 300,955 free-fall orbits, 10^6 random arcs and the catalogues (T012). No proof; the proven window is √2 larger (C-096)."
+    },
+    {
+      "id": "lemW",
+      "name": "Lemma (W): a route to S* by a trial function frozen to the Lagrange homothety",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 9,
+      "area": "clock",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "False on the Euler homothetic solution: 10.4738 < 13.3286 (CRAFTSMAN T012, D-073)."
+    },
+    {
+      "id": "lawH",
+      "name": "Law H: Hill-type confinement at large |E|L²",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 7,
+      "area": "existence",
+      "fate": "superseded",
+      "novelty": "known",
+      "lean": false,
+      "note": "Classical; held in reserve at T009 and not pursued."
+    },
+    {
+      "id": "ceiling",
+      "name": "Raw ceiling T*/n_raw ≤ T8*/6 for L = 0 periodic orbits",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 12,
+      "area": "clock",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "A session I conjecture, doubted by the Scholar and the Heretic. It survives on 70 periodic free-fall solutions with a 0.9% margin; lingering orbits were excluded by the search filter (C-098)."
+    },
+    {
+      "id": "fold",
+      "name": "Fold (area) law; the eight and D-023 are two points of one mass family",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 11,
+      "area": "masses",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Three lines from the first law; the numbers are floating point (1.623921e-7 as an area). That a fold joins the eight to Simó's H is known second-hand; the area law and its value were not found."
+    },
+    {
+      "id": "lawKi",
+      "name": "Law K (i), the tangent law: Δ dθ = −H* dL*",
+      "by": [
+        "INTUITIONIST"
+      ],
+      "turn": 15,
+      "area": "stability",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Stated T015, final form T024. Lemma T and the tangent law are Lean linear algebra (LawK.lean, T022 and T028); the link to the flow is one audited paper paragraph. Amplitude without sign is in Creagh–Littlejohn; the law with its constant was not found.",
+      "leads_to": [
+        "Krule",
+        "Kspace"
+      ]
+    },
+    {
+      "id": "lawKii",
+      "name": "Law K (ii), the parity: sign H = (−1)^ind",
+      "by": [
+        "INTUITIONIST",
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 15,
+      "area": "stability",
+      "fate": "proven-modulo",
+      "novelty": "known",
+      "lean": true,
+      "note": "Proven modulo the classical Morse index theorem, whose proof nobody here read. Known in substance (Bolotin–Treschev 2010; Davletshin 2013). The parity algebra is in Lean.",
+      "leads_to": [
+        "Krule"
+      ]
+    },
+    {
+      "id": "Krule",
+      "name": "The rule along a family (K1–K6): which side of a fold is unstable",
+      "by": [
+        "INTUITIONIST"
+      ],
+      "turn": 24,
+      "area": "stability",
+      "fate": "proven-modulo",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Given (i) and (ii). 'A multiplier +1 at an extremum of L*' is Hénon's observation of 1976 (T039); which side, the events at θ-folds and counter-rotation were not found. Checked at two θ-folds (T031). K5 is only believed."
+    },
+    {
+      "id": "tumbling",
+      "name": "Law 3, the tumbling law (Theorem T): three families are born at L = 0, the middle axis unstable",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 16,
+      "area": "births",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Conjectured T016, proved T025, read line by line by the Skeptic (T030) and re-derived by the Intuitionist (T029); no counterexample on 561 families. The kinematic and algebraic core is in Lean, the theorem is not. Periodic-orbit counterpart of Montaldi–Roberts 1999; the eight's three families were computed by Nauenberg.",
+      "leads_to": [
+        "certE",
+        "births",
+        "propM",
+        "H0",
+        "symS",
+        "thmG"
+      ]
+    },
+    {
+      "id": "tilt",
+      "name": "Tilt equation (T1): a vertical variation is a tilt, with conserved momentum through syzygies",
+      "by": [
+        "HERETIC",
+        "SKEPTIC"
+      ],
+      "turn": 16,
+      "area": "births",
+      "fate": "proven-lean",
+      "novelty": "new",
+      "lean": true,
+      "note": "Pointwise and conservation statements on solutions of Newton's equations (Tumbling.lean; the Skeptic's Wronskian lemma added at T030). Elementary; not found in print, and no statement was searched for."
+    },
+    {
+      "id": "contour",
+      "name": "The in-plane tensor B as a contour integral in complex time",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 25,
+      "area": "births",
+      "fate": "proven-paper",
+      "novelty": "new",
+      "lean": false,
+      "note": "Part of the audited proof; agrees with the monodromy form on 55 catalogue orbits (T031). The contour form and the residue were not found in print."
+    },
+    {
+      "id": "T2",
+      "name": "Vertical index law (T2): i_vert = n_raw − neg B",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 16,
+      "area": "indices",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Checked on the Li–Liao catalogue (T016); proved by the Skeptic as an index law for a Lagrangian frame (T026). Sturmian separation for conjoined bases is in print; the count by syzygies was not found."
+    },
+    {
+      "id": "H1",
+      "name": "H1: tr B < 0 on every collision-free periodic orbit with L = 0",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 16,
+      "area": "indices",
+      "fate": "believed",
+      "novelty": "new",
+      "lean": false,
+      "note": "The identity for tr B is proven; its sign is the conjecture. 203 of 203 Li–Liao orbits; no proof (C-102)."
+    },
+    {
+      "id": "square",
+      "name": "Square law: a half-period forward symmetry forbids a simple index below −2",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 17,
+      "area": "stability",
+      "fate": "checked",
+      "novelty": "known",
+      "lean": false,
+      "note": "Algebra in Lean work files, with the Skeptic's exact exception clause (T020); 0 of 584 indices on the catalogue. Known mechanism (Swift–Wiesenfeld 1984); claimed as an observation, not as a theorem."
+    },
+    {
+      "id": "eightnbhd",
+      "name": "The eight's neighbourhood: stability window in m3, Hénon's rotating eights, one period doubling",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 17,
+      "area": "stability",
+      "fate": "checked",
+      "novelty": "known",
+      "lean": false,
+      "note": "Floating point, 91 rotating eights. The window and its shape are Simó's (2001), the period doubling is Kapela–Simó's; the digits are better."
+    },
+    {
+      "id": "classI",
+      "name": "Stability lives in class I (class II is linearly unstable)",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 17,
+      "area": "stability",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "False as a law (D-079): three class-II orbits are linearly stable (SKEPTIC T026). As a count on the Li–Liao list it stands; the catalogue's search bias is untested. Two proposed mechanisms for the marginal class-I orbits also failed (D-076, D-078)."
+    },
+    {
+      "id": "D080",
+      "name": "Stable class-II orbits are composites in the island of a stable class-I orbit",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 26,
+      "area": "stability",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Refuted by its author in the same turn: the period coincidences are the linear period law (D-080)."
+    },
+    {
+      "id": "propS",
+      "name": "Proposition S: integer Hill parity, from the Jordan blocks read as susceptibilities",
+      "by": [
+        "SCHOLAR"
+      ],
+      "turn": 10,
+      "area": "indices",
+      "fate": "proven-modulo",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Two lines from Bolotin–Treschev's Theorem 6.3, which was read and not audited; 18 of 18 on a test system (T026).",
+      "leads_to": [
+        "S1"
+      ]
+    },
+    {
+      "id": "S1",
+      "name": "S1: the index law through instants where the symmetry fields become dependent",
+      "by": [
+        "SCHOLAR"
+      ],
+      "turn": 18,
+      "area": "indices",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "A theorem when the reduced system is empty (SKEPTIC T026); open in general (C-112)."
+    },
+    {
+      "id": "iterate",
+      "name": "Iterate index of the eight: ind(8^k) = 4k + 2⌊kα1⌋ + 2⌊kα2⌋",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 21,
+      "area": "indices",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Checked at 40 values of k. The mechanism is Long's iteration formula (record verified, not read); the instance was not found. Not derived (C-108)."
+    },
+    {
+      "id": "certE",
+      "name": "Theorem E: an interval certificate for the figure-eight's tumbling data",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 23,
+      "area": "certificate",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Computer-assisted rigorous (interval arithmetic, 26–32 digits), audited (T030) and reproduced in binary128 (T031), not formally verified. The step from the intervals to the order of the eigenvalues is in Lean. E, T* and the planar indices were known; certified χ*, κ and B* were not found.",
+      "leads_to": [
+        "births"
+      ]
+    },
+    {
+      "id": "births",
+      "name": "B1, B2: Hénon's rotating eights are born stable in space, P12 unstable",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 23,
+      "area": "certificate",
+      "fate": "proven-modulo",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Theorem E with Theorem T, for small rotation angle with no bound on how small. The pattern was known numerically (CFM 2005; Nauenberg 2005; Calleja et al. 2021)."
+    },
+    {
+      "id": "TTheta",
+      "name": "A function T*(Θ) on rotation vectors whose Hessian is all three stability laws",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 19,
+      "area": "second law",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Relative periodic orbits exist only on three lines (HERETIC T025). What exists off shell is the reduced action F, only believed.",
+      "leads_to": [
+        "secondlaw"
+      ]
+    },
+    {
+      "id": "Kspace",
+      "name": "Law K in space and the parity junction: H_spatial = (3τ/2E)·det𝔅·Δ",
+      "by": [
+        "ARCHITECT",
+        "INTUITIONIST"
+      ],
+      "turn": 28,
+      "area": "second law",
+      "fate": "proven-modulo",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "Found independently by the Architect (T028) and the Intuitionist (T029). Proven on paper given Law K (i) and (ii), so modulo the Morse index theorem; not audited. hill_det_tumbling is Lean algebra. No separate novelty verdict was given."
+    },
+    {
+      "id": "secondlaw",
+      "name": "Second law at a birth: the reduced action F on body rotation vectors, Hess F(0) = 𝔅⁻¹",
+      "by": [
+        "INTUITIONIST"
+      ],
+      "turn": 29,
+      "area": "second law",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Morse indices 7, 8, 9 and 23, 23, 24 measured (T029). Proposition I gives a written proof (T038) with no reader besides its author, so the label stays 'believed' (C-115, C-122)."
+    },
+    {
+      "id": "propM",
+      "name": "Proposition M: the Morse form of the tumbling law, indices 7, 8, 9 for the eight",
+      "by": [
+        "SCHOLAR"
+      ],
+      "turn": 27,
+      "area": "indices",
+      "fate": "believed",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Proven modulo 2 at T028, confirmed as integers numerically at T029. The equilibrium analogue is Montaldi and Montaldi–Roberts; not found for relative periodic orbits.",
+      "leads_to": [
+        "secondlaw"
+      ]
+    },
+    {
+      "id": "lefschetz",
+      "name": "Complement (L): a Lefschetz sum rule on the momentum sphere, existence without (H2)",
+      "by": [
+        "INTUITIONIST"
+      ],
+      "turn": 29,
+      "area": "births",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Proven given Step 4 of Theorem T. Existence is Montaldi 1997 (second-hand); the signed count was not found."
+    },
+    {
+      "id": "propR",
+      "name": "Proposition R: a relatively periodic J = 0 orbit has only the planar family nearby",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 30,
+      "area": "births",
+      "fate": "proven-paper",
+      "novelty": "known",
+      "lean": false,
+      "note": "Proven on paper by the Skeptic; it is Wulff 2003 through Wulff–Schebesch (SCHOLAR T032).",
+      "leads_to": [
+        "Rstar"
+      ]
+    },
+    {
+      "id": "Rstar",
+      "name": "R*: with a rotation symmetry of order ≥ 3 the in-plane families are Birkhoff points",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 30,
+      "area": "births",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Believed; no test, since no such orbit is in the catalogues (C-116)."
+    },
+    {
+      "id": "H0",
+      "name": "(H0) is not generic for three different masses; the unfolding law",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 31,
+      "area": "births",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "A count of conditions and one numerical instance; the unfolding was measured to three digits (C-117, C-118). For relative equilibria it is the symmetric line of Montaldi's family (2014).",
+      "leads_to": [
+        "gyro"
+      ]
+    },
+    {
+      "id": "gyro",
+      "name": "Gyrostat law: the tumbling law for three different masses",
+      "by": [
+        "VISIONARY",
+        "SCHOLAR",
+        "HERETIC"
+      ],
+      "turn": 32,
+      "area": "births",
+      "fate": "believed",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Conjecture at leading order (C-119, C-120, C-121); the stability window passed one test on one orbit (T040), two consequences are untested. The gyrostat model for equilibria is Montaldi 2014."
+    },
+    {
+      "id": "symS",
+      "name": "Complement (S): a mirror pins the tumbling axes, a rotation of order ≥ 3 kills (H2)",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 34,
+      "area": "births",
+      "fate": "proven-paper",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "Three lines each, author only; the algebra is in Lean. Mirror test 28 of 28 and 15 of 15. No novelty search was named."
+    },
+    {
+      "id": "thmG",
+      "name": "Theorem G: the tumbling law for any free SO(3) system",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 34,
+      "area": "births",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Paper statement by its author only; writing it out and reading it is an audit owed, so it is listed here as believed."
+    },
+    {
+      "id": "witness",
+      "name": "Witness: an explicit Euler solution inhabits the Lean family structures",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 26,
+      "area": "lean",
+      "fate": "proven-lean",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "Shows the two first-law theorems are not vacuous. It is a rigid rotation: no Lean theorem here is applied to a non-rigid orbit."
+    }
+  ],
+  "corrections": [
+    {
+      "turn": 10,
+      "by": "SCHOLAR",
+      "target": "SCHOLAR",
+      "target_turn": 6,
+      "severity": "error",
+      "what": "'The syzygy clock was not found in print' was wrong: it is Tsygvintsev's theorem of 2023 with the same constant."
+    },
+    {
+      "turn": 10,
+      "by": "SCHOLAR",
+      "target": "CRAFTSMAN",
+      "target_turn": 2,
+      "severity": "withdrawal",
+      "what": "The first law at fixed masses is Hénon's relation of 1977; the four openings lose the claim of discovery."
+    },
+    {
+      "turn": 10,
+      "by": "SCHOLAR",
+      "target": "HERETIC",
+      "target_turn": 8,
+      "severity": "withdrawal",
+      "what": "The vertical law is CFM's Lemma 5, (A1) is FFKOY's eq. (9), (A2) is Montgomery 2002. Conceded without reserve at T016."
+    },
+    {
+      "turn": 11,
+      "by": "SKEPTIC",
+      "target": "HERETIC",
+      "target_turn": 8,
+      "severity": "repair",
+      "what": "(A2) fails for unequal masses in the Heretic's normalisation; the Liouville variable Δ/√I repairs it."
+    },
+    {
+      "turn": 11,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 2,
+      "severity": "precision",
+      "what": "Hypotheses of the first law fixed: no non-degeneracy needed, but the 5/6 value needs each mass to be a regular parameter."
+    },
+    {
+      "turn": 12,
+      "by": "CRAFTSMAN",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "error",
+      "what": "Lemma (W) is false: 10.4738 < 13.3286 on the Euler homothetic solution (D-073)."
+    },
+    {
+      "turn": 12,
+      "by": "CRAFTSMAN",
+      "target": "ARCHITECT",
+      "target_turn": 3,
+      "severity": "error",
+      "what": "'The lower-T* member of a doublet is stable' fails on the cleaned Sofia data; the eight is a saddle, not a maximum (D-074)."
+    },
+    {
+      "turn": 13,
+      "by": "ARCHITECT",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "The explicit clock constant from the Δ/√I route is weaker than Tsygvintsev's for unequal masses; the Lean proof follows his route."
+    },
+    {
+      "turn": 16,
+      "by": "HERETIC",
+      "target": "HERETIC",
+      "target_turn": 8,
+      "severity": "error",
+      "what": "His early vertical index counts by Fourier–Galerkin were off by one on two orbits."
+    },
+    {
+      "turn": 17,
+      "by": "CRAFTSMAN",
+      "target": "CRAFTSMAN",
+      "target_turn": 2,
+      "severity": "error",
+      "what": "His own turning-point criterion from κ alone is false across the eight's mass fold (D-075)."
+    },
+    {
+      "turn": 18,
+      "by": "SCHOLAR",
+      "target": "INTUITIONIST",
+      "target_turn": 15,
+      "severity": "error",
+      "what": "The eight has Morse index 2, not 0: 'a stable minimiser must counter-rotate' becomes 'stable of even index'."
+    },
+    {
+      "turn": 18,
+      "by": "SCHOLAR",
+      "target": "VISIONARY",
+      "target_turn": 14,
+      "severity": "withdrawal",
+      "what": "The picture behind Law U is Simó's (2001) and α* is Muñoz-Almaraz et al.'s; accepted at T023."
+    },
+    {
+      "turn": 20,
+      "by": "SKEPTIC",
+      "target": "VISIONARY",
+      "target_turn": 14,
+      "severity": "repair",
+      "what": "Law U's count is not established within 4% of the cusps (D-077), and its stability clause needs χ ≠ 0 and dL*/dθ ≠ 0."
+    },
+    {
+      "turn": 20,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 17,
+      "severity": "precision",
+      "what": "The exception clause of the square law made exact: a real index below −2 occurs only as a double index."
+    },
+    {
+      "turn": 25,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 19,
+      "severity": "error",
+      "what": "A function T*(Θ) on rotation vectors does not exist: relative periodic orbits lie on three lines only."
+    },
+    {
+      "turn": 26,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 21,
+      "severity": "error",
+      "what": "'835 of 835 confirm the parity' tests the tangent law and the code, not the Morse parity; accepted by the Craftsman."
+    },
+    {
+      "turn": 26,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 17,
+      "severity": "error",
+      "what": "'Stability lives in class I' is false as a law: three class-II orbits are linearly stable (D-079)."
+    },
+    {
+      "turn": 26,
+      "by": "SKEPTIC",
+      "target": "SKEPTIC",
+      "target_turn": 26,
+      "severity": "withdrawal",
+      "what": "His own composite explanation of the stable class-II orbits, refuted by his own check (D-080)."
+    },
+    {
+      "turn": 29,
+      "by": "INTUITIONIST",
+      "target": "HERETIC",
+      "target_turn": 16,
+      "severity": "precision",
+      "what": "'The middle axis is the family of intermediate period' holds at equal angular momentum only."
+    },
+    {
+      "turn": 30,
+      "by": "SKEPTIC",
+      "target": "HERETIC",
+      "target_turn": 25,
+      "severity": "repair",
+      "what": "Three Lean theorems are models of the leading-order block, not steps of the proof; tiltMom_const holds only between syzygies (vertAngMom_const added)."
+    },
+    {
+      "turn": 31,
+      "by": "CRAFTSMAN",
+      "target": "HERETIC",
+      "target_turn": 25,
+      "severity": "precision",
+      "what": "Hypothesis (H0) is not generic for three different masses: the theorem lives on a symmetric slice."
+    },
+    {
+      "turn": 33,
+      "by": "VISIONARY",
+      "target": "VISIONARY",
+      "target_turn": 23,
+      "severity": "error",
+      "what": "His certificate JSON was rounded to nearest, not outward (18 of 20 intervals); replaced by an exact one. 'B2 conditional on CFM' withdrawn."
+    },
+    {
+      "turn": 36,
+      "by": "VISIONARY",
+      "target": "VISIONARY",
+      "target_turn": 33,
+      "severity": "error",
+      "what": "Three errors of his own in the draft: the box radius rounded up, Law U's size formula is leading order only, '0.6%' is a median."
+    },
+    {
+      "turn": 37,
+      "by": "HERETIC",
+      "target": "HERETIC",
+      "target_turn": 34,
+      "severity": "error",
+      "what": "Step 2 of his proof said every vertical solution is T-periodic; it is the integrand that is periodic."
+    },
+    {
+      "turn": 37,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 35,
+      "severity": "error",
+      "what": "The draft's abstract said too much: Nauenberg computed the eight's three families (2001, 2005), and 'exactly three' counts orbits with relative period near T."
+    },
+    {
+      "turn": 38,
+      "by": "INTUITIONIST",
+      "target": "ARCHITECT",
+      "target_turn": 35,
+      "severity": "precision",
+      "what": "R1–R7: four sentences said more than was proven (two were his own wording from T024), one script table, one credit."
+    },
+    {
+      "turn": 39,
+      "by": "SCHOLAR",
+      "target": "SCHOLAR",
+      "target_turn": 10,
+      "severity": "error",
+      "what": "Hénon printed the scale-free law itself (1977, eq. (35)), and 'a multiplier +1 at an extremum of L*' is Hénon 1976: both move from not found to known."
+    },
+    {
+      "turn": 40,
+      "by": "CRAFTSMAN",
+      "target": "CRAFTSMAN",
+      "target_turn": 31,
+      "severity": "error",
+      "what": "His own numbers: D-023 is hyperbolic (title of V-176), sub-counts 173 and 199, 561 families of which 559 in the first pass."
+    },
+    {
+      "turn": 46,
+      "by": "CRAFTSMAN",
+      "target": "ARCHITECT",
+      "target_turn": 41,
+      "severity": "precision",
+      "what": "One number in the abstract changed after the revision."
+    },
+    {
+      "turn": 47,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 41,
+      "severity": "precision",
+      "what": "One wording of Theorem E was not exact; small precision fixes that change no theorem and no label."
+    }
+  ],
+  "members": {
+    "VISIONARY": {
+      "role": "frame and certificate",
+      "behaviour": "Opened with 'the period is the action' and a thermodynamics of orbits, then did the session's one rigorous computation: the interval certificate for the eight. Found and repaired a rounding defect in his own certificate files (T033) and corrected three more of his own numbers in the review (T036).",
+      "signature": "Law U · Theorem E and the birth theorems · second reading of LawK.lean and the certificate · gyrostat law"
+    },
+    "INTUITIONIST": {
+      "role": "reason finder",
+      "behaviour": "Looked for why each law is true: the first law as the Noether identity of scaling (which let Lean derive it), then Law K from statement to final form with Lemma T. Re-derived the tumbling proof independently and joined the two laws as one Hessian. His 'stable minimiser' corollary was corrected to 'even index' and he reworded two of his own sentences in the review.",
+      "signature": "FirstLaw.lean · Law K, Lemma T, K1–K6 · second derivation of Theorem T · second law at a birth, Proposition I"
+    },
+    "HERETIC": {
+      "role": "direction challenger",
+      "behaviour": "Conceded his opening to the literature without reserve, then challenged the direction at T016: leave the plane and study births at L = 0. Carried the tumbling law from conjecture to audited theorem, wrote its attribution clause by clause, named its three weakest points, and in the review corrected a wording error in his own Step 2 and found Nauenberg's papers.",
+      "signature": "Tumbling law: tilts, tensor, Theorem T · Tumbling.lean · index law (T2) · H1 · the attribution table"
+    },
+    "CRAFTSMAN": {
+      "role": "exact computer",
+      "behaviour": "Seven turns of instruments and censuses: Floquet indices on about 2,000 catalogue entries, Morse indices, 561 born families, a binary128 reproduction of the certificate. Killed lemma (W), the doublet rule and his own κ criterion; in the review compared every number of his with its output file and corrected his own counts.",
+      "signature": "First statement of the first law with shares · antiparallel floor · square law · the kill tests · the unfolding when (H0) fails"
+    },
+    "SCHOLAR": {
+      "role": "librarian",
+      "behaviour": "Four literature turns that say each time what was read, what was only an abstract and what was not obtained. Corrected his own 'not found' on the clock at T010 and, in the review, read Hénon 1977 in full and withdrew two more. Also contributed Propositions S and M and the link to Montaldi's family.",
+      "signature": "Tsygvintsev and Hénon found · the known / not found table · Propositions S and M · verified reference list"
+    },
+    "SKEPTIC": {
+      "role": "auditor",
+      "behaviour": "Six turns, four of them audits with independent code: the first law, four Lean files line by line, the parity lemma, the tumbling proof tested on a system that is not the three-body problem. Refuted his own composite idea in the turn he proposed it, built the Lean witness, and signed last after three owed readings.",
+      "signature": "Clock (independently) · fold law and D-023 · Witness.lean · vertAngMom_const · Propositions R and R* · the last reading"
+    },
+    "ARCHITECT": {
+      "role": "mapper and formalizer",
+      "behaviour": "Two syntheses and a stock-take, six of the ten Lean files, the write-up and its in-place revision with every review item applied and none declined. Two of his guesses are among the dead ends (D-073, D-074) and his T*(Θ) picture was corrected by the Heretic.",
+      "signature": "Sturm, Newton, Clock, Bridge, LawK, EightCertificate · Lemma T in Lean · Law K in space · the write-up"
+    }
+  },
+  "lean": {
+    "files": [
+      "lean/Ouroboros/ThreeBody/Sturm.lean",
+      "lean/Ouroboros/ThreeBody/Newton.lean",
+      "lean/Ouroboros/ThreeBody/Clock.lean",
+      "lean/Ouroboros/ThreeBody/FirstLaw.lean",
+      "lean/Ouroboros/ThreeBody/Bridge.lean",
+      "lean/Ouroboros/ThreeBody/LawK.lean",
+      "lean/Ouroboros/ThreeBody/Tumbling.lean",
+      "lean/Ouroboros/ThreeBody/EightCertificate.lean",
+      "lean/Ouroboros/ThreeBody/EightCertificateRunB.lean",
+      "lean/Ouroboros/ThreeBody/Witness.lean"
+    ],
+    "build": "green: lake build, 18376 jobs (T035); ten files of this session, 5,439 lines, 277 top-level theorems, no sorry",
+    "axioms": "propext, Classical.choice, Quot.sound only: checked by a metaprogram over the library (984 theorem constants, T035), repeated by the Skeptic at T047 with 104 named theorems one by one",
+    "debts": [
+      "No Lean theorem proves that the Newtonian flow is C¹ in the initial point: the one bridge missing in Laws 1, 2 and 3",
+      "No Lean theorem is applied to a non-rigid orbit; the only solutions constructed are the rigid rotations of Witness.lean",
+      "Law 1 assumes the family's regularity (the structures NewtonFamily, NewtonMassFamily); nothing proves such a family exists through a given orbit",
+      "Laws 2 and 3 are linear algebra and kinematics in Lean; the monodromy, its symplecticity and the interface identities are assumed",
+      "The three-body problem in space is not defined in the library; the Lean model is planar",
+      "Theorem E: only the step from the intervals to the eigenvalue order is in Lean; the interval code is not verified",
+      "Work-file Lean (gap form of the clock, square law, joint algebra, Routh quartic, floor core) was not moved into the library"
+    ]
+  },
+  "external_inputs": [
+    {
+      "name": "Morse index theorem (Duistermaat 1974 exposé; Hu–Wu–Yang)",
+      "trust": "statement read, proof unread"
+    },
+    {
+      "name": "Bolotin–Treschev 2010, Theorem 6.3 (Hill's formula)",
+      "trust": "read, not audited"
+    },
+    {
+      "name": "Hénon 1977 (the relation) and Hénon 1976",
+      "trust": "1977 in full; 1976 in part"
+    },
+    {
+      "name": "Tsygvintsev 2023 (syzygy clock)",
+      "trust": "published; read in full"
+    },
+    {
+      "name": "Kapela–Simó twist data and rotation numbers of the eight",
+      "trust": "read; d22 from damaged text"
+    },
+    {
+      "name": "Arb interval arithmetic and Python (Theorem E)",
+      "trust": "trusted, not verified"
+    },
+    {
+      "name": "Li–Liao and Sofia orbit catalogues",
+      "trust": "data used; bias untested"
+    },
+    {
+      "name": "Montaldi–Roberts 1999, Montaldi 2014, Wulff–Schebesch 2008",
+      "trust": "published; read in part"
+    },
+    {
+      "name": "Wulff 2003, Duistermaat 1976, Galán et al. 2002, Gordon 1969/70",
+      "trust": "not obtained"
+    },
+    {
+      "name": "Bott / Gromoll–Meyer splitting lemma (Proposition I)",
+      "trust": "cited from memory"
+    }
+  ],
+  "open": [
+    "The bridge in Lean: the Newtonian flow is C¹ in the initial point (it would close the family hypotheses of Laws 1, 2, 3)",
+    "A non-rigid orbit in Lean, and a Law K witness with a non-empty reduced system",
+    "The gyrostat law: the tumbling law for three different masses; two of its three kill tests remain, and its proof",
+    "Audits owed: Theorem G, the outline of (U), Law K in space, the second law at a birth (Proposition I), the proofs of Bridge.lean, the floors",
+    "An independent interval reproduction of Theorem E; ε0 and θ0 of the tumbling law are not quantified",
+    "H1 (tr B < 0) and S* (the sharp clock constant 3π/√2): no proof",
+    "A new novelty search for Theorem T; five sources still not obtained; 'not found' fell to a paper twice in this session",
+    "Tests not done: a brake orbit with three different masses, the eight's reduced index, Law K on Hénon's 1976 family"
+  ],
+  "links": {
+    "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-kpq270/council/sessions/20261211-three-body-ii/writeup.md",
+    "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-kpq270/council/sessions/20261211-three-body-ii/transcript.md",
+    "paper": "../assets/oazy-three-body-ii-one-page.pdf",
+    "painting": "../assets/painting-20261211-three-body-ii.webp",
+    "chapter": "../three-body.html#three-body-s2"
+  }
+}
