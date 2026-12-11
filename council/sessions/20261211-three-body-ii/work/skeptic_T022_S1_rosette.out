@@ -1,0 +1,30 @@
+alpha=0.50  p/q=4/5  v0=0.384164251665  T=21.029293  closure 1.7e-12  |(M-1)K| 9.6e-11  |S| 8.0e-12 (must be 0)  #conj=9  eig(b)=(-133.8,+2.231) asym 2e-12  neg b=1   ind+neg b = 10   nu=2q = 10   OK
+      brute-force Hessian N= 3000: 9 eigenvalues < -1e-2;  the next five: [-2.48510e-04 -5.81559e-06  3.18775e-01  3.18775e-01  8.27979e-01]   lowest: [-3.224e-01 -3.224e-01 -2.408e-01 -2.408e-01 -1.209e-01 -1.209e-01
+ -6.895e-02 -4.658e-02 -4.658e-02 -2.485e-04]
+      brute-force Hessian N= 6000: 9 eigenvalues < -1e-2;  the next five: [-6.21184e-05 -1.45383e-06  3.18837e-01  3.18837e-01  8.28047e-01]   lowest: [-3.224e-01 -3.224e-01 -2.408e-01 -2.408e-01 -1.208e-01 -1.208e-01
+ -6.889e-02 -4.644e-02 -4.644e-02 -6.212e-05]
+      brute-force Hessian N=12000: 9 eigenvalues < -1e-2;  the next five: [-1.55290e-05 -3.63465e-07  3.18853e-01  3.18853e-01  8.28064e-01]   lowest: [-3.224e-01 -3.224e-01 -2.408e-01 -2.408e-01 -1.208e-01 -1.208e-01
+ -6.887e-02 -4.640e-02 -4.640e-02 -1.553e-05]
+alpha=0.50  p/q=3/4  v0=0.128388638079  T=13.754184  closure 1.3e-12  |(M-1)K| 4.8e-10  |S| 2.4e-11 (must be 0)  #conj=7  eig(b)=(-73.42,+7.923) asym 1e-11  neg b=1   ind+neg b = 8   nu=2q = 8   OK
+      brute-force Hessian N= 3000: 8 eigenvalues < -1e-2;  the next five: [-3.78015e-05  4.94462e-01  4.94462e-01  1.50671e+00]   lowest: [-1.524 -1.416 -1.416 -1.266 -0.331 -0.259 -0.259 -0.182]
+      brute-force Hessian N= 6000: 8 eigenvalues < -1e-2;  the next five: [-9.42211e-06  5.01470e-01  5.01470e-01  1.51716e+00]   lowest: [-1.507 -1.397 -1.397 -1.244 -0.212 -0.134 -0.134 -0.045]
+      brute-force Hessian N=12000: 8 eigenvalues < -1e-2;  the next five: [-2.35370e-06  5.03415e-01  5.03415e-01  1.51975e+00]   lowest: [-1.502 -1.392 -1.392 -1.239 -0.183 -0.103 -0.103 -0.011]
+alpha=0.50  p/q=7/9  v0=0.236341070330  T=32.975840  closure 2.5e-12  |(M-1)K| 9.2e-10  |S| 2.3e-11 (must be 0)  #conj=17  eig(b)=(-195.5,+9.916) asym 2e-11  neg b=1   ind+neg b = 18   nu=2q = 18   OK
+alpha=0.50  p/q=5/7  v0=0.046878348484  T=23.445434  closure 7.8e-12  |(M-1)K| 2.3e-08  |S| 1.1e-09 (must be 0)  #conj=13  eig(b)=(-117.9,+25.59) asym 1e-10  neg b=1   ind+neg b = 14   nu=2q = 14   OK
+alpha=0.50  p/q=13/16  v0=0.544362345715  T=84.038156  closure 2.4e-11  |(M-1)K| 5.6e-10  |S| 7.8e-11 (must be 0)  #conj=31  eig(b)=(-406.9,+1.383) asym 5e-12  neg b=1   ind+neg b = 32   nu=2q = 32   OK
+alpha=1.50  p/q=3/2  v0=0.851254475759  T=5.133351  closure 1.4e-11  |(M-1)K| 3.7e-08  |S| 1.0e-09 (must be 0)  #conj=2  eig(b)=(-314.7,-6.969) asym 2e-10  neg b=2   ind+neg b = 4   nu=2q = 4   OK
+      brute-force Hessian N= 3000: 3 eigenvalues < -1e-2;  the next five: [-1.13199e-04  2.77120e-01  1.81635e+00  2.43849e+00]   lowest: [-0.289 -0.221 -0.144]
+      brute-force Hessian N= 6000: 3 eigenvalues < -1e-2;  the next five: [-2.82836e-05  2.82837e-01  1.84426e+00  2.44713e+00]   lowest: [-0.287 -0.126 -0.036]
+      brute-force Hessian N=12000: 2 eigenvalues < -1e-2;  the next five: [-8.93805e-03 -7.06970e-06  2.84259e-01  1.85161e+00  2.44929e+00]   lowest: [-0.287 -0.103 -0.009]
+alpha=1.50  p/q=5/3  v0=0.514346586027  T=5.771689  closure 2.5e-09  |(M-1)K| 2.3e-05  |S| 5.9e-07 (must be 0)  #conj=4  eig(b)=(-192.3,-21.53) asym 1e-07  neg b=2   ind+neg b = 6   nu=2q = 6   OK
+alpha=1.50  p/q=7/4  v0=0.378097490423  T=7.277484  closure 1.1e-08  |(M-1)K| 3.9e-05  |S| 3.3e-07 (must be 0)  #conj=6  eig(b)=(-214.8,-33.31) asym 1e-08  neg b=2   ind+neg b = 8   nu=2q = 8   OK
+alpha=1.50  p/q=10/7  v0=1.092195222289  T=29.338393  closure 2.4e-10  |(M-1)K| 3.8e-09  |S| 9.3e-10 (must be 0)  #conj=12  eig(b)=(-2149,-3.53) asym 3e-10  neg b=2   ind+neg b = 14   nu=2q = 14   OK
+Traceback (most recent call last):
+  File "/home/user/Ouroboros/council/sessions/20261211-three-body-ii/work/skeptic_T022_S1_rosette.py", line 92, in <module>
+    analyse(0.2, (3, 5), (0.01, vc(0.2)*0.999))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Ouroboros/council/sessions/20261211-three-body-ii/work/skeptic_T022_S1_rosette.py", line 37, in analyse
+    v0 = brentq(lambda v: apsidal(alpha, v)[1]-target, *bracket, xtol=1e-14)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs

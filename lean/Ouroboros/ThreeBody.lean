@@ -11,6 +11,8 @@ import Ouroboros.ThreeBody.Newton
 import Ouroboros.ThreeBody.Clock
 import Ouroboros.ThreeBody.FirstLaw
 import Ouroboros.ThreeBody.Bridge
+import Ouroboros.ThreeBody.Tumbling
+import Ouroboros.ThreeBody.LawK
 
 /-!
 # Three-body problem (session 20261210-three-body): Tier I, combinatorial and algebraic core
@@ -53,4 +55,17 @@ import Ouroboros.ThreeBody.Bridge
 * `Ouroboros.ThreeBody.Bridge`   : `IsNewton ⇒ IsSolution` in mass-weighted coordinates; the first law,
   `E < 0`, the virial theorem and Kepler III as theorems about three-body orbits; the mass form of the
   first law with the shares `⟨K_i + U_i⟩`, and the sum rule `Σ ∫(K_i + U_i) = 5|E|τ`.
+* `Ouroboros.ThreeBody.Tumbling` : (HERETIC) the tumbling law, Lean-reachable core.  (T1): a vertical
+  variation of three bodies is a tilt `ζ = c · q` (`tilt_existsUnique`), and along an `IsNewton` solution
+  its momentum `p = G ċ` obeys Euler's equation `ṗ = L Jr ċ` (`tiltMom_hasDerivAt`), so `p` is constant at
+  `L = 0` (`tiltMom_const`); `det G = (m₀m₁m₂/M) Δ²`.  Euler map: the tumbling tensor is symmetric
+  (`tumbling_symm`), the zeros of `(𝔅 j) × j` are the principal axes (`eulerField_eq_zero_iff`), the
+  middle axis is hyperbolic and the extreme ones elliptic (`middle_axis_unstable`, `extreme_axis_stable`),
+  and (T4) `vertical_birth_pos_iff`.
+* `Ouroboros.ThreeBody.LawK`     : (ARCHITECT T022) Law K (i), the linear algebra.  Lemma A in an adapted frame
+  `(X_a ; Y_a ; w_i)` of a symplectic map with fixed vectors: Hénon's relation from symplecticity, `M - 1`
+  kills `S` and lands in `C = S^ω`, `𝓗 = det B · det (P_red - 1)` (Schur form for arbitrary duals); with
+  `FirstLaw.henon_jacobian`: the first law re-derived and `det (1 - P_red) = -(2E²/3T*) 𝓗 dL*/dθ`.  The Hill
+  brick: `det (M - 1) = (-1)^n det B det S`, `S` symmetric, the block-triangular Gram matrix of
+  `ω((M - 1)u, v)`.  The frame, the family tangents and the scaling family are hypotheses.
 -/

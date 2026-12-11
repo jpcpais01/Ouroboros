@@ -1,0 +1,6 @@
+# visionary_T022_eight.py   n12 = 32 steps per T/12, Taylor order 40, 512 bits
+# T = 316295699/50000000 exactly;  step h = T/384
+A  Newton 0: |G| = 8.044e-09
+A  Newton 1: |G| = 1.306e-17
+A  Newton 2: |G| = 4.995e-35
+A  Newton 3: |G| = 5.052e-52
