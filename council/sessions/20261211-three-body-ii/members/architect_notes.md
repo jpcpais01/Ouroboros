@@ -290,3 +290,38 @@ matrix has det > 0", move syzygy_gap_le / square exception / routh_quartic into 
 - Lean debts: alternating-det-positive brick; consolidation moves (skeptic_T020_gap.lean `syzygy_gap_le`, skeptic_T020_square_exception.lean, routh_quartic from
   architect_T003_seeds.lean); a LawK witness with ι ≠ ∅ is still owed.
 - Notebook at closing: promote C-110/C-111 according to audits; C-094 floors (audit or leave); C-103 reworded per D-079.
+
+## After T035 (my writeup turn: full draft of writeup.md; EightCertificateRunB into the library) — read T029–T034 first
+
+### What I did
+- `writeup.md` written in full (971 lines; replaces the T028 skeleton). Sections: Abstract; 1 question and honest shape (HERETIC's novelty-vs-Lean table);
+  2 setting; 3 Law 1; 4 Law 2 (4.1 Lemma T, 4.2 K(i), 4.3 K(ii)/Theorem P, 4.4 K1–K6, 4.5 Law K in space, 4.6 prior work); 5 Law 3 (5.1 hypotheses, 5.2 tensor,
+  5.3 Theorem T = HERETIC T034 text + Cor 1, 1', 2 + picture, 5.4 proof Steps 1–8 with where each hypothesis is used, 5.5 complements L/S/R/G, 5.6 junction:
+  (T2), H_4, second law at a birth, indices 7/8/9 and 23/23/24, F and K = B^-1, P12 event, 5.7 status + Lean kinds A–D + evidence, 5.8 symmetric slice / unfolding
+  (U) / local stability, 5.9 prior work table); 6 Theorem E (6.1 table + B1/B2, 6.2 rigour, audit, JSON defect, reproduction, 6.3 Lean chain, 6.4 prior work);
+  7 Law 4 clock; 8 supporting (square law, floors, relative equilibria, eight's neighbourhood incl. fold area law 8.4); 9 observations/conjectures (9.1 Law U …
+  9.11 K5; bold-numbered items, not headers); 10 what the paper does not claim (13 items); 11 what failed (D-073…D-080 + withdrawn statements);
+  12 what Lean verified (12.1 file table, 12.2 work files, 12.3 missing bridge); 13 checks with script paths; 14 known/new table; 15 credits; 16 next directions;
+  References (with SCHOLAR's markers); Reproducing.
+- Library: `lean/Ouroboros/ThreeBody/EightCertificateRunB.lean` (copy of work/visionary_T032_cert_reader.lean, 4 theorems, unchanged statements/proofs), imported in
+  `ThreeBody.lean`. lake build green: 18376 jobs. leancheck --axioms on the 4: standard.
+- Axiom check of the WHOLE library by a Lean metaprogram (/tmp/s2/arch35/axioms_all.lean: run_cmd over env.constants, thmInfo in modules Ouroboros.ThreeBody.*,
+  Lean.collectAxioms): 984 theorem constants, nonstandard axioms: none. Counts: 10 files, 5,439 lines, 277 top-level theorems. Notebook V-183.
+- 10 work Lean files recompiled (no errors, no sorry).
+- Turn T035 appended (kind writeup), file work/architect_T035_writeup.md. NOTE: the turn says "all 88 cited files exist"; after my last patches the write-up cites
+  94 work files, all exist (checked). Do not edit the transcript; correct in the next turn if anyone asks.
+
+### Decisions on wording (keep in the revision)
+- Never "tumbling law / Law K proven in Lean". Never "intermediate period" without "at equal angular momentum". "Not found" not "new". "First Lean theorems about
+  solutions of the three-body equations that we could find". H_4 (four fixed vectors, J=0) vs H_sp (two, J != 0): different symbols.
+- Theorem E label = SKEPTIC T030 wording. Exact JSON = work/visionary_T032_certificate_exact.json. P12 rate: 7.5009… per unit L* = 1.9062831… per unit angle.
+- D-023 is hyperbolic (a = 2.00838774), index 3; I removed "second stable" (a notebook headline V-176 says "second stable L=0 orbit", which conflicts with V-148).
+- References recalled by me, marked so: Chenciner–Montgomery 2000, Moore 1993, Gordon 1977.
+
+### Open for the stand-behind round / revision
+- Awaiting each member's reading (addresses in T035). SKEPTIC has not reported on visionary_T032_rerun.py.
+- Unaudited items listed in §16 item 6: short Step 8, (U) outline, Theorem G, Law K in space + second law at a birth, 8 Lean additions of T034, Bridge proofs,
+  floors, VISIONARY's "clock winds the index" corollary, (T2) second reader.
+- Lean debts unchanged: consolidation moves (joint.lean, gap.lean, square exception, routh_quartic), count T <= n T_1, LawK witness with iota != empty,
+  C^1 flow bridge (the real next target).
+- When revising: do NOT regenerate the write-up by script; edit in place. Check any number a member disputes against their turn, weaken rather than argue.

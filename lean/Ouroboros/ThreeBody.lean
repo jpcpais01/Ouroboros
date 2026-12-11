@@ -14,6 +14,7 @@ import Ouroboros.ThreeBody.Bridge
 import Ouroboros.ThreeBody.Tumbling
 import Ouroboros.ThreeBody.LawK
 import Ouroboros.ThreeBody.EightCertificate
+import Ouroboros.ThreeBody.EightCertificateRunB
 import Ouroboros.ThreeBody.Witness
 
 /-!
@@ -84,6 +85,11 @@ import Ouroboros.ThreeBody.Witness
   terms of `Tumbling` the long axis is the middle one (hyperbolic) and the normal and short axes are extreme
   (elliptic); the three birth coefficients are located; the birth lemma `2 - tr Q = det (Q - 1)` and its
   limit (`BirthLemma.birth_limit`).  Nothing about a differential equation is proved in that file.
+* `Ouroboros.ThreeBody.EightCertificateRunB` : (VISIONARY T033) the step "computed intervals ⟹ printed table":
+  the exact, outward-rounded endpoints of run B of the interval computation (numbers; hypotheses) imply
+  `Certificate` (`certificate_of_runB`) and hence the tumbling order (`runB_tumbling_order`); `Certificate` is
+  satisfiable (`certificate_nonempty`) and does not follow from the 30-digit strings of the first JSON file
+  (`certificate_sharp`).  Nothing about a differential equation is proved in that file.
 * `Ouroboros.ThreeBody.Witness`  : (SKEPTIC T026) `IsNewton`, `NewtonFamily` and `NewtonMassFamily` are
   inhabited (Euler's collinear circular solution and two families through it), so the first laws of
   `Bridge` are not vacuous.  Both witnesses are rigid rotations.
