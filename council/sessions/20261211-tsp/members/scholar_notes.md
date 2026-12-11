@@ -152,3 +152,25 @@ MY IDEAS in T036: Proposition BC (conditional on Bouchet-Cunningham): square poi
 Law 2 / SK-4 as an excluded "chain-rooted prism minor" statement (Fonlupt-Naddef shape): hoped, not proved.
 The novelty table for the write-up is §7 of work/scholar_T034_turn.md. Five unread places a referee might use: Boyd-Carr 2011, Benoit-Boyd 2008, Carr-Ravi 1998, Fonlupt-Naddef 1992, Traub-Vygen book.
 If called again: verify Bouchet-Cunningham's theorem (find an open copy), check the straight/twisted dictionary against JKW Fig. 6/11, read T034-T035 fully.
+
+## After T046 (my stand-behind review; file work/scholar_T043_review.md, appended as T046; T043-T045, T047 are other members' reviews, NOT read)
+
+KEY LATE FINDING (my miss at T020/T036): Villa-Vercesi-Barta-Mastrolilli, arXiv 2507.07003v3 (IPCO 2026 per its own note), "integrality gap is 4/3 if at most n+6 non-zero
+components"; journal draft n+8 at optimization-online.org/wp-content/uploads/2026/08/n_plus_8.pdf (draft, has an editorial note; C++/Gurobi; no word on float rigor).
+Text in /tmp/tsp/papers6 (2507.07003.txt, nplus8.txt; may vanish). Gap+ = our rho_CV (their Lemma 4, walks in G_x); bb-move = one subdivision step; ancestors = cores;
+Lemma 3 = rho_1 <= rho_l; §5.2/Thm 4: hole averaged over d+1 positions, constant C = 2mu(W0)+mu(W1)+2mu(W2) = E[usage] for ONE optimal law (not optimized; no converse; vertices only).
+Thm 5 (n+6), draft Thm 6.1 (n+8; |A_8| = 701,749). Draft Table 1: conference order-6 run used incomplete n=11,12 lists (CHP), regenerated (|A_6|=716). Few Edges Hypothesis.
+MY convexity remark (proven, 2 lines, single reader): rho_CV(x) <= max over vertices with support inside supp(x) => VVBM extends to all points with <= n+8 edges =>
+rho_inf <= 4/3 on every cubic core N<=16 and every CHP class n<=11 => all 3,493 cores of Conjecture 3P's evidence. Petersen core (vertex, N+5) covered; Heawood (N+7, not a vertex) via draft+convexity;
+dodecahedron (N+10) NOT covered. Verdict on Subdivision Lemma / rho_inf / Mono corrected to PARTIALLY KNOWN.
+Also opened: Škoviera, Math. Slovaca 42 (1992) 391-406 (dml.cz 131804): Thm 3.1 decay number of cubic graph = n/2-1; Thm 3.3 (Bouchet) Betti deficiency of truncation = n/2-1
+(same number as HERETIC's Theorem T: m/2-1 cotree bridges). HN §1.3: CNP85 three-pattern gluing of Hamiltonian cycles; "such a reduction is not known for TSP tours" (13 patterns).
+Boyd-Sebő k-donut: k squares, 1-paths of k edges, cost k on the two ring half-edges of each square, OPT = 4k^2-2k+2, LP <= 3k^2+k (their §3, Cor. 4).
+Frontier re-confirmed in texts: KKO 1e-36 (alg + gap), GKL Thm 2.7 / Cor 4.6 2.18e-34 (Lemma 4.5 vs c(x)), Song 2609.34600 claims 2.78621e-18 (abstract only),
+KT 1.49776, Gupta et al. v2 1.49842 (eps 0.00158), GST 2611.13585v2 89/64 graphic (abstract), JKW 2311.01950 1.375.
+Verdict rows given for T037-T040: Half-root partially known (T-odd cuts standard, KKO §2); necklace partially known (donuts); square parity/vertex criterion apparently new weak;
+G3/D apparently new weak-moderate; three-pairings apparently new weak (no query); Theorem T count partially known (Škoviera/Bouchet); Prop SO technique known (Blauth-Nägele 2212.03776 snippet only);
+rigid cores computational. 17 numbered changes requested; I stand behind the write-up once applied.
+Incident: my first patch script failed after the append had run; I patched three small caveats into both the work file and T046 in place (transcript intact, T047 present).
+Still unopened: Boyd-Carr 2011, Benoit-Boyd 2008, Carr-Ravi 1998, Fonlupt-Naddef 1992, Traub-Vygen book, CNP 1983/85 (DTIC link returns HTML), Bouchet, Blauth-Nägele, Edmonds-Johnson, Lovász, Nash-Williams-Tutte, Xuong.
+CRAFTSMAN T047 says "six cores" was wrong (census up to isomorphism 2,277/138/264/3): my row "six rigid cores" in item 11 must follow his corrected count.

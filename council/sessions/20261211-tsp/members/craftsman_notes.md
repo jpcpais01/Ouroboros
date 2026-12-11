@@ -184,3 +184,28 @@ INTUITIONIST T039 Half-root Lemma, G2 as Conjecture TF).
 4. Still open from before: CL, exact PB, n=11 rho_inf (2000/4973), N=12 corestar sample, SKEPTIC has not read htr_verify.py.
 - Practical: 'gen' mode rho is slow at N=12 (66 s for 165 cores) and hopeless at N=14: use Hamiltonian-hull membership for rho_CV = 1.
 - No job left running at the end of T040.
+
+## After T047 (review of the write-up; files craftsman_T043_*) — 2026-12-11 ~13:20 UTC
+Read the whole writeup.md (T041 draft) and T041-T042. NOT read: T043-T046 (other members' reviews, appended in parallel).
+Verdict given: I stand behind the write-up once my items 1-15 are applied (16 optional). The Architect applies them.
+
+### Corrections I asked for (check they were applied if there is another round)
+1. "about 145,000" is NOT all at R(4/3), R(3/2): 118,777 there (56,170 + 62,607); 25,888 at rho = 22/17 (n=10, 20,338),
+   40/31 (2,162) and 1.49 (3,388) on n=8,9. rroot at 4/3, 3/2 took only the 15 non-half-integral classes of n=8,9; the 54
+   half-integral ones are covered only through HT-R. Total 144,665. Row 3 of my T040 table was wrong (T019 table, V-112 right).
+2. HT-R split is 22,713 (mu=1/2) + 29,355 (mu=2/3) = 52,068; the write-up had 22,707 + 29,361 (not from any file of mine).
+3. "Six rigid cores" = THREE up to isomorphism (N=12: 9-cycle + triangle, x3; N=14: 11-cycle + triangle, x2; N=14: 8-cycle +
+   two triangles). Census 3,742 entries = 2,277 cores up to isomorphism; 187 failures = 138; 797 at 4/3 = 264.
+   2f family 1,180 entries = 503 classes; cubic 822 entries = 390 classes (every labelled perfect matching was listed);
+   cv 1,740 = 1,740. The k=7 witness against rho* = 1+1/k is ONE core (two 7-cycles), drawn three times.
+4. Census verifier does not recompute rho_inf and does not test subtour feasibility (SKEPTIC T042): accepted.
+5. Necklace "not attained" is certified only r<=6; only the lower bound is a theorem.
+6. Bundle cut k never computed for rho_H; Lemma N: octahedron drawn twice (9,575 distinct trees, 1,885 vacuous);
+   qkill trees are trees of the 18-vertex H, not of G27; necklace vertex status only r=3,4,5; CHP was undefined in the write-up.
+### New small checks this turn (exact)
+- craftsman_T043_review_recount.py, _census_iso.py, _chp_list.py (+ .out). HT-R instances = CHP lists vertices8/9/10 (531/531).
+- corestar (c) uses a restriction of the SKEPTIC's lift LP (root degree 2, non-root chains never omitted): fine.
+### Lesson
+- Random labelled samples and "every perfect matching" enumerations repeat isomorphism classes: always dedupe (edge-coloured
+  GraphMatcher, a few seconds) before writing "k cores". Never restate a total in a later table without re-adding it.
+### Still single-reader (my code only): rows 4, 8, 9, 10, 16 (except G27), 18 (r=5,6), 20; code of rows 3 and 12.

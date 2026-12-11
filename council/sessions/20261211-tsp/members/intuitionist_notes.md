@@ -110,3 +110,24 @@ Ideas not used:
  - Double-rooted form (remove u and v, 2/3 trees + 1/3 two-component forests of V-u-v at theta=2/3): same difficulty at tight cuts separating u from v.
  - Generalised two-parity with q in [theta/2, 1-theta/2] gives only (3/2)c.x - ((3 theta-1)/2) c_f (short of c_f unless theta=1).
  - Gfix (tree-independent endpoint marginals) = 3/2 on all data although my hand computation says it is infeasible for theta in (2/3,1) with tree marginals exactly z0 and deg_T(v) in {1,2}: so for 2/3 < x_f < 1 either marginals move or deg 3 occurs. Only K4(3/4,3/4,1/2) tested there.
+
+## After T043 (my sixth turn: review / stand-behind round; file work/intuitionist_T043_review.md)
+Verdict posted: I stand behind writeup.md once items 1-14 of T043 are applied (15-20 are requests).
+Accepted every Skeptic T042 verdict on my results. In particular T039 §2.3 scope: the bound
+ rho >= 1 + Pr[deg_T(v) odd]/(2-x_f) holds ONLY for laws whose tree part has marginals z0 (I had said so in T023; T039 headline dropped it).
+ General form: Pr[deg_T(v) odd] <= rho(2-theta) - E deg_T(v); since deg+[odd] >= 2 pointwise it gives only theta <= mu (no bound on rho);
+ at theta = mu every tour has degree exactly 2 at v (E deg_F(v) <= rho(2-theta) = 2). Proven, mine, unaudited.
+Things I found wrong in the draft (all listed in T043):
+ - §9 item 2 said "G2 equivalently TF": false as stated, TF is STRONGER (W^T fixed = (3/2)(x-d)); G2 <=> Corollary 2' (W^T may depend on T).
+ - Lemma U audit is T018 (not T013); the ceiling 1/2+1/(2n) was also audited there and was missing from the write-up.
+ - Lemma TC (= my Lemma B of T008) WAS audited: Skeptic T013 §4, sound in the root-edge convention, bound (1/2)(1+e^{-2+4/n}) in the (1-1/n)x convention;
+   "add-only never beats 1.2838" is NOT proven.
+ - FKS(i): I did not repair it; I believed it (136/136) and it was refuted (six cores, T040).
+ - Removal form p*, H(p) used but undefined in the write-up.
+ - "rho_inf -> 4/3 along necklaces, not attained" needs the upper bound (exact r<=6 only; conjecture beyond; 4/3 for square points is open).
+ - Story: "hard cases are half-integral" (belief), "approaches 4/3 without reaching" (conjecture), "refund is exactly what a piece promises" (hope; marginals vs laws), PL -> PL*.
+New small facts this turn (unaudited): static scheme at general rho: rho(n-mu) >= (n-1)+n/2 <=> rho >= 3/2 exactly (rooted); unrooted rho >= 3/2 - 1/n.
+I second-read (one pass) the Skeptic's PL* => HT-R induction and the triangle counterexample to PL as worded: both sound.
+Counts re-checked from my .out files: 468 = 26+20+422 (Half-root LP), 448 = 26+422 (TF, RE), 59/422 static. Gfix = inf at masses 0.3, 0.45 is an artifact (TF only defined at mass 2/3).
+Still open for a next session (mine): necklace upper bound (4r-6)/(3r-4) for all r from the switching picture (Craftsman asked, T040; optimal laws at r=5,6 have 13-17 atoms, not read);
+ TF by exchange (Programme B); a datum with 2/3 < x_f < 1 beyond K4(3/4,3/4,1/2); Lean: Half-root Lemma from the TwoParity gadget.

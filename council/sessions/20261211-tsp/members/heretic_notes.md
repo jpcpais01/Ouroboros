@@ -163,3 +163,36 @@ Craftsman q: ECR^inf with a mark at alpha_0 NOT run. No exact certificates for t
 Triangle transfer with pendant states (Visionary) never redone. CL/PP test never run. No exact certificates for my T025 table (Craftsman did them).
 If there is another turn: (i) answer the Skeptic's audit of Theorem T (collision count); (ii) prove 4-ec of G_Gamma (cuts: corner 4,
 mid 4, triangle 6, 2-edge cut of Gamma -> 4); (iii) help the Architect place Theorem T + minimax remark in the write-up (Theorem 3).
+
+## After T045 (my sixth turn, kind review: stand-behind round) — 2026-12-11
+
+(Work file `work/heretic_T043_review.md`; the turn landed as T045. Read: writeup.md whole, T041, T042, TwoParity.lean statements.
+NOT read: T043 (Intuitionist review), T044 (Visionary review), appended in parallel.)
+
+**Verdict given:** "I stand behind the write-up once items 1..19 are applied." Nothing attributed to me is false; three scopes too wide.
+
+**Accepted from SKEPTIC T042 (all):** Thm 1 both directions sound; `two_parity` = only-if conditional on ONE E–J instance on G+;
+`path_plus_tour_le` = accounting only (W any even set, T any edge set with c(T) <= c.z, JC/JP not required to be joins);
+Lemma N; NB reduction is HALF-INTEGRAL ONLY (G = 2x; for denominator q it gives q(1 - 2pi/3), useless); Theorem T with collision count.
+I second-read the Skeptic's proof that (1/2)G_Gamma is a subtour point (connected Gamma): sound; shorter ending in the trivial case
+(S = corners, <= 1 per triangle, no mids: each contributes 1+1).
+
+**Self-corrections made in T045:**
+- Minimax remark (T034 §3) is only: worst-case ratio AGAINST THE SUBTOUR BOUND, tours in supp(x) (von Neumann = Prop X as a game).
+  Says nothing on poly time or OPT-relative guarantees (exact algorithm is cost-aware with ratio 1). "Closes the door from both sides" was too wide.
+- Prop CR (T025 Prop A) needs chain of >= 3 edges and is at the two extreme data.
+- NB thresholds: improves published half-integral 1.4978 only for pi > 0.3767; 1.49 on half-integral needs pi >= 0.3825; nothing for general metrics.
+
+**Items requested (summary):** labels after T042 (1,2,6); rename "Corollary PL" -> "Corollary PR" (clash with Piece Lemma) and add path-LP
+calibration (1.5284 Traub–Vygen read by Scholar T028; R new on path TSP only for rho < 1.3457; R(1.49) -> 1.96) (3); minimax scope (4);
+Lemma D wording (5); NB row + missing ECR / ECR^inf row in §4 (7); §5 items 1, 5 scope (8); Programme C rewritten as "exploration with
+no evidence", test not run, caveats (P+ has new vertices; separation recalled only; no rounding theorem; Christofides tight vs OPT) (9);
+title (10); NEW "Distance to the target" paragraph in §1 (eps = 0 vs 1e-36 vs 1e-2; R proven at all data only for rho = 2; every route
+is "hoped"; half-integral worst case is only the SWvZ conjecture; no bridge: half-integral cuts are integers so non-tight >= 3, general
+pieces have cuts 2+eta) (11); story fixes: 4/3 parity fact is the classical LOWER bound (12), survivor statement sizes/strength (13),
+"one part in a hundred" calibrated against 0.0022 and 1e-36 and relabelled believed (14), "one missing lemma" -> PL* is a restatement,
+exactly as open (15); Programme A gets the T037 sentence on general pieces / near-tight cuts (16); Programme B gives only R(3/2) (17);
+"twenty years old" -> SWvZ ~2012 (dates recalled, Scholar to confirm) (19).
+
+**If there is another turn:** check that the Architect applied 1..19 (especially 11, 14, 15, 9); read T043, T044 and the other reviews;
+PP test still never run; ECR still alive (float + 3,435 exact LPs on C+2M), half-integral only.

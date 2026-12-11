@@ -120,3 +120,19 @@
   root-independence proof; sparsity count of pieces at a vertex (believed, not derived).
 - Asked: SKEPTIC (G3, D, C3, H_A), CRAFTSMAN (alpha_i, beta_i on 30 sides; t_S at #160, #219), ARCHITECT (Lean G3, three-pairings),
   SCHOLAR (vs Haddadan-Newman).
+
+## After T044 (my review turn, stand-behind round; work file named visionary_T043_review.md because I guessed the number; I read T041, T042 and the whole writeup.md draft)
+- ACCEPTED all Skeptic T042 verdicts on my results. PL(rho) of T037 is FALSE as worded for every rho<2 (triangle piece, law 1/2{h1,h2}+1/2{h3,h4}
+  doubles bb'); it contradicted my own T021 §1(a) and my own K^(4). Repaired form PL* (Skeptic): rule K antitone in B_out (A1), some law with
+  marginals rho(x-d) in K(delta(u), empty) (A2), piece root accepts all of K(.,empty), vertex v emits into K(delta(v), E(v,r)). D-072 recorded by Skeptic.
+- SECOND-READ and found sound (line by line): PL* => HT-R => gap (T042 §3; induction on |V|, minimal non-singleton tight S, Gluing Lemma);
+  hierarchy >= compactification (T042 §6), both versions (core root l>=3; any root l>=5).
+- NEW, mine, short, single reader: PL*(2) holds (K = laws on non-empty doubled multisets 2A, A not inside B_out; tree doubling) so PL* is not vacuous;
+  PL* known at NO rho<2 (implies HT-R(3/2) at extreme d, open). Unique pair law of K^(4)_{4/3} at a 4-half-edge port: a_ij = (w_i+w_j)/2 - 1/3.
+  Lower bound 2 for an interface blind to the root direction (>=3 distinct half-edges => >=4 crossings => 4 <= 2 rho). HC_0 "if" written out in full (§E of T044).
+- I asked for 12 changes to the write-up (PL -> PL*; "a point at 4/3" wrong; new §5 item; two story sentences; Theorem 9 wording + 5-edge version;
+  Theorem 10 definitions of t_C, h_S etc. missing; HC_0 label too strong (no line-by-line second reader, T042 §7.3); display proofs of HT(3/2) and
+  "independence = 3/2"; Theorem 12 nu(empty)=0 and wrong citation of T021; Theorem D(a) wording, (H_A) answer; C-087 row; credits).
+- My T037 wrongly cited T021 for "states supported on the root pair are impossible"; T021 §1(a) is the chain-root acceptance fact.
+- Still open / not done by me: T039 §5 prediction (necklaces on 64 square vertices have h=1 somewhere); #160/#219 t_S; emission-closure LP; alpha_i, beta_i.
+- If there is a next session: first task = find ANY rule K with PL*(3/2) (would prove HT-R(3/2), i.e. G2); then test K^(4) closure on pieces <= 7 vertices.

@@ -1,0 +1,3 @@
+{8: 13, 9: 56, 10: 462}
+instances in certificate files: {10: 462, 8: 13, 9: 56} mismatches with the CHP list (same index, same labelling): 0
+all indices present: True
