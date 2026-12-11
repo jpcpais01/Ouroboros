@@ -1,0 +1,80 @@
+robustly stable (TOL 1e-3): 29  by class {'I.A': 10, 'II.C': 3, 'I.B': 16}
+key       cls          T*    T*/T8       rho    Lf          a          b         h    sympl
+I.A_1     I.A       9.238   1.0000  8.89e-01     4   1.997200  -0.595193  1.00e-02  1.9e-13
+I.B_1     I.B      24.206   2.6203  1.10e-01    10   1.082106  -1.997398  1.00e-02  1.1e-12
+I.B_5     I.B      42.782   4.6313  6.49e-02    18   1.697771   1.553406  1.00e-02  5.5e-12
+I.B_11    I.B      73.662   7.9741  4.03e-02    32  -0.373168  -0.496023  1.00e-02  1.8e-11
+I.A_17    I.A     101.184  10.9534  1.62e-02    44   1.958429   1.302259  1.00e-02  7.9e-11
+I.B_163   I.B     250.941  27.1650  1.16e-02   106  -0.234841  -0.727117  1.00e-02  2.6e-10
+I.B_64    I.B     195.379  21.1502  1.02e-02    82   1.784669  -0.347332  1.00e-02  6.9e-11
+I.A_8     I.A      68.673   7.4341  9.46e-03    28   1.948934  -0.344231  1.00e-02  4.6e-11
+I.A_13    I.A      87.484   9.4703  9.36e-03    36   1.866601   0.418427  1.00e-02  1.9e-10
+I.A_18    I.A     106.147  11.4906  4.22e-03    44   1.996902  -1.729322  1.00e-02  8.0e-10
+I.B_67    I.B     202.524  21.9237  3.57e-03    88   0.330212  -1.872829  5.00e-03  3.8e-10
+I.A_23    I.A     127.900  13.8455  3.44e-03    52   1.992062  -1.849478  5.00e-03  2.7e-10
+I.B_27    I.B     150.759  16.3200  3.28e-03    62   1.957324  -0.844296  5.00e-03  5.0e-10
+I.A_145   I.A     525.201  56.8542  2.25e-03   212   0.997996  -1.588017  5.00e-03  2.5e-10
+I.B_159   I.B     231.523  25.0629  2.21e-03    94   1.987010  -1.802548  5.00e-03  1.5e-09
+I.B_72    I.B     232.431  25.1612  2.09e-03    98   1.998437   1.444864  5.00e-03  6.1e-10
+I.A_15    I.A      98.289  10.6401  1.92e-03    40   1.982982  -1.840927  5.00e-03  3.0e-10
+I.B_61    I.B     188.085  20.3607  1.38e-03    78   1.987887  -0.425944  5.00e-03  9.5e-10
+I.B_69    I.B     220.693  23.8905  1.07e-03    96   1.992589   1.263538  5.00e-03  5.6e-10
+I.A_97    I.A     285.109  30.8637  8.26e-04   124   1.946676   0.421730  5.00e-03  6.3e-10
+I.B_165   I.B     284.916  30.8428  7.07e-04   118   1.995231  -1.441693  5.00e-03  5.7e-08
+II.C_142  II.C    319.125  34.5460  4.94e-04   130   1.980245   1.847140  1.56e-04  7.4e-08
+II.C_164  II.C    402.608  43.5833  4.28e-04   164   1.849213   1.255131  1.56e-04  1.4e-07
+I.A_79    I.A     251.388  27.2133  2.83e-04   104   1.961174   0.742785  1.25e-03  6.1e-08
+I.B_169   I.B     363.374  39.3360  1.82e-04   146   1.970820   1.379793  1.56e-04  6.2e-09
+I.B_40    I.B     203.687  22.0496  8.01e-05    82   1.321840   0.619856  1.56e-04  4.3e-08
+I.B_151   I.B     551.721  59.7250  3.67e-05   222   1.966719  -0.662388  1.56e-04  3.4e-07
+II.C_150  II.C    343.423  37.1763  2.99e-05   138   1.912764   0.605286  1.56e-04  5.7e-07
+I.B_146   I.B     511.775  55.4008  2.16e-05   206   1.996299   1.930523  1.56e-04  2.1e-07
+
+[1] well separated (rho >= 1e-2):
+  class I: n=38, median T* 93.5, median Lf 40, median T*/Lf 2.364, median rho 0.024
+  class II: n=56, median T* 132.1, median Lf 57, median T*/Lf 2.330, median rho 0.022
+
+[2] decomposition of the asymmetry on the well-separated sample (indices a,b real unless quadruplet)
+  class I: {'ee': 7, 'He': 26, 'CQ': 4, 'me': 1}
+  class II: {'He': 20, 'HI': 25, 'CQ': 6, 'eI': 5}
+  well separated class I  n= 34  #elliptic indices 0/1/2 =  10/ 17/  7   p(elliptic index)=0.456  -> independent-pair expectation of EE: 7.1 (observed 7)
+  well separated class II n= 50  #elliptic indices 0/1/2 =  44/  6/  0   p(elliptic index)=0.060  -> independent-pair expectation of EE: 0.2 (observed 0)
+  all resolved   class I  n=282  #elliptic indices 0/1/2 =  56/200/ 26   p(elliptic index)=0.447  -> independent-pair expectation of EE: 56.3 (observed 26)
+  all resolved   class II n=189  #elliptic indices 0/1/2 = 133/ 53/  3   p(elliptic index)=0.156  -> independent-pair expectation of EE: 4.6 (observed 3)
+
+[3] the upper index alone
+  well separated upper index <= 2: class I 8 of 34, class II 5 of 50, Fisher p=0.126
+  all resolved   upper index <= 2: class I 165 of 282, class II 39 of 189, Fisher p=1.35e-16
+
+[4] stable fraction by word length Lf (all resolved, S only)
+  Lf in [  0,  20): class I  3/  9   class II  0/  6
+  Lf in [ 20,  40): class I  3/ 20   class II  0/ 24
+  Lf in [ 40,  80): class I  6/ 67   class II  0/ 71
+  Lf in [ 80,1000): class I 14/199   class II  3/107
+
+[5] class II stable orbits:
+   II.C_164 T*=402.608 rho=4.28e-04 a=1.849213 b=1.255131 h=1.56e-04 sympl=1.4e-07 clo=2.1e-07
+   II.C_150 T*=343.423 rho=2.99e-05 a=1.912764 b=0.605286 h=1.56e-04 sympl=5.7e-07 clo=8.3e-08
+   II.C_142 T*=319.125 rho=4.94e-04 a=1.980245 b=1.847140 h=1.56e-04 sympl=7.4e-08 clo=4.0e-07
+unresolved: 192 (class I 86, class II 106)
+
+[6] proper labels per index (H: >2, E: in (-2,2), I: < -2, m: within 1e-3 of +-2), well separated
+  rho>=1e-2  class I : {'CQ': 4, 'EE': 7, 'EH': 16, 'Em': 1, 'HH': 10}
+  rho>=1e-2  class II: {'CQ': 6, 'EH': 4, 'EI': 2, 'HH': 16, 'HI': 25, 'II': 3}
+  rho>=1e-3  class I : {'CQ': 10, 'EE': 19, 'EH': 49, 'Em': 31, 'HH': 33, 'Hm': 5}
+  rho>=1e-3  class II: {'CQ': 13, 'EH': 16, 'EI': 10, 'Em': 2, 'HH': 28, 'HI': 61, 'II': 12, 'Im': 2, 'mm': 1}
+
+[7] null model "a class-I orbit of length T* is a class-II orbit of length T*/2" (P = Q^2):
+    per-index elliptic fraction p_E and median growth rate g = ln|lambda|max / T* (unstable only), by length; rho >= 1e-3
+  T* in [  0,  50): class II n=  8 p_E=0.143 S=0 g=0.1517 | class I same T*: n= 10 p_E=0.600 S=3 g=0.0764 | class I at 2T*: n= 33 p_E=0.567 S=7 g=0.0296
+  T* in [ 50, 100): class II n= 22 p_E=0.184 S=0 g=0.0744 | class I same T*: n= 23 p_E=0.550 S=4 g=0.0293 | class I at 2T*: n= 61 p_E=0.411 S=6 g=0.0185
+  T* in [100, 200): class II n= 67 p_E=0.057 S=0 g=0.0343 | class I same T*: n= 61 p_E=0.411 S=6 g=0.0185 | class I at 2T*: n= 44 p_E=0.395 S=5 g=0.0072
+  T* in [200, 400): class II n= 46 p_E=0.128 S=0 g=0.0178 | class I same T*: n= 44 p_E=0.395 S=5 g=0.0072 | class I at 2T*: n=  9 p_E=0.250 S=1 g=0.0048
+  T* in [400,1e+09): class II n=  2 p_E=0.250 S=0 g=0.0080 | class I same T*: n=  9 p_E=0.250 S=1 g=0.0048 | class I at 2T*: n=  0 p_E=nan S=0 g=nan
+  rho>=1e-2  growth rate per unit T* of unstable orbits: class I median 0.0289 (n=30), class II median 0.0368 (n=56), Mann-Whitney p=0.0027
+  rho>=1e-3  growth rate per unit T* of unstable orbits: class I median 0.0100 (n=97), class II median 0.0320 (n=142), Mann-Whitney p=4e-11
+
+[8] the lower index: class II has it below -2; what would class II look like if only the upper index counted?
+  rho>=1e-2  upper index < 2-1e-3:  class I   7 of  34 (0.21), class II   5 of  50 (0.10)   Fisher p=0.212
+  rho>=1e-3  upper index < 2-1e-3:  class I  20 of 137 (0.15), class II  22 of 132 (0.17)   Fisher p=0.737
+  all        upper index < 2-1e-3:  class I  27 of 282 (0.10), class II  29 of 189 (0.15)   Fisher p=0.0607

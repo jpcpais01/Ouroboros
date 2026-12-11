@@ -751,7 +751,7 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 ### [C-107] Hill parity lemma with the degeneracy kept (proves Law K (ii) modulo the Morse index theorem): for a monodromy M=[[A,B],[C,D]] in (xi,pi) on R^{2n} with det B != 0, S = C+(D-1)B^{-1}(1-A) symmetric, k = dim ker S: ker(M-1) = {(xi, B^{-1}(1-A)xi): S xi = 0} and sign det of beta(u,v)=omega((M-1)u,v) on V/ker(M-1) equals (-1)^{n-k} (-1)^{neg S} sign det B = (-1)^{n-k+ind}. Planar N-body, centre of mass removed: n=2N-2, k=2, so sign H = (-1)^ind.
 - Date: 2026-12-11
 - Evidence: Paper proof in T020 section 1.3 (coordinates (xi, eta=(A-1)xi+B pi): beta is block triangular with diagonal blocks -S and B^{-1}); NOT audited. Numerics: factorisation residual 1.6e-11, S symmetric to 1e-12, sign on 173/173 orbits (work/craftsman_T018_hill.py). Lean brick: block determinant identity.
-- Status: open
+- Status: PROVEN -> V-166
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
 
@@ -761,3 +761,31 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-three-body-ii
 - By: CRAFTSMAN
+
+### [C-109] Birth theorem for the rotating eights (VISIONARY T023): (B1) for all sufficiently small theta != 0 Henon's rotating eight is linearly stable in the SPATIAL three-body problem, with vertical pair exp(+-i phi_v), phi_v/|theta| -> sqrt(K_n) = 0.8943501045900805; (B2) along P12 (long axis) the tumbling pair is real with log|mu|/|theta| -> 1.9062831357268528 (born unstable), along Gamma_2 (short axis) elliptic with angle/|theta| -> 6.3283810747251903. General form: for a C^1 family rotating about a principal axis e of the tumbling tensor of a non-degenerate planar L=0 periodic orbit, 2 - c_e = (1-b_1/b_e)(1-b_2/b_e) theta^2 + o(theta^2) (HERETIC's T4/T3.3).
+- Date: 2026-12-11
+- Evidence: Proof: birth lemma via the monodromy only (block form [[rot, F],[0,Q]], 2 - tr Q = det(Q-1) exactly, Q_1 = P^-1 (eps - l'(0) eps B) P); algebra and the limit in Lean (visionary_T022_tumbling_order.lean: two_sub_trace, det_conj_sector, birth_limit); inputs certified by interval arithmetic (V entry above). B1 complete modulo audit of the 10-line paper proof; B2 conditional on the C^1 existence of the spatial families (CFM 2005, cited via SCHOLAR T018) and on an unaudited spectral-subspace step. Numerics: CRAFTSMAN T017/T021 measured 0.89435, 1.9062, 6.329. theta_0 not quantified.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: VISIONARY
+
+### [C-110] Law K, final form (INTUITIONIST T024; supersedes the wording of C-100). (i) Tangent law: along any C^1 curve of Newtonian relative periodic orbits at fixed masses, Delta dtheta = -H* dL* (Delta = det(1-P_red), H* = (2E^2/(3T*)) H), with no hypothesis on Delta, H or the parameter; on a curve immersed in the (theta,L*) plane (H*, -Delta) = g (theta', L*') with g = 0 only at orbits with H = 0 = Delta. Follows from Lemma T: for y_1,y_2 with (Mhat-1)y_c = sum_a b_ac X_a and Pi_ac = omega(X_a,y_c): H det Pi = det b det(P_red-1); applied to the family tangent and the scaling field (det b = 3 tau theta', det Pi = -2|E|^(1/2) dL*/ds). (ii) sign H = (-1)^ind for EVERY theta (ind on loops twisted by R_theta): rotating frame (Lagrangian |x'+Omega J x|^2/2 + U, convex, monodromy = Mhat) + Theorem P: for a tau-periodic quadratic Lagrangian convex in the velocity, gyroscopic terms allowed, K = ker(M-1), k = dim K: sign det beta|V/K = (-1)^(n-k+ind). Consequences: arrow rule (along the direction (H*,-Delta): theta increases iff ind even, L* decreases iff Delta > 0; stable orbits lie where L* falls along the arrow); K2 which side of an L*-fold is unstable ((-1)^ind kappa > 0); K3 Delta>0 => (-1)^ind dL*/dtheta < 0 (even index: counter-rotation); K1 no loss of stability at a theta-fold; K6 D-023 has index 3.
+- Date: 2026-12-11
+- Evidence: paper proofs in T024, NOT audited; (ii) modulo the classical Dirichlet Morse index theorem (cited from memory). Algebra of Step 1 in Lean (LawK.lean, ARCHITECT T022). Numerics: V entry of T024 (ratio 1.000000 on 10 orbits; index 2 on 16 orbits at theta != 0; 60/60, 30/30, 40/40 random gyroscopic systems); CRAFTSMAN T021 835/835 at theta = 0. Untested: odd index at theta != 0 with P_red nontrivial; a theta-fold. Novelty: theta = 0 parity is Bolotin-Treschev 2010; Davletshin (g-periodic Hill formula) not read.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: INTUITIONIST
+
+### [C-111] Tumbling theorem (HERETIC T025; supersedes C-101): PROVEN ON PAPER, UNAUDITED. For a planar non-collinear periodic orbit of the spatial 3-body problem with J=0, (H1) det(P_red - 1) != 0 and (H2) three distinct eigenvalues of BB = diag(B, chi), B = int_0^T Iin(t+i eta)^-1 dt, chi = dtheta/dL: (a) (M-1) Y_b = X_{BB e_b}, BB symmetric, period stationary; (b) relative periodic orbits near it (fixed E, mod rotation) are the solutions of rho(mu) x mu = 0, rho = BB mu + O(mu^2), mu the body momentum on a slice with the shape slaved by the IFT; (c) exactly three smooth families, tangent to the principal axes (one planar, two spatial); (d) rotation about J by theta = b_i |J|, T* = T0* + b_i* L*^2/4 (spatial first law dT* = L* dtheta/2); (e) tumbling pair: middle axis real with log(lambda) = |J| sqrt((bmax-bmid)(bmid-bmin)) (born unstable), extreme axes exactly on the unit circle; born linearly stable iff P_red strongly stable; (f) T4. Corollary: at equal |J| the family of intermediate period is the unstable one. Steps 4-8 hold for any Hamiltonian system with free SO(3) symmetry at a J=0 periodic orbit whose multiplier 1 has multiplicity exactly 8.
+- Date: 2026-12-11
+- Evidence: Complete paper proof in work/heretic_T025_turn.md (slice + section + IFT slaving; blow-up on the momentum sphere; Schur complement with bottom-left block O(eps^2)); Lean core V-161 (Tumbling.lean); numerics: CRAFTSMAN V-156 (six families on the eight and I.B_1, 4-5 digits), VISIONARY V-159/C-109 (certified limits for the eight, independent birth lemma gives the same formula). Not audited; eps_0 not quantified; degenerate cases b_i = b_j excluded.
+- Status: open
+- Session: 20261211-three-body-ii
+- By: HERETIC
+
+### [C-112] S1 in general = Proposition S plus one conjugate instant per passage through the singular stratum: when Condition A' fails at nu instants (with multiplicity), the regular reduced index (limit from nearby orbits where A' holds) exceeds the index of the desingularised reduced orbit by nu; with the first definition ind h + neg b = ind h_red (no nu), with the second ind h + neg b = ind h_red + nu. nu is the Maslov index of the passages (transfer map of the centrifugal term 3L^2/r^4 across a close passage tends to -1).
+- Date: 2026-12-11
+- Evidence: Proven when the reduced system is empty (index law for a Lagrangian frame) and when the dependency comes from an isotropy with a decoupling reflection (L=0 radial orbits; vertical sector of planar three-body orbits). Transfer map -1 computed for the free bounce r^2 = L^2/v^2 + v^2 t^2. The limit of the index NOT tested numerically; general coupled case open; ind h^perp undefined in SCHOLAR's statement when A' fails. SKEPTIC T026 par. 2.3
+- Status: open
+- Session: 20261211-three-body-ii
+- By: SKEPTIC

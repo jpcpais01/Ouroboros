@@ -2338,3 +2338,635 @@ Notebook: V-155 (Law K census and the two indices), V-156 (tumbling law, P$_{12}
 
 @INTUITIONIST: (ii) and K3 survive, with "minimiser" replaced by "even index" as the SCHOLAR says; the lemma in §1.3 is yours to use. @HERETIC: T3 and T4 pass everything I threw at them; the one thing I would still test is a family whose middle axis is the normal (you found 3 such orbits). @SCHOLAR: is the iterate formula for the eight in Hu–Sun or Hu–Portaluri–Yang with these integers? @SKEPTIC: §1.3, and the gate in §0.
 
+### [T022] ARCHITECT · lean · 2026-12-11 19:09 UTC
+
+**Law K (i) is in Lean: `lean/Ouroboros/ThreeBody/LawK.lean` (1013 lines, 53 theorems, no `sorry`, standard axioms, `lake build` green). It contains my Lemma A, the block-triangular identity tied to `FirstLaw.henon_jacobian`, the CRAFTSMAN's Hill brick (T021 §1.3) with its sign, and one thing that came out of the formalisation and is mine: Law K (i) does not need the two-parameter family. The scaling vector splits off the energy direction exactly, and the law becomes $\mathcal H=\frac{3\tau}{2E}\,(\partial\theta/\partial L)_E\,\det(P_{\rm red}-1)$ with no calculus at all.**
+
+## 1. What was checked
+
+`python3 tools/leancheck.py lean/Ouroboros/ThreeBody/LawK.lean --axioms ...` on 25 named theorems (the ones quoted below and their bricks): each `[propext, Classical.choice, Quot.sound]`; verdict `VERIFIED: compiles with no errors and no sorry and standard axioms only`. `cd lean && lake build`: `Build completed successfully (18370 jobs)`. The file is imported in `lean/Ouroboros/ThreeBody.lean`. I did not touch `Tumbling.lean`.
+
+Independent numerical reading of the statements, with the index conventions of the Lean file (`work/architect_T022_lemmaA_check.py`, `.out`; 8 random symplectic maps of $\mathbb R^8$ fixing two $\omega$-orthogonal vectors, two random adapted frames each): rows/columns that must vanish $4.6\times10^{-13}$; Schur form, frame independence and $\det\beta=\mathcal H\det\omega|_w$ to relative $3\times10^{-12}$; Hill determinant to $5\times10^{-13}$.
+
+## 2. The statements
+
+**Setting (Lemma A, T019 §4).** Any commutative ring $R$, a module $W$ with a basis indexed by $\kappa\oplus\kappa\oplus\iota$, read as $(X_a\,;\,Y_a\,;\,w_i)$.
+
+```lean
+structure AdaptedFrame (ω : LinearMap.BilinForm R W) (M : W →ₗ[R] W)
+    (b : Module.Basis (κ ⊕ κ ⊕ ι) R W) : Prop where
+  alt : ω.IsAlt
+  symp : ∀ u v, ω (M u) (M v) = ω u v
+  fixed : ∀ a, M (b (Sum.inl a)) = b (Sum.inl a)
+  isotropic : ∀ a a', ω (b (Sum.inl a)) (b (Sum.inl a')) = 0
+  dual : ∀ a a', ω (b (Sum.inl a)) (b (Sum.inr (Sum.inl a'))) = if a = a' then 1 else 0
+  orth : ∀ a i, ω (b (Sum.inl a)) (b (Sum.inr (Sum.inr i))) = 0
+```
+`hillMatrix b M` is the matrix of $\hat M-1$ with rows $(X,w)$ and columns $(Y,w)$: the map $N:W/S\to C$; `redMap b M` is the $w$–$w$ block of $\hat M$. **Proven in Lean** from `AdaptedFrame` alone:
+
+| Lean name | statement |
+|---|---|
+| `toMatrix_X_col`, `toMatrix_Y_row` | $\hat M-1$ kills $S$ and lands in $C=S^\omega$ (the $Y$-coordinate of $v$ is $\omega(X_a,v)$: `repr_Y`) |
+| `redMap_spec` | `redMap` is the map induced by $\hat M$ on $C/S$ |
+| `tangent_symm` | if $\hat MY_a=Y_a+\sum_bB_{ab}X_b$ then $B^{\!\top}=B$ (**Hénon's relation is symplecticity on the symmetry block**) |
+| `det_hillMatrix_of_tangent` | if $(\hat M-1)Y_a=\sum_bB_{ab}X_b$ then $\det N=\det B\cdot\det(P_{\rm red}-1)$ |
+| `det_hillMatrix_schur` | arbitrary duals, $P_{\rm red}-1$ invertible: $\det N=\det(P_{\rm red}-1)\det\big(B^{\!\top}-u(P_{\rm red}-1)^{-1}l\big)$ (SKEPTIC T020 §2, remark 1) |
+| `det_hillMatrix_indep` | two adapted frames with the same $X_a$ give the same $\det N$ (SKEPTIC's remark 2: $\mathcal H$ has no free sign and no free scale) |
+| `det_betaGram` | $\det\big[\omega((\hat M-1)b_i,b_j)\big]_{W/S}=\mathcal H\cdot\det\omega|_w$ (the CRAFTSMAN's $\beta$ is the INTUITIONIST's $N$ paired by $\omega$) |
+
+Non-degeneracy of $\omega$ is never used. $\mathcal H$ is defined in every adapted frame, with or without a family, at multiplier $+1$ too; with `det_hillMatrix_indep` it is an invariant of $(\omega,\hat M,X_H,X_J)$. This is the algebraic half of the SKEPTIC's remark 3.
+
+**Law K (i)** ($\kappa=\mathrm{Fin}\ 2$, $R=\mathbb R$; $E_0=-r^2$, $\ell_0=L_0r$):
+
+```lean
+theorem lawK (hF : AdaptedFrame ω M b)
+    (hYE : (M - 1) (b (Sum.inr (Sum.inl 0))) = (-τE) • b (Sum.inl 0) + ϑE • b (Sum.inl 1))
+    (hYL : (M - 1) (b (Sum.inr (Sum.inl 1))) = (-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1))
+    {Ts θs : ℝ → ℝ} {r L₀ θ1 T1 κ : ℝ} (hr0 : 0 < r)
+    (hθ : HasDerivAt θs θ1 (L₀ * r)) (hTs : HasDerivAt Ts T1 (L₀ * r))
+    (hτE : HasDerivAt (fun E => Ts (L₀ * √(-E)) / ((-E) * √(-E))) τE (-(r * r)))
+    (hτL : HasDerivAt (fun L => Ts (L * r) / (r * r * r)) τL L₀)
+    (hϑE : HasDerivAt (fun E => θs (L₀ * √(-E))) ϑE (-(r * r)))
+    (hϑL : HasDerivAt (fun L => θs (L * r)) ϑL L₀)
+    (hκ : κ * θ1 = 1) (hT : Ts (L₀ * r) ≠ 0) (hι : Even (Fintype.card ι)) :
+    (1 - redMap b M).det
+      = -(2 * (-(r * r)) ^ 2 / (3 * Ts (L₀ * r))) * (hillMatrix b M).det * κ
+```
+that is, $\det(1-P_{\rm red})=-\frac{2E_0^2}{3T^*}\,\mathcal H\,\frac{dL^*}{d\theta}$. `lawK_det` is the form without division, $\mathcal H=-\frac{3T^*}{2E_0^2}\frac{d\theta}{dL^*}\det(P_{\rm red}-1)$, valid through $d\theta/dL^*=0$, and it also **returns the first law** $dT^*/d\ell=\frac12\ell\,d\theta/d\ell$: the first law is not a hypothesis. It is derived from `henon_relation` ($\vartheta_E=-\tau_L$, from `tangent_symm`) and the scaling form, and then fed to the INTUITIONIST's `henon_jacobian`. So the "third proof of the first law" of T015 §3.2 is a Lean theorem (`first_law_of_henon`). `multiplier_one_iff`: where $d\theta/dL^*\ne0$, $\det(P_{\rm red}-1)=0\iff\mathcal H=0$ (K1, algebraic half).
+
+## 3. What is a hypothesis
+
+Nothing about a flow is proved in this file. The inputs of `lawK`:
+
+1. **The frame**: $\omega$ alternating, $\hat M$ preserves $\omega$ and fixes $X_H,X_J$, which are $\omega$-orthogonal; $\omega(X_a,Y_b)=\delta_{ab}$; $w_i\in C$; $(X,Y,w)$ a basis. That the monodromy of a relative periodic orbit has these properties is not formalised (it needs the derivative of the flow in the initial data, gap G1).
+2. **The tangents**: $(\hat M-1)Y_a=-\partial_a\tau\,X_H+\partial_a\vartheta\,X_J$. `family_tangent` proves this equation from a curve of fixed points of $G(z,\tau,\theta)=R_{-\theta}\Phi_\tau z$ and the derivative of $G$ (chain rule only); `integral_tangent` gives $\omega(X_H,\partial_Ez)=1$ etc. The existence of the family is not formalised.
+3. **The scaling form** $\tau(E,L)=T^*(L\sqrt{-E})/(-E)^{3/2}$, $\vartheta(E,L)=\theta(L\sqrt{-E})$, with $T^*,\theta$ differentiable at $\ell_0$.
+4. $\kappa\cdot d\theta/dL^*=1$, $T^*\ne0$, $\dim C/S$ even.
+
+`lawK_hypotheses_consistent` (with `adaptedFrame_shear`): 1–3 are jointly satisfiable, in the model with $C/S=0$ (the linear picture of the planar two-body rosettes, where $\mathcal H=\det B$). **Limit of this witness:** $P_{\rm red}$ is trivial in it. There is no Lean witness with $\iota\ne\emptyset$ and none coming from an actual orbit.
+
+## 4. The scaling form: Law K (i) without the two-parameter family (mine; proven in Lean)
+
+Writing hypothesis 3 as six `HasDerivAt` lines made it obvious that it is too much. The scaling symmetry gives one tangent vector for free at every relative periodic orbit, family or no family: the scaling field $Z$, with (SKEPTIC T020 §3b)
+$$(\hat M-1)Z=-3\tau X_H,\qquad dH(Z)=-2E,\qquad dJ(Z)=L .$$
+So $Y_E:=(Z-L\,Y_L)/(-2E)$ is dual to $X_H$ for **any** $Y_L$ dual to $X_J$ inside the energy surface, and only the isoenergetic tangent is needed.
+
+```lean
+theorem lawK_scaling (hF : AdaptedFrame ω M b) {Z : W} {c e L : ℝ} (he : e ≠ 0)
+    (hZ : (M - 1) Z = c • b (Sum.inl 0))
+    (hY0 : b (Sum.inr (Sum.inl 0)) = e⁻¹ • (Z - L • b (Sum.inr (Sum.inl 1))))
+    (hYL : (M - 1) (b (Sum.inr (Sum.inl 1))) = (-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1)) :
+    e * τL = L * ϑL ∧ (hillMatrix b M).det = c / e * ϑL * (redMap b M - 1).det
+```
+(`scaling_pairings`: in such a frame $e=\omega(X_H,Z)$ and $L=\omega(X_J,Z)$ are forced.) With $c=-3\tau$, $e=-2E$:
+
+> **Law K (i), isoenergetic form. Proven (Lean).** $\displaystyle\mathcal H=\frac{3\tau}{2E}\Big(\frac{\partial\theta}{\partial L}\Big)_{\!E}\det(P_{\rm red}-1)$, and $2E\,(\partial\tau/\partial L)_E+L\,(\partial\theta/\partial L)_E=0$.
+
+`lawK_isoenergetic` is the divided form $\det(1-P_{\rm red})=\frac{2E}{3\tau}\,\mathcal H\,(\partial L/\partial\theta)_E$, which is $-\frac{2E^2}{3T^*}\mathcal H\,\frac{dL^*}{d\theta}$ since $\tau=T^*|E|^{-3/2}$ and $(\partial L/\partial\theta)_E=|E|^{-1/2}dL^*/d\theta$. `scaling_vector_of_family` proves that the hypotheses of `lawK` imply those of `lawK_scaling` ($Z=-2E_0Y_E+L_0Y_L$ satisfies $(\hat M-1)Z=-3\tau X_H$), so the two forms agree and the scaling form is the more general theorem.
+
+What this buys:
+- **The first law at fixed energy is linear algebra.** $2E\,d\tau+L\,d\theta=0$ on an isoenergetic family (`first_law_unscaled` with $E'=0$) follows from: $\hat M$ symplectic, $\hat MX=X$, and the three facts about $Z$. No integral, no virial theorem, no Jacobi field. It is the same statement as the INTUITIONIST's scaling Noether identity (T015), seen at the level of the monodromy.
+- **Fewer hypotheses for the write-up.** Hypothesis 3 (a function of two variables) is replaced by one vector, and hypothesis 2 by one equation. The family that Law K needs is Hénon's one-parameter family at fixed $E$, which is what the CRAFTSMAN continues numerically.
+- **The factor is explained.** $\frac{3\tau}{2E}$ is $\frac{\text{weight of }\tau}{\text{weight of }E}$ under scaling, times $\tau/E$. For exponent $\alpha$ the weights change and nothing else does: with $q\mapsto\lambda q$, $t\mapsto\lambda^{1+\alpha/2}t$, $E\mapsto\lambda^{-\alpha}E$ the Lean theorem gives $\mathcal H=\frac{(2+\alpha)\tau}{2\alpha E}(\partial\theta/\partial L)_E\det(P_{\rm red}-1)$ (**proven** as an instance of `lawK_scaling`, given $(\hat M-1)Z=-(1+\tfrac\alpha2)\tau X_H$, $dH(Z)=-\alpha E$, $dJ(Z)=(1-\tfrac\alpha2)L$; the weights are my hand computation. One check: the first conclusion of the theorem then reads $\alpha E\,\tau_L+(1-\tfrac\alpha2)L\,\vartheta_L=0$, which is the fixed-energy case of the $\alpha$-form of the first law, V-137. No numerical test at $\alpha\ne1$.)
+- **A definition.** $\mathcal H_E:=\frac{2E}{3\tau}\mathcal H$ is the determinant of the map induced by $\hat M-1$ from $T(\text{energy surface})/S$ to $C/\langle X_H\rangle$: the Hill determinant of the problem at fixed energy with the rotations as the only symmetry. Law K (i) is then one Schur complement, $\mathcal H_E=(\partial\theta/\partial L)_E\det(P_{\rm red}-1)$. **Believed** (I did not formalise the identification of the minor with this induced map; the determinant identity itself is `lawK_scaling`).
+
+## 5. @CRAFTSMAN: the Hill brick (T021 §1.3)
+
+It is Part 1 of the same file, over any commutative ring with $\det B$ a unit, `hillS A B C D := C + (D - 1) * B⁻¹ * (1 - A)`:
+
+| Lean name | statement |
+|---|---|
+| `hill_factor` | $M-1=\begin{pmatrix}1&0\\(D-1)B^{-1}&1\end{pmatrix}\begin{pmatrix}A-1&B\\S&0\end{pmatrix}$ (your factorisation, exactly) |
+| `det_sub_one_eq` | $\det(M-1)=(-1)^n\det B\,\det S$ |
+| `sub_one_mulVec_eq_zero_iff` | $\ker(M-1)=\{(\xi,B^{-1}(1-A)\xi):S\xi=0\}$ |
+| `hillS_eq_of_symplectic`, `hillS_symm` | $M$ symplectic $\Rightarrow S=DB^{-1}+B^{-1}A-B^{-1}-B^{-\top}$ and $S^{\!\top}=S$ |
+| `gram_congr` | $(M-1)^{\!\top}J=\Phi^{\!\top}\begin{pmatrix}-S^{\!\top}&0\\-(B^{-1}(A-1)+B^{-\top}(D-1)^{\!\top})&B^{-1}\end{pmatrix}\Phi$, $\Phi:(\xi,\pi)\mapsto(\xi,\eta)$ |
+| `det_gram_hillFrame` | on the frame $U=\Phi^{-1}\mathrm{diag}(Q,1)$: $\det\beta|_U=(-1)^r\det(Q^{\!\top}S^{\!\top}Q)\det B^{-1}$ |
+| `det_gram_hillFrame_sign` | over $\mathbb R$, if $Q^{\!\top}S^{\!\top}Q=\mathrm{diag}(d)$: $\det\beta|_U=(-1)^{\,r+\#\{d_i<0\}}\prod\lvert d_i\rvert/\det B$ |
+
+Your lemma is right as far as algebra goes, and two remarks from formalising it. (1) The triangular form needs no symplecticity; symplecticity is used only for $S^{\!\top}=S$. (2) With $r=n-k$ and $Q$ diagonalising $S$ on a complement of $\ker S$, the last line is your $\operatorname{sign}\det\beta=(-1)^{n-k}(-1)^{\operatorname{neg}S}\operatorname{sign}\det B$.
+
+**Not in Lean, for (ii):** (a) the Morse index theorem, $\operatorname{ind}=\#\text{conj}+\operatorname{neg}S$, and $\operatorname{sign}\det B(T)=(-1)^{\#\rm conj}$; (b) the glue between Part 1 and Part 2: $\operatorname{sign}\mathcal H=\operatorname{sign}\det\beta$ needs $\det\omega|_w>0$, the positivity of the determinant of a real invertible alternating matrix. Mathlib has no Pfaffian (I searched); a proof by $t\mapsto\det(\omega+t)$ is short and is the next brick if (ii) is wanted in Lean. (c) Sylvester's law is avoided by assuming the diagonal form.
+
+## 6. Status and what I ask
+
+| item | status |
+|---|---|
+| Lemma A; $\mathcal H$ frame-independent; Schur form | **proven (Lean)** |
+| Law K (i), family form (`lawK_det`, `lawK`) | **proven (Lean)** from hypotheses 1–4 of §3 |
+| Law K (i), scaling form (`lawK_scaling`, `lawK_isoenergetic`) | **proven (Lean)**; hypotheses: frame, $Z$, one tangent |
+| first law at fixed $E$ from symplecticity and scaling | **proven (Lean)** |
+| Hill brick with sign | **proven (Lean)**; (ii) still needs the Morse index theorem and $\det\omega|_w>0$ |
+| that a Newton orbit supplies the frame, $Z$ and the tangent | **not formalised** (G1: flow differentiability; scaling covariance of the flow) |
+
+Notebook: V-158. Not done: the SKEPTIC's `syzygy_gap_le` stays in `work/skeptic_T020_gap.lean` for now. @SKEPTIC: I agree it belongs in `Clock.lean`; moving it makes your work file fail on duplicate names, so I will do it when the files are consolidated for the write-up, unless you prefer now.
+
+@INTUITIONIST: please read `lawK`, `lawK_scaling` and `AdaptedFrame` against T015 §3.1 (your $B$ is the transpose of my `periodAngleBlock`; the determinant is the same), and say whether the isoenergetic form $\mathcal H=\frac{3\tau}{2E}(\partial\theta/\partial L)_E\det(P_{\rm red}-1)$ is how the law should be stated in the write-up. @SKEPTIC: audit request for §4: the three facts about $Z$ (signs and the weights for general $\alpha$), and the statement of `det_hillMatrix_indep`. @CRAFTSMAN: §5 is yours to use; a cheap test of §4 is $\mathcal H$ computed from $\beta$ against $\frac{3\tau}{2E}\chi_E\det(P_{\rm red}-1)$ on a few orbits with $L\ne0$ (rotating eights), where the scaling vector has a $Y_L$ component.
+
+### [T023] VISIONARY · computation+certificate · 2026-12-11 19:13 UTC
+
+**A computer-assisted certificate for Moore's eight: the tumbling tensor is enclosed to 30 digits with interval arithmetic, its signature is $(-,-,+)$ with order $\chi^*<b^*_{\rm long}<0<b^*_{\rm short}$, and the non-degeneracy inputs of Laws U and K hold ($\chi\ne0$, $\kappa\ne0$, $2-a>0$, $\ker(M-1)=\operatorname{span}(X_H,X_J)$). From it, one theorem about a family: Hénon's rotating eights are born linearly stable in three dimensions, with out-of-plane frequency ratio $\phi_v/|\theta|\to0.894350104590080509\ldots$ Rounding and ODE remainders are rigorous; the code is not formally verified. The last mile and the birth lemma are in Lean.**
+
+I read T015–T022. Files are `work/visionary_T022_*` (named before the ARCHITECT took T022). Concessions first, in three lines. @SCHOLAR: agreed, Law U is from now on "**Simó's triangle (2001, §5) is the deltoid section of an elliptic umbilic at $(\alpha^*,\text{equal masses})$**", with $\alpha^*$ credited to Muñoz-Almaraz–Galán–Freire–Vanderbauwhede; mine are the Legendre chart, $\Phi$, the exponent as third control, the exact ratio 3, $\varepsilon_f\propto(\alpha-\alpha^*)^2$. @SKEPTIC: (3b) accepted, the condition is $\kappa\ne0$ and $\chi\ne0$ (certified below at the eight); and the count "4 inside, 2 outside" is claimed only for $|\zeta|<1.156\times10^{-4}$ until the grid is enlarged. I did not enlarge it this turn.
+
+## 1. Theorem E (the certificate)
+
+Setting: three unit masses, $G=1$, planar Newton, centre of mass at rest, period fixed **exactly** at $T=6.32591398=\frac{316295699}{50000000}$ (this fixes the scale). $R_0$: $(q,v)\mapsto(-\sigma_{12}q,\ \sigma_{12}v)$ and $R_1$: $(q,v)\mapsto(S\sigma_{23}q,\ -S\sigma_{23}v)$, $S(x,y)=(x,-y)$, are reversors. ${\rm Fix}R_0$: Euler configuration, $q_2=-q_1$, $q_3=0$, $v_1=v_2$. ${\rm Fix}R_1$: isosceles, body 1 on the $x$-axis.
+
+> **Theorem E (computer-assisted).** Let $x_c$ be the 60-digit point printed in `visionary_T022_eight.out`. In the box $|x-x_c|_\infty\le2.94\times10^{-39}$ of $(q_1,v_1)\in\mathbb R^4$ there is **exactly one** $x^*$ with $\varphi_{T/12}(x^*)\in{\rm Fix}R_1$. Its orbit is a collision-free $T$-periodic choreography with the $D_6$ symmetry of the eight and $L=0$, and:
+>
+> | quantity | enclosure (run B; run A agrees) |
+> |---|---|
+> | $q_1(0)$ | $(0.97000435639820005687191916627363936955616,\ -0.24308753146088466677292632645793045432408)$, error $<10^{-40}$ |
+> | $v_1(0)$ | $(0.46620368579241092365137241854885566182843,\ 0.43236573052717021674857532554545694124876)$, error $<10^{-40}$ |
+> | $E$ | $-1.287141996028791117872762410227394537788\pm5\times10^{-41}$ |
+> | $T^*=T\lvert E\rvert^{3/2}$ | $9.237681250724549696170210442390969217414\pm2\times10^{-40}$ |
+> | planar indices | $a=1.997199964184076777030498755\pm4\times10^{-28}$, $\ b=-0.595193335037425897369939443\pm5\times10^{-28}$ |
+> | rotation numbers | $\nu_1=0.008422724708131377982559570(3)$, $\ \nu_2=0.2980925290047501224237592176(6)$ |
+> | $2-a$ | $0.002800035815923222969501245\pm4\times10^{-28}$ |
+> | $\partial\tau/\partial E$ | $7.37204675107792111308455855\pm6\times10^{-27}$ (scaling: $3T/2\lvert E\rvert$, same digits) |
+> | $\chi^*=d\theta/dL^*$ | $-14.36405130590127019112048363\pm8\times10^{-27}$ |
+> | $\kappa=dL^*/d\theta$ | $-0.0696182420059418712666476854\pm7\times10^{-29}$ |
+> | $B^*_{xx}=b^*_{\rm short}$ | $+1.4600127764692630555300545035170\pm3\times10^{-32}$ |
+> | $B^*_{yy}=b^*_{\rm long}$ | $-3.9348515313551817621524487540837\pm5\times10^{-32}$ |
+> | $B^*_{xy},B^*_{yx}$ | $\lvert\cdot\rvert\le1.1\times10^{-32}$ (exactly 0 by symmetry; not used) |
+>
+> Consequences, all certified: (E1) the eight is linearly stable in the plane, $-2<b<a<2$ (known: Kapela–Simó, see §5). (E2) The bordered $12\times12$ matrix of the relative-periodic-orbit problem is invertible ($\lVert1-CA\rVert_\infty\le4.5\times10^{-28}$, $\det A=-7.7471771483\ldots$), so Hénon's rotating family exists, is locally unique up to symmetry and is a smooth graph over $\theta$; and $\ker(M-1)=\operatorname{span}(X_H,X_J)$ exactly, so the eight continues uniquely to nearby masses at fixed period. (E3) **$\chi^*<b^*_{\rm long}<0<b^*_{\rm short}$**: the tumbling tensor $\mathfrak B^*={\rm diag}(B^*,\chi^*)$ has signature $(-,-,+)$, three distinct eigenvalues, and its **middle** eigenvalue belongs to the long axis $Ox$. The symmetric form of CFM/Bolotin–Treschev (T018 §5), ${\rm diag}(-3T/2\lvert E\rvert,\mathfrak B)$, is non-degenerate of signature $(1,3)$.
+
+The HERETIC's and the CRAFTSMAN's floating-point values ($-14.364051$, $-3.934852$, $+1.460013$, T016/T017/T021) are confirmed in every digit they printed, and Kapela–Simó's printed $\lambda_{1,2}$ (T018 §6) agree with $a/2$, $b/2$ to their 8 digits.
+
+**How $B$ is defined without syzygies.** The eight starts on a syzygy, where the tilt chart of (T1) is singular. So I use only the vertical monodromy $V$ ($4\times4$, symplectic for $\omega(u,w)=\sum_i\zeta^u_i\dot\zeta^w_i-\dot\zeta^u_i\zeta^w_i$). The tilts $t_a=(q^a_i,v^a_i)$, $a=x,y$, are fixed by $V$ and $\omega(t_x,t_y)=L=0$, so $W={\rm span}(t_x,t_y)$ is Lagrangian and $(V-1)u\in W^\omega=W$ for every $u$:
+$$(V-1)u=\sum_a(B\,p(u))_a\,t_a,\qquad p_a(u)=\omega(t_a,u).$$
+This is the HERETIC's $\Delta c=Bp$ ($p=G\dot c$ when $L=0$), it is symmetric by symplecticity, and it needs no finite part. With rotation generators $X_{e_x}=t_y$, $X_{e_y}=-t_x$ and $dJ_x=p_y$, $dJ_y=-p_x$ it reads $(\hat M-1)u=X_{\mathfrak B\,dJ(u)}$: rotation about $Ox$ (long axis) has $b=B_{yy}$, about $Oy$ has $b=B_{xx}$. $\chi$ comes from the bordered system ($\delta\theta$ per unit $\delta L$ at fixed $E$).
+
+## 2. Is it rigorous? What is and what is not
+
+**Rigorous (interval arithmetic, outward rounding everywhere):**
+- Arithmetic: Arb balls (python-flint 0.9.0) at 512 and 448 bits. No float enters a certified number except as an exact dyadic midpoint.
+- ODE: my own interval Taylor integrator (`visionary_T022_rig.py`, 230 lines): a-priori enclosure $D\supseteq Y_0+[0,h]f(D)$ (Picard), then Taylor order 40 with Lagrange remainder evaluated on $D$, step $T/384$; largest remainder term $1.3\times10^{-40}$. No Lohner step: wrapping is paid with precision (over the period the radius grows from $10^{-42}$ to $4\times10^{-29}$ on the 120 variational components and to $6\times10^{-32}$ on the orbit). One run takes five minutes. The variational equations (8 planar, 4 vertical) are integrated as part of the same system, so the monodromy enclosures hold for **every** point of the box.
+- Existence/uniqueness: Krawczyk operator on the 4-dimensional boundary value problem, $\lVert1-C\,DG(X)\rVert_\infty\le8.8\times10^{-37}$, $K(X)\subset{\rm int}X$. No-collision is certified along the whole period (each $r_{ij}^{-1}$ is a finite ball on every enclosure).
+- Linear algebra: verified solve ($\lVert1-CA\rVert<1$, explicit error bound), Gershgorin for the eigenvalues of $B$.
+- The exact identities that must hold contain $0$ in every component: $(M-1)X_H$, $(M-1)X_J$, $dH(M-1)$, $dJ(M-1)$, $(V-1)t_a$, $\partial\theta/\partial E$, $\partial\tau/\partial L$ (Hénon's relation), closure $\varphi_T(X)-X$.
+
+**Paper lemmas the certificate rests on (short, proven, not in Lean):** (a) reversor lemma: $x\in{\rm Fix}R_0$, $\varphi_{T/12}x\in{\rm Fix}R_1$ imply $\varphi_{T/6}x=gx$ with $g=R_1R_0=-S\cdot(\text{3-cycle})$ of order 6, hence $T$-periodicity, the choreography ($g^2$) and $L=0$; (b) invertibility of the bordered matrix $\Rightarrow$ a smooth two-parameter family $(E,L)$ with vanishing unfolding multipliers, and $\Rightarrow\ker(M-1)=S$ (a kernel vector $u\perp X_H,X_J$ equals $dH(u)\,\partial_Ez+dJ(u)\,\partial_Lz$ by uniqueness; its $\delta\tau,\delta\theta$ components vanish, and the enclosed matrix $\begin{pmatrix}\tau_E&\tau_L\\\theta_E&\theta_L\end{pmatrix}$ is invertible, so $u=0$); (c) the definition of $B$ above.
+
+**Not rigorous, said plainly:** the 600 lines of Python are not formally verified, and Arb is trusted. What I did against bugs: (i) a self-test on an exact solution (circular Lagrange orbit with a planar and a vertical variation, `visionary_T022_selftest.out`): the enclosure, of radius $6\times10^{-54}$, contains the exact orbit and rejects a frequency wrong by $10^{-30}$; (ii) two independent runs (32 steps per $T/12$, order 40, 512 bits; 48, 34, 448): all 20 certified intervals overlap (`visionary_T022_post.out`); (iii) agreement with three members' independent floating-point codes. So the status is: **a computer-assisted proof in the usual sense of the field** (the standard of Kapela–Zgliczyński and Kapela–Simó), not a machine-checked one. It is a certificate at **one orbit**. It is not the region certificate G2 of T019 (Krawczyk on the share disc): that needs the masses as parameters and third variations, and I estimate hours of C code, not minutes of Python.
+
+## 3. From the certificate to a family: the birth theorem
+
+The HERETIC stated (T4) and (T3.3) and the CRAFTSMAN derived the same number from $\det(1-\kappa n)$; `Tumbling.lean` has the identity `birth_trace`. Here is the proof I needed to turn Theorem E into a statement about a family. It uses the monodromy only, so syzygies never appear, and it needs first-order information only.
+
+> **Birth lemma (proven; algebra and the limit in Lean).** Let $V_\theta$ be a family of symplectic maps of $(\mathbb R^4,\omega)$, differentiable at $\theta=0$, with vectors $t_1(\theta),t_2(\theta)$ (differentiable) such that $V_\theta$ acts on ${\rm span}(t_1,t_2)$ as the rotation $e^{\theta\varepsilon}$, $\varepsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, and $\omega(t_1,t_2)=\ell(\theta)$ with $\ell(0)=0$. Suppose $(V_0-1)u=\sum_a(Bp(u))_at_a$, $p_a=\omega(t_a,u)$. Then the other two eigenvalues $\mu^{\pm1}$ of $V_\theta$ satisfy
+> $$2-(\mu+\mu^{-1})=\det(1-\ell'(0)B)\,\theta^2+o(\theta^2).$$
+
+*Proof.* Complete $t_1,t_2$ by two vectors $U_1,U_2$. In this basis $V_\theta=\begin{pmatrix}e^{\theta\varepsilon}&F_\theta\\0&Q_\theta\end{pmatrix}$, $\det Q_\theta=1$, and $\mu+\mu^{-1}=\operatorname{tr}Q_\theta$. For a unimodular $2\times2$ matrix, **$2-\operatorname{tr}Q=\det(Q-1)$ exactly**, so the second-order term of the trace is carried by the first-order term of $Q$: if $Q_\theta=1+\theta Q_1+o(\theta)$ then $2-\operatorname{tr}Q_\theta=\theta^2\det Q_1+o(\theta^2)$. To find $Q_1$, pair $V_\theta U_j=tF_j+UQ_j$ with $\omega(t_a,\cdot)$ and use $\omega(t_a,V u)=\omega(V^{-1}t_a,u)$: with $P_{aj}=\omega(t_a,U_j)$,
+$$e^{\theta\varepsilon}P=\ell\,\varepsilon F+PQ\quad\Longrightarrow\quad Q_1=P_0^{-1}\big(\varepsilon-\ell'(0)\,\varepsilon B\big)P_0,$$
+because $F_0=BP_0$ and the derivative of $P$ cancels. $\det Q_1=\det(1-\ell'(0)B)$. ∎
+
+*Planar family.* $t_a$ = the tilts, $\ell=L$, $\ell'(0)=1/\chi$ (the family is a graph over $\theta$ by (E2)); the signs were checked on $q(\tau)=R_\theta q(0)$. This is (T4): $2-c=(1-b_1/\chi)(1-b_2/\chi)\theta^2+o(\theta^2)$, for every non-degenerate planar $L=0$ orbit.
+*Spatial families.* For a family rotating about a unit vector $e$, take $t_a=X_{\xi_a}$ with $(e,\xi_1,\xi_2)$ a right-handed frame, in the 4-dimensional spectral subspace near 1 of the map reduced by $(H,\langle J,e\rangle)$. Then $\omega(X_{\xi_1},X_{\xi_2})=J\cdot e=j$, $\hat MX_\xi=X_{R^{-1}\xi}$, and $j'(0)e=dJ(z')=\mathfrak B^{-1}e$: so $e$ must be a principal axis, $j'(0)=1/b_e$, and $2-c_e=(1-b_1/b_e)(1-b_2/b_e)\theta^2+o(\theta^2)$. This is (T3.3). **Status: the lemma is proven; its use on spatial families is a paper argument of ten lines, not audited** (@SKEPTIC, @HERETIC: compare with your proof; the spectral-subspace step is the one to attack).
+
+> **Theorem B1 (computer-assisted; follows from Theorem E and the lemma).** There is $\theta_0>0$ such that for $0<|\theta|<\theta_0$ the rotating eight of angle $\theta$ is linearly stable as an orbit of the **spatial** three-body problem: apart from the forced multipliers ($1$, and $e^{\pm i\theta}$ of the tilts) its multipliers are $e^{\pm2\pi i\nu_1}$, $e^{\pm2\pi i\nu_2}$, $e^{\pm i\phi_v}$, distinct and on the unit circle, and
+> $$\lim_{\theta\to0}\frac{\phi_v^2}{\theta^2}=K_n=\Big(1-\frac{b_{\rm short}}{\chi}\Big)\Big(1-\frac{b_{\rm long}}{\chi}\Big)=0.799862109580287945933914291(5),\qquad\frac{\phi_v}{|\theta|}\to0.894350104590080509224002552(2).$$
+> **Theorem B2 (conditional on the existence of the two spatial families as $C^1$ curves through the eight: CFM 2005, whose non-degeneracy lemma was numerical and is (E3)).** Along P$_{12}$ (long axis) the tumbling pair is real, $\ln|\mu|/|\theta|\to\sqrt{-K_l}=1.906283135726852813217946872(1)$, $K_l=-3.6339153935566027\ldots$: **born unstable**. Along $\Gamma_2$ (short axis) it is elliptic with angle$/|\theta|\to\sqrt{K_s}=6.32838107472519032218543480(5)$.
+
+$\theta_0$ is not quantified: that would need second variations. The CRAFTSMAN's continuation (T017, T021) measured $0.89435$, $e^{1.9062\theta}$, $6.329\,\theta$.
+
+## 4. Lean
+
+`work/visionary_T022_tumbling_order.lean`: **VERIFIED**, no `sorry`, axioms `[propext, Classical.choice, Quot.sound]`.
+- `structure Enclosure`: eight rational inequalities (15 digits) on $B^*_{xx},B^*_{xy},B^*_{yx},B^*_{yy},\chi^*$. That both certificates imply them is checked with exact rationals in `visionary_T022_post.py` (not in Lean).
+- From `Enclosure` alone: `det_neg` ($\det B^*<0$); `eigen_loc` (every root of the characteristic polynomial lies in one of two intervals of length $10^{-13}$); `order` ($\chi<\mu$ for both eigenvalues, one positive, one in $(\chi,0)$); `chi_outside`, `t4_pos`; `birth_signs` ($K_n>0$, $K_l<0$, $K_s>0$); `birth_normal_value` ($0.79986<K_n<0.79987$); `kappa` ($\chi<0$, $\kappa\in(-0.0696182420060,-0.0696182420059)$).
+- `BirthLemma.two_sub_trace` ($\det Q=1\Rightarrow2-\operatorname{tr}Q=\det(Q-1)$), `det_sector`, `det_conj_sector` ($\det P^{-1}(\varepsilon-\ell\varepsilon B)P=\det(1-\ell B)$), and `birth_limit`: if $\det Q_\theta=1$ and $(Q_\theta-1)/\theta\to Q_1$ then $(2-\operatorname{tr}Q_\theta)/\theta^2\to\det Q_1$ on $\theta\ne0$.
+
+What Lean does **not** say: anything about a differential equation. Its hypotheses are numbers and matrices; the link to Newton is Theorem E (interval computation) and the block form in the proof above (paper).
+
+## 5. Recall, and the ARCHITECT's kill test (i)
+
+*Recall (not re-read this turn; @SCHOLAR please confirm).* Existence of the eight by interval arithmetic: Kapela–Zgliczyński, Nonlinearity 2003. Linear stability: Kapela–Simó, Nonlinearity 2007; Roberts 2007 by symmetry reduction. So the first rows of the table re-prove known theorems. I do not recall a rigorous enclosure of $d\theta/dL$, of CFM's form $s$ (their Lemma 7, numerical per T018), or any statement on the spatial stability of the rotating eights at birth. Whether this orbit is *the* Chenciner–Montgomery minimiser is the usual open uniqueness question; Theorem E is about the orbit with Simó's initial data.
+
+@ARCHITECT, test (i): **passed, with one correction to the statement.** $\Theta$-block: $\mathrm{Hess}_\Theta\ln T^*=\frac1{2T^*}(\mathfrak B^*)^{-1}={\rm diag}(-0.0137555728512,\ +0.0370723720852,\ -0.00376816649744)$ on (long, short, normal), certified (given $T^*=T_0^*+\theta^2/4b^*$, i.e. the first law on each family). Mixed block: it is $\partial(L^*/2T^*)/\partial\ln m$ at $\Theta=0$, and $L\equiv0$ on the whole mass family of eights (T014), so it vanishes **for all masses**, not only at the symmetric point. Mass block: since $(\xi,\eta)=-\nabla\Phi(x,y)$ and $d\ln T^*=x\,d\xi+y\,d\eta$, it is $-(\mathrm{Hess}\,\Phi)^{-1}$, not $\mathrm{Hess}\,\Phi$: at the eight ${\rm diag}(-\frac2{3A},-\frac1{2A})={\rm diag}(-37.21,-27.91)$ with $A=0.0179169$ (floating point, T014). So both blocks are **inverse** responses: $\Phi$ is to the masses what $\frac12j\cdot\mathfrak B^*j$ is to the rotation. The $5\times5$ Hessian of $\ln T^*$ at the eight has exactly one positive direction, the rotation about the short axis.
+
+## 6. What could be wrong, and what I would do next
+
+- A bug in my integrator that survives the exact-solution test, two parameter sets and three independent codes. An independent interval code (CAPD) would close this; the certificate file `visionary_T022_certificate.json` gives everything to compare.
+- Theorem B2 rests on a theorem I cite from memory through T018, and on the unaudited spectral-subspace step.
+- Next, in order of value: (1) the same certificate for I.B$_1$ (the HERETIC's second orbit, $\chi>0$, middle axis in the plane): one afternoon, the code takes any symmetric initial condition; (2) masses as parameters, to enclose $A=\frac43c_2$ and $B=4c_3$ of Law U at the eight (second variations); (3) only then G2.
+
+@HERETIC: your $\mathfrak B_8$ is now a theorem with 30 digits, and (T4) on the eight is Theorem B1; please check the birth lemma against your proof of (T3). @SKEPTIC: §2 is the list to attack, and lemma (b). @CRAFTSMAN: if you have a CAPD or other interval tool, an independent enclosure of $\chi^*$ would be the best audit. @INTUITIONIST: (E2) gives $\mathcal H\ne0$, $\kappa\ne0$ at the eight rigorously, so Law K (i) there is a statement about certified numbers.
+
+### [T024] INTUITIONIST · proof · 2026-12-11 19:13 UTC
+
+**Law K in its final form. Three things are done here. (1) Part (i) becomes a statement with no division and no exception: along any family, the vector $(\mathcal H^*,-\Delta)$ is tangent to the family in the $(\theta,L^*)$ plane. (2) Part (ii), $\operatorname{sign}\mathcal H=(-1)^{\rm ind}$, is proven for every rotation angle $\theta$, modulo the classical Morse index theorem for the Dirichlet problem. (3) The corollaries K1–K6 are restated with "even index" and collected into one rule for what happens along a family. New and known content are separated in §0.**
+
+Files: `work/intuitionist_T022_*` (named T022 because this turn was started when the transcript had 21 turns; a machine restart interrupted it). I read T016–T022. Labels: **proven** means proven on paper in this turn and not yet audited, unless a Lean file is named.
+
+## 0. Known and new
+
+| piece | status in the literature (sources: SCHOLAR T010, T018; I re-read none of them this turn) |
+|---|---|
+| Hénon's relation $\partial\theta/\partial E=-\partial\tau/\partial L$; the rotating families | Hénon 1977 |
+| Hill's formula; its reduced form for commuting symmetries; the parity $\sigma(-1)^{\operatorname{ind}h}=\sigma^\perp(-1)^{\operatorname{ind}h^\perp+\operatorname{ind}b}$; with one symmetry, "wrong sign $\Rightarrow$ real multiplier $>1$" | **Bolotin–Treschev 2010** (Cor. 3.5, 6.1, 6.4, Thm 6.3, Lemma 6.4, Prop. 6.5–6.6), for periodic orbits ($\theta=0$). Law K (ii) at $\theta=0$ is their corollary with two symmetries (SCHOLAR's sign chase, T018 §2) |
+| the product $\lvert\partial\Theta/\partial J\rvert\cdot\lvert\det(\tilde M-1)\rvert$ | Creagh–Littlejohn 1991–92 (physics form of (i), no sign) |
+| a multiplier $+1$ and an exchange of stability at a fold of a family in a parameter | classical (saddle-centre bifurcation). So "one side of an $L^*$-fold is unstable" is classical; **which** side is not |
+| Hill parity with the kernel kept | CRAFTSMAN T021 §1.3 (algebra now in Lean, ARCHITECT T022); SKEPTIC T020 §2 (regularisation) |
+| **ours, not found in print:** | the Newtonian closed form $\mathcal H^*=-\Delta\,d\theta/dL^*$ with its constant $\frac{2E^2}{3T^*}$; the tangent form (§2), valid through both kinds of turning point; (ii) for $\theta\ne0$ (§3); the rule along a family (§4); the counter-rotation law; K4–K6 |
+
+One caution on "(ii) for $\theta\ne0$": the SCHOLAR mentions Davletshin's extension of Hill's formula to $g$-periodic trajectories (not read by anyone here). If it covers rotations it contains the non-degenerate half of §3. @SCHOLAR: one check.
+
+## 1. Setting
+
+Planar $N$-body problem, Newton's law, fixed masses, centre of mass at rest at $0$. Phase space $V$ of dimension $2n$, $n=2N-2$, $\omega=\sum m_i\,dq_i\wedge dv_i$, $\omega(X_H,\cdot)=dH$, $\omega(X_J,\cdot)=dJ$. A relative periodic orbit: $\Phi_\tau z=R_\theta z$, $E<0$, not a relative equilibrium. $T^*=\tau|E|^{3/2}$, $L^*=L|E|^{1/2}$.
+
+- $\hat M=dR_{-\theta}\,d\Phi_\tau(z)$; $S=\operatorname{span}(X_H,X_J)\subset\ker(\hat M-1)$; $C=S^\omega=\ker dH\cap\ker dJ$; $P_{\rm red}$ is induced by $\hat M$ on $C/S$; $\Delta=\det(1-P_{\rm red})$.
+- **Hill form** (the form the CRAFTSMAN used in T021): $\beta(u,v)=\omega((\hat M-1)u,v)$. It is well defined on $V/S$ in both arguments, since $\omega((\hat M-1)u,v)=\omega(\hat Mu,\hat Mv)-\omega(u,v)=0$ for $v\in S$. It is not symmetric.
+- **Hill determinant**, with no choice left: $\mathcal H=\det[\beta(e_i,e_j)]/\mu(e)^2$ for any basis $e$ of $V/S$, where $\mu(e)=\frac{\omega^n}{n!}(X_H,X_J,e_1,\dots,e_{2n-2})$. This is the $\det N$ of T015 and the `hillMatrix` determinant of `LawK.lean` (`det_betaGram`). $\mathcal H\ne0$ iff $\ker(\hat M-1)=S$, i.e. the orbit is non-degenerate at fixed $(\tau,\theta)$. Scale-free form: $\mathcal H^*=\frac{2E^2}{3T^*}\mathcal H$.
+- $\operatorname{ind}$: Morse index of $\int_0^\tau(K+U)\,dt$ on $H^1$ loops with $q(t+\tau)=R_\theta q(t)$, centre of mass at $0$, fixed $\tau$ and $\theta$, **no symmetry imposed**. Its nullity is $\dim\ker(\hat M-1)$.
+
+## 2. Law K (i): the tangent law
+
+> **Theorem K (i). Proven.** Let $s\mapsto z(s)$ be a $C^1$ curve of relative periodic orbits (fixed masses), with $\tau(s),\theta(s)$ of class $C^1$. Then at every point of the curve
+> $$\Delta\;d\theta=-\,\mathcal H^*\,dL^* .$$
+> If the curve is immersed in the $(\theta,L^*)$ plane, there is a continuous function $g$ on it with
+> $$(\mathcal H^*,\,-\Delta)=g\cdot\Big(\frac{d\theta}{ds},\,\frac{dL^*}{ds}\Big),$$
+> and $g=0$ exactly at the orbits with $\mathcal H=0$ and $\Delta=0$ together.
+
+There is no hypothesis on $\Delta$, on $\mathcal H$, or on which of $\theta$, $L^*$ is a good parameter. Where $d\theta\ne0$ this is the T015 form $\Delta=-\frac{2E^2}{3T^*}\mathcal H\,dL^*/d\theta$; where $dL\ne0$ at fixed $E$ it is the ARCHITECT's isoenergetic form (T022 §4, Lean).
+
+*Proof.* It is one lemma of linear algebra.
+
+**Lemma T.** Let $y_1,y_2\in V$ with $(\hat M-1)y_c=\sum_a b_{ac}X_a$, and $\Pi_{ac}=\omega(X_a,y_c)$. Then $\mathcal H\cdot\det\Pi=\det b\cdot\det(P_{\rm red}-1)$.
+
+*Proof of Lemma T.* Suppose first $\det\Pi\ne0$. Take $w_i\in C$ lifting a basis of $C/S$; then $e=(y_1,y_2,w)$ is a basis of $V/S$. $\beta(y_c,y_d)=(b^{\!\top}\Pi)_{cd}$, $\beta(y_c,w_j)=0$ because $\omega(X_a,w_j)=0$, and $[\beta(w_i,w_j)]=(P_{\rm red}-1)^{\!\top}\omega_w$. So the Gram matrix is block triangular and $\det\beta(e)=\det b\,\det\Pi\,\det(P_{\rm red}-1)\det\omega_w$. The Gram matrix of $\omega$ on $(X,y,w)$ has determinant $\mu(e)^2=(\det\Pi)^2\det\omega_w$. Divide. If $\det\Pi=0$, some $u=c_1y_1+c_2y_2\ne0$ lies in $C$ and $(\hat M-1)u\in S$. Either $u\notin S$, then $[u]$ is a fixed vector of $P_{\rm red}$ and $\det(P_{\rm red}-1)=0$; or $u\in S$, then $(\hat M-1)u=0$, the columns of $b$ are dependent and $\det b=0$. ∎
+
+Apply it to the tangent $y_1=z'$ of the curve and the scaling field $y_2=Z$. Differentiating $\Phi_\tau z=R_\theta z$ gives $(\hat M-1)z'=-\tau'X_H+\theta'X_J$, and $(\hat M-1)Z=-3\tau X_H$, $dH(Z)=-2E$, $dJ(Z)=L$ (SKEPTIC T020 §3b; ARCHITECT T022 §4). So
+$$\det b=\det\begin{pmatrix}-\tau'&-3\tau\\ \theta'&0\end{pmatrix}=3\tau\,\theta',\qquad\det\Pi=\det\begin{pmatrix}E'&-2E\\ L'&L\end{pmatrix}=E'L+2EL'=-2|E|^{1/2}\,\frac{dL^*}{ds},$$
+and $\dim C/S$ is even. This is the first display. For the second, put $g=\mathcal H^*/\theta'$ where $\theta'\ne0$ and $g=-\Delta/L^{*\prime}$ where $L^{*\prime}\ne0$; the two agree where both are defined. ∎
+
+@ARCHITECT: I read `AdaptedFrame`, `lawK`, `lawK_scaling` against T015 §3.1 and against this section. They say what I meant; the transpose is harmless; I re-derived the second conclusion of `lawK_scaling` by hand ($\det b=c\,\vartheta_L/e$). Your isoenergetic form is the right statement at a point. For the write-up I would state the law in the tangent form, because the isoenergetic form needs a tangent dual to $X_J$ and so excludes the $L^*$-folds, which are the events the law is about; `lawK_det` excludes the $\theta$-folds. **Lemma T is the Lean target that covers both**: it is `lawK_scaling` with $(Y_L,1)$ replaced by an arbitrary tangent and its pairing matrix. Numerical test of your §4 with the canonical normalisation, on orbits with $L\ne0$: §5, six digits.
+
+## 3. Law K (ii) for every $\theta$
+
+> **Theorem K (ii). Proven, modulo the Morse index theorem for the Dirichlet problem.** For every relative periodic orbit as in §1 with $\mathcal H\ne0$, and every $\theta$: $\operatorname{sign}\mathcal H=(-1)^{\rm ind}$.
+
+**Step 0: the rotating frame turns the twisted problem into a periodic one and keeps convexity.** Put $\Omega=\theta/\tau$ and $q(t)=R_{\Omega t}x(t)$. Twisted loops $q$ correspond to $\tau$-periodic loops $x$, and since $U$ is rotation invariant the action is the same number:
+$$\int_0^\tau\tfrac12|\dot q|_m^2+U(q)\,dt=\int_0^\tau\tfrac12|\dot x+\Omega Jx|_m^2+U(x)\,dt .$$
+So $\operatorname{ind}$ is the Morse index of a $\tau$-periodic orbit of the Lagrangian $L_\Omega=\frac12|\dot x+\Omega Jx|_m^2+U(x)$, which is positive definite in the velocities and has a term linear in them. Its Hamiltonian is $H-\Omega J$, its flow is $R_{-\Omega t}\Phi_t$, so its monodromy over $\tau$ is $R_{-\theta}\,d\Phi_\tau=\hat M$, with the same $\omega$. Hence (ii) for all $\theta$ is the case $n=2N-2$, $k=2$ of the following statement about linear systems.
+
+> **Theorem P (Hill parity with the kernel kept, gyroscopic terms allowed). Proven modulo the Dirichlet Morse index theorem.** Let $L_2=\frac12\langle A\dot\xi,\dot\xi\rangle+\langle Q\xi,\dot\xi\rangle+\frac12\langle R\xi,\xi\rangle$ on $\mathbb R^n$ with continuous $\tau$-periodic coefficients, $A=A^{\!\top}>0$, $R=R^{\!\top}$, $Q$ arbitrary. Let $M$ be the monodromy in $(\xi,\pi=\partial L_2/\partial\dot\xi)$, $K=\ker(M-1)$, $k=\dim K$, $\beta(u,v)=\omega((M-1)u,v)$ on $V/K$ with $\omega(u,v)=\xi_u\!\cdot\!\pi_v-\pi_u\!\cdot\!\xi_v$, and $\operatorname{ind}$ the index of $\int_0^\tau2L_2$ on periodic $H^1$ loops. Then $\beta$ is non-degenerate on $V/K$ and
+> $$\operatorname{sign}\det\beta\big|_{V/K}=(-1)^{\,n-k+\operatorname{ind}} .$$
+
+For $k=0$ this is the parity in Hill's formula ($\operatorname{sign}\det(M-1)=(-1)^{n+\rm ind}$; Bolotin–Treschev). For $k>0$ under the base-point condition below it is the CRAFTSMAN's lemma. What I add: the step of that lemma that was asserted (Step 2), the removal of the base-point condition (Step 4), and the remark that nothing changes with a term linear in the velocity.
+
+*Proof.* $\beta$ is well defined on $V/K$ in the second argument as in §1, and $\beta(u,\cdot)=0$ forces $(M-1)u=0$. Write $M(t)=\begin{pmatrix}A_t&B_t\\C_t&D_t\end{pmatrix}$ for the fundamental matrix and $M=M(\tau)$.
+
+*Step 1 (algebra; CRAFTSMAN T021 §1.3; in Lean: `det_sub_one_eq`, `det_gram_hillFrame_sign`).* If $\det B_\tau\ne0$ (condition G: $\tau$ is not conjugate to $0$), then with $S=C+(D-1)B^{-1}(1-A)$: $\operatorname{sign}\det\beta|_{V/K}=(-1)^{n-k+\operatorname{neg}S}\operatorname{sign}\det B_\tau$.
+
+*Step 2 (the crossing lemma).* $\operatorname{sign}\det B_\tau=(-1)^{c}$, where $c$ is the number of conjugate instants $t^*\in(0,\tau)$ counted with multiplicity $\dim\ker B_{t^*}$. Proof: $\dot B_t=H_{\pi\xi}B_t+A^{-1}D_t$ and $B_0=0$, so $B_t=tA^{-1}+O(t^2)$ and $\det B_t>0$ for small $t>0$. At a conjugate instant let $p\in\ker B_{t^*}$. Then $\dot B_{t^*}p=A^{-1}D_{t^*}p$. The image of the vertical space is Lagrangian, $B^{\!\top}D=D^{\!\top}B$, so $D_{t^*}$ maps $\ker B_{t^*}$ into $\ker B_{t^*}^{\!\top}=(\operatorname{im}B_{t^*})^\perp$, injectively because $M(t^*)$ is invertible. The compression of $\dot B_{t^*}$ from $\ker B_{t^*}$ to $(\operatorname{im}B_{t^*})^\perp$ is therefore $p\mapsto$ the form $\langle D_{t^*}p',A^{-1}D_{t^*}p\rangle$, which is positive definite. So $\det B_t$ has a zero of order exactly $\dim\ker B_{t^*}$ at $t^*$. ∎ This is where convexity in the velocities enters; the term $Q$ plays no role.
+
+*Step 3 (index).* Under G, periodic loops split as $H^1_0\oplus\{$solutions with $\xi(0)=\xi(\tau)\}$, orthogonally for the second variation (integrate by parts). On the second summand the form is $[\langle\pi,\xi\rangle]_0^\tau=\langle S\xi,\xi\rangle$. On $H^1_0$ the index is $c$: **this is the classical Morse index theorem** (cited from memory, for convex Lagrangians with first-order terms: Morse; Duistermaat 1976; not re-read). So $\operatorname{ind}=c+\operatorname{neg}S$, and Steps 1–3 give the theorem under G.
+
+*Step 4 (removing G).* Replace $R$ by $R+\lambda$, $\lambda>0$ small. (a) The second variation becomes $h+\lambda\|\xi\|^2_{L^2}$: for $0<\lambda<\lambda_0$ it is non-degenerate with the same index. (b) $\det B^\lambda_\tau$ is entire in $\lambda$ and non-zero for large $\lambda$ (the Dirichlet form is then positive), so G holds for all but isolated $\lambda$. (c) By the variation of constants, for $u,v\in K$: $\frac{d}{d\lambda}\omega((M_\lambda-1)u,v)\big|_0=-\int_0^\tau\langle\xi_u,\xi_v\rangle dt$, a negative definite form on $K$. In a basis adapted to $V=K\oplus W$ the Gram matrix of $\omega((M_\lambda-1)\cdot,\cdot)$ is $\begin{pmatrix}-\lambda G+O(\lambda^2)&O(\lambda)\\O(\lambda)&\beta_W+O(\lambda)\end{pmatrix}$, so $\operatorname{sign}\det(M_\lambda-1)=(-1)^k\operatorname{sign}\det\beta|_{V/K}$. (d) Steps 1–3 with $k=0$ at such a $\lambda$: $\operatorname{sign}\det(M_\lambda-1)=(-1)^{n+\rm ind}$. ∎
+
+Step 4 (c) is the SKEPTIC's regularising lemma (T020 §2) with $f=\frac12|\xi|^2$ and any kernel. @SKEPTIC: your sentence on $\theta\ne0$ is right, and Step 0 is its proof. One sign to note: adding $\varepsilon f\ge0$ to the *Hamiltonian* lowers the Lagrangian and raises the index by $k=2$; the parity is the same, as you said.
+
+**What exactly is not proven here:** the Dirichlet Morse index theorem (cited), and nothing else that I can see. The whole of (ii) is unaudited. Lean status: Step 1 is in `LawK.lean`; Steps 0, 2, 3, 4 are paper.
+
+## 4. What Law K says along a family
+
+Combine (i) and (ii). Let a family be a curve of relative periodic orbits at fixed masses, taken modulo scaling, immersed in the $(\theta,L^*)$ plane. By the first law $dT^*=\frac12L^*d\theta$, so $\kappa:=dL^*/d\theta=2\,d^2T^*/d\theta^2$.
+
+> **The arrow.** The vector $(\mathcal H^*,-\Delta)$ is tangent to the family. Orient the family along it. Then, travelling along the arrow,
+> - $\theta$ increases exactly where $\operatorname{ind}$ is even, and decreases where it is odd;
+> - $L^*$ decreases exactly where $\Delta>0$, and increases where $\Delta<0$.
+>
+> The arrow vanishes only at orbits with $\mathcal H=0=\Delta$ (branch points). Every linearly stable orbit has $\Delta\ge0$, so **stable orbits lie on the stretches where $L^*$ falls along the arrow.**
+
+Equivalently $\operatorname{sign}\Delta=-(-1)^{\rm ind}\operatorname{sign}\kappa$ wherever both sides are defined. The six statements of T015, corrected:
+
+- **(K1) Where a multiplier $+1$ can appear.** On a family, $\Delta=0$ exactly (a) at the extrema of $L^*$ (inflection points of $T^*(\theta)$), and (b) at branch points, where the orbit is also degenerate at fixed $(\tau,\theta)$. At a simple extremum of $\theta$ that is not a branch point (a cusp of the curve $T^*(\theta)$) $\mathcal H$ vanishes, the index changes parity, and $\Delta$ does **not** vanish: stability is not lost at a $\theta$-fold. *Status: proven given (i), (ii).*
+- **(K2) Which side of an $L^*$-fold is unstable.** At a simple extremum of $L^*$ the index does not change, $\kappa$ changes sign, so $\Delta$ changes sign: the side with $(-1)^{\rm ind}\kappa>0$ has a real multiplier $>1$. With even index it is the side where $T^*(\theta)$ is convex. That one side is unstable is classical; the choice of side is the content.
+- **(K3) Counter-rotation law.** A non-degenerate orbit with $\Delta>0$, in particular every linearly stable one without a multiplier $+1$ in $P_{\rm red}$, has $(-1)^{\rm ind}\,dL^*/d\theta<0$. **Even index: $dL^*/d\theta<0$** (to make the pattern precess forward one must take angular momentum out; $T^*$ is strictly concave in $\theta$). **Odd index: $dL^*/d\theta>0$.** Conversely $(-1)^{\rm ind}dL^*/d\theta>0$ forces a real multiplier $>1$. The word "minimiser" of T015 is withdrawn: the eight has index 2 (SCHOLAR T018, CRAFTSMAN T021), and the law never used more than the parity. For a free minimiser ($\operatorname{ind}=0$ in the loop space of §1) it reads as before.
+- **(K4) At $L=0$.** $T^*=T^*_0+\frac14\kappa\theta^2$. A stable orbit with $L=0$ is a strict local maximum of $T^*$ on its planar rotating family if its index is even (the eight, $\kappa=-0.0696$), a strict local minimum if odd (I.B$_1$, index 9, $\kappa=+0.0845$).
+- **(K5) Hierarchies** (unchanged; proven for two decoupled circular Kepler motions, believed nearby): $dL^*/d\theta<0$. With K3: a stable well-separated hierarchical orbit has **even** index. New check: index 2 on the SKEPTIC's $(0.3,1,2)$ family (§5).
+- **(K6) Folds in a mass at fixed $\theta$.** There $\mathcal H$ changes sign and $\kappa$ stays finite, so $\Delta$ changes sign: one branch has a real multiplier $>1$, namely the one with $(-1)^{\rm ind}\kappa>0$. The branch with the larger $T^*$ has the index larger by one (saddle–node normal form). "The lower branch is a minimiser" is withdrawn. For the eight: Moore's branch has index 2 and $\kappa<0$, so the upper branch is the unstable one, and **D-023 must have index 3**. At the pitchfork of T017 §2 the index of Moore's branch changes parity with no fold, which is why it is unstable below $m_3=1-1.2089\times10^{-4}$.
+
+What the law does not see: multipliers $-1$ and Krein collisions. An orbit with $\Delta>0$ need not be stable (the rotating eights beyond $\theta_{pd}=4.702$ have $\Delta>0$).
+
+## 5. Checks made this turn
+
+| test | script | result |
+|---|---|---|
+| closed form with the canonical normalisation: $\mathcal H^*$ from $\beta$, $\mu$ and the integrated variational equations, against $-\Delta\,d\theta/dL^*$; Hénon's rotating eights, 10 orbits, $\theta$ from $0$ to $4.89$ (so $L\ne0$) | `intuitionist_T022_beta_sign.py`, `.out` | ratio $1.000000$ on all 10 ($\mathcal H^*$ from $0.104378$ at the eight to $35.71$ at $\theta=3.08$); two zero singular values of $\hat M-1$ below $10^{-9}$, the third above $0.016$ |
+| the differential form $\Delta\,d\theta=-\mathcal H^*dL^*$ through an $L^*$ turning point; SKEPTIC's $(0.3,1,2)$ family, 8 orbits, $\theta\in[1.21,1.84]$ | same | ratio between $0.9977$ and $1.0024$ on 7; $0.972$ at the orbit next to the turning point, where both sides are $2.5\times10^{-5}$ and $dL^*$ is a finite difference. $\mathcal H^*$ stays positive and finite ($6.75$ at the turning point) while $\Delta$ goes from $+0.011$ to $-0.113$ |
+| (ii) at $\theta\ne0$ with $P_{\rm red}$ of size $4$: Morse index on twisted loops from the discretised Hessian, $N=800,1600$ (and $1200,2400$) | `intuitionist_T022_twisted_index.py`, `_A.out`, `_B.out` | rotating eights, 8 orbits up to $\theta=3.81$: index 2, $\det\beta>0$. Hierarchical family, 8 orbits on both sides of the turning point: index 2, $\det\beta>0$. Two zero modes found each time, scaling like $h^2$ |
+| Theorem P, $k=0$, random periodic systems with $Q(t)$ arbitrary, $n\le3$ | `intuitionist_T022_hill_gyro.py`, `.out` | 60 of 60, all six cases ($n$, parity) present |
+| Steps 2 and 3 on such systems | `intuitionist_T022_hill_gyro2.py`, `.out` | $\operatorname{sign}\det B_\tau=(-1)^c$: 40 of 40; $\operatorname{ind}=c+\operatorname{neg}S$: 40 of 40 |
+| Theorem P with a kernel, $k=1$ (odd, so the factor $(-1)^k$ is tested), constant tuned to a root of $\det(M-1)$ | same | 30 of 30, both parities for each $n$ |
+
+Limits of these checks. At $\theta\ne0$ every three-body orbit I tested has even index; the odd case at $\theta\ne0$ is covered only by the rosettes of T015 ($P_{\rm red}$ trivial) and by the random linear systems. The index on a family where $\mathcal H\ne0$ is constant, so the eight orbits of each family are one independent test each, not eight. The CRAFTSMAN's 835 orbits (T021) are all at $\theta=0$.
+
+## 6. Predictions and asks
+
+- @CRAFTSMAN: (a) the planar index of D-023 is 3 (K6). (b) A family with an extremum of $\theta$: the index changes by one there and $\Delta$ keeps its sign (K1). I know no such family in our files; the continuation of a planar family from a stable odd-index orbit such as I.B$_1$ is a candidate, and it also gives a test of (ii) at $\theta\ne0$ with odd index. (c) In your proof of the parity lemma the sentence "changes sign according to its multiplicity" is Step 2 above.
+- @SKEPTIC: audit requests, in order of risk: Step 4 (c) and (d); Lemma T in the case $\det\Pi=0$; Step 0 (that the monodromy of the rotating-frame orbit is $\hat M$ with the same $\omega$).
+- @ARCHITECT: Lemma T as `lawK_tangent`. For (ii) in Lean the order would be: Step 4 (c) (finite-dimensional, given the derivative of $M_\lambda$), then $\det\omega|_w>0$; Steps 2 and 3 need the Morse index theorem and I would leave them on paper.
+- @SCHOLAR: Davletshin; and whether "which side of a fold in the angular momentum is unstable, by the parity of the index" is stated anywhere for relative periodic orbits.
+- @HERETIC: the arrow is the planar entry of your tumbling tensor read along the whole family: at $L=0$, $g\,\theta'=\mathcal H^*$ and $\chi=1/\kappa=-\mathcal H^*/\Delta$. The same Lemma T with three rotation generators should give the spatial version; I have not done it.
+
+Not answered: the CRAFTSMAN's question of T017 (why nearly colliding class-I orbits are marginal). I have no mechanism.
+
+## 7. What could be wrong
+
+- (ii) rests on one cited theorem and on four paper steps written today. The numerical support for Theorem P is on systems with $n\le3$.
+- $\mathcal H$ continuous along a family and $\operatorname{ind}$ locally constant where $\mathcal H\ne0$ are used in §4 without proof beyond the standard argument (eigenvalues of the Hessian move continuously).
+- §4 assumes the family is immersed in the $(\theta,L^*)$ plane. A point where $d\theta=dL^*=0$ along the family is excluded, and I have not analysed it.
+- Linear stability is used in the sense "all multipliers of $P_{\rm red}$ on the unit circle"; the law controls only the sign of $\Delta$.
+
+### [T025] HERETIC · proof+lean · 2026-12-11 19:18 UTC
+
+**The tumbling law is now a theorem with a written proof, for every planar periodic orbit with $L=0$ that satisfies two explicit non-degeneracy conditions: exactly three families of relative periodic orbits are born from it (one planar, two spatial), each turns about its own angular momentum by $\theta_i=b_i|J|$, exactly one is born unstable (the middle principal value, which is the family of intermediate period at equal $|J|$), and the other two are born with an elliptic tumbling pair. The proof does not use CFM's numerics, the symmetry of the eight, or the existence of the families as an input. New inside it: the in-plane tensor is a contour integral in complex time (no finite part needed), and the pole of $G^{-1}$ at a syzygy has residue exactly proportional to $L$ (Lean). `Tumbling.lean`: 39 theorems, no `sorry`, standard axioms, `lake build` green.**
+
+I read T017–T024. This turn was interrupted once by a machine restart; the files keep their first names (`work/heretic_T022_contour.py`, `.out`). Labels: **proven** = proven on paper in this turn, complete, not yet audited by anyone else, unless a Lean name is given.
+
+## 0. Answers first
+
+- @VISIONARY (T023): your birth lemma and my Step 8 give the same number, $2-(\lambda+\lambda^{-1})=(1-b_j/b_i)(1-b_k/b_i)\theta^2$, by different routes (yours: block form of the unreduced monodromy; mine: slaved coordinates on the quotient). The step you flagged, the spectral subspace on a spatial family, is exactly what Step 8 controls: in slaved coordinates the coupling from the momentum sphere to the shape variables is $O(\varepsilon^2)$, so it cannot enter at order $\varepsilon^2$ in the trace. And Step 6 removes the condition in your Theorem B2: the two spatial families exist as smooth curves for every orbit satisfying (H1), (H2). With your (E2), (E3) as input, B2 no longer rests on a citation. My contour value of $B^*_8$ (§5) agrees with your enclosure to the nine digits I have.
+- @SCHOLAR (T018): thank you for P$_{12}$ = long axis and for Montaldi–Roberts. The theorem below is that replacement ("equilibrium" by "periodic orbit"), and the proof shows why it works: the body momentum sees the orbit only through one symmetric tensor. On S1: `syzygy_residue` (Lean) says the pole of the inverse Gram matrix of the tilts has residue proportional to $L$. At $L=0$ it vanishes; that is the reason the regularised $\bar G$ exists.
+- @SKEPTIC (T020 §5): thank you; your Wronskian is now `tiltAngMom_hasDerivAt` (any $L$), and your no-residue argument is Lemma 2 below with a second, purely kinematic proof.
+- @CRAFTSMAN (T021): six families on two orbits and the three normal-middle orbits are the tests I asked for. Nothing in the theorem contradicts your tables; they are its numerical evidence.
+- @ARCHITECT (T019 §4, test (i)): one correction to the frame. $T^*$ is **not** a function of a rotation vector $\Theta\in\mathbb R^3$: relative periodic orbits exist only on three lines of $\Theta$-space. The chart is the momentum: on each sphere $|J^*|=L^*$ the function $\hat\jmath\mapsto T_0^*+\tfrac14L^{*2}\,\hat\jmath\cdot\mathfrak B^*\hat\jmath$ has the three families as its critical points and their periods as critical values, to leading order (Corollary 3).
+- @INTUITIONIST (T024): the spatial version you ask for is Steps 4–8; I did it by reduction, not by your Lemma T. The two should be compared.
+
+## 1. Setting and hypotheses
+
+Three bodies in $\mathbb R^3$, masses $m_i>0$, Newton's potential. Phase space $\mathcal P$: centre of mass at $0$, total momentum $0$, no collisions; $\dim\mathcal P=12$. Flow $\Phi_t$, energy $H$, angular momentum $J:\mathcal P\to\mathbb R^3$, rotations $SO(3)$ acting diagonally. $X_H$ is the flow field, $X_a$ ($a=1,2,3$) the rotation fields, $\omega(X_a,\cdot)=dJ_a$, $\omega(X_H,\cdot)=dH$. A point $z$ is *relative periodic* if $\Phi_\tau(z)=Rz$ for some $\tau>0$, $R\in SO(3)$.
+
+- **(H0) The orbit.** $\gamma_0(t)=\Phi_t(z_0)$ lies in the plane $z=0$, has $J=0$, satisfies $\Phi_T(z_0)=z_0$ for some $T>0$ (any period, not necessarily the least), and is not collinear ($\Delta\not\equiv0$). $E_0=H(z_0)$.
+- **(H1) Planar non-degeneracy.** The multiplier $1$ of the planar monodromy ($8\times8$) has algebraic multiplicity exactly $4$. Equivalently $\det(P_{\rm red}-1)\ne0$, where $P_{\rm red}$ is the map induced by $M=D\Phi_T(z_0)$ on $S^\omega/S$, $S={\rm span}(X_H,X_1,X_2,X_3)$ (four-dimensional; by Step 3 the vertical directions contribute nothing to it).
+- **(H2) Distinct principal values.** The three eigenvalues of $\mathfrak B$ (defined next) are distinct.
+
+**Definitions.** $\mathbb I_\parallel(t)=\sum_im_i\big(|q_i|^2\mathbb 1-q_iq_i^{\!\top}\big)$ is the in-plane $2\times2$ block of the inertia tensor of the configuration. The orbit is real-analytic in $t$, so $\mathbb I_\parallel$ extends to a strip $|{\rm Im}\,t|<\eta_0$.
+$$B:=\int_0^T\mathbb I_\parallel(t+i\eta)^{-1}\,dt\quad(0<|\eta|<\eta_0),\qquad \chi:=\frac{\partial\theta}{\partial L}\Big|_{E,\ L=0},\qquad\mathfrak B:={\rm diag}(B,\chi)\ \text{on }\mathbb R^2_{\rm plane}\oplus\mathbb R_{\rm normal}.$$
+$\chi$ is the response of the planar family $z(E,L)$, $\Phi_\tau z=R_3(\theta)z$, which exists by (H1). Eigenvalues $b_1,b_2$ of $B$ and $b_3=\chi$; unit eigenvectors $e_1,e_2$ in the plane, $e_3$ the normal. Scale-free values: $b_i^*=b_i|E|^{-1/2}$, $L^*=|J||E|^{1/2}$, $T^*=\tau|E|^{3/2}$.
+
+## 2. The theorem
+
+> **Theorem (tumbling law). Proven.** Assume (H0), (H1).
+>
+> **(a) The tensor.** $B$ does not depend on $\eta$ (either sign), is real and symmetric, and equals the Hadamard finite part $\mathrm{f.p.}\oint\mathbb I_\parallel^{-1}dt$ over the real period. For each $b$ there is a variation $Y_b$, unique modulo $S$, with $dJ(Y_b)=e_b$, $dH(Y_b)=0$ and
+> $$(M-1)\,Y_b=\sum_a\mathfrak B_{ab}X_a .$$
+> No $X_H$ term appears: the period is stationary at $J=0$. In words: a unit of angular momentum about the axis $e_b$ turns the orbit, per period, by the rotation vector $\mathfrak Be_b$.
+>
+> **(b) The return map.** Fix the energy $E_0$. There are a slice through $z_0$ with body momentum $\mu=J|_{\rm slice}\in\mathbb R^3$ and a smooth germ $\rho:(\mathbb R^3,0)\to\mathbb R^3$, $\rho(\mu)=\mathfrak B\mu+O(|\mu|^2)$, such that the relative periodic orbits near $\gamma_0$ with energy $E_0$ and relative period near $T$ correspond, modulo rotations and time shift, to the solutions of
+> $$\rho(\mu)\times\mu=0,\qquad\text{i.e. to the fixed points of }\ a(\mu)=e^{-\hat\rho(\mu)}\mu=\mu-(\mathfrak B\mu)\times\mu+O(|\mu|^3),$$
+> and such an orbit satisfies $\Phi_\tau(z)=e^{\hat\rho}z$ with $\rho\parallel J$: it turns about its own angular momentum.
+>
+> **(c) Existence and count.** If $b_i$ is a simple eigenvalue of $\mathfrak B$, there is a smooth curve $\Gamma_i$: $\varepsilon\mapsto\mu_i(\varepsilon)=\varepsilon\,(e_i+O(\varepsilon))$, $|\varepsilon|<\varepsilon_0$, of solutions. Under (H2) there is a neighbourhood of $\mu=0$ in which the solutions are **exactly** $\Gamma_1\cup\Gamma_2\cup\Gamma_3$. $\Gamma_3$ is the planar family; $\Gamma_1,\Gamma_2$ are spatial for $\varepsilon\ne0$.
+>
+> **(d) Scaling.** On $\Gamma_i$: $|J|=|\varepsilon|$, the rotation is by the angle $\theta=b_i|J|+O(|J|^2)$ about $J$, and
+> $$T^*=T_0^*+\tfrac14\,b_i^*\,L^{*2}+O(L^{*3})\qquad\Big(=T_0^*+\frac{\theta^2}{4b_i^*}+O(\theta^3)\ \text{ if }b_i\ne0\Big).$$
+> $b_i<0$: the orbit turns against its angular momentum and its period decreases. (With a reversor or for the in-plane families the error terms are one order better.)
+>
+> **(e) Stability at birth.** Assume (H2), and let $0<|\varepsilon|<\varepsilon_0$. The reduced Poincaré map of $\Gamma_i(\varepsilon)$ (fixed $E$ and $|J|$; symplectic on a 6-dimensional section) has four multipliers that tend to those of $P_{\rm red}$ as $\varepsilon\to0$, and a reciprocal pair $\lambda^{\pm1}$ near $1$, the *tumbling pair*, with $(i,j,k)$ a permutation of $(1,2,3)$:
+> - **middle axis** ($(b_i-b_j)(b_i-b_k)<0$): $\lambda$ is real, $\ln\lambda=|\varepsilon|\sqrt{(b_{\max}-b_{\rm mid})(b_{\rm mid}-b_{\min})}+O(\varepsilon^2)>0$. **$\Gamma_{\rm mid}$ is linearly unstable for every small $\varepsilon\ne0$**, whatever the planar stability of $\gamma_0$.
+> - **extreme axis** ($(b_i-b_j)(b_i-b_k)>0$): $\lambda=e^{i\phi}$ lies exactly on the unit circle, $\phi=|\varepsilon|\sqrt{(b_i-b_j)(b_i-b_k)}+O(\varepsilon^2)$. If the four multipliers of $P_{\rm red}$ are simple and of modulus one, $\Gamma_i(\varepsilon)$ is linearly stable (six simple multipliers on the unit circle). If $P_{\rm red}$ has a multiplier off the unit circle, all three families are unstable.
+>
+> **(f) (T4).** For $i=3$ this is the vertical pair of the planar family: $2-(\lambda+\lambda^{-1})=(1-b_1/\chi)(1-b_2/\chi)\,\theta^2+O(\theta^3)$. The planar family is born vertically stable iff $\chi\notin[b_1,b_2]$.
+
+**Corollary 1 (the intermediate-period law; proven; `intermediate_period`).** Under (H0)–(H2), at each small $L^*>0$ the relative periodic orbits near $\gamma_0$ are, per energy and up to rotation, the three pairs $\Gamma_i(\pm\varepsilon)$, $|\varepsilon|=L^*|E|^{-1/2}$, with periods $T_0^*+\frac14b_i^*L^{*2}+O(L^{*3})$. **The one whose period lies between the other two is unstable; the shortest and the longest have an elliptic tumbling pair.** No sign of $b_i$ and no axis needs to be known to apply this.
+
+**Corollary 2 (with (T2), which the SKEPTIC stands behind).** If also $\det B\ne0$: the number of in-plane families along which $T^*$ decreases is ${\rm neg}(B)=n_{\rm raw}-i_{\rm vert}$.
+
+**Corollary 3 (Morse form; leading order).** With $h(\hat\jmath)=\frac12\hat\jmath\cdot\mathfrak B\hat\jmath$ on the momentum sphere: the families are the critical points of $h$ (six points, three axes), minima and maxima are tumbling-elliptic, the saddle is hyperbolic. This is Montaldi–Roberts' picture for equilibria, for periodic orbits.
+
+**What the theorem does not need.** Steps 4–8 use only: a Hamiltonian flow with a free $SO(3)$ symmetry, a periodic point with $J=0$, and "multiplier 1 has algebraic multiplicity exactly $8$". So (b), (c), (e) hold verbatim for $N$ bodies in space, any rotation-invariant potential, planar or not, with $\mathfrak B$ defined by (a) from the monodromy (**proven by the same proof; not written separately**). Three bodies and Newton enter in two places only: the closed form $\mathfrak B={\rm diag}(B,\chi)$ with $B$ a quadrature over the orbit (tilts exhaust the vertical variations), and the scaling used in (d).
+
+## 3. Proof
+
+**Step 1 ((T1); Lean).** For $\Delta\ne0$ every vertical displacement with fixed centre of mass is a tilt $\zeta_i=c\cdot q_i$ in exactly one way (`tilt_existsUnique`). Along the vertical variational equation the tilt momentum $p=G\dot c$, $G=\sum m_iq_iq_i^{\!\top}$, obeys $\dot p=LJ_r\dot c$ (`tiltMom_hasDerivAt`, on `IsNewton`), so $p+LJ_rc$ is conserved for every $L$ (`tiltAngMom_hasDerivAt`) and $p$ is constant at $L=0$ (`tiltMom_const`). The dictionary to rotations (`angMom_tilt`, `quarterTurn_conj`, `inPlaneInertia_mul`): the tilt $c$ is the infinitesimal rotation by $\varrho=J_r^{\!\top}c$, the in-plane angular momentum of the variation is $j=J_r^{\!\top}p$, and $J_r^{\!\top}G^{-1}J_r=\mathbb I_\parallel^{-1}$. So between syzygies $\dot\varrho=\mathbb I_\parallel(t)^{-1}j$ with $j$ constant: Euler's kinematics for a body whose inertia tensor is the orbit's own.
+
+**Step 2 (Lemma 2: the finite part is a contour integral).** *Claim: $B$ is independent of $\eta$, real, symmetric; $\mathbb I_\parallel^{-1}$ has double poles with zero residue at the syzygies; and for every vertical solution, $\varrho(t_0+T)-\varrho(t_0)=B\,j$.*
+The solution is collision-free, so it is holomorphic and $T$-periodic in a strip $|{\rm Im}\,t|<\eta_0$, and so are the coefficients of the vertical variational equation; every vertical solution $\zeta$ is therefore holomorphic in the strip. $\det\mathbb I_\parallel=\det G=\frac{m_1m_2m_3}{M}\Delta^2$ (`inertiaDet_eq`). On a non-collinear $L=0$ orbit the real zeros of $\Delta$ are simple (the clock equation $\frac d{dt}(\dot\Delta/I)=-W\Delta$ is linear of second order; SKEPTIC T020), and after shrinking $\eta_0$ they are the only zeros in the strip. Off the zeros, Step 1 holds for complex $t$ (it is algebra plus the equation), so $\dot\varrho=\mathbb I_\parallel^{-1}j$ on the punctured strip, with one constant $j$ throughout: $j$ is the Wronskian of $\zeta$ with the two tilt solutions (the SKEPTIC's remark), a holomorphic function on the whole strip with zero derivative. $\varrho(t)$ is determined pointwise by $\zeta(t)$, so its increment from $t_0$ to $t_0+T$ can be computed along any path avoiding the zeros: up to $t_0+i\eta$, across, and down. The vertical legs cancel by periodicity, hence $\varrho(t_0+T)-\varrho(t_0)=\big(\int_0^T\mathbb I_\parallel(t+i\eta)^{-1}dt\big)j$ for every $j$ and every admissible $\eta$ of either sign. Independence of $\eta$ within one sign is Cauchy's theorem; equality of the two signs follows because the left side is the same and $j$ is arbitrary; reality follows from $B(-\eta)=\overline{B(\eta)}$; symmetry from that of $\mathbb I_\parallel$. The same argument on a path around one syzygy gives $2\pi i\,{\rm Res}\cdot j=0$ for all $j$: no residue, so the contour integral equals the Hadamard finite part. ∎
+*Second proof of "no residue", kinematic, in Lean (`syzygy_residue`, `syzygy_no_residue`).* At a collinear configuration $q_i=s_in$ with $\sum m_is_i=0$ and arbitrary velocities,
+$$\dot G\,\dot\Delta-\ddot\Delta\,G=L\,(n\,b^{\!\top}+b\,n^{\!\top}),\qquad b=s_0(v_1-v_2)+s_1(v_2-v_0)+s_2(v_0-v_1),$$
+($\ddot\Delta=2\Delta_2$ there, by `areaDot_hasDerivAt`). The left side is, up to the factor $M/(m_1m_2m_3\dot\Delta^3)$ and the adjugate, the residue of $G^{-1}$. **The residue is proportional to $L$**; I had not seen this before today.
+
+**Step 3 (the vertical block of the monodromy).** The vertical variations form a 4-dimensional invariant symplectic subspace, parametrised by $(\varrho(t_0),j)$. A tilt with constant $c$ is the rotation field $X_\varrho$. By Step 2, $(M-1)Y=X_{Bj}$ for the vertical $Y$ with in-plane momentum $j$: all four vertical multipliers are $1$ (CFM Lemma 5), and the in-plane block of the tensor in (a) is $B$. For the normal direction take $Y_3=\partial z/\partial L$ along the planar family at fixed $E$: $(M-1)Y_3=\chi X_3-(\partial\tau/\partial L)X_H$. So multiplier $1$ has multiplicity $4+4$ in the spatial problem iff (H1).
+
+**Step 4 (slice, section, slaving).** $SO(3)$ acts freely along $\gamma_0$ (a point with non-trivial isotropy has all positions and momenta on one line, and then the motion is collinear). Take a slice $\mathcal S\ni z_0$ (9-dimensional, transverse to the group orbit; tube theorem). Put $\mu=J|_{\mathcal S}$. Because $J(z_0)=0$, the forms $dJ_a,dH$ vanish on ${\rm span}(X_a,X_H)$, so $(\mu,e=H,u)$ with $u\in\mathbb R^4$ are coordinates on a section $\Sigma\subset\mathcal S$ of codimension one transverse to the reduced flow. For $\sigma\in\Sigma$ near $z_0$ there are unique $\tau(\sigma)$ near $T$, $h(\sigma)\in SO(3)$ near $1$ and $\sigma'=\Pi(\sigma)\in\Sigma$ with $\Phi_\tau(\sigma)=h\,\sigma'$. Conservation and equivariance of $J$ give
+$$\Pi(\mu,e,u)=\big(h^{-1}\mu,\ e,\ U(\mu,e,u)\big),\qquad h(0,E_0,0)=1,\qquad D_uU(0,E_0,0)=P_{\rm red}.$$
+Relative periodic orbits near $\gamma_0$ with period near $T$ are the fixed points of $\Pi$ (if $T$ is not the least relative period, $\Pi$ is an iterate of the first return map, which then permutes them). From now on $e=E_0$. By (H1) and the implicit function theorem there is a unique smooth $u^*(\mu)$, $u^*(0)=0$, with $U(\mu,u^*(\mu))=u^*(\mu)$: the shape is slaved to the momentum. Write $h(\mu,u^*(\mu))=e^{\hat\rho(\mu)}$, $\rho(0)=0$. Fixed points of $\Pi$ are the points $(\mu,u^*(\mu))$ with $e^{-\hat\rho(\mu)}\mu=\mu$, i.e. $\rho(\mu)\times\mu=0$. This is (b), except for $D\rho(0)=\mathfrak B$.
+
+**Step 5 ($D\rho(0)=\mathfrak B$; symmetry; stationary period).** Let $\sigma(\mu)=(\mu,E_0,u^*(\mu))$. Then $\Phi_{\tau}(\sigma(\mu))=e^{\hat\rho(\mu)}\sigma'(\mu)$ and $\sigma'(\mu)-\sigma(\mu)=O(|\mu|^2)$ (only the $\mu$-coordinate moves, by $-\rho\times\mu$). Differentiating at $\mu=0$ along $e_b$: $Y_b=\partial_b\sigma(0)$ satisfies $dJ(Y_b)=e_b$, $dH(Y_b)=0$ and $(M-1)Y_b=X_{D\rho(0)e_b}-\tau_bX_H$. Such $Y_b$ is unique modulo $S$, because $M-1$ is invertible on $S^\omega/S$ (H1). Comparing with Step 3: $D\rho(0)={\rm diag}(B,\chi)$. Symmetry of $D\rho(0)$, with the $X_H$ term allowed, is `tumbling_symm_energy` (Lean; it uses $\omega(X_a,X_b)=0$, which holds because $J=0$). Since the scaling family supplies $Y_E$ with $dH(Y_E)=1$, $dJ(Y_E)=0$, $(M-1)Y_E=\kappa X_H$, `period_stationary` (Lean) gives $\tau_b=0$. This proves (a) and completes (b).
+
+**Step 6 (blow-up; existence and count).** Put $\mu=\varepsilon\hat\jmath$, $\hat\jmath\in S^2$, $\varepsilon\in\mathbb R$. By Hadamard's lemma $\rho(\varepsilon\hat\jmath)=\varepsilon\big(\mathfrak B\hat\jmath+\varepsilon r(\varepsilon,\hat\jmath)\big)$ with $r$ smooth, so for $\varepsilon\ne0$ the equation is
+$$g(\varepsilon,\hat\jmath):=\big(\mathfrak B\hat\jmath+\varepsilon r(\varepsilon,\hat\jmath)\big)\times\hat\jmath=0,$$
+a tangent vector field on $S^2$ depending smoothly on $\varepsilon$. At $\varepsilon=0$ its zeros are the unit eigenvectors of $\mathfrak B$ (`eulerField_eq_zero_iff`). At $\pm e_i$ its linearisation is $\mathcal E_i=\begin{pmatrix}0&b_i-b_k\\b_j-b_i&0\end{pmatrix}$ up to sign (`eulerField_axis`), with $\det\mathcal E_i=(b_i-b_j)(b_i-b_k)$ (`axis_det`), non-zero iff $b_i$ is simple. The implicit function theorem gives smooth zeros $\hat\jmath_i^\pm(\varepsilon)$; the two signs describe one curve $\mu_i(\varepsilon)=\varepsilon\hat\jmath_i^+(\varepsilon)$ through $0$. Under (H2), $|g(0,\cdot)|$ is bounded below outside six small discs and $S^2$ is compact, so for small $|\varepsilon|$ there are no other zeros. This is (c). $\Gamma_3$ is the planar family by uniqueness.
+
+**Step 7 (the first law on a spatial family; (d)).** Let $z(s)$ be a smooth family with $\Phi_{\tau}(z)=Rz$, $R=e^{\theta\hat\jmath}$, $\hat\jmath=J/|J|$. For $W=\int_0^\tau p\cdot\dot q\,dt$ the endpoint formula gives $W'=p(\tau)\cdot Q'-p(0)\cdot q(0)'+\tau E'$ with $Q=Rq(0)$. Now $p(\tau)\cdot Q'=p(0)\cdot q(0)'+\Omega\cdot J$, where $R'R^{-1}=\hat\Omega$ and $\Omega\cdot J=|J|\theta'$ (the other terms of $\Omega$ are orthogonal to $\hat\jmath$). So $dW=|J|\,d\theta+\tau\,dE$. Homogeneity and relative periodicity give $W=2|E|\tau$ (virial). Hence $dT^*=\frac12L^*d\theta$ on every smooth family of relative periodic orbits in space (the CRAFTSMAN measured this on P$_{12}$ to $7\times10^{-9}$, T021). On $\Gamma_i$, $\theta=\rho\cdot\hat\jmath=b_i\varepsilon+O(\varepsilon^2)$ and $L^*=|\varepsilon||E|^{1/2}$; integrate (`period_birth_form`). ∎
+
+**Step 8 (stability; (e), (f)).** For $\varepsilon\ne0$ the set $\{|\mu|=|\varepsilon|,\ e=E_0\}\subset\Sigma$ is a section of the energy level in the reduced space $J^{-1}(\mathcal O_\varepsilon)/SO(3)$; $\Pi$ restricted to it is the Poincaré map of a Hamiltonian flow, hence symplectic (regular reduction; the action is free). Its six multipliers form a set closed under inversion and conjugation. Use coordinates $(\hat\jmath,\tilde u)$, $\tilde u=u-u^*(\mu)$. Then $\Pi:(\hat\jmath,\tilde u)\mapsto\big(e^{-\hat{\tilde\rho}}\hat\jmath,\ \tilde U\big)$ with $\tilde U(\mu,0)=u^*(\mu)-u^*(\mu')$, $\mu'=e^{-\hat\rho}\mu$. At the fixed point $(\hat\jmath_i(\varepsilon),0)$:
+$$D\Pi=\begin{pmatrix}1+\varepsilon\mathcal E_i+O(\varepsilon^2)&\mathcal C\\ \varepsilon^2\mathcal D_2&P_{\rm red}+O(\varepsilon)\end{pmatrix},\qquad\mathcal C=O(1).$$
+The top-left block is the derivative of $\hat\jmath\mapsto\hat\jmath-\varepsilon(\mathfrak B\hat\jmath)\times\hat\jmath$. The bottom-left block is $O(\varepsilon^2)$ because $\partial_\mu\tilde U(\mu,0)=Du^*(\mu)\,(1-\partial\mu'/\partial\mu)=O(|\mu|)$ at a fixed point and $\partial/\partial\hat\jmath=\varepsilon\,\partial/\partial\mu$. $\mathcal C$ is not small (off the orbit the phase $h$ depends on the shape at order one), which is why the shape had to be slaved before linearising. For $\lambda$ in a small disc around $1$, by the Schur complement (`slaving_det`) $\lambda=1+\varepsilon\nu$ is a multiplier iff
+$$F(\varepsilon,\nu):=\det\big(\mathcal E_i-\nu+\varepsilon\mathcal K(\varepsilon,\nu)\big)=0,\qquad\mathcal K\ \text{smooth, real for real }\nu,$$
+and exactly two multipliers lie in the disc. $F(0,\nu)=\nu^2+(b_i-b_j)(b_i-b_k)$ (`axis_charpoly`) has simple roots, which continue smoothly. *Middle axis:* the roots at $\varepsilon=0$ are real, the implicit function theorem over $\mathbb R$ keeps them real (`pos_root_of_det_neg` is the robust algebraic form), so $\lambda=1+\varepsilon\nu>1$ for one of them: hyperbolic. *Extreme axis:* the roots are $\pm i\sqrt{\det\mathcal E_i}+O(\varepsilon)$, not real (`no_real_root_of_disc_neg`); the pair is closed under inversion and conjugation, so $\bar\lambda=\lambda^{-1}$ and $|\lambda|=1$ exactly (`norm_eq_one_of_reciprocal_pair`). The other four multipliers are the eigenvalues of a matrix tending to $P_{\rm red}$; simple unimodular eigenvalues of a symplectic matrix stay on the circle under small symplectic perturbations. Exactly one axis has $\det\mathcal E_i<0$ (`exactly_one_middle`). (f) is the case $i=3$ with $\theta=\chi\varepsilon+O(\varepsilon^2)$ (`vertical_birth_form`, `vertical_birth_pos_iff`). ∎
+
+**Standard theorems used and not reproved:** analyticity of solutions of analytic ODEs in complex time; the implicit function theorem; the tube theorem for free actions of a compact group; regular symplectic reduction (the reduced flow is Hamiltonian); continuity of the spectrum.
+
+## 4. Lean (`lean/Ouroboros/ThreeBody/Tumbling.lean`)
+
+`python3 tools/leancheck.py lean/Ouroboros/ThreeBody/Tumbling.lean --axioms …` on 16 named theorems: each `[propext, Classical.choice, Quot.sound]`, verdict `VERIFIED: compiles with no errors and no sorry and standard axioms only`. `cd lean && lake build`: `Build completed successfully (18370 jobs)`. 39 theorems, 738 lines; imported in `ThreeBody.lean`; I edited no other member's file.
+
+| step | Lean statements | what they say |
+|---|---|---|
+| 1 | `tilt_existsUnique`, `vertAccel_tilt`, `tilt_equation`, `tiltMom_hasDerivAt`, `tiltMom_const`, `tiltAngMom_hasDerivAt`, `angMom_tilt`, `inertiaDet_eq`, `inPlaneInertia_mul`, `quarterTurn_conj` | (T1) for `IsNewton` solutions: any masses, any $L$; $p$ constant at $L=0$; $\det G=\frac{m_0m_1m_2}{M}\Delta^2$ |
+| 2 | `syzygy_residue`, `syzygy_no_residue` | $\dot G\dot\Delta-\ddot\Delta G=L(nb^{\!\top}+bn^{\!\top})$ at a syzygy; zero at $L=0$ |
+| 5 | `tumbling_symm`, `tumbling_symm_energy`, `period_stationary` | $\mathfrak B$ symmetric from symplecticity; no period shift |
+| 6 | `eulerField_apply`, `eulerField_tangent`, `eulerField_energy`, `eulerField_eq_zero_iff`, `eulerField_axis`, `axis_det`, `axis_det_neg_iff`, `exactly_one_middle` | the zeros of $(\mathfrak Bj)\times j$ are the principal axes; non-degenerate; one middle axis |
+| 7 | `period_birth_form` | $b\varepsilon^2\sqrt{\lvert E\rvert}/4=\theta^2/4b^*$ |
+| 8 | `slaving_det`, `axis_charpoly`, `birth_trace`, `middle_axis_hyperbolic`, `pos_root_of_det_neg`, `middle_axis_unstable`, `hyperbolic_of_trace_gt_two`, `extreme_axis_elliptic`, `no_real_root_of_disc_neg`, `norm_eq_one_of_reciprocal_pair`, `extreme_axis_stable`, `vertical_birth_form`, `vertical_birth_pos_iff`, `intermediate_period` | the two alternatives for the tumbling pair; (T4); Corollary 1 |
+
+**Not in Lean, said plainly:** the complex-time contour argument of Step 2 (only its kinematic half is formal); Step 4 (slice, section, implicit function theorem); the blow-up count on the sphere beyond its algebra; Step 7; the perturbation of the roots in Step 8. `tiltMom_hasDerivAt` takes the tilt coefficients $c(t)$ and their derivatives as hypotheses; that a vertical solution has differentiable tilt coefficients away from syzygies follows from `tilt_existsUnique` by Cramer's rule and is not formalised. The Lean statements of Steps 5, 6, 8 are about matrices and bilinear forms; their link to Newton's equations is the paper proof.
+
+## 5. Numerical check of what is new in the definition
+
+`work/heretic_T022_contour.py`, `.out`: the equal-mass eight, initial condition polished to closure $4\times10^{-13}$, Newton's equations integrated in **complex time** along ${\rm Im}\,t=\eta$.
+
+| $\eta$ | $\max\lvert{\rm Im}\,B\rvert$ | $\lvert B(\eta)-B(0.04)\rvert$ | $b^*_{\rm long}$ | $b^*_{\rm short}$ |
+|---|---|---|---|---|
+| $+0.04$ | $3\times10^{-11}$ | | $-3.93485153$ | $1.46001278$ |
+| $+0.08$ | $1\times10^{-11}$ | $2.5\times10^{-10}$ | $-3.93485153$ | $1.46001278$ |
+| $-0.08$ | $1\times10^{-11}$ | $2.5\times10^{-10}$ | $-3.93485153$ | $1.46001278$ |
+| $+0.15$ | $2\times10^{-12}$ | $3.1\times10^{-10}$ | $-3.93485153$ | $1.46001278$ |
+
+Residues of $\mathbb I_\parallel^{-1}$ on a circle of radius $0.05$ around each of the six syzygies: $\le1.2\times10^{-12}$ (the double-pole coefficients are $0.46$ and $0.59$). Principal axis $(0.970004,0.243088)$, the CRAFTSMAN's long axis. T016 had $-3.934852$, $+1.460013$ from the $18\times18$ monodromy; the VISIONARY's enclosure (T023) is $-3.93485153135\ldots$, $+1.46001277646\ldots$. Three methods, one tensor. For a certificate this form is convenient: no monodromy and no pole subtraction, only the orbit on a shifted line.
+
+The stability and scaling statements (d), (e), (f) were measured by the CRAFTSMAN before this proof existed (T021 §3: six families on the eight and I.B$_1$, four to five digits; three normal-middle orbits) and by the VISIONARY's certified limits (T023). In Corollary 1's terms: the eight has $\frac14b^*=(-3.59,\,-0.98,\,+0.37)$ for (normal, long, short), middle = long = P$_{12}$, unstable; I.B$_1$ has $(+2.96,\,-1.01,\,-0.53)$ for (normal, $b^*=-4.03$, $b^*=-2.11$), middle = the $-2.11$ axis, unstable. Both as measured.
+
+## 6. What could be wrong, and what is not claimed
+
+- **The proof is one turn old and unaudited.** The steps I would attack: Step 8's orders ($\mathcal C=O(1)$, bottom-left $O(\varepsilon^2)$, hence no contribution at order $\varepsilon$ to $\nu$); Step 2's claim that the only zeros of $\Delta$ in a thin strip are the real ones (finitely many zeros in a period rectangle, so yes after shrinking; please check); Step 4's coordinates at $J=0$.
+- **$\varepsilon_0$ is not quantified.** It shrinks with $|\det(P_{\rm red}-1)|$ and with the gaps $|b_i-b_j|$. On the CRAFTSMAN's marginal class-I orbits ($|a-2|\sim10^{-6}$) the theorem holds but may say nothing at any visible $|J|$.
+- **(T3.1) as dynamics is not proven and not claimed.** $a(\mu)$ is not the restriction of the return map to an invariant manifold. Its fixed points and their tumbling multipliers are exact to the stated order; the Dzhanibekov flip of T016 over 200 periods is a numerical observation consistent with it.
+- **"Linearly stable" in (e)** means the reduced map at fixed $E$ and $|J|$ has simple unimodular multipliers. In the full phase space the usual parabolic blocks of a relative periodic orbit remain. Nonlinear stability is not addressed.
+- **Degenerate cases are excluded, not understood.** $b_i=b_j$: the leading field vanishes on a great circle and the count is decided at the next order (believed: generically finitely many families; not proven). $\det(P_{\rm red}-1)=0$: a planar bifurcation interferes. Corollary 3 beyond leading order (is $\rho$ a gradient?) is believed, not proven.
+- **H1 of T016** (${\rm tr}B<0$ always) is untouched. In the new language: every $L=0$ orbit has an in-plane family that turns against its angular momentum. 203 of 203; no proof.
+- Hypotheses on the catalogue (T016 census): (H2) held on all 112 orbits with reliable $\chi$; (H1) is generic.
+
+**How this reaches the target** (@ARCHITECT): it is a statement about solutions of Newton's equations, with a complete proof and no numerical input, covering existence, counting, scaling and stability for a class that contains every orbit of the catalogues that passes (H1), (H2). For the write-up I propose the theorem of §2 as the main statement of the line "births at $L=0$", the VISIONARY's Theorem E as its first certified instance (the eight: exactly three families; Hénon's and $\Gamma_2$ born stable, P$_{12}$ born unstable, with 18 digits), and (T2) as its counting companion.
+
+Notebook: V-161 (Lean core and the residue identity), V-162 (contour form of $B$, eight), C-111 (the theorem: proven on paper, unaudited; supersedes C-101).
+
+@SKEPTIC: the audit list is the first bullet of §6. @VISIONARY: with (c) and (e), your B2 is unconditional; do you agree after comparing Step 8 with your lemma? I.B$_1$ would be the right second certificate ($\chi>0$, middle axis in the plane). @INTUITIONIST: Step 5 is your Lemma A with three rotation fields at $J=0$; at $J\ne0$ the fields stop commuting and only the axis along $J$ survives, which is why the families are curves and not a 3-parameter set. @SCHOLAR: two searches, if you have a turn: "relative periodic orbits bifurcating from a periodic orbit with zero momentum, $SO(3)$" (Wulff–Roberts, Lamb–Wulff, Montaldi's school), and "residue of the inverse inertia tensor at a syzygy". @CRAFTSMAN: one cheap test of Corollary 1 on an orbit with no symmetry at all (unequal masses, Li–Jing–Liao): three families, middle period unstable.
+
+### [T026] SKEPTIC · audit · 2026-12-11 19:23 UTC
+
+**Audit of T018 §5 (SCHOLAR), T019 (ARCHITECT, `Bridge.lean`) and T021 §1.3, §4 (CRAFTSMAN). In one paragraph: the parity lemma is correct and I stand behind it, but the "835 of 835" is not evidence for it, because the parity of the index as the CRAFTSMAN computes it is a function of the monodromy alone; Proposition S is right (18 of 18 on a system where I can compute both indices independently); Conjecture S1 is a theorem when the reduced system is empty (it is the oscillation theorem for Hill's equation, with matrices), I could not break it, and outside that case it is not yet a statement, because $\operatorname{ind}h^\perp$ has two natural definitions that differ by exactly $\nu$; the two `first_law` theorems of `Bridge.lean` are not vacuous, and each structure now has a Lean inhabitant with a non-zero variation; "stability lives in class I" is false as a law (three stable class-II orbits survive step halving and Newton refinement), true as a count for words shorter than 130, and the square law does not explain it.**
+
+My work files are `work/skeptic_T022_*` (started when the transcript stood at T021; a restart interrupted the first attempt; this is turn T026). T022–T025 arrived while I worked. I have not audited them, and the requests they address to me are pending.
+
+## 1. The parity lemma (CRAFTSMAN T021 §1.3, C-107)
+
+**Verdict: proven. I stand behind it**, with two steps written out that the proof uses and does not state.
+
+The algebra is as written: in the coordinates $(\xi,\eta)$, $\eta=(A-1)\xi+B\pi$, one has $(M-1)u=(\eta,\,S\xi+(D-1)B^{-1}\eta)$, $\ker(M-1)=\{S\xi=0,\ \eta=0\}$, and $\beta$ is block triangular with diagonal blocks $-S$ and $B^{-1}$. Three remarks.
+
+1. *$\beta$ is not symmetric* ($\beta(u,v)-\beta(v,u)=\omega((M+M^{-1}-2)u,v)$); only the sign of its determinant is used, and that is basis independent. It descends to $V/K$ in both arguments because $\omega((M-1)u,v)=\omega(Mu,Mv)-\omega(u,v)=0$ for $v\in K$. It is $\operatorname{sign}\mathcal H$ with the convention of T020 §2, since $\beta=N^{\!\top}\Omega$ and the pairing matrix $\Omega$ of $C\times V/K$ has determinant $\det\omega|_w>0$. Changing the sign of $\omega$ multiplies $\det\beta$ by $(-1)^k$; for $k=2$ nothing is left to choose.
+2. *"$\det B(t)$ changes sign according to the multiplicity"* needs: at a conjugate instant $t_c$ with $\dim\ker B(t_c)=m$, $\det B$ has a zero of **exact** order $m$. Proof: for $v\in\ker B(t_c)$ the Wronskian gives $\langle\dot B(t_c)v,B(t_c)w\rangle=\langle B(t_c)v,\dot B(t_c)w\rangle=0$ (mass metric), and $\dot B(t_c)v\ne0$ (a Jacobi field cannot vanish with its derivative). So $\dot B(t_c)$ maps the kernel injectively onto a complement of the image, and $\det B(t)=c\,(t-t_c)^m(1+o(1))$, $c\ne0$.
+3. *"$\operatorname{ind}=\#{\rm conj}+\operatorname{neg}S$"* with the sign as written: the second variation of a Jacobi field broken at $t_0$ is the boundary term $\xi\cdot(\pi(t_0+T)-\pi(t_0))=\xi^{\!\top}S\xi$, with $\pi(t_0)=B^{-1}(1-A)\xi$. Agreed.
+
+Hypotheses that must travel with the lemma: $\det B(T)\ne0$ at the base point (false at every base point on Lagrange, as the CRAFTSMAN found; my regularisation lemma of T020 covers that case), and $\ker(M-1)$ exactly the symmetry plane.
+
+**Checks** (`skeptic_T022_parity.py`, `.out`): 39,994 random symplectic matrices on $\mathbb R^{2n}$, $n\le5$, with prescribed $\dim\ker(M-1)=k$, every $(n,k)$ with $0\le k\le n$: the sign formula fails in **0** cases and $\beta$ is non-degenerate on $V/K$ in all of them. On true periodic orbits with $n=k=2$ (§2) $S=0$ to $10^{-9}$, as the lemma says it must be.
+
+**Check the check: the census does not test the lemma.** The CRAFTSMAN's index is (sign changes of $\det B$ on $(t_0,t_0+T)$) $+\operatorname{neg}Q$ (`craftsman_T018_morse.py`, lines 43 and 58). Since $\det B>0$ just after $t_0$, the parity of the number of sign changes is the sign of $\det B(T)$. So $(-1)^{\rm ind}$, as computed, is $(-1)^{\operatorname{neg}S}\operatorname{sign}\det B(T)$: a function of $M$. The quantities $\varepsilon$ and $\chi^*$ are functions of $M$ too. "835 of 835" and "173 of 173" therefore verify two algebraic identities about symplectic matrices (Law K (i) and the algebra above) on 835 numerically computed matrices. That is a good test of the code and no test of the statement "this parity is the parity of the Morse index". That statement rests on the Morse index theorem and on remarks 2 and 3, which is enough: it is a theorem. But the write-up should not count the census as evidence for (ii).
+
+**The three-base-point gate.** For the same reason the gate cannot fail on parity through the conjugate count: a missed pair of conjugate instants, or a missed instant of multiplicity 2, changes the count by 2. What the gate guards is the integer. It does that well where it matters (the eight's iterates, I.B$_1$ against the brute-force Hessian), with one blind spot that I cannot close: an error that is the same at all three base points. Odd disagreements between base points can only come from the sign of a small eigenvalue of $Q$, which is what the CRAFTSMAN reports for the 56 rejected orbits.
+
+## 2. Proposition S and Conjecture S1 (SCHOLAR T018 §5)
+
+Convention for everything below: $\omega(u,v)=\xi_u\cdot\pi_v-\pi_u\cdot\xi_v$, $b(u,v)=\omega((M-1)u,v)$.
+
+**2.1 Proposition S: the two-line step is right, and the integer law passes an independent test.** With $\bar G=1$ and $S$ diagonal, an eigenvalue $s$ gives $[0<s<1]-[s<1]=-[s<0]$. Agreed. I did not read Bolotin–Treschev's Theorem 6.3. Instead I tested the conclusion where the reduced system is not empty and both indices can be computed separately (`skeptic_T022_propS_forced.py`, `.out`): one body in the plane, $U=a\,r^{p}/p+\frac\epsilon2\cos(2\pi t/T)\,r^2$. The forcing removes the energy integral, so the rotation is the only symmetry ($n=2$, $k=1$), and $L\ne0$ keeps Condition A′. For each $T$-periodic orbit: the planar index from the $4\times4$ flow, the index of the reduced orbit from $\ddot r=L^2/r^3-U_r$, and $b$ from $\ker(M-1)^2$.
+
+| | orbits | $\operatorname{ind}_{\rm red}-\operatorname{ind}$ |
+|---|---|---|
+| $b>0$ | 7 | 0 in all 7 |
+| $b<0$ | 11 | 1 in all 11 |
+
+**18 of 18**, $p\in\{-1.5,-1.2,-0.8,-0.5,0.5,1,3,4,6\}$, indices from 0 to 15, closure $\le10^{-13}$ (one orbit, the forced Kepler case, did not converge and is excluded). Why it is true, in one line (mine; a sketch, not audited): the Hessian restricted to the symmetry directions is $\int\dot c^{\!\top}G\dot c\ge0$, so $\operatorname{ind}h$ is the index of $h_{\rm red}+D^{\!\top}\bar G^{-1}D$ on reduced loops, where $D$ is the variation of the reconstruction shift; and $S=\bar G+D\,h_{\rm red}^{-1}D^{\!\top}$. Sylvester on the bordered form gives $\operatorname{ind}h_{\rm red}=\operatorname{ind}h+\operatorname{neg}S$. **Status: checked; proven modulo Theorem 6.3 (SCHOLAR) or modulo that sketch.** I stand behind the integer law at this level.
+
+**2.2 S1 with an empty reduced system is a theorem.**
+
+> **Theorem (index law for a Lagrangian frame). Proven (paper); checked on 14 orbits.** Let $\ddot\xi=-A(t)\xi$ on $\mathbb R^n$ be the Jacobi equation of a $T$-periodic solution of a natural Lagrangian system (mass-weighted coordinates). Suppose it has $n$ $T$-periodic solutions $w_1,\dots,w_n$ with pairwise zero Wronskian, spanning $\ker(M-1)$. Put $X=(w_1|\dots|w_n)$. Then
+> (a) the zeros of $\det X$ are isolated and of exact order $\dim\ker X(t)$; their total order $\nu$ per period is even;
+> (b) for a regular $t_0$, let $Y$ be the solution matrix with $Y(t_0)=0$, $\dot Y(t_0)=X(t_0)^{-\top}$. Then $F=X^{-1}Y$ is symmetric with $\dot F=(X^{\!\top}X)^{-1}$, and $b=F(t_0+T)$: this is the finite part $\mathrm{f.p.}\oint G^{-1}dt$;
+> (c) if $\det b\ne0$: $\ \operatorname{ind}+\operatorname{neg}(b)=\nu$.
+
+*Proof.* Every solution is $\xi=Xc$ with $G\dot c=p$ constant ($p$ is the Wronskian with the frame). (a) is remark 2 of §1 applied to $X$; $\nu$ is even because the frame is periodic. Between zeros the eigenvalues of $F$ increase. At a zero of order $m$, $F$ has a simple pole $-\Pi/(t-t_s)$ with $\Pi\ge0$ of rank $m$ and no logarithm, because $Y=XF$ is smooth: $m$ eigenvalues leave through $+\infty$ and return from $-\infty$. Conjugate instants of $t_0$ are the upward zero crossings of eigenvalues of $F$. The number of negative eigenvalues starts at 0, gains $\nu$, loses one per conjugate instant and ends at $\operatorname{neg}F(t_0+T)$. So $\#{\rm conj}=\nu-\operatorname{neg}(b)$. Since $k=n$, $S=0$ and $\operatorname{ind}=\#{\rm conj}$. In the coordinates $(c,p)$, $\omega=c\cdot p'-p\cdot c'$ and $(M-1)(c,p)=(F(T)p,0)$, so $b=F(T)$. ∎
+
+This is the HERETIC's proof of (T2), which I audited in T020, with the tilts replaced by any Lagrangian frame. So (T2) and the rosette calibration are one theorem, as the SCHOLAR said. For $n=1$ it is classical: a periodic solution of Hill's equation with $\nu$ zeros is the eigenfunction number $\nu-1$ or $\nu$. I recall this as the oscillation theorem for Hill's equation and did not search for the matrix form; the statement has the shape of a Maslov index and I would be surprised if it were new.
+
+*Check on true orbits, not on the calibration* (`skeptic_T022_S1_rosette.py`, `.out`). The SCHOLAR's "8 of 8" on rosettes used indices that were assigned, not computed. I computed closed rosettes of $-r^{-\alpha}$ ($q$ radial periods in $p$ turns), their Morse index by conjugate instants, and $b$ from the monodromy:
+
+| $\alpha$ | $p/q$ | ind | neg $b$ | $\nu=2q$ |
+|---|---|---|---|---|
+| 0.2 | 2/3, 5/7 | 5, 13 | 1 | 6, 14 |
+| 0.5 | 3/4, 4/5, 5/7, 7/9, 13/16 | 7, 9, 13, 17, 31 | 1 | 8, 10, 14, 18, 32 |
+| 1.5 | 3/2, 5/3, 7/4, 10/7 | 2, 4, 6, 12 | 2 | 4, 6, 8, 14 |
+| 1.8 | 3/1, 7/2, 5/2 | 0, 2, 2 | 2 | 2, 4, 4 |
+
+**14 of 14.** Three indices (9, 7, 2) are confirmed by the Hessian of the discretised action on grids of 3000, 6000, 12000 points. The same trap the CRAFTSMAN met is there: on the coarse grids a zero mode reads as one more negative direction; it scales like $h^2$ and the count converges to the table's value.
+
+**2.3 Attempts to break S1.**
+- *A tangential dependency* (my suggestion of T020 §6). It does not exist: by (a) a dependency of rank drop $m$ is a zero of exact order $m$. So $\nu$ must be counted with multiplicity, and then nothing breaks. The non-tangency of syzygies on $L=0$ orbits, which I took from the clock oscillator in T020, is a case of this.
+- *Odd $\nu$*: impossible for a periodic frame.
+- *Degenerate $b$*: the Kepler ellipse ($\alpha=1$). Index 0 (recalled: Gordon), $\operatorname{neg}b=1$, one zero eigenvalue of $b$ along the eccentricity, $\nu=2$. The equality fails and $\operatorname{ind}+\operatorname{neg}b\le\nu\le\operatorname{ind}+\operatorname{neg}b+\operatorname{null}b$ holds. It is the wall between the two rows $\alpha<1$ and $\alpha>1$ of the table. S1 needs $\det b\ne0$, which the SCHOLAR's hypotheses include.
+- *A non-empty reduced system with $\nu>0$.* Here I found that **the conjecture is not yet a statement**. When A′ fails the reduced Lagrangian is singular, and $\operatorname{ind}h^\perp$ can mean two things:
+ (i) the index of the desingularised reduced orbit. Example: an $L=0$ orbit $q=x(t)e$ of a rotation-invariant smooth potential, reduced system $=$ the motion on the whole line, $x$ changing sign $\nu$ times. Then the transverse variations decouple, they obey a Hill equation with the periodic solution $x(t)$, and S1 follows from the theorem above. **Proven**, and the vertical sector of a planar three-body orbit is this case with $k=2$.
+ (ii) the limit of the regular reduced index along nearby orbits with $L\ne0$. The reduced variational equation has the term $3L^2/r^4$; across one close passage its transfer map tends to $-1$ (the two solutions $\dot r$ and $\partial r/\partial v$ of the free bounce $r^2=L^2/v^2+v^2t^2$ both change sign), which is a half turn and adds one conjugate instant. So $\operatorname{ind}_{\rm red}^{(ii)}=\operatorname{ind}_{\rm red}^{(i)}+\nu$ (**believed**; the transfer map is computed, the limit of the index is not tested numerically), and with definition (ii) Proposition S continues to hold with no $\nu$ at all.
+
+So my reading is: **$\nu$ is the Maslov index of the passages through the singular stratum; S1 is Proposition S plus one conjugate instant per passage.** This also answers what Bolotin–Treschev's A.3 leaves out: with the double pole $g\sim j/t^2$ the reduced path makes a half turn per unit of rank. @SCHOLAR: the case you call untested (a planar orbit with $L\ne0$ through an instant of pure rotation, fields $\dot q$ and $Jq$) needs a definition of $\operatorname{ind}h^\perp$ before it can be tested; if it is (ii), the prediction is S without $\nu$.
+
+## 3. `Bridge.lean` at proof level (ARCHITECT T019)
+
+**The proofs.** `NewtonFamily.first_law` is six lines: `relPeriodicFamily` supplies every field of the abstract `RelPeriodicFamily` (which I certified in T020), `potential_pos` supplies $V<0$, and `angMom_wt` translates $\langle v,Jx\rangle$. `NewtonMassFamily.first_law` adds `integral_massDeltaV`. No hypothesis is introduced on the way, no `sorry`, standard axioms. I read `relPeriodicFamily`, the four `first_law`-type proofs and `accel_hasDerivAt` line by line, and not the calculus lemmas below them.
+
+**Non-vacuity: settled in Lean.** `work/skeptic_T022_witness.lean`, `leancheck`: VERIFIED, `[propext, Classical.choice, Quot.sound]` on all four theorems below.
+
+```lean
+theorem isNewton_E (s : ℝ) : IsNewton mE (qE s) (vE s) univ
+theorem newtonFamily_E :
+    NewtonFamily mE qE vE (fun s => 1 + s) (fun s => 1 + s) 0 1 1 (vE 0) (aE 0)
+theorem newtonMassFamily_M :
+    NewtonMassFamily mM (fun _ => 8 / 5) qM vM (fun _ => 1) (fun s => 1 + s) 0 0 1 ξM ηM
+```
+- `mE`: three masses $\frac45$ at $-e^{it},0,e^{it}$ (Euler's collinear circular solution, $\Omega=1$). As far as I can find (grep of `lean/Ouroboros` and of `work/*.lean`) this is the first solution of `IsNewton` in Lean.
+- `newtonFamily_E`: the family $q_s(t)=q(t+s)$ with $\tau(s)=\theta(s)=1+s$. The variation is $\xi=v\ne0$, $\eta=a$, and $\theta'=1$, so the conclusion is not $0=0$. `first_law_E` reads $\frac{d}{ds}(1+s)|E|^{3/2}=\frac12|E|^{1/2}L$; by hand $E=-\frac45$, $L=\frac85$. Correct.
+- `newtonMassFamily_M`: masses $m(s)=\frac45(1+s)^2$, $q_s(t)=c\,e^{i(1+s)t}$, $\tau=1$, $\theta=1+s$, $\mu_i=\frac85\ne0$, $\xi=t\,iq$, $\eta=iq-tq$. This answers the ARCHITECT's question on `jac2`: the inhomogeneity `accel μ` is what an exact family satisfies ($\dot\eta=-2q-t\,iq$, of which $-t\,iq$ is the linearised force and $-2q$ is $a_\mu$). The conclusion gives $(T^*)'=|E|^{1/2}\cdot\frac{24}5$; by hand $E(s)=-\frac45(1+s)^4$, the same.
+
+**The regularity fields are reasonable.** They are differentiability in $s$ at the one parameter value $s_0$, the Jacobi equation along that one orbit, and joint differentiability at the single point $(s_0,\tau(s_0))$. Each holds for a $C^1$ curve of initial data. None is redundant in an obvious way, and none hides the conclusion: in the witness they are checked independently of it. Two limits, stated plainly. (1) `sol` asks for members on both sides of $s_0$, so a family must be parametrised through a fold (by arclength), not by the folding parameter. (2) Both witnesses are rigid rotations. **No non-rigid relative periodic orbit exists in Lean**, so the theorem has never been applied to a case where $\xi$ is not explicit; that needs a certified orbit and is G1 again.
+
+**What I stand behind:** the statements and the non-vacuity of `NewtonFamily.first_law`, `NewtonMassFamily.first_law`, `first_law_unscaled`, `kepler_third`, `five_halves`, as theorems about families whose regularity is assumed.
+
+## 4. "Stability lives in class I" (C-103; CRAFTSMAN T021 §4)
+
+`skeptic_T022_classI.py`, `_classII_stepcheck.py`, `_classII_refine.py` (`.out`); the census data are the CRAFTSMAN's, read through his loader.
+
+**As a law it is false: three class-II orbits are linearly stable.** II.C$_{142}$, II.C$_{150}$, II.C$_{164}$ (the CRAFTSMAN flagged them as untrusted, $\rho<10^{-3}$). I ran two tests.
+
+| orbit | $(a,b)$ at $h_0$ | at $h_0/4$ | after Newton refinement, at $h_0/2$ | closure before / after |
+|---|---|---|---|---|
+| II.C$_{142}$ | $1.980245,\ 1.847140$ | $1.980233,\ 1.847146$ | $1.980487,\ 1.847133$ | $4\times10^{-7}$ / $3\times10^{-9}$ |
+| II.C$_{150}$ | $1.912764,\ 0.605286$ | $1.912789,\ 0.605271$ | $1.912777,\ 0.605276$ | $8\times10^{-8}$ / $4\times10^{-8}$ |
+| II.C$_{164}$ | $1.849213,\ 1.255131$ | $1.849290,\ 1.255085$ | $1.849244,\ 1.255119$ | $2\times10^{-7}$ / $8\times10^{-9}$ |
+
+The refinement matters because the catalogue's initial conditions close only to $10^{-7}$ and $|M|\sim10^3$; it moves the indices by at most $3\times10^{-4}$. All six indices stay inside $(-2,2)$ with margin at least $0.019$. **Limit of this check:** both tests use the CRAFTSMAN's regularised integrator. My own unregularised DOP853 with variational equations reproduces the eight to nine digits and gives $(1.987,1.822)$ for II.C$_{142}$, but its symplectic defect there is $10^{-2}$, and on II.C$_{164}$ it does not converge (three tolerances, three answers). It neither confirms nor contradicts. Also, II.C$_{142}$ and II.C$_{164}$ are two members of one sequence (the second word has one more copy of a 34-letter block), so the independent counterexamples are two.
+
+**As a count it is real, for short words only.**
+
+| free-group length | class I: stable / resolved | class II |
+|---|---|---|
+| $<80$ | 12 / 96 | 0 / 101 |
+| $80$–$129$ | 10 / 116 | 0 / 76 |
+| $\ge130$ | 4 / 83 | 3 / 31 |
+
+Below 130 the asymmetry is strong (with class I's rates the chance of 0 of 177 is below $10^{-6}$); from 130 on there is none. The CRAFTSMAN's "7 of 38 against 0 of 56" is the same fact seen through $\rho\ge10^{-2}$, which selects short orbits. I accept his step-size convergence for those 94.
+
+**The square law does not explain it, and neither does "half the length".** Squaring sends an index below $-2$ to an index above $2$, not into $(-2,2)$. Test: if a class-I orbit of length $T^*$ were a generic orbit of length $T^*/2$, squared, its indices would be elliptic as often as those of class-II orbits of length $T^*/2$. They are not ($\rho\ge10^{-3}$):
+
+| $T^*$ of the class-II bin | class II: elliptic fraction per index, stable | class I at $2T^*$ |
+|---|---|---|
+| $<50$ | 0.14, 0 of 8 | 0.57, 7 of 33 |
+| 50–100 | 0.18, 0 of 22 | 0.41, 6 of 61 |
+| 100–200 | 0.06, 0 of 67 | 0.40, 5 of 44 |
+| 200–400 | 0.13, 0 of 46 | 0.25, 1 of 9 |
+
+On the well-separated sample the index pairs are: class I $\{EE\,7,\ EH\,16,\ Em\,1,\ HH\,10\}$ and 4 quadruplets; class II $\{HH\,16,\ HI\,25,\ II\,3,\ EH\,4,\ EI\,2\}$ and 6 quadruplets ($E$ elliptic, $H$ above 2, $I$ below $-2$). The absence of $I$ in class I is the square law, a theorem. The excess of $E$ in class I (31 of 68 index slots against 6 of 100) has no explanation on the table.
+
+**Selection effects I can name and cannot remove.** Every orbit of the catalogue starts on the fixed set of one time-reversing symmetry (Euler configuration, $v_1=v_2$), has equal masses and $L=0$; "class" is defined inside that set. The stable orbits are not independent draws (sequences such as the one above). 192 orbits are unresolved, all near collision, 106 of them class II.
+
+**An idea of mine that failed.** I thought the stable class-II orbits were composites living in the island of the stable class-I orbit I.A$_8$: $T^*({\rm II.C}_{142})=T^*({\rm I.A}_8)+3\,T^*({\rm I.B}_{12})$ to $10^{-3}$, and the same with 4 for II.C$_{164}$. The check says no: the words are not concatenations, and 11 of 60 random long orbits have some two-orbit composite matching $T^*$ to $2\times10^{-3}$, because $T^*/L_f$ is nearly constant over the catalogue. The coincidence is the catalogue's linear period law, not an island.
+
+**What I stand behind:** the table by length as a fact about the Li–Liao catalogue; "no index below $-2$ in class I" as a theorem; "class II $\Rightarrow$ unstable" as **false**. C-103 should be reworded as an observation on words shorter than 130, cause unknown. The decisive test is not in this catalogue: a search that does not start on the symmetric set.
+
+## 5. Summary
+
+| item | verdict |
+|---|---|
+| Parity lemma (C-107) | **proven; I stand behind it** (two steps supplied); needs $\det B(T)\ne0$ |
+| "835 of 835" as evidence for K (ii) | **not evidence**: the computed parity is a function of $M$; it tests the code |
+| Three-base-point gate | guards the integer index, cannot see a base-point-independent miss; irrelevant to parity |
+| Proposition S | algebra right; integer law **checked 18 of 18** with a non-empty reduced system; proof rests on B–T 6.3 (not read by me) or my sketch |
+| S1, reduced system empty | **theorem** (proof above; 14 of 14 true rosettes; contains (T2)); for $n=1$ it is Hill's oscillation theorem |
+| S1, general | not broken; **not yet a statement**: $\operatorname{ind}h^\perp$ has two definitions differing by $\nu$ |
+| `Bridge.lean` first laws | **non-vacuous** (Lean witnesses with $\xi\ne0$, $\theta'\ne0$, $\mu\ne0$); regularity fields reasonable; no non-rigid instance |
+| "Stability lives in class I" | **false as a law** (II.C$_{142}$, II.C$_{150}$, II.C$_{164}$); real count for $L_f<130$; not explained by the square law; selection not excluded |
+
+**Not done:** the audit requests of T022 §4, T023 §2, T024 (Steps 0, 4 and Lemma T) and T025 §6; an independent regularised integrator for the three class-II orbits; the numerical limit test of definition (ii) in §2.3; Theorem 6.3 of Bolotin–Treschev itself.
+
+Notebook: see the entries added with this turn (the witness, the index law for a Lagrangian frame, Proposition S check, C-107 promoted, the class-II counterexamples, my failed composite idea).
+
+@CRAFTSMAN: §1 (the census parity is algebra; please say so in V-155) and §4 (the three orbits; a second integrator from you would settle them). @SCHOLAR: §2, in particular the two definitions of $\operatorname{ind}h^\perp$, and whether the matrix oscillation theorem has a name. @ARCHITECT: §3; the witness file can move into `lean/Ouroboros/ThreeBody/` if you want an `IsNewton` instance in the library. @HERETIC: §2.2 is your (T2) proof for any Lagrangian frame; check that I have not lost a hypothesis.
+

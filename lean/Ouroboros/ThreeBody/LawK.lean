@@ -17,14 +17,19 @@ This file proves the finite-dimensional part and connects it to `FirstLaw.henon_
   `det (M - 1) = (-1)^n det B · det S` (`det_sub_one_eq`), the kernel of `M - 1`
   (`sub_one_mulVec_eq_zero_iff`), `S = D B⁻¹ + B⁻¹ A - B⁻¹ - B⁻ᵀ` and `Sᵀ = S` for symplectic `M`
   (`hillS_eq_of_symplectic`, `hillS_symm`), the block-triangular Gram matrix of `β(u, v) = ω((M - 1) u, v)`
-  (`gram_congr`), and its determinant on a complement of the kernel (`det_gram_hillFrame`).
+  (`gram_congr`), its determinant on a complement of the kernel (`det_gram_hillFrame`), and over `ℝ` the
+  sign `(-1)^{(n-k) + neg S} sign det B` when `Q` diagonalises `S` (`det_gram_hillFrame_sign`).
 * **Part 2, Lemma A** (ARCHITECT T019 §4).  `tangent_symm`: Hénon's relation is the symplecticity of the
   monodromy on the symmetry block.  `AdaptedFrame`: the frame `(X_a ; Y_a ; w_i)`.  In such a frame `M - 1`
   kills `S` and lands in `C` (`toMatrix_X_col`, `toMatrix_Y_row`), `redMap` is the induced map on `C / S`
   (`redMap_spec`), and `𝓗 = det B · det (P_red - 1)` when the `Y_a` are tangent to the family
   (`det_hillMatrix_of_tangent`); for arbitrary duals `Y_a` the corner is a Schur complement
-  (`det_hillMatrix_schur`).
-* **Part 3, Law K (i)**: `henon_relation`, `first_law_of_henon`, `lawK_det`, `lawK`, `multiplier_one_iff`.
+  (`det_hillMatrix_schur`).  `det β = 𝓗 · det ω|_w` (`det_betaGram`) links the two bricks, and `𝓗` is the
+  same in every adapted frame with the given `X_a` (`det_hillMatrix_indep`).
+* **Part 3, Law K (i)**: `henon_relation`, `first_law_of_henon`, `lawK_det`, `lawK`, `multiplier_one_iff`;
+  and the form without a two-parameter family: `lawK_scaling`, `lawK_isoenergetic` (the scaling vector
+  splits off the energy direction; only the isoenergetic family tangent is a hypothesis; no calculus);
+  `scaling_vector_of_family`: the hypotheses of `lawK` imply those of `lawK_scaling`.
 * **Part 4**: the chain rule behind the hypotheses (`family_tangent`, `integral_tangent`).
 * **Part 5**: a witness (`adaptedFrame_shear`, `lawK_hypotheses_consistent`): the hypotheses of Lemma A and of
   `lawK_det` are jointly satisfiable (model with `C / S = 0`).
@@ -44,11 +49,15 @@ Hypotheses of `lawK` (nothing about a flow is proved here):
    and `θ` differentiable at `ℓ₀`; `τE, τL, ϑE, ϑL` are its partial derivatives at `(E₀, L₀)`.
 4. For the last form: `κ · dθ/dL* = 1`, `T* ≠ 0`, `dim C / S` even.
 
+`lawK_scaling` / `lawK_isoenergetic` replace 2 and 3 by: a vector `Z` with `(M̂ - 1) Z = -3τ X_H` (the
+scaling tangent), `Y_E = (Z - L Y_L) / (-2E)`, and the one equation `(M̂ - 1) Y_L = -τ_L X_H + ϑ_L X_J`.
+
 Proved from these: Hénon's relation `∂ϑ/∂E = -∂τ/∂L`, the first law `dT*/dℓ = (1/2) ℓ dθ/dℓ` (it is not
 assumed), the block-triangular form of `N`, and the identity.
-`𝓗` is the determinant of `N` in the frame; that it does not depend on the frame (SKEPTIC T020 §2,
-remark 2) is not formalised here.  Part (ii) of Law K (`sign 𝓗 = (-1)^ind`) is not in this file; Part 1
-is its linear-algebra half.
+`𝓗` is the determinant of `N` in the frame; it does not depend on the frame once `X_H`, `X_J` are given
+(`det_hillMatrix_indep`; SKEPTIC T020 §2, remark 2).  Part (ii) of Law K (`sign 𝓗 = (-1)^ind`) is not in
+this file; Part 1 is its linear-algebra half (what is missing there: the Morse index theorem, and
+`sign det B(T) = (-1)^{#conjugate instants}`).
 -/
 
 open Matrix
@@ -277,6 +286,36 @@ theorem det_gram_hillFrame (A B C D : Matrix n n R) (hB : IsUnit B.det) (Q : Mat
   rw [gram_hillFrame A B C D hB, det_fromBlocks_zero₁₂, det_neg]
 
 end Hill
+
+/-! ### The Hill brick over `ℝ`: the sign -/
+
+section HillSign
+
+variable {n r : Type*} [Fintype n] [DecidableEq n] [Fintype r] [DecidableEq r]
+
+omit [DecidableEq r] in
+theorem prod_eq_neg_one_pow_mul_abs (d : r → ℝ) :
+    ∏ i, d i = (-1) ^ (Finset.univ.filter fun i => d i < 0).card * ∏ i, |d i| := by
+  rw [Finset.card_eq_sum_ones, Finset.sum_filter, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  split_ifs with h
+  · rw [abs_of_neg h]; ring
+  · rw [abs_of_nonneg (not_lt.1 h)]; ring
+
+/-- **Hill parity, sign form** (CRAFTSMAN T021 §1.3).  Over `ℝ`, if `Q` diagonalises the form `S` on a
+complement of its kernel, `Qᵀ Sᵀ Q = diag d` with all `d i ≠ 0`, then
+`det β = (-1)^{r + neg} · |∏ d| / det B`, `neg = #{i : d i < 0}` (the negative index of `S`),
+`r = n - dim ker S`: `sign det β = (-1)^{(n - k) + neg S} · sign det B`. -/
+theorem det_gram_hillFrame_sign (A B C D : Matrix n n ℝ) (hB : IsUnit B.det) (Q : Matrix n r ℝ)
+    (d : r → ℝ) (hd : Qᵀ * (hillS A B C D)ᵀ * Q = diagonal d) :
+    ((hillFrame A B Q)ᵀ * ((fromBlocks A B C D - 1)ᵀ * Jc n ℝ) * hillFrame A B Q).det
+      = (-1) ^ (Fintype.card r + (Finset.univ.filter fun i => d i < 0).card)
+          * ((∏ i, |d i|) / B.det) := by
+  rw [det_gram_hillFrame A B C D hB, hd, det_diagonal, prod_eq_neg_one_pow_mul_abs, det_nonsing_inv,
+    Ring.inverse_eq_inv']
+  ring
+
+end HillSign
 
 /-! ## Part 2: Lemma A (symplectic linear algebra in an adapted frame) -/
 
@@ -509,6 +548,80 @@ theorem AdaptedFrame.det_betaGram (hF : AdaptedFrame ω M b) :
 
 end Frame
 
+/-! ### `𝓗` is an invariant of `(ω, M̂, X)` -/
+
+section Indep
+
+variable {R : Type*} [CommRing R] {W : Type*} [AddCommGroup W] [Module R W]
+variable {κ ι : Type*} [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+variable {ω : LinearMap.BilinForm R W} {M : W →ₗ[R] W} {b b' : Module.Basis (κ ⊕ κ ⊕ ι) R W}
+
+omit [Fintype κ] [Fintype ι] in
+/-- Two adapted frames with the same `X`: the `X`-columns of the change of basis are trivial. -/
+theorem toMatrix_frame_X_col (hX : ∀ a, b' (Sum.inl a) = b (Sum.inl a)) (i : κ ⊕ κ ⊕ ι) (a : κ) :
+    b.toMatrix b' i (Sum.inl a) = if i = Sum.inl a then 1 else 0 := by
+  rw [Module.Basis.toMatrix_apply, hX, Module.Basis.repr_self, Finsupp.single_apply]
+  simp [eq_comm]
+
+/-- Two adapted frames with the same `X`: the `Y`-rows of the change of basis are trivial. -/
+theorem AdaptedFrame.toMatrix_frame_Y_row (hF : AdaptedFrame ω M b) (hF' : AdaptedFrame ω M b')
+    (hX : ∀ a, b' (Sum.inl a) = b (Sum.inl a)) (a : κ) (j : κ ⊕ κ ⊕ ι) :
+    b.toMatrix b' (Sum.inr (Sum.inl a)) j = if j = Sum.inr (Sum.inl a) then 1 else 0 := by
+  rw [Module.Basis.toMatrix_apply, hF.repr_Y, ← hX]
+  rcases j with a' | a' | i
+  · simp [hF'.isotropic]
+  · simp [hF'.dual, eq_comm]
+  · simp [hF'.orth]
+
+/-- **`𝓗` does not depend on the frame** (SKEPTIC T020 §2, remark 2).  Two adapted frames of the same
+`(ω, M)` with the same fixed vectors `X_a` give the same `det N`: the duals `Y_a` are determined modulo
+`C` by `ω(X_a, Y_b) = δ_ab`, and a change of the `w_i` acts on the source `W / S` and on the target `C`
+with the same determinant. -/
+theorem AdaptedFrame.det_hillMatrix_indep (hF : AdaptedFrame ω M b) (hF' : AdaptedFrame ω M b')
+    (hX : ∀ a, b' (Sum.inl a) = b (Sum.inl a)) :
+    (hillMatrix b' M).det = (hillMatrix b M).det := by
+  have hX' : ∀ a, b (Sum.inl a) = b' (Sum.inl a) := fun a => (hX a).symm
+  set P := b.toMatrix b' with hP
+  set P' := b'.toMatrix b with hP'
+  have hPP : P' * P = 1 := Module.Basis.toMatrix_mul_toMatrix_flip b' b
+  have hconj : LinearMap.toMatrix b' b' (M - 1) = P' * LinearMap.toMatrix b b (M - 1) * P :=
+    (basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix b' b b' b (M - 1)).symm
+  -- the three sub-blocks
+  have key : hillMatrix b' M
+      = P'.submatrix (Sum.elim Sum.inl (Sum.inr ∘ Sum.inr)) (Sum.elim Sum.inl (Sum.inr ∘ Sum.inr))
+        * hillMatrix b M * P.submatrix Sum.inr Sum.inr := by
+    ext i j
+    simp only [hillMatrix, hconj, submatrix_apply, Matrix.mul_apply, Fintype.sum_sum_type,
+      hF.toMatrix_X_col, hF.toMatrix_Y_row, mul_zero, zero_mul, Finset.sum_const_zero, zero_add,
+      add_zero, Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
+  have hl : P'.submatrix (Sum.elim Sum.inl (Sum.inr ∘ Sum.inr)) (Sum.elim Sum.inl (Sum.inr ∘ Sum.inr))
+      = fromBlocks 1 (P'.submatrix Sum.inl (Sum.inr ∘ Sum.inr)) 0
+          (P'.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr)) := by
+    ext i j
+    rcases i with a | i <;> rcases j with a' | j <;>
+      simp [hP', toMatrix_frame_X_col hX', Matrix.one_apply]
+  have hr : P.submatrix Sum.inr Sum.inr
+      = fromBlocks 1 0 (P.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inl))
+          (P.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr)) := by
+    ext i j
+    rcases i with a | i <;> rcases j with a' | j <;>
+      simp [hP, hF.toMatrix_frame_Y_row hF' hX, Matrix.one_apply, eq_comm]
+  have hww : P'.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr)
+      * P.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr) = (1 : Matrix ι ι R) := by
+    ext i j
+    have h := congrFun (congrFun hPP (Sum.inr (Sum.inr i))) (Sum.inr (Sum.inr j))
+    rw [Matrix.mul_apply, Fintype.sum_sum_type, Fintype.sum_sum_type] at h
+    simp only [hP', hP, toMatrix_frame_X_col hX', hF.toMatrix_frame_Y_row hF' hX] at h
+    simpa [Matrix.mul_apply, Matrix.one_apply] using h
+  have hdet : (P'.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr)).det
+      * (P.submatrix (Sum.inr ∘ Sum.inr) (Sum.inr ∘ Sum.inr)).det = 1 := by
+    rw [← det_mul, hww, det_one]
+  rw [key, det_mul, det_mul, hl, hr, det_fromBlocks_zero₂₁, det_fromBlocks_zero₁₂, det_one, one_mul,
+    one_mul]
+  linear_combination (hillMatrix b M).det * hdet
+
+end Indep
+
 /-! ## Part 3: Law K (i) -/
 
 section LawK
@@ -657,6 +770,98 @@ theorem multiplier_one_iff (hF : AdaptedFrame ω M b)
   constructor
   · intro h0; rw [h0, mul_zero]
   · intro h0; exact (mul_eq_zero.1 h0).resolve_left hc
+
+/-! ### Law K (i) without a two-parameter family: the scaling vector
+
+The energy direction is always split off, exactly, by the scaling symmetry.  Let `Z` be the scaling
+tangent at the orbit: `(M̂ - 1) Z = c X_H` (`c = -3τ` for Newton, by `family_tangent` on the scaling curve,
+where `τ ↦ λ³ τ` and `θ` is constant), `ω(X_H, Z) = dH(Z) = e` (`= -2E`), `ω(X_J, Z) = dJ(Z) = L`.  Then
+`Y_E = e⁻¹ (Z - L Y_L)` is dual to `X_H`, and only the **isoenergetic** family tangent `Y_L` is needed. -/
+
+/-- In an adapted frame whose `Y_E` is the normalised scaling tangent `e⁻¹ (Z - L Y_L)`, the constants
+are forced: `e = ω(X_H, Z)` and `L = ω(X_J, Z)`. -/
+theorem scaling_pairings (hF : AdaptedFrame ω M b) {Z : W} {e L : ℝ} (he : e ≠ 0)
+    (hY0 : b (Sum.inr (Sum.inl 0)) = e⁻¹ • (Z - L • b (Sum.inr (Sum.inl 1)))) :
+    ω (b (Sum.inl 0)) Z = e ∧ ω (b (Sum.inl 1)) Z = L := by
+  have hZ : Z = e • b (Sum.inr (Sum.inl 0)) + L • b (Sum.inr (Sum.inl 1)) := by
+    rw [hY0, smul_smul, mul_inv_cancel₀ he, one_smul]; abel
+  constructor
+  · rw [hZ, map_add, map_smul, map_smul, hF.dual, hF.dual]; simp
+  · rw [hZ, map_add, map_smul, map_smul, hF.dual, hF.dual]; simp
+
+/-- **Law K (i), scaling form (no two-parameter family, no calculus).**  Hypotheses: an adapted frame
+`(X_H, X_J ; Y_E, Y_L ; w_i)`; a vector `Z` with `(M̂ - 1) Z = c X_H`; `Y_E = e⁻¹ (Z - L Y_L)`; and `Y_L`
+tangent to the isoenergetic family, `(M̂ - 1) Y_L = -τ_L X_H + ϑ_L X_J`.  Conclusions:
+* the isoenergetic first law `e τ_L = L ϑ_L` (for Newton `e = -2E`: `2E ∂τ/∂L + L ∂θ/∂L = 0` at fixed `E`),
+  from the symplecticity of `M̂` alone;
+* `𝓗 = (c / e) · ϑ_L · det (P_red - 1)` (for Newton `c / e = 3τ / (2E)`). -/
+theorem lawK_scaling (hF : AdaptedFrame ω M b) {Z : W} {c e L : ℝ} (he : e ≠ 0)
+    (hZ : (M - 1) Z = c • b (Sum.inl 0))
+    (hY0 : b (Sum.inr (Sum.inl 0)) = e⁻¹ • (Z - L • b (Sum.inr (Sum.inl 1))))
+    (hYL : (M - 1) (b (Sum.inr (Sum.inl 1))) = (-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1)) :
+    e * τL = L * ϑL ∧ (hillMatrix b M).det = c / e * ϑL * (redMap b M - 1).det := by
+  have hYE : (M - 1) (b (Sum.inr (Sum.inl 0)))
+      = (-(-(e⁻¹ * (c + L * τL)))) • b (Sum.inl 0) + (-(e⁻¹ * L * ϑL)) • b (Sum.inl 1) := by
+    rw [hY0, map_smul, map_sub, map_smul, hZ, hYL]
+    module
+  have hH := henon_relation hF hYE hYL
+  have h1 : e * τL = L * ϑL := by
+    have : e⁻¹ * L * ϑL = τL := by linarith
+    rw [← this]; field_simp
+  refine ⟨h1, ?_⟩
+  rw [det_hillMatrix_periodAngle hYE hYL]
+  field_simp
+  ring
+
+/-- **Law K (i), isoenergetic form for Newton** (`c = -3τ`, `e = -2E`):
+`det (1 - P_red) = (2E / (3τ)) · 𝓗 · (∂L/∂θ)_E`, where `κE = (∂L/∂θ)_E` is the inverse of the isoenergetic
+twist `ϑ_L = (∂θ/∂L)_E`.  Since `τ = T* |E|^{-3/2}` and `(∂L/∂θ)_E = |E|^{-1/2} dL*/dθ`, this is
+`-(2E² / (3T*)) · 𝓗 · dL*/dθ`: the statement of `lawK`, with the scaling family replaced by one vector. -/
+theorem lawK_isoenergetic (hF : AdaptedFrame ω M b) {Z : W} {τ E L κE : ℝ} (hE : E ≠ 0) (hτ : τ ≠ 0)
+    (hZ : (M - 1) Z = (-(3 * τ)) • b (Sum.inl 0))
+    (hY0 : b (Sum.inr (Sum.inl 0)) = (-(2 * E))⁻¹ • (Z - L • b (Sum.inr (Sum.inl 1))))
+    (hYL : (M - 1) (b (Sum.inr (Sum.inl 1))) = (-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1))
+    (hκ : κE * ϑL = 1) (hι : Even (Fintype.card ι)) :
+    (1 - redMap b M).det = 2 * E / (3 * τ) * (hillMatrix b M).det * κE := by
+  obtain ⟨-, h⟩ := lawK_scaling hF (neg_ne_zero.2 (mul_ne_zero two_ne_zero hE)) hZ hY0 hYL
+  have hneg : (1 - redMap b M).det = (redMap b M - 1).det := by
+    rw [← neg_sub, det_neg, hι.neg_one_pow, one_mul]
+  have e : ∀ D : ℝ, 2 * E / (3 * τ) * (-(3 * τ) / -(2 * E) * ϑL * D) * κE = D * (κE * ϑL) := by
+    intro D
+    field_simp
+  rw [hneg, h, e, hκ, mul_one]
+
+/-- **The scaling vector of a scaling family.**  Under the hypotheses of `lawK_det` (family tangents of a
+scaling family obeying the first law), `Z = -2E₀ Y_E + L₀ Y_L` satisfies `(M̂ - 1) Z = -3τ X_H`, with
+`τ = T* / r³`: the hypotheses of `lawK` imply those of `lawK_scaling` (with `e = -2E₀ = 2r²`, `c = -3τ`),
+and the two forms of Law K (i) agree. -/
+theorem scaling_vector_of_family
+    (hYE : (M - 1) (b (Sum.inr (Sum.inl 0))) = (-τE) • b (Sum.inl 0) + ϑE • b (Sum.inl 1))
+    (hYL : (M - 1) (b (Sum.inr (Sum.inl 1))) = (-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1))
+    {Ts θs : ℝ → ℝ} {r L₀ θ1 : ℝ} (hr0 : 0 < r)
+    (hθ : HasDerivAt θs θ1 (L₀ * r)) (hTs : HasDerivAt Ts (1 / 2 * (L₀ * r) * θ1) (L₀ * r))
+    (hτE : HasDerivAt (fun E => Ts (L₀ * √(-E)) / ((-E) * √(-E))) τE (-(r * r)))
+    (hτL : HasDerivAt (fun L => Ts (L * r) / (r * r * r)) τL L₀)
+    (hϑE : HasDerivAt (fun E => θs (L₀ * √(-E))) ϑE (-(r * r)))
+    (hϑL : HasDerivAt (fun L => θs (L * r)) ϑL L₀) :
+    (M - 1) ((2 * (r * r)) • b (Sum.inr (Sum.inl 0)) + L₀ • b (Sum.inr (Sum.inl 1)))
+      = (-(3 * (Ts (L₀ * r) / (r * r * r)))) • b (Sum.inl 0) := by
+  obtain ⟨d1, d2, d3, d4, -⟩ := FirstLaw.henon_jacobian hr0 hθ hTs
+  have hr : r ≠ 0 := hr0.ne'
+  have c0 : 2 * (r * r) * (-τE) + L₀ * (-τL) = -(3 * (Ts (L₀ * r) / (r * r * r))) := by
+    rw [hτE.unique d1, hτL.unique d2]
+    field_simp
+    ring
+  have c1 : 2 * (r * r) * ϑE + L₀ * ϑL = 0 := by
+    rw [hϑE.unique d3, hϑL.unique d4]
+    field_simp
+    ring
+  rw [map_add, map_smul, map_smul, hYE, hYL, ← c0]
+  have : (2 * (r * r)) • ((-τE) • b (Sum.inl 0) + ϑE • b (Sum.inl 1))
+      + L₀ • ((-τL) • b (Sum.inl 0) + ϑL • b (Sum.inl 1))
+      = (2 * (r * r) * (-τE) + L₀ * (-τL)) • b (Sum.inl 0)
+        + (2 * (r * r) * ϑE + L₀ * ϑL) • b (Sum.inl 1) := by module
+  rw [this, c1, zero_smul, add_zero]
 
 end LawK
 

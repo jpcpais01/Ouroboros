@@ -1,0 +1,73 @@
+  n=3 amp=0.9: #conj=8 negS=0 ind=8 sign det B=+1 asym(S)=3e-11  (a) OK  (b) OK
+  n=1 amp=0.9: #conj=3 negS=0 ind=3 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=0.5: #conj=2 negS=0 ind=2 sign det B=+1 asym(S)=5e-13  (a) OK  (b) OK
+  n=1 amp=0.9: #conj=1 negS=1 ind=2 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=11 negS=2 ind=13 sign det B=-1 asym(S)=1e-11  (a) OK  (b) OK
+  n=2 amp=1.4: #conj=3 negS=0 ind=3 sign det B=-1 asym(S)=3e-11  (a) OK  (b) OK
+  n=2 amp=0.9: #conj=1 negS=1 ind=2 sign det B=-1 asym(S)=1e-12  (a) OK  (b) OK
+  n=1 amp=0.9: #conj=0 negS=0 ind=0 sign det B=+1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=7 negS=0 ind=7 sign det B=-1 asym(S)=1e-11  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=8 negS=2 ind=10 sign det B=+1 asym(S)=1e-10  (a) OK  (b) OK
+  n=1 amp=1.4: #conj=2 negS=1 ind=3 sign det B=+1 asym(S)=0e+00  (a) OK  (b) OK
+  n=2 amp=0.9: #conj=2 negS=0 ind=2 sign det B=+1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=12 negS=1 ind=13 sign det B=+1 asym(S)=6e-12  (a) OK  (b) OK
+  n=1 amp=2.0: #conj=0 negS=0 ind=0 sign det B=+1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=12 negS=1 ind=13 sign det B=+1 asym(S)=9e-12  (a) OK  (b) OK
+  n=2 amp=2.0: #conj=7 negS=2 ind=9 sign det B=-1 asym(S)=4e-12  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=11 negS=1 ind=12 sign det B=-1 asym(S)=1e-10  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=16 negS=1 ind=17 sign det B=+1 asym(S)=3e-10  (a) OK  (b) OK
+  n=2 amp=0.5: #conj=2 negS=1 ind=3 sign det B=+1 asym(S)=1e-12  (a) OK  (b) OK
+  n=2 amp=2.0: #conj=13 negS=0 ind=13 sign det B=-1 asym(S)=5e-10  (a) OK  (b) OK
+  n=3 amp=0.9: #conj=9 negS=1 ind=10 sign det B=-1 asym(S)=3e-11  (a) OK  (b) OK
+  n=1 amp=0.5: #conj=1 negS=1 ind=2 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=1 amp=0.5: #conj=1 negS=1 ind=2 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=1 amp=0.5: #conj=1 negS=0 ind=1 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=2 amp=1.4: #conj=10 negS=1 ind=11 sign det B=+1 asym(S)=1e-09  (a) OK  (b) OK
+  n=2 amp=2.0: #conj=5 negS=2 ind=7 sign det B=-1 asym(S)=5e-11  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=7 negS=2 ind=9 sign det B=-1 asym(S)=2e-11  (a) OK  (b) OK
+  n=3 amp=0.9: #conj=9 negS=1 ind=10 sign det B=-1 asym(S)=1e-11  (a) OK  (b) OK
+  n=2 amp=2.0: #conj=6 negS=1 ind=7 sign det B=+1 asym(S)=7e-11  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=10 negS=1 ind=11 sign det B=+1 asym(S)=4e-11  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=7 negS=1 ind=8 sign det B=-1 asym(S)=9e-12  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=11 negS=1 ind=12 sign det B=-1 asym(S)=4e-10  (a) OK  (b) OK
+  n=2 amp=1.4: #conj=4 negS=1 ind=5 sign det B=+1 asym(S)=2e-12  (a) OK  (b) OK
+  n=1 amp=2.0: #conj=1 negS=0 ind=1 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=2.0: #conj=15 negS=1 ind=16 sign det B=-1 asym(S)=1e-10  (a) OK  (b) OK
+  n=3 amp=0.5: #conj=5 negS=0 ind=5 sign det B=-1 asym(S)=7e-12  (a) OK  (b) OK
+  n=2 amp=2.0: #conj=6 negS=1 ind=7 sign det B=+1 asym(S)=3e-11  (a) OK  (b) OK
+  n=1 amp=0.9: #conj=1 negS=1 ind=2 sign det B=-1 asym(S)=0e+00  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=10 negS=2 ind=12 sign det B=+1 asym(S)=1e-11  (a) OK  (b) OK
+  n=3 amp=1.4: #conj=10 negS=1 ind=11 sign det B=+1 asym(S)=5e-11  (a) OK  (b) OK
+Part 1: (a) sign det B = (-1)^#conj on 40 of 40;  (b) ind = #conj + neg S on 40 of 40
+
+  n=3 c=+0.747889: sing. values of M-1: ...2.29e-01, 2.1e-14; zero eigenvalue of the Hessian +3.9e-06; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=2 c=-1.014011: sing. values of M-1: ...1.09e+00, 2.7e-15; zero eigenvalue of the Hessian +1.8e-05; ind=3; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=3 c=-1.846820: sing. values of M-1: ...1.33e-01, 2.8e-15; zero eigenvalue of the Hessian +5.0e-05; ind=7; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=2 c=-0.712853: sing. values of M-1: ...2.09e-01, 1.3e-14; zero eigenvalue of the Hessian +1.7e-04; ind=6; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=+0.687197: sing. values of M-1: ...2.80e+00, 3.0e-14; zero eigenvalue of the Hessian +4.1e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=3 c=-0.753925: sing. values of M-1: ...5.29e-01, 8.9e-14; zero eigenvalue of the Hessian +1.2e-04; ind=4; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=2 c=-0.527433: sing. values of M-1: ...9.42e-01, 3.3e-14; zero eigenvalue of the Hessian +2.5e-04; ind=2; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=2 c=-0.190686: sing. values of M-1: ...7.59e-01, 4.3e-14; zero eigenvalue of the Hessian +8.7e-05; ind=2; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-1.189634: sing. values of M-1: ...3.21e+02, 4.9e-14; zero eigenvalue of the Hessian +3.4e-06; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=+0.615869: sing. values of M-1: ...1.12e+01, 4.8e-16; zero eigenvalue of the Hessian +1.4e-06; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=2 c=-0.094349: sing. values of M-1: ...7.74e-01, 3.3e-14; zero eigenvalue of the Hessian +3.5e-05; ind=3; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-1.474503: sing. values of M-1: ...1.58e+01, 3.3e-16; zero eigenvalue of the Hessian +5.8e-05; ind=2; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=2 c=-0.717240: sing. values of M-1: ...1.20e+00, 1.9e-14; zero eigenvalue of the Hessian +4.8e-05; ind=4; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-2.109505: sing. values of M-1: ...2.19e-02, 1.6e-14; zero eigenvalue of the Hessian +3.0e-04; ind=4; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-1.694104: sing. values of M-1: ...1.98e+00, 2.2e-15; zero eigenvalue of the Hessian +1.8e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=3 c=-0.622100: sing. values of M-1: ...8.86e-01, 1.7e-14; zero eigenvalue of the Hessian +2.1e-04; ind=5; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-1.622797: sing. values of M-1: ...7.92e+01, 5.4e-15; zero eigenvalue of the Hessian +3.4e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-0.843915: sing. values of M-1: ...7.96e-01, 2.7e-16; zero eigenvalue of the Hessian +2.2e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-1.708767: sing. values of M-1: ...4.85e+01, 6.1e-15; zero eigenvalue of the Hessian +7.9e-06; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-2.066358: sing. values of M-1: ...2.92e+01, 6.7e-16; zero eigenvalue of the Hessian +7.6e-05; ind=2; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-0.103346: sing. values of M-1: ...5.65e+00, 1.2e-16; zero eigenvalue of the Hessian +1.3e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-2.085920: sing. values of M-1: ...2.00e+01, 3.4e-15; zero eigenvalue of the Hessian -2.2e-06; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=3 c=-1.372394: sing. values of M-1: ...6.91e-01, 1.2e-14; zero eigenvalue of the Hessian +7.2e-04; ind=8; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=3 c=-1.771929: sing. values of M-1: ...6.74e-01, 9.1e-15; zero eigenvalue of the Hessian +1.1e-04; ind=5; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-0.455800: sing. values of M-1: ...2.91e+00, 1.7e-15; zero eigenvalue of the Hessian +1.5e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=1 c=-0.264482: sing. values of M-1: ...1.17e+00, 5.9e-16; zero eigenvalue of the Hessian +3.3e-05; ind=1; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=2 c=-0.163043: sing. values of M-1: ...9.35e-01, 7.5e-14; zero eigenvalue of the Hessian +4.1e-04; ind=5; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-0.131243: sing. values of M-1: ...3.93e+01, 5.8e-15; zero eigenvalue of the Hessian +4.6e-04; ind=3; sign det beta=-1; (-1)^(n-1+ind)=-1 OK
+  n=3 c=-0.283728: sing. values of M-1: ...7.33e-02, 1.2e-12; zero eigenvalue of the Hessian +8.4e-04; ind=6; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+  n=1 c=-2.200944: sing. values of M-1: ...3.43e+01, 1.3e-14; zero eigenvalue of the Hessian -7.0e-07; ind=0; sign det beta=+1; (-1)^(n-1+ind)=+1 OK
+Part 2 (k = 1): 30 of 30 agree;  cases by (n, parity of ind): {(3, 0): 4, (2, 1): 3, (3, 1): 3, (2, 0): 4, (1, 1): 8, (1, 0): 8}

@@ -1,0 +1,4 @@
+exact omega           : enclosure overlaps target in all 30 components: True
+WRONG omega(1+1e-30)  : enclosure overlaps target in all 30 components: False
+max radius of the enclosure: 6.432e-54 ; max Taylor remainder: 1.335e-56
+SELFTEST PASSED

@@ -59,7 +59,7 @@ theorem Enclosure.eigen_loc (h : Enclosure bxx bxy byx byy χ) (μ : ℝ)
   have ho := abs_le.mp h.off_small
   have hxl := h.xx_lo; have hxh := h.xx_hi; have hyl := h.yy_lo; have hyh := h.yy_hi
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨hA, hB⟩ := hne
   rcases le_or_gt μ (-3.9348515313552) with c1 | c1
   · -- both factors positive
@@ -124,4 +124,112 @@ theorem Enclosure.kappa (h : Enclosure bxx bxy byx byy χ) :
   · rw [lt_div_iff_of_neg hneg]; nlinarith
   · rw [div_lt_iff_of_neg hneg]; nlinarith
 
+/-- The two eigenvalues of `B*`, compared with `χ`, give the signs of the three birth
+coefficients `(1 - b_i/b_k)(1 - b_j/b_k)` of the tumbling law:
+about the normal (`k = χ`) positive, about the long axis (`k = μl`) negative,
+about the short axis (`k = μs`) positive. -/
+theorem Enclosure.birth_signs (h : Enclosure bxx bxy byx byy χ) (μs μl : ℝ)
+    (hs : (1.4600127764692 : ℝ) < μs ∧ μs < 1.4600127764693)
+    (hl : (-3.9348515313552 : ℝ) < μl ∧ μl < -3.9348515313551) :
+    0 < (1 - μs / χ) * (1 - μl / χ) ∧
+    (1 - μs / μl) * (1 - χ / μl) < 0 ∧
+    0 < (1 - μl / μs) * (1 - χ / μs) := by
+  have h1 := h.chi_lo; have h2 := h.chi_hi
+  have hχ : χ < 0 := by linarith
+  have hl0 : μl < 0 := by linarith [hl.2]
+  have hs0 : 0 < μs := by linarith [hs.1]
+  have hχne : χ ≠ 0 := ne_of_lt hχ
+  have hlne : μl ≠ 0 := ne_of_lt hl0
+  have hsne : μs ≠ 0 := ne_of_gt hs0
+  have hχ2 : (0 : ℝ) < χ ^ 2 := by nlinarith
+  have hl2 : (0 : ℝ) < μl ^ 2 := by nlinarith
+  have hs2 : (0 : ℝ) < μs ^ 2 := by nlinarith
+  refine ⟨?_, ?_, ?_⟩
+  · have e : (1 - μs / χ) * (1 - μl / χ) = (χ - μs) * (χ - μl) / χ ^ 2 := by
+      field_simp
+    rw [e]
+    exact div_pos (mul_pos_of_neg_of_neg (by linarith) (by linarith [hl.1])) hχ2
+  · have e : (1 - μs / μl) * (1 - χ / μl) = (μl - μs) * (μl - χ) / μl ^ 2 := by
+      field_simp
+    rw [e]
+    exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by linarith) (by linarith [hl.1])) hl2
+  · have e : (1 - μl / μs) * (1 - χ / μs) = (μs - μl) * (μs - χ) / μs ^ 2 := by
+      field_simp
+    rw [e]
+    exact div_pos (mul_pos (by linarith) (by linarith)) hs2
+
+/-- The planar birth coefficient `K = (1 - b_short/χ)(1 - b_long/χ)` is located:
+`0.79986 < K < 0.79987`. -/
+theorem Enclosure.birth_normal_value (h : Enclosure bxx bxy byx byy χ) (μs μl : ℝ)
+    (hs : (1.4600127764692 : ℝ) < μs ∧ μs < 1.4600127764693)
+    (hl : (-3.9348515313552 : ℝ) < μl ∧ μl < -3.9348515313551) :
+    (0.79986 : ℝ) < (1 - μs / χ) * (1 - μl / χ) ∧ (1 - μs / χ) * (1 - μl / χ) < 0.79987 := by
+  have h1 := h.chi_lo; have h2 := h.chi_hi
+  have hχ : χ < 0 := by linarith
+  have hχne : χ ≠ 0 := ne_of_lt hχ
+  have e : (1 - μs / χ) * (1 - μl / χ) = (χ - μs) * (χ - μl) / χ ^ 2 := by
+    field_simp
+  have hpos : (0 : ℝ) < χ ^ 2 := by nlinarith
+  rw [e]
+  constructor
+  · rw [lt_div_iff₀ hpos]; nlinarith [hs.1, hs.2, hl.1, hl.2]
+  · rw [div_lt_iff₀ hpos]; nlinarith [hs.1, hs.2, hl.1, hl.2]
+
 end Ouroboros.EightCertificate
+
+/-!
+## The birth lemma (algebra and the limit)
+
+`V_θ` is the vertical monodromy of the rotating family in the basis (two tilts, two transversal
+vectors): block triangular `[[R_θ, F_θ], [0, Q_θ]]` with `det Q_θ = 1`.  The vertical stability
+index is `c(θ) = tr Q_θ`.  The three facts below are the whole proof of
+`2 - c(θ) = det(1 - B/χ) θ² + o(θ²)`:
+
+* `two_sub_trace`      : `2 - tr Q = det (Q - 1)` when `det Q = 1` (exact, so the second-order term
+                          of the trace is carried by the first-order term of `Q`);
+* `det_sector`         : `det (ε - ℓ ε B) = det (1 - ℓ B)`;
+* `birth_limit`        : if `det Q θ = 1` and `(Q θ - 1)/θ → Q₁` (i.e. `Q 0 = 1`, `Q'(0) = Q₁`) then
+                          `(2 - tr Q θ)/θ² → det Q₁` as `θ → 0`, `θ ≠ 0`.
+-/
+
+namespace Ouroboros.BirthLemma
+
+open Matrix Filter Topology
+
+theorem two_sub_trace (Q : Matrix (Fin 2) (Fin 2) ℝ) (h : Q.det = 1) :
+    2 - Q.trace = (Q - 1).det := by
+  rw [Matrix.det_fin_two] at h
+  simp [Matrix.det_fin_two, Matrix.trace_fin_two]
+  linarith
+
+/-- The quarter turn. -/
+def ε : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; -1, 0]
+
+theorem det_sector (B : Matrix (Fin 2) (Fin 2) ℝ) (ℓ : ℝ) :
+    (ε - ℓ • (ε * B)).det = (1 - ℓ • B).det := by
+  rw [Matrix.eta_fin_two B]
+  simp [ε, Matrix.det_fin_two, Matrix.one_fin_two]
+  ring
+
+/-- Conjugation does not change the determinant: `Q₁ = P⁻¹ (ε - ℓ ε B) P`. -/
+theorem det_conj_sector (P Pinv B : Matrix (Fin 2) (Fin 2) ℝ) (ℓ : ℝ) (hP : Pinv * P = 1) :
+    (Pinv * (ε - ℓ • (ε * B)) * P).det = (1 - ℓ • B).det := by
+  rw [Matrix.det_mul, Matrix.det_mul, mul_right_comm, ← Matrix.det_mul, hP, Matrix.det_one,
+    one_mul, det_sector]
+
+/-- `hslope` says: `Q` is differentiable at `0` with `Q 0 = 1` and `Q'(0) = Q₁`
+(the difference quotient `(Q θ - 1)/θ` tends to `Q₁`). -/
+theorem birth_limit (Q : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Q₁ : Matrix (Fin 2) (Fin 2) ℝ)
+    (hdet : ∀ θ, (Q θ).det = 1)
+    (hslope : Tendsto (fun θ : ℝ => θ⁻¹ • (Q θ - 1)) (𝓝[≠] 0) (𝓝 Q₁)) :
+    Tendsto (fun θ => (2 - (Q θ).trace) / θ ^ 2) (𝓝[≠] 0) (𝓝 Q₁.det) := by
+  have hc : Tendsto (fun θ : ℝ => (θ⁻¹ • (Q θ - 1)).det) (𝓝[≠] 0) (𝓝 Q₁.det) :=
+    ((continuous_id.matrix_det).tendsto Q₁).comp hslope
+  refine hc.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with θ hθ
+  have hθ' : θ ≠ 0 := hθ
+  rw [two_sub_trace _ (hdet θ), Matrix.det_smul]
+  simp
+  field_simp
+
+end Ouroboros.BirthLemma

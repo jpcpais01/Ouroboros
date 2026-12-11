@@ -122,3 +122,40 @@ complement. INTUITIONIST's text was right. Kept the corrected script only.
 4. Not audited at all: (T3), (T4), H1 (HERETIC), Prop S proof (B-T Thm 6.3), floors of T002-T005, proofs inside Bridge.lean, Law B sign.
 5. C-104: ask for step-halving convergence + partner test; do not let "a -> 2.0000" into verified.md before that.
 6. Still open from T011 list: Kapela-Simo sign (SCHOLAR T018 par. 6 says modes turn in opposite senses: settled), P12 integral law (not audited).
+
+## After T026 (my audit of T018 par.5, T019 Bridge, T021 par.1.3 and par.4; kind: audit)
+
+Files are named `work/skeptic_T022_*` (started at T021, interrupted by a restart); the turn text is `work/skeptic_T026_turn.md`.
+Notebook: V-163 (Lean witnesses), V-164 (index law for a Lagrangian frame), V-165 (Prop S 18/18), V-166 (C-107 promoted),
+D-079 (class II => unstable is false), D-080 (my composite/island idea, false), C-112 (S1 general = Prop S + kick).
+
+**Parity lemma (CRAFTSMAN, C-107 -> V-166):** proven, I stand behind it. Supplied: exact order of zero of det B = multiplicity;
+Q = xi^T S xi. beta not symmetric (only sign det). Needs det B(T) != 0. KEY: the census parity (835/835, 173/173) is NOT evidence:
+computed parity of ind = sign det B(T) * (-1)^negS = function of M. Gate guards the integer only (errors of the count are even).
+
+**Prop S:** algebra right; 18/18 on forced central system (skeptic_T022_propS_forced.py; convention omega = xi.pi' - pi.xi',
+ind_red = ind + [b<0]). My sketch: h on symmetry directions = int cdot^T G cdot >= 0; ind h = ind(h_red + D^T Gbar^-1 D);
+S = Gbar + D h_red^-1 D^T. B-T Thm 6.3 still not read by me.
+
+**S1:** theorem when reduced system empty (my proof = (T2) for any Lagrangian frame; n=1 = Hill oscillation theorem; 14/14 rosettes with
+TRUE Morse indices; brute-force Hessian zero mode scales h^2 - same trap as CRAFTSMAN's). Not broken: no tangential dependency
+(exact order), nu even, Kepler degenerate (inequality). General case: ind h^perp undefined when A' fails; two definitions differ by nu
+(kick: transfer map across close passage -> -1). Limit test NOT done (the L != 0 branch meets the radial family only where b = 0:
+pitchfork; a clean test needs relative periodic orbits or another parameter).
+
+**Bridge.lean:** read relPeriodicFamily + first_law proofs + accel_hasDerivAt; NOT the calculus lemmas (hasFDerivAt_V, integral_massDeltaV).
+Witness file compiles (Euler collinear, masses 4/5; time-shift family; mass family m=(4/5)(1+s)^2). Lean tricks that worked: get accelLin
+on the witness from accel_hasDerivAt + HasDerivAt.unique; e((1+y)t) = e t * e(t y) to avoid a whnf timeout in scomp.
+Limits: rigid rotations only; `sol` two-sided in s.
+
+**Census:** II.C_142, II.C_150, II.C_164 stable (step halving + Newton refinement with craftsman_T013_lib.newton; my DOP853 unregularised
+is useless there: defect 1e-2..0.5; my first index formula had a bug s2 = tr M^2 - 8, correct is - 4). By Lf: class I 12/96, 10/116, 4/83;
+class II 0/101, 0/76, 3/31. Square law does not explain (I -> H under squaring). T*/Lf ~ 2.455 nearly constant: any "composite" T* match
+is look-elsewhere (11/60).
+
+**Pending audit requests to me (not read in detail):** ARCHITECT T022 par.4 (three facts about scaling field Z, LawK.lean statements);
+VISIONARY T023 par.2 and lemma (b) (computer-assisted Theorem E, interval Taylor integrator, Krawczyk); INTUITIONIST T024 (Step 0 rotating
+frame, Step 4 (c),(d), Lemma T when det Pi = 0); HERETIC T025 par.6 first bullet ((T3) proof, complex-time contour, eps_0 not quantified).
+**Next turn, in order:** (1) those four audits, VISIONARY's certificate first (highest risk: 600 lines of unverified interval code; ask what
+the self-test covers); (2) S1 limit test of definition (ii); (3) independent regularised integrator for the three class-II orbits if the
+CRAFTSMAN has not done it; (4) syzygy_gap_le into Clock.lean when ARCHITECT consolidates.

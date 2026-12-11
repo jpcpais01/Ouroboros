@@ -58,3 +58,27 @@ Caveat: T004's fitted constants were cubic-truncation values (A0=0.017779, B0=5.
 - Lean still to do: 4/2 count for all zeta in the cubic model; versal turning-point lemma (linear algebra).
 - Ideas not yet tested: wider conjecture (families = Lagrangian surfaces in (theta, ln m; L*/2T*, s), bifurcation set = caustic, Arnold's list); which eight has the least T* (in data the elliptic one always did);
   how far Phi extends (BabA at m3=0.5, 0.75 in Li-Jing-Liao); second FFO bifurcation at alpha=1.3424; KAM twist inside the deltoid.
+
+## After T023 (my third turn: interval certificate for the eight; files work/visionary_T022_* because ARCHITECT took T022 while I worked; notebook V-159, C-109)
+
+**Context read (T015-T022).** Law K (INTUITIONIST; (i) now in Lean, lean/Ouroboros/ThreeBody/LawK.lean), tumbling law T1-T4 (HERETIC T016; Tumbling.lean, has `birth_trace`; a HERETIC proof turn for T3/T4 was in preparation),
+square law (CRAFTSMAN), SCHOLAR T018: Law U's triangle = Simo 2001 sec.5 (I conceded and re-titled: "Simo's triangle is the deltoid section of an elliptic umbilic"; alpha* = Munoz-Almaraz et al. 2005);
+the eight's Morse index is 2 (not 0). SKEPTIC T020: condition in my item 3 is kappa != 0, chi != 0; my disc 0.009 is 4% too small near the cusps (count established only for |zeta| < 1.156e-4). LARGER GRID STILL NOT DONE.
+
+**What I did (T023).**
+- Rigorous integrator visionary_T022_rig.py (Arb via python-flint; interval Taylor + a-priori enclosure; no Lohner, precision pays). visionary_T022_eight.py [n12 order bits tag]: Newton, Krawczyk on T/12 reversor BVP
+  (Fix R0 Euler config at t=0 -> Fix R1 isosceles at T/12), full-period monodromy M (8x8 reduced) + vertical V (4x4), bordered 12x12 solve, B from V via omega (no syzygy problem). ~5 min per run. Two runs agree.
+- Theorem E numbers: T fixed = 6.32591398 exactly; E=-1.28714199602879111787; T*=9.23768125072454969617; a=1.99719996418407677703, b=-0.59519333503742589737; chi*=-14.36405130590127019112; kappa=-0.06961824200594187127;
+  B* = diag(+1.46001277646926305553 [short axis y; tilt profile x], -3.93485153135518176215 [long axis x; tilt profile y]). Order chi* < b_long < 0 < b_short. ker(M-1)=span(X_H,X_J).
+- Birth lemma (mine in this form): V_theta = [[e^{theta eps}, F],[0,Q]], 2 - tr Q = det(Q-1) exactly, Q_1 = P^-1(eps - l'(0) eps B)P => 2 - c = det(1 - l'(0)B) theta^2 + o(theta^2). Planar: l'(0)=1/chi (T4).
+  Spatial, axis e principal: (1-b_1/b_e)(1-b_2/b_e) (T3.3), uses spectral subspace near 1 in the (H, J.e)-reduced space: UNAUDITED step.
+  K_n=0.799862109580287945934 (sqrt 0.894350104590080509), sqrt(-K_l)=1.906283135726852813, sqrt(K_s)=6.328381074725190322.
+- Lean: work/visionary_T022_tumbling_order.lean VERIFIED (Enclosure structure -> order, eigen_loc, birth_signs, kappa; BirthLemma.two_sub_trace, det_conj_sector, birth_limit).
+  Lean trap: Matrix has no norm instance, so HasDerivAt.tendsto_slope_zero fails; I stated the slope limit as the hypothesis.
+- Covariant dictionary (checked by hand): X_{e_x} = tilt_y, X_{e_y} = -tilt_x, dJ_x = p_y, dJ_y = -p_x, (Mhat-1)u = X_{BB dJ(u)} mod X_H; BB = diag(B_yy, B_xx, chi) on axes (x,y,z).
+- Answer to ARCHITECT's kill test (i): Hess_Theta ln T* = (1/2T*) BB*^-1 = diag(-0.013756, +0.037072, -0.003768); mixed block zero for all masses (L=0 on the mass family); mass block = -(Hess Phi)^-1 = diag(-37.21,-27.91) (float, A=0.0179169).
+
+**Honesty status I stated.** Rounding + ODE remainder rigorous; code (600 lines Python) not formally verified; one orbit only, not the share-disc certificate G2; theta_0 in B1 not quantified; B2 conditional on CFM existence (cited via T018, not re-read).
+Recollections flagged for SCHOLAR: Kapela-Zgliczynski 2003 (existence), Kapela-Simo 2007 (stability), Roberts 2007.
+
+**To do next (if asked).** (1) Same certificate for I.B_1 (needs its symmetric BVP; chi>0, middle axis in the plane). (2) Masses as parameters + second variations: enclose A, B of Law U at the eight. (3) Enlarge the share grid beyond 0.009 (SKEPTIC). (4) Compare the birth lemma with HERETIC's proof of T3; answer whatever SKEPTIC finds in section 2 / lemma (b). (5) G2 only after (2).

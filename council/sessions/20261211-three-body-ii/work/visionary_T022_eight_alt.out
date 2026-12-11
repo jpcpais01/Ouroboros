@@ -4,3 +4,71 @@ A  Newton 0: |G| = 8.044e-09
 A  Newton 1: |G| = 1.306e-17
 A  Newton 2: |G| = 4.995e-35
 A  Newton 3: |G| = 1.335e-53
+A  Newton 4: |G| = 6.094e-53
+A  centre x_c = (q1x, q1y, v1x, v1y) =
+      0.970004356398200056871919166273639369556164790832365668587064
+      -0.243087531460884666772926326457930454324076877125069891765867
+      0.466203685792410923651372418548855661828428175206657115265425
+      0.432365730527170216748575325545456941248757589967489379552809
+B  thin evaluation: max radius of G(x_c) = 3.716e-43, |G(x_c)| <= 3.716e-43, |C G(x_c)| <= 9.221e-44
+B  box radius r = 3.673e-40;  ||I - C DG(X)||_inf <= 1.063e-37;  max|K(X) - x_c| <= 9.221e-44
+B  KRAWCZYK  K(X) subset int X : True
+B  enclosure of the eight's initial condition x* (in Fix R0):
+      q1x in [0.9700043563982000568719191662736393695561648 +/- 7.63e-44]
+      q1y in [-0.2430875314608846667729263264579304543240769 +/- 7.80e-44]
+      v1x in [0.4662036857924109236513724185488556618284282 +/- 6.16e-44]
+      v1y in [0.432365730527170216748575325545456941248758 +/- 5.03e-43]
+C  full-period integration of the box with 8 planar + 4 vertical variations ...
+C   t =  1 T/12: max radius 4.023e-41 (orbit 1.499e-42), max remainder so far 5.602e-43, elapsed 112 s
+C   t =  2 T/12: max radius 4.357e-40 (orbit 1.022e-41), max remainder so far 6.411e-43, elapsed 127 s
+C   t =  3 T/12: max radius 5.343e-39 (orbit 7.050e-41), max remainder so far 1.461e-42, elapsed 146 s
+C   t =  4 T/12: max radius 5.764e-38 (orbit 5.033e-40), max remainder so far 1.521e-42, elapsed 161 s
+C   t =  5 T/12: max radius 6.587e-37 (orbit 3.383e-39), max remainder so far 3.009e-42, elapsed 176 s
+C   t =  6 T/12: max radius 6.692e-36 (orbit 2.492e-38), max remainder so far 3.156e-42, elapsed 191 s
+C   t =  7 T/12: max radius 5.115e-35 (orbit 1.657e-37), max remainder so far 3.398e-42, elapsed 206 s
+C   t =  8 T/12: max radius 4.670e-34 (orbit 1.229e-36), max remainder so far 3.398e-42, elapsed 221 s
+C   t =  9 T/12: max radius 3.658e-33 (orbit 8.150e-36), max remainder so far 3.398e-42, elapsed 238 s
+C   t = 10 T/12: max radius 3.252e-32 (orbit 6.054e-35), max remainder so far 3.398e-42, elapsed 256 s
+C   t = 11 T/12: max radius 2.257e-31 (orbit 4.011e-34), max remainder so far 3.398e-42, elapsed 270 s
+C   t = 12 T/12: max radius 1.822e-30 (orbit 2.980e-33), max remainder so far 3.398e-42, elapsed 287 s
+C  closure check: phi_T(X) - X contains 0 in every component: True ; max |phi_T(X) - X| <= 2.980e-33
+C  max radius of M entries 1.615e-30, of V entries 1.529e-32
+D  energy E in [-1.287141996028791117872762410227394537788 +/- 4.27e-41]
+D  angular momentum L in [+/- 3.07e-43] (exactly 0 on Fix R0)
+D  T* = T |E|^(3/2) in [9.237681250724549696170210442390969217414 +/- 1.21e-40]
+D  check (M-1) X_H  contains 0: True   (max |.| <= 6.41e-30)
+D  check (M-1) X_J  contains 0: True   (max |.| <= 5.47e-30)
+D  check dH (M-1)   contains 0: True   (max |.| <= 5.90e-30)
+D  check dJ (M-1)   contains 0: True   (max |.| <= 3.55e-30)
+D  bordered 12x12 matrix A: ||I - C A||_inf <= 4.467e-28 < 1  ==> every matrix in [A] is invertible
+D  cross-check with arb_mat.solve: overlaps = True
+D  det A in [-7.747177148312596989626417 +/- 1.74e-25]
+D  d tau / dE      in [7.37204675107792111308455855 +/- 5.23e-27]   (scaling predicts 3T/(2|E|) = [7.37204675107792111308455854807 +/- 3.94e-30])
+D  d theta / dE    in [+/- 3.30e-27]   (must contain 0)
+D  d tau / dL      in [+/- 7.28e-27]   (must contain 0: Henon's relation)
+D  chi  = d theta/dL    in [-16.2963437848358108679569836 +/- 5.05e-26]
+D  chi* = d theta/dL*   in [-14.36405130590127019112048363 +/- 7.18e-27]
+D  kappa = dL*/d theta  in [-0.0696182420059418712666476854 +/- 6.32e-29]
+D  unfolding multipliers alpha_L, beta_L in [+/- 7.28e-27], [+/- 7.28e-27] (must contain 0)
+D  a + b in [1.40200662914665087966055931209 +/- 6.87e-30],  a^2 + b^2 in [4.343062803009851075294345209 +/- 6.91e-28],  discriminant 2(a^2+b^2)-(a+b)^2 in [6.72050301784854749870161309 +/- 4.71e-27]
+D  a in [1.997199964184076777030498755 +/- 3.21e-28]
+D  b in [-0.595193335037425897369939443 +/- 4.14e-28]
+D  2 - a in [0.002800035815923222969501245 +/- 3.21e-28]
+D  rotation numbers nu1 in [0.008422724708131377982559570 +/- 2.20e-28], nu2 in [0.2980925290047501224237592176 +/- 5.56e-29]
+D  LINEAR STABILITY (reduced multipliers on the unit circle, distinct, none = +-1): True
+D  check (V-1) tilt_x contains 0: True (max |.| <= 3.02e-32)
+D  check (V-1) tilt_y contains 0: True (max |.| <= 1.02e-32)
+D  check omega(tilt_x, tilt_y) = L contains 0: True
+D  det P (test vectors vs tilts) in [-1.5981748359176652763 +/- 1.74e-20] (must not contain 0)
+D  S symmetric? S01 - S10 in [+/- 2.00e-32]
+D  tumbling tensor B* = B/sqrt|E| (Delta c = B p; c = tilt coefficients):
+      B*_xx in [1.46001277646926305553005450351701 +/- 8.10e-33]
+      B*_xy in [+/- 9.73e-33]
+      B*_yx in [+/- 1.10e-32]
+      B*_yy in [-3.9348515313551817621524487540837 +/- 3.24e-32]
+D  eigenvalues (Gershgorin): b*_1 in [1.4600127764692630555300545035170 +/- 2.32e-32]  (tilt profile zeta ~ x: rotation about the SHORT axis y)
+D                            b*_2 in [-3.9348515313551817621524487540837 +/- 4.33e-32]  (tilt profile zeta ~ y: rotation about the LONG axis x)
+D  ORDER  chi* < b*_long < 0 < b*_short  (signature (-,-,+), middle axis = long axis): True
+D  (T4) coefficient (1 - b1/chi)(1 - b2/chi) in [0.799862109580287945933914291 +/- 4.37e-28]
+D  (T3.3) predicted exponent of the long-axis family: sqrt((b_max-b_mid)(b_mid-b_min))/|b_mid| in [1.906283135726852813217946872 +/- 8.05e-28]
+# certificate written; total time 287 s

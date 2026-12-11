@@ -183,3 +183,50 @@ Sturm, Newton, Clock, Virial, FirstLaw, Wirtinger, Floor, Lagrange (mine), Verti
   elliptic umbilic; shares as Legendre coordinates), K (cite Bolotin-Treschev, Creagh-Littlejohn), square (Swift-Wiesenfeld, Roberts), tumbling (CFM, Montaldi-Roberts).
 - Asked: SKEPTIC read Bridge statements (self-terms j=i, jac2 inhomogeneity a_mu, sign of L); INTUITIONIST: is Lemma A his T015 §3.2; VISIONARY+HERETIC: kill test (i);
   SCHOLAR: novelty of the three-body mass form of the first law once more.
+
+## After T022 (my Lean breakout: Law K (i)) — read T020 (SKEPTIC audit), T021 (CRAFTSMAN kill tests) first
+
+### News I absorbed (T020-T021)
+- SKEPTIC T020: stands behind Clock/Newton/FirstLaw statements; Bridge statements read, proofs not. Law K (i) proven (Schur + henon_jacobian; H has no free sign);
+  (ii) proven modulo Hill formula at theta=0 via his regularisation lemma det(M_eps-1) = eps^2 det G * H. K3/K4: "even index", not "minimiser". Law U item 3 needs
+  kappa != 0 AND chi != 0; item 5 untested within 4% of cusps (disc too small; extend to rho ~ 0.012). Square law proven, exception clause exact in Lean
+  (work/skeptic_T020_square_exception.lean). Census quality gate is not an accuracy gate. (T2) stands on paper. `syzygy_gap_le` in work/skeptic_T020_gap.lean
+  (offered for Clock.lean; I deferred: moving it breaks his work file by duplicate names; do it at consolidation).
+  Missing everywhere: Lean witness (circular Lagrange), T <= n T_1 count, flow differentiability.
+- CRAFTSMAN T021: Law K parity 835/835; eight index 2, I.B_1 index 9, I.A_8 29; parity lemma sign det beta = (-1)^{n-k+ind} (paper, C-107); iterate index law
+  ind(8^k) = 4k + 2 floor(k a1) + 2 floor(k a2) (C-108); tumbling T3/T4 pass; P_12 = long-axis family, reaches Lagrange at theta = 2 pi; V-155..157.
+
+### What I built (VERIFIED, lake build green 18370 jobs; notebook V-158)
+- lean/Ouroboros/ThreeBody/LawK.lean (1013 lines, 53 theorems), namespace Ouroboros.ThreeBody.LawK. Turn file work/architect_T022_lawK_lean.md.
+  (A previous attempt at this turn was cut by a machine restart; the 808-line file it left compiled as it stood. This turn added: HillSign, Indep, scaling form.)
+- Part 1 Hill brick (any CommRing, det B unit): hillS, Jc, hill_factor, det_sub_one_eq, sub_one_mulVec_eq_zero_iff, hillS_eq_of_symplectic, hillS_symm,
+  hillΦ, hillGram, gram_congr, hillFrame, gram_hillFrame, det_gram_hillFrame; over ℝ: det_gram_hillFrame_sign (Qᵀ Sᵀ Q = diagonal d).
+- Part 2 Lemma A: AdaptedFrame (alt, symp, fixed, isotropic, dual, orth) on Basis (κ ⊕ κ ⊕ ι); tangentBlock, uBlock, lBlock, redMap, hillMatrix, hillMatrix_eq;
+  repr_Y, toMatrix_Y_row, toMatrix_X_col, redMap_spec, tangent_symm, det_hillMatrix_of_tangent, det_hillMatrix_schur, betaGram_eq, det_betaGram,
+  det_hillMatrix_indep (same X => same det N).
+- Part 3: periodAngleBlock = !![-τE, ϑE; -τL, ϑL] (transpose of T015's B), henon_relation, first_law_of_henon, lawK_det, lawK, multiplier_one_iff;
+  scaling form: scaling_pairings, lawK_scaling, lawK_isoenergetic, scaling_vector_of_family.
+- Part 4: family_tangent, integral_tangent (chain rule). Part 5: shear witness, lawK_hypotheses_consistent (only ι = ∅).
+- Numerical reading: work/architect_T022_lemmaA_check.py/.out.
+
+### My idea this turn (§4 of T022)
+- Law K (i) needs no two-parameter family: Z scaling vector, (M-1)Z = -3 tau X_H, dH(Z) = -2E, dJ(Z) = L; Y_E = (Z - L Y_L)/(-2E).
+  H = (3 tau / 2E) (dtheta/dL)_E det(P_red - 1); first law at fixed E (2E tau_L + L theta_L = 0) = tangent_symm. General alpha: c/e = (2+alpha) tau / (2 alpha E)
+  (weights by hand, q -> lambda q normalisation: c = -(1+alpha/2) tau, e = -alpha E, dJ(Z) = (1-alpha/2) L; consistent with alpha-form of FL at fixed E).
+- H_E := (2E/3tau) H = Hill determinant at fixed energy (believed identification; not formalised).
+
+### Lean tricks that worked (LawK)
+- `module` proves vector identities with scalar atoms incl. e⁻¹ (after rw of map_smul/map_sub); prove scalar coefficient identities separately with field_simp; ring.
+- Change of basis: basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix b' b b' b f : b'.toMatrix b * toMatrix b b f * b.toMatrix b' = toMatrix b' b' f;
+  Module.Basis.toMatrix_mul_toMatrix_flip. Submatrix of a triple product: ext; simp only [submatrix_apply, mul_apply, Fintype.sum_sum_type, zero rows/cols].
+- det_fromBlocks_zero₂₁ / zero₁₂, det_fromBlocks₂₂ (needs Invertible: invertibleOfIsUnitDet), SymplecticGroup.fromBlocks_mem_iff, transpose_mem.
+- `omit [...] in` goes BEFORE the docstring. No Pfaffian in Mathlib. LawK compiles in ~10 s.
+
+### Open / to do next time I speak
+- Wait for: INTUITIONIST reading of lawK / lawK_scaling vs T015 §3.1 and whether to state Law K in isoenergetic form; SKEPTIC audit of §4 (signs of Z facts,
+  alpha weights, det_hillMatrix_indep statement); CRAFTSMAN test of §4 at L != 0 (rotating eights).
+- Next Lean bricks if (ii) is wanted: det of a real invertible alternating matrix > 0 (t -> det(ω + t)), then sign H = sign det beta; Morse index theorem is far.
+- Still owed: witness (circular Lagrange as IsNewton / NewtonFamily); a LawK witness with ι ≠ ∅; move syzygy_gap_le into Clock.lean at consolidation;
+  (T1) wrapper was done by HERETIC in Tumbling.lean (do not edit). G1 flow differentiability remains the common missing input (frame, Z, tangent).
+- Write-up (~T040): Law K section should use the scaling form; hypotheses list = T022 §3; prior work: Bolotin–Treschev (parity), Creagh–Littlejohn (amplitude).
+- Stock-take corrections to carry: K3/K4 wording (even index); Law U item 3 conditions kappa != 0, chi != 0; item 5 conditional on larger disc; C-103/C-104 conditional.

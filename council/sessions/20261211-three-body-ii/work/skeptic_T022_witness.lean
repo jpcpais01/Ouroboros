@@ -144,4 +144,163 @@ theorem first_law_E :
       ((-energy mE (qE 0 0) (vE 0 0)) ^ ((1 : ℝ) / 2) * (angMom mE (qE 0 0) (vE 0 0) * 1 / 2)) 0 :=
   newtonFamily_E.first_law (fun _ => by unfold mE; norm_num) (by norm_num)
 
+
+/-! ### A witness with varying masses: `NewtonMassFamily` is inhabited with `μ ≠ 0`
+
+Euler's solution again, now with masses `m(s) = (4/5)(1+s)²` and angular velocity `1 + s`
+(`Ω² r³ = 5m/4`): `q_s(t) = c e^{i(1+s)t}`, relative period `τ = 1`, angle `θ(s) = 1 + s`.
+Here `μ_i = 8/5`, `ξ = t·i·q`, `η = i q - t q`, and `jac2` has a non-zero mass term. -/
+
+noncomputable def mM (s : ℝ) : Fin 3 → ℝ := fun _ => (1 + s) ^ 2 * (4 / 5)
+noncomputable def qM (s t : ℝ) (i : Fin 3) : ℂ := (c i : ℂ) * e ((1 + s) * t)
+noncomputable def vM (s t : ℝ) (i : Fin 3) : ℂ :=
+  (c i : ℂ) * (((1 + s : ℝ) : ℂ) * (Complex.I * e ((1 + s) * t)))
+noncomputable def ξM (t : ℝ) (i : Fin 3) : ℂ := (c i : ℂ) * ((t : ℂ) * (Complex.I * e t))
+noncomputable def ηM (t : ℝ) (i : Fin 3) : ℂ := (c i : ℂ) * (Complex.I * e t - (t : ℂ) * e t)
+
+theorem hasDerivAt_e_lin (a x : ℝ) :
+    HasDerivAt (fun y => e (a * y)) ((a : ℂ) * (Complex.I * e (a * x))) x := by
+  have h1 : HasDerivAt (fun y : ℝ => a * y) a x := by simpa using (hasDerivAt_id x).const_mul a
+  have h := HasDerivAt.scomp x (hasDerivAt_e (a * x)) h1
+  simpa [Function.comp_def] using h
+
+theorem hasDerivAt_e_lin' (t x : ℝ) :
+    HasDerivAt (fun y => e ((1 + y) * t)) ((t : ℂ) * (Complex.I * e ((1 + x) * t))) x := by
+  have hf : (fun y => e ((1 + y) * t)) = fun y => e t * e (t * y) := by
+    funext y
+    rw [← e_add]
+    congr 1
+    ring
+  rw [hf, show (1 + x) * t = t + t * x by ring, e_add]
+  have h := (hasDerivAt_e_lin t x).const_mul (e t)
+  convert h using 1
+  ring
+
+theorem accel_smul (k : ℝ) (q : Fin 3 → ℂ) (i : Fin 3) :
+    accel (fun _ => k * (4 / 5)) q i = (k : ℂ) * accel mE q i := by
+  unfold accel mE
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  push_cast
+  ring
+
+theorem qM_eq (s t : ℝ) : qM s t = qE ((1 + s) * t) 0 := by
+  funext i; simp [qM, qE]
+
+theorem accel_qM (k s t : ℝ) (i : Fin 3) :
+    accel (fun _ => k * (4 / 5)) (qM s t) i = -((k : ℂ) * ((c i : ℂ) * e ((1 + s) * t))) := by
+  rw [accel_smul, qM_eq, accel_qE]
+  simp [aE]
+
+theorem isNewton_M (s : ℝ) : IsNewton (mM s) (qM s) (vM s) univ where
+  dq t _ i := by
+    unfold qM vM
+    exact (hasDerivAt_e_lin (1 + s) t).const_mul _
+  dv t _ i := by
+    unfold mM
+    rw [accel_qM]
+    unfold vM
+    have h := (((hasDerivAt_e_lin (1 + s) t).const_mul Complex.I).const_mul
+      (((1 + s : ℝ) : ℂ))).const_mul (c i : ℂ)
+    convert h using 1
+    push_cast
+    linear_combination (-(c i : ℂ) * (1 + (s : ℂ)) ^ 2 * e ((1 + s) * t)) * Complex.I_mul_I
+  noColl t _ i j hij := by
+    unfold qM
+    intro h
+    have := mul_right_cancel₀ (e_ne ((1 + s) * t)) h
+    exact c_inj i j hij (by exact_mod_cast this)
+
+theorem e_zero : e 0 = 1 := by simp [e]
+
+/-- **`NewtonMassFamily` is inhabited with non-zero mass increments** `μ_i = 8/5`. -/
+theorem newtonMassFamily_M :
+    NewtonMassFamily mM (fun _ => 8 / 5) qM vM (fun _ => 1) (fun s => 1 + s) 0 0 1 ξM ηM where
+  mpos := by
+    filter_upwards [eventually_gt_nhds (show (-1 : ℝ) < 0 by norm_num)] with s hs i
+    have : 0 < 1 + s := by linarith
+    unfold mM; positivity
+  hm i := by
+    unfold mM
+    have h := ((((hasDerivAt_id (0 : ℝ)).const_add 1).pow 2).mul_const (4 / 5 : ℝ))
+    convert h using 1
+    simp; norm_num
+  sol := Eventually.of_forall isNewton_M
+  per := Eventually.of_forall fun s i => by
+    simp only [qM, mul_one, mul_zero, e_zero]
+    unfold e
+    ring
+  perv := Eventually.of_forall fun s i => by
+    simp only [vM, mul_one, mul_zero, e_zero]
+    unfold e
+    ring
+  hτ := hasDerivAt_const _ _
+  hθ := by simpa using (hasDerivAt_id (0 : ℝ)).const_add 1
+  hξ t i := by
+    unfold qM ξM
+    have h := (hasDerivAt_e_lin' t 0).const_mul (c i : ℂ)
+    simpa using h
+  hη t i := by
+    unfold vM ηM
+    have h1 : HasDerivAt (fun y : ℝ => ((1 + y : ℝ) : ℂ)) 1 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).const_add 1).ofReal_comp
+    have h := ((h1.mul ((hasDerivAt_e_lin' t 0).const_mul Complex.I)).const_mul (c i : ℂ))
+    convert h using 1
+    simp
+    left
+    linear_combination (-((t : ℂ) * e t)) * Complex.I_mul_I
+  jac1 t i := by
+    unfold ξM ηM
+    have h1 : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 t := by
+      simpa using (hasDerivAt_id t).ofReal_comp
+    have he : HasDerivAt e (Complex.I * e t) t := hasDerivAt_e t
+    have h := (h1.mul (he.const_mul Complex.I)).const_mul (c i : ℂ)
+    convert h using 1
+    linear_combination (-(c i : ℂ) * (t : ℂ) * e t) * Complex.I_mul_I
+  jac2 t i := by
+    -- the linearised force along ξ: differentiate the acceleration (fixed masses `mE`) along `s ↦ qM s t`
+    have hlin : accelLin (mM 0) (qM 0 t) (ξM t) i = -((c i : ℂ) * ((t : ℂ) * (Complex.I * e t))) := by
+      have hq : ∀ j, HasDerivAt (fun s => qM s t j) (ξM t j) 0 := fun j => by
+        unfold qM ξM
+        have h := (hasDerivAt_e_lin' t 0).const_mul (c j : ℂ)
+        simpa using h
+      have h1 := accel_hasDerivAt (mM 0) (q := fun s => qM s t) (ξ := ξM t) (s₀ := 0) hq
+        ((isNewton_M 0).noColl t (mem_univ t)) i
+      have h2 : HasDerivAt (fun s => accel (mM 0) (qM s t) i)
+          (-((c i : ℂ) * ((t : ℂ) * (Complex.I * e t)))) 0 := by
+        have hm0 : mM 0 = fun _ => (1 : ℝ) * (4 / 5) := by funext j; simp [mM]
+        simp only [hm0, accel_qM]
+        have h : HasDerivAt (fun s => -((c i : ℂ) * e ((1 + s) * t)))
+            (-((c i : ℂ) * ((t : ℂ) * (Complex.I * e ((1 + 0) * t))))) 0 :=
+          ((hasDerivAt_e_lin' t 0).const_mul (c i : ℂ)).neg
+        convert h using 1 <;> simp
+      exact h1.unique h2
+    have hμ : accel (fun _ => (8 / 5 : ℝ)) (qM 0 t) i = -(2 * ((c i : ℂ) * e t)) := by
+      have : (fun _ : Fin 3 => (8 / 5 : ℝ)) = fun _ => (2 : ℝ) * (4 / 5) := by funext j; norm_num
+      rw [this, accel_qM]
+      simp
+    rw [hlin, hμ]
+    unfold ηM
+    have h1 : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 t := by
+      simpa using (hasDerivAt_id t).ofReal_comp
+    have he : HasDerivAt e (Complex.I * e t) t := hasDerivAt_e t
+    have h := ((he.const_mul Complex.I).sub (h1.mul he)).const_mul (c i : ℂ)
+    convert h using 1
+    linear_combination (-(c i : ℂ) * e t) * Complex.I_mul_I
+  hqj i := by
+    unfold qM e
+    fun_prop
+  hvj i := by
+    unfold vM e
+    fun_prop
+
+/-- The mass form of the first law on this witness. -/
+theorem first_law_M :
+    energy (mM 0) (qM 0 0) (vM 0 0) < 0 ∧
+    HasDerivAt (fun s => 1 * (-energy (mM s) (qM s 0) (vM s 0)) ^ ((3 : ℝ) / 2))
+      ((-energy (mM 0) (qM 0 0) (vM 0 0)) ^ ((1 : ℝ) / 2) *
+        ((angMom (mM 0) (qM 0 0) (vM 0 0) * 1
+          + ∑ i, (8 / 5) / mM 0 i * ∫ t in (0 : ℝ)..1, shareEnergy (mM 0) (qM 0 t) (vM 0 t) i) / 2)) 0 :=
+  newtonMassFamily_M.first_law (by norm_num)
+
 end Ouroboros.ThreeBody.SkepticWitness

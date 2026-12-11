@@ -65,7 +65,9 @@ import Ouroboros.ThreeBody.LawK
 * `Ouroboros.ThreeBody.LawK`     : (ARCHITECT T022) Law K (i), the linear algebra.  Lemma A in an adapted frame
   `(X_a ; Y_a ; w_i)` of a symplectic map with fixed vectors: Hénon's relation from symplecticity, `M - 1`
   kills `S` and lands in `C = S^ω`, `𝓗 = det B · det (P_red - 1)` (Schur form for arbitrary duals); with
-  `FirstLaw.henon_jacobian`: the first law re-derived and `det (1 - P_red) = -(2E²/3T*) 𝓗 dL*/dθ`.  The Hill
-  brick: `det (M - 1) = (-1)^n det B det S`, `S` symmetric, the block-triangular Gram matrix of
-  `ω((M - 1)u, v)`.  The frame, the family tangents and the scaling family are hypotheses.
+  `FirstLaw.henon_jacobian`: the first law re-derived and `det (1 - P_red) = -(2E²/3T*) 𝓗 dL*/dθ`; `𝓗` is
+  frame-independent (`det_hillMatrix_indep`); the form with the scaling vector instead of a two-parameter
+  family (`lawK_scaling`, `lawK_isoenergetic`).  The Hill brick: `det (M - 1) = (-1)^n det B det S`, `S`
+  symmetric, the block-triangular Gram matrix of `ω((M - 1)u, v)` and its sign.  The frame, the family
+  tangents and the scaling family (or the scaling vector) are hypotheses.
 -/

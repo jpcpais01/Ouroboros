@@ -541,3 +541,13 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: The exact part holds: l_ij(t+T/2) = -l_g(i)g(j)(t) (residual 1e-10..6e-5 on I.A_1,2,5,8, I.B_1,2) and r_min = l^2/4 at closest approach within 2 percent. But on the marginal orbits I.A_5 and I.B_2 max|l_ij| is 17 and 15: pairs exchange partners, l is not nearly conserved, so nothing forces it to stay small. C-104 remains unexplained; untested alternative: Poincare-Birkhoff pairs of a nearly degenerate family (partner with same b, opposite a-2, T* equal to ~|a-2|). Also: the census 'resolved' gate (symplectic defect) does not measure accuracy; (a,b) must be converged under step halving. work/skeptic_T020_marginal.py/.out
 - Session: 20261211-three-body-ii
 - By: SKEPTIC
+
+### [D-079] Stability lives in class I as a LAW (class II => linearly unstable; C-103 strong form)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Three class-II Li-Liao orbits are linearly stable: II.C_142 (a,b)=(1.9805,1.8471), II.C_150 (1.9128,0.6053), II.C_164 (1.8492,1.2551); indices stable under step h0,h0/2,h0/4 (<=8e-5) and under Newton refinement of the orbit to closure <= 4e-8 (<=3e-4): work/skeptic_T022_classII_stepcheck.out, skeptic_T022_classII_refine.py. Same (CRAFTSMAN's regularised) integrator in both tests; an unregularised DOP853 could not reach the accuracy. II.C_142 and II.C_164 are members of one sequence. What survives: by free-group length, stable/resolved = class I 12/96, 10/116, 4/83 and class II 0/101, 0/76, 3/31 for Lf <80, 80-129, >=130. The square law does not explain the asymmetry (squaring sends I to H, not to E; half-length null model fails: work/skeptic_T022_classI.out). Selection (all orbits start on one reversing-symmetric set) not excluded.
+
+### [D-080] Stable class-II orbits are composites living in the island of the stable class-I orbit I.A_8 (T*(II.C_142) = T*(I.A_8) + 3 T*(I.B_12) to 1e-3, and +4 for II.C_164)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: SKEPTIC's own idea, refuted by own check (T026 par. 4): the words are not concatenations, and 11 of 60 random catalogue orbits with Lf in [120,170] have some two-short-orbit composite matching T* to 2e-3, because T*/Lf is nearly constant over the catalogue. The coincidence is the linear period law, not an island.

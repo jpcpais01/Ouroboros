@@ -84,7 +84,7 @@ if __name__ == "__main__":
                 c, s = np.cos(sgn*th), np.sin(sgn*th); R6 = np.kron(np.eye(3), np.array([[c, -s], [s, c]]))
                 e = np.abs(xe[:6]-R6@x0[:6]).max()
                 if best is None or e < best[0]: best = (e, sgn)
-            Ns = (800, 1600) if o['rmin'] > 0.2 else (1600, 3200)
+            Ns = (800, 1600) if o['rmin'] > 0.2 else (1200, 2400)
             Delta = (2-o['a'][0])*(2-o['b'][0])
             ind = report(f"  theta={th:.4f} T*={o['Ts']:.6f} L*={o['Ls']:+.5f} rmin={o['rmin']:.3f} det(1-P)={Delta:+.4f}", x0, o['T'], best[1]*th, m, Ns)
     if "B" in which:

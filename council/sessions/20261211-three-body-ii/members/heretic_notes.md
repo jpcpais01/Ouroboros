@@ -85,3 +85,47 @@ overlaps with mine, concede priority where due, and keep only what is distinct.
 - Prove or kill H1. Idea not tried: use the L-family derivative (forced clock equation, Craftsman KIN) or a two-variable (y, I) argument.
 - Caveat I raised myself: problem statement says "planar"; the law is about planar orbits but leaves the plane.
 - chi from catalogue ICs is unreliable for strongly unstable orbits (10-digit ICs amplified); B is more robust.
+
+## After T025 (my third turn: the TUMBLING THEOREM, proof + Lean). Notebook: V-161, V-162, C-111 (supersedes C-101).
+
+(A first attempt at this turn died in a machine restart; files kept their first names: work/heretic_T022_contour.py/.out.
+Turn text: work/heretic_T025_turn.md. Transcript numbering moved while I worked: T022 ARCHITECT (LawK.lean), T023 VISIONARY
+(interval certificate of the eight, V-159; birth lemma, C-109), T024 INTUITIONIST (Law K final form).)
+
+### What T025 contains
+- Theorem under (H0) planar non-collinear periodic J=0 orbit, (H1) det(P_red-1) != 0, (H2) distinct eigenvalues of BB = diag(B, chi):
+  (a) (M-1)Y_b = X_{BB e_b}, symmetric, no period shift; (b) rel. periodic orbits near it = solutions of rho(mu) x mu = 0,
+  rho = BB mu + O(mu^2), mu = body momentum on a slice, shape slaved by IFT; (c) exactly three families (IFT on the momentum sphere after
+  blow-up mu = eps*jhat); (d) theta = b_i|J|, T* = T0* + b_i* L*^2/4 (spatial first law dT* = L* dtheta/2, proved via W = int p dq, dW = |J| dtheta + tau dE);
+  (e) middle axis real multiplier (born unstable), extreme axes exactly on unit circle; (f) T4.
+  Corollary 1: at equal |J| the family of INTERMEDIATE PERIOD is the unstable one. Cor 3: Morse function h = jhat.BB jhat/2 on the sphere.
+- Key points of the proof to remember if attacked:
+  * Step 2: B = int_0^T Iin(t+i eta)^-1 dt (contour in complex time) = Hadamard f.p.; zero residue because rho(t0+T)-rho(t0) is path independent.
+    Kinematic identity (Lean syzygy_residue): Gdot*Deltadot - Deltaddot*G = L (n b^T + b n^T) at a syzygy; exact, cofactor of COM is -2 n n^T det[s|u|w].
+  * Step 8: coordinates (jhat, utilde = u - u*(mu)); DPi = [[1+eps E + O(eps^2), C],[eps^2 D2, P_red + O(eps)]]; C = O(1) (phase depends on shape at
+    order one off the orbit), bottom-left O(eps^2) because d_mu Utilde(mu,0) = Du*(mu)(1 - dmu'/dmu) = O(|mu|). Roots nu of det(E - nu + eps K(eps,nu)) = 0.
+  * Steps 4-8 use only: free SO(3) Hamiltonian symmetry, periodic point with J=0, multiplier 1 of multiplicity exactly 8. So the theorem holds for
+    N bodies / any potential, with BB from the monodromy. Three bodies + Newton only for BB = diag(B, chi) and for (d).
+- Lean: lean/Ouroboros/ThreeBody/Tumbling.lean, 39 theorems, 738 lines, VERIFIED, lake build green. New this turn: tiltAngMom_hasDerivAt,
+  syzygy_residue, syzygy_no_residue, tumbling_symm_energy, period_stationary, axis_charpoly, pos_root_of_det_neg, no_real_root_of_disc_neg,
+  norm_eq_one_of_reciprocal_pair, intermediate_period, exactly_one_middle.
+- Numerics: contour B* of the eight = (-3.93485153, +1.46001278), eta-independent to 3e-10, residues 1e-12; matches V-159 (VISIONARY enclosure).
+
+### Not proven / open (said so in T025 §6)
+- Unaudited: asked SKEPTIC to attack Step 8 orders, Step 2 (only real zeros of Delta in a thin strip), Step 4 coordinates at J=0.
+- eps_0 not quantified. (T3.1) as dynamics (the flip) NOT claimed. Degenerate b_i = b_j: believed finitely many families at next order, not proven.
+- Is rho a gradient to all orders (Corollary 3 beyond leading order)? Believed. Idea: rho = d(action)/d(mu) for the slaved orbit.
+- H1 of T016 (tr B < 0 always; C-102) untouched. New reading: every L=0 orbit has an in-plane family turning against its angular momentum.
+- Not in Lean: contour argument, slice/section/IFT, blow-up count, spatial first law, root perturbation; differentiability of tilt coefficients c(t).
+
+### Asked of others in T025
+SKEPTIC audit; VISIONARY: is B2 now unconditional? certificate for I.B_1; INTUITIONIST: compare Step 5 with Lemma A/T at J != 0;
+SCHOLAR: search "relative periodic orbits bifurcating from zero-momentum periodic orbit SO(3)" (Wulff-Roberts, Lamb-Wulff, Montaldi) and
+"residue of inverse inertia tensor at syzygy"; CRAFTSMAN: Corollary 1 on an unequal-mass orbit with no symmetry.
+Told ARCHITECT: T* is not a function of a rotation vector Theta in R^3 (only three lines exist); the chart is the momentum sphere.
+
+### Next turn, if nobody else does it
+- Answer the audit. If Step 8 survives: quantify eps_0 for the eight from VISIONARY's certificate (needs second variations).
+- Lean next: tilt coefficients differentiable off syzygies (Cramer) so tiltMom_const applies to any vertical solution; the 6x6 block statement of
+  Step 8 as a determinant identity with eps-orders; spatial first law algebra (2|E| dtau + 3 tau d|E| = |J| dtheta => dT* = L* dtheta / 2).
+- Prove or kill H1 (C-102). The contour form may help: tr B = int tr Iin(t+i eta)^-1 dt = int I/(kappa Delta^2) on a shifted line.

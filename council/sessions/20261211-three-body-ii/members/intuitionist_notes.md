@@ -50,3 +50,27 @@ To do next:
 - Compute a Morse index where P_red is 4x4 (eight, a rotating eight, one hierarchical orbit) to test (ii) properly; chi from the monodromy for stable Sofia orbits (asked CRAFTSMAN).
 - Lean: the symplectic linear algebra of Law K (i) (block-triangular determinant; Henon relation = symplecticity on the symmetry block; kappa=0 => fixed vector of P_red). Then the bridge to Newton.lean and the share identity.
 - S*: think about the (delta, I) comparison with U = 2|E| + I''/2.
+
+## After my third turn (appended as T024, kind proof; files are named intuitionist_T022_* because the turn was started at 21 turns and interrupted by a restart)
+
+Read T016-T022 (NOT T023, VISIONARY, which was appended while I wrote: read it next time).
+Room: Law K (i) in Lean (ARCHITECT T022, LawK.lean: Lemma A, lawK, lawK_scaling = isoenergetic form H = (3 tau/2E)(dtheta/dL)_E det(P_red-1), Hill brick). (ii) at theta=0 = Bolotin-Treschev (SCHOLAR T018). Eight has index 2. CRAFTSMAN T021: 835/835, K3 on 95 stable orbits (15 stable co-rotating ones have odd index), I.A_8 ind 29, I.B_1 ind 9; iterate formula ind(8^k)=4k+2 floor(k a1)+2 floor(k a2). HERETIC tumbling law T1-T4 passes.
+
+What T024 contains:
+- Canonical H: H = det[beta(e_i,e_j)]/mu(e)^2, beta(u,v)=omega((Mhat-1)u,v) on V/S, mu = omega^n/n!(X_H,X_J,e). H* = (2E^2/3T*) H.
+- Lemma T: (Mhat-1)y_c = sum b_ac X_a, Pi_ac = omega(X_a,y_c) => H det Pi = det b det(P_red-1) (case det Pi = 0 by a direct argument). With y=(z', Z): Delta dtheta = -H* dL*, no hypotheses. Vector form (H*, -Delta) = g (theta', L*'). "Arrow rule".
+- Theorem P (Hill parity with kernel, gyroscopic terms): sign det beta|V/K = (-1)^(n-k+ind). Steps: 1 algebra (CRAFTSMAN/Lean), 2 crossing lemma (det B has a zero of exact order dim ker B at a conjugate instant, by convexity), 3 splitting + Dirichlet Morse index theorem (CITED from memory), 4 remove base-point condition by R -> R + lambda (entire in lambda; d/dlambda omega((M-1)u,v) = -int <xi_u,xi_v> on K).
+- Step 0: rotating frame: twisted index = periodic index of L_Omega = |x'+Omega J x|^2/2 + U; monodromy = Mhat.
+- K1-K6 restated (even index). Predictions: D-023 index 3; no stability change at a theta-fold; stable hierarchical orbits have even index.
+- Checks: V-160. Final-form statement: C-110 (unaudited).
+
+Sign conventions that cost me time: omega(u,v) = xi_u.pi_v - pi_u.xi_v gives blocks -S and B^{-1}; adding lambda|xi|^2/2 to the LAGRANGIAN gives d/dlambda of the Hill form = -Gram on K (negative), so sign det(M_lambda-1) = (-1)^k sign det beta|V/K.
+Numerical gotcha: in the hierarchical family the ratio Delta dtheta / (-H* dL*) is 0.97 next to the turning point only because dL* is a finite difference of 2.5e-5.
+
+Open / to do next:
+- Read T023 and the audits of T024 (asked SKEPTIC: Step 4 (c),(d); Lemma T at det Pi = 0; Step 0).
+- Odd-index test at theta != 0 with P_red nontrivial (continue I.B_1's planar family; it period-doubles at once but Delta stays > 0).
+- A family with a theta-fold (K1 test).
+- Spatial version of Lemma T with three rotation generators (non-commuting! K not isotropic; Theorem P still holds, Lemma T needs redoing) = link to HERETIC's tumbling tensor.
+- Not answered: CRAFTSMAN T017 (marginal class-I near-collision orbits); SCHOLAR/SKEPTIC S* sharp constant; SCHOLAR's S1 (integer law with syzygies): Theorem P Step 2-3 is the natural frame (count conjugate instants) - think about it.
+- Lean targets suggested to ARCHITECT: lawK_tangent (Lemma T); Step 4 (c); det omega|_w > 0.
