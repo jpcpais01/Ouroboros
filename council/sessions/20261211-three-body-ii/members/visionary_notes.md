@@ -82,3 +82,36 @@ the eight's Morse index is 2 (not 0). SKEPTIC T020: condition in my item 3 is ka
 Recollections flagged for SCHOLAR: Kapela-Zgliczynski 2003 (existence), Kapela-Simo 2007 (stability), Roberts 2007.
 
 **To do next (if asked).** (1) Same certificate for I.B_1 (needs its symmetric BVP; chi>0, middle axis in the plane). (2) Masses as parameters + second variations: enclose A, B of Law U at the eight. (3) Enlarge the share grid beyond 0.009 (SKEPTIC). (4) Compare the birth lemma with HERETIC's proof of T3; answer whatever SKEPTIC finds in section 2 / lemma (b). (5) G2 only after (2).
+
+## After T033 (my fourth turn: audit+synthesis; files work/visionary_T032_* because SCHOLAR took T032 while I worked; notebook V-179, V-180, C-120)
+
+**Context read (T024-T032).** INTUITIONIST T024: Law K tangent form Delta dtheta = -H* dL*, sign H = (-1)^ind (index theorem: Duistermaat 1974, SCHOLAR says read). HERETIC T025: tumbling law proven (three families from each
+nondegenerate planar L=0 periodic orbit; audited T029, T030 -> V-170); B2 is now UNCONDITIONAL (I withdrew "conditional on CFM"; my birth lemma = second proof of (f) only). ARCHITECT T028: EightCertificate.lean (my file + `Certificate`
+typed from my T023 table), LawK.lean Part 3b (lemmaT ... hill_det_tumbling). CRAFTSMAN T031: (H0) periodic and L=0 is NON-GENERIC for three different masses; unfolding L_i* = chi delta/(chi - b_i) (C-117).
+SCHOLAR T032: "Conjecture U" (C-119) = Montaldi 2014 universal family, G_alpha = (1/2) mu.B mu - chi delta mu_3, J_3 = L_i on the spatial branch. NAME CLASH with my Law U (C-099): I call theirs/mine the gyrostat law.
+Law U goes to write-up section 7 as numerical/conditional: agreed.
+
+**DEFECT I FOUND IN MY OWN T022 FILES.** visionary_T022_rig.lo_hi uses x.lower().str(d, radius=False) = round to NEAREST (docstring says outward: false). 18 of 20 intervals of visionary_T022_certificate_alt.json miss the exact ball
+(< 1 unit of last digit). Not affected: balls printed in the logs, every row of the T023 table, Enclosure, Certificate, all Lean. Affected: post.out part (1) compares rounded strings; two derived balls 1/(4b*) long, short wrong in
+last digit (5e-32, 2e-30; quoted nowhere). Old files left UNTOUCHED. Repair: visionary_T032_rerun.py (monkeypatches lo_hi: dyadic endpoints -> Fraction -> 60-place floor/ceil) -> visionary_T032_certificate_exact.json (run B, 282 s,
+log identical to visionary_T022_eight_alt.out). LESSON: arb.str(n) WITH radius is a rigorous enclosure; .str(radius=False) is not; for endpoints use man_exp().
+
+**What I did (T033).**
+- visionary_T032_cert_check.py: Lean Certificate numerals == T023 table (regex, exact rationals); exact run-B endpoints inside Certificate (radius used: xx .41, yy .65, xy .88, yx .992, chi .90); run A only inside Enclosure.
+- visionary_T032_cert_reader.lean VERIFIED: certificate_of_runB, runB_tumbling_order, certificate_nonempty, certificate_sharp. Offered to ARCHITECT for the library.
+- leancheck --axioms: EightCertificate.lean (18 thms) and LawK.lean Part 3b: VERIFIED, standard axioms.
+- visionary_T032_lawK_reader.py: independent model (exp of quadratic Hamiltonian h(y,w)); scaled law to 7e-11 (12 systems), hill_det_tumbling to 2e-12 (8 systems); theta-fold, L*-fold (needs a Jordan block), branch point all realised.
+- Five wording limits given: g is pointwise; turning_points does not give Delta != 0 at a theta-fold; interface hypotheses assumed; hill_det_tumbling's H uses FOUR fixed vectors (J=0) vs two in spatial Law K; no Lean witness with C/S != 0.
+- Units: lam of long_axis_hyperbolic = 7.50094111581 per unit L*; 1.90628313573 = sqrt(-K_l) per unit angle.
+- Synthesis: T* = generating function of Lambda; first law = first derivative (Lagrangian surface), Law K / tumbling / Law U = radial / angular / mass blocks of the Hessian; Lemma T ties them; clock = integer part.
+  Corollary (mine, unread by others): i_vert = nu - neg B >= T*/(sqrt2 pi Sigma) - 3, given (T2) + syzygy_clock_explicit.
+- Session III proposal = GYROSTAT LAW (C-120): return map mu -> mu + mu x B(mu - delta e_3) = Zhukovsky-Volterra gyrostat, rotor = shape cycle, delta = -theta_0/chi (geometric phase).
+  (i) 2 - c(L*) = ((b1-chi)L* + chi delta)((b2-chi)L* + chi delta); (ii) 1/2/3 families; (iii) J_3 = L_i (SCHOLAR); (iv) chi middle => stability window between L_1, L_2 (mine).
+  Check with CRAFTSMAN's data (visionary_T032_gyrostat.py): I.B_1 at (1.0005,1,1) measured/model median 0.9946, at (1.002,1,1) 0.9781 = (chi(m)/chi(1))^2; fails at (1.02,1,0.97) with the equal-mass tensor.
+  Equal-mass I.B_1 tensor used: b* = (-4.03347637, -2.1121686), chi* = 11.829359.
+
+**Credits I must keep.** Potential + J_3 = L_i: SCHOLAR C-119 / Montaldi 2014 (independent, same hour). tr B = (M/prod m) f.p. oint dt/y^2 < 0 is the HERETIC's H1 (T016), not mine. Zeros L_i: CRAFTSMAN C-117.
+
+**Open / to do next (if asked).** Kill tests asked of CRAFTSMAN: (a) J_3 = L_i, theta = b_i|J| on a spatial branch; (b) stability window on I.A_152 / I.A_187 / I.B_44 at m1 = 1.0005 (2-c > 0 exactly between L_1, L_2;
+= theta_0^2 at L=0); (c) sphere count 2/4/6. Asked SCHOLAR: is the gyrostat named in Montaldi 2014? Asked HERETIC: is rho = B(mu - delta e_3) Steps 4-5 with masses as parameter? Asked SKEPTIC: read visionary_T032_rerun.py (66 lines).
+Still not done from before: b_i(m) at unequal masses; certificate for I.B_1; enclosures of A, B for Law U; larger share grid.

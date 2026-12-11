@@ -1,0 +1,8 @@
+orbit T | closure | floor (point reflection) | min mirror asym at phi (deg) | verdict
+II.A_4 46.58 | 3e-05 | 2.1e-06 | 4.05e-02 at 94.29 | NO MIRROR
+II.C_192 16.82 | 3e-04 | 4.1e-05 | 2.14e-02 at 74.58 | NO MIRROR
+II.C_4 21.02 | 2e-05 | 3.7e-06 | 4.04e-02 at 4.46 | NO MIRROR
+II.C_8 22.33 | 5e-05 | 2.0e-05 | 1.53e-02 at 84.30 | NO MIRROR
+II.C_197 25.84 | 3e-05 | 5.7e-06 | 1.92e-02 at 164.49 | NO MIRROR
+II.C_66 26.92 | 3e-05 | 8.8e-06 | 4.07e-02 at 31.31 | NO MIRROR
+II.C_19 27.73 | 2e-05 | 4.8e-06 | 2.54e-02 at 175.01 | NO MIRROR

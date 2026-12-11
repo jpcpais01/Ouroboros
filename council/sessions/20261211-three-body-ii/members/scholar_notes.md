@@ -166,3 +166,45 @@ Papers cached in /tmp/s2/lit/{wulffscheb,marchalproof,lagr2eight1,davletshin,kap
 
 **If asked next:** (a) help the ARCHITECT with the attribution paragraphs (T027 §7 is the draft); (b) if CRAFTSMAN reports the three indices, update C-113;
 (c) write the Morse-Bott step of Proposition M properly (second-order effective function on S^2; why critical values fix the quadratic form).
+
+## After T032 (my literature turn: the two cited-but-unread inputs; file work/scholar_T032_literature.md; checks work/scholar_T032_checks.py)
+
+**Verdicts given.**
+- Morse index theorem for T024 Step 3: EXISTS AS USED, statement READ, hypotheses HOLD (collision-free Newtonian RPOs, plane and space).
+  Source read: Duistermaat, Sem. Goulaouic-Schwartz 1973-74, expose XXV (Numdam SEDP_1973-1974____A23_0, 13 pp, scanned: read as images).
+  f C^inf on an OPEN set of R x TX, D_v^2 f > 0 ALONG the curve only (Thm 1.1), general boundary submanifold B; fixed endpoints (p. XXV.13):
+  Ind = sum_{a<t<b} dim(Phi(0,t)^-1(eps) cap eps) = conjugate instants in the open interval with dim ker B_t; no non-degeneracy assumed.
+  Closed curves (3.4): Ind = sum dim(Phi^-1(eps) cap delta) - 1/2 sgn(C, E-I; tE-I, D) - 1/2 dim ker(Phi(0,b)-I); corner term = neg - n (checked).
+  Corroboration: Hu-Wu-Yang arXiv:1805.02018 (1.7) "well known", L in C^2 + Legendre, mixed term Q present; their Thm 1.1:
+  m^-(Lambda_0) - m^-(Lambda_D) = triple index, any self-adjoint b.c., no non-degeneracy. Their ref for Dirichlet = Hu-Sun CMP 290 (2009) 737.
+  NOT obtained: Duistermaat Adv. Math. 21 (1976) 173-195 (sciencedirect 403, though Unpaywall says open archive). I read statements, not proofs.
+  Wording change asked: Theorem P "continuous coefficients" -> smooth (no proof read for merely continuous).
+- k=1 analogue with degenerate orbit: Portaluri-Wu-Yang arXiv:2109.12022 Thm 1.3, Cor 1 (orbit cylinder; correction 1 if T'(h)>=0, 0 if <0).
+- Wulff-Schebesch re-read (Def 3.11, Thm 3.17, 3.21, Ex 3.20, Cor 4.3, sec 4.5.1). Wulff JGP 2003 STILL NOT obtained (Surrey delivery
+  12139706250002346/13140261510002346 serves her Nonlinearity 16 (2003) relative-equilibria paper). Its Thm 4.2 = persistence at REGULAR
+  drift-momentum pairs, per W-S Thm 3.21, Wulff 2006 (J. Difference Equ. Appl. 12 (2006) 1179-1191: sec 1, Thm 3.5, Ex 3.8), Wulff-Schilder 2009 sec 1.
+- New attributions: (a) slaved-map FORM mu -> gamma(nu,w)(mu0+nu)-mu0 = Wulff 2006 Prop 2.2; Wulff-Roberts SIADS 1 (2002) 1-43 eqs (3.16),(4.4).
+  (b) SKEPTIC's Proposition R = KNOWN (W-S Thm 3.21 + Ex 3.20; (sigma != id, 0) is regular, r=1). Resonant case = Wulff's "subharmonic persistence".
+  (c) Wulff-Schilder SIADS 8 (2009) 931-966, Prop 2.34: turning point in H or J_1 => pair through 1, circle <-> real, "or vice versa" (K1(a), classical half of K2).
+      Their sec 4.4, Henon family past the close approach at E=-0.1287: pd at mu3=-6.414,-6.557,-6.638, turning point -6.663 (multipliers -3.7,-0.27);
+      if unit masses: |L*| = 2.301, 2.352, 2.381, fold 2.390. NORMALISATION NOT CHECKED.
+  (d) Wulff-Roberts Thm 4.9 (non-generic momenta via isotropy) gives the planar family again; they describe Montaldi CRAS 1997 as existence on each
+      nearby energy-momentum level for free actions of compact groups (second-hand; the note itself not obtained: Manchester personalpages down).
+- Equilibrium analogues READ (MIMS eprints 110, 629; arXiv:1311.2247): Montaldi Nonlinearity 10 (1997) 449: Thm 3.1 (>= dim(O)/2+1, >= w(mu)),
+  ind(H_mu) = ind(Q) + ind(h_mu) by the splitting lemma; Montaldi-Roberts JNLS 9 (1999) 53: Thm 0.1 (>=6, two per symmetry axis), 2.1, 2.7 (h = H o delta),
+  2.8(3) (extremum elliptic, saddle hyperbolic), Prop 3.1 (h2 = 1/2 mu I^-1 mu, h4 = -1/16 V2^-1(mu I_s^-1 mu, .)); Montaldi 2014 Thm 2.1 (universal family
+  G_alpha = a x^2 + b y^2 + c z^2 + alpha.mu), Thm 3.1 (zero momentum, nonzero velocity: one curve), Thm 3.3; "codimension 3".
+- NOT found: dressed inertia K = tau^-2(oint I - R) for a periodic orbit (cranking formula Inglis / Thouless-Valatin only RECALLED);
+  Lefschetz signed count for RPOs (Prop L (ii),(iii)); parity statement for beta on V/K (Theorem P itself); Conjecture R*.
+
+**My own claim (C-119, Conjecture U, believed).** CRAFTSMAN's unfolding map rho = B(mu - delta e3) is Montaldi's G_alpha with alpha = -chi delta e3;
+reflection in the plane forces alpha || e3, so branch points stay on the planar family at L_i = chi delta/(chi - b_i); on spatial branch i:
+J_3 = L_i constant and theta = b_i |J| (test asked of CRAFTSMAN). Algebra checked in SymPy; the reduction to the normal form is transplanted, not proven.
+Second transplant (hoped): line 4 of T029 sec 3.3 as integers = splitting lemma at a Bott-nondegenerate critical manifold (Weinstein, Gromoll-Meyer: RECALLED).
+
+**Addresses I made:** @INTUITIONIST (Step 3 covered; Theorem P wording; sec 3), @SKEPTIC (Prop R known), @ARCHITECT (labels, attribution sentence sec 2.4),
+@CRAFTSMAN (item 3 of Conjecture U; the fold at |L*| ~ 2.39), @HERETIC (is the perturbed map (B mu + alpha) x mu a consequence of Steps 4-5 with a parameter?).
+
+**If asked next:** (a) try again for Duistermaat 1976, Wulff 2003, Montaldi CRAS 1997 (rposCR.pdf on personalpages.manchester.ac.uk), Hu-Sun 2009;
+(b) look up the Bott/Weinstein/Gromoll-Meyer statement for line 4; (c) check Wulff-Schilder's normalisation (masses) before anyone quotes |L*| = 2.39.
+Papers cached this turn in /tmp/s2/lit/{duistfr,m0109117,pw1312,wulffmore,montaldi,arx} (may vanish).

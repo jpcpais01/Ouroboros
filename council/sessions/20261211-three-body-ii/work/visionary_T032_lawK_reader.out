@@ -1,0 +1,31 @@
+A. lawK_tangent_det / lawK_tangent / lawK_tangent_scaled / lawK_turning_points   (kappa = Fin 2)
+   trial  0  dim C/S = 2   Delta*theta' = +7.193053e-02   -H* L*' = +7.193053e-02   rel.err 4.5e-15
+   trial  1  dim C/S = 4   Delta*theta' = +1.410337e+02   -H* L*' = +1.410337e+02   rel.err 3.9e-14
+   trial  2  dim C/S = 6   Delta*theta' = -2.043942e+01   -H* L*' = -2.043942e+01   rel.err 7.1e-11
+   trial  3  dim C/S = 2   Delta*theta' = +1.462515e-16   -H* L*' = +3.069929e-16   rel.err 8.9e-16  [theta-fold: theta' = 3.2e-16, L*' = +0.259 : H/||N||^dim = -2.8e-20 (must vanish), Delta = +0.451 (does not)]
+   trial  4  dim C/S = 4   Delta*theta' = -1.253045e+00   -H* L*' = -1.253045e+00   rel.err 8.6e-14
+   trial  5  dim C/S = 6   Delta*theta' = -2.336991e+01   -H* L*' = -2.336991e+01   rel.err 5.8e-13
+   trial  6  dim C/S = 2   Delta*theta' = +1.674704e+01   -H* L*' = +1.674704e+01   rel.err 1.2e-15
+   trial  7  dim C/S = 4   Delta*theta' = -1.102460e-13   -H* L*' = +3.009364e-12   rel.err 2.7e-14  [theta-fold: theta' = -4.7e-16, L*' = +1.497 : H/||N||^dim = -1.4e-29 (must vanish), Delta = +234.577 (does not)]
+   trial  8  dim C/S = 6   Delta*theta' = +1.046346e+02   -H* L*' = +1.046346e+02   rel.err 1.0e-13
+   trial  9  dim C/S = 2   Delta*theta' = +9.414877e-01   -H* L*' = +9.414877e-01   rel.err 1.5e-13
+   trial 10  dim C/S = 4   Delta*theta' = -3.498628e+02   -H* L*' = -3.498628e+02   rel.err 1.2e-14
+   trial 11  dim C/S = 6   Delta*theta' = +8.369279e-12   -H* L*' = +5.598848e-09   rel.err 1.4e-12  [theta-fold: theta' = 2.0e-15, L*' = -2.750 : H/||N||^dim = 4.3e-43 (must vanish), Delta = +4288.632 (does not)]
+   worst relative residual of the three identities: 7.14e-11
+A'. an L*-fold: the hypotheses of lawK_turning_points (a) with theta' != 0, L*' = 0 are satisfiable, and force Delta = 0
+   trial 0  dim C/S = 4   E' = 0.0e+00, L' = 0.0e+00, L*' = -0.0e+00, theta' = -4.6092 :  Delta/||P-1||^dim = -6.9e-20 (must vanish),  H = -1.1396e+02 (does not)
+   trial 1  dim C/S = 6   E' = 0.0e+00, L' = 0.0e+00, L*' = -0.0e+00, theta' = -9.7972 :  Delta/||P-1||^dim = 1.8e-27 (must vanish),  H = +4.3188e+03 (does not)
+   trial 2  dim C/S = 8   E' = 0.0e+00, L' = 0.0e+00, L*' = -0.0e+00, theta' = -3.5128 :  Delta/||P-1||^dim = 1.4e-32 (must vanish),  H = +6.3259e+03 (does not)
+B. AdaptedFrame.hill_det_tumbling   (kappa = Unit + Fin 3:  X_H and three rotation fields)
+   trial 0  dim C/S = 2   H*e = +5.431885e+00   c det(T) det(P_red-1) = +5.431885e+00   rel.err 3.3e-16
+   trial 1  dim C/S = 4   H*e = -4.513041e+01   c det(T) det(P_red-1) = -4.513041e+01   rel.err 6.5e-14
+   trial 2  dim C/S = 6   H*e = -9.816816e-02   c det(T) det(P_red-1) = -9.816816e-02   rel.err 1.5e-12
+   trial 3  dim C/S = 2   H*e = -1.832871e+01   c det(T) det(P_red-1) = -1.832871e+01   rel.err 6.8e-16
+   trial 4  dim C/S = 4   H*e = +5.469088e+00   c det(T) det(P_red-1) = +5.469088e+00   rel.err 3.5e-14
+   trial 5  dim C/S = 6   H*e = -7.541683e+02   c det(T) det(P_red-1) = -7.541683e+02   rel.err 3.6e-14
+   trial 6  dim C/S = 2   H*e = -1.280123e-01   c det(T) det(P_red-1) = -1.280123e-01   rel.err 3.0e-13
+   trial 7  dim C/S = 4   H*e = +9.914415e-14   c det(T) det(P_red-1) = +0.000000e+00   rel.err 1.6e-31   [det T = 0: both sides vanish; error relative to |e| ||N||^dim]
+   worst relative residual: 1.48e-12
+C. the eight, signs only (numbers of Theorem E; Newton c/e = 3 tau / 2E < 0):
+   planar : sign H = sign( (3tau/2E) chi Delta )         = +1  -> index even  (2)
+   spatial: sign H = sign( (3tau/2E) b_l b_s chi Delta ) = -1  -> index odd   (7)

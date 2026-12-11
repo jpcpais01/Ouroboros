@@ -44,6 +44,24 @@ angular momentum (Steps 3 to 6 of the paper proof):
   iff `χ ∉ [b₁, b₂]`; `period_birth_form`: `T* = T₀* + θ² / (4 b*)`;
 * `slaving_det`         : the Schur complement that slaves the shape variables to the momentum.
 
+Added in T032 (final statement of the theorem, `work/heretic_T032_turn.md`):
+
+* `vertAngMom_hasDerivAt`, `vertAngMom_const`, `vertJ_tilt` (SKEPTIC, T030): the in-plane angular momentum
+  `j` of ANY vertical variation is constant on a closed interval, through the syzygies, with no hypothesis
+  on the area, on `L` or on the masses.  This is the "one constant `j`" of Step 2; `tiltMom_const` alone
+  lives between syzygies;
+* `tumbling_pair_real_of_neg`, `tumbling_pair_unit_of_pos` : the exact dichotomy for a reciprocal pair with
+  `2 - λ - λ⁻¹ = s` real: `s < 0` gives a real positive pair off `1`, `0 < s < 4` a pair exactly on the unit
+  circle.  With `slaving_det` these are what the final Step 8 uses; `birth_trace`, `middle_axis_unstable`,
+  `extreme_axis_stable` are the leading-order MODEL of the block and are not steps of the proof;
+* `mirror_pins_axes`, `rotation_forces_degenerate` : a mirror symmetry of the orbit fixes the in-plane
+  principal axes; a rotation symmetry of order `≥ 3` forces `b₁ = b₂`, so (H2) fails;
+* `unfolding_branch_point`, `unfolding_det_neg_iff` : the algebra of the CRAFTSMAN's unfolding law (T031)
+  when the periodic member of the planar family has `L = δ ≠ 0`.
+* `vertAccel_hasDerivAt` : `vertAccel` is the derivative at `ε = 0` of the vertical Newtonian force at the
+  spatial configuration `(q_i, ε ζ_i)`.  The three-body problem in space is NOT defined in this library;
+  this lemma is the only formal link between the vertical variational equation used here and it.
+
 What is **not** in Lean (it is in the paper proof): the reduction to the return map on the quotient by
 rotations (slice, Poincaré section, implicit function theorem for the slaved shape and on the momentum
 sphere), the finite-part integral itself (contour integration in complex time), the spatial first law, and
@@ -734,5 +752,267 @@ theorem exactly_one_middle (b0 b1 b2 : ℝ) (h01 : b0 ≠ b1) (h02 : b0 ≠ b2) 
   · exact absurd (lt_trans c a) (not_lt.mpr b.le)
   · exact Or.inr (Or.inr ⟨by nlinarith, by nlinarith, by nlinarith⟩)
   · exact Or.inr (Or.inl ⟨by nlinarith, by nlinarith, by nlinarith⟩)
+
+/-! ### One constant across the syzygies (SKEPTIC, T030 §3; moved here from `work/skeptic_T027_wronskian.lean`)
+
+`tiltMom_const` proves that the tilt momentum `p = G ċ` is constant, but its hypotheses are the tilt
+coefficients `c(t)` and their derivatives, which exist only where the configuration is not collinear: it
+lives BETWEEN syzygies.  Step 2 of the paper proof needs one constant `j` across them.  This is that
+statement, without the tilt chart: for ANY vertical variation `(ζ, η = ζ̇)` of a planar Newton solution the
+in-plane angular momentum of the variation
+
+  `j_x = Σ m_i (y_i η_i - ζ_i ẏ_i)`,   `j_y = Σ m_i (ζ_i ẋ_i - x_i η_i)`
+
+is constant on the whole interval: no hypothesis on the area (syzygies are allowed), on `L`, on the masses
+or on the centre of mass.  By `angMom_tilt` it equals `(p₂ - c₁ L, -p₁ - c₂ L)` wherever the tilt chart
+exists (`vertJ_tilt`).  Statements and proofs are the SKEPTIC's, unchanged. -/
+
+/-- `x`-component of the angular momentum of the vertical variation `(ζ, η)` over the planar state `(q, v)`. -/
+def vertJx (m : Fin 3 → ℝ) (q v : Fin 3 → ℂ) (ζ η : Fin 3 → ℝ) : ℝ :=
+  ∑ i, m i * ((q i).im * η i - ζ i * (v i).im)
+
+/-- `y`-component of the angular momentum of the vertical variation `(ζ, η)` over the planar state `(q, v)`. -/
+def vertJy (m : Fin 3 → ℝ) (q v : Fin 3 → ℂ) (ζ η : Fin 3 → ℝ) : ℝ :=
+  ∑ i, m i * (ζ i * (v i).re - (q i).re * η i)
+
+/-- Newton's third law for the vertical variation: the torque of the linearised vertical forces cancels the
+torque of the planar forces on the heights. -/
+theorem vert_torque_zero (m : Fin 3 → ℝ) (q : Fin 3 → ℂ) (ζ : Fin 3 → ℝ) :
+    (∑ i, m i * ((q i).im * vertAccel m q ζ i - ζ i * (accel m q i).im) = 0) ∧
+    (∑ i, m i * (ζ i * (accel m q i).re - (q i).re * vertAccel m q ζ i) = 0) := by
+  simp only [vertAccel, accel_re, accel_im, Fin.sum_univ_three]
+  rw [norm_sub_rev (q 1) (q 0), norm_sub_rev (q 2) (q 0), norm_sub_rev (q 2) (q 1)]
+  constructor <;> ring
+
+section Wronskian
+
+variable {m : Fin 3 → ℝ} {q v : ℝ → Fin 3 → ℂ} {J : Set ℝ} {t : ℝ}
+
+/-- **The in-plane angular momentum of a vertical variation is conserved, through syzygies.** -/
+theorem vertAngMom_hasDerivAt (hN : IsNewton m q v J) (ht : t ∈ J) {ζ η : ℝ → Fin 3 → ℝ}
+    (hζ : ∀ i, HasDerivAt (fun s => ζ s i) (η t i) t)
+    (hη : ∀ i, HasDerivAt (fun s => η s i) (vertAccel m (q t) (ζ t) i) t) :
+    HasDerivAt (fun s => vertJx m (q s) (v s) (ζ s) (η s)) 0 t ∧
+    HasDerivAt (fun s => vertJy m (q s) (v s) (ζ s) (η s)) 0 t := by
+  have x := fun i => hasDerivAt_re (hN.dq t ht i)
+  have y := fun i => hasDerivAt_im (hN.dq t ht i)
+  have ux := fun i => hasDerivAt_re (hN.dv t ht i)
+  have uy := fun i => hasDerivAt_im (hN.dv t ht i)
+  obtain ⟨tx, ty⟩ := vert_torque_zero m (q t) (ζ t)
+  simp only [Fin.sum_univ_three] at tx ty
+  constructor
+  · have term := fun i => (((y i).mul (hη i)).sub ((hζ i).mul (uy i))).const_mul (m i)
+    have h := ((term 0).add (term 1)).add (term 2)
+    convert h using 1
+    · funext s
+      simp [vertJx, Fin.sum_univ_three]
+    · linear_combination -tx
+  · have term := fun i => (((hζ i).mul (ux i)).sub ((x i).mul (hη i))).const_mul (m i)
+    have h := ((term 0).add (term 1)).add (term 2)
+    convert h using 1
+    · funext s
+      simp [vertJy, Fin.sum_univ_three]
+    · linear_combination -ty
+
+/-- **One constant across the syzygies.**  On a closed interval of a planar Newton solution, every vertical
+variation has constant in-plane angular momentum.  No non-collinearity hypothesis. -/
+theorem vertAngMom_const {a b : ℝ} (hN : IsNewton m q v (Icc a b)) {ζ η : ℝ → Fin 3 → ℝ}
+    (hζ : ∀ t ∈ Icc a b, ∀ i, HasDerivAt (fun s => ζ s i) (η t i) t)
+    (hη : ∀ t ∈ Icc a b, ∀ i, HasDerivAt (fun s => η s i) (vertAccel m (q t) (ζ t) i) t) :
+    ∀ t ∈ Icc a b, vertJx m (q t) (v t) (ζ t) (η t) = vertJx m (q a) (v a) (ζ a) (η a) ∧
+      vertJy m (q t) (v t) (ζ t) (η t) = vertJy m (q a) (v a) (ζ a) (η a) := by
+  have hX : ∀ t ∈ Icc a b, HasDerivAt (fun s => vertJx m (q s) (v s) (ζ s) (η s)) 0 t :=
+    fun t ht => (vertAngMom_hasDerivAt hN ht (hζ t ht) (hη t ht)).1
+  have hY : ∀ t ∈ Icc a b, HasDerivAt (fun s => vertJy m (q s) (v s) (ζ s) (η s)) 0 t :=
+    fun t ht => (vertAngMom_hasDerivAt hN ht (hζ t ht) (hη t ht)).2
+  exact fun t ht => ⟨eq_of_hasDerivAt_zero hX t ht, eq_of_hasDerivAt_zero hY t ht⟩
+
+end Wronskian
+
+/-- Dictionary with the tilt chart (`angMom_tilt`): for a tilt `ζ = c · q`, `η = d · q + c · v`,
+`j_x = p₂ - c₁ L` and `j_y = -p₁ - c₂ L`. -/
+theorem vertJ_tilt (m : Fin 3 → ℝ) (q v : Fin 3 → ℂ) (c₁ c₂ d₁ d₂ : ℝ) :
+    vertJx m q v (tilt c₁ c₂ q) (fun i => tilt d₁ d₂ q i + tilt c₁ c₂ v i)
+        = tiltMomY m q d₁ d₂ - c₁ * angMom m q v ∧
+    vertJy m q v (tilt c₁ c₂ q) (fun i => tilt d₁ d₂ q i + tilt c₁ c₂ v i)
+        = -tiltMomX m q d₁ d₂ - c₂ * angMom m q v :=
+  angMom_tilt m q v c₁ c₂ d₁ d₂
+
+/-! ### The tumbling pair: the exact dichotomy (final form of Step 8)
+
+The final proof of (e) does not perturb roots.  It uses the exact identity
+`det (1 - DΠ) = det (1 - D_u U) · det (1 - Da)` (`slaving_det`; INTUITIONIST T029 §1, remark 2), which gives
+`s := 2 - λ - λ⁻¹ = ε² (b_i - b_j)(b_i - b_k) (1 + O(ε))` for the reciprocal pair near `1`, and then the two
+lemmas below: they hold for ANY non-zero complex `λ` with `2 - λ - λ⁻¹` real, with no smallness and no model
+of the block.  (`birth_trace`, `middle_axis_unstable`, `extreme_axis_stable` are the leading-order model and
+are not used by the final proof.) -/
+
+/-- **Middle axis.**  A reciprocal pair with `2 - λ - λ⁻¹ = s < 0` is real, positive and not `1`:
+one of `λ, λ⁻¹` is a real multiplier `> 1`. -/
+theorem tumbling_pair_real_of_neg (lam : ℂ) (h0 : lam ≠ 0) (s : ℝ)
+    (hs : 2 - (lam + lam⁻¹) = (s : ℂ)) (hneg : s < 0) :
+    lam.im = 0 ∧ 0 < lam.re ∧ lam.re ≠ 1 := by
+  have hq : lam * lam - (2 - (s : ℂ)) * lam + 1 = 0 := by
+    have h1 : lam⁻¹ = 2 - (s : ℂ) - lam := by linear_combination -hs
+    have h2 : lam * lam⁻¹ = 1 := mul_inv_cancel₀ h0
+    rw [h1] at h2
+    linear_combination -h2
+  have hre := congrArg Complex.re hq
+  have him := congrArg Complex.im hq
+  simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.add_im, Complex.sub_im,
+    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im,
+    Complex.zero_re, Complex.zero_im, Complex.re_ofNat, Complex.im_ofNat] at hre him
+  have hy : lam.im = 0 := by
+    by_contra hy
+    have hx : 2 * lam.re = 2 - s := by
+      have : lam.im * (2 * lam.re - (2 - s)) = 0 := by linear_combination him
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h hy
+      · linarith
+    have hpos : 0 < lam.im ^ 2 := by positivity
+    nlinarith
+  refine ⟨hy, ?_, ?_⟩
+  · rw [hy] at hre
+    nlinarith [sq_nonneg lam.re]
+  · intro h1
+    rw [hy, h1] at hre
+    linarith
+
+/-- **Extreme axis.**  A reciprocal pair with `2 - λ - λ⁻¹ = s`, `0 < s < 4`, lies exactly on the unit
+circle and is not real. -/
+theorem tumbling_pair_unit_of_pos (lam : ℂ) (h0 : lam ≠ 0) (s : ℝ)
+    (hs : 2 - (lam + lam⁻¹) = (s : ℂ)) (hpos : 0 < s) (hlt : s < 4) :
+    ‖lam‖ = 1 ∧ lam.im ≠ 0 := by
+  have hq : lam * lam - (2 - (s : ℂ)) * lam + 1 = 0 := by
+    have h1 : lam⁻¹ = 2 - (s : ℂ) - lam := by linear_combination -hs
+    have h2 : lam * lam⁻¹ = 1 := mul_inv_cancel₀ h0
+    rw [h1] at h2
+    linear_combination -h2
+  have hre := congrArg Complex.re hq
+  have him := congrArg Complex.im hq
+  simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.add_im, Complex.sub_im,
+    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im,
+    Complex.zero_re, Complex.zero_im, Complex.re_ofNat, Complex.im_ofNat] at hre him
+  have hy : lam.im ≠ 0 := by
+    intro hy
+    rw [hy] at hre
+    nlinarith [sq_nonneg (2 * lam.re - (2 - s))]
+  have hx : 2 * lam.re = 2 - s := by
+    have : lam.im * (2 * lam.re - (2 - s)) = 0 := by linear_combination him
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hy
+    · linarith
+  refine ⟨?_, hy⟩
+  have hn : Complex.normSq lam = 1 := by
+    rw [Complex.normSq_apply]
+    nlinarith
+  rw [Complex.normSq_eq_norm_sq] at hn
+  have h3 : (‖lam‖ - 1) * (‖lam‖ + 1) = 0 := by ring_nf; linarith
+  rcases mul_eq_zero.mp h3 with h4 | h4
+  · linarith
+  · have := norm_nonneg lam; linarith
+
+/-! ### What symmetry does to the hypotheses, and the unfolding when (H0) fails
+
+* `mirror_pins_axes`: if the orbit has a symmetry whose spatial part is a reflection `S` of the plane (with
+  any time shift, time reversal, or permutation of equal masses), then `S B S = B`, and `B` is diagonal in
+  the frame of the mirror: the two in-plane axes are symmetry axes (the Wulff–Schebesch situation).
+* `rotation_forces_degenerate`: if the spatial part is a rotation that is not `±1` (order `≥ 3`), `B` is a
+  multiple of the identity and (H2) fails (SKEPTIC T030 §4).
+* `unfolding_branch_point`: the CRAFTSMAN's unfolding law (T031 §3).  If the periodic member of the planar
+  family has angular momentum `δ ≠ 0`, the in-plane family `i` attaches to the planar family where
+  `θ(t) = χ (t - δ)` equals `b_i t`, i.e. at `t = χ δ / (χ - b_i)`. -/
+
+/-- A symmetric `2 × 2` matrix `[[a, b], [b, d]]` invariant under the mirror `diag(1, -1)` is diagonal. -/
+theorem mirror_pins_axes (a b d : ℝ)
+    (h : !![1, 0; 0, -1] * !![a, b; b, d] * !![1, 0; 0, -1] = !![a, b; b, d]) : b = 0 := by
+  have h01 := congrFun (congrFun h 0) 1
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h01
+  linarith
+
+/-- A symmetric `2 × 2` matrix commuting with a rotation `[[c, -s], [s, c]]`, `s ≠ 0` (not `±1`), is a
+multiple of the identity: its two principal values coincide. -/
+theorem rotation_forces_degenerate (a b d c s : ℝ) (hs : s ≠ 0)
+    (h : !![c, -s; s, c] * !![a, b; b, d] = !![a, b; b, d] * !![c, -s; s, c]) : b = 0 ∧ a = d := by
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+  have hb : b = 0 := by
+    have : s * b = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hs
+    · exact h
+  refine ⟨hb, ?_⟩
+  rw [hb] at h01
+  have : s * (a - d) = 0 := by linarith
+  rcases mul_eq_zero.mp this with h | h
+  · exact absurd h hs
+  · linarith
+
+/-- **Unfolding law (algebra).**  With planar response `θ(t) = χ (t - δ)` and in-plane principal value
+`b ≠ χ`, the branching condition `b t = χ (t - δ)` holds exactly at `t = χ δ / (χ - b)`. -/
+theorem unfolding_branch_point (χ b δ t : ℝ) (h : χ ≠ b) :
+    b * t = χ * (t - δ) ↔ t = χ * δ / (χ - b) := by
+  have hne : χ - b ≠ 0 := sub_ne_zero.mpr h
+  rw [eq_div_iff hne]
+  constructor <;> intro h1 <;> linarith
+
+/-- **Unfolding law, stability form.**  The transverse determinant of the planar family at angular momentum
+`t` is `(b₁ t - χ (t - δ)) (b₂ t - χ (t - δ))`; it is negative (planar family vertically unstable) exactly
+when `t` separates the two branch conditions. -/
+theorem unfolding_det_neg_iff (χ b₁ b₂ δ t : ℝ) :
+    (b₁ * t - χ * (t - δ)) * (b₂ * t - χ * (t - δ)) < 0 ↔
+      (b₁ * t < χ * (t - δ) ∧ χ * (t - δ) < b₂ * t) ∨ (b₂ * t < χ * (t - δ) ∧ χ * (t - δ) < b₁ * t) := by
+  constructor
+  · intro h
+    rcases mul_neg_iff.mp h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inr ⟨by linarith, by linarith⟩
+    · exact Or.inl ⟨by linarith, by linarith⟩
+  · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact mul_neg_of_neg_of_pos (by linarith) (by linarith)
+    · exact mul_neg_of_pos_of_neg (by linarith) (by linarith)
+
+/-! ### `vertAccel` is the linearised vertical force of the spatial problem -/
+
+/-- One term of the vertical force: the `z`-component of the attraction of a body at horizontal distance
+`r > 0` and height difference `ε d`, as a function of `ε`, has derivative `μ d / r³` at `ε = 0`. -/
+theorem vertForce_term_hasDerivAt (μ r d : ℝ) (hr : 0 < r) :
+    HasDerivAt (fun ε : ℝ => μ * (ε * d) / Real.sqrt (r ^ 2 + (ε * d) ^ 2) ^ 3) (μ / r ^ 3 * d) 0 := by
+  have h1 : HasDerivAt (fun ε : ℝ => ε * d) d 0 := by
+    simpa using (hasDerivAt_id (0 : ℝ)).mul_const d
+  have h2 : HasDerivAt (fun ε : ℝ => r ^ 2 + (ε * d) ^ 2) 0 0 := by
+    have := (h1.pow 2).const_add (r ^ 2)
+    simpa using this
+  have hpos : r ^ 2 + ((0 : ℝ) * d) ^ 2 ≠ 0 := by
+    have : 0 < r ^ 2 := by positivity
+    simp only [zero_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero]
+    exact this.ne'
+  have h3 := (h2.sqrt hpos).pow 3
+  have h4 := (h1.const_mul μ).div h3 (by
+    have : 0 < r ^ 2 := by positivity
+    simp [Real.sqrt_sq hr.le]; exact hr.ne')
+  convert h4 using 1
+  have hs : Real.sqrt (r ^ 2) = r := Real.sqrt_sq hr.le
+  simp [hs]
+  field_simp
+
+/-- **`vertAccel` is the linearised vertical force.**  Put the three bodies at the spatial positions
+`(q_i, ε ζ_i)`.  The `z`-component of the Newtonian acceleration of body `i`,
+`Σ_j m_j ε (ζ_j - ζ_i) / (|q_j - q_i|² + ε² (ζ_j - ζ_i)²)^{3/2}`, has derivative `vertAccel m q ζ i` at
+`ε = 0`.  (The in-plane components are even in `ε`, so they do not change to first order.)  This is the
+only link between `vertAccel`, which is a definition, and the three-body problem in space, which is not
+defined in this library. -/
+theorem vertAccel_hasDerivAt (m : Fin 3 → ℝ) (q : Fin 3 → ℂ) (ζ : Fin 3 → ℝ) (i : Fin 3)
+    (hq : ∀ j, j ≠ i → q j ≠ q i) :
+    HasDerivAt (fun ε : ℝ => ∑ j, m j * (ε * (ζ j - ζ i)) /
+        Real.sqrt (‖q j - q i‖ ^ 2 + (ε * (ζ j - ζ i)) ^ 2) ^ 3) (vertAccel m q ζ i) 0 := by
+  unfold vertAccel
+  apply HasDerivAt.fun_sum
+  intro j _
+  by_cases hj : j = i
+  · subst hj
+    simp
+    exact hasDerivAt_const _ _
+  · exact vertForce_term_hasDerivAt (m j) ‖q j - q i‖ (ζ j - ζ i) (norm_pos_iff.mpr (sub_ne_zero.mpr (hq j hj)))
 
 end Ouroboros.ThreeBody.Tumbling

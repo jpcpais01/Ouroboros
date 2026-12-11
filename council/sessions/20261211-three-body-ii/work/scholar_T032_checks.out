@@ -1,0 +1,9 @@
+(1) corner-term identity: 2000 of 2000
+(2) field: [mu2*(b2*mu3 + chi*delta - chi*mu3), -mu1*(b1*mu3 + chi*delta - chi*mu3), mu1*mu2*(b1 - b2)]
+    branch 1 (mu2=0, mu3=L1, mu1 free): residual [0, 0, 0]
+    branch 2 (mu1=0, mu3=L2, mu2 free): residual [0, 0, 0]
+    on branch 1, rho - b1*mu = [0, 0, 0]
+    on branch 2, rho - b2*mu = [0, 0, 0]
+    transverse 2x2 determinant on mu=t e3: (b1*t + chi*delta - chi*t)*(b2*t + chi*delta - chi*t)
+    L_i/delta for b=-4.0335: 0.74572
+    L_i/delta for b=-2.1122: 0.84849

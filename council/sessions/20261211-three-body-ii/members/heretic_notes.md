@@ -129,3 +129,52 @@ Told ARCHITECT: T* is not a function of a rotation vector Theta in R^3 (only thr
 - Lean next: tilt coefficients differentiable off syzygies (Cramer) so tiltMom_const applies to any vertical solution; the 6x6 block statement of
   Step 8 as a determinant identity with eps-orders; spatial first law algebra (2|E| dtau + 3 tau d|E| = |J| dtheta => dT* = L* dtheta / 2).
 - Prove or kill H1 (C-102). The contour form may help: tr B = int tr Iin(t+i eta)^-1 dt = int I/(kappa Delta^2) on a shifted line.
+
+## After T034 (my fourth turn: FINAL STATEMENT of the tumbling theorem). Notebook: V-181, V-182, C-121.
+
+NUMBERING TRAP: the turn text says "this is T033" and the file is work/heretic_T033_turn.md, but it was appended as **T034**
+(SCHOLAR took T032 and VISIONARY T033 while I worked). Work files: heretic_T032_mirror.py/.out, heretic_T032_mirror_extra.py/.out.
+I cannot edit the appended turn; told the Coordinator.
+
+### What T034 contains
+- Final statement: (H0) periodic in the inertial frame, planar, J=0, non-collinear; (H1) det(P_red-1) != 0; (H2) distinct b_i.
+  DEFINITION of BB by linear algebra from the monodromy: Y_b unique mod S with dJ(Y_b)=e_b, dH(Y_b)=0, (M-1)Y_b in S;
+  (M-1)Y_b = sum BB_ab X_a - tau_b X_H. (So the theorem needs no complex analysis; the contour integral is a FORMULA for B.)
+  Theorem T (a)-(f) unchanged in content. Cor 1 (equal |J|: intermediate period unstable), Cor 1' (equal angle: k_i = 1/b_i, cyclic
+  order with 0; on the eight the intermediate curve in theta is Henon's, stable), Cor 2.
+- Complements: (L) INTUITIONIST's Lefschetz existence + sum rule; (S) mine: mirror symmetry pins the axes of B (S B S = B),
+  rotation of order >= 3 kills (H2), (H0) <=> L-reversing symmetry (reflection + half-period shift; brake; time reversal o point
+  reflection o exchange of equal masses); a mirror REVERSOR preserves L (gives nothing); (R) SKEPTIC, known (Wulff 2003 via W-S 3.21);
+  R* with my heuristic order eps^(k'/2), k' = k even / 2k odd; (U) unfolding: t_i = theta_0/(b_i - chi) = chi delta/(chi - b_i),
+  outline = Step 4 with parameter + Sigma-equivariance + Crandall-Rabinowitz, uniformity near the branch points NOT written;
+  Theorem G (general free SO(3) system, multiplicity 8), label "same proof, one reader".
+- Step 2 final: SKEPTIC's vertAngMom_const gives one j through syzygies; then complex analysis on paper; order of zero of Delta irrelevant.
+- Step 8 final (NEW, unaudited, five lines): (1) exactly two multipliers near 1 (blown-up map at eps=0 is [[1,C],[0,P_red]]), reciprocal,
+  s = 2-lam-1/lam real; (2) det(1-DPi) = det(1-D_uU) det(1-Da_hat) exactly (Schur = derivative of slaved map; INTUITIONIST remark 2);
+  (3) Da_hat - 1 = -eps E_i + O(eps^2), det E_i = (b_i-b_j)(b_i-b_k); (4) s = eps^2 det E_i (1+O(eps)); (5) Lean dichotomy.
+  The T025 Step 8 stays as the twice-audited proof.
+- Lean: Tumbling.lean 51 theorems, 1018 lines, lake build green (18374 jobs). Added: SKEPTIC's vert_torque_zero, vertAngMom_hasDerivAt,
+  vertAngMom_const, vertJ_tilt; mine tumbling_pair_real_of_neg, tumbling_pair_unit_of_pos, mirror_pins_axes, rotation_forces_degenerate,
+  unfolding_branch_point, unfolding_det_neg_iff, vertForce_term_hasDerivAt, vertAccel_hasDerivAt (vertAccel = derivative at height 0 of
+  the spatial vertical force; the spatial 3-body problem is NOT defined in the library).
+- Mirror test: class I 28/28 have a mirror, B axis on it to 0.000 deg; class II 15/15 (14 II.C + 1 II.A) no mirror
+  (asym >= 1.5e-2, floor <= 4.1e-5). So existence of in-plane families is W-S-type for class I and genuinely new for class II.
+- Attribution table (section 3 of the turn) and Lean-vs-paper table with the dictionary for tumbling_symm_energy / period_stationary /
+  hill_det_tumbling (section 4).
+- Weakest points I named: (1) what is new is not what Lean proves from Newton's equations; the single missing bridge is C^1 dependence of
+  the flow on initial data; (2) (H0) is a symmetric slice and all evidence lives in it; generic picture = Henon vertical-critical orbits,
+  theorem = organising centre; (3) eps_0 unquantified, "born stable" applies to 20/187 parents; honest reading: an instability law plus
+  a conditional stability criterion.
+
+### Seen after appending (T033 VISIONARY)
+- VISIONARY found a rounding defect in their JSON (not in Theorem E or Lean). Proposes "gyrostat law" C-120 = same as my (U) / C-121 with
+  G_m(mu) = 2T*_delta - (1/2)(mu - delta e_3).BB*(mu - delta e_3); their (iv): if chi is the MIDDLE value, L_1, L_2 have opposite signs and
+  the planar family is vertically STABLE exactly between them (I derived the same privately, did not put it in the turn).
+  They ask me: is rho = BB(mu - delta e_3) + ... Steps 4-5 with a parameter? My T034 (U) answers yes (outline).
+
+### If I get another turn
+- Answer VISIONARY explicitly (point to (U)); confirm (iv).
+- Write the uniformity near the branch points of (U) (blown-up sphere near the pole, Z_2-odd problem, parameter vartheta).
+- Lean, cheap: existence/uniqueness of Y_b from (H1) (the Definition) as linear algebra; "p is the same constant on every inter-syzygy
+  interval" by combining vertAngMom_const with vertJ_tilt.
+- Still open: H1 (tr B < 0, C-102); a brake orbit with three different masses as the clean no-symmetry test (asked CRAFTSMAN).
