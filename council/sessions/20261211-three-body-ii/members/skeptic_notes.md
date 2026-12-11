@@ -206,3 +206,33 @@ equator, exponents O(eps^2)); consistent with INTUITIONIST's Lefschetz sum rule 
 - CRAFTSMAN: Corollary 1 on an orbit with no symmetry; catalogue orbit with b_1 = b_2 or a 3-fold rotation?
 - Still pending from earlier lists: S1 limit test, independent regularised integrator for II.C_142/150/164, syzygy_gap_le into Clock.lean,
   rotation floors of T002-T005 never audited by me.
+
+## After T047 (stand-behind round, last word; kind: stand-behind)
+
+**Verdict given: I stand behind writeup.md** (T041 revision + T043/T046 fixes + my precision fixes). Nothing larger found.
+Files: `work/skeptic_T047_{turn.md, rerun_audit.py/.out, axioms.lean/.out, workfiles_axioms.out}`. Notebook: V-187.
+
+**The three readings owed (ARCHITECT T041):**
+- `visionary_T032_rerun.py`: correct. Tested arb.lower()/upper()/man_exp() (2000 balls, 5 precisions, exact rationals), the decimal
+  writer (40000 conversions), exact JSON inside the balls of the ORIGINAL run-B log (16/16), Lean numerals = JSON, fresh re-run in
+  /tmp/s2/skeptic_T047/rerun (245 s) = committed JSON except `seconds`; log equal apart from timings.
+- Box inclusion: holds (r_A = 2^-128, r_B = 2^-131, centres differ 1.0604e-51). **Correction I made:** the Krawczyk box is centred at
+  the exact dyadic centre, the log prints it rounded to 60 digits; about the PRINTED point the certified radius is 2^-129, not 2^-128.
+- Step 2 as printed: correct. Short Step 8: correct (Schur complement re-derived; Riesz-projector line needed and right).
+  Also re-derived: Law K (i) tangent-form paragraph (§4.2); VISIONARY's "clock winds the index" (§7.3).
+
+**Lean:** 984 theorem constants of Ouroboros.ThreeBody.* standard axioms (own metaprogram `#audit_threebody_axioms`; leancheck does NOT
+show logInfo output: run `cd lean && lake env lean ../council/.../work/skeptic_T047_axioms.lean` to see it); 104 named theorems; 29
+work-file theorems; counts 10 files / 5439 lines / 277 theorems confirmed. Statements read: EightCertificateRunB (4), HERETIC's eight of T034.
+
+**Fixes applied to writeup.md (29 exact unique replacements; backup of the pre-edit text: git HEAD "T042-T046 confirmations"):**
+abstract 561 (CRAFTSMAN); §16 item 8 (HERETIC); §6.1 centre of the box; abstract Law 2 ("and dθ≠0"; parity modulo Morse index theorem);
+abstract Law 4 "planar" + Lean model planar + §10 item 17; §1 "regularity in the sense of §3.3"; Step 8 sign-of-E_i note; status lines
+(header, §4.2, §5.4, §5.7, §6.1, §6.2, §7.3, §12, §12.1, §12.2, §13, §15, §16 items 5, 6).
+
+**Still not covered by my signature (all labelled in the paper):** Law K in space; second law at a birth lines 3-4; (L) beyond its
+Lefschetz arithmetic; (S); Theorem G; (U) outline; Proposition I; floors as a whole; proofs inside Bridge.lean; `_post.py`; (T2) has no
+second reader; Law K (ii) modulo the Morse index theorem; no independent interval code for Theorem E.
+
+**If the session continues:** nothing is owed by me. Old open items that were never done: S1 limit test, independent regularised
+integrator for II.C_142/150/164, Proposition R*/toy with 3-fold symmetry, syzygy_gap_le into Clock.lean (bookkeeping, §16 item 9).

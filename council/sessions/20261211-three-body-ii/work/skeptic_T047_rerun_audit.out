@@ -1,0 +1,37 @@
+(a) arb.lower()/upper()/man_exp() semantics
+    2000 balls, violations of [lower, upper] >= [mid - rad, mid + rad]: 0 ; largest relative slack 2.21e-16
+(b) decimal writer of visionary_T032_rerun.py (verbatim copy)
+    40000 conversions, failures of floor/ceiling at 60 places: 0
+(c) exact JSON of run B inside the balls printed in the ORIGINAL run-B log
+    E               log ball radius 4.27e-41 ; JSON width/2 5.38e-43 ; JSON inside log ball: True
+    Tstar           log ball radius 1.21e-40 ; JSON width/2 5.79e-42 ; JSON inside log ball: True
+    chi             log ball radius 5.05e-26 ; JSON width/2 7.28e-27 ; JSON inside log ball: True
+    chi_star        log ball radius 7.18e-27 ; JSON width/2 6.42e-27 ; JSON inside log ball: True
+    kappa           log ball radius 6.32e-29 ; JSON width/2 3.11e-29 ; JSON inside log ball: True
+    a               log ball radius 3.21e-28 ; JSON width/2 1.05e-28 ; JSON inside log ball: True
+    b               log ball radius 4.14e-28 ; JSON width/2 1.05e-28 ; JSON inside log ball: True
+    two_minus_a     log ball radius 3.21e-28 ; JSON width/2 1.05e-28 ; JSON inside log ball: True
+    b_short         log ball radius 2.32e-32 ; JSON width/2 1.61e-32 ; JSON inside log ball: True
+    b_long          log ball radius 4.33e-32 ; JSON width/2 3.17e-32 ; JSON inside log ball: True
+    T4_coefficient  log ball radius 4.37e-28 ; JSON width/2 1.68e-28 ; JSON inside log ball: True
+    T3_exponent     log ball radius 8.05e-28 ; JSON width/2 5.86e-28 ; JSON inside log ball: True
+    x*.q1x          log ball radius 7.63e-44 ; JSON inside log ball: True
+    x*.q1y          log ball radius 7.80e-44 ; JSON inside log ball: True
+    x*.v1x          log ball radius 6.16e-44 ; JSON inside log ball: True
+    x*.v1y          log ball radius 5.03e-43 ; JSON inside log ball: True
+    ALL: True
+    run parameters in the JSON: bits 448, order 34, steps per T/12 48, T = 316295699/50000000
+(d) numerals of EightCertificateRunB.lean against the JSON
+    ten numerals, in order, equal to the JSON strings: True
+(e) the Krawczyk boxes
+    r_A == 2^-128: True ; r_B == 2^-131: True
+    visionary_T022_eight.out prints r = 2.939e-39 ; JSON radius to 4 digits 2.939e-39
+    visionary_T022_eight_alt.out prints r = 3.673e-40 ; JSON radius to 4 digits 3.673e-40
+    max |printed x_c(A) - printed x_c(B)| = 1.0604e-51
+    box B inside box A  (r_B + d + 2e-60 <= r_A): True ; margin 2.571e-39
+    run-B enclosure of x* lies within 9.221e-44 of the printed x_c(A)
+    box of radius 2^-128 about the PRINTED x_c(A) inside the certified box (about the dyadic centre): False
+    box of radius 2^-129 about the PRINTED x_c(A) inside the certified box: True ; contains x*: True ; contains box B: True
+(f) scratch re-run against the committed exact JSON
+    fields that differ: ['seconds']
+done
