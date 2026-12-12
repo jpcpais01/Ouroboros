@@ -1,0 +1,18 @@
+r = 1.0
+  N=1e4: mean T_rem=16.13 [min 15, max 17]  log_phi(N lnN/b)=14.53  diff=1.61
+  N=1e6: mean T_rem=24.88 [min 24, max 26]  log_phi(N lnN/b)=23.25  diff=1.63
+  N=1e8: mean T_rem=33.97 [min 33, max 35]  log_phi(N lnN/b)=32.23  diff=1.74
+  N=1e10: mean T_rem=43.00 [min 42, max 44]  log_phi(N lnN/b)=41.33  diff=1.67
+  N=1e12: mean T_rem=52.10 [min 52, max 53]  log_phi(N lnN/b)=50.52  diff=1.58
+r = 0.25
+  N=1e4: mean T_rem=15.83 [min 14, max 17]  log_phi(N lnN/b)=14.53  diff=1.31
+  N=1e6: mean T_rem=24.80 [min 24, max 26]  log_phi(N lnN/b)=23.25  diff=1.55
+  N=1e8: mean T_rem=33.75 [min 33, max 35]  log_phi(N lnN/b)=32.23  diff=1.52
+  N=1e10: mean T_rem=42.87 [min 42, max 44]  log_phi(N lnN/b)=41.33  diff=1.54
+  N=1e12: mean T_rem=52.10 [min 51, max 53]  log_phi(N lnN/b)=50.52  diff=1.58
+r = 4.0
+  N=1e4: mean T_rem=16.27 [min 15, max 17]  log_phi(N lnN/b)=14.53  diff=1.74
+  N=1e6: mean T_rem=24.98 [min 24, max 26]  log_phi(N lnN/b)=23.25  diff=1.73
+  N=1e8: mean T_rem=33.92 [min 33, max 35]  log_phi(N lnN/b)=32.23  diff=1.69
+  N=1e10: mean T_rem=43.08 [min 42, max 44]  log_phi(N lnN/b)=41.33  diff=1.75
+  N=1e12: mean T_rem=52.28 [min 52, max 53]  log_phi(N lnN/b)=50.52  diff=1.76

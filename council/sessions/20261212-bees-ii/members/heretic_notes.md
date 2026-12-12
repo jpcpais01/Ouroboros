@@ -13,3 +13,8 @@
 
 ## A0 (Fib.lean) done
 - lean/Ouroboros/Bees/Fib.lean compiles, std axioms. Left eigvec of A=[[1,r],[1/r,0]] is (1,r/phi); plan's (1,1/(r phi)) is the RIGHT one. Cover time from seed 1/N is log_phi(N ln N)+[0,2), not log_phi ln N. B2 not started.
+
+## T016 (B2 upper bound) done
+- Wrote work/heretic_T016_upper.md (Theorem U: T <= log_phi N + log_phi ln N + C(r) whp). Key: exact E X' = phi X - sF sM/M with X = sF + sM/(r phi) (X_full = phi N). Phases: I (LR coupling + L2 martingale), III (parallel K candidates, conditional-domination lemma: NEW, unaudited; fallback = Chang sequential trials, +omega_N), II-a growth, II-d Fibonacci potential V = phi a_F + a_M, II-e 2-step endgame (males need u_F=0 first).
+- Checks: heretic_T016_checks.py (identity, LR const, dense-phase const ~5.8, shared-layer K-candidate sim), heretic_T016_decomp.py (T_rem - log_phi(N lnN/b) = 1.6 flat).
+- Open: explicit C; Lean for Lemma D / lower-tail step_mgf; IAP needs N^-A endgame; ask Skeptic to attack Prop III.1.

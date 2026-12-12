@@ -1,0 +1,9 @@
+log10N,N,lnN,log_phi_N,lean_t_int,lean_t_real,tau_t_int,tau_t_real,t1_exactDP,t1_Whybrid,t1_used,t1_method,sim_mean,sim_min,sim_max,sim_runs,sim_source
+2,100,4.6052,9.57,4,4.588,5,5.475,10.5543,10.71,10.5543,exact binomial DP,10.857,10,12,300,"t16_haplo_r1_K2048.json (all individuals sampled, K>=N)"
+3,1000,6.9078,14.355,8,8.768,9,9.603,,15.733,15.733,W-hybrid (saddle-point tower MGF + mean field + exact last step),15.98,14,17,200,t16_haplo_r1_K2048.json
+4,10000,9.2103,19.14,13,13.059,13,13.887,,20.678,20.678,W-hybrid (saddle-point tower MGF + mean field + exact last step),20.95,20,21,60,"t16_haplo_r1_K2048.json (skeptic_T019 exact-verified: 21, n=8)"
+5,100000,11.5129,23.925,17,17.515,18,18.316,,25.576,25.576,W-hybrid (saddle-point tower MGF + mean field + exact last step),26.0,26,26,16,"t16_haplo_r1_K2048.json (16 runs, all 26); skeptic_T019 n=8 all 26"
+6,1000000,13.8155,28.71,21,21.938,22,22.779,,30.441,30.441,W-hybrid (saddle-point tower MGF + mean field + exact last step),31.33,31,32,6,t16_haplo_big.json (6 runs)
+7,10000000,16.1181,33.495,26,26.49,27,27.289,,35.276,35.276,W-hybrid (saddle-point tower MGF + mean field + exact last step),,,,,not simulated in session I
+8,100000000,18.4207,38.28,30,30.978,31,31.823,,40.084,40.084,W-hybrid (saddle-point tower MGF + mean field + exact last step),,,,,not simulated in session I
+9,1000000000,20.7233,43.065,35,35.598,36,36.407,,44.92,44.92,W-hybrid (saddle-point tower MGF + mean field + exact last step),,,,,not simulated in session I

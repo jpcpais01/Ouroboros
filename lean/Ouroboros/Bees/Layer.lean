@@ -1,4 +1,5 @@
 import Mathlib
+import Ouroboros.Bees.Pedigree
 
 /-!
 # Bees II, A2: one layer of the haplodiploid pedigree, the exact chain, and one-step MGF domination
@@ -25,16 +26,17 @@ Results (no probability theory, only finite sums):
 
 open Finset
 open scoped goldenRatio
+open Ouroboros.Bees.Pedigree
 
 namespace Ouroboros.Bees
 
-/-- One layer of the pedigree: the parent choices of one generation.  `ω.1 i = (mother, father)` is the
-choice of the `i`-th young female (mother among the `N` old females, father among the `M` old males);
-`ω.2 j` is the mother (among the `N` old females) of the `j`-th young male. -/
-abbrev Layer (N M : ℕ) : Type := (Fin N → Fin N × Fin M) × (Fin M → Fin N)
+/-! `Layer N M` (the parent choices of one generation: `ω.1 i = (mother, father)` of the `i`-th young
+female, `ω.2 j` = mother of the `j`-th young male), `Gen N M` and `step` are the definitions of
+`Ouroboros.Bees.Pedigree` (imported, single source of truth).  `Cohort` is kept as a local name for `Gen`. -/
 
-/-- A set of individuals of one generation: its females (`Fin N`) and its males (`Fin M`). -/
-abbrev Cohort (N M : ℕ) : Type := Finset (Fin N) × Finset (Fin M)
+/-- A set of individuals of one generation: its females (`Fin N`) and its males (`Fin M`).
+Alias of `Ouroboros.Bees.Pedigree.Gen`. -/
+abbrev Cohort (N M : ℕ) : Type := Gen N M
 
 variable {N M : ℕ}
 
@@ -43,11 +45,11 @@ in `S.2`. -/
 def parentPairs (S : Cohort N M) : Finset (Fin N × Fin M) :=
   univ.filter fun p => p.1 ∈ S.1 ∨ p.2 ∈ S.2
 
-/-- `step ω S`: the children, in the younger generation, of the individuals in `S`, for the layer `ω`.
-A young female is a child of `S` iff her mother is in `S.1` or her father is in `S.2`; a young male iff
-his mother is in `S.1`. -/
-def step (ω : Layer N M) (S : Cohort N M) : Cohort N M :=
-  (univ.filter fun i => ω.1 i ∈ parentPairs S, univ.filter fun j => ω.2 j ∈ S.1)
+/-- `step ω S` (defined in `Pedigree.lean`) in terms of parent pairs: a young female is a child of `S`
+iff her (mother, father) pair meets `S`; a young male iff his mother is in `S.1`. -/
+theorem step_eq_parentPairs (ω : Layer N M) (S : Cohort N M) :
+    step ω S = (univ.filter fun i => ω.1 i ∈ parentPairs S, univ.filter fun j => ω.2 j ∈ S.1) := by
+  simp [step, parentPairs]
 
 /-- The number `c_F = N M - (N - s_F)(M - s_M)` of (mother, father) pairs meeting `S`
 (`s_F = |S.1|`, `s_M = |S.2|`), written with the complement count. -/
@@ -73,8 +75,7 @@ iff every young female is in `A` exactly when her parent pair meets `S`, and lik
 theorem step_eq_iff (ω : Layer N M) (S : Cohort N M) (A : Finset (Fin N)) (B : Finset (Fin M)) :
     step ω S = (A, B) ↔
       (∀ i, ω.1 i ∈ parentPairs S ↔ i ∈ A) ∧ (∀ j, ω.2 j ∈ S.1 ↔ j ∈ B) := by
-  unfold step
-  rw [Prod.mk.injEq, Finset.ext_iff, Finset.ext_iff]
+  rw [step_eq_parentPairs, Prod.mk.injEq, Finset.ext_iff, Finset.ext_iff]
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- **The exact chain (card formula).**  The number of layers `ω` whose set of children of `S` is exactly
@@ -190,10 +191,12 @@ theorem sum_exp_step (θ wF wM : ℝ) (S : Cohort N M) :
   classical
   have hF : ∀ ω : Layer N M, ((step ω S).1.card : ℝ) = ∑ i : Fin N, (if ω.1 i ∈ parentPairs S then (1 : ℝ) else 0) := by
     intro ω
+    rw [step_eq_parentPairs]
     show (((univ.filter fun i => ω.1 i ∈ parentPairs S).card : ℕ) : ℝ) = _
     rw [Finset.card_filter]; push_cast; rfl
   have hM : ∀ ω : Layer N M, ((step ω S).2.card : ℝ) = ∑ j : Fin M, (if ω.2 j ∈ S.1 then (1 : ℝ) else 0) := by
     intro ω
+    rw [step_eq_parentPairs]
     show (((univ.filter fun j => ω.2 j ∈ S.1).card : ℕ) : ℝ) = _
     rw [Finset.card_filter]; push_cast; rfl
   have hexp : ∀ ω : Layer N M, Real.exp (θ * (wF * ((step ω S).1.card : ℝ) + wM * ((step ω S).2.card : ℝ)))

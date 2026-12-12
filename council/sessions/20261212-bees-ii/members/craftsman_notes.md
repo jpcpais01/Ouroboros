@@ -15,3 +15,11 @@
 - Theorem L bound closed form gives t<=4,8,13,17,21,35 for N=1e2..1e6,1e9 (r=1) vs optimised 7,12,16,20,25 vs sim 10.9..31.3.
 - C1: exact pmf iteration (work/craftsman_T010_wtail*.py, K=2500,k<=10), reliable x<=20; burst mechanism 3.5x too expensive at x=20; local slope increments shrink; Chernoff L(x)/ln x flat 0.31 for x 10..80. Not decisive between lnlnln and log_phi L.
 - TODO: HasBad first moment (IAP upper), Lean for two-stage improvement, C2 (t1(N) to 1e100 in log space), notebook entries V for Lean results after Skeptic audit.
+
+## T016/T017 (C2 + figures F1, F2) done
+- Scripts work/craftsman_T016_*.py: tower (tower MGF, BR tail), firstmoment (W-method: BR density x mean-field x exact last step), curve/dense (t1 grid to 1e100), exactdp (pruned DP, N=100: 10.554, N=300: 12.988; N=1000 pending/log), table (CSV), fits, fit_sstar, fig_F1, fig_F2, style.
+- Results: offset Delta=t1-log_phi N: 1.45(1e3) 1.73(1e6) 1.86(1e9) 2.14(1e20) 2.54(1e100) smoothed, rising, log-periodic ripple 0.02 (integer-t artefact). lnln / lnlnln / log_phi s* indistinguishable (rms 0.013 on 1e20..1e100); const rejected. Extrap 1e1000: 2.6-3.1.
+- Bug: gammaln cancellation for N>1e12 (fixed by sum ln(1-j/N)). Last-step Jensen factor 1/(1-e^-1).
+- W-method vs exact DP: +0.156 (N=100), +0.100 (N=300).
+- Union bound => exact S(t) is a rigorous bound; DP at N=100 certifies T>10 vs Lean 4.
+- TODO: DP N=1000 result (log), IAP first moment, r != 1, simulate 1e7..1e9?, Lean-checked finite computation of S(t) for small N?

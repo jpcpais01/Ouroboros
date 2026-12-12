@@ -21,3 +21,9 @@
 - C3: work/intuitionist_T010_thmL_check.py/.out, _tight.py/.out: kernel = brute force; E2 exact ok; Theorem L per-individual 0 violations N<=200 r in {.25,1,4}; window nonvacuous only t<t_v≈log_phi(c0 S); exact first moment vacuous 3-4 gens later.
 - Offered: Lean Chernoff induction step (sum over omega of e^{theta S_t}) given layer ineq as hypothesis.
 - Still owed from before: Lemma W (thin-lineage small ball) for IAP upper bound.
+
+## T018 (B3, IAP upper bound; appended as T018, my file work/intuitionist_T016_iap.md)
+- Theorem U2 paper proof done. Key new tool: pointwise Bin(n,p)(k) <= exp(pk+lam-np) Poi(lam)(k) => multiplicative path domination below K=ln^2 N (no TV coupling). Lemma W proof with constants (Scholar's 4 steps), rho<1 by convexity, f^n(w)->q by transience.
+- Numerics: t2(N)=22.01,26.72,31.71,36.25,41.17,50.42 (N=1e2..1e5, chain MC); exact T_IAP mean 23.06,27.74,32.69,37.14,42.05 (N<=1e4). T_IAP - t2 ~ 1. t2 - c2 lnN - log_phi lnN ~ 1.27 const => IAP offset log_phi ln N.
+- Open: lower bound (second moment), N=1e6 splitting test of the offset, Skeptic attack on E1/E2 split and Lemma W step 2. Lean: Lemma D cheap.
+- Gotcha: shell `cd X && cmd &` backgrounds the cd too; use absolute paths / separate cd.
