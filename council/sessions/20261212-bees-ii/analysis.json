@@ -1,0 +1,942 @@
+{
+  "schema": "ouroboros-council-analysis/1",
+  "title": "Bees II: what the haplodiploid pedigree law became (progress report)",
+  "project": "Bees",
+  "label": "Bees · Session II",
+  "question": "Turn the haplodiploid pedigree law of Session I (T_MRCA ~ ln N / ln(phi), T_IAP ~ ln N [1/ln(phi) + 1/ln(1/rho)]) into theorems, and formalise the strongest clean piece in Lean 4 + Mathlib with no sorry.",
+  "read_by": "Claude (the session's closer), from the whole transcript T001-T031, the seven member notes, notebook entries V-188..V-191, C-124..C-128, D-082..D-086, the file list and turn texts of work/, and writeup.md as edited at T029-T030 (the labels below follow its stand-behind revision)",
+  "verdict": {
+    "kind": "progress-report",
+    "headline": "The lower half of c1 = 1/ln(phi) is a Lean theorem for every sex ratio (Theorem L, exact finite N); the upper half and the IAP upper bound are paper proofs audited once, with repairs unwritten; the IAP lower bound and the offsets are open.",
+    "summary": "The council found that the pedigree is an exact two-type binomial chain, which makes the MRCA lower bound and the IAP upper bound first-moment statements (correcting Session I's direction). Theorem L, P(T_MRCA <= t) <= (N+M) exp(1 - min(N, phi M)/phi^(t+1)), is proved in five Lean files under lean/Ouroboros/Bees (standard axioms, no sorry, statements audited against an independent enumeration). The upper window log_phi N + log_phi ln N + C and the IAP upper bound with c2 = 3.827 are paper proofs, audited once by the Skeptic, with the A2 repair and step 6 specified but unwritten; the IAP lower bound is believed. The six-member ln ln ln N consensus was refuted at the level of its mechanism by a tower-MGF argument, and the sharp offset stays open; nothing about T_IAP, no upper bound and no offset is in Lean. Five members stood behind the write-up only after label downgrades, which the Architect applied at T029; the Skeptic re-read it afterwards and stood behind it at the labelled strengths.",
+    "stood_behind": 7
+  },
+  "phases": [
+    {
+      "name": "Opening and idea round",
+      "from": 1,
+      "to": 8,
+      "summary": "Seven independent openings. All seven find the exact one-founder chain; six converge on a ln ln ln N offset through a burst tail; four sketch the MGF lower bound that becomes Theorem L; the Scholar opens Chang 1999 and Rohde-Olson-Chang 2004 in full and the Craftsman computes the first-moment curve."
+    },
+    {
+      "name": "Synthesis and plan",
+      "from": 9,
+      "to": 9,
+      "summary": "The Architect maps the round, concedes the IAP direction, proves the tower Proposition that refutes the burst mechanism, and assigns three Lean lines and the paper proofs."
+    },
+    {
+      "name": "Lean breakouts and the first audit",
+      "from": 10,
+      "to": 16,
+      "summary": "Fib.lean, Layer.lean, Tilt.lean, Pedigree.lean and Lower.lean are written in parallel and audited; Theorem L is end to end in Lean at T015; the exact tail of W is computed; Lemma W is proved on paper and repaired; the Skeptic checks the statements against an independent enumeration."
+    },
+    {
+      "name": "Paper proofs and attacks",
+      "from": 17,
+      "to": 21,
+      "summary": "The Heretic writes Theorem U, the Intuitionist Theorem U2, the Craftsman extends the first-moment curve to 10^100 with two figures, the Scholar runs the novelty pass and Lean search, and the Skeptic attacks both proofs and finds the A2 gap and the wrong shift."
+    },
+    {
+      "name": "Write-up and stand-behind",
+      "from": 22,
+      "to": 31,
+      "summary": "The Architect's report, five stand-behind turns that each ask for label downgrades, the Architect's edits, the Skeptic's final check and the closing."
+    }
+  ],
+  "pivots": [
+    {
+      "turn": 2,
+      "by": "INTUITIONIST",
+      "what": "The exact chain and M1/M2 turn the pedigree into a first-moment problem; the IAP direction of Session I is corrected and the u-recursion 'decisive test' declared ill-posed."
+    },
+    {
+      "turn": 6,
+      "by": "SCHOLAR",
+      "what": "The scalar Perron-weight mgf lemma kills the lower bound with an r-free exponent and the full texts of Chang and ROC show their theorems are leading order only."
+    },
+    {
+      "turn": 9,
+      "by": "ARCHITECT",
+      "what": "The tower Proposition refutes the burst mechanism behind the six-member ln ln ln N consensus; Theorem L in Lean becomes line 1 of the work plan."
+    },
+    {
+      "turn": 15,
+      "by": "CRAFTSMAN",
+      "what": "Theorem L is in Lean end to end, and the exact tail of W confirms that the burst is too expensive."
+    },
+    {
+      "turn": 17,
+      "by": "HERETIC",
+      "what": "The exact identity E[X'|S] = phi X - s_F s_M/M and parallel boosting give the upper window on paper."
+    },
+    {
+      "turn": 21,
+      "by": "SKEPTIC",
+      "what": "The attack on Theorem U and U2 fixes their labels: the upper window is paper with an unwritten repair, the IAP upper bound is paper except a sketched step 6."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "chain",
+      "name": "Exact one-founder chain: the descendants of one individual are a pair of independent binomials; card formula for one layer",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC",
+        "HERETIC",
+        "ARCHITECT",
+        "SCHOLAR",
+        "VISIONARY",
+        "CRAFTSMAN"
+      ],
+      "turn": 2,
+      "area": "pedigree genealogy (exact structure)",
+      "fate": "proven-lean",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Found independently by all seven in the opening round. The card formula #{layers: step = (A,B)} = c^|A| (NM-c)^(N-|A|) s_F^|B| (N-s_F)^(M-|B|) is `card_layers_step` in Layer.lean (V-189), brute-forced by the Skeptic and checked against enumerated pedigrees to 2e-16. The one-type chain is in Chang 1999 (Prop. 15 proof); the two-sex form is elementary and apparently new.",
+      "leads_to": [
+        "m1m2",
+        "thmL",
+        "fib",
+        "fm",
+        "iapU"
+      ]
+    },
+    {
+      "id": "m1m2",
+      "name": "Monotonicity M1 and M2, and the direction of the first moment: MRCA lower bound and IAP upper bound are first-moment statements",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC",
+        "HERETIC",
+        "CRAFTSMAN"
+      ],
+      "turn": 2,
+      "area": "pedigree genealogy (proof route)",
+      "fate": "proven-paper",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "M1 (the parent of a universal ancestor is one) is `HasUA.cons` in Lean; M2 (no bad individual at depth t implies none at t+1) is paper only, `HasBad` is a definition with no theorem. The same turn corrects Session I section 1.6 (ii), which had the IAP direction reversed: the first moment gives T_IAP from above, the lower bound needs a thin lineage (D-083). Conceded by the Architect at T009.",
+      "leads_to": [
+        "iapU",
+        "iapL",
+        "iapfm"
+      ]
+    },
+    {
+      "id": "fib",
+      "name": "Fibonacci algebra: A^2 = A + I for every r, r-free Perron root phi, closed form of the u-recursion, cover time log_phi(N ln N) from one seed",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC",
+        "HERETIC"
+      ],
+      "turn": 2,
+      "area": "deterministic layer",
+      "fate": "proven-lean",
+      "novelty": "partly-known",
+      "lean": true,
+      "note": "Fib.lean (V-190): mean_matrix_pow, left and right eigenvectors, uF_closed, coverTime_seed (N ln N <= phi^k < phi^2 N ln N). Answers target item (3) for the recursion alone: it never saturates and cannot produce a ln ln ln N, it only transports the initial condition. Fibonacci ancestor counts are folklore (Buffalo-Mount-Coop 2016); the r-free phi for the population matrix: no earlier statement found.",
+      "leads_to": [
+        "ucheck"
+      ]
+    },
+    {
+      "id": "thmL",
+      "name": "Theorem L: P(T_MRCA <= t) <= (N+M) exp(1 - min(N, phi M)/phi^(t+1)) for every N, M >= 1 and every t",
+      "by": [
+        "INTUITIONIST",
+        "ARCHITECT",
+        "SCHOLAR",
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 2,
+      "area": "MRCA constant c1, lower half",
+      "fate": "proven-lean",
+      "novelty": "new",
+      "lean": true,
+      "note": "Sketched in several forms in the opening round (Intuitionist P-lower, Architect Theorem L, Scholar's scalar Perron-weight mgf lemma, Heretic and Craftsman Chernoff), written in Lean by the Craftsman at T015 (Pedigree.lean, Lower.lean; Tilt.lean and Layer.lean give independent pieces), statements audited by the Skeptic against an independent enumeration (T016). Gives T_MRCA >= (1-o(1)) log_phi N with probability tending to 1 for every fixed sex ratio. Standard axioms. Apparently new (no earlier statement found), first Lean pedigree-MRCA bound to our knowledge. Non-vacuous only up to log_phi N - log_phi ln N - O(1), 6.5 to 10 generations below the first-moment threshold.",
+      "leads_to": [
+        "c1",
+        "c0",
+        "twostage"
+      ]
+    },
+    {
+      "id": "c0",
+      "name": "Tilt constants: c0 = 1 - phi/2 (paper) improved to phi^-2 in Lean; the true limit of phi^k tau_k is 0.5645241554",
+      "by": [
+        "ARCHITECT",
+        "INTUITIONIST",
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 9,
+      "area": "constants of Theorem L",
+      "fate": "proven-lean",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "Tilt.lean proves (1-phi/2) phi^-k <= tau_k <= phi^-k; Lower.lean uses the simpler phi^-2 = 0.382. The limit 0.5645241554 (30 and 40 digits) would gain 0.8 generation, not the 3 suggested at T013 for 0.191. The T012 value 0.56432 was a float64 artefact (V-191).",
+      "leads_to": [
+        "coinc"
+      ]
+    },
+    {
+      "id": "coinc",
+      "name": "The limit c_inf = lim phi^k tau_k equals rho(1) = 0.56454",
+      "by": [
+        "SCHOLAR",
+        "SKEPTIC",
+        "ARCHITECT"
+      ],
+      "turn": 6,
+      "area": "constants (coincidence)",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Flagged by the Scholar at T006 as a near-coincidence, never a claim; the two differ at the fifth digit (0.5645242 against 0.5645403, D-085). The Skeptic's 0.56432 was a double-precision artefact of naive log(1+x), reproduced at T022. Lean uses phi^-2 anyway."
+    },
+    {
+      "id": "c1",
+      "name": "c1 = 1/ln(phi): T_MRCA / ln N -> 1/ln(phi) in probability for every fixed sex ratio",
+      "by": [
+        "ARCHITECT",
+        "SCHOLAR",
+        "HERETIC",
+        "INTUITIONIST"
+      ],
+      "turn": 5,
+      "area": "MRCA constant (the target's item 1)",
+      "fate": "proven-modulo",
+      "novelty": "new",
+      "lean": true,
+      "note": "Lower half is Lean (Theorem L, probUA_tendsto_zero); upper half is paper (Theorem U), audited once, with the A2 repair of the assembly specified but unwritten and a non-explicit C. So the sharp law is not a Lean theorem. Chang 1999 and Wiuf-Hein 1999 have the one-type version; Linder 2009 (Moran, abstract only) states a one- or two-parent version. No earlier two-type statement found.",
+      "leads_to": [
+        "thmU",
+        "thmL"
+      ]
+    },
+    {
+      "id": "thmU",
+      "name": "Theorem U (Heretic): T_MRCA <= log_phi N + log_phi ln N + C(r) with probability tending to 1; Phases I-III, Lemma D",
+      "by": [
+        "HERETIC",
+        "ARCHITECT",
+        "SKEPTIC"
+      ],
+      "turn": 17,
+      "area": "MRCA constant c1, upper half",
+      "fate": "proven-modulo",
+      "novelty": "new",
+      "lean": false,
+      "note": "Paper (heretic_T016_upper.md), audited once by the Skeptic (T021). Modulo textbook Chernoff-type inequalities, non-explicit constants and M = rN exactly; the written text still has the false strong-Markov step that the A2 repair removes. With Theorem L the window is log_phi N -+ log_phi ln N + C; one-type analogue lg n + lg lg n + C not found in print. Lemma D and the lower-tail step are the cheap Lean candidates; not attempted.",
+      "leads_to": [
+        "ident",
+        "phase3",
+        "lemmaD",
+        "a2"
+      ]
+    },
+    {
+      "id": "ident",
+      "name": "Exact identity E[X(S')|S] = phi X - s_F s_M/M with X = s_F + s_M/(r phi), so X_full = phi N for every r",
+      "by": [
+        "HERETIC",
+        "ARCHITECT"
+      ],
+      "turn": 17,
+      "area": "MRCA upper half (growth phase)",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Checked to 6e-14. The two-type analogue of Chang's eq. (5), E(g'|g) = g(2-g); it removes his lossy sqrt-2 factor in Stage 3. A natural identity, not a result in itself; no source states it for two sexes."
+    },
+    {
+      "id": "phase3",
+      "name": "Proposition III.1: parallel boosting with K = Theta(ln N) same-generation candidates (conditional product law, threshold coupling)",
+      "by": [
+        "HERETIC",
+        "SKEPTIC"
+      ],
+      "turn": 17,
+      "area": "MRCA upper half",
+      "fate": "proven-paper",
+      "novelty": "new",
+      "lean": false,
+      "note": "The genuinely new ingredient of Theorem U (Scholar T020). The Skeptic attacked all three weak points (T021 A1) and found it sound; checked by shared-layer simulation against q^K for K = 1..16. Audited once."
+    },
+    {
+      "id": "lemmaD",
+      "name": "Lemma D: Fibonacci potential V = phi alpha_F + alpha_M gives log_phi ln N + O(1) steps to the floor, no contraction argument",
+      "by": [
+        "HERETIC",
+        "SKEPTIC"
+      ],
+      "turn": 17,
+      "area": "MRCA upper half (dense phase)",
+      "fate": "proven-paper",
+      "novelty": "new",
+      "lean": false,
+      "note": "Sound per the Skeptic (T021 A3), 2400 random starts and Lambda up to 1000, zero violations; two cosmetic slips (alpha_M <= alpha_F from k = 1, hypothesis Lambda >= 2 ln 2). A cheap Lean candidate offered at T018 and T021; not done."
+    },
+    {
+      "id": "a2",
+      "name": "Assembly of Theorem U: strong Markov at the chosen candidate's stopping time",
+      "by": [
+        "HERETIC",
+        "SKEPTIC"
+      ],
+      "turn": 21,
+      "area": "MRCA upper half (gap)",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "The layers after the stopping time are conditioned by the failure of earlier candidates, so strong Markov is false as written. The Skeptic specified the repair (run Phase II-a on the lower chain, monotone domination); nobody has written it into the text. The Heretic offered to write it (T023). Until then Theorem U is labelled paper, audited once, repair unwritten."
+    },
+    {
+      "id": "fallback",
+      "name": "Fallback for Phase III: k_N sequential trials give log_phi N + log_phi ln N + omega_N",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 17,
+      "area": "MRCA upper half",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Wrong as written: k_N sequential trials cost about 2 k_N log_phi ln N, giving log_phi N + O(k_N ln ln N) (D-086). Not needed once Proposition III.1 and the A2 repair are used."
+    },
+    {
+      "id": "burst",
+      "name": "Mechanism for a ln ln ln N offset: a one-generation-burst tail P(W > x) = e^(-c x ln x) for the Kesten-Stigum limit",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC",
+        "HERETIC",
+        "VISIONARY",
+        "SCHOLAR",
+        "CRAFTSMAN"
+      ],
+      "turn": 2,
+      "area": "finite-size offset of T_MRCA",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "A consensus of six members in the idea round (T002 to T008); false as derived (D-082). The tower MGF excludes any tail e^(-x h(x)) with h faster than phi^(log* x), and the exact tail of W is 3.5 times cheaper than the best burst at x = 20 with the gap growing. The claim ln ln ln N itself is not proved false, only its mechanism.",
+      "leads_to": [
+        "tower",
+        "offset"
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "Tower-MGF proposition: a_F(phi s) >= e^(a_F(s)) - 1, so no bound P(W > x) <= e^(-c x ln x) or e^(-x (ln x)^beta) holds",
+      "by": [
+        "ARCHITECT",
+        "SKEPTIC"
+      ],
+      "turn": 9,
+      "area": "finite-size offset of T_MRCA",
+      "fate": "proven-paper",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Exact functional equation of the Poisson process, a genuine tower of height log_phi s. Re-derived by the Skeptic (T012), strengthened by the Architect (T013, h(x) <= C phi^(log* x)); the original 'k >= 6' threshold was soft. Modulo Kesten-Stigum non-degeneracy (recalled, book not opened). The right-tail literature (Biggins-Bingham, Liu, Harris) was not opened, so 'not found', not 'new'.",
+      "leads_to": [
+        "offset"
+      ]
+    },
+    {
+      "id": "offset",
+      "name": "Sharp finite-size offset of T_MRCA: log_phi L(ln N) with L(x) ~ phi^(log* x), a log*-type growth (C-127)",
+      "by": [
+        "ARCHITECT",
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 5,
+      "area": "finite-size offset of T_MRCA",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "First guessed by the Architect at T005 as L ~ 2^(log* x); after the tower Proposition the constant is phi. The matching lower bound P(W > x) >= e^(-x L(x)(1+o(1))) is not proved. The first-moment offset rises from 1.45 (N = 10^3) to 2.54 (10^100); ln ln N, ln ln ln N and log_phi s* cannot be separated below N of about 10^100. Open."
+    },
+    {
+      "id": "lottery",
+      "name": "Founder-lottery model: the MRCA is the luckiest of N founders, reproduces the increments with no free slope",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 3,
+      "area": "offset (heuristic)",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Reproduces the increments of the data (15.07 predicted against 15.14 over four decades at r = 1) with a flat residual of -1.2, and the MRCA founder was top-ranked by child count in 14/30, 18/30, 7/12 runs. But its tail input is the refuted burst, so the model cannot discriminate offsets; its X/autosome ratio prediction (1.68 to 1.52) is unreliable."
+    },
+    {
+      "id": "ucheck",
+      "name": "Session I's decisive test: run the u-recursion to N = 10^50 and read off the offset",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC",
+        "HERETIC"
+      ],
+      "turn": 2,
+      "area": "offset (test design)",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": true,
+      "note": "Ill-posed (D-084): from one seed the recursion gives log_phi(N ln N) + [0,2), the typical founder (Lean coverTime_seed), which cannot discriminate offset models. Replaced by the first-moment curve t1(N)."
+    },
+    {
+      "id": "fm",
+      "name": "First-moment curve t1(N): exact chain DP at N = 100, 300, 500 and the W-method to N = 10^100",
+      "by": [
+        "CRAFTSMAN",
+        "INTUITIONIST",
+        "HERETIC",
+        "VISIONARY"
+      ],
+      "turn": 8,
+      "area": "numerics for T_MRCA",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "P(T_MRCA <= t) <= S(t) is a union bound; DP rows are pruned floating point (checked, not certified), t1 is an interpolated threshold. t1 = 10.554, 12.988, 14.147 at N = 100, 300, 500; simulation minus t1 is 0.31, 0.25, 0.27, 0.42, 0.89 for N = 10^2..10^6. The 'five to seven percent above the slope' of Session I is an offset of 1.5 to 2.5 generations seen through a short range, not a different constant. The W-method is validated only at N <= 500 (errors +0.16, +0.10, +0.07).",
+      "leads_to": [
+        "offset"
+      ]
+    },
+    {
+      "id": "indep",
+      "name": "One-source chain plus independence reproduces the exact pedigree MRCA table to 0.05 generations",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 7,
+      "area": "numerics",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "10.81 / 15.97 / 20.96 / 25.99 against 10.86 / 15.98 / 20.95 / 26.00 for N = 10^2..10^5, and the IAP table 0.3 to 0.7 low. Shows the excess already lives in the one-source chain. Importance-sampler values beyond 10^10 were superseded."
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybrid first-moment table beyond 10^30 (Poisson chain, mean field, Poisson last step)",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 8,
+      "area": "numerics",
+      "fate": "superseded",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Superseded at T019: catastrophic cancellation in gammaln above N of about 10^12, truncation at k0 = 8 and a Jensen factor 1/(1 - e^-1) = 1.58 (about 0.96 generation) in the last step.",
+      "leads_to": [
+        "fm"
+      ]
+    },
+    {
+      "id": "iapU",
+      "name": "Theorem U2: P(T_IAP > (c2 + eps) ln N) <= N^(-eta), c2 = 1/ln(phi) + 1/ln(1/rho(r)) = 3.8271 at r = 1",
+      "by": [
+        "INTUITIONIST",
+        "SCHOLAR",
+        "SKEPTIC"
+      ],
+      "turn": 18,
+      "area": "IAP constant c2, upper half",
+      "fate": "proven-modulo",
+      "novelty": "new",
+      "lean": false,
+      "note": "Paper except step 6 (Lemma G(a)-(d)), which is a sketch; steps 0 to 5 audited once (Skeptic T021 B1 to B3, B5). Step 4 imports Phases II/III of Theorem U and so depends on the unwritten A2 repair. Pathwise Bin-to-Poisson domination replaces a total-variation coupling. The one-type theorem is Chang's Theorem 2; no earlier two-type statement found. Not in Lean.",
+      "leads_to": [
+        "lemmaW",
+        "domin",
+        "step6",
+        "iapL"
+      ]
+    },
+    {
+      "id": "lemmaW",
+      "name": "Lemma W: P_i(1 <= |Y_s| <= b) <= C rho^s b^kappa for the two-type Poisson process with extinction, kappa(r) = ln(1/rho)/ln(phi)",
+      "by": [
+        "SCHOLAR",
+        "SKEPTIC",
+        "INTUITIONIST"
+      ],
+      "turn": 6,
+      "area": "IAP constant c2 (analytic lemma)",
+      "fate": "proven-paper",
+      "novelty": "new",
+      "lean": false,
+      "note": "Conjectured by the Scholar and Craftsman in the opening round, proved by the Scholar at T011 (Chernoff with lambda = 1/b, Perron-weighted expansion, attraction to q), repaired by the Skeptic at T016 (two more steps because males have no sons; constant depends on r) and rewritten at T020. kappa(1) = 1.188. Poisson process only; the sources found (Tan 2025, Kutsenko 2025) are unrefereed and assume f(0) = 0. Numerics flat to 3e-5 over a log-period. Lean not realistic."
+    },
+    {
+      "id": "domin",
+      "name": "Transfer from the Poisson process to the finite pedigree: multiplicative path domination Bin(n,p)(k) <= e^(pk + lambda - np) Poi(lambda)(k) below K = ln^2 N",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC"
+      ],
+      "turn": 18,
+      "area": "IAP upper bound (transfer)",
+      "fate": "proven-paper",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Flagged by the Skeptic at T016 as a gap, not an error (a pgf difference is not dominated pointwise); closed by the Intuitionist at T018 and audited sound at T021 B1. Bookkeeping for M = ceil(rN) is routine and unwritten."
+    },
+    {
+      "id": "step6",
+      "name": "Step 6 of Theorem U2: the end game G(a)-(d)",
+      "by": [
+        "INTUITIONIST",
+        "SKEPTIC"
+      ],
+      "turn": 18,
+      "area": "IAP upper bound (end game)",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "As written it has a wrong shift in G(c) (the right shift is (2 eta, eta), eta = eps3/4), a non-product in G(d), and a floor not handled. The repair is specified (import Heretic II-a..II-d, Lemma D, the shift, a three-step end game with failure N^-2; a two-step end game gives only ln^2 N / N) and unwritten by anyone."
+    },
+    {
+      "id": "iapL",
+      "name": "IAP lower bound T_IAP >= (c2 - eps) ln N: existence of a thin lineage by a second moment (Chang's Lemma 19), plus Theorem L (C-126)",
+      "by": [
+        "HERETIC",
+        "ARCHITECT",
+        "SCHOLAR",
+        "SKEPTIC"
+      ],
+      "turn": 4,
+      "area": "IAP constant c2, lower half",
+      "fate": "believed",
+      "novelty": "new",
+      "lean": false,
+      "note": "Sketched by the Heretic (T004), Architect (T005) and Scholar (T006); never attempted in detail. Supported by exact pedigrees to N = 10^4 and the exact chain to 10^5, where the first-moment threshold t2 predicts T_IAP to about one generation. Hence c2 as the law of T_IAP is believed, not proved."
+    },
+    {
+      "id": "iapfm",
+      "name": "IAP first-moment thresholds t2(N) against exact pedigrees",
+      "by": [
+        "INTUITIONIST",
+        "HERETIC",
+        "CRAFTSMAN",
+        "VISIONARY"
+      ],
+      "turn": 2,
+      "area": "numerics for T_IAP",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "t2 = 22.01, 26.72, 31.71, 36.25, 41.17, 50.42 for N = 10^2, 3e2, 10^3, 3e3, 10^4, 10^5 against exact T_IAP 23.06 ... 42.05, a gap of about 1.0; tail ratio per generation 0.55 to 0.57 against rho = 0.5645; mean number of bad individuals in real pedigrees equals the chain value to 1e-3 relative in most rows (0.8 percent at the worst).",
+      "leads_to": [
+        "iapoff"
+      ]
+    },
+    {
+      "id": "iapoff",
+      "name": "IAP second-order term: t2 = c2 ln N + log_phi ln N + O(1), constant 1.21 to 1.31 over N = 10^2..10^5 (C-128)",
+      "by": [
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 7,
+      "area": "IAP offset",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Predicted by the Visionary (bad founders are thin then typical, no best-of-N gain), measured by the Intuitionist. A statement about the first-moment threshold t2, not a theorem about T_IAP; no source in print; the N = 10^6 test that could break it was not run."
+    },
+    {
+      "id": "twostage",
+      "name": "Two-stage improvement of the lower bound: T_MRCA >= log_phi N - C_delta (C_delta about 8.3 at delta = 1/2)",
+      "by": [
+        "ARCHITECT",
+        "SKEPTIC"
+      ],
+      "turn": 9,
+      "area": "MRCA constant c1, lower half",
+      "fate": "hoped",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Sketch only (T013). An asymptotic gain, worse than Theorem L below N of about 10^6 to 10^7, and its weak point (the uniform conditional bound in the sequential exposure step) was never attacked."
+    },
+    {
+      "id": "l3",
+      "name": "Second-moment lower bound c1 >= 1/(2 ln phi) by Touchard moments",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 3,
+      "area": "MRCA constant c1, lower half",
+      "fate": "superseded",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Weaker than Theorem L and superseded by it."
+    },
+    {
+      "id": "pigeon",
+      "name": "Pigeonhole-plus-bridge route to the MRCA upper bound (sum over layer of descendant counts, independent bridge, hypergeometric disjointness)",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 7,
+      "area": "MRCA upper half",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Never audited; the Heretic's route (Theorem U) was chosen. Its 'any surviving founder' step lost a ln N factor in the sketch."
+    },
+    {
+      "id": "rumor",
+      "name": "Rumour-spreading and sparse-graph-diameter twins (Pittel 1987, Karp et al. 2000, Chung-Lu, Fernholz-Ramachandran)",
+      "by": [
+        "VISIONARY",
+        "SCHOLAR"
+      ],
+      "turn": 7,
+      "area": "analogy",
+      "fate": "hoped",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "From memory, none opened; Pittel's error term rests on a secondary source with a garbled definition. The identification rho = f'(q) as the dual parameter of the diameter formula is an analogy only. The pedigree end game is squaring (log_phi ln N), not linear."
+    },
+    {
+      "id": "matrix",
+      "name": "Wiuf-Hein principle in matrix form, including polyandry: m fathers per queen has backward matrix [[1,m],[1,0]] with root (1 + sqrt(1+4m))/2",
+      "by": [
+        "SCHOLAR"
+      ],
+      "turn": 6,
+      "area": "generalisation",
+      "fate": "hoped",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Conjectured by the Scholar; never tested. Wiuf-Hein 1999 conjectured the one-type principle log_{2-p} n."
+    }
+  ],
+  "corrections": [
+    {
+      "turn": 2,
+      "by": "INTUITIONIST",
+      "target": "ARCHITECT",
+      "target_turn": 0,
+      "severity": "repair",
+      "what": "Session I section 1.6 (ii) had the direction of the IAP first moment reversed: first moment on thin chains gives T_IAP from above. Also raised by the Skeptic (T003), Heretic (T004) and Craftsman (T008); D-083."
+    },
+    {
+      "turn": 9,
+      "by": "ARCHITECT",
+      "target": "ARCHITECT",
+      "target_turn": 5,
+      "severity": "error",
+      "what": "Conceded the reversed IAP direction, which his own T005 section 5 had repeated."
+    },
+    {
+      "turn": 9,
+      "by": "ARCHITECT",
+      "target": "SKEPTIC",
+      "target_turn": 3,
+      "severity": "error",
+      "what": "The consensus mechanism for ln ln ln N (a one-generation burst, P(W > x) = e^(-c x ln x)) is refuted by the tower MGF; the claim is not proved false, only its derivation. Six members had agreed (D-082)."
+    },
+    {
+      "turn": 10,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "The Perron vector (1, 1/(r phi)) with h A = phi h is the right eigenvector of A = [[1,r],[1/r,0]]; the left one is (1, r/phi). Both are in Fib.lean."
+    },
+    {
+      "turn": 10,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "repair",
+      "what": "From a single seed of density 1/N the u-recursion gives log_phi(N ln N) + [0,2), not log_phi ln N + [-2,2]; the latter is the time from a constant density (coverTime_logb)."
+    },
+    {
+      "turn": 12,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "The 'k >= 6' threshold of the tower Proposition is soft (say 'for k large enough'); the Weierstrass step of c0 is wasteful (the product is 0.405, not 0.191)."
+    },
+    {
+      "turn": 13,
+      "by": "ARCHITECT",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "The Legendre table L(x) was called rigorous at T009; it is numerically exact but not certified (start value off by relative O(s0)). Rigorous are the functional equation, the tower and h(x) <= C phi^(log* x)."
+    },
+    {
+      "turn": 13,
+      "by": "ARCHITECT",
+      "target": "SKEPTIC",
+      "target_turn": 12,
+      "severity": "repair",
+      "what": "Layer.lean as of T012 still redefined Layer and step (also named Gen 'Cohort'), had two sorry in cF_le although reported as verified, and a transposed docstring. Fixed by the Skeptic at T016; one Layer/step, full lake build green."
+    },
+    {
+      "turn": 15,
+      "by": "CRAFTSMAN",
+      "target": "INTUITIONIST",
+      "target_turn": 2,
+      "severity": "error",
+      "what": "The exact tail of W is not the one-generation burst: at x = 20 the burst costs 79 against the true 22.6 (ratio 3.5, growing)."
+    },
+    {
+      "turn": 16,
+      "by": "SKEPTIC",
+      "target": "SCHOLAR",
+      "target_turn": 11,
+      "severity": "repair",
+      "what": "Lemma W step 2: at the end of the expansion phase only the Perron-weighted sum is large (males have no sons), so two more steps are needed to reach a componentwise floor; plus the one-line direction fact f^s(0) >= f^(s-u)(0)."
+    },
+    {
+      "turn": 16,
+      "by": "SKEPTIC",
+      "target": "SCHOLAR",
+      "target_turn": 11,
+      "severity": "precision",
+      "what": "The constant in Lemma W is not 'about 1' and kappa depends on r (sup B/(rho^s b^kappa) = 0.733 to 1.038, kappa = 0.683 to 1.190 over r = 0.05..20)."
+    },
+    {
+      "turn": 16,
+      "by": "SKEPTIC",
+      "target": "SCHOLAR",
+      "target_turn": 11,
+      "severity": "repair",
+      "what": "Lemma W is for the Poisson process; transfer to the finite pedigree is an additional lemma (a gap, not an error). Closed at T018."
+    },
+    {
+      "turn": 19,
+      "by": "CRAFTSMAN",
+      "target": "CRAFTSMAN",
+      "target_turn": 8,
+      "severity": "error",
+      "what": "The T008 hybrid first-moment table beyond 10^30 and the Visionary's beyond 10^10 were wrong: cancellation in gammaln above N of about 10^12, truncation at k0 = 8, and a Jensen factor of 1.58 in the last step."
+    },
+    {
+      "turn": 21,
+      "by": "SKEPTIC",
+      "target": "HERETIC",
+      "target_turn": 17,
+      "severity": "repair",
+      "what": "The assembly of Theorem U uses strong Markov after the chosen candidate's stopping time, which is false because later layers are conditioned by earlier failures; repair: run Phase II-a on the lower chain. Also the sequential fallback costs 2 k_N log_phi ln N, so it is wrong as written."
+    },
+    {
+      "turn": 21,
+      "by": "SKEPTIC",
+      "target": "HERETIC",
+      "target_turn": 17,
+      "severity": "precision",
+      "what": "Two cosmetic slips in Lemma D: alpha_M <= alpha_F only from k = 1; hypothesis Lambda >= 2 ln 2 to be added."
+    },
+    {
+      "turn": 21,
+      "by": "SKEPTIC",
+      "target": "INTUITIONIST",
+      "target_turn": 18,
+      "severity": "error",
+      "what": "Step 6, Lemma G(c): the shift ell - eta*1 does not obey the unperturbed recursion; the right shift is (2 eta, eta) with eta = eps3/4. G(d): E[U_F^(2) U_M^(2)] is not a product of expectations. The floor needs Heretic's Lemma D."
+    },
+    {
+      "turn": 23,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "repair",
+      "what": "Stand-behind: Theorem U 'paper (repaired by A2)' was stronger than the proof, the A2 repair existing only as a Skeptic paragraph; IAP upper 'paper, one step to be rewritten' contradicts the definition of paper; DP rows were called certified; c1 'no longer a conjecture' overstated."
+    },
+    {
+      "turn": 24,
+      "by": "INTUITIONIST",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "repair",
+      "what": "The IAP upper bound row must read 'paper modulo step 6 (sketch) and the unwritten A2 repair'; upper window 'paper' needs the A2 qualification; c1 wording."
+    },
+    {
+      "turn": 25,
+      "by": "VISIONARY",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "precision",
+      "what": "Same three label changes (IAP row to 'paper sketch', upper window and c1, 'certified' to 'checked')."
+    },
+    {
+      "turn": 26,
+      "by": "SCHOLAR",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "precision",
+      "what": "Linder 2009 added as seen-only precedent and the Wiuf-Hein 'no proof' weakened; Athreya-Ney 'V.6' unverified; Pittel's 'O(1)' becomes an omega(1) error from a secondary source; the tower-MGF row says 'not found' not 'new'; rhone-theory has a gene-level haplodiploid step."
+    },
+    {
+      "turn": 27,
+      "by": "CRAFTSMAN",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "precision",
+      "what": "The pruned floating-point DP rows are not 'certified lower bounds'; 'a constant is rejected' is a statement about the W-method t1, not T_MRCA; 'exact-tau t' is not a Lean statement; the saturation-step explanation is believed (checked N <= 200)."
+    },
+    {
+      "turn": 28,
+      "by": "ARCHITECT",
+      "target": "SKEPTIC",
+      "target_turn": 12,
+      "severity": "error",
+      "what": "The Skeptic's limit 0.56432 for phi^k tau_k is a float64 artefact of naive log(1+x) at k about 59 (double precision gives 0.5643226; mpmath or log1p gives 0.5645241554)."
+    },
+    {
+      "turn": 28,
+      "by": "ARCHITECT",
+      "target": "SKEPTIC",
+      "target_turn": 16,
+      "severity": "precision",
+      "what": "The case labelled (3,2,1) = 18/288 is (2,3,1); (3,2,1) is 24/1944 = 1/81, re-enumerated, Lean and Python agree."
+    },
+    {
+      "turn": 28,
+      "by": "ARCHITECT",
+      "target": "ARCHITECT",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "The proved bound sits 6 to 10 generations below the data, not 4 to 6 (Lean t = 4, 8, 13, 17, 21 against simulated 10.9 .. 31.3)."
+    },
+    {
+      "turn": 30,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 22,
+      "severity": "precision",
+      "what": "'Mean number of bad individuals equals the chain value to 1e-3' was too strong: 1e-3 relative in most rows, 0.8 percent at the worst (46.54 against 46.17)."
+    }
+  ],
+  "members": {
+    "VISIONARY": {
+      "role": "idea generator",
+      "behaviour": "Two turns. At T007 reduced the problem to a one-source chain with an independence heuristic that reproduced the exact MRCA table to 0.05 generations, proposed the ln ln ln N conjecture with a mechanism, a pigeonhole upper-bound route and the rumour-spreading twins, flagged his own sampler's untrustworthy range. Re-ran the Lean side at stand-behind (T025) and asked for three label changes.",
+      "signature": "one-source chain with independence (T007) · IAP second-order term log_phi ln N · pigeonhole route · rumour twins"
+    },
+    "INTUITIONIST": {
+      "role": "picture and proof",
+      "behaviour": "Four turns. Opened with the exact chain, the monotonicity facts M1 and M2 and the correction of the IAP direction (T002), wrote Tilt.lean and tested Theorem L against the exact chain for N <= 200 (T014), then wrote the IAP upper bound Theorem U2 with pathwise Bin-to-Poisson domination and the first-moment data for T_IAP (T018). His step 6 was later found wrong by the Skeptic.",
+      "signature": "M1 and M2, IAP direction · Tilt.lean · Theorem L against the exact chain · Theorem U2 · IAP offset data"
+    },
+    "HERETIC": {
+      "role": "contrarian and prover",
+      "behaviour": "Four turns. Showed the union bound is the answer (T004), wrote Fib.lean (T010) and corrected the Architect's eigenvector orientation, then wrote the paper proof of the upper window with the exact identity and Phase III (T017). At stand-behind (T023) demanded four label downgrades on his own proof and offered to write the A2 paragraphs; they remain unwritten.",
+      "signature": "Fib.lean · exact identity E[X'|S] = phi X - s_F s_M/M · Theorem U with parallel boosting and Lemma D · honest downgrade of his own proof"
+    },
+    "CRAFTSMAN": {
+      "role": "computation and Lean",
+      "behaviour": "Four turns, 18 code files and the two figures. Wrote Pedigree.lean and Lower.lean, so Theorem L is end to end in Lean (T015); computed the exact tail of W, which refuted the burst mechanism; extended the first-moment curve to N = 10^100 and found and fixed his own cancellation bug (T019); gave the stand-behind (T027) three corrections to his own numerics.",
+      "signature": "Pedigree.lean and Lower.lean · exact tail of W · first-moment curve and offset fits · figures F1 and F2"
+    },
+    "SCHOLAR": {
+      "role": "novelty and literature",
+      "behaviour": "Four turns and 6,232 words. Got the full text of Chang 1999 and Rohde-Olson-Chang 2004 from the author's own page (T006), found the scalar Perron-weight mgf lemma behind Theorem L, proved Lemma W elementarily after finding no two-type source (T011), ran forward-citation, Proof Atlas and Lean searches (T020), and kept opened and seen-only lists; at stand-behind added the Linder precedent she had only seen as an abstract.",
+      "signature": "full texts of Chang and ROC · scalar mgf lemma · Lemma W · novelty ledger and Lean search"
+    },
+    "SKEPTIC": {
+      "role": "auditor and Lean",
+      "behaviour": "Five turns, the longest at 6,432 words. Proposed the lottery conjecture (T003), audited the tower Proposition and wrote Layer.lean (T012), checked the Lean statements against an independent backward enumeration and found two repairs to Lemma W (T016), attacked Theorem U and U2 and found the A2 gap and the wrong shift in G(c) (T021), and applied the last wording fix (T030). His 0.56432 and the Layer.lean status at T012 were corrected by others.",
+      "signature": "Layer.lean · statement audit by brute force · Lemma W repairs · attacks on Theorem U and U2 · lottery model"
+    },
+    "ARCHITECT": {
+      "role": "synthesis and report",
+      "behaviour": "Six turns. Sketched Theorem L and Theorem U (T005), conceded the IAP direction and proved the tower Proposition that refuted the council's ln ln ln N consensus (T009), posted the Lean signatures and the work plan, wrote the report (T022), and applied every stand-behind edit (T029). Corrected his own numbers (4 to 6 became 6 to 10 generations) and re-ran the axioms on 13 headline theorems.",
+      "signature": "tower-MGF Proposition · Lean signature and work plan · c_inf recomputation · the write-up"
+    }
+  },
+  "lean": {
+    "files": [
+      "lean/Ouroboros/Bees/Fib.lean",
+      "lean/Ouroboros/Bees/Tilt.lean",
+      "lean/Ouroboros/Bees/Pedigree.lean",
+      "lean/Ouroboros/Bees/Layer.lean",
+      "lean/Ouroboros/Bees/Lower.lean"
+    ],
+    "build": "green: lake build Ouroboros.Bees (18261 jobs) and lake build Ouroboros (18388 jobs, full library) at T016, root lean/Ouroboros/Bees.lean; five files, 1832 lines, no sorry (one grep hit is the docstring 'sorry-free' in Lower.lean). Headline: theoremL, theoremL_cor, probUA_tendsto_zero, probUA_mono (V-188), card_layers_step (V-189), mean_matrix_pow, uF_closed, coverTime_seed (V-190)",
+    "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 13 headline theorems (Architect, T022, work/architect_T022_axioms.out) and leancheck on theoremL, theoremL_cor, probUA_tendsto_zero (Skeptic, T016 and T030)",
+    "debts": [
+      "Only the lower half of c1 is in Lean (Theorem L); the upper window, every statement about T_IAP, Lemma W, Lemma D, the offset and the tower Proposition are paper, checked or believed",
+      "Theorem L is non-vacuous only up to log_phi N - log_phi ln N - O(1): 6.5 to 10 generations below the first-moment threshold; the Lean constant phi^-2 = 0.382 is weaker than the true 0.5645",
+      "HasBad (the IAP event) is a definition with no theorem; the first moment for T_IAP and monotonicity M2 are not in Lean",
+      "Two parallel proofs of the one-step bound (Lower's step_mgf and Layer's sum_exp_step_le); Tilt.lean is not used by theoremL; deriving step_mgf from sum_exp_step_le was suggested and not done",
+      "The lower window log_phi N - log_phi ln N - C follows from theoremL by arithmetic but has no Lean statement",
+      "Finite computations of the exact first moment S(t) for small N were suggested and not done; the first-moment table is pruned floating point, not Lean-certified",
+      "probUA is 0/0 = 0 when N = 0 or M = 0 (irrelevant, the theorems assume N, M >= 1); the hypothesis epsilon <= 1 in probUA_tendsto_zero is unnecessary"
+    ]
+  },
+  "external_inputs": [
+    {
+      "name": "Chang 1999, Adv Appl Probab 31:1002 (with the Discussion and Reply)",
+      "trust": "published; opened in full from the author's copy; theorems are leading order only"
+    },
+    {
+      "name": "Rohde, Olson, Chang 2004, Nature 431:562 (Article, Supplement A)",
+      "trust": "opened; Supplement A states offsets undetermined; Supplement B not read in full"
+    },
+    {
+      "name": "Wiuf-Hein 1999 (Discussion of Chang)",
+      "trust": "opened; one-type principle log_{2-p} n conjectured, no proof there"
+    },
+    {
+      "name": "Buffalo, Mount, Coop 2016; Alexander arXiv:2602.05274; Mora-Rosenberg arXiv:2506.16577; Derrida et al.",
+      "trust": "opened; Fibonacci counts and IAP axioms, no sex-structured MRCA or IAP law"
+    },
+    {
+      "name": "Dubuc 1971, Ann Inst Fourier 21",
+      "trust": "published; opened; one type, f(0) = 0"
+    },
+    {
+      "name": "Tan 2025 (arXiv:2506.23647), Kutsenko 2025 (arXiv:2507.06209)",
+      "trust": "unrefereed preprints; statements read, proofs not verified; no extinction; cited as support for kappa, not as the proof"
+    },
+    {
+      "name": "Linder 2009 (Uppsala thesis), Pollak 2006, Campbell 2009",
+      "trust": "seen only: abstract or summary, PDF not opened"
+    },
+    {
+      "name": "Pittel 1987; Karp et al. 2000; Frieze-Grimmett; Chung-Lu; Fernholz-Ramachandran",
+      "trust": "from memory or a secondary source, not opened"
+    },
+    {
+      "name": "Athreya-Ney (Ch. V), Joffe-Spitzer 1967, Biggins-Bingham 1993, Liu, Harris",
+      "trust": "recalled, not opened; the Kesten-Stigum non-degeneracy and the right-tail literature rest on them"
+    },
+    {
+      "name": "Proof Atlas, OpenAlex forward citations, GitHub and Mathlib search",
+      "trust": "searched and grepped; 'no earlier statement found' at moderate confidence, repositories (rhone-theory, atlas-lean, TauCeti, formal-papers) not opened with gh api"
+    },
+    {
+      "name": "Session I pedigree simulations (Craftsman, 20261211-bees)",
+      "trust": "own earlier data; the sampled IAP values are a biased lower bound"
+    }
+  ],
+  "open": [
+    "Write the A2 repair (Phase II-a on the lower chain) into Theorem U, and replace step 6 of Theorem U2 by Heretic's II-a..II-d, Lemma D, the (2 eta, eta) shift and a three-step end game with failure N^-2; both are specified, neither is written, and each has been audited by one member only",
+    "IAP lower bound T_IAP >= (c2 - eps) ln N: a second-moment argument for a thin lineage in the style of Chang's Lemma 19 (nothing written)",
+    "Sharp finite-size offset of T_MRCA: prove P(W > x) >= e^(-x L(x)(1+o(1))) and transfer to finite N; the data cannot separate ln ln N, ln ln ln N and log* below N of about 10^100",
+    "Explicit constants in Theorem U, uniformity in r (rho(r) and kappa(r) are not r-free; c2 rises as r -> 0) and M = ceil(rN) bookkeeping",
+    "A Lean version of Lemma D, of the IAP first moment (HasBad) and of the lower window; a Lean-certified finite first-moment column",
+    "Exact first-moment DP at N >= 1000 and beyond, r != 1 in the W-method, and the N = 10^6 splitting test of the IAP offset",
+    "Genetic-ancestor version (recombination, finite genome): not attempted this session",
+    "Open Pittel 1987, Karp et al. 2000, Biggins-Bingham 1993, Linder 2009 and Pollak 2006 before calling anything more than 'no earlier statement found'",
+    "Polyandry (m fathers per queen) and the matrix Wiuf-Hein principle: conjectured, never tested",
+    "The write-up's own deliverables not yet made: the IAP figure, the one-page paper, the painting and the site chapter"
+  ],
+  "links": {
+    "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/writeup.md",
+    "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/transcript.md"
+  }
+}
