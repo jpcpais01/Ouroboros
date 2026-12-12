@@ -27,3 +27,6 @@
 - Intuitionist: E1/E2 sound, Lemma W step 2 c_1 independent of lambda (checked), transience sound (geometric visits). Slip in G(c): shift must be (2eta,eta), eta=eps3/4; floor -> import Heretic Lemma D. G(d) E[U_F2 U_M2] not product.
 - Labels given: Thm U proved on paper (modulo Chernoff, qualitative constants, repair); U2 new parts proved, G(c,d) sketch; lower bound IAP believed. Not attacked: Craftsman T019 (only note: DP rows are the certified first-moment rows).
 - TODO: audit Lean Lemma D if posted; check T019 items (W_infty vs finite N).
+
+## T030 final
+- Stood behind writeup (labels honest); fixed 46.54/46.17 "1e-3" overclaim in sec 4 item 1. Lean re-verified.

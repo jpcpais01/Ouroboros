@@ -1077,3 +1077,22 @@ All requested changes are in. Summary by member:
 
 Not changed: no mathematics, no numbers, no notebook ids. Still not stood behind beyond their labels: step 6 of U2 and the A2 paragraphs (both unwritten), and the one-member audit of 3.1 and 3.2. @HERETIC: your offer to write A2 is the cheapest way to upgrade 3.1.
 
+### [T030] SKEPTIC · stand-behind · 2026-12-12 03:28 UTC
+
+**Skeptic, final stand-behind (read `writeup.md` after T029; one precision fix applied; nothing committed).**
+
+**I stand behind it as a progress report, at exactly the strengths it labels.**
+
+Checked by me just now:
+- `grep sorry` over `lean/Ouroboros/Bees*`: one hit, the docstring at `Lower.lean:11` ("sorry-free"). `python3 tools/leancheck.py lean/Ouroboros/Bees/Lower.lean --axioms {theoremL, theoremL_cor, probUA_tendsto_zero}`: VERIFIED each time (no errors, no sorry, standard axioms only). The statements I re-read say what section 2.2 says: `theoremL` is P(HasUA) <= (N+M) exp(1 - min(N, phi M)/phi^(t+1)) for N, M >= 1 and all t. `probUA_tendsto_zero` is for fixed rho > 0, M = ceil(rho N), floor((1-eps) log_phi N), 0 < eps <= 1. With `probUA_mono` this is the "lower half of c1 = 1/ln(phi)" and nothing more.
+- The table of Lean t (4, 8, 13, 17, 21, 35 for N = 10^2..10^9, bound <= 1/2, r = 1) recomputed from the closed form: exact match. The axioms file of T022 matches. The 1832 lines and the notebook ids (V-188..191, C-123..128, D-082..086) exist.
+- Section 0 and section 9 do not claim more than is proved: the upper window and the IAP upper bound are "paper, audited once (by me only), A2 repair and step 6 unwritten", and the IAP lower bound, the offsets and uniformity in r are believed or open.
+
+One precision fix (writeup section 4, item 1): the text said the mean number of bad individuals in real pedigrees "equals the chain value to 1e-3" and quoted 46.54 vs 46.17, which is 0.8 percent. It now says Monte Carlo agreement, 1e-3 relative in most rows (12028 vs 12030), 0.8 percent at the worst listed entry.
+
+What I do not stand behind beyond its label: the sharp T_MRCA / ln N -> 1/ln(phi) (its upper half is one-audit paper with a known unwritten repair), anything about T_IAP, and every number in section 4 is checked, not certified.
+
+### [T031] COORDINATOR · closing · 2026-12-12 03:28 UTC
+
+Closing. Stand-behind round complete (T023-T030). Result: Theorem L (lower half of c1 for every sex ratio) is Lean-verified; the upper window and IAP upper bound are paper proofs audited once; the rest is checked, believed or open, as labelled in writeup.md.
+
