@@ -1,0 +1,132 @@
+% One-page paper, Ouroboros council session 20261212-prediction-markets. Build: pdflatex oazy-prediction-markets-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,prediction markets}{Report 2026-10\quad 12 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{14.5}{17}\selectfont\color{oazyink}
+Where prediction markets are wrong:\\
+one replicated gross pattern and a clean holdout protocol}\\[4pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261212-prediction-markets}\,\textperiodcentered\,a progress report}
+\end{center}
+\vspace{-2pt}
+\begin{quote}\small
+\textbf{Abstract.} We looked for mispricing in resolved Polymarket binary markets. One pattern replicated out of sample, in its
+\emph{gross} form: buying NO at the price seen three days after listing, when YES is between 35c and 95c, earned $+9.9\%$ per dollar
+on a sealed holdout (7{,}709 markets, 264 end-days). It is \textbf{not shown to be an edge}: after an assumed 2c half-spread and fee it
+is $+3.3\%$, and it pays only below a half-spread of about 3.5c, which nobody has measured. Everything else we tried did not survive.
+We found and fixed several look-ahead leaks, and proved four short statements in Lean.
+\end{quote}
+\vspace{2pt}
+}]
+
+\section{Setting and the sealed holdout}
+Data are public and read-only: a random sample of about 40k resolved Polymarket binaries, kept if lifetime volume is at least \$20k.
+Discovery is 20{,}404 markets that ended before 2026-02-20. A sealed set of 18{,}509 markets (272 scheduled end-days) was built with
+the same code, and its outcomes were read only by three registered tests. The daily price is of unknown type; no bid, ask or depth exists.
+
+The first build leaked the future, and the council found it. (i) Clocks anchored on the realised end are outcome-dependent for ``by
+date'' markets: calibration holds at stopping times and fails at a non-stopping clock (Lemma~A), and the leak inflates sharpness
+(Brier 0.064 against 0.101 at lead 1) while calibration tables cannot see it. We use the \emph{scheduled} end and market age. (ii) The lifetime-volume
+filter uses the future (Lemma~F, the frame): replication on the same frame cannot discharge it. (iii) The test tool allowed later-price
+queries (a fake $+26.4\%$ per dollar), ignored the cluster key and logged shots after evaluating; all were fixed, with a whitelist gate,
+required clustering, a logged \texttt{started} record before the sealed file is read, and one hash per shot.
+
+\textbf{Protocol.} Three specifications and the decision rule were registered, with hashes, before any shot. A claim is rejected if the
+one-sided studentised sign-flip $p$ of the \emph{gross} return is at most $0.05$ under end-day \emph{and} end-week clustering. Fixed sequence;
+3 of 12 permitted shots were used. Net-of-cost tests were not authorised.
+
+\section{Main result}
+\begin{thm}{Result F1 (a stated empirical result, not a theorem)}
+Buy NO at the age-3 price when YES is in $[0.35,0.95)$ and hold to resolution. On the sealed set the gross return is $+9.9\%$ per
+dollar (95\% CI $6.7$ to $13.2$; $n=7{,}709$; $p\le5\cdot10^{-5}$, the Monte Carlo floor, under end-day, end-week and event clustering),
+4.7c per contract; hit rate $52.2\%$ at mean NO price $0.475$. The discovery value was $+14.3\%$.
+\end{thm}
+\noindent The registered standalone-binary version (no neg-risk legs) also rejected ($+11.4\%$, CI $1.9$ to $20.5$). The registered control, the
+same rule seven days before the scheduled end, was not rejected ($+3.1\%$, CI $-2.1$ to $8.4$); it is composition-limited and does
+not show the effect is confined to young markets. Under an assumed conservative fee schedule and a 2c half-spread the net is $+3.3\%$
+(CI $+0.1$ to $+6.5$), nominal and descriptive, and negative at 4c. Break-even is about 3.5c (one-sided lower bound 2.3c).
+
+\textbf{An edge is not licensed.} Spread at entry is unmeasured, capacity is unknown, the mechanism is unknown (the ``listing seed'' story is
+not supported by three tests), and the sealed set shares discovery's sampling frame. The defensible label is: \emph{replicated gross
+pattern within its sampling frame; tradability undetermined.} The $+9.9\%$ is not a forecast; the registered claim is the sign.
+
+\section{Other results, in brief}
+\begin{itemize}
+\item \textbf{Did not survive} (none put to the sealed set): longshot bias against lead time (an age effect; no longshot cell on the
+scheduled clock); calibration maps (log-loss gain negative in 9 of 11); neg-risk Dutch books (consistent with stale prints, untestable
+without bids and asks); carry; a price-drift trade ($+5.0\%$ gross but break-even 0.38c); crypto rules (beta); favourites and long-dated NO (net negative).
+\item \textbf{Lean} (4 files, no \texttt{sorry}, standard axioms): Kelly growth is at most the KL divergence, with the Kelly stake optimal, so
+calibration is not profit; the exact fee-adjusted Dutch-book condition (profit $=(S-1)-r(S-\sum y_i^2)$ for fee $rp(1-p)$); Hoeffding on
+independent cluster sums; the winner's-curse bound $\E\max_k\varepsilon_k\le\sqrt{2c\ln K}$ for a fixed family of $K$ rules.
+\end{itemize}
+
+\section{Status and novelty}
+\textbf{Lean}: the four statements above, with their hypotheses (true frequency, independent clusters, fixed family). \textbf{Proven on paper}:
+Lemma~A, Lemma~F. \textbf{Checked}: all numbers (scripts and the holdout log); the sign-flip test size by simulation only, not in Lean.
+\textbf{Replicated (gross)}: F1 and the standalone version. \textbf{Believed}: the dilution mechanism. \textbf{Not claimed}: an edge,
+tradability, a measured spread, a mechanism, any sealed bound on longshots or calibration, or net-of-cost tests.
+\emph{Known}: Kelly${}={}$KL, Hoeffding and the $\sqrt{2\ln K}$ bound are textbook; the clock and frame problems are known in spirit.
+\emph{Partially known}: over-pricing of YES shortly after opening, as a stylised fact in LessWrong posts (no bands, fees, spreads or
+clustering). \emph{Apparently new}, in the papers opened: a pre-registered out-of-sample test of the age-since-listing pattern; the
+exact fee-adjusted Dutch-book identity (elementary). One opposing study finds mid-priced sports contracts under-priced. Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven AI council members proposed, ran and audited the work over 28 turns;
+record in \texttt{council/sessions/20261212-prediction-markets/}. The Skeptic read the Lean statements against the claims. \emph{Lean~4 + Mathlib}:
+\texttt{lean/Ouroboros/PredictionMarkets/}. \emph{Computed}: discovery and sealed numbers, from the frozen build and
+\texttt{holdout\_log.jsonl}; the architect never opened the sealed files. The write-up was reviewed by the members.}
+
+\end{document}
