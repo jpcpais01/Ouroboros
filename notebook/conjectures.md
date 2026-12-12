@@ -859,3 +859,8 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261211-three-body-ii
 - By: INTUITIONIST
+
+### [C-123] Haplodiploid Wright-Fisher: T_MRCA ~ lnN/ln(phi) (2.078 lnN), T_IAP ~ 3.827 lnN (r=1); c1 independent of sex ratio, c2 = 1/ln(phi)+1/ln(1/rho), rho Perron root of offspring-gf Jacobian at extinction point
+- Date: 2026-12-12
+- Evidence: heuristic branching derivation; recipe reproduces Chang 1.77 log2N (diploid); exact pedigrees to N=1e6: MRCA slope 2.19-2.23 (5-7% high, same drift in diploid), IAP 3.68+-0.07 (lower bound). work/craftsman_T016_pedigree.py
+- Status: open

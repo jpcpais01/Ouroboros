@@ -1,0 +1,10 @@
+haplo MRCA N>=1000 slope 2.187+-0.013 theory 2.078 icpt 0.85 chi2/dof 10.1/5
+haplo MRCA N>=10000 slope 2.232+-0.025 theory 2.078 icpt 0.35 chi2/dof 5.5/3
+haplo IAP N>=1000 slope 3.680+-0.066 theory 3.827 icpt 7.62 chi2/dof 2.4/5
+haplo IAP N>=10000 slope 3.556+-0.138 theory 3.827 icpt 8.92 chi2/dof 0.6/3
+haplo MRCA excess over c1 lnN: [np.float64(1.29), np.float64(1.47), np.float64(1.63), np.float64(1.76), np.float64(1.81), np.float64(1.86), np.float64(2.08), np.float64(2.48), np.float64(2.62)]
+diploid MRCA N>=1000 slope 1.515+-0.009 theory 1.443 icpt 0.06 chi2/dof 22.6/5
+diploid MRCA N>=10000 slope 1.514+-0.015 theory 1.443 icpt 0.08 chi2/dof 9.3/3
+diploid IAP N>=1000 slope 2.537+-0.043 theory 2.553 icpt 3.32 chi2/dof 7.3/5
+diploid IAP N>=10000 slope 2.400+-0.094 theory 2.553 icpt 4.84 chi2/dof 3.7/3
+diploid MRCA excess over c1 lnN: [np.float64(0.34), np.float64(0.62), np.float64(0.66), np.float64(0.49), np.float64(0.71), np.float64(0.94), np.float64(0.64), np.float64(1.06), np.float64(1.07)]

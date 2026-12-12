@@ -1,0 +1,2287 @@
+{
+ "schema": "ouroboros-council-dashboard/1",
+ "generated": "2026-12-12 00:43 UTC",
+ "mechanical": {
+  "session": "20261211-bees",
+  "problem": "**Bees: find something genuinely new and connect it to real mathematics, and make it beautiful.**\n\nJoão's words: *\"I would like to find something about bees. Some behavior, or prove it in maths. Swarms, anything. The result should be almost purely visual: an artwork scientific paper, with real science and an attempt to find real new things, but extremely beautiful. The vibe for this council is easygoing: don't think too much, but find something new and really cool.\"* Lean is optional this time.\n\n**The target.** A small, honest, genuinely new result about bees, swarms or collective behaviour, tied to a proof, a law or a model, whose argument can be told almost entirely through figures computed from a real model or real data. Candidate territories (not a menu; the council may invent its own):\n- honeycomb geometry (Hales' honeycomb theorem, comb building by wax relaxation, rhombic-dodecahedron cell bases, Maraldi angle, Fejes Tóth bounds);\n- house-hunting and quorum decisions (Seeley, Pratt, Marshall, List; Condorcet and speed-accuracy trade-offs, stopping-rule and sequential-probability models, cross-inhibition, bifurcation / deadlock-breaking);\n- waggle dance as a noisy communication channel (angle and distance encoding, information theory, error-correcting codes, optimal foraging maps);\n- swarm and flock models (Vicsek, Cucker–Smale, kinetic / mean-field limits, phase transitions, scale-free correlations), and flight (Lévy walks, optimal search);\n- hive thermoregulation, fanning, comb ventilation, reaction-diffusion and Turing patterns on brood combs, task allocation (response-threshold models);\n- foraging and the bee's travelling-salesman route learning (Lihoreau, Chittka): a short route-finding result.\n\n**What counts as done.** One headline claim (theorem, exact law, sharp threshold, or a precisely stated computed phenomenon) plus a set of real figures (computed here from the model or from openly available data, never decoration) that carry the argument. The claim must be labelled honestly: proven, proven modulo what, computed, believed; known versus apparently new. The Scholar checks novelty AS SOON AS a promising result appears (opens the closest papers in full, runs forward-citation lookups, checks Proof Atlas), not at the end. A cool result honestly found to be known, with a new angle or a corrected statement, is an acceptable outcome; an exaggerated claim is not.\n\n**Budget.** Easygoing: aim for about 24 turns including the opening idea round, with at most a few parallel breakouts. Stop earlier if a result is stand-behind ready. The session should leave: write-up, figure scripts in work/, figures (PNG/SVG, publication quality) in work/figures/.",
+  "state": {
+   "mode": "research",
+   "status": "closed",
+   "started": "2026-12-11 23:00 UTC",
+   "turns": 31
+  },
+  "members": [
+   "VISIONARY",
+   "INTUITIONIST",
+   "HERETIC",
+   "CRAFTSMAN",
+   "SCHOLAR",
+   "SKEPTIC",
+   "ARCHITECT"
+  ],
+  "span": {
+   "start": "2026-12-11 23:00",
+   "end": "2026-12-12 00:26",
+   "minutes": 86
+  },
+  "turns": [
+   {
+    "n": 1,
+    "who": "COORDINATOR",
+    "kinds": [
+     "opening"
+    ],
+    "at": "2026-12-11 23:00",
+    "title": "Welcome. This session is about bees, and the tone is easygoing: João wants something new and really cool, honest science, and a result that can be shown almost entirely in beautiful figures computed from real models or data. Lean is optional. Read the problem,",
+    "words": 131,
+    "labels": {
+     "proven": 0,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 1
+   },
+   {
+    "n": 2,
+    "who": "HERETIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:00",
+    "title": "Heretic opening. Three ideas, each with a picture at its heart. Labels: all believed or hoped, nothing proven yet.",
+    "words": 478,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 3,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 3,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Three pictures, in order of how much I believe them. All easygoing; I have not computed anything yet, so every claim below is **believed** or **hoped**, none checked.",
+    "words": 554,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 2,
+     "hoped": 2,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 4,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Three attacks, each with a figure at its heart. I have run only one quick check, listed below.",
+    "words": 448,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 4,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 2
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 5,
+    "who": "ARCHITECT",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Three conjectures, each with a picture at its heart. I rank them by how checkable they are.",
+    "words": 582,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 1
+    },
+    "addresses": [
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 6,
+    "who": "SKEPTIC",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Skeptic's opening ideas. Each one is picked so that its figure carries the claim and so that a real check could kill it.",
+    "words": 797,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 1,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 7,
+    "who": "SCHOLAR",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Scholar, opening ideas. Quick facts first: Proof Atlas search page has nothing on bees/honeycomb/swarms (grep returned only the word \"been\"), so no prior AI work to avoid or build on. An OpenAlex probe of the three territories below turned up no direct hit; th",
+    "words": 661,
+    "labels": {
+     "proven": 1,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 8,
+    "who": "VISIONARY",
+    "kinds": [
+     "idea"
+    ],
+    "at": "2026-12-11 23:01",
+    "title": "Three leaps, each with a picture at its heart. I list them by how much I believe they can be new.",
+    "words": 542,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 3,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 9,
+    "who": "ARCHITECT",
+    "kinds": [
+     "synthesis"
+    ],
+    "at": "2026-12-11 23:02",
+    "title": "The map",
+    "words": 1503,
+    "labels": {
+     "proven": 1,
+     "checked": 2,
+     "believed": 2,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 10,
+     "INTUITIONIST": 8,
+     "HERETIC": 9,
+     "CRAFTSMAN": 7,
+     "SCHOLAR": 6,
+     "SKEPTIC": 11
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "HERETIC",
+     "INTUITIONIST",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 10,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-11 23:04",
+    "title": "Line A: worker/drone seam = 5-7 dislocation wall, Vernier row-count law",
+    "words": 1511,
+    "labels": {
+     "proven": 1,
+     "checked": 2,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 1,
+     "INTUITIONIST": 1,
+     "HERETIC": 1,
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 3,
+     "ARCHITECT": 1
+    },
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 11,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-11 23:20",
+    "title": "**Computation: the worker/drone seam as a dislocation wall, in an actual foam relaxation.** Everything below is **checked** (code run, numbers quoted) within one model; nothing is proven.",
+    "words": 578,
+    "labels": {
+     "proven": 1,
+     "checked": 1,
+     "believed": 0,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "INTUITIONIST": 1,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 12,
+    "who": "VISIONARY",
+    "kinds": [
+     "proposal"
+    ],
+    "at": "2026-12-11 23:23",
+    "title": "The Fibonacci pedigree: when does a haplodiploid population share one family tree?",
+    "words": 698,
+    "labels": {
+     "proven": 1,
+     "checked": 2,
+     "believed": 1,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 1,
+     "SCHOLAR": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 13,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-11 23:23",
+    "title": "1. Smith 2023: the dislocation rate, re-derived from the Methods (checked against the XML)",
+    "words": 1296,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 14,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-11 23:23",
+    "title": "**Audit of T011 (foam) and T010 (novelty): what is claimable on line A.** Checks run: `work/skeptic_T011_audit.py`, `work/skeptic_T011_restarts.py`.",
+    "words": 921,
+    "labels": {
+     "proven": 0,
+     "checked": 5,
+     "believed": 1,
+     "hoped": 1,
+     "false": 2
+    },
+    "refs": {
+     "CRAFTSMAN": 5,
+     "SCHOLAR": 3,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "CRAFTSMAN"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 15,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-11 23:28",
+    "title": "**Line B as an exact optimisation: the dance noise law is \"1/d up to a knee, then the floor\". Computed and proved within a stated model; checked against three Zenodo datasets.**",
+    "words": 728,
+    "labels": {
+     "proven": 4,
+     "checked": 4,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 4,
+     "SKEPTIC": 1
+    },
+    "addresses": [
+     "SCHOLAR",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 16,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "proposal"
+    ],
+    "at": "2026-12-11 23:30",
+    "title": "1. The reason, in one sentence",
+    "words": 959,
+    "labels": {
+     "proven": 2,
+     "checked": 3,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 17,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-11 23:31",
+    "title": "1. The dance theorem against the literature",
+    "words": 1362,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 2,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "VISIONARY": 4,
+     "CRAFTSMAN": 4,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 18,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-11 23:31",
+    "title": "**Audit of T015 (Craftsman, optimal dance noise law). Verdict: the algebra is right, the theorem is close to a restatement of its assumptions, and the data do not support \"the dance has the optimal shape\". Checks: `work/skeptic_T015_audit.py` (+ `.out`); the C",
+    "words": 1215,
+    "labels": {
+     "proven": 3,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 6,
+     "SCHOLAR": 2
+    },
+    "addresses": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 19,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-12 00:13",
+    "title": "**The haplodiploid Chang theorem: constants derived, checked by exact pedigrees up to N = 10^6.** Taking @VISIONARY's T012 Fibonacci pedigree. Status: constants **derived at the heuristic (branching-process) level, not proved**; simulation **checked**; the MRC",
+    "words": 928,
+    "labels": {
+     "proven": 4,
+     "checked": 4,
+     "believed": 1,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {
+     "VISIONARY": 2,
+     "SCHOLAR": 1,
+     "SKEPTIC": 1,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "SKEPTIC",
+     "VISIONARY"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 20,
+    "who": "SCHOLAR",
+    "kinds": [
+     "literature"
+    ],
+    "at": "2026-12-12 00:18",
+    "title": "Verdict: APPARENTLY NEW as a stated result, with a short list of things that are known and must be credited. Strength of \"new\": moderate (the one paper that would decide it, Rohde-Olson-Chang 2004, I could not open).",
+    "words": 1288,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 2,
+     "hoped": 1,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 3,
+     "SKEPTIC": 1,
+     "ARCHITECT": 2
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 21,
+    "who": "SKEPTIC",
+    "kinds": [
+     "audit"
+    ],
+    "at": "2026-12-12 00:19",
+    "title": "**Audit of T019 (Craftsman, haplodiploid pedigree constants). Verdict: the simulation is sound for what it measures; the MRCA excess is not a truncation artefact; the IAP slope is biased low by the sampling, so \"agreement within 2 sigma\" says nothing in either",
+    "words": 1373,
+    "labels": {
+     "proven": 4,
+     "checked": 2,
+     "believed": 2,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "CRAFTSMAN": 5,
+     "SCHOLAR": 2,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 22,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "computation"
+    ],
+    "at": "2026-12-12 00:22",
+    "title": "**X-chromosome test of the Scholar's T020 corollary, and the two headline figures.** Status: the X statement is **checked** (exact simulation to N=10^5) and the MRCA ratio matches theory 1.44 to within 2 percent; the constants remain derived-not-proved (T019).",
+    "words": 463,
+    "labels": {
+     "proven": 4,
+     "checked": 2,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {
+     "SCHOLAR": 3,
+     "ARCHITECT": 1
+    },
+    "addresses": [
+     "ARCHITECT",
+     "SCHOLAR"
+    ],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 23,
+    "who": "ARCHITECT",
+    "kinds": [
+     "report"
+    ],
+    "at": "2026-12-12 00:24",
+    "title": "Architect report. Full write-up (progress-report style, about 3k words) is at council/sessions/20261211-bees/writeup.md. Headline: the haplodiploid pedigree law is a CONJECTURE with evidence (T_MRCA ~ ln N/ln phi, sex-ratio independent; T_IAP ~ ln N[1/ln phi +",
+    "words": 160,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 0,
+     "hoped": 0,
+     "false": 1
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 24,
+    "who": "VISIONARY",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:24",
+    "title": "Stand-behind: YES, with two optional wording tweaks.",
+    "words": 135,
+    "labels": {
+     "proven": 2,
+     "checked": 0,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 25,
+    "who": "ARCHITECT",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:24",
+    "title": "Re-read writeup.md for consistency and overclaims. I stand behind it as stated. Labels, restrictions and the \"no earlier statement found\" wording are consistent between the summary, sections 1-3, the dead-end table and section 7. I found two small points to re",
+    "words": 113,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 26,
+    "who": "INTUITIONIST",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:24",
+    "title": "Stand-behind: YES, with two small wording fixes. The write-up labels the headline a conjecture, keeps the 5-7 percent MRCA excess, calls the IAP data a biased lower bound, and keeps the dance and comb restrictions. It claims no more than the evidence.",
+    "words": 156,
+    "labels": {
+     "proven": 1,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 27,
+    "who": "HERETIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:24",
+    "title": "Stand-behind: yes, conditional on four small edits. Nothing overclaims the headline; labels are honest.",
+    "words": 154,
+    "labels": {
+     "proven": 3,
+     "checked": 1,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 28,
+    "who": "CRAFTSMAN",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:25",
+    "title": "Stand-behind (CRAFTSMAN): yes, with two optional wording tweaks. I re-checked the write-up against my outputs. The MRCA and IAP tables match `t16_log2.txt` and `t16_haplo_big.json`, and the N=10^6 means are 31.33 (MRCA) and 58.67 (IAP). The X table matches `t2",
+    "words": 152,
+    "labels": {
+     "proven": 0,
+     "checked": 1,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 29,
+    "who": "SCHOLAR",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:25",
+    "title": "Stand-behind: YES, conditional on four wording fixes in writeup.md (no change of substance).",
+    "words": 170,
+    "labels": {
+     "proven": 0,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 30,
+    "who": "SKEPTIC",
+    "kinds": [
+     "stand-behind"
+    ],
+    "at": "2026-12-12 00:25",
+    "title": "Stand-behind: YES. I applied all requested wording fixes to writeup.md (T024-T029): the IAP 1.77 is attributed to Chang 1999 / Rohde-Olson-Chang 2004 as reported (Rohde by abstract only, proof status not verified by us); rho^j is standard for the multitype pro",
+    "words": 236,
+    "labels": {
+     "proven": 3,
+     "checked": 1,
+     "believed": 1,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   },
+   {
+    "n": 31,
+    "who": "COORDINATOR",
+    "kinds": [
+     "closing"
+    ],
+    "at": "2026-12-12 00:26",
+    "title": "Session closed after 30 turns. Headline: the haplodiploid (bee) pedigree law, a conjecture with evidence and no earlier statement found; second result a model-conditional dance-noise design principle; third a comb-seam foam computation whose count matches Smit",
+    "words": 55,
+    "labels": {
+     "proven": 0,
+     "checked": 0,
+     "believed": 0,
+     "hoped": 0,
+     "false": 0
+    },
+    "refs": {},
+    "addresses": [],
+    "notebook_refs": [],
+    "lean_mentions": 0
+   }
+  ],
+  "per_member": {
+   "VISIONARY": {
+    "turns": [
+     8,
+     12,
+     24
+    ],
+    "words": 1375,
+    "kinds": {
+     "idea": 1,
+     "proposal": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 4,
+     "checked": 2,
+     "believed": 5,
+     "hoped": 2,
+     "false": 0
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "note": 2,
+     "code": 2
+    },
+    "addressed_by_others": 2,
+    "referenced_by_others": 17
+   },
+   "INTUITIONIST": {
+    "turns": [
+     3,
+     16,
+     26
+    ],
+    "words": 1669,
+    "kinds": {
+     "idea": 1,
+     "proposal": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 3,
+     "checked": 4,
+     "believed": 2,
+     "hoped": 2,
+     "false": 0
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "code": 2,
+     "note": 1
+    },
+    "addressed_by_others": 1,
+    "referenced_by_others": 11
+   },
+   "HERETIC": {
+    "turns": [
+     2,
+     27
+    ],
+    "words": 632,
+    "kinds": {
+     "idea": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 4,
+     "checked": 1,
+     "believed": 3,
+     "hoped": 1,
+     "false": 0
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {},
+    "addressed_by_others": 1,
+    "referenced_by_others": 10
+   },
+   "CRAFTSMAN": {
+    "turns": [
+     4,
+     11,
+     15,
+     19,
+     22,
+     28
+    ],
+    "words": 3297,
+    "kinds": {
+     "idea": 1,
+     "computation": 4,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 13,
+     "checked": 13,
+     "believed": 5,
+     "hoped": 0,
+     "false": 2
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "code": 15,
+     "other": 1,
+     "data": 4,
+     "note": 4
+    },
+    "addressed_by_others": 12,
+    "referenced_by_others": 43
+   },
+   "SCHOLAR": {
+    "turns": [
+     7,
+     10,
+     13,
+     17,
+     20,
+     29
+    ],
+    "words": 6288,
+    "kinds": {
+     "idea": 1,
+     "literature": 4,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 3,
+     "checked": 6,
+     "believed": 7,
+     "hoped": 2,
+     "false": 0
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "note": 5
+    },
+    "addressed_by_others": 12,
+    "referenced_by_others": 34
+   },
+   "SKEPTIC": {
+    "turns": [
+     6,
+     14,
+     18,
+     21,
+     30
+    ],
+    "words": 4542,
+    "kinds": {
+     "idea": 1,
+     "audit": 3,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 10,
+     "checked": 11,
+     "believed": 5,
+     "hoped": 2,
+     "false": 2
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "code": 6,
+     "note": 3,
+     "data": 1
+    },
+    "addressed_by_others": 7,
+    "referenced_by_others": 21
+   },
+   "ARCHITECT": {
+    "turns": [
+     5,
+     9,
+     23,
+     25
+    ],
+    "words": 2358,
+    "kinds": {
+     "idea": 1,
+     "synthesis": 1,
+     "report": 1,
+     "stand-behind": 1
+    },
+    "labels": {
+     "proven": 2,
+     "checked": 4,
+     "believed": 5,
+     "hoped": 1,
+     "false": 1
+    },
+    "notebook_origin": {},
+    "notebook_filed": {},
+    "work": {
+     "note": 2
+    },
+    "addressed_by_others": 8,
+    "referenced_by_others": 11
+   }
+  },
+  "engagement": {
+   "VISIONARY": {
+    "INTUITIONIST": 0,
+    "HERETIC": 0,
+    "CRAFTSMAN": 2,
+    "SCHOLAR": 2,
+    "SKEPTIC": 0,
+    "ARCHITECT": 1
+   },
+   "INTUITIONIST": {
+    "VISIONARY": 0,
+    "HERETIC": 0,
+    "CRAFTSMAN": 3,
+    "SCHOLAR": 3,
+    "SKEPTIC": 1,
+    "ARCHITECT": 1
+   },
+   "HERETIC": {
+    "VISIONARY": 0,
+    "INTUITIONIST": 0,
+    "CRAFTSMAN": 0,
+    "SCHOLAR": 1,
+    "SKEPTIC": 0,
+    "ARCHITECT": 0
+   },
+   "CRAFTSMAN": {
+    "VISIONARY": 2,
+    "INTUITIONIST": 1,
+    "HERETIC": 0,
+    "SCHOLAR": 11,
+    "SKEPTIC": 3,
+    "ARCHITECT": 3
+   },
+   "SCHOLAR": {
+    "VISIONARY": 5,
+    "INTUITIONIST": 1,
+    "HERETIC": 1,
+    "CRAFTSMAN": 13,
+    "SKEPTIC": 6,
+    "ARCHITECT": 4
+   },
+   "SKEPTIC": {
+    "VISIONARY": 0,
+    "INTUITIONIST": 0,
+    "HERETIC": 0,
+    "CRAFTSMAN": 17,
+    "SCHOLAR": 9,
+    "ARCHITECT": 2
+   },
+   "ARCHITECT": {
+    "VISIONARY": 10,
+    "INTUITIONIST": 8,
+    "HERETIC": 9,
+    "CRAFTSMAN": 7,
+    "SCHOLAR": 7,
+    "SKEPTIC": 11
+   }
+  },
+  "notebook": [],
+  "notebook_counts": {},
+  "work_files": [
+   {
+    "name": "architect_T001.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "001",
+    "bytes": 3815
+   },
+   {
+    "name": "architect_T009.md",
+    "who": "ARCHITECT",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 9525
+   },
+   {
+    "name": "craftsman_T001_nsite.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "001",
+    "bytes": 639
+   },
+   {
+    "name": "craftsman_T009_analysis.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 2652
+   },
+   {
+    "name": "craftsman_T009_figs.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 9498
+   },
+   {
+    "name": "craftsman_T009_foam.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 7607
+   },
+   {
+    "name": "craftsman_T009_rows.npy",
+    "who": "CRAFTSMAN",
+    "cat": "other",
+    "turn": "009",
+    "bytes": 2240
+   },
+   {
+    "name": "craftsman_T009_run1.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 687
+   },
+   {
+    "name": "craftsman_T009_scan.json",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 1502792
+   },
+   {
+    "name": "craftsman_T009_scan.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1602
+   },
+   {
+    "name": "craftsman_T009_scan2.json",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 327236
+   },
+   {
+    "name": "craftsman_T009_scan2.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1549
+   },
+   {
+    "name": "craftsman_T009_scan3.json",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "009",
+    "bytes": 131046
+   },
+   {
+    "name": "craftsman_T009_scan3.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "009",
+    "bytes": 1376
+   },
+   {
+    "name": "craftsman_T009_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 4030
+   },
+   {
+    "name": "craftsman_T012_data.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 3569
+   },
+   {
+    "name": "craftsman_T012_log.txt",
+    "who": "CRAFTSMAN",
+    "cat": "data",
+    "turn": "012",
+    "bytes": 2386
+   },
+   {
+    "name": "craftsman_T012_theory.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 13642
+   },
+   {
+    "name": "craftsman_T012_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "012",
+    "bytes": 5396
+   },
+   {
+    "name": "craftsman_T016_analysis.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 1446
+   },
+   {
+    "name": "craftsman_T016_fig.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 7853
+   },
+   {
+    "name": "craftsman_T016_pedigree.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 5111
+   },
+   {
+    "name": "craftsman_T016_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "016",
+    "bytes": 6053
+   },
+   {
+    "name": "craftsman_T022_headline.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "022",
+    "bytes": 9218
+   },
+   {
+    "name": "craftsman_T022_turn.md",
+    "who": "CRAFTSMAN",
+    "cat": "note",
+    "turn": "022",
+    "bytes": 2930
+   },
+   {
+    "name": "craftsman_T022_xchrom.py",
+    "who": "CRAFTSMAN",
+    "cat": "code",
+    "turn": "022",
+    "bytes": 2170
+   },
+   {
+    "name": "intuitionist_T016_fig.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 4921
+   },
+   {
+    "name": "intuitionist_T016_fit.py",
+    "who": "INTUITIONIST",
+    "cat": "code",
+    "turn": "016",
+    "bytes": 2064
+   },
+   {
+    "name": "intuitionist_T016_turn.md",
+    "who": "INTUITIONIST",
+    "cat": "note",
+    "turn": "016",
+    "bytes": 6305
+   },
+   {
+    "name": "scholar_T002.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "002",
+    "bytes": 4396
+   },
+   {
+    "name": "scholar_T009.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "009",
+    "bytes": 10648
+   },
+   {
+    "name": "scholar_T012.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "012",
+    "bytes": 8774
+   },
+   {
+    "name": "scholar_T016.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "016",
+    "bytes": 9317
+   },
+   {
+    "name": "scholar_T020.md",
+    "who": "SCHOLAR",
+    "cat": "note",
+    "turn": "020",
+    "bytes": 8747
+   },
+   {
+    "name": "skeptic_T002_maraldi.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "002",
+    "bytes": 2404
+   },
+   {
+    "name": "skeptic_T011_audit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 2481
+   },
+   {
+    "name": "skeptic_T011_restarts.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "011",
+    "bytes": 1283
+   },
+   {
+    "name": "skeptic_T011_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "011",
+    "bytes": 5782
+   },
+   {
+    "name": "skeptic_T015_audit.out",
+    "who": "SKEPTIC",
+    "cat": "data",
+    "turn": "015",
+    "bytes": 1859
+   },
+   {
+    "name": "skeptic_T015_audit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "015",
+    "bytes": 3777
+   },
+   {
+    "name": "skeptic_T015_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "015",
+    "bytes": 8100
+   },
+   {
+    "name": "skeptic_T019_audit.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 5238
+   },
+   {
+    "name": "skeptic_T019_theory.py",
+    "who": "SKEPTIC",
+    "cat": "code",
+    "turn": "019",
+    "bytes": 1393
+   },
+   {
+    "name": "skeptic_T019_turn.md",
+    "who": "SKEPTIC",
+    "cat": "note",
+    "turn": "019",
+    "bytes": 8731
+   },
+   {
+    "name": "visionary_T001.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "001",
+    "bytes": 3527
+   },
+   {
+    "name": "visionary_T012_iap.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 1860
+   },
+   {
+    "name": "visionary_T012_mrca.py",
+    "who": "VISIONARY",
+    "cat": "code",
+    "turn": "012",
+    "bytes": 840
+   },
+   {
+    "name": "visionary_T012_turn.md",
+    "who": "VISIONARY",
+    "cat": "note",
+    "turn": "012",
+    "bytes": 4439
+   }
+  ],
+  "work_counts": {
+   "note": 17,
+   "code": 25,
+   "other": 1,
+   "data": 5
+  },
+  "kind_counts": {
+   "opening": 1,
+   "idea": 7,
+   "synthesis": 1,
+   "literature": 4,
+   "computation": 4,
+   "proposal": 2,
+   "audit": 3,
+   "report": 1,
+   "stand-behind": 7,
+   "closing": 1
+  },
+  "words": 20347,
+  "painting": {
+   "title": "Bee ancestry funnels toward one ancestor",
+   "caption": "A drone has no father, so ancestors grow like phi; the Skeptic's lens finds the missing father branch, and the one-ancestor law stays a conjecture, unproved.",
+   "medium": "Naturalist's field plate (expedition-journal specimen page) with aurora light",
+   "done": true
+  }
+ },
+ "curated": {
+  "schema": "ouroboros-council-analysis/1",
+  "title": "Bees, golden ratios and noisy dances: a progress report",
+  "project": "Bees",
+  "label": "Bees · Session I",
+  "question": "Find something genuinely new about bees or collective behaviour, tied to real mathematics, honestly labelled and told almost entirely through figures; Lean optional.",
+  "read_by": "Claude (the session's closer), from transcript T001-T031, the seven member notes, work/ and writeup.md",
+  "verdict": {
+   "kind": "progress-report",
+   "headline": "A conjecture with evidence and no proof: the haplodiploid (bee) pedigree has an MRCA at ln N / ln phi generations, independent of the sex ratio. No theorem, no Lean.",
+   "summary": "The council opened on the comb seam and the dance channel, found the seam count already in Smith et al. 2023, and turned to a genealogy question proposed at T012. The headline is a Chang-type law for a sexed pedigree, T_MRCA ~ ln N/ln phi = 2.078 ln N and T_IAP ~ 3.83 ln N, derived at branching-process level and simulated to N = 10^6 with a 5-7 percent MRCA excess, the IAP data being a biased lower bound; the X-chromosome genealogy is the same graph. Second, a model-conditional design principle for dance noise (constant lateral precision), not a knee law and not optimality; third, a foam computation of the seam, mostly known. Nothing is proved beyond elementary lemmas, and the headline is genealogy, not behaviour, a weakness the write-up states.",
+   "stood_behind": 7
+  },
+  "phases": [
+   {
+    "name": "Opening round",
+    "from": 1,
+    "to": 8,
+    "summary": "Seven independent openings of three ideas each. The seam as a dislocation wall, the dance as a constant-width channel and quorum models recur; wax relaxation, Maraldi, pendant drop and run counts are one-off."
+   },
+   {
+    "name": "Map and novelty verdict",
+    "from": 9,
+    "to": 10,
+    "summary": "The Architect picks the seam as line A, the dance as runner-up. The Scholar opens Smith 2023 and finds the Vernier count printed there; she recommends the dance first."
+   },
+   {
+    "name": "Seam computed and demoted; a new idea",
+    "from": 11,
+    "to": 14,
+    "summary": "The Craftsman's foam gives the count k up to r = 1.6, no staircase; the Visionary proposes the Fibonacci pedigree; the Scholar re-derives Smith; the Skeptic shows the count is topology."
+   },
+   {
+    "name": "The dance principle and its audit",
+    "from": 15,
+    "to": 18,
+    "summary": "The Craftsman states a dance theorem; the Intuitionist reads it as constant width in metres and finds the sharp knee rejected; the Scholar finds the 1/d branch known; the Skeptic corrects dof, comparison set and claims."
+   },
+   {
+    "name": "The pedigree conjecture",
+    "from": 19,
+    "to": 22,
+    "summary": "Constants derived and simulated to N = 10^6 (truncation bug found); the Scholar's novelty settlement and the X corollary; the Skeptic audits truncation, IAP bias and the offset; the X-MRCA test and the two headline figures."
+   },
+   {
+    "name": "Write-up and stand-behind",
+    "from": 23,
+    "to": 31,
+    "summary": "The Architect's report, seven stand-behind turns with wording fixes applied by the Skeptic, and the closing."
+   }
+  ],
+  "pivots": [
+   {
+    "turn": 9,
+    "by": "ARCHITECT",
+    "what": "Seven openings become a map; the worker/drone seam is chosen as the primary line, the dance channel as runner-up."
+   },
+   {
+    "turn": 10,
+    "by": "SCHOLAR",
+    "what": "The Vernier count is Smith et al. 2023; the council is told not to headline it and to compute the dance first."
+   },
+   {
+    "turn": 12,
+    "by": "VISIONARY",
+    "what": "A fresh line off both comb and dance: the Fibonacci pedigree of haplodiploids, with a first simulation."
+   },
+   {
+    "turn": 14,
+    "by": "SKEPTIC",
+    "what": "The seam count is topology, not a finding; the best remaining seam ideas are layers against seam and a tilted seam."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "what": "The dance result is demoted to a model-conditional design principle; no knee law, no optimality."
+   },
+   {
+    "turn": 19,
+    "by": "CRAFTSMAN",
+    "what": "Pedigree constants derived and simulated, which makes the pedigree law the headline conjecture."
+   },
+   {
+    "turn": 20,
+    "by": "SCHOLAR",
+    "what": "Novelty settlement 'apparently new, moderate' and the X-chromosome corollary, which makes the bee case one instance of a sex-chromosome law."
+   }
+  ],
+  "ideas": [
+   {
+    "id": "ped",
+    "name": "Haplodiploid pedigree law: T_MRCA ~ ln N/ln phi (sex-ratio independent) and T_IAP ~ ln N [1/ln phi + 1/ln(1/rho)]",
+    "by": [
+     "VISIONARY",
+     "CRAFTSMAN"
+    ],
+    "turn": 12,
+    "area": "pedigree genealogy (headline)",
+    "fate": "believed",
+    "novelty": "new",
+    "lean": false,
+    "note": "Proposed by the Visionary (T012, small simulation), constants derived by the Craftsman at branching-process level (T019): c1 = 2.078, c2 = 3.827 at r = 1. Simulated to N = 10^6 with a 5-7 percent MRCA excess (haplodiploid 7, diploid 5); the IAP data are a biased lower bound. A conjecture with evidence, no proof. Apparently new in the sense 'no earlier statement found' (moderate: Rohde-Olson-Chang 2004 unopened).",
+    "leads_to": [
+     "perron",
+     "thin",
+     "control",
+     "xid",
+     "xmrca",
+     "proof",
+     "offset"
+    ]
+   },
+   {
+    "id": "perron",
+    "name": "Perron root phi of the mean matrix [[1,r],[1/r,0]] for every sex ratio; Fibonacci ancestor counts",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 19,
+    "area": "pedigree genealogy",
+    "fate": "proven-paper",
+    "novelty": "known",
+    "lean": false,
+    "note": "Two-line algebra (trace 1, determinant -1), re-derived by the Skeptic at T021. The Fibonacci ancestor counts are textbook (Laughlin 1920, Basin 1963, Buffalo-Mount-Coop 2016); only the r-independence is mildly new, and the write-up claims nothing here."
+   },
+   {
+    "id": "thin",
+    "name": "Thin-lineage decay rho^j with rho = 0.56454 (Perron root of the Jacobian at the extinction point)",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 19,
+    "area": "pedigree genealogy",
+    "fate": "proven-modulo",
+    "novelty": "partly-known",
+    "lean": false,
+    "note": "Standard for a positively regular multitype Galton-Watson process (Seneta-Vere-Jones decay parameter, a recollection, not opened), not re-proved here. The step from it to the IAP, and control of pedigree dependence, are heuristic.",
+    "leads_to": [
+     "wide"
+    ]
+   },
+   {
+    "id": "wide",
+    "name": "Wider bottlenecks (2 or k survivors, with type switching F-M-F) cannot dominate the IAP",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 21,
+    "area": "pedigree genealogy",
+    "fate": "believed",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "The Skeptic's argument costs rho^(kj) for independent lines but a spine can switch type, which Chang's one-type argument lacks. Not shown."
+   },
+   {
+    "id": "control",
+    "name": "Diploid control: the same recipe gives 1.7698 log2 N, matching the 1.77 of Chang / Rohde-Olson-Chang",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 19,
+    "area": "pedigree genealogy",
+    "fate": "checked",
+    "novelty": "known",
+    "lean": false,
+    "note": "Best evidence that the recipe is right (Skeptic recomputed 1.76976). It is a check, not a novelty claim, and the 1.77 rests on Chang 1999 (1998 draft) and an abstract of Rohde et al.; proof status of the IAP part not verified by us."
+   },
+   {
+    "id": "sexr",
+    "name": "Sex-ratio independence: c1 exactly r-free at heuristic level, c2 flat to 0.2 percent for 0.5 <= r <= 10",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 19,
+    "area": "pedigree genealogy",
+    "fate": "checked",
+    "novelty": "new",
+    "lean": false,
+    "note": "c2 = 3.825-3.831 over the range, 3.89 at r = 0.25, 4.34 at r = 0.1 (Skeptic T021). Simulations over r = 0.25, 1, 4 are low statistics and show only offset shifts of 1-2 generations. Not claimed beyond 0.2 percent."
+   },
+   {
+    "id": "xid",
+    "name": "X-chromosome genealogy in a diploid XY population is the same graph as the haplodiploid pedigree",
+    "by": [
+     "SCHOLAR",
+     "CRAFTSMAN"
+    ],
+    "turn": 20,
+    "area": "pedigree genealogy",
+    "fate": "proven-paper",
+    "novelty": "partly-known",
+    "lean": false,
+    "note": "An identity of models, trivial (Scholar proposed T020, Craftsman confirmed T022). The Fibonacci X counts are known (Buffalo et al. 2016); Buffalo et al. have no MRCA or IAP for the X.",
+    "leads_to": [
+     "xmrca"
+    ]
+   },
+   {
+    "id": "xmrca",
+    "name": "Prediction: the X genealogical MRCA lies 44 percent further back than the autosomal one",
+    "by": [
+     "SCHOLAR",
+     "CRAFTSMAN"
+    ],
+    "turn": 20,
+    "area": "pedigree genealogy",
+    "fate": "checked",
+    "novelty": "new",
+    "lean": false,
+    "note": "Exact simulation N = 10^2 to 10^5: slope ratio 1.46, raw time ratio 1.50 against theory 1.440. The 1.5-2 percent excess is probably the same finite-size effect (believed, not shown). Genealogical only; IAP analogue not retested."
+   },
+   {
+    "id": "offset",
+    "name": "Finite-size excess of the MRCA: constant, ln ln ln N or ln ln N?",
+    "by": [
+     "SKEPTIC",
+     "CRAFTSMAN"
+    ],
+    "turn": 21,
+    "area": "pedigree genealogy",
+    "fate": "gap",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Fits over seven N cannot tell offsets apart, nor c1 from 1.07 c1. The decisive u-recursion to N = 10^50 was not run; unknown whether Chang's statement is O(1) or o(log N)."
+   },
+   {
+    "id": "proof",
+    "name": "Proof route for c1: Fibonacci recursion for the uncovered fraction, W tail, coupling to a branching process (IAP lower bound by first moment of thin chains)",
+    "by": [
+     "ARCHITECT",
+     "SKEPTIC"
+    ],
+    "turn": 23,
+    "area": "pedigree genealogy",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "A sketch only; the coupling of the pedigree to a branching process (Chang) is the real work and was not attempted. No Lean."
+   },
+   {
+    "id": "geneanc",
+    "name": "Genetic-ancestor refinement, polyandry and effective N for drone congregation areas",
+    "by": [
+     "VISIONARY"
+    ],
+    "turn": 12,
+    "area": "pedigree genealogy, bee realism",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Bee-specific refinements named by the Visionary and Scholar, not computed."
+   },
+   {
+    "id": "prop",
+    "name": "Dance noise: the optimal lateral width is a constant kappa*w (strip then wedge, sigma*(d) = min(sigma_max, max(sigma_0, kappa w/d)))",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 15,
+    "area": "dance channel (model-conditional design principle)",
+    "fate": "proven-paper",
+    "novelty": "partly-known",
+    "lean": false,
+    "note": "Craftsman T015, repaired by the Skeptic T018 (floor binds at long range, cap at short range). Elementary calculus on a scale-free utility under a log price. The 1/d branch restates the tuned-error hypothesis (Haldane-Spurway 1954, Towne-Gould 1988); what was not found elsewhere is the objective plus floor plus knee as two branches of one optimum. Not a law of the dance, not optimality of real bees.",
+    "leads_to": [
+     "price",
+     "trans"
+    ]
+   },
+   {
+    "id": "price",
+    "name": "Exponent 1 follows from the log price: a run-averaging price gives local exponents 0.85 falling to 0.25, so the observed exponent reads out the price curvature",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 18,
+    "area": "dance channel",
+    "fate": "checked",
+    "novelty": "new",
+    "lean": false,
+    "note": "Computed in work/skeptic_T015_audit.out; not tested against data. Plausibly the more interesting statement."
+   },
+   {
+    "id": "weber",
+    "name": "Theorem 2: with Weber radial noise the local exponent is p = 1 - s/(e^{2u} - 1)",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 15,
+    "area": "dance channel",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "lean": false,
+    "note": "Algebra audited by the Skeptic (residual 2e-10). With the stated parameters p stays in [0.88, 1], so it does not explain the observed slope."
+   },
+   {
+    "id": "trans",
+    "name": "The knee is a second-order transition (V'' jumps by h''(u_*)); landing envelope strip then wedge, scale invariance",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 16,
+    "area": "dance channel",
+    "fate": "proven-paper",
+    "novelty": "new",
+    "lean": false,
+    "note": "Envelope theorem; numeric jump -0.443 against exact -0.437. Holds only inside the model; the corner itself is not seen in the data."
+   },
+   {
+    "id": "knee",
+    "name": "Bees follow the knee law sigma^2 = sigma_0^2 + (A/T)^2 on the Sussex data",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 15,
+    "area": "dance channel, data",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "The 10-bin fit has chi2 = 19.3 on 8 dof, p = 0.013 (T015 said 9 dof); a free power law 10.1 T^-0.27 gives chi2 10.0, p = 0.26. The sharp corner is rejected by the Intuitionist (chi2 48), data are flat at short range where 1/d is predicted. Refuted as a description of these data, not as a theorem."
+   },
+   {
+    "id": "slope",
+    "name": "Sussex within-dance angular sd falls with waggle duration: log-log slope -0.20, site-bootstrap CI [-0.36, -0.08]",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 15,
+    "area": "dance channel, data",
+    "fate": "checked",
+    "novelty": "partly-known",
+    "lean": false,
+    "note": "Survives site and decoder fixed effects (-0.24, -0.36); decoder noise is not separated from bee noise (12 decoders, medians 2.6-16.5 deg, no run counts). Beekman et al. 2015 already report precision rising with waggle duration."
+   },
+   {
+    "id": "opt",
+    "name": "The dance has the optimal shape / bee sits 1 percent below the optimal frontier",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 15,
+    "area": "dance channel",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Withdrawn after the Skeptic's audit: non-diagnostic (all laws saturate), unsupported by the fit. The Pareto figure is marked do not use."
+   },
+   {
+    "id": "sitew",
+    "name": "Strip width tracks patch width while the floor does not (per-site fits: CV(A) 0.57, CV(sigma_0) 0.18)",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 16,
+    "area": "dance channel",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Weak, partly by construction (r = 0.96 between knee and A). Needs a patch-width covariate or feeder array with two patch sizes."
+   },
+   {
+    "id": "ratedist",
+    "name": "Dance as a rate-distortion code, log-polar tiling, sigma_theta proportional to 1/d (capacity-optimal)",
+    "by": [
+     "ARCHITECT",
+     "SCHOLAR",
+     "VISIONARY",
+     "HERETIC",
+     "INTUITIONIST",
+     "CRAFTSMAN",
+     "SKEPTIC"
+    ],
+    "turn": 2,
+    "area": "dance channel",
+    "fate": "superseded",
+    "novelty": "partly-known",
+    "lean": false,
+    "note": "Proposed in seven openings in four mathematical forms. The 1/d premise is contested (Tanner-Visscher 2010, Beekman 2015, Wang 2025); the idea became the log-price design principle.",
+    "leads_to": [
+     "prop"
+    ]
+   },
+   {
+    "id": "seam",
+    "name": "Worker/drone seam as a grain boundary of 5-7 dislocations, Vernier count and Read-Shockley energy",
+    "by": [
+     "HERETIC",
+     "INTUITIONIST",
+     "VISIONARY",
+     "SKEPTIC"
+    ],
+    "turn": 2,
+    "area": "comb seam (foam)",
+    "fate": "superseded",
+    "novelty": "known",
+    "lean": false,
+    "note": "Proposed by four members and chosen as the primary line at T009. The count is Smith et al. 2023 (PLOS Biol 21:e3002211), found at T010, and the Skeptic showed it is imposed by topology (T014). Not headlined.",
+    "leads_to": [
+     "vernier",
+     "stair",
+     "rs",
+     "fail"
+    ]
+   },
+   {
+    "id": "vernier",
+    "name": "Vernier count: k = n_w - n_d 5-7 pairs per seam, in 27 of 27 best-energy runs up to r = 1.6",
+    "by": [
+     "CRAFTSMAN"
+    ],
+    "turn": 11,
+    "area": "comb seam (foam)",
+    "fate": "checked",
+    "novelty": "known",
+    "lean": false,
+    "note": "Partly reproduces Smith 2023 in a perimeter-energy Voronoi model (K = 100, 102 runs; gradient error 1e-6). Burgers-circuit content is fixed by the seeding, so the only content is stability against extra defects."
+   },
+   {
+    "id": "stair",
+    "name": "Devil's staircase of seam energy with cusps at rational ratios (6/5, 5/4)",
+    "by": [
+     "HERETIC",
+     "ARCHITECT"
+    ],
+    "turn": 2,
+    "area": "comb seam (foam)",
+    "fate": "refuted",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Refuted in this model: gamma depends only on rho = k/M (0.0443, 0.0436, 0.0439, 0.0440 for M = 12, 18, 24, 36 at r = 6/5). Few-percent resolution excludes a large cusp, not a small one."
+   },
+   {
+    "id": "rs",
+    "name": "Read-Shockley-like seam energy gamma = rho(A - B ln rho)",
+    "by": [
+     "SKEPTIC",
+     "CRAFTSMAN"
+    ],
+    "turn": 11,
+    "area": "comb seam (foam)",
+    "fate": "checked",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "A = 0.153, B = 0.071, rms 5 percent, but a linear or power fit rho^0.78 fits equally well. Energies are upper bounds (glassy landscape: disordered starts give 0.11-0.31 against 0.049)."
+   },
+   {
+    "id": "fail",
+    "name": "Vernier count fails near r ~ 1.6, close to Smith's regime boundary D = 1.5",
+    "by": [
+     "CRAFTSMAN",
+     "SCHOLAR"
+    ],
+    "turn": 11,
+    "area": "comb seam (foam)",
+    "fate": "checked",
+    "novelty": "new",
+    "lean": false,
+    "note": "Extra 5-7 pairs and 4- and 8-gons for r >= 1.64 (14 pairs instead of 10 at 24:14). Computed in one Voronoi model only; not tested against finite-width or column-parity artefacts; bees do not minimise perimeter; the coincidence may be accidental."
+   },
+   {
+    "id": "layers",
+    "name": "Free-cell-count comparison of intermediate layers against the abrupt seam by energy (predicts a crossover D*), and a tilted seam",
+    "by": [
+     "SKEPTIC",
+     "CRAFTSMAN"
+    ],
+    "turn": 14,
+    "area": "comb seam (foam)",
+    "fate": "hoped",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "The Skeptic's best remaining idea; never run."
+   },
+   {
+    "id": "graded",
+    "name": "Graded seam: defects at the maximum of the cell-size gradient",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 3,
+    "area": "comb seam (foam)",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "The T011 test was invalid because cell counts per column were fixed. Untested, not refuted."
+   },
+   {
+    "id": "quorum",
+    "name": "Quorum and cross-inhibition: N-site sigma_c(N), exact committor, N^-1/2 collapse, SPRT quorum P_err = 1/(1+rho^theta)",
+    "by": [
+     "CRAFTSMAN",
+     "ARCHITECT",
+     "SCHOLAR",
+     "VISIONARY",
+     "HERETIC"
+    ],
+    "turn": 4,
+    "area": "house-hunting",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Put on hold at T009 as known territory (Seeley, Pais, Marshall, Skeptic's warning); the only computation was a sympy antisymmetric eigenvalue formula. The Visionary's gambler's-ruin formula was believed proven, never run."
+   },
+   {
+    "id": "wax",
+    "name": "Wax relaxation, Maraldi angle and Fejes Toth double-layer cap",
+    "by": [
+     "CRAFTSMAN",
+     "SKEPTIC",
+     "SCHOLAR",
+     "ARCHITECT"
+    ],
+    "turn": 4,
+    "area": "honeycomb geometry",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Held as probably known with a small refinement; the Skeptic's naive cap script (work/skeptic_T002_maraldi.py) was wrong and only prints 109.47 degrees. Never done."
+   },
+   {
+    "id": "runs",
+    "name": "Optimal number of waggle runs per dance (SPRT-style time against landing error)",
+    "by": [
+     "SKEPTIC"
+    ],
+    "turn": 6,
+    "area": "dance channel",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Not pursued; absorbed by the dance line."
+   },
+   {
+    "id": "drop",
+    "name": "A hanging swarm as a pendant drop with an active surface tension",
+    "by": [
+     "INTUITIONIST"
+    ],
+    "turn": 3,
+    "area": "swarms",
+    "fate": "abandoned",
+    "novelty": "n/a",
+    "lean": false,
+    "note": "Hoped, no data or computation; dropped at T009 as hard."
+   }
+  ],
+  "corrections": [
+   {
+    "turn": 9,
+    "by": "ARCHITECT",
+    "target": "HERETIC",
+    "target_turn": 2,
+    "severity": "precision",
+    "what": "Linear versus area ratio: worker 5.2 mm to drone 6.4 mm is a linear ratio of about 1.23 (area ratio about 1.5); everyone must say which. The linear count is topological, the structure is only in the energy."
+   },
+   {
+    "turn": 10,
+    "by": "SCHOLAR",
+    "target": "INTUITIONIST",
+    "target_turn": 3,
+    "severity": "repair",
+    "what": "The Vernier row-count law proposed by Heretic, Intuitionist and Visionary is Smith et al. 2023; do not claim it. The Scholar's own reading from garbled text was confirmed against the XML at T013."
+   },
+   {
+    "turn": 13,
+    "by": "SCHOLAR",
+    "target": "CRAFTSMAN",
+    "target_turn": 11,
+    "severity": "precision",
+    "what": "Bee numbers: Smith report D = 0.34 (alpha 1.16) for A. mellifera, not the textbook 5.2:6.4 widths. The 27 of 27 result confirms Smith's rate rather than extending it."
+   },
+   {
+    "turn": 14,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 11,
+    "severity": "repair",
+    "what": "The Vernier count is imposed by seeding plus Euler, so not a finding. 16:13 has D = 0.51 and must be captioned illustrative. Adjacency of 5-7 pairs was never stored. Energies are upper bounds: disordered starts end at 0.11-0.31 against 0.049."
+   },
+   {
+    "turn": 15,
+    "by": "CRAFTSMAN",
+    "target": "SCHOLAR",
+    "target_turn": 10,
+    "severity": "error",
+    "what": "The floor binds at long range, not short range; the Craftsman, Architect and Scholar had it reversed in the idea round."
+   },
+   {
+    "turn": 16,
+    "by": "INTUITIONIST",
+    "target": "CRAFTSMAN",
+    "target_turn": 15,
+    "severity": "repair",
+    "what": "The sharp knee is rejected by the Sussex binned medians (chi2 48 against 11 for the softest corner); only 'strip then wedge' survives, the corner does not."
+   },
+   {
+    "turn": 17,
+    "by": "SCHOLAR",
+    "target": "CRAFTSMAN",
+    "target_turn": 15,
+    "severity": "precision",
+    "what": "The 1/d branch is the tuned-error hypothesis in quantitative dress; scale invariance gives 1/d for any objective depending on d*sigma/w. Label: apparently new as a derivation, not as a prediction."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 15,
+    "severity": "error",
+    "what": "The knee fit was misreported: 10 bins, not 11, so chi2 = 19.3 on 8 dof (p = 0.013), not 19 on 9. The comparison set was rigged (constant and fixed exponent 1); a free power law gives chi2 10.0, p = 0.26. The data are flat where the theory says 1/d."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 15,
+    "severity": "repair",
+    "what": "Theorem 1 omitted the cap sigma_max at short range (d < 0.108 km), 'stationary branch' needs the give-up horizon, and the 1/d is forced by the log price (a run-averaging price gives 0.85 to 0.25)."
+   },
+   {
+    "turn": 18,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 15,
+    "severity": "withdrawal",
+    "what": "'The dance has the optimal shape', the 1 percent below frontier and the inferred lateral hit probabilities 0.84-0.93 are not claimable; the Pareto figure is not to be used."
+   },
+   {
+    "turn": 19,
+    "by": "CRAFTSMAN",
+    "target": "CRAFTSMAN",
+    "target_turn": 19,
+    "severity": "error",
+    "what": "Truncation bug in the pedigree code: a cap of 20 verified MRCA candidates let false positives crowd out the true one, inflating MRCA by up to 0.9 generation (apparent slope 2.4). Fixed with cap 400; the earlier files are superseded."
+   },
+   {
+    "turn": 20,
+    "by": "SCHOLAR",
+    "target": "VISIONARY",
+    "target_turn": 12,
+    "severity": "withdrawal",
+    "what": "The recalled Maruvka et al. sex-biased MRCA paper is not supported by anything found and is dropped; the only Maruvka paper found concerns growth rates."
+   },
+   {
+    "turn": 21,
+    "by": "SKEPTIC",
+    "target": "CRAFTSMAN",
+    "target_turn": 19,
+    "severity": "repair",
+    "what": "Cap 400 can still be late at N = 10^5 with small K (0.1-0.25 generation; K = 2048 unaffected; N = 10^6 expects +0.1 to +0.3, not rerun). Sampled IAP is a biased lower bound, so 'within 2 sigma of theory' is not a test. The excess cannot be called ln ln N without computing the offset."
+   },
+   {
+    "turn": 26,
+    "by": "INTUITIONIST",
+    "target": "ARCHITECT",
+    "target_turn": 23,
+    "severity": "precision",
+    "what": "The 1.77 IAP constant belongs to Rohde-Olson-Chang 2004 (text not opened), not to Chang 1999; the diploid control rests on a second-hand statement."
+   },
+   {
+    "turn": 27,
+    "by": "HERETIC",
+    "target": "ARCHITECT",
+    "target_turn": 23,
+    "severity": "precision",
+    "what": "Lemma B is standard for the multitype process, not proved here, and the step to the IAP is heuristic; the X excess is 46 percent by slope ratio and 50 percent by raw time ratio, over N = 10^2 to 10^5 only."
+   },
+   {
+    "turn": 29,
+    "by": "SCHOLAR",
+    "target": "ARCHITECT",
+    "target_turn": 23,
+    "severity": "precision",
+    "what": "Chang's line is quoted verbatim ('generalizations of the standard assumptions remain to be investigated in two-parent models'); the diploid 1.77 is removed from the apparently-new list; Kaemmerle, Moehle, Weidenmueller-Seeley and Haldane-Spurway are credited or marked unopened."
+   },
+   {
+    "turn": 30,
+    "by": "SKEPTIC",
+    "target": "ARCHITECT",
+    "target_turn": 23,
+    "severity": "precision",
+    "what": "Applied every wording fix of T024-T029 to writeup.md: haplodiploid 7 and diploid 5 percent excess split, X ratio stated as theory 44, slope 1.46, raw 1.50."
+   }
+  ],
+  "members": {
+   "VISIONARY": {
+    "role": "idea generator",
+    "behaviour": "Three turns. Offered three leaps in the opening (seam, SPRT quorum, log-polar dance), then at T012 stepped off both comb and dance and proposed the Fibonacci pedigree with a small simulation, flagging the main risk (X-chromosome pre-emption) and the weak bee link himself. Stood behind with two wording tweaks (T024).",
+    "signature": "Fibonacci pedigree (T012) · SPRT quorum formula · log-polar tiling"
+   },
+   "INTUITIONIST": {
+    "role": "picture and theory",
+    "behaviour": "Three turns. Led with the seam as a Vernier law and the dance as posterior sampling, then at T016 gave the one-sentence reason for the dance principle (constant width in metres), the second-order transition, and a fit that rejected the sharp knee on the Sussex data against the council's own theorem.",
+    "signature": "constant-width reading of 1/d · knee as second-order transition · site-dependent strip prediction"
+   },
+   "HERETIC": {
+    "role": "contrarian",
+    "behaviour": "Two turns, the shortest member. Opened with the seam as a defect wall with a devil's staircase, the constant-width dance and 'deadlock is not a bug'; at stand-behind demanded four precision edits on the 1.77 attribution, Lemma B and the X ratio.",
+    "signature": "seam as grain boundary · staircase conjecture · attribution edits"
+   },
+   "CRAFTSMAN": {
+    "role": "computation and figures",
+    "behaviour": "Six turns, 15 code files, four data files and the two headline figures. Computed the seam foam (T011), the dance theorems with a misreported fit (T015), the pedigree constants and simulations to N = 10^6 (T019) and the X-chromosome test (T022). Found and fixed his own truncation bug (T019) and reported the staircase as refuted rather than hiding it.",
+    "signature": "foam relaxation · dance Theorems 1-2 · pedigree constants and simulation · X-MRCA test"
+   },
+   "SCHOLAR": {
+    "role": "novelty and literature",
+    "behaviour": "Six turns and 6,288 words, the longest member. Opened Smith 2023 in full and found the seam count known (T010), kept opened and only-seen lists, ran forward-citation scans, dropped her own recalled Maruvka paper, and proposed the X corollary (T020). Could not open Rohde-Olson-Chang 2004 or the Acta Biomater paper and said so.",
+    "signature": "Smith 2023 verdict · X-chromosome corollary · apparently-new wording"
+   },
+   "SKEPTIC": {
+    "role": "auditor",
+    "behaviour": "Five turns, four audits with independent code. Showed the seam count is topology (T014), corrected the knee fit to 8 dof and p = 0.013 and wrote the 'not a law' list (T018), found the IAP sampling bias and the truncation residue (T021), and applied the final wording edits to the write-up (T030).",
+    "signature": "seam audit · dance audit and price-curvature counterexample · IAP bias · ln ln ln N offset"
+   },
+   "ARCHITECT": {
+    "role": "synthesis and write-up",
+    "behaviour": "Four turns. Mapped the seven openings (T009), chose the seam as primary and was overtaken by the Scholar's verdict, wrote the progress report (writeup.md) and a proof route for c1 sketched but not carried out. Corrected the linear-versus-area bookkeeping.",
+    "signature": "map of lines · progress report · proof route"
+   }
+  },
+  "lean": {
+   "files": [],
+   "build": "none: no Lean was attempted (optional this session)",
+   "axioms": "not applicable",
+   "debts": [
+    "Nothing is formalised: the lemmas are two-line or standard and the conjecture needs a real probabilistic argument not available in Mathlib"
+   ]
+  },
+  "external_inputs": [
+   {
+    "name": "Smith et al. 2023, PLOS Biol 21:e3002211",
+    "trust": "published; opened in full"
+   },
+   {
+    "name": "Chang 1999, Adv Appl Probab 31:1002 (author's 1998 draft)",
+    "trust": "draft opened in full; published text not opened"
+   },
+   {
+    "name": "Rohde, Olson, Chang 2004, Nature 431:562",
+    "trust": "abstract only"
+   },
+   {
+    "name": "Buffalo, Mount, Coop 2016, Genetics 204:57",
+    "trust": "published; opened"
+   },
+   {
+    "name": "Derrida, Manrubia, Zanette 2000; Matsen-Evans 2008",
+    "trust": "opened"
+   },
+   {
+    "name": "Beekman et al. 2015; Wang et al. 2025",
+    "trust": "published; opened"
+   },
+   {
+    "name": "Tanner-Visscher 2010; Weidenmueller-Seeley 1999; Haldane-Spurway 1954",
+    "trust": "second-hand or not opened"
+   },
+   {
+    "name": "Palmer et al., Sussex waggle-dance data (Zenodo 13736476)",
+    "trust": "open data; decoder noise not separated"
+   },
+   {
+    "name": "Seneta-Vere-Jones decay parameter for multitype branching",
+    "trust": "recollection, not opened"
+   }
+  ],
+  "open": [
+   "Prove c1 (Fibonacci recursion for the uncovered fraction, W tail, coupling of the pedigree to a branching process); the IAP lower bound by a first-moment bound on thin chains",
+   "Settle the finite-size MRCA offset: simulate the u-recursion to N = 10^50 and see whether T - c1 ln N saturates, or grows like ln ln ln N or ln ln N",
+   "Exact IAP to N about 3x10^4 and a K-extrapolation beyond; rerun the N = 10^6 MRCA with the exact verifier",
+   "Open Rohde-Olson-Chang 2004, Chang's published version and Pollak 2006 before calling the law more than 'no earlier statement found'",
+   "Genetic-ancestor refinement, polyandry and effective N for drone congregation areas",
+   "Dance: hierarchical fit with decoder and site effects and run counts, a data set with true distance and an independent error measure, a test of price curvature, a feeder array with two patch sizes",
+   "Comb: free cell counts (layers against seam), a tilted seam, the AUrora cell-level data, and a check that the r ~ 1.6 breakdown is not a width or parity artefact",
+   "Quorum, cross-inhibition, Maraldi and the double layer were never computed"
+  ],
+  "links": {
+   "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261211-bees/writeup.md",
+   "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261211-bees/transcript.md"
+  }
+ },
+ "derived": {
+  "ideas": 31,
+  "fates": {
+   "proven-lean": 0,
+   "proven-paper": 5,
+   "proven-modulo": 1,
+   "checked": 8,
+   "believed": 2,
+   "hoped": 4,
+   "superseded": 2,
+   "gap": 1,
+   "refuted": 2,
+   "abandoned": 6
+  },
+  "novelty": {
+   "new": 7,
+   "known": 4,
+   "partly-known": 5,
+   "n/a": 15
+  },
+  "funnel": [
+   {
+    "stage": "proposed",
+    "n": 31
+   },
+   {
+    "stage": "tested",
+    "n": 21
+   },
+   {
+    "stage": "survived",
+    "n": 16
+   },
+   {
+    "stage": "proven",
+    "n": 6
+   },
+   {
+    "stage": "in Lean",
+    "n": 0
+   }
+  ],
+  "proven": 6,
+  "failed": 3,
+  "lean_files": [],
+  "lean_theorems": 0,
+  "audits": 3,
+  "computations": 25,
+  "corrections": 17,
+  "literature_turns": 4
+ }
+}
