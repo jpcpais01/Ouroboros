@@ -8,10 +8,14 @@ Split rule: a market belongs to the holdout iff its END time (last price observa
 the (1 - holdout_frac) quantile of end times among Polymarket markets that have a price history. Same cutoff for every venue.
 Snapshot columns (Polymarket): p_dN = last daily price observed at least N days before end (NaN if the market was younger),
 p_fX = price at fraction X of the market's life, p_last = last price in the history (usually ~0 or ~1), life_days.
+
+EX-ANTE columns (use these for anything tradable): end_sched, life_sched_days, p_s{N} (price N days before the SCHEDULED end),
+p_a{N} (price at age N days). The p_d*/p_f*/life_days/t_end/volume columns reference the REALISED end or whole-life totals
+and are look-ahead: for "by date" markets that resolve early they depend on the outcome. Use only for diagnostics.
 """
 import json, os, sys, math, argparse
 import numpy as np, pandas as pd
-HOME = os.path.expanduser("~/pmdata"); RAW = HOME + "/raw"
+HOME = os.environ.get("PM_HOME", "/home/user/pmdata"); RAW = HOME + "/raw"
 LEADS = [1, 2, 3, 7, 14, 30, 60, 90, 180]; FRACS = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9]
 
 def poly():
@@ -34,6 +38,18 @@ def poly():
                  category=m.get("category"), neg_risk=bool(m.get("negRisk")), fee_bps=m.get("fee"), fees_enabled=m.get("feesEnabled"),
                  volume=m.get("volumeNum"), question=(m.get("question") or "")[:140], t_start=int(t0), t_end=int(t1),
                  life_days=life, y=y, p_first=p[0], p_last=p[-1], n_obs=len(t))
+        # EX-ANTE clocks (no look-ahead): scheduled end from the market's endDate; price N days before the scheduled end,
+        # and price at age N days. NaN if the market had no observation yet / had already stopped trading by then.
+        try: es = pd.Timestamp(m["endDate"]).timestamp()
+        except Exception: es = np.nan
+        r["end_sched"] = es; r["life_sched_days"] = (es - t0) / 86400 if es == es else np.nan
+        r["early_close"] = bool(es == es and t1 < es - 86400)
+        def px(tq, alive=True):
+            if not (t0 <= tq <= t1): return np.nan
+            k = np.searchsorted(t, tq, side="right") - 1
+            return p[k] if k >= 0 else np.nan
+        for d in LEADS: r[f"p_s{d}"] = px(es - d * 86400) if es == es else np.nan
+        for a_ in (1, 3, 7, 14, 30, 90): r[f"p_a{a_}"] = px(t0 + a_ * 86400)
         for d in LEADS:
             k = np.searchsorted(t, t1 - d * 86400, side="right") - 1
             r[f"p_d{d}"] = p[k] if k >= 0 else np.nan

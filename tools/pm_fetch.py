@@ -45,7 +45,12 @@ def poly_hist(min_vol=20000):
     ms = []
     for l in open(f"{RAW}/poly_markets.jsonl"):
         m = json.loads(l)
-        if (m.get("volumeNum") or 0) >= min_vol and m["id"] not in seen: ms.append(m)
+        try:
+            from datetime import datetime as D
+            f = lambda x: D.fromisoformat(x.replace("Z", "+00:00")).timestamp()
+            life = f(m["endDate"]) - f(m.get("startDate") or m["createdAt"])
+        except Exception: continue
+        if (m.get("volumeNum") or 0) >= min_vol and life >= 3 * 86400 and m["id"] not in seen: ms.append(m)
     import random; random.seed(20261212); random.shuffle(ms); ms = ms[:int(os.environ.get("PM_HIST_N", "40000"))]
     print("poly-hist todo", len(ms), flush=True)
     out = open(f"{RAW}/poly_hist.jsonl", "a"); n = [0]

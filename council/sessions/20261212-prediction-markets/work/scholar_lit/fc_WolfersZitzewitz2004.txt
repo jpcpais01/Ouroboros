@@ -1,0 +1,61 @@
+total newer(2024+): 344
+W7249379291 2026 Win Martingales and the Delayed Halftime Principle
+W7242524390 2026 Prediction Markets as Institutions of Democratic Knowledge: From Information Aggregation to Epistemic Authority
+W7242005446 2026 A framework for pricing and hedging short-term binary prediction markets
+W7242008656 2026 A Portfolio Underwriting AMM for Tail Liquidity in Rare-Event Prediction Markets
+W7242028068 2026 NoLBERT Calls It: What Managers will Say, and When the Market knows It
+W7161597039 2026 A market-initialised accelerated failure time model for in-play football forecasting
+W7239369173 2026 Civic uncertainty for sale: prediction markets and corporate authority over democratic expectations
+W7239369294 2026 Born digital: Human digital twins as personal decision-support systems
+W7239351890 2026 Political Orientation and Participation in Prediction Markets: Large Stakes Converge, Small Stakes Diverge
+W4386276303 2026 Market Response to Racial Uprisings
+W7236575821 2026 Human-Centered AI in Development Environments
+W7236662533 2026 Towards a Non-Equilibrium Evolutionary Agent Ecology for Science Infrastructure under Evidentially and Humanistically Re
+W7236179205 2026 Systemic fragility in permissionless issuance: evidence from a large-scale on-chain natural experiment
+W7235434343 2026 Collective belief revision as a saturating function of accumulated knowledge: cross-platform evidence from social media
+W7220220094 2026 Actionable Signals in Prediction Markets: Evaluating Public and Private Information through Systematic Trading
+W7221776818 2026 Recovering Pre-Event Crowd Beliefs in Prediction Markets with a Risk-Calibrated Mixture of Inverse Experts
+W7223226275 2026 What Prediction-Market Contracts Reveal at Launch: Trading Volume and Dispute Risk
+W7225725556 2026 Diversification Across Predictors: Heterogeneous Ensemble Learning for Cross-Sectional Return Prediction
+W7225996297 2026 Fake team, real sponsors, unexpected returns: Prediction and stock market responses to authentic brand integration in F1
+W7226033242 2026 Risk-Preference-Conditioned Generative Reinforcement Learning for Hedging Prediction-Market Contracts
+W7225748824 2026 Election odds and cryptocurrency returns: Resolution-day repricing and cross-sectional heterogeneity
+W4312643317 2026 The role of financial markets in the unraveling of credit
+W7225790188 2026 Reconciling District Prediction Markets and Seat-Count Buckets in U.S. Midterm Elections
+W7225635331 2026 Innovation and Financial Sustainability in the Football Industry
+W7226001501 2026 The Market Is the Reward: Design Markets, Not Just Traders for Human-AI Collective Intelligence
+W7225407776 2026 Two-Way Price Discovery Between a Cryptocurrency-Based Prediction Market and Federal Funds Futures: Evidence from FOMC D
+W7225831710 2026 On Convergence of Forecasts in Prediction Markets
+W7225199251 2026 Reading the Count: Prediction Markets and Brazil's 2026 Presidential Election
+W7224209734 2026 Wagering on Unfinished Experiments—Prediction Markets and Clinical Trial Integrity
+W7224865029 2026 Crowds Believe in You: Online Prediction Markets Overestimate How Often People Achieve Their Own Goals
+W7225122542 2026 Benchmarking Forecasting Agents on Yesterday's Tomorrows
+W7154344718 2026 Calibrated agents as market makers: automated liquidity provision for long-tail prediction markets
+W7224126931 2026 Whether Is Not When: Separating Occurrence from Timing in Polymarket Prices
+W7223655310 2026 How Much Is an Ace Pitcher Worth? Evidence From Major League Baseball Betting Markets
+W7223686231 2026 Learning and information diffusion in decentralized markets: experiments and a computational model
+W7223201266 2026 Sealed Before the Open: A Verifiable Standard for Measuring AI Forecasts of Financial Markets
+W7223148542 2026 Diversity, Efficiency, and Incentives in Political Prediction Markets
+W7222964102 2026 Calibration, accuracy, and domain variation across one million collective forecasts from prediction platforms
+W7223183401 2026 Prediction Markets as Arrow–Debreu Securities: Evidence from Polymarket: State Prices, No-Arbitrage Bounds and Macroecon
+W7221316198 2026 Combinatorial Arbitrage in Prediction Markets
+W7222769651 2026 Mercados de predicción digitales para latinoamérica: diseño e implementación de una plataforma basada en LMSR: diseño e 
+W7221693484 2026 Principles of Portfolio Choice: An Information-Theoretic, Likelihood-Based Perspective
+W7221434605 2026 Prediction Laundering: The Sociotechnical Production of Truth on Polymarket
+W7221542175 2026 Time-Varying Favorite-Longshot Bias in Polymarket Weather Markets
+W7220837624 2026 Clinical Trial Prediction Markets — Information, at What Cost?
+W7220687448 2026 Measuring Trade Direction in a Prediction Market: Settlement Ground Truth and Trading-Cost Measurement on Polymarket
+W7220943009 2026 Learning to Simulate Individuals from Macro Social Signals
+W7218346593 2026 Improvement of Daily Temperature Forecasts from a Prediction Market
+W7218455833 2026 Cryptocurrency prediction markets through the derivatives lens: Evidence from Kalshi and Polymarket
+W7216309920 2026 Model Edge or Model Miscalibration? A Prospective Test on Polymarket Tennis
+W7215119228 2026 Prediction markets as a collective expectation signal for disease surveillance
+W7220411448 2026 Are Prediction Markets Politically Biased?
+W7220435506 2026 Limits to Arbitrage and Prediction Market Efficiency: the Case of PredictIt
+W7238698547 2026 Oracle Externality in Prediction Markets Creates Adversarial Incentives Against Public Infrastructure
+W7214654518 2026 Evolution of Market Microstructure in the Age of AI From Double-Sided Continuous Auctions to Agentic Markets
+W7214712525 2026 Can LLMs Predict the Future? A Brier Score Analysis of Prediction Markets
+W7214983775 2026 CruxBench: A Benchmark of Information Discovery
+W7214311171 2026 Prediction Markets in Clinical Trials and Drug Approval
+W7214374770 2026 The Conversation Turns First: Crowd Discussion and Price Reversals in Prediction Markets
+W7213935120 2026 Contracting for Decision-Relevant Beliefs

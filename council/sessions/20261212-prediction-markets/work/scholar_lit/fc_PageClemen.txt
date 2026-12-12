@@ -1,0 +1,52 @@
+total newer(2024+): 51
+W7249379291 2026 Win Martingales and the Delayed Halftime Principle
+W7242524390 2026 Prediction Markets as Institutions of Democratic Knowledge: From Information Aggregation to Epistemic Authority
+W7242008656 2026 A Portfolio Underwriting AMM for Tail Liquidity in Rare-Event Prediction Markets
+W7242028068 2026 NoLBERT Calls It: What Managers will Say, and When the Market knows It
+W7225790188 2026 Reconciling District Prediction Markets and Seat-Count Buckets in U.S. Midterm Elections
+W7225862180 2026 Capital flows and blockchain forensics on decentralised prediction markets as a potential source of early warning in the
+W7225199251 2026 Reading the Count: Prediction Markets and Brazil's 2026 Presidential Election
+W7224865029 2026 Crowds Believe in You: Online Prediction Markets Overestimate How Often People Achieve Their Own Goals
+W7154344718 2026 Calibrated agents as market makers: automated liquidity provision for long-tail prediction markets
+W7224126931 2026 Whether Is Not When: Separating Occurrence from Timing in Polymarket Prices
+W7222964102 2026 Calibration, accuracy, and domain variation across one million collective forecasts from prediction platforms
+W7223183401 2026 Prediction Markets as Arrow–Debreu Securities: Evidence from Polymarket: State Prices, No-Arbitrage Bounds and Macroecon
+W7221542175 2026 Time-Varying Favorite-Longshot Bias in Polymarket Weather Markets
+W7220687448 2026 Measuring Trade Direction in a Prediction Market: Settlement Ground Truth and Trading-Cost Measurement on Polymarket
+W7218346593 2026 Improvement of Daily Temperature Forecasts from a Prediction Market
+W7220411448 2026 Are Prediction Markets Politically Biased?
+W7220435506 2026 Limits to Arbitrage and Prediction Market Efficiency: the Case of PredictIt
+W7213608223 2026 Who Aggregates Information? Screening, Rent, and the Coexistence of CLOB and AMM Prediction Markets
+W7213145329 2026 The Favorite-Longshot Bias in Prediction Markets: Evidence from Polymarket
+W7203959104 2026 Markets for Theories
+W7172524282 2026 Dissent enhances the credibility of groups of Bayesian conformist decision-makers
+W7214944622 2026 Market Attention and Information Quality in On-Chain Prediction Markets: Evidence from Polymarket
+W7164005579 2026 When Do Markets Fully Process Public Information? Evidence from Real-Time Prediction Markets
+W7163073530 2026 When Certainty Is Not Worth It: Capital Lock-Up and Settlement Discounting in Prediction Markets
+W7157211656 2026 The Anatomy of a Decentralized Prediction Market: Microstructure Evidence from the Polymarket Order Book
+W7151242274 2026 Pricing Prediction Markets: Risk Premiums, Incomplete Markets, and a Decomposition Framework
+W7131412556 2026 Can Interest-Bearing Positions Solve the Long-Horizon Problem in Prediction Markets?
+W7131402232 2026 Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+W7172514286 2026 Makers and Takers: The Economics of the Kalshi Prediction Market
+W7125128170 2026 Collective intelligence in science: direct elicitation of diverse information from experts with unknown information stru
+W7151220999 2026 The Same Mistake Twice: Informational Herding and the Limits of Cross-Platform Efficiency in Latin American Election Mar
+W7155037246 2026 Price Discovery Across Political Prediction Markets: Evidence From The 2024 U.S. Presidential Election
+W7155516731 2026 Unknown Rational Expectations: Evidence from NFL Prediction Markets
+W7163617885 2026 Trading Volume and Forecast Accuracy in Kalshi Prediction Markets
+W7170075693 2026 Retail-Adjusted Expected Value in Prediction Markets: Calibration, Longshot Bias, and Consumer Welfare
+W7171697592 2026 When Do Prediction Markets Resolve Uncertainty? Belief Variation During Trading and Resolution Jumps on Polymarket
+W7207762454 2026 The Price of When: Belief Duration and Asset Prices
+W7212265082 2026 Semantic Expert Following in Prediction Markets: Consensus, Exposure, and Execution Capacity on Polymarket
+W7216144215 2026 When Can Prediction Market Prices Be Trusted? Price Informativeness, Calibration, and Bias on Polymarket
+W7220719459 2026 Touch Must Dominate Digital: A Model-Free Bound Violated on Executable Quotes in a Permissionless Derivatives Market ⋆
+W7242580800 2026 Salience, Calibration, and Taker Returns in Kalshi's Mention Markets
+W7249862160 2026 Can Prediction Markets Forecast IPO Underpricing? Evidence from the SpaceX and Anthropic IPOs
+W4412690321 2025 Betting on momentum in contests
+W4411176119 2025 How Market Prices React to Information: Evidence from Binary Options Markets
+W7115002965 2025 Exploring Decentralized Prediction Markets: Accuracy, Skill, and Bias on Polymarket
+W4403242053 2024 Forecasting migration movements using prediction markets
+W4402168906 2024 6. An Analysis and Evaluation of Methods Currently Used to Quantify the Likelihood of Existential Hazards
+W4402196562 2024 An Anthology of Global Risk
+W7152668903 2024 Essays in Information Economics
+W4405464764 2024 Calibrated Forecasting and Persuasion
+W4391097496 2024 Crowd prediction systems: Markets, polls, and elite forecasters

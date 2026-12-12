@@ -1,0 +1,61 @@
+total newer(2024+): 123
+W7249379291 2026 Win Martingales and the Delayed Halftime Principle
+W7242028068 2026 NoLBERT Calls It: What Managers will Say, and When the Market knows It
+W7227419190 2026 Well Calibrated, Unevenly Priced: Market Calibration and the Location of the Bookmaker's Margin in 18,238 Modern Fixed-O
+W7225790188 2026 Reconciling District Prediction Markets and Seat-Count Buckets in U.S. Midterm Elections
+W7225187212 2026 Attention to the US–Israel war on Iran and stock market performance: International comparative evidence
+W7233740030 2026 Gambling for Goals
+W7224865029 2026 Crowds Believe in You: Online Prediction Markets Overestimate How Often People Achieve Their Own Goals
+W7223148542 2026 Diversity, Efficiency, and Incentives in Political Prediction Markets
+W7221542175 2026 Time-Varying Favorite-Longshot Bias in Polymarket Weather Markets
+W7220385766 2026 Sportsbook Promotions and the Growth of Parlay Wagering
+W7218346593 2026 Improvement of Daily Temperature Forecasts from a Prediction Market
+W7218455833 2026 Cryptocurrency prediction markets through the derivatives lens: Evidence from Kalshi and Polymarket
+W7221269965 2026 The Psychology Behind In-game Spending : Behavioural-economic tendencies in player behaviour toward loot boxes and battl
+W7213402064 2026 Underreaction, salience, and hot-hand beliefs in sports prediction markets: Evidence from Kalshi NBA and NFL event contr
+W7213608223 2026 Who Aggregates Information? Screening, Rent, and the Coexistence of CLOB and AMM Prediction Markets
+W7213145329 2026 The Favorite-Longshot Bias in Prediction Markets: Evidence from Polymarket
+W7211953290 2026 The Profit-Bias Identity in Sports Betting: Bookmaker Profit as the Public's Prediction Error
+W7169599708 2026 Prices, Probabilities, and Parlays: Systematic Bias in Sports Prediction Markets
+W7211910787 2026 Behavioral Signatures of Cognitive Noise
+W7204176484 2026 Home bias and investor sentiment: Evidence from a quasi-experimental financial market
+W7202130159 2026 Winning by Peeking: Unenforced Budgets and Test-Set Selection Inflate Short-Budget AutoML Comparisons
+W2283925514 2026 Skewness seeking in a dynamic portfolio choice experiment
+W7169846290 2026 FIFA World Cup 2026 as a Contamination-Free Benchmark for LLM Forecasting Agents: Four Models, a Bookmaker, and 104 Matc
+W7171351768 2026 Retail Betting Markets
+W7164560620 2026 Fast and Simple Adaptive Elicitations
+W7204793487 2026 Prediction Markets as Financial Markets: Herding or Wisdom of the Crowds
+W7163511723 2026 Polymarket-v1 Database
+W7162768426 2026 Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football
+W7161935784 2026 Multi-prize contests under dual utility
+W7161753469 2026 Contract choice, parlay adoption, and sportsbook margins
+W7157211656 2026 The Anatomy of a Decentralized Prediction Market: Microstructure Evidence from the Polymarket Order Book
+W7155444870 2026 Decision models and online betting behavior: Comparing mean-variance, expected utility, and prospect theory
+W7150803811 2026 Fear of the Draw, Consumption and Mistaken Heuristics: Profit Opportunities in the Football Betting Market
+W7151242274 2026 Pricing Prediction Markets: Risk Premiums, Incomplete Markets, and a Decomposition Framework
+W7131402232 2026 Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+W7130658253 2026 Efficient market insights and favorite-longshot bias in mixed martial arts betting markets
+W4414015174 2026 The Illusion of Victory: How Gambling Affinity Influences Extended-Warranty Decisions
+W3179708704 2026 How Flexible Is that Functional Form? Quantifying the Restrictiveness of Theories
+W7134913167 2026 Who Profits from Prediction Markets? Execution, not Information
+W7134953893 2026 Wins, Windfalls and Willpower: Liquidity and Self-Regulation in Online Sports Gambling
+W7151220999 2026 The Same Mistake Twice: Informational Herding and the Limits of Cross-Platform Efficiency in Latin American Election Mar
+W7155516731 2026 Unknown Rational Expectations: Evidence from NFL Prediction Markets
+W7164369709 2026 Inside the Odds
+W7164998400 2026 Are Short-Horizon Crypto Prediction Markets Calibrated? Evidence from 209,000 Polymarket Contracts, and a Cautionary Not
+W7165178182 2026 Predictability and Value Betting in UK Horse Racing
+W7170075693 2026 Retail-Adjusted Expected Value in Prediction Markets: Calibration, Longshot Bias, and Consumer Welfare
+W7172429258 2026 Endogenous Limits to Arbitrage in Prediction Markets
+W7196983790 2026 Quasi Fair Value under Inventory Risk in Prediction Markets
+W7201960646 2026 Vetting the Betting When High Stakes Replace Propaganda: A Prospect-Theoretic Model of Electoral Influence Through Predi
+W7203545071 2026 Noise, Ghosts, and Adverse Selection: Market Microstructure in Decentralized Sports Prediction Markets
+W7212265082 2026 Semantic Expert Following in Prediction Markets: Consensus, Exposure, and Execution Capacity on Polymarket
+W7212876413 2026 Manufacturing Speculation: Contract Design and Trader Performance in Prediction Markets
+W7212895312 2026 Political Bias in Decentralized Prediction Markets: Evidence from Trump-Related Contracts on Polymarket
+W7215051240 2026 Adverse Selection without Private Information: Evidence from Sports Prediction Markets
+W7216144215 2026 When Can Prediction Market Prices Be Trusted? Price Informativeness, Calibration, and Bias on Polymarket
+W7220719459 2026 Touch Must Dominate Digital: A Model-Free Bound Violated on Executable Quotes in a Permissionless Derivatives Market ⋆
+W7222966548 2026 Entry Without Exit: Secondary Liquidity in Regulated Prediction Market Parlays
+W7241991388 2026 Trading Volume and Calibration in Prediction Markets: Two Measurement Artifacts and the Corrected Estimate
+W7249087558 2026 Інтелектуальна система підтримки прийняття рішення для ринків прогнозів
+W7249862160 2026 Can Prediction Markets Forecast IPO Underpricing? Evidence from the SpaceX and Anthropic IPOs

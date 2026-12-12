@@ -1,0 +1,61 @@
+total newer(2024+): 1160
+W7250202754 2026 Machine Learning and Stock Return Predictability: Out-of-Sample Evidence from China’s Growth Boards
+W7249574430 2026 Twitter/X and Equity Price Formation: A Critical Review and an Integrated Social Media Market Influence Framework
+W7248799626 2026 Is leverage priced? Survivorship, value and debt maturity in listed real estate
+W7249841353 2026 From mechanism activation to forecast value: A multi-study evaluation on public equity panels
+W7247692196 2026 Artificial Intelligence and Stock Price Prediction: A Systematic Literature Review with Bibliometric Mapping and an Evid
+W7248821030 2026 Opening price gaps in the JSE All Share Index: overnight drift and tests of calendar effects
+W4392305301 2026 Predicting Winner and Loser Stocks: A Classification Approach to Return‐Based Anomalies
+W7247811515 2026 QuantCrew: Multi-Agent Replication and Claim Verification in Quantitative Finance
+W7242566519 2026 Avoid the Winners? Momentum and Reversal Among Single-Market Equity ETFs
+W7242645883 2026 When Low Response Does Not Mean No Effect: A Methodological Audit of Response-Derived Weak Supervision for Financial New
+W7242296188 2026 The puzzle of mutual fund momentum without stock momentum: Role of factor momentum
+W7242424989 2026 Return Performance and Risk Characteristics of Dividend-Oriented Smart Beta ETFs: Empirical Evidence from the A-Share Ma
+W7242543329 2026 Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100
+W7242266739 2026 The Replacement Principle: When monitoring backfires in delegated portfolio management
+W7242463449 2026 From Forecast Error to Trading Outcomes: A Chronological Decision-Layer Evaluation of Frozen Models in Hourly Bitcoin
+W7242535347 2026 Financial News and Next-Day Equity Returns: A Controlled Study of Text Representations, Automatic News Selection, and LL
+W7225860037 2026 Opportunities and risks of AI in finance and banking: Current experience and future directions
+W7241955602 2026 Do anomalies predict the cryptocurrency market return?
+W7241969092 2026 BBAQ-MAS: a target-asymmetric multi-specialist model for robust tabular ranking
+W7242104385 2026 The construction premium
+W7247770489 2026 The relevance of accounting information and the cross-section of stock market returns
+W7249903954 2026 The Index-Orthogonal Factor: Cross-Sectional Pricing and Portfolio Performance
+W7241582579 2026 Reliable ranking from unreliable criteria via pairwise-majority aggregation
+W7241631299 2026 Test 100 rules on pure chance and keep the best: how often does luck look like a discovery?
+W7241961565 2026 The Hidden Structure of the Factor Zoo: When Asset Pricing Meets Kolmogorov-Arnold
+W7242025953 2026 QuantCortex: Auditing Financial ML Backtests with Evaluation Contracts and Executable Checks
+W7240536170 2026 A Technology Factor in the Indonesian Cross Section: Sector Return, Beta Compression and the Price of Technology Risk, 2
+W7240555201 2026 Better on most days, worse on average: Zero-shot foundation models for realised variance volatility under a release-date
+W7240260932 2026 Momentum-Driven Growth–Value Style Rotation Across Multiple Rebalancing Frequencies: Evidence from the U.S. and Chinese 
+W7241663229 2026 AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?
+W4416286118 2026 Inferential Theory for Pricing Errors with Latent Factors and Firm Characteristics
+W7240083248 2026 Do Simple Trading Rules Survive Out of Sample? Evidence On Backtest Overfitting and Trading Costs from Indian Equity Ind
+W7239802680 2026 Selective Ranking Correction with Delayed Feedback for Asynchronous Financial Experts
+W7240104943 2026 Graph-informed Deep Factor Model for Statistical Arbitrage
+W7242346111 2026 Separating Configuration from Adaptation: Verifiable Semantic-to-Executable Search for Financial Web Agents
+W7239366179 2026 From Prediction to Implementation: The Role of Machine Learning in Modern Portfolio Optimization
+W7239386480 2026 Fin-RSI: A Unified Library of Financial Skills, Checks, and Self-Improvement for LLM Agents
+W7212041158 2026 The impact of Artificial Intelligence on financial market efficiency: a bibliometric analysis and comprehensive literatu
+W7237009501 2026 Foundations of AI in Regulated Investing: Prediction, Causation, and Market Regimes
+W7237098574 2026 BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning
+W7238861531 2026 Report2Alpha-Bench: Evaluating LLM Agents on End-to-End Quantitative Research
+W3033720649 2026 Time-series efficient factors
+W7237024895 2026 Falsifiable Compositional Reasoning in Time Series Forecasting
+W4319865368 2026 Enhancing portfolio resilience to systemic risk: A neural network approach
+W4408024576 2026 Cracking the code: Bayesian evaluation of millions of factor models in China
+W7236852764 2026 Vibe-Trading: Towards Agent-Native Trading
+W7237243958 2026 An AI-Powered Multiverse Analysis of Empirical Finance Research: Evidence from Reused Natural Experiments
+W7235461977 2026 Expressivity limits in variational quantum portfolio construction
+W7236475145 2026 The Only Edge Was Memorized in Training: LLM Trading Agents Around Earnings and Bad News
+W7233708343 2026 Does the direction of findings predict publication in top finance journals? Evidence from government intervention resear
+W7203641698 2026 Dependence-Informed Sparse Neural Architecture for Stock Return Prediction
+W7222444966 2026 When Does “Post-Call” Begin? An Availability Contract for Earnings-Call NLP Benchmarks
+W7225998129 2026 FAP-Bench: A Matched-Control Benchmark for Horizontal Federated Cross-Sectional Equity-Return Prediction
+W7226002473 2026 Making Tail Constraints Bind: Two Silent Failure Modes in CVaR-Constrained Portfolio RL
+W7226005753 2026 Can We Stop the Backtest Yet? Anytime-Valid Promotion Tests for Adaptive Financial Research Agents
+W7226018137 2026 Regret over missed selling opportunities, selective memory, and stock returns
+W7230749137 2026 Dynamic value-demand graph representation learning for cross-sectional equity returns under temporal shift
+W7234777917 2026 LLM Trading Agents Earn Beta, Not Alpha: A Look-Ahead-Free Benchmark
+W7172072392 2026 Comparing Factor Models Under Regime Switching
+W7220660652 2026 Agent Policy-Value Audit: Separating Transition Composition from Event Selection in Financial LLM Agents

@@ -1,0 +1,1771 @@
+                                                 When Certainty Is Not Worth It: Capital Lock-Up and
+                                                    Settlement Discounting in Prediction Markets
+                                                             Jonas Gebele                                    Florian Matthes
+                                                     Technical University of Munich                   Technical University of Munich
+                                                         jonas.gebele@tum.de                                 matthes@tum.de
+                                                                                          June 1, 2026
+arXiv:2605.31431v1 [cs.CE] 29 May 2026
+
+
+
+
+                                                                                             Abstract
+                                                    Collateralized prediction markets are contingent-claim markets in which economic uncertainty
+                                                can disappear before winning claims become redeemable. This paper studies the pricing effect of
+                                                that delay. When collateral remains locked until oracle settlement, a near-certain dollar is a delayed
+                                                dollar, so prices embed a maturity-dependent settlement discount in addition to beliefs about
+                                                outcomes. We recover an implied settlement-discount term structure from persistent near-certain
+                                                contracts using realized settlement times and summarize it as an annualized settlement wedge
+                                                (ASW). The recovered wedges are positive, maturity-dependent, and time-varying. Adjusting
+                                                prices by these curves reduces the near-certainty horizon gradient by roughly 48–88%, indicating
+                                                that much of the raw maturity pattern reflects priced settlement frictions rather than forecast
+                                                error alone. Market architecture changes the wedge: negRisk conversion compresses discounts by
+                                                recycling part of the position into synthetic collateral, while yield-bearing collateral flattens the
+                                                term structure by reducing the opportunity cost of lock-up. The results show that pricing quality
+                                                in prediction markets is endogenous to settlement mechanics, collateral productivity, and capital-
+                                                recycling design. Prediction-market prices therefore aggregate information through a financial
+                                                infrastructure whose funding conditions are measurable and economically important.
+
+
+                                         1      Introduction
+                                         Prediction-market prices are increasingly used as public probability signals. Odds from platforms such
+                                         as Polymarket and Kalshi now appear in political commentary, media dashboards, and creator content,
+                                         often as complements or substitutes for polls [HK26]. The standard logic is simple: a winner-take-all
+                                         contract pays $1 if an event occurs and $0 otherwise, so its price can be read as the market-implied
+                                         probability of the event [WZ04]. Much of the empirical literature adopts this mapping and interprets
+                                         systematic deviations between prices and realized frequencies as informational or behavioral error,
+                                         including miscalibration and favorite–longshot bias [Man06, PC13].
+                                              This paper argues that the mapping is incomplete for collateralized, oracle-settled prediction mar-
+                                         kets. The standard price-as-probability benchmark remains useful, but these venues are information-
+                                         aggregation mechanisms embedded in capital markets rather than frictionless probability oracles. Their
+                                         prices are discounted probabilities: prices of delayed contingent claims that combine beliefs with set-
+                                         tlement delay, locked-capital opportunity cost, liquidity demand, and residual platform or oracle risk.
+                                         Traders allocate collateral to state-contingent claims, and that collateral can remain locked even after
+                                         the real-world uncertainty has effectively disappeared. Systematic price–frequency gaps may therefore
+                                         reflect financial architecture as well as forecasting error.
+                                              The intuition is that a nearly certain dollar paid after delayed settlement is not the same object
+                                         as an immediately redeemable dollar. Polymarket’s “Will Jesus Christ return in 2025?” market1
+                                         is illustrative [Pol26c]: for months, the complementary near-certain NO side traded around $0.96. A
+                                         trader buying $1,000 of NO at that price would earn roughly 4.2% if the position paid $1 at settlement,
+                                         but only after locking capital for most of the year. A below-par price can therefore be consistent with
+                                         near certainty once outside returns, liquidity needs, and residual platform risk are priced in.
+                                             1 Polymarket market page: https://polymarket.com/event/will-jesus-christ-return-in-2025
+
+
+
+
+                                                                                                  1
+    We formalize this friction as settlement-induced discounting. Let Xi ∈ {0, 1} denote the settlement
+payoff of contract i and let τi,t denote the remaining time until formal resolution. Instead of the
+frictionless benchmark Pi,t = Et [Xi ], we study the reduced-form pricing equation
+
+                                          Pi,t = Et [Xi ]D(τi,t ),
+
+where D(τ ) ≤ 1 summarizes the market value of delayed settlement, capital lock-up, outside oppor-
+tunities, liquidity, and residual platform risk. Observed prices are therefore discounted probabilities
+rather than frictionless probabilities; interpreting them as probabilities requires accounting for settle-
+ment discounting. The wedge should be largest at longer settlement horizons, should generate apparent
+underconfidence in near-certain contracts, and should shrink when market design allows capital to earn
+yield or be recycled earlier.
+    The empirical challenge is that high prices need not represent certainty: they may still contain
+residual belief uncertainty. We therefore use persistent upper-tail contracts as candidate support
+for recovering the discount component: markets in which one side remains highly priced for multiple
+consecutive days and does not subsequently reverse. We estimate a high-quantile near-certainty frontier
+by realized time to settlement and convert that frontier into an annualized settlement wedge (ASW),
+a reduced-form required-return measure for locked prediction-market capital.
+    We find a persistently positive and maturity-dependent ASW term structure. Discount adjustment
+reduces the near-certainty horizon gradient by roughly 48–88%, and event-level cross-fitting yields
+similar attenuation. Under the highest-wedge robust frontier considered, the residual gradient becomes
+statistically indistinguishable from zero. These results indicate that a substantial share of apparent
+long-horizon miscalibration reflects mechanical settlement discounting rather than purely informational
+error.
+    Relative to prior conceptual work on cost-of-capital channels [GJK19] and earlier evidence on
+horizon effects [PC13], our contribution is threefold:
+    1. We model collateralized prediction-market prices as discounted expected payoffs under delayed
+       settlement and locked collateral.
+
+    2. We recover a frontier-implied ASW term structure using near-certain contracts and realized
+       settlement times, and show that discount adjustment attenuates horizon-conditioned calibration
+       distortion.
+    3. We show that market design changes the discount wedge: negRisk conversion mechanically com-
+       presses near-certainty discounts, and cross-platform evidence is consistent with yield-bearing
+       collateral flattening the wedge.
+Thus, forecast evaluation, cross-platform comparison, and market-design assessment must account for
+the financing environment in which prediction-market prices are formed.
+
+
+2     Background
+This section isolates the primitives needed for the pricing mechanism. The causal chain is simple:
+economically resolved claims can remain formally unsettled; unsettled claims keep capital from being
+redeployed; and market architecture determines whether that lock-up is mitigated through conversion
+or collateral yield.
+
+2.1     Settlement Timing and Locked Collateral
+The wedge starts with a distinction between knowing an outcome and redeeming a claim. For each
+market i, let Tievent denote the time at which the outcome is effectively determined from publicly
+available information; Tiend the platform’s scheduled market end or trading-close metadata; Tioracle the
+time at which the oracle outcome becomes finalized; and Tisettle the first time at which winning claims
+can be redeemed. These timestamps need not coincide: Tievent can precede Tiend , and both can precede
+oracle finalization and redemption.
+   On Polymarket, resolution is handled through the UMA Optimistic Oracle, under which anyone can
+propose an outcome, undisputed proposals finalize after a two-hour challenge window, and disputed
+
+
+                                                     2
+cases can escalate to UMA’s voting mechanism [Pol26d, UMA26]. This architecture creates an oracle
+stage between economic resolution and redeemability: even after the outcome is clear, claims become
+cash only when the oracle path finalizes. Empirically, we proxy settlement completion using realized
+oracle-finalization timestamps, since redemption becomes possible only after oracle resolution.
+   In the framework below, Tiresolution refers to Tisettle , not the scheduled market end. The economic
+implication is direct: capital tied to unresolved claims cannot be redeployed until redemption and
+therefore forgoes outside returns. Claimholders may also bear liquidity costs and residual oracle or
+platform risk during the settlement interval. A near-certain $1 payoff is therefore a delayed claim
+rather than an immediately spendable dollar.
+
+2.2    Contract Architecture
+A binary prediction contract is a state-contingent claim paying $1 if an event occurs and $0 otherwise.
+On decentralized venues, such claims are often implemented through the Gnosis Conditional Token
+Framework [Gno20] (CTF): collateral is locked, a complete set of outcome-contingent claims is minted,
+and that set can be split into tradable outcome tokens. A complete set sums to par at resolution, while
+losing outcome tokens expire worthless.
+    Only one feature of this architecture is essential for the model: unless the position can be merged,
+converted, or otherwise recycled, the collateral value embedded in unresolved outcome tokens remains
+unavailable until settlement. Protocol operations that recombine claims into complete-set or collateral-
+equivalent positions therefore matter because they shorten the effective lock-up even when the formal
+settlement date is unchanged.
+
+2.3    Capital-Efficient Market Design
+Market design changes the wedge by changing either the effective duration of lock-up or the return
+earned while collateral is locked. We use this logic to separate ordinary binary markets from designs
+that mechanically compress the settlement discount.
+
+Conversion. Some Polymarket mutually exclusive multi-outcome events use a negative-risk (ne-
+gRisk) architecture [Pol23]. In these events, a multi-outcome question is represented as a collection of
+binary outcome markets, one for each candidate outcome, and an additional conversion layer links the
+binary markets within the same event. The key mechanism is that a NO share in one outcome can be
+converted into YES shares in the other outcomes. In a three-outcome event (A, B, C), for example,
+converting NA + NB is equivalent to one residual YES on C plus one cash-like par unit. Appendix 9.8
+formalizes and proves this payoff identity. The delayed-settlement exposure is therefore concentrated
+in the smaller residual claim, so we treat negRisk as a distinct design feature and analyze it separately
+from the non-negRisk baseline.
+
+Collateral yield. A second design mechanism is compensation for locked balances. Polymarket
+historically operated with largely non-yield-bearing locked collateral, but it later introduced fixed 4%
+holding rewards for selected long-dated market positions [Shi25, Pol26b]. Kalshi [Kal26b] documents
+APY paid on collateral balances, with policy rates that can change over time [Kal26a]. Yield support
+does not eliminate delayed settlement, but it offsets the opportunity cost of waiting and should flatten
+the observed discount wedge.
+
+
+3     Settlement-Induced Discounting
+3.1    Pricing with Delayed Settlement
+                                                     e
+                                Pi,t = Et [Xi ] · D(τi,t ),   D(τ ) ∈ (0, 1].
+                                                                             e
+Here Xi ∈ {0, 1} is the payoff at settlement, Pi,t is the time-t price, and τi,t is the expected remaining
+time until the winning claim becomes redeemable. The standard frictionless benchmark corresponds to
+D(τ ) = 1. We use “settlement discounting” as shorthand for the reduced-form pricing wedge induced
+by delayed redeemability, incorporating opportunity cost, residual settlement risk, liquidity frictions,
+and capital lock-up.
+
+
+                                                        3
+   A convenient parameterization is
+                                                                
+                                         D(τ ) = exp −rPM (τ ) τ ,
+
+where rPM (τ ) is the reduced-form required return on capital locked in unresolved prediction-market
+positions, measured in the same time units as τ . It is not a risk-free rate or a pure oracle-delay
+premium; it is the revealed compensation for holding a delayed, platform-specific settlement claim. The
+annualized settlement wedge (ASW) recovered below reports this required-return object in annualized
+terms. Unlike classical prediction-market horizon effects, the discount factor here is directly shaped
+by settlement architecture, collateral mobility, and convertibility.
+   The priced horizon is ex ante expected remaining settlement time,
+                                        e
+                                            := Et Tiresolution − t ,
+                                                                 
+                                       τi,t
+
+where Tiresolution denotes the priced redeemability timestamp, i.e., Tisettle . In the main structural panel,
+realized closeDate proxies this settlement timestamp. Empirically,
+                                     obs
+                                    τi,t = Tiresolution − t = τi,t
+                                                               e
+                                                                   + ui,t ,
+
+where ui,t is forecast error in settlement timing. Under standard non-differential proxy-error con-
+ditions, using realized settlement time attenuates estimated horizon effects toward zero rather than
+mechanically generating a positive horizon gradient. For notational simplicity, subsequent equations
+write τi,t .
+
+Settlement–Discount Continuum. The same discount factor links long-horizon below-par pricing
+and short-horizon post-event carry. At long horizons, the settlement wedge is visible in near-certain
+prices; near settlement, the level wedge is smaller, but a few basis points can annualize into high carry
+because the holding period is short. Tick size and discrete order books can prevent the wedge from van-
+ishing completely even after economic uncertainty is gone. These are therefore not separate anomalies,
+but different points on one maturity-dependent settlement-discount continuum; Appendix 9.3 docu-
+ments the corresponding short-horizon carry strategies.
+
+3.2    Testable Implications
+The framework yields three direct empirical predictions when D′ (τ ) < 0.
+
+(1) Long-Horizon Near-Certainty Discounts.                  For near-certain contracts, delayed settlement
+implies below-par pricing:
+
+                          Pi,t = Et [Xi ]D(τi,t ) < 1   when Et [Xi ] ≈ 1, τi,t > 0.
+
+Among contracts with similar expected payoffs, longer remaining settlement delay implies a lower
+price. If Et [Xi ] ≈ Et [Xj ] ≈ 1 and τi,t > τj,t , then
+
+                                      Pi,t ≈ D(τi,t ) < D(τj,t ) ≈ Pj,t .
+
+Interpreting raw prices as probabilities therefore generates a horizon-linked underconfidence pattern,
+which discount adjustment should attenuate.
+
+(2) Mechanical Price Drift.         Conditional on beliefs,
+
+                                        ∂Pi,t
+                                              = Et [Xi ]D′ (τi,t ) < 0.
+                                        ∂τi,t
+
+Equivalently, as calendar time passes and τi,t falls, prices drift upward mechanically absent belief
+revisions.
+
+
+
+
+                                                        4
+                      Table 1: Main analysis samples and measurement choices.
+
+ Exercise             Sample                   Unit          negRisk       Horizon           Use
+ Structural panel     Structural panel         Market-day    Mixed         closeDate         Base sample
+ Baseline frontier    Near-certainty tail      Horizon bin   Excluded      closeDate         Estimate D̂(τ )
+ Calibration          Non-negRisk tail         Market-day    Excluded      closeDate         Calibration tests
+ negRisk comparison   Named-outcome negRisk    Weekly        Included      Weeks-to-end      Conversion effect
+ Kalshi comparison    Cross-platform tail      Weekly        PM baseline   Weeks-to-end      Yield comparison
+ Carry appendix       Linked trades            Trade         Mixed         Trade-to-settle   Post-event carry
+
+
+(3) Platform-Design Sensitivity. Platform features operate through D(τ ). Yield-bearing collat-
+eral, faster settlement, merging, and conversion paths should raise D(τ ) toward one for a given horizon
+and compress the wedge; longer lock-up or lower collateral productivity should lower D(τ ) and amplify
+it. Settlement discounting is therefore endogenous to market architecture.
+    These predictions motivate the empirical design in the next section: we estimate the settlement-
+discount frontier, recover ASWs across horizons, test horizon-conditioned calibration, and compare
+environments with different capital efficiencies.
+
+
+4     Data and Empirical Design
+This section maps the settlement-discount model to the empirical design. We first describe the analysis
+samples, then define the identification strategy, the near-certainty frontier used to estimate the discount
+factor, and the calibration adjustment used in the main tests.
+
+4.1    Data Sources and Sample Construction
+Data sources. The main empirical setting is Polymarket. We use hourly quote data from the Poly-
+market Data API and on-chain trade and participant data from the Polygon blockchain [Pol26a]. In
+the notation above, endDate measures Tiend and closeDate is the realized proxy for Tisettle in the
+structural panel. For appendix trade diagnostics, we link UMA oracle timestamps and dispute meta-
+data, with umaEndDate as the realized oracle-resolution field. External opportunity-cost benchmarks
+are AAVE lending rates from Dune [Dun26] and the 2-year constant-maturity Treasury yield from
+FRED [Boa26].
+
+Sample construction. The raw universe contains all Polymarket markets listed from platform
+inception through December 31, 2025. The structural sample restricts this universe to markets where
+delayed settlement can plausibly matter: event duration at least 14 days, cumulative outcome-token
+volume volumeNum≥ 100, attached CLOB price histories, and non-stale daily quote panels. Within this
+universe, we focus on markets where it is meaningful to study near-certain pricing: at least one YES
+or NO midpoint must remain at or above 0.90 for seven consecutive daily snapshots, and markets with
+subsequent large reversals are excluded. Baseline frontier and calibration exercises exclude negRisk
+markets to estimate a non-negRisk discount benchmark; negRisk markets re-enter only in the design-
+comparison exercise. Detailed stage-level sample construction is reported in Appendix 9.1, Table 4.
+    The structural panel supports frontier estimation, ASW recovery, and horizon-conditioned calibra-
+tion. Calibration uses one non-negRisk observation per market-day at 00:00 ET, so raw and discount-
+adjusted diagnostics share the same pricing architecture as the frontier used to estimate D̂(τ ). A
+separate linked trade dataset contains 19,868,940 trades and supports the short-horizon carry and
+address-level appendix analyses.
+    Table 1 summarizes the analysis samples and measurement choices.
+
+4.2    Identification Strategy
+The central empirical move is to use persistent upper-tail contracts to recover the discount component
+in
+                                         Pi,t = Et [Xi ]D(τi,t ).
+
+
+
+
+                                                    5
+Define residual failure probability
+                                         δi,t := 1 − Et [Xi ] ∈ [0, 1],
+so that
+                                           Pi,t = (1 − δi,t )D(τi,t ).
+Rearranging the pricing identity isolates the confound:
+                                                                                      
+                           1 − Pi,t =      1 − Et [Xi ]        + Et [Xi ] 1 − D(τi,t ) .
+                                           | {z }                |         {z         }
+                                        residual uncertainty       settlement discount
+
+Distance from par therefore combines residual uncertainty and settlement discounting. The main
+identification threat is horizon-correlated residual uncertainty: a long-horizon near-certain claim may
+trade below par because it is discounted, because it remains uncertain, or because both forces operate.
+    Our main estimates use the high-price near-certainty sample: claims enter when one side trades
+persistently in the upper tail. To validate this sample, we separately identify a smaller set of econom-
+ically resolved markets, where the outcome is already known but oracle finalization and redemption
+are still pending. In this window, Tievent ≤ t < Tisettle , residual outcome uncertainty is minimal and
+
+                                                Pi,t ≈ D(τi,t ).
+
+Appendix 9.2 reports a compact manual audit of this resolved validation sample.
+  Identification is exact when δi,t = 0. In the data, the frontier interpretation rests on four conditions.
+
+  1. Near-certainty. In the persistent upper tail, residual failure probability is small relative to the
+     price–par wedge.
+  2. Frontier selection. Conditional on horizon, the upper envelope is supported by observations with
+     the least residual uncertainty and smallest idiosyncratic downward frictions.
+  3. Proxy horizon. Realized settlement time is a noisy but informative proxy for the ex ante priced
+     settlement horizon.
+  4. No matching residual trend. After the persistence and reversal screens, frontier-support residual
+     uncertainty is not rising with horizon strongly enough to explain the observed price gradient.
+
+   Under these conditions, a high-quantile frontier satisfies
+
+                                         Pq (τ ) ≈ (1 − δq (τ ))D(τ ),
+
+where δq (τ ) is residual uncertainty among frontier-support observations. If δq (τ ) > 0, then
+
+                                           D̂q (τ ) = Pq (τ ) ≤ D(τ ),
+
+and the implied rate is upward biased:
+                                 1                        1               
+                     r̂q (τ ) = − log Pq (τ ) = rPM (τ ) − log 1 − δq (τ ) ≥ rPM (τ ).
+                                 τ                        τ
+The recovered object is therefore a reduced-form settlement wedge. Remaining residual uncertainty
+biases ASWs upward and makes discount-adjusted calibration an attenuation test rather than exact
+latent-probability recovery.
+
+4.3       Frontier Estimation
+Define the near-certainty frontier Pq (τ ) as the high-quantile envelope of retained upper-tail prices at
+settlement horizon τ . Using a high quantile rather than the raw maximum limits sensitivity to stale
+quotes and single-market outliers.
+    The implied continuously compounded lock-up rate is
+                                                       1
+                                            rq (τ ) = − log Pq (τ ),
+                                                       τ
+
+                                                          6
+with τ measured in days. We report the annualized settlement wedge (ASW) as
+                                                            
+                                 ASWq (τ ) = exp 365 rq (τ ) − 1.
+The curve τ 7→ ASWq (τ ) is a reduced-form required-return term structure for locked prediction-market
+capital.
+   To track calendar-time evolution, we define
+                                      ASWmin (t) = min ASWq,t (τ ),
+                                                     τ ∈T (t)
+
+where ASWq,t (τ ) denotes the date-t frontier-implied annualized settlement wedge at horizon τ , and
+T (t) is the set of observed horizons with sufficient support on date t. Separately, to measure how
+concentrated the frontier-support tail is across markets at a given settlement horizon, we report
+                                                                !−1
+                                                  X
+                                                              2
+                                      Neff (τ ) =     wi (τ )       ,
+                                                       i
+
+where wi (τ ) is market i’s share of observations in the frontier-support tail at horizon τ . Operationally,
+for each horizon bin we compute APYs for all retained observations, select the bottom 5% APY tail,
+count each market’s observations in that tail, and normalize these counts to sum to one. Thus Neff (τ )
+measures the effective number of distinct markets contributing to the low-APY/high-price frontier-
+support tail. This tail is a nearby support diagnostic for the frontier rather than necessarily the exact
+set of observations that determines the maximum-price or 0.1-percentile APY line.
+
+4.4    Calibration Design
+Calibration compares quoted prices with realized frequencies. Each forecast observation consists of
+price Pi,t , horizon τi,t , and outcome Xi , where Pi,t is the midpoint and τi,t is time to realized closeDate.
+We use one snapshot per market-day to limit serial dependence and cluster inference by market.
+Calibration weights are                          p
+                                            wi = max(volumei , 1),
+where volumei is outcome-token volume. All calibration exercises use non-negRisk markets so the
+pricing architecture matches the frontier used to estimate D̂(τ ).
+    The first calibration object is the raw horizon gradient: whether reliability deteriorates with τ
+when prices are used directly. Pooling across maturities is not innocuous because, under settlement
+discounting, the same raw price can correspond to different expected payoffs at different horizons. Be-
+cause midpoint quotes may be stale or wide in sparse long-horizon markets, the calibration diagnostics
+should be read as price-signal diagnostics.
+    The second object is the adjusted horizon gradient. Define
+                                                   (             )
+                                                         Pi,t
+                                        P̃i,t = min 1,             ,
+                                                       D̂(τi,t )
+
+with D̂(τ ) estimated from the non-negRisk near-certainty frontier. The test is whether replacing Pi,t
+with P̃i,t attenuates the raw horizon gradient. This tests whether the estimated settlement component
+explains the maturity pattern in apparent miscalibration. We report both in-sample adjustments and
+event-level cross-fitted specifications, where the frontier is estimated on other events and applied to
+held-out events.
+
+
+5     Results
+This section establishes four empirical facts. First, near-certain contracts trade below par. Second,
+the wedge is maturity-dependent and summarized by a frontier-implied ASW term structure. Eco-
+nomically, the ASW curve is the revealed term structure of compensation required to hold capital
+in delayed-settlement contingent claims. Third, frontier-implied discount curves explain much of the
+raw long-horizon price–frequency gradient. Fourth, market architecture shifts the wedge as predicted
+by capital-efficiency mechanisms. We present these facts in turn, then point to possible exploitation
+strategies in Appendix 9.3.
+
+
+                                                      7
+5.1               Near-Certainty Frontier and Annualized Settlement Wedge
+The near-certainty frontier turns below-par prices into a lock-up compensation object. ASW is the
+reduced-form required return for locked prediction-market capital, bundling opportunity cost, settle-
+ment latency, liquidity, platform risk, and residual uncertainty that survives the frontier filters. We
+document it through the cross-sectional term structure, the lower-tail time series, and external-yield
+comparisons.
+
+Baseline term structure. As defined in Section 4.3, the baseline term structure maps the near-
+certainty frontier into ASW by time-to-settlement. Figure 1 plots the minimum ASW at each horizon
+and the 0.1-percentile ASW as a lower-tail benchmark. Three facts stand out. First, both series are
+positive throughout. Second, ASW falls sharply from the short end, stabilizes by roughly 20 days, then
+rises again, with a long-end hump around 230–260 days. Third, the short end is partly constrained by
+CLOB tick size: a 1.0 ask and 0.999 bid imply a 0.9995 midpoint. The empirical series remain above
+that bound, so the pattern is not merely mechanical. Because hours or days remain at the short end,
+tiny near-par discounts annualize into high ASWs. Appendix 9.3 links this wedge to post-event carry
+strategies with 0.999-style bids held through formal settlement. The curve therefore implies positive,
+maturity-varying compensation, with elevated annualized rates at the short end and a renewed increase
+at longer lock-up horizons.
+          7
+                                                                             min APY
+          6                                                                  0.1 percentile APY
+                                                                             Tick-size implied lower bound
+
+
+
+
+                                                                                                                   Effective Market Count
+                                                                             Effective Market Count
+          5
+
+                                                                                                             102
+APY (%)
+
+
+
+
+          4
+
+
+          3
+
+
+          2
+
+                                                                                                             101
+          1
+
+
+          0
+              0         50       100       150              200       250            300                 350
+                                            Days to settlement
+
+
+Figure 1: Frontier-implied ASW by time to settlement. The figure plots smoothed minimum and
+0.1-percentile ASW across daily contract-level observations. The object is a reduced-form required
+return on locked prediction-market capital. The dashed line marks the CLOB tick-size lower bound of
+0.9995.
+
+
+Time-series evolution of the platform frontier. The platform frontier is summarized by the
+daily lower-envelope statistic ASWmin (t), the lower-tail 0.1-percentile ASW, and the horizon-binned
+support diagnostic Neff (τ ). Figure 2 shows high lower-tail ASWs early in the sample, when the relevant
+frontier-support tail is concentrated, consistent with scarce capital. From late 2024 onward, frontier-
+implied rates compress and the relevant horizon bins show broader effective support: the frontier
+becomes cheaper and less concentrated. The joint movement of the minimum and lower-tail percentile
+rules out a single-observation artifact. Polymarket’s later 4% yield support for long-running markets
+does not produce a comparable upward break. The late sample instead reflects a shift toward shorter
+horizons, changing the economic content of the daily minimum-rate object.
+
+External benchmark comparison. Figure 3 compares Polymarket’s frontier-implied ASW with
+external yields. The relationship is state- and maturity-dependent, so the full-period AAVE correlation
+(r ≈ 0.365) masks distinct regimes. Before the election, when frontier maturities are longer (median
+about 144 days), constant-maturity ASWs co-move positively with AAVE (90-day r = 0.302, 180-day
+r = 0.177). Around the November 5, 2024 U.S. election, the AAVE link weakens, consistent with
+broader participation by less crypto-native traders. Between the election and Polymarket’s 4% yield
+program, ASWs compress and benchmark linkage weakens as support thickens. Afterward, frontier
+
+
+
+                                                     8
+                                                                                          (1)                                                                 (2)
+
+                                        Minimum APY
+                      20.0              0.1 percentile APY
+                                        Effective market count                                                                                                                         250
+                      17.5
+
+
+
+
+                                                                                                                                                                                                 Effective market count
+                      15.0                                                                                                                                                             200
+APY (%)
+
+
+
+
+                      12.5
+                                                                                                                                                                                       150
+                      10.0
+
+                       7.5                                                                                                                                                             100
+
+                       5.0
+                                                                                                                                                                                       50
+                       2.5
+
+                       0.0                                                                                                                                                             0
+
+                         4-01                       4   -05               4   -09                   5 -01                    5-05                 5-09                          6-01
+                2     02                        202                   202                       202                      202                  202                           202
+                                                                                                        Date
+
+
+Figure 2: Time-series evolution of lower-tail frontier-implied ASWs with horizon-binned effective sup-
+port. The figure shows smoothed minimum ASW, 0.1-percentile ASW, and the observation-weighted
+effective market count Neff (τ ) for the bottom 5% APY frontier-support tail. Because Neff (τ ) is com-
+puted by time-to-settlement bin rather than calendar date, it should be read as a concentration diag-
+nostic for the displayed frontier-support tail, not as a pure time-series count of unique markets. Solid
+vertical lines mark (1) the November 5, 2024 U.S. election and (2) the introduction of Polymarket’s
+4% yield program.
+
+
+maturity shifts to the short end (median about 38.5 days), so apparent sign flips mainly reflect com-
+position and microstructure, not a reversal in long-horizon capital pricing. Treasury correlations stay
+weak, and lead–lag tests show no significant directional relationship with AAVE yields. Appendix 9.4
+shows the corresponding unsmoothed daily scatter.
+                                                                                                (1)                                                                   (2)
+
+
+
+
+                             101
+Rate / APY (%, log)
+
+
+
+
+                      6 × 100
+
+
+
+                      4 × 100
+
+
+                      3 × 100             US Treasury 2Y (%)
+                                          AAVE supply (%)
+                                          Polymarket 0.1 percentile APY (%)
+                      2 × 100
+                                  -01                         -05                   -09                        -01                      -05                     -09                           -01
+                             24                       24                        24                           25                       25                      25                            26
+                       20                           20                        20                        20                       20                      20                            20
+                                                                                                                  Date
+
+
+Figure 3: Comparison of external benchmark yields with Polymarket’s lower-tail frontier-implied ASW.
+The figure plots smoothed AAVE supply rates, 2-year U.S. Treasury yields, and Polymarket’s 0.1-
+percentile ASW.
+
+   These results establish a positive, horizon-varying settlement discount in the data. The next
+subsection asks how much of the raw calibration-horizon pattern survives after discount adjustment.
+
+5.2                                 Horizon-Conditioned Price-Signal Distortion
+Using the settlement discount above and the design in Section 4.4, we test whether the raw price–
+frequency gap steepens with settlement horizon and attenuates after discount adjustment. All estimates
+use the non-negRisk structural sample, daily market-level observations, and market-clustered inference.
+
+
+
+                                                                                                         9
+Table 2: Calibration summary for raw and discount-adjusted prices across disjoint settlement-horizon
+buckets. Brier score measures overall forecast error; MSEa measures deviation from the reliability
+diagonal and is the primary calibration diagnostic. Percentage improvements are relative to the raw
+metric.
+
+             Horizon                N         Brier (raw)              Brier (adj)                 % imp.              MSEa (raw)      MSEa (adj)        % imp.
+             0–30 days          194406            0.032310                0.032259                  0.16%                 0.003102       0.003066         1.15%
+             30–60 days         109123            0.063199                0.063031                  0.27%                 0.004041       0.003831         5.20%
+             60–120 days        111181            0.084946                0.084655                  0.34%                 0.003255       0.002865        11.99%
+             120–180 days        50769            0.085622                0.084938                  0.80%                 0.005903       0.005183        12.18%
+             > 180 days          41933            0.106967                0.106310                  0.61%                 0.004916       0.003932        20.02%
+a MSE denotes weighted calibration-gap mean squared error, i.e. squared deviations from the reliability diagonal.
+
+
+
+
+Reliability Diagnostics. Figure 4 separates raw and adjusted reliability. In panel (b), raw longer-
+horizon contracts sit progressively above the 45-degree line, indicating stronger underprediction as
+time-to-settlement rises. In panel (a), discount-adjusted long-horizon reliability based on D̂(τ ) shifts
+materially toward the diagonal. The adjustment absorbs much of the long-horizon price-signal distor-
+tion, especially where the raw settlement wedge is largest.
+                     1.00                                                                                   1.00
+
+
+
+
+                     0.75
+Realized frequency
+
+
+
+
+                                                                                       Realized frequency
+
+
+                                                                                                            0.95
+
+
+
+                     0.50
+
+
+
+                                                                                                            0.90
+
+                     0.25
+                                                                                                                                                       >180 days
+                                                               Raw                                                                                     90–120 days
+                                                               Discount-adjusted                                                                       0–60 days
+                                                               45° line                                                                                45° line
+                     0.00                                                                                   0.85
+                         0.00   0.25           0.50             0.75           1.00                             0.85         0.90               0.95             1.00
+                                       Predicted probability                                                                  Predicted probability
+
+(a) Raw and discount-adjusted reliability for contracts                                (b) Horizon-conditioned reliability for raw near-
+with settlement horizons above 180 days. Observations                                  certainty prices across settlement-horizon buckets.
+are volume-weighted; adjusted prices use the date-                                     Observations are volume-weighted; curves are rolling-
+varying envelope discount D̂(τ ).                                                      mean smooths.
+
+Figure 4: Calibration diagnostics in the near-certainty region using the same non-negRisk dataset,
+daily-midpoint sampling, and volume weighting. Panel (a) shows that discount adjustment moves
+long-horizon reliability toward the 45-degree line. Panel (b) shows that raw reliability deteriorates
+with settlement horizon, matching settlement-induced discounting.
+
+    Table 2 gives the horizon-bucket summary. Raw Brier score deteriorates monotonically with horizon
+(0.0323 in the 0–30 day bucket versus 0.1070 beyond 180 days), so raw prices appear less accurate at
+longer maturities. Discount adjustment improves Brier score only modestly, because Brier score mixes
+calibration error with residual outcome uncertainty. The weighted calibration-gap MSE more directly
+isolates deviations from the reliability diagonal: improvements rise from 1.15% at short horizons to
+20.02% in the longest bucket. Appendix 9.5 visualizes this pattern. The key diagnostic is the maturity
+gradient: adjustment matters most where capital remains locked longest.
+
+Regression Evidence. As a formal complement, we estimate the horizon gradient in the pricing
+wedge. The goal is to summarize the graphical pattern in one coefficient and test whether it survives
+
+
+
+
+                                                                                      10
+Table 3: Tail regression of the pricing wedge on time-to-settlement in the near-certainty sample P ≥
+                                                                     (q)
+0.9. P-values are clustered by market. Adjusted specifications use P̃i,t constructed from date-varying
+frontier-implied discount curves estimated from the minimum, 0.1-percentile, and 0.5-percentile near-
+certainty envelopes. Mean implied ASW reports the average ASW along the corresponding frontier
+curve. The sample contains 154,298 observations across 4,273 market clusters.
+
+ Discount curve              Mean ASW                   β̂    Clustered p-value                  Slope reduction
+ Raw (no adjustment)                  —        0.00016780            3.75 × 10−7                               —
+ Minimum ASW frontier             3.06%        0.00008757                 0.0079                           47.8%
+ 0.1-percentile frontier          4.36%        0.00006686                 0.0425                           60.2%
+ 0.5-percentile frontier          6.89%        0.00002076                 0.5285                           87.6%
+
+
+discount adjustment using frontier-implied curves:
+
+                     Xi − Pi,t = α + βτi,t + εi,t ,
+                                                                      (                      )
+                           (q)                               (q)                  Pi,t
+                    Xi − P̃i,t = αq + βq τi,t + εi,t ,     P̃i,t := min   1,                     ,
+                                                                               D̂q (τi,t )
+
+for frontier choices q ∈ {min, 0.1, 0.5}. All specifications use the near-certainty sample (P ≥ 0.9) and
+market-clustered standard errors. Here τi,t proxies for the latent expected horizon priced ex ante,
+so non-differential proxy noise attenuates β̂ toward zero. Table 3 shows a positive, highly signifi-
+cant raw horizon gradient (β̂ = 0.00016780, p = 3.75 × 10−7 ). The date-varying frontier-implied
+curves then attenuate it monotonically. The minimum-ASW frontier (mean ASW 3.06%) lowers the
+slope to 0.00008757 (47.8%, p = 0.0079); the 0.1-percentile frontier (4.36%) lowers it to 0.00006686
+(60.2%, p = 0.0425); and the conservative 0.5-percentile frontier (6.89%) lowers it to 0.00002076
+(87.6%, p = 0.5285), statistically indistinguishable from zero. Thus discount adjustment reduces the
+horizon gradient by roughly 48–88%, depending on the lower-tail frontier; Appendix 9.6 provides the
+corresponding visualization.
+    Event-level 5-fold cross-fitting in Appendix 9.7 tests whether the frontier is portable across event
+sets: each held-out fold is adjusted using frontiers estimated from other events. Held-out slope reduc-
+tions remain large (56.4–92.9%), so attenuation does not weaken when adjusted events are excluded
+from frontier estimation.
+    Calibration and regression evidence point to the same conclusion: the horizon effect is economically
+consistent with discounting. Frontier-implied curves, not chosen to eliminate the slope, reduce the raw
+maturity gradient by roughly 48–88%; event-level cross-fitting preserves the ordering. A substantial
+share of the long-horizon price–frequency gap therefore reflects settlement-induced pricing of locked
+capital, not only belief error.
+
+5.3     Design-Driven Comparative Statics
+Market design shapes the level and slope of settlement discounting. Convertibility and collateral yield
+determine how quickly capital can be recycled and how costly waiting is. We therefore treat design
+differences as comparative statics of the pricing equation, not shifts in trader rationality.
+
+5.3.1   NegRisk Conversion and Discount Compression
+NegRisk provides the cleanest design comparative static. The key point is that a basket of NO tokens
+can be converted into a deterministic cash-like component plus the complementary YES basket. For
+any subset S of m outcomes in an n-outcome event, Appendix 9.8 derives the payoff identity
+                                   X                      X
+                                       Nk ≡ (m − 1) · 1 +     Yj .
+                                      k∈S                      j ∈S
+                                                                 /
+
+This payoff identity underlies Polymarket’s NegRiskAdapter. The deployed adapter exposes the NO-
+basket-to-complementary-YES conversion direction; at the payoff level, the identity says that the NO
+basket is economically equivalent to (m − 1) par units plus only the residual complementary YES
+
+
+                                                      11
+exposure. Thus conversion concentrates delayed-settlement risk in the residual leg rather than in the
+full NO basket. Let VS (t) denote the time-t value of this NO basket. Since the deterministic component
+is valued at par,                      X                        X
+                             VS (t) :=   P (Nk , t) = (m − 1) +     P (Yj , t).
+                                     k∈S                           j ∈S
+                                                                     /
+                                                               Pn
+Under the reduced-form model P (Yj , t) = pj (t)D(τ ), with      j=1 pj (t) = 1, this becomes
+
+                                                                             X
+                     VS (t) = (m − 1) + 1 − pS (t) D(τ ),         pS (t) :=         pk (t).
+                                                                              k∈S
+
+The empirically relevant case is a tail NO basket: the outcomes in S have been pushed close to
+elimination, so their combined YES probability satisfies pS (t) ≈ 0. Then VSP
+                                                                            (t) ≈ (m − 1) + D(τ ). If
+the m NO tokens are similarly priced, their average price P̄N (τ ; m) := m−1 k∈S P (Nk , t) is
+
+                                            (m − 1) + D(τ )     1 − D(τ )
+                            P̄N (τ ; m) ≈                   =1−           .
+                                                  m                m
+Thus conversion divides the standard binary settlement wedge 1 − D(τ ) across the m nettable NO
+legs. In the largest nettable basket of an n-outcome event, m = n − 1, leaving only one residual YES
+claim and giving the near-certain negRisk benchmark
+
+                                                            1 − D(τ )
+                                    P̄N (τ ; n − 1) ≈ 1 −             .
+                                                              n−1
+Appendix 9.8 gives the full payoff derivation and Appendix 9.9 derives fee-adjusted bounds.
+
+Empirical results. Figure 5 compares the empirical upper envelope of near-certain prices with
+conversion-implied negRisk support lines. The envelope uses weekly 99.9th-percentile raw-price fron-
+tiers by weeks before end. Three patterns match the theory. First, negRisk markets stay closer to
+par than non-negRisk markets across most horizons. Second, within negRisk, events with more linked
+outcomes (e.g., n = 6, 7, 8) lie above smaller events (e.g., n = 3, 4, 5), consistent with stronger net-
+ting. Third, the ordering is clearest at medium and long horizons, where the wedge is largest; near
+maturity, all series converge toward par. Far-tail subgroup lines are noisier as support thins, but the
+central-horizon ordering remains stable.
+    The empirical envelope therefore reproduces the conversion-implied ordering in Figure 5. Econom-
+ically, negRisk turns delayed redemption into a mostly cash-like claim, compressing the settlement
+wedge by construction; compression strengthens with event size. The benchmark treats outcome sets
+as static and tail probabilities as very small; in the appendix we consider augmented negRisk-events,
+non-negligible residual probabilities, conversion fees, and taker fees.
+
+
+
+
+                                                    12
+        1.00                                                                             1.00
+
+
+
+                                                       Theoretical n = 8
+
+
+                                                       Theoretical n = 5
+        0.99                                                                             0.99
+Price
+
+
+
+
+                                                                                 Price
+        0.98                                                                             0.98
+
+
+                    non-negRisk
+                    negRisk                                                                         Polymarket (non-neg Risk; midpoint)
+                    negRisk, N=3,4,5 (combined)                                                     Polymarket (non-negRisk; estimated ask)
+                    negRisk, N=6,7,8 (combined)                                                     Kalshi (non-combinatorial; ask)
+        0.97                                                                             0.97
+               0          10            20        30           40          50                   0         10            20             30     40   50
+                                       Weeks before end                                                                Weeks before end
+
+
+Figure 5: Empirical 99.9th-percentile price fron-                                Figure 6: Empirical 99.9th-percentile price fron-
+tier by weeks before end. Solid lines show trailing                              tier by weeks before end. The zoomed near-
+moving averages of weekly horizon aggregates and                                 par scale highlights a cross-platform comparative
+are truncated where support falls below 50 mar-                                  static: Kalshi remains closer to 1 over most hori-
+kets. Dashed lines show conversion-implied bench-                                zons, consistent with flatter effective lock-up pre-
+marks P̄N (τ ; n) for n = 5 and n = 8 under a con-                               mia.
+stant 4% discount factor.
+
+5.3.2              Yield-Bearing Collateral and Flatter Settlement Premia
+Yield-bearing collateral provides a second design comparative static. Rather than shortening lock-up
+through conversion, it flattens D̂(τ ) itself: if collateral remains productive while awaiting settlement,
+delay is less costly. Near-certain contracts should trade closer to par and imply a flatter ASW term
+structure.
+    Figure 6 compares non-negRisk Polymarket contracts with Kalshi. Visually, Kalshi’s price frontier
+stays closer to par and is flatter across maturities than Polymarket’s. Through Pi,t = Et [Xi ]D(τi,t ),
+that flatter near-par price profile implies a flatter ASW term structure, which is the comparative static
+predicted when collateral earns yield.
+    We interpret the figure as a cross-platform comparative static, not an isolated treatment effect:
+Polymarket and Kalshi differ in users, fees, composition, liquidity, collateral rules, and resolution.
+Read with the cleaner negRisk result, however, the comparison reinforces the design implication:
+convertibility and collateral yield compress the wedge through distinct capital-efficiency channels.
+
+5.4                Trading Exploitation Implications
+The same term-structure logic has trading strategy implications, documented descriptively in Ap-
+pendix 9.3. At the short end, tiny pre-settlement discounts can annualize into large ex post carry
+because only hours or days remain; at the long end, near-certain contracts can temporarily deviate
+from the platform ASW frontier. Both are retrospective exploitations of the same settlement-discount.
+
+
+6              Discussion
+Core interpretation. Our results suggest that prediction markets should be analyzed as joint
+information-aggregation and capital-allocation systems. A collateralized claim is not only a forecast
+about an event; it is also a claim on a delayed, platform-specific dollar. When settlement is delayed
+and collateral is locked, prices embed a funding component tied to time, outside opportunities, liquid-
+ity, oracle risk, and market design. The standard price-as-probability benchmark remains useful, but
+it is incomplete whenever the discount factor varies across maturities or architectures. The central
+implication is that price quality is endogenous to capital efficiency.
+
+
+
+
+                                                                                13
+Implications for calibration. Calibration exercises confound belief quality and funding frictions
+unless settlement horizon is controlled for. A long-horizon claim can trade below its eventual payoff not
+because traders doubt the outcome, but because the payoff is costly to hold until formal redemption.
+This mechanism gives a direct interpretation to the horizon gradients documented above: discount
+adjustment moves long-maturity near-certainty prices closer to realized outcomes because part of the
+raw price–frequency gap is a settlement wedge.
+    Settlement discounting complements rather than replaces behavioral accounts. Favorite–longshot
+bias and other demand-side forces may still affect prices, but they operate in an environment where
+capital is costly to immobilize. The mechanism also gives a concise way to interpret some distributional
+patterns. If near-certain claims are discounted, the corresponding long-shot side can be mechanically
+expensive relative to a discount-adjusted benchmark, and less sophisticated traders may still buy those
+mechanically overvalued long-shot positions. This is consistent with, but does not by itself identify, the
+profit concentration and long-shot losses documented by Akey et al. [AGHM26]. Conversely, sophis-
+ticated participants may earn carry-like returns when they can identify claims that are economically
+safe but formally unsettled, subject to liquidity, fees, and resolution-rule risk.
+
+Capital efficiency as a market-design variable. The most direct design implication is that
+platforms can improve pricing by lowering locked collateral amounts. Conversion is one lever: by
+shortening effective lock-up, negRisk compresses the settlement wedge, especially in large outcome
+sets and when conversion frictions are low [Pol23].
+    Yield-bearing collateral attacks the same wedge from the other side by reducing the opportunity
+cost of lock-up. Kalshi’s APY policy and Polymarket’s selected holding-rewards program are therefore
+naturally read as market-design responses to long-horizon pricing deterioration [Kal26a, Pol26b]. The
+cross-platform evidence is only suggestive, because platforms differ along many dimensions, but it
+is directionally consistent with the model: when collateral or open positions earn yield, the implied
+ASW curve should flatten. For decentralized CTF-style markets, non-rebasing yield-bearing collateral
+provides a clean implementation route because it preserves a stable accounting unit while allowing
+yield to accrue in the background; TrueO’s TYD is one example of this approach [Tru26a, Tru26b].
+    Polymarket’s targeted 4% rewards also have a possible unintended effect. If traders can earn
+the reward by holding both YES and NO in eligible long-running markets, the resulting complete-set
+position becomes a lower-risk platform outside option than marginal exposure to a near-certain frontier
+claim. Rational traders may then require non-rewarded settlement claims to clear a higher implied
+ASW, widening rather than compressing the platform-wide wedge. We do not yet see this clearly in
+recent data, but the mechanism makes targeted yield support potentially counterproductive.
+    The broader tradeoff is that yield support is visible and easy to understand, but can subsidize
+positions whose settlement wedge is already small. This is especially relevant for Polymarket negRisk
+markets: because conversion already recycles capital, subsidizing them is not necessary if the goal is
+simply to offset the cost-of-capital effect. Support is more valuable where collateral remains fully locked.
+Conversion is more targeted because it compresses the wedge by construction, but its effectiveness
+depends on fees. Taker fees and conversion fees widen convergence bands, while low-friction conversion
+makes the synthetic collateral channel stronger. From a protocol-design perspective, the relevant
+question is how cheaply the market can recycle capital while preserving credible settlement.
+
+Limits of interpretation. The empirical objects in this paper are reduced-form wedges, not a full
+structural decomposition of required returns. Persistent upper-tail prices minimize residual uncer-
+tainty, but do not eliminate it; some near-certain claims may still contain event risk. Midpoint prices
+may be stale or non-executable in thin markets, especially at longer horizons. Realized settlement
+time is an observable proxy for the expected settlement horizon priced by traders at the time of trade.
+Finally, cross-platform comparisons should be read as comparative statics rather than causal treat-
+ment effects, since platforms differ in users, fees, regulation, collateral rules, liquidity, and resolution
+procedures.
+    The broader conclusion is simple: prediction markets are pricing systems under collateral con-
+straints. Their prices aggregate information, but they do so through contracts that must be funded,
+held, and eventually redeemed. Accounting for that financing environment is therefore necessary for
+calibration, cross-platform comparison, and market-design evaluation.
+
+
+
+                                                    14
+7    Related Work
+Our paper sits at the intersection of prediction-market interpretation, cost-of-capital pricing, and
+collateral-based valuation. The standard price-as-probability mapping remains our benchmark, but
+delayed settlement and locked collateral make the observed price a discounted expected payoff rather
+than a pure probability signal.
+    Wolfers and Zitzewitz [WZ04] establish the canonical frictionless benchmark: under risk-neutral,
+or approximately risk-neutral, conditions, winner-take-all prices can be interpreted as market-implied
+probabilities. Manski [Man06] provides a different critique, showing that heterogeneous beliefs and
+budget constraints can prevent market price from identifying mean belief. Both papers clarify the
+belief-to-price mapping.
+    The closest direct prediction-market predecessor is Page and Clemen [PC13]. They document
+calibration distortions and horizon effects with explicit attention to time to expiration, opportunity
+costs, and participation/no-trade regions. Their Intrade setting makes it difficult to separate event
+uncertainty, expiration horizon, platform costs, and settlement/redeemability frictions. By contrast,
+realized settlement timestamps and persistent near-certainty frontiers allow us to recover a discount
+curve D̂(τ ) more directly and interpret the remaining horizon pattern as a settlement wedge.
+    Grant, Johnstone, and Kwon [GJK19] provide the closest cost-of-capital lens within prediction-
+market theory. They model prediction contracts as risky assets with required returns, producing a
+belief- and investor-specific discount that can rationalize favorite–longshot distortions. Our mechanism
+is complementary but different: the wedge we study is infrastructure- and horizon-specific, generated
+by delayed redemption and collateral lock-up. Relative to their framework, our contribution is to
+identify this settlement wedge in field data, measure its term structure, and show how market design
+compresses or amplifies it.
+    Outside prediction markets, collateralized-derivatives research provides a useful finance anchor.
+Johannes and Sundaresan [JS07] show that collateralization and mark-to-market conventions alter
+discounting and generate a time-varying cost-of-collateral term structure, while Fujii, Shimada, and
+Takahashi [FST10] show that collateral remuneration and form are not valuation-neutral. The key
+analogy is empirical as well as conceptual: a latent collateral-cost component can be recovered from
+market prices and is economically meaningful. We apply this financing logic to prediction markets by
+recovering a latent settlement wedge from near-certain prices with realized oracle-finalization horizons.
+    Finally, recent simulation evidence by Maresca [Mar26] provides complementary support for the
+same mechanism. In a controlled market experiment, Maresca studies whether remunerating open
+positions mitigates long-horizon distortions and finds that interest-bearing positions improve partic-
+ipation and price accuracy. Our contribution is different in both object and setting. Rather than
+estimating the effect of paying interest in a designed environment, we use field data to recover the
+settlement discount embedded in observed prices, trace its horizon profile using realized settlement
+time, and compare market architectures with different capital-efficiency properties. Maresca there-
+fore provides intervention evidence on the effect of remunerating locked capital, whereas we provide a
+valuation-based interpretation of prices under delayed settlement. The similarity in direction between
+Maresca’s roughly 83% mitigation estimate and our finding that a conservative 0.5-percentile frontier
+adjustment shrinks the near-certainty horizon gradient by about 88% is suggestive, but it should not
+be read as an replication, since the underlying estimands differ.
+
+
+8    Conclusion
+This paper identifies settlement-induced discounting as a measurable pricing component in collater-
+alized prediction markets. The standard price-as-probability benchmark remains useful, but in these
+markets observed prices are discounted probabilities rather than frictionless probabilities: they are
+prices of delayed contingent claims. When formal redemption is delayed, prices combine beliefs about
+outcomes with settlement delay, locked-capital opportunity cost, liquidity demand, and residual plat-
+form or oracle risk. This component helps account for long-horizon underpricing, post-event carry, and
+maturity-dependent calibration patterns without treating them as purely informational or behavioral
+errors.
+    Empirically, we recover settlement-implied discount curves from persistent near-certain contracts
+and convert them into annualized settlement wedges. Discount adjustment reduces the near-certainty
+
+
+                                                   15
+horizon gradient by roughly 48–88%, showing that a large share of the raw maturity pattern reflects a
+priced settlement wedge rather than forecast error alone. The horizon structure also links the long and
+short ends of the market. Distant near-certain claims trade below par; near resolution, small residual
+discounts can annualize into large carry.
+    Market design is first-order for this pricing component. NegRisk conversion and yield-bearing
+collateral compress the wedge through distinct capital-efficiency channels: conversion recovers part of
+the position as synthetic collateral, while yield reduces the opportunity cost of lock-up. The cross-
+design evidence is consistent with these comparative statics, even though it should not be read as a
+standalone treatment effect.
+    For researchers and platform designers, the implication is straightforward: evaluation frameworks
+should separate information aggregation from funding frictions. Apparent calibration errors can partly
+reflect financial architecture rather than bad forecasting. Calibration and efficiency claims should be
+maturity-conditioned, and interventions should target capital efficiency directly—through collateral
+yield, conversion-friendly market structure, and microstructure choices near par. The broader contri-
+bution is an empirical framework for measuring how settlement mechanics and protocol architecture
+enter prices in modern prediction-market infrastructure.
+
+
+Acknowledgements
+The complete dataset, including all transient transformations and intermediate processing steps, as
+well as the source code used for the analysis, will be published after publication.
+
+
+9      APPENDIX
+9.1      Sample Construction and Coverage
+Table 4 summarizes how the empirical sample is constructed from the full Polymarket event universe.
+The table separates the broad eligibility screen from the near-certainty screen used for identification.
+
+                                 Table 4: Stage-level sample construction and coverage.
+Stage                   Restriction                                      Events           Markets     negRisk markets     Price obs.   Market-days
+Full universe           Full Polymarket crawl                   141,848 (100.0%)   323,342 (100.0%)      98,186 (30.4%)          n/a            n/a
+Eligible CLOB sample    Volume > 100, > 2 weeks, CLOB history      10,608 (7.5%)     62,291 (19.3%)      41,439 (66.5%)    4,647,145      1,473,282
+Near-certainty sample   Seven-day upper-tail midpoint screen        4,483 (3.2%)     36,349 (11.2%)      27,601 (75.9%)    3,712,775      1,181,226
+
+
+
+    The full universe is collected from active, closed, and archived Gamma event documents. The
+eligible CLOB sample is a coverage and activity screen: it keeps markets with positive volume, open
+intervals longer than two weeks, and usable order-book histories. The near-certainty sample then
+applies the identification screen, requiring a YES or NO midpoint of at least 0.90 for seven consecu-
+tive daily snapshots from hourly quote data. Price observations are valid hourly YES/NO midpoint
+observations; market-days are distinct (event, market, UTC date) observations with positive remain-
+ing settlement horizon. Event and market percentages are relative to the full universe, and negRisk
+percentages are row shares; the filters raise the negRisk share from 30.4% to 75.9%, consistent with
+convertible structures being common among longer-duration markets where capital lock-up is salient.
+
+9.2      Manual Validation of Frontier-Support Observations
+The key identification concern is horizon-correlated residual uncertainty: a long-horizon upper-tail
+contract may trade below par because the outcome is not fully certain, not only because settlement
+is delayed. The main analysis addresses this through persistent frontier selection and economically
+resolved but unsettled windows. Table 5 below is therefore a plausibility check: it shows that rep-
+resentative frontier-support observations involve externally resolvable states where residual event risk
+appears small relative to the observed discount.
+
+
+
+
+                                                                        16
+         Table 5: Manual validation examples for near-certainty frontier-support observations.
+
+Market                               Class                  Validation rationale
+U.S. CPI ≥ 8.1% / 10.1% in 2025      Objective   thresh-    External BLS threshold; realized inflation was far below
+                                     old                    the cutoff, so residual uncertainty is small relative to the
+                                                            observed discount.
+Is Earth flat?                       Low-plausibility       Externally resolvable factual proposition; residual uncer-
+                                                            tainty is plausibly negligible relative to the observed dis-
+                                                            count.
+Will Jesus Christ return in 2025?    Low-plausibility       Date-specific low-plausibility proposition; useful as a stress-
+                                                            case diagnostic for non-informational demand at the upper
+                                                            frontier.
+U.S. defaults on debt by 2027?       Benchmarkable tail     Externally assessable sovereign credit event; CDS spreads
+                                     event                  provide an outside benchmark for residual default risk.2
+
+
+
+
+9.3     Supplementary Strategy Evidence
+This appendix focuses on short-horizon liquidity-demand carry. Once the real-world event is eco-
+nomically resolved, a winning claim is close to a delayed $1 payoff. Holders who want immediate
+balance-sheet release may sell slightly below redemption value, while buyers earn carry for warehous-
+ing the remaining oracle and settlement latency. The price discount can be only a few basis points, but
+annualization over hours or days can be large; the spread need not vanish instantly because settlement
+is non-instantaneous, inventory is balance-sheet intensive, and near-par quoting is discretized by tick
+size.
+    The object below is not buying high-probability contracts quoted at 0.999: it is a settlement-
+liquidity trade in economically resolved claims. The next segment defines that screen.
+
+9.3.1    Operational Definition and Screen
+We define bonding trades narrowly as post-event settlement-liquidity trades: the economic outcome is
+no longer in doubt, oracle finalization and redemption are still pending, and the orderbook contains
+bids for the winning claim at 0.999 but no asks below par. This is not the common Polymarket use of
+“bonding” for buying any high-probability share.
+    Operationally, we fetch the latest 1,500 trades for each market in the full Polymarket universe and
+search for post-event regions with closed status, no active dispute, settlement after event end, and
+a midpoint near 0.9995. Such a midpoint corresponds to bid-side liquidity around 0.999 and an ask
+effectively at 1.000: traders cannot buy the claim cheaply from the book, but holders can sell certain
+shares into available bids for immediate cash. We retain fills consistent with this sell-into-bid region
+and compute carry from the discount to redemption value over the observed time to settlement.
+
+9.3.2    Market Timeline and Post-Event Carry Window
+Figure 7 presents a case study of Polymarket’s event “Will Russia capture Kostyantynivka by August
+31?”3 The contract asked whether Russia would capture the Kostyantynivka railroad station by August
+31, 2025 at 11:59 PM ET. It resolved as NO through Polygon UMA Optimistic Oracle V24 after a
+September 1, 2025 proposal and settlement later the same morning.
+    The figure aligns trades with the relevant information update, market close, and oracle settlement.
+The shaded region is the case-study carry window: it starts at the final transition to a midpoint of
+0.9995 and ends at oracle settlement. Before this window, trades still reflect ISW battlefield updates
+and two-sided price discovery. Inside it, outcome uncertainty is effectively gone and the book is bid
+near 0.999 with asks at par: holders can sell certain NO shares into passive bids for immediate cash,
+while liquidity providers warehouse the remaining settlement latency.
+   2 For example, U.S. sovereign CDS spreads during the sample period were on the order of roughly 15 basis points,
+
+providing an external market-based proxy for residual default risk [Wor26].
+   3 Polymarket market page: https://polymarket.com/event/will-russia-capture-kostyantynivka-by. The market
+
+used the ISW Ukraine map as the primary resolution source, with DeepStateMap or credible reporting as fallbacks if
+needed. A bulletin-board clarification required qualifying ISW shading to persist through the next full ISW daily update
+cycle and excluded temporary map glitches and infiltration-only shading.
+   4 UMA     settled oracle record:          https://oracle.uma.xyz/settled?project=Polymarket&transactionHash=
+0x3b7eef4440ae5a1c6d7c87a02d32fe460aee93849666b345c33582b97921921e&eventIndex=9.
+
+
+                                                           17
+                             1.000
+                                              Market buy
+                                              Market sell
+                                              No price
+Price (No token in $, log)   0.998
+                                                                                                                                                       ISW/CTP
+                                                                                                                                                       update
+
+                             0.996                                                                                                                               End
+                                                                                                                                                                 Date
+
+                                                                                                                                                                        Settled
+                             0.994
+                                                                                                                                                                        Time
+
+
+
+
+                             0.992
+
+
+
+                                104
+
+
+                                103
+         Trade Size ($, log)
+
+
+
+
+                                102
+
+
+                                101
+
+
+                                100
+
+
+                               10−1
+
+                                        :00          :00      :00     :00        :00        :00            :00        :00             :00        :00           :00
+                                      14           20       02      08      14         20             02         08              14         20              02
+                                                                                        Time (ET)                                                         2025-Sep-01
+
+
+
+Figure 7: Post-event trading in the Polymarket contract “Will Russia capture Kostyantynivka by
+August 31?” The upper panel plots the NO-token price around the relevant milestones; the lower
+panel plots trade size on a log scale.
+
+9.3.3                                      Cross-Sectional Bonding Evidence
+The aggregate evidence characterizes the delay between the scheduled EndDate and official resolution.
+This timing is not known ex ante: markets can be economically resolved while claims remain non-
+redeemable, because after EndDate they must still wait for oracle finalization. Under the undisputed
+optimistic-oracle path, resolution takes two hours, while disputes can extend the interval. Figure 8
+shows the distribution of official resolution times relative to EndDate. Most markets resolve on the
+same day as their EndDate, indicating that the typical post-EndDate wait is short even though the
+exact resolution time is uncertain beforehand.
+
+
+                               105
+Number of markets (log).
+
+
+
+
+                               104
+
+
+
+
+                               103
+
+
+
+
+                               102
+
+
+
+
+                               101
+
+
+
+
+                                                  −40                −20                          0                         20                              40
+                                                                            Resolution relative to endDate (days)
+
+
+Figure 8: Distribution of remaining settlement horizons for identified bonding trades. The figure shows
+when short-horizon settlement-liquidity provision occurs in the screened activity.
+
+                                Figure 9 shows the aggregate scale of settlement-liquidity provision in the short-horizon carry
+
+
+                                                                                         18
+screen. It reports both the open interest associated with the screened activity and the profits earned
+by the identified actors over time.
+                           $250k
+                                      0x751a2b86ca...
+                                      0xee00ba338c...
+                           $200k      0xfc25f141ed...
+                                      0xa9650fe430...
+Cumulative profit
+
+
+
+
+                                      0xd189664c53...
+                           $150k      0x9a753d1206...
+                                      0x9b979a0656...
+                                      0xa7ec2d5ce6...
+                           $100k      0xa49becb692...
+                                      0x336151559e...
+                                      Other
+                            $50k
+
+
+
+                             $0
+
+
+
+
+                           $30M
+  Biweekly open interest
+
+
+
+
+                           $25M
+
+
+                           $20M
+
+
+                           $15M
+
+
+                           $10M
+
+
+                            $5M
+
+
+                             $0
+                               -10             -12             -02             -04             -06              -08           -10           -12
+                             24              24              25           25              25               25            25            25
+                           20           20              20              20            20                 20           20             20
+                                                                                     Date (UTC)
+
+Figure 9: Settlement-liquidity provision in the short-horizon carry screen. The top panel shows stacked
+carry-screen profit; the lower panel shows bi-weekly open interest in the screened activity.
+
+   Table 6 provides the corresponding actor-level summary for the largest identified liquidity providers
+in the short-horizon carry screen, sorted by total carry profit. The large annualized figures arise
+mechanically from scaling very small nominal spreads over holding periods often measured in hours.
+
+                           Table 6: Descriptive, retrospective summary of top short-horizon settlement-liquidity providers.
+
+             Address                 P&L ($)         # Trades        Median Profit (%)a              Median Profit ($)        Median hold (hours)
+             0x751a                   23616.35          34994                     531.67                     0.040000                       1.0644
+             0xee00                   15805.16          15297                     428.85                     0.068490                       2.0044
+             0xfc25                    9994.85           9649                     527.45                     0.039740                       1.5856
+             0xa965                    9113.03          24440                     750.11                     0.047515                       0.7786
+             0xd189                    9023.79          22225                     565.67                     0.043040                       1.0822
+             0x9a75                    8501.08           9613                     511.37                     0.042000                       1.7950
+             0x9b97                    8345.02          10340                     441.72                     0.058820                       1.9799
+             0xa7ec                    6924.55          11256                     446.03                     0.040000                       1.5369
+             0xa49b                    6537.72           6089                     538.01                     0.041810                       1.6033
+             0x3361                    6092.94          12988                     483.59                     0.040350                       1.5911
+a Percentage column reports holding-time-adjusted annualized profit; it annualizes small nominal spreads over short
+
+holding periods and should not be read as a long-horizon return.
+
+
+    Figure 10 adds two descriptive views of the screened bonding trades. The scatter plot relates total
+profit per market, for the top 100 bonding-trade makers, to the number of bonding-trade makers active
+in that market. The histogram reports the distribution of bonding-trade APYs: each bin is an APY
+
+
+                                                                                     19
+range and its height counts how many trades fall in that range. The median bonding-trade APY is
+6.22%, while the mean is 29.08%.
+
+                                                                                                                                                            105                                           Median = 6.22
+                                                                                                                                                                                                          Mean = 29.08
+Number of bonding-trade makers
+
+
+
+
+                                                                                                                                                            104
+
+                                 102
+
+
+
+
+                                                                                                                                         Number of trades
+                                                                                                                                                            103
+
+
+
+
+                                                                                                                                                            102
+
+                                      1
+                                 10
+
+                                                                                                                                                            101
+
+
+
+
+                                                                                                                                                            100
+
+                                               10   1
+                                                                                                        10   2
+                                                                                                                               10   3                         10−2   10−1     100        101     102       103      104
+                                               Total profit per market (USD)                                                                                           APY per bonding-trade (bin, annualized).
+
+(a) Total profit per market and number of bonding- (b) Bonding-trade APY distribution. Histogram bins
+trade makers for the top 100 bonding-trade makers. are APY ranges; counts are numbers of trades.
+
+Figure 10: Additional descriptive views of settlement-liquidity provision. The left panel plots total
+profit per market against the number of bonding-trade makers active in each market. The right
+panel shows the frequency distribution of bonding-trade APYs for the top 100 bonding-traders by
+transaction-count; the median is 6.22% and the mean is 29.08%.
+
+
+9.4                                       Supplementary AAVE–ASW Comparison
+Figure 11 visualizes the unsmoothed daily relation between external DeFi yields and Polymarket
+frontier-implied ASWs across market regimes.
+
+                                                                                                      Until US election 2024
+                                                                                                      Election to 4% intro
+                                                                                                      After 4% intro
+                                                        Polymarket 0.1 percentile APY (%)
+
+
+
+
+                                                                                            101
+
+
+
+
+                                                                                                  4 × 100         6 × 100                         101                          2 × 101
+                                                                                                                               AAVE variable rate (%)
+
+
+Figure 11: Unsmoothed daily scatter of annualized AAVE variable supply rates and Polymarket daily
+0.1-percentile frontier-implied ASWs. Colors distinguish the pre-election period, the post-election/pre-
+yield-program period, and the period after Polymarket’s 4% yield program. The comparison is de-
+scriptive: the two series reflect different liquidity, settlement, and risk structures rather than a direct
+arbitrage spread.
+
+
+
+                                                                                                                                        20
+   The scatter reinforces the interpretation from the main text: the relation between external fund-
+ing benchmarks and frontier-implied ASWs is noisy, regime-dependent, and not reducible to stable
+arbitrage parity.
+
+9.5                Supplementary Calibration Visualization
+
+                         Raw                                                                       0.006     Raw
+                0.10     Discount-adj.                                                                       Discount-adj.
+
+                                                                                                   0.005
+
+
+
+
+                                                                             Calibration-gap MSE
+                0.08
+                                                                                                   0.004
+  Brier score
+
+
+
+
+                0.06
+                                                                                                   0.003
+
+
+                0.04
+                                                                                                   0.002
+
+
+                0.02                                                                               0.001
+
+
+                0.00                                                                               0.000
+                       0–30      30–6
+                                         0
+                                                 60–1
+                                                     20
+                                                           120–
+                                                               180   >18
+                                                                        0                                  0–30      30–6
+                                                                                                                         0
+                                                                                                                                 60–1
+                                                                                                                                     20
+                                                                                                                                           120–
+                                                                                                                                               180   >18
+                                                                                                                                                        0
+
+                                             Horizon bucket (days)                                                           Horizon bucket (days)
+
+
+Figure 12: Graphical counterpart to Table 2. Raw Brier scores worsen with settlement horizon.
+Discount adjustment changes Brier scores only modestly, but more clearly reduces calibration-gap
+MSE, especially at longer horizons.
+
+Figure 12 clarifies why calibration-gap MSE is the more mechanism-sensitive diagnostic: settlement
+discounting primarily affects reliability, whereas Brier scores also reflect residual outcome uncertainty.
+
+
+
+
+                                                                            21
+9.6                               Maturity-Gradient Attenuation
+
+                                                        Raw (Y − P) (no discount)                                                                      Price adjusted for min APY
+                                0.08       Binned mean                                                                          0.08       Binned mean
+                                           β ̂ = 0.000168                                                                                  β ̂ = 0.000088
+
+
+
+
+                                                                                                  Adj. Wedge (min-frontier)
+                                0.06                                                                                            0.06
+  Raw Wedge
+
+
+
+
+                                0.04                                                                                            0.04
+
+
+
+                                0.02                                                                                            0.02
+
+
+
+                                0.00                                                                                            0.00
+
+
+
+                               −0.02                                                                                           −0.02
+                                       0    50       100      150     200    250     300   350                                         0    50       100      150     200    250     300   350
+                                                            Days to settlement                                                                              Days to settlement
+
+                                                 Price adjusted for 0.1 percentile APY                                                           Price adjusted for 0.5 percentile APY
+                                0.08       Binned mean                                                                          0.08       Binned mean
+                                           β ̂ = 0.000067                                                                                  β ̂ = 0.000021
+  Adj. Wedge (0.1%-frontier)
+
+
+
+
+                                                                                                  Adj. Wedge (0.5%-frontier)
+                                0.06                                                                                            0.06
+
+
+
+                                0.04                                                                                            0.04
+
+
+
+                                0.02                                                                                            0.02
+
+
+
+                                0.00                                                                                            0.00
+
+
+
+                               −0.02                                                                                           −0.02
+                                       0    50       100      150     200    250     300   350                                         0    50       100      150     200    250     300   350
+                                                            Days to settlement                                                                              Days to settlement
+
+
+Figure 13: Binned visualization of the regression specifications corresponding to Table 3. The panels
+plot the raw wedge Xi − Pi,t and the adjusted wedges using date-varying discount curves estimated
+from the minimum-ASW, 0.1-percentile, and 0.5-percentile near-certainty frontiers. Dots are binned
+means over horizon intervals up to 365 days, while red lines are OLS fits estimated on the full sample.
+Standard errors are clustered by market.
+
+Figure 13 visualizes the maturity-gradient attenuation underlying Table 3. The raw specification
+shows that longer-horizon near-certain contracts trade farther below eventual payoff, consistent with
+settlement-induced discounting increasing with horizon. The discount-adjusted specifications progres-
+sively flatten the gradient; attenuation increases monotonically as the lower-tail frontier is estimated
+more conservatively, with the 0.5-percentile frontier producing an adjusted slope statistically indistin-
+guishable from zero.
+
+9.7                               Event-Level Frontier Portability
+A potential concern with the attenuation exercise is that the estimated discount curve D̂(τ ) is itself
+horizon-shaped and estimated from near-certain observations in the same structural environment.
+A curve estimated from that environment may mechanically attenuate the same horizon pattern it
+summarizes. We therefore repeat the main wedge regression using event-level cross-fitted discount
+curves: events are split into five folds, each frontier is estimated on the other four folds, and the
+resulting curve is applied only to held-out events before pooling the adjusted observations.
+
+
+
+
+                                                                                                 22
+Table 7: All-event and held-out-event attenuation of the near-certainty horizon gradient. The raw
+slope is β̂raw = 0.00016780. Adjusted prices are capped at one after frontier adjustment. P-values are
+clustered by market.
+
+         Specification       Frontier          Adjusted slope           Slope reduction   p-value
+         All events          Minimum               0.00008757                     47.8%     0.0079
+         All events          0.1 percentile        0.00006686                     60.2%     0.0425
+         All events          0.5 percentile        0.00002076                     87.6%     0.5285
+         Held-out events     Minimum                  0.000073                    56.4%      0.026
+         Held-out events     0.1 percentile           0.000055                    67.2%      0.094
+         Held-out events     0.5 percentile           0.000012                    92.9%      0.717
+
+    The held-out-event estimates are the key portability test. Frontiers estimated from other event
+sets reduce the held-out horizon gradient by 56.4% to 92.9%, slightly more than the corresponding all-
+event adjustments. Because attenuation does not weaken when the adjusted events are excluded from
+frontier estimation, the frontier is more consistent with a common platform-level settlement component
+than a purely same-sample statistical artifact.
+
+9.8    Structural negRisk Payoff Identity
+Claim (negRisk payoff identity). Consider one event with n mutually exclusive and exhaustive
+outcomes and realized outcome ω ∈ {1, . . . , n}. Let
+                             Yk (ω) = 1{ω = k},       Nk (ω) = 1 − 1{ω = k}.
+For any subset S ⊆ {1, . . . , n} with cardinality m = |S|, the NO-basket satisfies the exact payoff
+equivalence                          X                     X
+                                        Nk ≡ (m − 1) · 1 +    Yj .                               (1)
+                                       k∈S                       j ∈S
+                                                                   /
+
+Equation (1) decomposes a NO basket into a deterministic component (m − 1)1 and a residual YES
+basket on the complementary outcomes. This identity underlies negRisk conversion: it allows an
+economically equivalent position to be transformed into cash-like collateral plus only the remaining
+complementary outcome exposure, compressing the capital that remains locked until settlement. In
+the common case m = n − 1, the residual exposure is a single YES claim.
+                        P
+Proof.   Define ΠS :=       k∈S Nk . Its payoff is
+                           X
+                ΠS (ω) =         (1 − 1{ω = k}) = m − 1{ω ∈ S} = (m − 1) + 1{ω ∈
+                                                                               / S}.
+                           k∈S
+
+Since outcomes are mutually exclusive and exhaustive,
+                                                  X
+                                      1{ω ∈/ S} =     Yj (ω).
+                                                          j ∈S
+                                                            /
+
+Substitution gives Equation (1). □
+
+9.9    Fee-Adjusted negRisk Conversion Bounds
+Equation (1) is an exact payoff identity. Conversion fees do not change that identity, but they reduce
+the net cash-like and residual YES outputs. The result is an idealized conversion-implied lower bound.
+
+Exact fee perturbation. Let ϕc ∈ [0, 1) denote the cash-leg fee rate and ϕy ∈ [0, 1) the YES-leg
+fee rate. A conversion of the NO basket {Nk }k∈S with |S| = m yields net outputs
+                           X                                          X
+                               Nk −→ (m − 1)(1 − ϕc ) · 1 + (1 − ϕy )   Yj .                 (2)
+                            k∈S                                             j ∈S
+                                                                              /
+
+In bips-based implementations, a single parameter maps to ϕ = feeBips/FEE DENOMINATOR; when the
+split is unknown, ϕc = ϕy = ϕ is the reduced-form case.
+
+
+                                                     23
+Reduced-form price bound. Let P (Nk , t) and P (Yj , t) denote time-t prices and normalize USDC
+to one. Abstracting from execution frictions other than conversion fees, buying the NO basket and
+converting gives       X                                            X
+                          P (Nk , t) ≥ (m − 1)(1 − ϕc ) + (1 − ϕy )   P (Yj , t).              (3)
+                                      k∈S                                                     j ∈S
+                                                                                                /
+
+Under thePreduced-form settlement-discount model P (Yj , t) = pj (t)D(τ ), near-eliminated subsets with
+pS (t) := k∈S pk (t) ≈ 0 satisfy
+                           X
+                                P (Nk , t) ≳ (m − 1)(1 − ϕc ) + (1 − ϕy )D(τ ).                     (4)
+                                            k∈S
+
+
+Canonical n-market line. In the common case m = n − 1, let P̄N (τ ; n) denote the average price
+of the n − 1 NO legs in the basket. Equation (4) gives the fee-adjusted conversion-implied line
+                                                                (n − 2)(1 − ϕc ) + (1 − ϕy )D(τ )
+                                             P̄N (τ ; n) ≳                                        .                          (5)
+                                                                             n−1
+Relative to the fee-free line [(n−2)+D(τ )]/(n−1), fees lower the price floor by [(n−2)ϕc +ϕy D(τ )]/(n−
+1) and therefore raise the annualized implied yield.
+
+Short-horizon implication. A first-order expansion near par clarifies the maturity dependence of
+fees. With D(τ ) ≈ 1 − rτ , the approximate continuously compounded implied rate is
+                                                                       r    (n − 2)ϕc + ϕy
+                                                        rimp (τ ) ≈       +                .                                 (6)
+                                                                      n−1      (n − 1)τ
+The first term is the compressed settlement-discount rate; the second is the fee term. Because the fee
+term scales as 1/τ , conversion fees matter disproportionately at short maturities, where small price
+wedges annualize sharply.
+        1.00
+
+
+
+
+        0.99                                                                                                     n=8
+
+
+
+                                                                                                                 n=5
+Price
+
+
+
+
+        0.98
+
+
+
+
+                   n = 3 (fee-free)                                                                              n=3
+
+        0.97       n = 5 (fee-free)
+                   n = 8 (fee-free)
+                   n = 3 (φ_c = φ_y = 1%)
+                   n = 5 (φ_c = φ_y = 1%)
+                   n = 8 (φ_c = φ_y = 1%)
+        0.96
+               0              50                  100                 150              200           250   300         350
+                                                                            Days before end
+
+
+Figure 14: Fee-adjusted theoretical negRisk price floors. Solid colored curves show fee-free conversion-
+implied bounds for events with n mutually exclusive outcomes; dashed colored curves set ϕc = ϕy = 1%.
+Larger n and lower fees move the floor closer to par.
+
+    Figure 14 isolates the fee channel in the negRisk mechanism. A NO basket converts into a cash-like
+component, subject to successful conversion and settlement, plus a residual YES claim. As n rises, the
+residual exposure becomes smaller relative to the cash-like part and the bound moves closer to par.
+Fees relax this idealized lower bound: the cash-leg fee loads on the deterministic component, while the
+YES-leg fee loads only on the discounted residual claim. In Polymarket’s deployed NegRiskAdapter,
+a single market-specific feeBips parameter is applied to both outputs of conversion, making the
+symmetric case ϕc = ϕy = ϕ the closest reduced-form representation.5
+        5 Polymarket NegRiskAdapter repository: https://github.com/Polymarket/neg-risk-ctf-adapter.
+
+
+
+
+                                                                              24
+9.10      Taker-Fee-Adjusted Execution Bounds
+The previous subsection studies fees charged inside the negRisk adapter. A separate friction arises
+before conversion: if the trader acquires the required legs with marketable orders, Polymarket taker
+fees raise the effective acquisition cost. This lowers the nominal posted-price bound at which the
+conversion trade breaks even.
+    For politics markets, let the taker-fee rate be f = 0.04 [Pol26c]. A marketable trade at price p pays
+per-share fee f p(1 − p), so the effective acquisition price is
+
+                                               peff = p + f p(1 − p).
+
+In a near-tail conversion, the same fee formula can be read as applying to a low-priced YES leg
+near p ≈ 0.01, or equivalently to the complementary NO leg near 1 − p ≈ 0.99. The traded-leg
+interpretation changes, but the fee schedule is symmetric in p and 1 − p. The per-share taker fee is
+therefore approximately
+                              f p(1 − p) ≈ 0.04 · 0.01 · 0.99 ≈ 0.000396.
+   For a basket S with |S| = m, the taker-executable conversion bound is
+         X                                                                              X
+             [P (Nk , t) + f P (Nk , t)(1 − P (Nk , t))] ≥ (m − 1)(1 − ϕc ) + (1 − ϕy )   P (Yj , t).
+           k∈S                                                                         j ∈S
+                                                                                         /
+
+Rearranging gives the nominal posted-price condition
+       X                                             X              X
+           P (Nk , t) ≥ (m − 1)(1 − ϕc ) + (1 − ϕy )   P (Yj , t) −   f P (Nk , t)(1 − P (Nk , t)).
+          k∈S                                               j ∈S
+                                                              /            k∈S
+
+   In the canonical case m = n − 1, using the near-tail approximation P (Nk , t) ≈ 0.99, the average
+nominal NO-price bound becomes
+                                                      (ϕ)
+                                P̄Ntaker (τ ; n) ≳ P̄N (τ ; n) − f · 0.99 · 0.01,
+
+where
+                                (ϕ)             (n − 2)(1 − ϕc ) + (1 − ϕy )D(τ )
+                              P̄N (τ ; n) =                                       .
+                                                             n−1
+For politics markets,
+                                                        (ϕ)
+                                      P̄Ntaker (τ ; n) ≳ P̄N (τ ; n) − 0.000396.
+   Taker fees therefore perturb the conversion-implied floor by about four basis points in price space
+near par. The level effect is small, but it is exactly the type of wedge that can become salient in short-
+horizon APYs because annualization scales a fixed price cost over a shrinking settlement horizon.
+
+
+References
+[AGHM26] Pat Akey, Vincent Grégoire, Nicolas Harvie, and Charles Martineau. Who wins and who
+       loses in prediction markets? evidence from polymarket. SSRN working paper, March 2026.
+       Posted March 18, 2026. Accessed: 2026-05-25.
+[Boa26]    Board of Governors of the Federal Reserve System (US). Market yield on u.s. treasury
+           securities at 2-year constant maturity, quoted on an investment basis [dgs2]. https://
+           fred.stlouisfed.org/series/DGS2, 2026. FRED series for Market Yield on U.S. Treasury
+           Securities at 2-Year Constant Maturity, Quoted on an Investment Basis [DGS2]. Retrieved
+           from the Federal Reserve Bank of St. Louis. Accessed: 2026-04-26.
+[Dun26]    Dune. Aave rates, historical — dune. https://dune.com/allez_labs/aaverateshistory,
+           2026. Dune dashboard providing historical AAVE rate data. Accessed: 2026-04-26.
+[FST10] Masaaki Fujii, Yasufumi Shimada, and Akihiko Takahashi. Collateral posting and choice
+        of collateral currency: Implications for derivative pricing and risk management. Technical
+        Report CARF-F-216, May 2010. 21 pages.
+
+
+                                                            25
+[GJK19] Andrew Grant, David Johnstone, and Oh Kang Kwon. The cost of capital in a prediction
+        market. International Journal of Forecasting, 35(1):313–320, 2019.
+[Gno20]    Gnosis.            conditional-tokens-contracts.  https://github.com/gnosis/
+           conditional-tokens-contracts, 2020. GitHub repository. Smart contracts for con-
+           ditional tokens. Accessed: 2026-04-26.
+
+[HK26]     Andy Hall and Pairie Koh. Prediction markets are eating american politics. Free Systems,
+           Substack, April 2026. Published April 23, 2026. Accessed April 26, 2026.
+[JS07]     Michael Johannes and Suresh Sundaresan. The impact of collateralization on swap rates.
+           Journal of Finance, 62(1):383–410, February 2007.
+
+[Kal26a] Kalshi.    Apy on kalshi.      https://help.kalshi.com/navigating-the-exchange/
+         your-portfolio/apy-on-kalshi, January 2026. Kalshi Help Center. Describes interest
+         accrual (APY) on cash balances and open positions, including daily accrual and monthly
+         payouts. Last updated January 2026; accessed April 2026.
+[Kal26b] Kalshi. Kalshi: A regulated exchange for event contracts. https://kalshi.com/, 2026. U.S.
+         Commodity Futures Trading Commission (CFTC)-regulated prediction market platform;
+         accessed April 2026.
+[Man06] Charles F. Manski. Interpreting the predictions of prediction markets. Economics Letters,
+        91(3):425–429, 2006.
+[Mar26]    Caleb Maresca. Can interest-bearing positions solve the long-horizon problem in prediction
+           markets? arXiv preprint arXiv:2602.21091, 2026.
+[PC13]     Lionel Page and Robert T. Clemen. Do prediction markets produce well-calibrated proba-
+           bility forecasts? Economic Journal, 123(568):491–513, May 2013.
+[Pol23]    Polymarket.           neg-risk-ctf-adapter.           https://github.com/Polymarket/
+           neg-risk-ctf-adapter, 2023. GitHub repository, Solidity smart contracts for multi-
+           outcome prediction markets using conditional tokens (accessed April 2026).
+[Pol26a] Polygon Technology. Polygon. https://polygon.technology/, 2026. Public blockchain
+         infrastructure used for on-chain transaction and participant data. Accessed: 2026-04-26.
+[Pol26b] Polymarket.         Holding rewards.       https://help.polymarket.com/en/articles/
+         13364459-holding-rewards, 2026.         Polymarket Help Center article describing the
+         Holding Rewards program, including the 4.00% annualized reward rate and the current list
+         of eligible events. Updated over 3 months ago; accessed April 26, 2026.
+[Pol26c]   Polymarket. Polymarket: A blockchain-based prediction market platform. https://
+           polymarket.com/, 2026. Cryptocurrency-based prediction market where users trade out-
+           come shares on real-world events; accessed April 2026.
+[Pol26d] Polymarket. Resolution – polymarket documentation. https://docs.polymarket.com/
+         concepts/resolution, 2026. Official documentation describing Polymarket market resolu-
+         tion and its use of UMA’s Optimistic Oracle. Accessed: 2026-04-26.
+
+[Shi25]    Hassan Shittu.          Polymarket lures bettors with highest 4% yield amid
+           kalshi’s    weekly     volume     surge.        https://finance.yahoo.com/news/
+           polymarket-lures-bettors-highest-4-204736721.html, September 2025.        Yahoo
+           Finance, accessed April 2026.
+[Tru26a] Trueo. True yield dollar (tyd): A yield-bearing stablecoin for prediction markets. https:
+         //trueo.com/en/tyd, 2026. TYD is a yield-bearing token backed by USDC and powered
+         by yield strategies (e.g., Yearn), enabling interest accrual on prediction market positions;
+         accessed April 2026.
+
+
+
+
+                                                 26
+[Tru26b] Trueo. Trueo: A platform for yield-bearing stablecoins in prediction markets. https:
+         //trueo.com/, 2026. Develops yield-bearing tokens (e.g., True Yield Dollar, TYD) enabling
+         interest accrual on collateral in prediction markets; accessed April 2026.
+[UMA26] UMA. How does uma’s oracle work?         https://docs.uma.xyz/protocol-overview/
+        how-does-umas-oracle-work, 2026. Official documentation describing UMA’s Optimistic
+        Oracle and DVM dispute-resolution backstop. Accessed: 2026-04-26.
+[Wor26]   World Government Bonds. United States 5 Years CDS - Historical Data. https:
+          //www.worldgovernmentbonds.com/cds-historical-data/united-states/5-years/,
+          2026. Accessed: 2026-05-23.
+[WZ04]    Justin Wolfers and Eric Zitzewitz. Prediction markets. Journal of Economic Perspectives,
+          18(2):107–126, June 2004.
+
+
+
+
+                                               27
+

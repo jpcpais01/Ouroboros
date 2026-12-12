@@ -1,0 +1,55 @@
+total newer(2024+): 54
+W7249379291 2026 Win Martingales and the Delayed Halftime Principle
+W7242524390 2026 Prediction Markets as Institutions of Democratic Knowledge: From Information Aggregation to Epistemic Authority
+W7171699799 2026 A mechanism for outcome markets: parimutuel derivatives with temporal commitment pricing
+W7242005446 2026 A framework for pricing and hedging short-term binary prediction markets
+W7220220094 2026 Actionable Signals in Prediction Markets: Evaluating Public and Private Information through Systematic Trading
+W7221776818 2026 Recovering Pre-Event Crowd Beliefs in Prediction Markets with a Risk-Calibrated Mixture of Inverse Experts
+W7225407776 2026 Two-Way Price Discovery Between a Cryptocurrency-Based Prediction Market and Federal Funds Futures: Evidence from FOMC D
+W7224829721 2026 On the ethics of utilizing prediction markets for forecasting hydrological catastrophe
+W7224126931 2026 Whether Is Not When: Separating Occurrence from Timing in Polymarket Prices
+W7223148542 2026 Diversity, Efficiency, and Incentives in Political Prediction Markets
+W7223183401 2026 Prediction Markets as Arrow–Debreu Securities: Evidence from Polymarket: State Prices, No-Arbitrage Bounds and Macroecon
+W7218346593 2026 Improvement of Daily Temperature Forecasts from a Prediction Market
+W7220435506 2026 Limits to Arbitrage and Prediction Market Efficiency: the Case of PredictIt
+W7213402064 2026 Underreaction, salience, and hot-hand beliefs in sports prediction markets: Evidence from Kalshi NBA and NFL event contr
+W7213548926 2026 Endogenous Market expectations and demand: evidence from institutional rotation rules
+W7172416533 2026 Executable Arbitrage and Market Efficiency in Prediction Markets
+W7167082792 2026 Human-AI Collaboration for Estimating Scientific Replicability
+W7171351768 2026 Retail Betting Markets
+W7166733651 2026 The Shape of Macroeconomic Beliefs
+W7152981758 2026 Political Uncertainty and Credit Risk: The Role of Event Markets in Forecasting Ukraine's Sovereign Spreads
+W7151242274 2026 Pricing Prediction Markets: Risk Premiums, Incomplete Markets, and a Decomposition Framework
+W7133488311 2026 Political Shocks and Price Discovery in Prediction Markets: Evidence from the 2024 U.S. Presidential Election
+W7133512797 2026 The Anatomy of a Blockchain Prediction Market: Polymarket in the 2024 U.S. Presidential Election
+W7131402232 2026 Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+W7127279130 2026 The comovement of voter preferences: Insights from U.S. presidential election prediction markets beyond polls
+W7172514286 2026 Makers and Takers: The Economics of the Kalshi Prediction Market
+W7133239171 2026 Toward Sports Betting as a Financial Asset: An Investigative Analysis of Risk, Investment Potential, and Future Perspect
+W7155010378 2026 Market Efficiency in Prediction Markets - A Comparison with Derivatives
+W7155045676 2026 Adverse Selection in Prediction Markets: Evidence from Kalshi
+W7155484987 2026 Prediction Market Accuracy: Crowd Wisdom or Informed Minority?
+W7155548287 2026 Beyond Liquidity: Market Design, Contract Lifecycle, and Informed Trading in Decentralized Prediction Markets
+W7163754140 2026 Statistics in the Dark: Delayed Jobs Reports Still Move the Fed-Rate Path
+W7163844111 2026 A Reduced-Form Stochastic Intensity Model of Timing Prediction Markets
+W7164629269 2026 Ennustusturu hinnavahe modelleerimine ja analüüs
+W7203949181 2026 Price Formation and Information Flow in Earnings Prediction Markets
+W7214659137 2026 Pricing Taiwan Risk: Prediction Markets, Semiconductor Exposure, and Japanese Equities
+W7216144215 2026 When Can Prediction Market Prices Be Trusted? Price Informativeness, Calibration, and Bias on Polymarket
+W7220894402 2026 How Much Money does it Take? Trading Volume and Forecast Reliability on Polymarket
+W7221657619 2026 From Release to Call: How Markets Update Expectations of Corporate Disclosure
+W7223147753 2026 Learning Before Scheduled Events: Prediction Markets, State Prices, and Option Valuation
+W7249862160 2026 Can Prediction Markets Forecast IPO Underpricing? Evidence from the SpaceX and Anthropic IPOs
+W7250294200 2026 Система підтримки прийняття інвестиційних рішень на основі ймовірнісних оцінок ринків прогнозів
+W7117292932 2025 When do prediction markets return average beliefs? Experimental evidence
+W4416863131 2025 The Beautiful Dataset
+W4415873413 2025 Toward Black Scholes for Prediction Markets: A Unified Kernel and Market Maker's Handbook
+W4415882651 2025 SoK: Market Microstructure for Decentralized Prediction Markets (DePMs)
+W4415121664 2025 Binary option market manipulation by influencing belief dynamics
+W4411176119 2025 How Market Prices React to Information: Evidence from Binary Options Markets
+W4414699464 2025 How manipulable are prediction markets?
+W4406116700 2025 The Comovement of Voter Preferences: Insights from U.S. Presidential Election Prediction Markets Beyond Polls
+W4414116099 2025 The Market Value of Fed Independence: High-Frequency Evidence from a Natural Experiment
+W4403394193 2024 Overinference from Weak Signals and Underinference from Strong Signals
+W4402814551 2024 Using a signal model for the Timing of Dividend Payment: the French case
+W4399426165 2024 The Wisdom of Strategically Diverse Crowds

@@ -9,8 +9,8 @@ multiple-testing budget). Usage:
 A spec (JSON) pre-registers one trading rule, evaluated per market, flat stake of 1 dollar-of-premium per market
 (you pay the price p of the side you buy, receive 1 if it wins):
   name, hypothesis (one sentence: what you expect and why), venue ("polymarket" | "manifold" | "kalshi"),
-  price_col   column holding the price you trade at, e.g. "p_d7"  (YES price in [0,1]),
-  query       pandas query over the table columns that selects markets, e.g. "p_d7 < 0.10 and volume > 1e5 and life_days > 14",
+  price_col   column holding the price you trade at, e.g. "p_s7"  (YES price in [0,1]),
+  query       pandas query over the table columns that selects markets, e.g. "p_s7 < 0.10 and volume > 1e5 and life_sched_days > 14",
   side        "yes" or "no" (buy that side at price_col; "no" costs 1-p),
   half_spread slippage added to the price you pay (default 0.01),
   fee         {"rate": r}: fee = r * p * (1 - p) per contract on the side bought (Kalshi-style), default 0,
@@ -22,9 +22,9 @@ annualised return (simple), and the same for the unconditional baseline "buy the
 """
 import json, os, sys, time, argparse
 import numpy as np, pandas as pd
-HOME = os.path.expanduser("~/pmdata"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOME = os.environ.get("PM_HOME", "/home/user/pmdata"); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = {"name": "example-longshot-no", "hypothesis": "YES at <5c one week before the end is overpriced; buy NO.", "venue": "polymarket",
-      "price_col": "p_d7", "query": "p_d7 < 0.05 and volume > 100000 and life_days > 14", "side": "no", "half_spread": 0.01,
+      "price_col": "p_s7", "query": "p_s7 < 0.05 and volume > 100000 and life_sched_days > 14", "side": "no", "half_spread": 0.01,
       "fee": {"rate": 0.0}, "lead_days": 7, "cluster": "event"}
 
 def evaluate(spec, where):
