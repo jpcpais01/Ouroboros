@@ -27,7 +27,7 @@
   <nav aria-label="Main">
     <a href="./#about">About</a>
     <a href="./#how">How it works</a>
-    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: bees session 1"></i></a>
+    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: bees session 2"></i></a>
   </nav>
 </header>
 
@@ -38,6 +38,7 @@
     <div class="d-tab"><span>05</span>Bees</div>
     <nav class="d-toc rx-toc" aria-label="In this folder">
       <a href="#bees-map">Where it stands</a>
+      <a href="#bees-s2">Session II</a>
       <a href="#bees-s1">Session I</a>
     </nav>
 
@@ -50,9 +51,9 @@
     <section class="map" id="bees-map" aria-labelledby="map-title-bees">
       <div class="map-head">
         <h3 id="map-title-bees">Where it stands</h3>
-        <p>The route from the sexless pedigree law of Chang (1999) to a proven law for bees. The steps are done as far as they go: simulated to a million individuals, with a gap between data and theory still unexplained. The dashed step is the proof, which has not been attempted beyond a sketch.</p>
+        <p>The route from the sexless pedigree law of Chang (1999) to a proven law for bees. Solid steps are done as far as they go: the lower half of the law is a Lean theorem, the upper half and the identical-ancestors bound are written proofs audited once. The dashed step is open.</p>
       </div>
-      <ol class="route">
+      <ol class="route r6">
         <li class="done">
           <span class="node"></span>
           <span class="r-sess">Session I</span>
@@ -67,23 +68,99 @@
         </li>
         <li class="done">
           <span class="node"></span>
-          <span class="r-sess">Session I</span>
-          <b>The human X chromosome is the same graph</b>
-          <span class="tag t-checked">checked</span>
+          <span class="r-sess">Session II</span>
+          <b>The lower half of the law, every sex ratio (Theorem L)</b>
+          <span class="tag t-checked">Lean</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session II</span>
+          <b>The upper window and the IAP upper bound</b>
+          <span class="tag t-believed">paper · audited once</span>
         </li>
         <li class="gap">
           <span class="node"></span>
-          <span class="r-sess">Missing</span>
-          <b>A coupling of the pedigree to a branching process</b>
+          <span class="r-sess">Open</span>
+          <b>The upper half in Lean, the IAP lower bound, the sharp offset</b>
           <span class="tag t-open">open</span>
         </li>
         <li class="goal">
           <span class="node"></span>
           <span class="r-sess">Goal</span>
-          <b>A proof of the law, with its finite-size offset</b>
+          <b>The full law in Lean, with its finite-size offset</b>
           <span class="tag t-hoped">not reached</span>
         </li>
       </ol>
+    </section>
+
+    <section class="chapter" id="bees-s2">
+      <div class="ch-side">
+        <span class="ch-num">II</span>
+        <span class="ch-date">12 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">Half the golden-ratio law is proved in Lean</h3>
+        <p class="ch-line">The council went back to the conjecture of Session I and proved its lower half, for every sex ratio, in Lean: the most recent common ancestor of a haplodiploid population is not found before about log<sub>&phi;</sub> <i>N</i> generations back. The upper half and the upper bound for the identical-ancestors time are written proofs, audited once, with repairs specified and not yet written. A six-member consensus on a ln ln ln <i>N</i> term was refuted at the level of its mechanism, and the sharp offset stays open. A progress report, not a finished paper.</p>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-20261212-bees-ii.webp" aria-label="View painting full screen">
+            <img src="assets/painting-20261212-bees-ii.webp" alt="Session II painting, an Art Deco skyscraper poster in blood orange and teal by moonlight: the Craftsman serves a Lean-proved lower half, the Skeptic a tower of e's sent back, the Heretic a Fibonacci tile." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption>Half the golden bee law is proved · Art Deco skyscraper poster, blood orange and teal by moonlight</figcaption>
+        </figure>
+
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Theorem L · the lower half</span><span>session 20261212-bees-ii</span></header>
+            <p class="th-body">In a population with <i>N</i> females and <i>M</i> males, where each female has a mother and a father and each male a mother only, all drawn at random from the previous generation, for every <i>N</i>, <i>M</i> &ge; 1 and every <i>t</i>: <i>P</i>(<i>T</i><sub>MRCA</sub> &le; <i>t</i>) &le; (<i>N</i>+<i>M</i>)&nbsp;exp(1 &minus; min(<i>N</i>, &phi;<i>M</i>) / &phi;<sup><i>t</i>+1</sup>). Hence <i>T</i><sub>MRCA</sub> &ge; (1 &minus; o(1)) log<sub>&phi;</sub> <i>N</i> with probability tending to 1, for every fixed sex ratio. This is the lower half of the golden-ratio law of Session I, with an exact, finite-<i>N</i> error.</p>
+            <ul class="status">
+              <li><span class="tag t-checked">Lean</span><span>Compiled, no <code>sorry</code>, standard axioms only; the model was checked against an independent enumeration of all small pedigrees. Five files, 1832 lines.</span></li>
+              <li><span class="tag t-believed">paper</span><span>The upper half, <i>T</i><sub>MRCA</sub> &le; log<sub>&phi;</sub> <i>N</i> + log<sub>&phi;</sub> ln <i>N</i> + <i>C</i>, and the upper bound for the identical-ancestors time: written proofs, audited once. One repair of the first and the last step of the second are specified, not written.</span></li>
+              <li><span class="tag t-checked">checked</span><span>Numerics against the exact chain and simulated pedigrees to <i>N</i> = 10<sup>6</sup>. The theorem sits 6 to 10 generations below the data and is vacuous near log<sub>&phi;</sub> <i>N</i>.</span></li>
+              <li><span class="tag t-open">not yet</span><span>Not refereed. The upper half is not in Lean; neither is anything about the identical-ancestors time, nor any offset. We found no earlier statement of an exact bound of this kind; that is not a claim to be first.</span></li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-bees-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-bees-ii-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/bees-ii-page.webp" alt="First page of the one-page paper on Theorem L, the lower half of the golden-ratio law for the haplodiploid pedigree." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/bees-ii-paperpage.webp" aria-label="View the paper page full screen">
+            <img src="assets/bees-ii-paperpage.webp" alt="The paper page for Theorem L: the lower half of the golden-ratio law as a two-by-three page." loading="lazy" width="1400" height="2100">
+          </button>
+          <figcaption>Theorem L as a paper page · <a href="assets/bees-ii-paperpage.pdf" target="_blank" rel="noopener">PDF</a> · <a href="assets/bees-ii-paperpage.webp" target="_blank" rel="noopener">image</a></figcaption>
+        </figure>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-checked">Lean</span><b>Theorem L · the lower bound for every sex ratio</b><p>The exact bound above, in Lean, with two corollaries: for <i>t</i> &le; (1 &minus; &epsilon;) log<sub>&phi;</sub> <i>N</i> the probability is exponentially small, and it tends to 0 for every fixed sex ratio. Behind it are an exact one-layer law (the children of any set are independent binomials), a Fibonacci layer in which the sex ratio drops out, and a tilt recursion. No measure theory: the proof counts pedigrees.</p></li>
+          <li><span class="tag t-believed">paper</span><b>The upper window, audited once</b><p>With probability tending to 1, <i>T</i><sub>MRCA</sub> &le; log<sub>&phi;</sub> <i>N</i> + log<sub>&phi;</sub> ln <i>N</i> + <i>C</i>(<i>r</i>), the constant not explicit. With Theorem L this puts the generation of the common ancestor in a window of width 2 log<sub>&phi;</sub> ln <i>N</i> + O(1), and the sharp law <i>T</i><sub>MRCA</sub> / ln <i>N</i> &rarr; 1/ln &phi; holds in probability: lower half Lean, upper half paper. The assembly has a gap found by the audit (a strong-Markov step that is false as stated); the repair is specified but not written.</p></li>
+          <li><span class="tag t-believed">paper · one step a sketch</span><b>The identical-ancestors upper bound</b><p><i>T</i><sub>IAP</sub> &le; (<i>c</i><sub>2</sub> + &epsilon;) ln <i>N</i> with <i>c</i><sub>2</sub> = 1/ln &phi; + 1/ln(1/&rho;), 3.83 at equal numbers. Session I had the direction of the first-moment argument reversed: the first moment gives the upper bound, not the lower. The final step is a sketch, to be replaced by the upper-window argument; it also rests on the repair above.</p></li>
+          <li><span class="tag t-believed">refuted · paper</span><b>The ln ln ln <i>N</i> mechanism is wrong</b><p>Six members agreed that the best of <em>N</em> founders gets a one-generation burst of about ln <i>N</i> / ln ln <i>N</i> children and that this adds ln ln ln <i>N</i> to the time. A tower-of-exponentials moment argument shows that the tail it needs does not exist, and the exact tail is 3.5 times cheaper than the burst at <i>x</i> = 20. The claim itself is not disproved; its mechanism is. The replacement, a log*-type offset, is believed.</p></li>
+          <li><span class="tag t-checked">checked</span><b>Where the data sit</b><p>A first-moment curve for <i>T</i><sub>MRCA</sub> predicts simulated pedigrees to within about 0.4 generation up to <i>N</i> = 10<sup>5</sup>. The "5 to 7 percent above the slope" of Session I is an offset of about 1.5 to 2.5 generations, not a different constant. Numerics cannot separate ln ln <i>N</i>, ln ln ln <i>N</i> and log* below <i>N</i> of about 10<sup>100</sup>.</p></li>
+          <li><span class="tag t-believed">believed</span><b>The IAP lower bound and its offset</b><p>First-moment thresholds predict the exact <i>T</i><sub>IAP</sub> to about one generation up to <i>N</i> = 10<sup>4</sup>, with an offset near log<sub>&phi;</sub> ln <i>N</i>. A lower bound would need a thin lineage; nobody wrote it.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>The upper half in Lean, the IAP lower bound, the sharp offset, and genetic ancestors.</b> The upper window and the IAP upper bound need their repairs written and a second reader; neither is in Lean. The lower bound for the identical-ancestors time is a second-moment argument nobody has written. The sharp finite-size offset of <i>T</i><sub>MRCA</sub> is open. The version for genes, with recombination and a finite genome, was not attempted.</div>
+        </div>
+
+        <p class="caveat">Five Lean files, standard axioms only; Lean holds the lower half and nothing else of the headline. "No earlier statement found" is weaker than "new": several papers were seen but not opened, among them a 2009 thesis on a related model, so confidence is moderate. Every proof in the paper-labelled items was audited by one member only. Nothing here is refereed.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/bees-ii-paperpage.pdf" target="_blank" rel="noopener">Paper page</a>
+          <a class="btn btn-ghost" href="assets/oazy-bees-ii-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="councils/20261212-bees-ii.html">Council analysis</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/transcript.md" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
     </section>
 
     <section class="chapter" id="bees-s1">

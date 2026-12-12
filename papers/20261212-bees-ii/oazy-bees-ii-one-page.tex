@@ -1,0 +1,143 @@
+% One-page paper, Ouroboros council session 20261212-bees-ii. Build: pdflatex oazy-bees-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+\definecolor{bee}{HTML}{B9810A}
+\definecolor{beeml}{HTML}{FBF4E2}
+\usepackage[font=scriptsize,labelfont=bf,skip=2pt]{caption}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+
+\newcommand{\fB}{\mathfrak B}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\raggedbottom
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,probability \& biology}{Report 2026-9\quad 12 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{15}{18}\selectfont\color{oazyink}
+A Lean-verified lower bound for the bee pedigree:\\
+the most recent common ancestor of a haplodiploid population\\
+is at least $(1-o(1))\log_\varphi N$ generations back}\\[3pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261212-bees-ii}}
+\end{center}
+\vspace{-3pt}
+\begin{quote}\small
+\textbf{Abstract.} In a pedigree where females have a mother and a father and males have a mother only, let $T_{\rm MRCA}$ be the
+generation of the most recent common ancestor of everybody. We prove, and verify in Lean~4, an exact finite-$N$ bound
+$\Pr(T_{\rm MRCA}\le t)\le (N+M)\exp\!\bigl(1-\min(N,\varphi M)/\varphi^{t+1}\bigr)$ for every $N,M\ge1$ and every $t$, with $\varphi$ the golden ratio.
+It gives $T_{\rm MRCA}\ge(1-o(1))\log_\varphi N$ with probability tending to $1$, for every fixed sex ratio. A matching upper window is a
+written argument audited once, not a Lean theorem. Session~I of this project left the whole law as a conjecture.
+\end{quote}
+\vspace{1pt}
+}]
+
+\section{Setting}
+Each generation has $N$ females and $M=rN$ males. Every young female draws a mother uniformly among the old females and a father uniformly
+among the old males; every young male draws a mother only. This is the haplodiploid pedigree (the X chromosome of an XY population has the
+same graph). $T_{\rm MRCA}\le t$ means that some individual $t$ generations back is an ancestor of all $N+M$ individuals now alive; the event is monotone
+in $t$ (Lean: \texttt{probUA\_mono}). Chang (1999) proved $T_{\rm MRCA}/\log_2N\to1$ for the one-type diploid model; Session~I conjectured
+$T_{\rm MRCA}\sim\ln N/\ln\varphi$ here and proved only that the mean offspring matrix has Perron root $\varphi$.
+
+\section{Main result}
+\begin{thm}{Theorem L (Lean-verified)}
+For all $N,M\ge1$ and all $t\ge0$, for a uniformly random pedigree of depth $t$,
+\[\Pr(T_{\rm MRCA}\le t)\ \le\ (N+M)\exp\!\Bigl(1-\frac{\min(N,\varphi M)}{\varphi^{\,t+1}}\Bigr).\]
+\end{thm}
+\begin{thm}{Corollary (Lean-verified)}
+For fixed $r>0$, $M=\lceil rN\rceil$ and $0<\varepsilon\le1$: $\Pr\bigl(T_{\rm MRCA}\le\lfloor(1-\varepsilon)\log_\varphi N\rfloor\bigr)\to0$.
+Hence the leading constant satisfies $c_1\ge1/\ln\varphi=2.078$ for every sex ratio.
+\end{thm}
+\noindent Lean names: \texttt{theoremL}, \texttt{theoremL\_cor}, \texttt{probUA\_tendsto\_zero}. Exact, no asymptotics inside the bound.
+
+\section{Proof idea}
+(1)~\emph{Exact binomial chain.} If the old cohort has $s_F$ females and $s_M$ males, the numbers of young females and males that descend from it are
+independent binomials, a female being a child with probability $1-(1-s_F/N)(1-s_M/M)$ and a male with probability $s_F/N$ (\texttt{card\_layers\_step}, a counting identity).
+(2)~\emph{One-step moment bound with Perron weights.} With weights $w_F=\min(1,\varphi M/N)$, $w_M=\min(1,N/(\varphi M))$ and $Z=w_Fs_F+w_Ms_M$, the next generation obeys
+$\mathbb E\,e^{\theta Z'}\le e^{\varphi(e^\theta-1)Z}$: a Poisson($\varphi$) branching bound in which $r$ appears only through the weights.
+(3)~\emph{Tilt recursion.} Iterating from the present backwards, $\theta_0=1$, $\theta_{k+1}=\ln(1+\theta_k/\varphi)$ satisfies $\theta_k\ge\varphi^{-(k+2)}$, so
+for one ancestor $\Pr(\text{everybody})\le\exp(1-\min(N,\varphi M)\varphi^{-(t+1)})$ by Chernoff; a union bound over the $N+M$ ancestors finishes.
+The argument uses only finite sums over parent functions: no conditional expectation, no measure theory.
+
+\begin{table}[h]\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+$N$ ($r=1$) & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^9$\\\hline
+largest $t$ with bound $\le\frac12$ & 4 & 8 & 13 & 17 & 21 & 35\\
+$\log_\varphi N$ & 9.6 & 14.4 & 19.1 & 23.9 & 28.7 & 43.1\\
+simulated mean $T_{\rm MRCA}$ & 10.9 & 16.0 & 21.0 & 26.0 & 31.3 & --\\
+\end{tabular}
+\caption{Theorem L at work (checked: closed form and simulations). The bound has the right slope and falls short by about $\log_\varphi\ln N+O(1)$ generations.}
+\end{table}
+
+\section{Other results, in brief}
+\textbf{Upper window (paper, audited once).} For fixed $r$ there is a non-explicit $C(r)$ with $T_{\rm MRCA}\le\log_\varphi N+\log_\varphi\ln N+C$ with probability $\to1$.
+With Theorem L this gives $T_{\rm MRCA}/\ln N\to1/\ln\varphi$ in probability: lower half Lean, upper half paper. One assembly step (A2, a false strong-Markov step in the written text)
+has a specified repair that nobody has written out.
+\textbf{IAP upper bound (paper except one step).} $T_{\rm IAP}\le(c_2+\varepsilon)\ln N$ with $c_2=1/\ln\varphi+1/\ln(1/\rho)$ ($3.83$ at $r=1$) is a written argument audited once,
+except its step~6, which is a sketch; it also depends on the unwritten A2 repair. The matching IAP lower bound is only believed.
+\textbf{Offset (paper).} A tower moment-generating-function argument refutes any tail $P(W>x)\le e^{-cx\ln x}$ for the limit $W$ of the two-type Poisson process,
+so the one-burst mechanism for a $\ln\ln\ln N$ offset is refuted; the true offset is open, and a $\log^*$-type growth is believed.
+\textbf{First-moment curves (checked).} Union bounds on exact one-founder chains put the first-moment threshold $1.5$ to $2.5$ generations above $\log_\varphi N$ for $N$ from $10^3$ to $10^{100}$; floating-point, not certified.
+
+\section{Status and novelty}
+\textbf{Lean:} Theorem L and its corollary, $\Pr(T_{\rm MRCA}\le t)$ monotone in $t$, the exact one-layer law, the Fibonacci mean matrix for every $r$.
+\textbf{Paper:} the upper window (audited once, A2 repair unwritten), the IAP upper bound (except step~6), the tower-MGF offset result.
+\textbf{Checked:} first-moment curves, Theorem L against the exact chain for $N\le200$, simulations. \textbf{Believed:} the IAP lower bound and so $c_2$ as the law of $T_{\rm IAP}$; the offsets.
+\textbf{Open:} the sharp offset, uniformity in $r$, the genetic-ancestor version. \textbf{Not claimed:} that the sharp law $T_{\rm MRCA}/\ln N\to1/\ln\varphi$ is a Lean theorem; anything about $T_{\rm IAP}$ in Lean.
+
+\emph{Known:} Chang (1999), one type; the one-type principle conjectured by Wiuf--Hein; Fibonacci slot counts (Buffalo--Mount--Coop 2016). \emph{No earlier statement found} (moderate confidence) of an exact
+finite-$N$ bound of this kind, or of the two-type law; Linder (2009, a Moran variant) was seen by abstract only, so we do not say ``first''.
+Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} Seven council members, record in \texttt{council/sessions/20261212-bees-ii/}. Lean files \texttt{Fib}, \texttt{Layer}, \texttt{Tilt}, \texttt{Pedigree}, \texttt{Lower}
+(1832 lines, no \texttt{sorry}); \texttt{lake build} of the full library succeeds, and \texttt{\#print axioms} on 13 headline theorems gives only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The Skeptic audited the statement and agreed with an independent brute-force model on small $(N,M,t)$. Paper arguments: audited once each. Computed: exact chain, simulations, first-moment dynamic programme.}
+
+\end{document}
