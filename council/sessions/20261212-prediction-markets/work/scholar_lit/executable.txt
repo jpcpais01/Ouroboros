@@ -1,0 +1,1320 @@
+                                            Executable Arbitrage and Market Efficiency in
+                                                        Prediction Markets
+
+                                                 Jonas Gebele, Timm Mutzel, and Prof. Dr. Florian Matthes
+
+                                                        Technical University of Munich, Munich, Germany
+                                                         {jonas.gebele,timm.mutzel,matthes}@tum.de
+
+
+
+                                              Abstract. Deterministic payoff identities imply no-arbitrage bounds in
+                                              winner-takes-all prediction markets, but violations of these bounds need
+                                              not be exploitable before settlement. We distinguish payoff-space no-
+                                              arbitrage, which follows from terminal payoffs, from protocol-executable
+arXiv:2608.00666v1 [cs.CE] 1 Aug 2026
+
+
+
+
+                                              no-arbitrage, which depends on the position transformations available
+                                              to traders. Polymarket’s negative-risk markets make this distinction ob-
+                                              servable: linked binary markets represent mutually exclusive outcomes,
+                                              while the NegRisk Adapter operationalizes only the NO-to-YES direc-
+                                              tion before settlement. We reconstruct depth-aware executable portfolio
+                                              values and combine them with actor-level transaction histories and on-
+                                              chain conversion traces to measure payoff-bound violations and exploita-
+                                              tion. Our reconstruction estimates $1.12 million in arbitrage profit across
+                                              two realization channels: $1.086 million from converter-enabled strate-
+                                              gies and $32 thousand from settlement-based basket formation. In the
+                                              CLOB sample, positive violations concentrate on the unsupported YES
+                                              side, whereas adapter-supported NO-side violations are substantially less
+                                              frequent and shorter-lived. These patterns are consistent with the view
+                                              that pre-settlement conversion strengthens enforcement by reducing cap-
+                                              ital lock-up and enabling inventory recycling. Finally, we implement a
+                                              prototype bidirectional extension of the NegRisk Adapter that makes the
+                                              reverse path executable before settlement. Together, our findings show
+                                              that market efficiency depends not only on payoff structure, but also on
+                                              whether protocols expose payoff equivalences as executable primitives.
+
+                                              Keywords: Prediction markets · Arbitrage · Market efficiency · Proto-
+                                              col design
+
+
+                                        1    Introduction
+
+                                        Prediction markets turn dispersed beliefs into tradable state-contingent claims
+                                        whose prices are often interpreted as probabilities [20,21]. Prior work therefore
+                                        studies whether these prices forecast outcomes, are well calibrated, or aggregate
+                                        information efficiently, including in recent tokenized markets where market mi-
+                                        crostructure and settlement frictions shape prices [17,2,4]. We study a different
+                                        notion of efficiency: whether prices within winner-takes-all outcome sets satisfy
+                                        the no-arbitrage constraints implied by their deterministic payoff structure.
+    In a winner-takes-all event with n mutually exclusive outcomes, a complete
+YES basket pays one unit of collateral at settlement, while a complete NO basket
+pays n − 1 units. These payoff identities imply simple no-arbitrage bounds, but
+do not necessarily define executable arbitrage opportunities. Some violations can
+be realized immediately through protocol-supported position transformations,
+whereas others require traders to assemble complete baskets and hold them until
+settlement. Terminal payoff equivalence is therefore distinct from pre-settlement
+enforceability.
+    Polymarket negative-risk markets provide a natural setting in which this dis-
+tinction is directly observable. They link multiple binary markets into a mutually
+exclusive outcome set, creating event-level payoff identities across otherwise sep-
+arate central limit order books (CLOBs). Polymarket’s NegRisk Adapter opera-
+tionalizes one direction of this payoff equivalence before settlement by converting
+eligible NO-side portfolios into collateral and complementary YES exposure. The
+reverse YES-side equivalence has no analogous conversion path and is therefore
+typically enforceable only through complete-basket formation and settlement.
+    This asymmetric realization mechanism provides a within-protocol compar-
+ison. Settlement-based arbitrage requires assembling an underpriced complete
+basket and waiting for event resolution. Converter-enabled arbitrage instead uses
+a protocol-supported transformation to realize payoff-equivalent outputs before
+settlement, allowing collateral to be recycled immediately. We ask whether this
+asymmetry in realizability is reflected in the incidence, persistence, and exploita-
+tion of payoff-bound violations.
+    To answer this question, we reconstruct depth-aware executable portfolio
+values from historical automated-market-maker states and event-time CLOB
+order books, and combine them with actor-level transaction histories and on-
+chain conversion traces. In the CLOB sample, positive violations concentrate on
+the unsupported YES side, whereas adapter-supported NO-side violations are
+substantially less frequent. The limited duration evidence is also directionally
+consistent with faster closure on the supported side. At the actor level, we esti-
+mate $1.12 million in arbitrage profit across the two realization channels: $1.086
+million from converter-enabled strategies and $32 thousand from settlement-
+based complete baskets. Together, these findings are consistent with the Ne-
+gRisk Adapter changing not the underlying payoff identity, but how quickly and
+capital-efficiently traders can enforce it. The paper makes three contributions:
+1. Conceptually, we distinguish payoff-space no-arbitrage from protocol-executable
+   no-arbitrage and show how realization mechanisms determine which payoff
+   relations are directly enforceable before settlement.
+2. Empirically, we combine depth-aware market-state measurement with actor-
+   level transaction reconstruction and on-chain conversion traces to measure
+   payoff-bound violations, their persistence, and their exploitation through converter-
+   enabled and settlement-based strategies.
+3. For protocol design, we design, implement, and benchmark a bidirectional
+   extension of Polymarket’s NegRisk Adapter, demonstrating that the reverse
+   YES-to-NO path can be made executable before settlement.
+2     Background
+
+2.1   Tokenized Binary Claims
+
+Polymarket represents binary markets using collateral-backed YES and NO to-
+kens. A unit YES token pays one unit of collateral if the corresponding outcome
+occurs, while a unit NO token pays one unit otherwise [14,5]. Let Yi and Ni
+denote the unit terminal payoffs in market i. Collateral backing implies the
+within-market identity
+                                Yi + Ni = 1.
+The Conditional Tokens Framework (CTF) implements this identity through
+three basic operations. One unit of collateral can be split into complementary
+YES and NO tokens, a complete pair can be merged back into collateral, and
+winning tokens can be redeemed after resolution [14,5]. These operations govern
+position creation, recombination, and settlement within a single binary market.
+    Winner-takes-all events add structure across binary markets. They link out-
+comes that are mutually exclusive and exhaustive, such that exactly one YES
+claim pays one unit of collateral. This creates cross-market payoff restrictions
+that do not follow from the local identity Yi + Ni = 1 alone. In particular, ex-
+clusivity constrains the joint value of claims across the complete outcome set.
+Section 3 formalizes these event-level identities.
+
+
+2.2   Market Architecture
+
+Polymarket initially used fixed-product market maker (FPMM) contracts based
+on constant-product pricing before transitioning to a central limit order book
+(CLOB) architecture in late 2022 [18,14]. In the FPMM regime, executable trade
+values depend on pool reserves and trade size. In the CLOB regime, they depend
+on resting limit orders and available order-book depth.
+    The current architecture separates order management from settlement. The
+order book and matching engine operate off-chain, while token transfers, collat-
+eral settlement, and CTF operations are executed on-chain through exchange
+smart contracts [14]. This provides two complementary data sources: off-chain
+order books determine the liquidity available at executable prices, while on-chain
+transactions record realized position and collateral movements.
+    Polymarket presents complementary YES and NO views of an economically
+unified binary order book. Buying YES at price p is economically equivalent
+to selling NO at price 1 − p, allowing orders across both views to be matched.
+As shown in Figure 1, complementary buy orders can be settled by splitting
+collateral, whereas complementary sell orders can be settled by merging complete
+positions.
+    Raw OrderFilled events do not by themselves provide a normalized repre-
+sentation of economic exposure in split- and merge-assisted matches. We there-
+fore interpret fills jointly with the CTF operations executed in the same trans-
+action, as detailed in Section 4.
+                         Receive 100 Yes                            Receive 70 USD
+
+         Buy Yes                                  Sell 100 Yes
+                               Split                             Merge
+
+                     100 USD                                             100 USD
+         Buy No                                   Sell 100 No
+                         Receive 100 No                             Receive 30 USD
+
+
+Fig. 1: Split- and merge-assisted matching in Polymarket’s unified order book.
+Complementary buy orders are settled through a CTF split (left), while comple-
+mentary sell orders are settled through a CTF merge (right).
+
+
+2.3   Negative-Risk Conversion
+
+Negative-risk events connect these binary markets through event-level exclusiv-
+ity. A NO position on one outcome is payoff-equivalent to YES exposure to
+the remaining outcomes, while larger NO-side subsets are equivalent to collat-
+eral plus YES exposure on the complementary outcomes. In the earlier FPMM
+regime, these relations existed as terminal payoff identities but were not exposed
+through a dedicated conversion operation.
+    In the current CLOB regime, Polymarket’s NegRisk Adapter exposes one
+direction of this payoff structure as a pre-settlement token operation [14,13].
+Eligible NO-side portfolios can be converted into collateral and complementary
+YES exposure before oracle resolution. The Adapter therefore changes the real-
+ization path of an existing payoff equivalence rather than the underlying payoff
+relation itself.
+    The conversion mechanism is asymmetric. NO-side equivalences can be real-
+ized through the Adapter before settlement, whereas the reverse YES-to-NO di-
+rection has no comparable protocol operation and remains settlement-dependent.
+The payoff relation is therefore symmetric, but its protocol realization is not.
+The next section formalizes these identities and the arbitrage opportunities they
+imply.
+
+
+3     From Payoff Identities to Executable Arbitrage
+
+We derive the event-level payoff identities induced by mutually exclusive outcome
+sets and distinguish two realization mechanisms: settlement-based and converter-
+enabled arbitrage. We then derive the empirical implications of Polymarket’s
+one-sided conversion mechanism for the enforcement of otherwise symmetric
+payoff relations.
+
+
+3.1   Deriving Event-Level Payoff Identities
+
+We begin with a simple three-outcome negative-risk event with mutually exclu-
+sive outcomes A, B, and C. The portfolio NA + NB pays (1, 1, 2) across states
+(A, B, C), which is the same state-wise payoff as 1 + YC . Table 1 makes this
+             Realized outcome NA          NB NA + NB YC             1 + YC
+                      A             0       1          1       0      1
+                      B             1       0          1       0      1
+                      C             1       1          2       1      2
+Table 1: State-wise payoff equivalence in a three-outcome negative-risk event.
+
+
+
+equivalence explicit. The three-outcome example generalizes to any mutually
+exclusive and exhaustive outcome set. Let Q denote such a set. For each i ∈ Q,
+let Yi denote the YES claim, Ni the corresponding NO claim, and 1 one unit
+of collateral. Throughout, ≡ denotes state-wise payoff equivalence rather than
+equality of market prices. The within-market complementarity relation is
+
+                                    Ni ≡ 1 − Y i ,
+
+and event-level exclusivity gives
+                                    X
+                                          Yi ≡ 1.
+                                    i∈Q
+
+    Combining these two relations gives the subset identity underlying negative-
+risk conversion. For any subset S ⊆ Q, the NO basket over S is payoff-equivalent
+to collateral plus YES exposure on the complementary outcomes:
+                         X        X
+                            Nk ≡      (1 − Yk )
+                          k∈S       k∈S
+                                            X
+                                ≡ |S|1 −          Yk                          (1)
+                                            k∈S
+                                                       X
+                                ≡ (|S| − 1)1 +               Yj .
+                                                     j∈Q\S
+
+This identity is a statement about terminal payoffs. Whether it becomes an
+arbitrage opportunity depends on executable prices and on whether the protocol
+provides a pre-settlement realization path.
+
+3.2   Settlement-Based and Converter-Enabled Realization
+Settlement provides the baseline realization path for complete baskets. The two
+relevant complete-basket identities are
+                     X                X
+                         Yi ≡ 1,          Ni ≡ (|Q| − 1)1.
+                      i∈Q                 i∈Q
+
+If a complete YES basket costs less than one unit of collateral, or a complete
+NO basket costs less than |Q| − 1 units, a trader can acquire the basket, hold it
+until oracle resolution, and redeem its deterministic payoff.
+   Let at (P ) denote the executable acquisition cost of a unit-sized portfolio P at
+time t. In the simplest unit-basket representation, the corresponding settlement
+edges are
+                          X                                       X
+        ∆settle
+          Y     (t) = 1 −   at (Yi ),  ∆settle
+                                         N     (t) = (|Q| − 1) −     at (Ni ).   (2)
+                         i∈Q                                     i∈Q
+
+A positive edge identifies an underpriced complete basket. Realizing this edge
+through settlement locks the invested capital until the oracle finalizes the event.
+    The NegRisk Adapter provides an additional pre-settlement realization path
+for NO-side portfolios. For any subset S ⊆ Q, it operationalizes Equation (1) in
+the direction           X                        X
+                            Nk −→ (|S| − 1)1 +         Yj .
+                         k∈S                       j∈Q\S
+
+A trader can therefore acquire the NO-side input portfolio, convert it, and im-
+mediately recover collateral and complementary YES exposure. Let bt (P ) denote
+the executable sale proceeds from portfolio P . The corresponding unit-size edge
+is                                      X               X
+                   →Y
+               ∆NS    (t) = (|S| − 1) +      bt (Yj ) −   at (Nk ).          (3)
+                                         j∈Q\S             k∈S
+
+      The same payoff identity can be priced in the reverse direction:
+                             X              X
+                ∆YS →N (t) =     bt (Nk ) −      at (Yj ) − (|S| − 1).          (4)
+                               k∈S         j∈Q\S
+
+A positive reverse edge would be realizable before settlement if a trader could
+supply the complementary YES portfolio and required collateral in exchange for
+the NO portfolio over S. Polymarket currently provides no such transformation.
+   The empirical analysis generalizes these expressions to depth-aware, fee-
+adjusted portfolio values. Settlement-based realization requires complete baskets
+and delayed redemption, whereas the existing conversion path realizes NO-to-
+YES subset identities while the event remains open.
+
+
+3.3     Asymmetric Enforcement
+
+The payoff relation in Equation (1) is symmetric, but its protocol-level realization
+is not. Polymarket exposes the NO-to-YES direction before settlement, whereas
+the reverse YES-to-NO direction remains unsupported. Payoff-equivalent devia-
+tions may therefore differ in their incidence, persistence, and realized exploita-
+tion.
+    This asymmetry yields three empirical implications:
+I1. The converter-supported direction should exhibit a lower incidence of posi-
+     tive payoff-bound violations.
+I2. Positive violations in the converter-supported direction should be less per-
+     sistent because collateral can be recovered and recycled before settlement.
+I3. Realized exploitation should be concentrated in converter-enabled strategies,
+    whereas unsupported opportunities should be realized primarily through
+    complete-basket formation and settlement.
+   The empirical analysis examines whether these directional differences are
+present in market states and actor-level transaction histories.
+
+
+4     Methodology
+
+To evaluate the empirical implications derived in Section 3, we conduct two com-
+plementary analyses. The market-state analysis reconstructs executable payoff-
+bound violations and measures their persistence, while the actor-level analysis
+reconstructs mechanism-linked exploitation through NegRisk Adapter conver-
+sions and settlement-based complete baskets. Because historical level-2 order-
+book data are unavailable for the transaction sample, the two analyses rely on
+distinct data panels and cannot be matched at the individual-opportunity level.
+
+
+4.1    Empirical Scope and Sample Construction
+
+Our empirical design combines three non-overlapping data panels. The first cov-
+ers Polymarket’s historical fixed-product market maker (FPMM) regime and
+contains 51 mutually exclusive and exhaustive outcome sets spanning 235 bi-
+nary markets and approximately 53,000 trades. Because Polymarket did not
+explicitly identify mutually exclusive market groups through its FPMM API, we
+derive candidate sets from event metadata and market wording and manually
+validate them against the corresponding resolution rules. We retain only sets in
+which exactly one outcome could resolve YES. Using Polygon RPC data, we re-
+construct trades and pool states to obtain executable acquisition costs and sale
+proceeds.
+    The second panel contains the historical CLOB transaction data used for the
+actor-level analysis. It comprises 32,702 Polymarket events and 259 million trades
+for events listed through 31 December 2025 and covered by the cross-market
+payoff bounds derived in Section 3. We obtain event metadata and on-chain
+OrderFilled traces from [19]. NegRisk Adapter conversions and CTF splits and
+merges are reconstructed from Goldsky subgraphs and parsed on-chain logs [6]
+and cross-checked against PolygonScan [12]. Throughout the analysis, an actor
+denotes the address or Polymarket proxy wallet to which fills and token positions
+are attributed.
+    Executed transactions do not reveal the prices and quantities simultaneously
+available across all component markets. The third panel therefore provides level-
+2 CLOB data for the market-state analysis. Because these data are available only
+from April 2026, we use a separate hour-stratified observation period from 14
+April 2026 00:00 UTC to 19 May 2026 06:00 UTC [11].1 We treat each sampled
+hour as an independent observation window, initialize the books from level-2
+1
+    In the coming weeks, we extend this observation window by 24 observation periods.
+snapshots, and replay all incremental updates. This produces event-time order-
+book states rather than isolated snapshots. At each state, we jointly walk the
+available depth across all component markets to reconstruct executable portfolio
+values and measure the incidence and persistence of payoff-bound violations.
+   We analyze the three panels separately. Comparisons between the FPMM
+and CLOB regimes are therefore descriptive rather than causal before–after es-
+timates, as the regimes differ in market structure, trading volume, liquidity, and
+observation period.
+
+4.2   Payoff-Bound Violation Measurement
+Equation (1) establishes the subset payoff identity for negative-risk events. At
+each reconstructed market state, we compare executable acquisition costs and
+sale proceeds to measure the incidence and fee-adjusted magnitude of deviations
+from the associated payoff bounds. For an event with active outcome set Q and
+subset S ⊆ Q, let S̄ = Q \ S and define
+                               X                 X
+                        NS =       Ni ,   YS̄ =     Yj ,
+                                i∈S                j∈S̄
+
+so that
+                             NS ≡ (|S| − 1)1 + YS̄ .
+The boundary cases S = Q and S = ∅ recover the complete NO- and YES-
+basket bounds in Equation (1).
+    Let at (P ) denote the executable cost of acquiring portfolio P in market state
+t, and let bt (P ) denote the proceeds from selling it. For CLOB markets, we obtain
+these values by jointly walking the ask or bid depth across the relevant compo-
+nent markets after each order-book update. For FPMM markets, we simulate
+the corresponding trades against each reconstructed pool state.
+    Using these executable values, we measure deviations in both directions. The
+fee-adjusted NO-to-YES edge is
+                    →Y
+                 ∆N
+                  t    (S) = (|S| − 1) + bt (YS̄ ) − at (NS ) − f,
+and the fee-adjusted YES-to-NO edge is
+                 ∆Yt →N (S) = bt (NS ) − at (YS̄ ) − (|S| − 1) − f.
+    A positive edge indicates that the executable sale value on one side of the
+identity exceeds the acquisition cost on the other, including the required collat-
+                                                       →Y
+eral transfer and net of fees. We refer to positive ∆N
+                                                     t     and ∆Yt →N as NO- and
+YES-side violations, respectively, and retain the largest fee-adjusted edge across
+subsets for each event, direction, and update. The term violation describes the
+observed price configuration; whether it constitutes executable pre-settlement ar-
+bitrage additionally depends on whether the protocol supports the corresponding
+realization path. Here, f denotes the aggregate fees applicable to the portfolio
+and direction being evaluated. We conservatively assume taker execution for all
+token trades, thereby overstating execution costs whenever maker execution is
+feasible and understating the corresponding potential profitability.
+4.3   Violation Episodes and Persistence
+Beyond incidence and magnitude, we measure how long payoff-bound violations
+persist. For each event and direction, we define a violation episode as a maximal
+sequence of consecutive event-time states in which the maximum fee-adjusted
+edge remains strictly positive. Because the order books are reconstructed in
+event time, we assume that each state prevails until the next relevant market
+update. An episode opens when the edge becomes positive and closes at the first
+subsequent update at which it is non-positive. Its duration is therefore
+
+                               Dk = tclose
+                                     k     − topen
+                                              k    .
+
+    For the hour-stratified CLOB panel, episodes observed during both the first
+and final five minutes of a window have unknown opening and closing times. We
+classify these episodes as lasting at least 50 minutes and report them separately
+rather than assigning them an artificial duration. The exact-duration analysis is
+restricted to episodes whose opening and closing times are observed.
+    For each regime and direction, we summarize exact durations using the em-
+pirical survival function
+                                   1   X
+                      Sb ∗ D(τ ) =         ∗k = 1K 1Dk > τ ,
+                                   K
+where K is the number of episodes with observed durations. Thus, SbD (τ ) gives
+the proportion of these episodes whose duration exceeds τ .
+
+4.4   Realized Exploitation
+Market-state violations identify potential opportunities but do not establish that
+any actor exploited them. We therefore require transaction-level evidence that
+an actor executed a strategy realizing or locking in the corresponding payoff
+equivalence. We analyze two realization channels: NegRisk Adapter conversions
+and settlement-based complete baskets. Because these mechanisms leave differ-
+ent transaction-level evidence, they require distinct reconstruction procedures.
+Here, realized exploitation refers to observed execution of the relevant strategy,
+not necessarily the immediate liquidation of every resulting position.
+
+Converter-Enabled Arbitrage NegRisk Adapter calls provide direct evidence
+that a payoff identity was realized before settlement. Our unit of observation is
+a conversion bundle, for which we recover the actor, event, input NO positions,
+converted quantity, collateral released, and returned YES positions. We decom-
+pose calls into separate bundles when their input sets or converted quantities
+differ.
+    For each bundle, we match the converted NO positions to CLOB purchases
+or NO positions minted through CTF collateral splits within the five Polygon
+blocks preceding the conversion, corresponding to approximately ten seconds.
+Each matched acquisition batch must cover all required input positions, although
+a single conversion may draw on multiple independently valid batches. We ex-
+clude partial baskets and allocate oversized acquisitions proportionally. Direct
+purchases are valued at their fill prices, while split-minted NO positions are as-
+signed an opportunity value based on the estimated contemporaneous bid. We
+infer executable quotes from midpoints by assuming a one-cent spread at half-
+cent midpoints and a two-cent spread at integer-cent midpoints. For midpoints
+below three cents or above 97 cents, we instead apply a midpoint-to-quote ad-
+justment of 0.1 cents.
+    We track returned YES positions for 150 blocks, corresponding to approx-
+imately five minutes. Sales and redemptions are valued at realized proceeds,
+whereas merged and residual positions are valued at the estimated ask at the
+time of conversion using the same spread assumptions. Partial dispositions are
+allocated proportionally. We define output value and estimated conversion profit
+as
+               Vout = Vcollateral + VYES ,     Π conv = Vout − Cin ,
+where VYES combines realized proceeds and imputed values for merged and resid-
+ual positions, and Cin combines observed purchase costs with the imputed op-
+portunity value of split-minted NO positions. Accordingly, Π conv is a conversion-
+centered profit estimate that combines realized proceeds with mark-to-market
+valuations.
+
+Settlement-Based Basket Formation Settlement-based exploitation leaves
+no dedicated realization call and must therefore be inferred from actor-level
+position histories. The unit of observation is a complete event-level YES or NO
+basket formed by one actor within one event. We consider only baskets spanning
+all active outcomes.
+    We reconstruct actor-level inventories chronologically from fills and sales,
+accounting for positions created or removed through CTF splits and merges. A
+basket becomes complete when the actor holds a positive quantity of the relevant
+token type for every active outcome. Its matched quantity q is the minimum
+holding across these positions, with excess inventory in individual legs excluded.
+We assign matched lots using FIFO accounting and require the formation time
+                            τ (q) = tlast (q) − tfirst (q)
+to be at most ten minutes. Alternative time thresholds and LIFO accounting
+serve as robustness checks. Matched lots are removed after extraction, allowing
+the same actor to form multiple baskets within an event.
+    Let CY (q) and CN (q) denote the reconstructed acquisition costs. Scaling the
+complete-basket identities by q gives
+                          Π Y (q) = q − CY (q),
+                          Π N (q) = (n − 1)q − CN (q),
+for an event with n active outcomes. These expressions measure the terminal
+profit locked in when the basket is completed, conditional on retaining the posi-
+tions through resolution. Quantities already attributed to Adapter conversions
+                                                               NO                                                                             NO
+                200                                            YES                            0                                               YES
+Episode count
+
+
+
+
+                                                                            Episode count
+                100
+                                                                                            200
+
+
+                  0
+                                                                                            400
+
+                100
+
+                                              YES (+/-)    319, 333                         600                           YES (+/-)   2,098, 2,687
+                200                           NO (+/-)     406, 412                                                       NO (+/-)    36, 1,024
+
+                 −0.4 −0.3 −0.2 −0.1    0.0    0.1   0.2     0.3      0.4                         −0.04     −0.02      0.00      0.02       0.04
+                          Net edge per share (after fees)                                                 Net edge per share (after fees)
+
+
+
+Fig. 2: Episode-level distributions of fee-adjusted payoff-bound edges in the
+FPMM sample (left) and CLOB sample (right). Insets report the numbers of
+positive and negative episodes by direction.
+
+
+are excluded to avoid double counting. For both realization channels, we omit gas
+costs because the relevant transactions are routed through Polymarket’s relayer.
+
+
+5                     Results
+5.1                   Violation Episodes and Side Asymmetries
+Payoff-bound deviations differ sharply across regimes. Figure 2 shows broadly
+similar numbers of positive and negative episodes on both the YES and NO
+sides in the FPMM sample, where no explicit event-level conversion primitive was
+available. In the CLOB sample, by contrast, positive episodes are overwhelmingly
+concentrated on the YES side: we observe 2,098 positive YES-side episodes but
+only 36 positive NO-side episodes.
+    This concentration is consistent with the protocol’s directional enforcement
+asymmetry. NO-side violations can be realized through the existing NegRisk
+Adapter, whereas YES-side violations would require the unavailable reverse con-
+version path. Because the FPMM and CLOB panels cover different periods and
+market structures, however, the comparison is descriptive and should not be
+interpreted as a causal before–after estimate.
+
+5.2                   Persistence and Closure Dynamics
+Figure 3 shows substantial persistence in the FPMM sample. The YES- and
+NO-side curves largely overlap, with approximately 40episodes remaining open
+beyond 50 minutes and a non-negligible share persisting for more than one day.
+    CLOB persistence is more difficult to assess under the hour-stratified sam-
+pling design. Of the 624 observed episodes, 366 (58.7first and final five minutes
+of their observation window. Their exact durations are unknown, but they must
+exceed 50 minutes. We therefore classify them as window-spanning and exclude
+them from the exact-duration survival curves.
+                                         FPMM                                          CLOB
+                   1.0                                  YES (n=361)                                   YES (n=253)
+                                                        NO (n=444)                                    NO (n=5)
+
+                   0.8
+Share still open
+
+
+
+                   0.6
+
+
+                   0.4
+
+
+                   0.2
+
+
+                   0.0
+                      1s     10s   1m   10m   1h   1d        1w       1s   10s   1m   10m   1h   1d        1w
+
+
+
+Fig. 3: Empirical survival functions for exact-duration, fee-adjusted violation
+episodes. Dots indicate median durations; window-spanning CLOB episodes are
+excluded.
+
+
+    Among the remaining 258 episodes, observed durations generally remain be-
+low 50 minutes. The median is 16.15 seconds for the 253 YES-side episodes and
+7.99 seconds for the five NO-side episodes. The earlier decline of the NO-side
+curve is therefore directionally consistent with converter-enabled enforcement,
+but the extremely small NO-side sample does not support a reliable distribu-
+tional comparison. Moreover, episode closure indicates only that the violation
+disappeared; it does not establish that an arbitrage trade caused the closure.
+
+5.3                        Realized Exploitation
+Across the analyzed panels, we estimate approximately 1.118 million USDC
+in mechanism-linked profit. Converter-enabled arbitrage accounts for approxi-
+mately 1.086 million USDC, while settlement-based basket formation accounts
+for 32,283 USDC. Converter-enabled realization therefore represents approxi-
+mately 97
+
+Settlement-Based Arbitrage In the FPMM sample, aggregating the max-
+imum fee-adjusted executable deviation for each event yields a market-state
+benchmark of 5,185 USDC. The actor-level reconstruction identifies 67 profitable
+complete baskets formed within ten minutes across 19 events and 35 actors. Un-
+der FIFO cost attribution, these baskets imply 3,639 USDC in settlement-based
+profit. Profit is highly concentrated: repeat actors form 70the profit, while one
+actor captures 76
+    In the CLOB sample, we identify 5,923 profitable complete baskets formed
+within ten minutes, corresponding to 28,644 USDC in settlement-implied profit.
+Profit is nearly balanced between YES baskets (14,199 USDC across 4,014 bas-
+kets) and NO baskets (14,445 USDC across 1,909 baskets).
+    The NO-side estimate is notable because complete NO baskets can also be
+realized before settlement through the NegRisk Adapter. The transaction traces
+do not reveal why traders retained these positions rather than converting them.
+                                  0xD218..          0x4f2B..
+                          120k    0x63D4..          0x1584..
+Net total profit (USDC)           0xE8Dd..          0xc851..
+                          100k
+                                  0xb48b..          0x59ee..
+                           80k    0x5F39..          Other
+
+                                  Full-set core
+                           60k
+                                  Residual profit
+                           40k
+
+                           20k
+                                   24 1
+                                   24 2
+                                   24 3
+                                   24 4
+                                   24 5
+                                   24 6
+                                   24 7
+                                   24 8
+                                   24 9
+                                   24 0
+                                   24 1
+                                   25 2
+                                   25 1
+                                   25 2
+                                   25 3
+                                   25 4
+                                   25 5
+                                   25 6
+                                   25 7
+                                   25 8
+                                   25 9
+                                   25 0
+                                   25 1
+                                   26 2
+                                   26 1
+                                   26 2
+                                   26 3
+                                         4
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -1
+                                 20 -1
+                                 20 -1
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                 20 -1
+                                 20 -1
+                                 20 -1
+                                 20 -0
+                                 20 -0
+                                 20 -0
+                                      -0
+                                   24
+                             20
+
+
+
+
+Fig. 4: Monthly positive net converter-enabled profit by address. Hatched seg-
+ments show core profit from full-set NO-to-collateral conversions; solid segments
+show residual profit associated with partial conversions and returned YES in-
+ventory. Only positive address-month contributions are shown.
+
+
+Possible explanations include formation close to resolution, which reduces the
+remaining capital lock-up, and batched conversion strategies that were not ex-
+ecuted before the event resolved. These explanations remain conjectural. Ap-
+pendix G reports the monthly distribution.
+
+
+Converter-Enabled Arbitrage Following the NegRisk Adapter’s deployment
+on 28 November 2023, converter-enabled profit first appears in January 2024.
+Our main estimates exclude one anomalous cluster of 75 conversions executed
+by three addresses between 22:07 and 22:14 UTC on 12 December 2025. The
+cluster produced an estimated profit of 381,748 USDC within seven minutes,
+with an exceptionally high return on input capital and nearly all profit aris-
+ing from the core conversion component. Midpoint prices remained close to 50
+cents immediately before and after the cluster, consistent with transitory orders
+rather than a persistent market-wide mispricing. Taken together, these diag-
+nostics suggest non-representative and potentially coordinated transfers rather
+than ordinary competitive arbitrage. Appendix D reports the affected addresses,
+supporting diagnostics, and alternative exclusion criteria.
+    After this exclusion, converter-enabled profit remains concentrated among a
+small set of addresses (Figure 4). The ten most profitable addresses account for
+75
+    Full-set NO-to-collateral conversions account for 205,531 USDC, or 18.9the
+total 1.086 million USDC. The remaining profit is associated primarily with
+partial conversions and the subsequent management or valuation of returned
+YES positions. This decomposition indicates that the Adapter supports not only
+direct NO-to-collateral realization but also multi-step inventory recycling.
+    Approximately 80conversions are more frequent and more likely to be prof-
+itable, whereas all-taker conversions are less frequent but generate larger profits
+on average. This pattern holds for both partial and full-set conversions. Con-
+sistent with this predominance, the weekly all-taker share in Figure 5 generally
+remains at or below 40from late 2024 through 2025.
+    The weekly profit distribution in Figure 6 also changes over time. Through
+July 2024, median profit is approximately one USDC per conversion, and the
+interquartile range lies largely above zero. During late 2024 and 2025, the median
+declines to approximately 0.20 USDC as dispersion increases and unprofitable
+conversions become more common. By early 2026, median profit falls further
+to approximately 0.08 USDC. Broader participation, declining typical profits,
+and a persistent negative lower tail are consistent with intensifying competition,
+although these descriptive trends may also reflect changes in market composition
+and liquidity.
+
+
+6   Protocol Design: Bidirectional Conversion
+
+The empirical results motivate a protocol-design effect. Positive CLOB violations
+are substantially less frequent on the adapter-supported NO side than on the
+unsupported YES side. In the limited duration sample, NO-side episodes are
+also directionally shorter-lived. Moreover, reconstructed conversion strategies
+show that traders use the available realization path. These findings motivate a
+narrower design question: can the reverse payoff equivalence be made executable
+with comparable incremental cost?
+
+Reverse realization path. Let Q denote a fixed, mutually exclusive and exhaustive
+outcome set, and let ∅ ̸= S ⊆ Q denote the desired NO-output set. For any
+quantity q > 0,
+                          X                         X
+                       q       Yj + (|S| − 1)q1 ≡ q    Ni .                   (5)
+                        j∈Q\S                       i∈S
+
+A reverse adapter operationalizes this identity from left to right: the trader
+supplies the complementary YES positions and (|S| − 1)q collateral and receives
+q units of each NO position in S. When |S| = 1, no collateral top-up is required;
+when S = Q, (|Q| − 1)q collateral
+                            P      is converted into a complete NO basket. The
+remaining boundary case, q i∈Q Yi ≡ q1, converts a complete YES basket into
+collateral.
+
+Polymarket implementation. Our prototype convertYESPositions extends the
+mint-and-retire structure of the existing NegRisk Adapter. For each i ∈ S, the
+Adapter synthetically mints wrapped collateral and splits it into a YES/NO pair.
+The newly created YES positions, together with the caller-supplied YES posi-
+tions on Q \ S, form a complete YES basket and are made non-redeemable. The
+Adapter collects the collateral top-up and transfers the complementary NO bas-
+ket to the caller. Consequently, its net input and output satisfy Equation (5). Ap-
+pendix B provides pseudocode and states the associated collateral-conservation
+invariant.
+Active-outcome constraint. Polymarket’s current Adapter operates over all contract-
+indexed outcomes and does not maintain a separate set of economically active
+outcomes. This includes inactive placeholders. In the existing NO-to-YES direc-
+tion, returning a worthless placeholder YES position is harmless. In the reverse
+direction, however, a placeholder NO position is effectively collateral-like because
+the placeholder cannot win, so returning it would create unsupported value. A
+reverse adapter must therefore maintain a finalized active-outcome set and re-
+strict conversions to that set. Our prototype establishes feasibility conditional
+on this additional state-management mechanism.
+
+
+Implementation cost. Across benchmark configurations with 5–196 outcomes,
+convertYESPositions consumes 63,095 more gas than convertPositions. Thus,
+the reverse path adds nearly constant incremental overhead and preserves the lin-
+ear scaling of the existing implementation. Total gas nevertheless increases from
+approximately 0.70 million to 25.32 million over this range, so large outcome sets
+remain constrained by the absolute cost of either direction. Appendix C reports
+the benchmark configuration and execution environment.
+
+
+Alternative protocol architectures. The same payoff equivalence can be opera-
+tionalized at other protocol layers. Hyperliquid exposes native outcome oper-
+ations: negateOutcome realizes the NO-to-YES direction, while splitOutcome
+and mergeQuestion can be composed to realize the reverse direction [9]. Starting
+with the supplied YES positions and (|S| − 1)q collateral, the trader temporar-
+ily contributes an additional q, splits q collateral for every outcome in S, and
+merges the resulting complete YES set. The merge restores the temporary q,
+leaving the complementary NO basket. This construction has the same net col-
+lateral requirement as Equation (5), but requires multiple protocol operations
+and temporary working collateral rather than a dedicated reverse primitive. Un-
+less executed atomically, it may also expose the trader to intermediate-state risk.
+Algorithm 3 formalizes the composition.
+    Kalshi instead applies the payoff relation through account-level Collateral
+Return. For eligible mutually exclusive and directional portfolios, it releases col-
+lateral corresponding to payoff that has become redundant and adjusts the re-
+maining position value accordingly [10]. This reduces capital lock-up but does
+not transform YES positions and collateral into a transferable complementary
+NO basket; collateral return may also restrict subsequent sale of the affected
+positions.
+    These architectures expose payoff equivalence through, respectively, an atomic
+token transformation, a composition of native operations, or account-level net-
+ting. For pre-settlement enforcement, the relevant design dimensions are there-
+fore not only computational cost, but also atomicity, temporary collateral re-
+quirements, outcome-set finality, and the transferability of the resulting posi-
+tions.
+7   Related Work
+Prediction-market efficiency and structured claims. Prediction-market efficiency
+is commonly studied as informational efficiency: whether prices aggregate be-
+liefs and forecast outcomes [20,21]. Hanson’s work on combinatorial information
+markets provides the foundation for trading logically related claims [7,8]. We
+study a complementary dimension: whether prices satisfy deterministic payoff
+relations and whether protocols make these relations enforceable before settle-
+ment. Our focus is therefore not only payoff consistency, but protocol-executable
+no-arbitrage.
+
+Polymarket microstructure and arbitrage. Recent work characterizes Polymar-
+ket’s transaction structure and CLOB microstructure [17,2]. Cheng et al. recon-
+struct executable order-book states and study same-market and cross-market
+combinatorial arbitrage in NBA markets [1]. Whereas their cross-market con-
+straints arise from logical relations among NBA contracts, ours are encoded by
+Polymarket’s NegRisk market structure. Cheng et al. retain a small number
+of same-market episodes as executable. Our independent WebSocket validation
+shows that isolated deviations between complementary YES and NO books can
+arise from API-level synchronization inconsistencies (Appendix A); we therefore
+exclude this channel from our estimand.
+    Saguillo et al. estimate $10.6 million from same-condition rebalancing and
+$29 million from rebalancing mutually exclusive NegRisk outcomes [15]. Their
+opportunity analysis uses block-level VWAPs, carrying prices forward for up to
+5,000 blocks, while their realized-profit reconstruction groups each address’s fills
+within a 950-block window. For NegRisk portfolios, they additionally permit
+low-probability outcomes to be omitted and estimate the cost of the missing
+positions.
+    We instead target mechanism-linked realization. Converter-enabled arbitrage
+requires an observed Adapter call whose inputs were acquired within five blocks,
+while settlement-based arbitrage requires a complete basket formed within ten
+minutes. We also exclude same-condition rebalancing because Polymarket presents
+YES and NO as complementary views of a unified order book. Restricting our
+analysis to the same 1 April 2024–1 April 2025 resolution window yields $291,424
+under these criteria. The numerical difference therefore reflects distinct esti-
+mands: broadly inferred rebalancing versus arbitrage linked to an identifiable
+pre-settlement or settlement realization path.
+
+Limits to arbitrage and realizability. More generally, the limits-to-arbitrage lit-
+erature shows that payoff equivalence need not produce immediate price con-
+vergence when realization is costly or capital-constrained [16]. Gebele et al.
+document the cross-platform manifestation of this problem: semantically equiv-
+alent claims cannot be netted across venues and exhibit persistent execution-
+aware price differences [3]. Related work shows that delayed settlement generates
+maturity-dependent discounts and that NegRisk conversion can reduce these dis-
+counts by enabling collateral recycling [4]. We hold the venue and event seman-
+tics fixed and study the within-protocol mechanism directly: whether protocol-
+defined payoff equivalences can be realized before settlement and how this affects
+their enforcement.
+
+
+8   Conclusion
+Deterministic payoff equivalence does not, by itself, constitute an executable
+no-arbitrage condition. How quickly and capital-efficiently it disciplines prices
+depends on the realization mechanisms available before settlement. Polymarket’s
+negative-risk markets make this distinction observable: the NegRisk Adapter
+operationalizes the NO-to-YES direction, whereas the reverse direction remains
+settlement-dependent.
+    Consistent with this asymmetry, positive CLOB violations concentrate on
+the unsupported YES side, while adapter-supported NO-side violations are sub-
+stantially less frequent and, in the limited duration sample, directionally shorter-
+lived. At the actor level, we attribute 1.086 million USDC to converter-enabled
+strategies, compared with 32,283 USDC from settlement-based basket formation.
+Converter-enabled realization therefore accounts for 97% of estimated mechanism-
+linked profit, with most of this value arising from partial conversions and subse-
+quent inventory recycling.
+    Our reverse-adapter prototype shows that the missing YES-to-NO path can
+be implemented with approximately 63,000 additional gas units while preserving
+the existing Adapter’s linear scaling. Deployment nevertheless requires a finalized
+active-outcome set, and absolute gas costs remain a constraint for events with
+many outcomes. More broadly, payoff structure determines the economic no-
+arbitrage bounds, while protocol architecture determines how effectively traders
+can enforce them before settlement.
+References
+ 1. Cheng, G., Yang, J., Zou, H.: Arbitrage analysis in polymarket nba markets (2026)
+ 2. Dubach, C.: The anatomy of a decentralized prediction market: Microstructure
+    evidence from the polymarket order book (2026)
+ 3. Gebele, J., Matthes, F.: Semantic non-fungibility and violations of the law of one
+    price in prediction markets (2026)
+ 4. Gebele, J., Matthes, F.: When certainty is not worth it: Capital lock-up and set-
+    tlement discounting in prediction markets (2026)
+ 5. Gnosis:      Conditional     tokens      framework      documentation.      https://
+    conditional-tokens.readthedocs.io/en/latest/ (2026)
+ 6. Goldsky: Indexing Polymarket with Goldsky. https://docs.goldsky.com/
+    chains/polymarket (2026), accessed: 2026-07-03
+ 7. Hanson, R.: Combinatorial information market design. Information Systems Fron-
+    tiers 5(1), 107–119 (2003)
+ 8. Hanson, R.: Logarithmic market scoring rules for modular combinatorial informa-
+    tion aggregation. Journal of Prediction Markets 1(1), 3–15 (2007)
+ 9. Hyperliquid: Hyperliquid documentation. https://hyperliquid.gitbook.io/
+    hyperliquid-docs/ (2026), accessed July 20, 2026
+10. Kalshi: Collateral return article. https://help.kalshi.com/en/articles/
+    13823816-collateral-return (2026), published May 17, 2026; accessed July 20,
+    2026
+11. pmxt: Polymarket Orderbook Archive (v2): Data Overview. https://archive.
+    pmxt.dev/docs/v2-data-overview (2026), accessed: 2026-07-03
+12. PolygonScan: Polygon PoS Chain Explorer. https://polygonscan.com/ (2026),
+    accessed: 2026-07-03
+13. Polymarket: Negrisk adapter contract. https://github.com/Polymarket/
+    neg-risk-ctf-adapter (2026)
+14. Polymarket: Polymarket documentation. https://docs.polymarket.com/ (2026)
+15. Saguillo, O., Ghafouri, V., Kiffer, L., Suarez-Tangil, G.: Unravelling the probabilis-
+    tic forest: Arbitrage in prediction markets (2025)
+16. Shleifer, A., Vishny, R.W.: The limits of arbitrage. The Journal of Finance 52(1),
+    35–55 (1997). https://doi.org/10.1111/j.1540-6261.1997.tb03807.x
+17. Tsang, K.P., Yang, Z.: The anatomy of a blockchain prediction market: Polymarket
+    in the 2024 u.s. presidential election (2026)
+18. UMA: Uma optimistic oracle documentation. https://uma.xyz/ (2022)
+19. Wang, Z., Chao, L., Bao, Y., Cheng, L., Liao, J., Li, Y.: Polymarket data: Com-
+    plete data infrastructure for polymarket. https://huggingface.co/datasets/
+    SII-WANGZJ/Polymarket_data (2026), a comprehensive dataset and toolkit for
+    Polymarket prediction markets
+20. Wolfers, J., Zitzewitz, E.: Prediction markets. Journal of Economic Perspectives
+    18(2), 107–126 (2004)
+21. Wolfers, J., Zitzewitz, E.: Interpreting prediction market prices as probabilities.
+    Tech. Rep. 12200, National Bureau of Economic Research (2006)
+A     Same-Condition WebSocket Validation
+
+To assess whether same-condition YES/NO deviations represent durable arbi-
+trage or synchronization artifacts, we replicated the Polymarket market Web-
+Socket over the seven-day window 8 May 2026 15:00 UTC–15 May 2026 15:00
+UTC. From 308,416,666 messages, we reconstructed synchronized YES and NO
+order books and compared every entry with its complementary entry on the
+opposite book side. The two books were exact mirrors except for 20 isolated
+API-level inconsistencies. In each of these cases, only one complementary pair
+failed to match; all other entries in the same books remained consistent. This
+provides strong evidence that residual same-condition deviations reflect feed or
+API synchronization artifacts rather than a durable executable arbitrage chan-
+nel.
+
+
+B    Conversion Algorithms
+
+
+
+Algorithm 1 Existing NegRisk Adapter (convertPositions): NO-to-YES
+Require: Binary-market set Q of a negative-risk event
+Require: Caller-supplied q > 0 units of each NOi for a nonempty input set S ⊆ Q
+ 1: C ← Q \ S                                                     ▷ YES-output markets
+ 2: qfee ← ⌊q · feeBips/10,000⌋                                      ▷ fee per output leg
+ 3: qout ← q − qfee                                        ▷ net quantity per output leg
+ 4: the Adapter mints |C|q units of wrapped collateral               ▷ created internally
+ 5: for all j ∈ C do
+ 6:     split q units of wrapped collateral into q units each of (YESj , NOj )
+ 7: end for
+ 8: for all i ∈ S do                                      ▷ caller-supplied NO positions
+ 9:     transfer q units of NOi from the caller to the non-redeemable burn address
+10: end for
+11: for all j ∈ C do                                       ▷ NO positions created above
+12:      transfer q units of NOj from the Adapter to the non-redeemable burn address
+13: end for
+14: transfer (|S| − 1)qout collateral to the caller
+15: transfer (|S| − 1)qfee collateral to the fee vault
+16: for all j ∈ C do                                      ▷ YES positions created above
+17:      transfer qout units of YESj from the Adapter to the caller
+18:      transfer qfee units of YESj from the Adapter to the fee vault
+19: end for
+
+
+
+Algorithms 1 and 2 summarize the two conversion directions. The existing Adapter
+converts caller-supplied NO positions on S into (|S| − 1)q collateral and YES
+positions on C = Q \ S (Algorithm 1). The proposed reverse path converts
+YES positions on Y , together with (|N | − 1)q collateral when N = Q \ Y is
+nonempty, into NO positions on N ; a complete YES set instead returns collat-
+eral (Algorithm 2). Both paths rely on an Adapter-controlled collateral wrapper.
+The Adapter synthetically mints wrapped collateral for the required YES/NO
+pairs and makes the consumed input positions and internally created non-output
+positions non-redeemable. Collateral conservation follows from the correspond-
+ing payoff identities, and the implementation depends on the Adapter’s ability
+to mint wrapped collateral and release the underlying collateral held by the
+wrapper.
+
+
+Algorithm 2 Proposed Reverse Adapter (convertYESPositions): YES-to-NO
+Require: Binary-market set Q of a negative-risk event
+Require: Caller-supplied q > 0 units of each YESj for a nonempty input set Y ⊆ Q
+ 1: N ← Q \ Y                                                         ▷ NO-output markets
+ 2: qfee ← ⌊q · feeBips/10,000⌋                                         ▷ fee per output leg
+ 3: qout ← q − qfee                                          ▷ net quantity per output leg
+ 4: if N = ∅ then                                                    ▷ complete YES input
+ 5:     for all j ∈ Y do
+ 6:          transfer q units of YESj from the caller to the non-redeemable burn address
+ 7:     end for
+ 8:     transfer qout collateral to the caller
+ 9:     transfer qfee collateral to the fee vault
+10:      return
+11: end if
+12: the Adapter mints |N |q units of wrapped collateral                 ▷ created internally
+13: for all i ∈ N do
+14:      split q units of wrapped collateral into q units each of (YESi , NOi )
+15: end for
+16: for all j ∈ Y do                                       ▷ caller-supplied YES positions
+17:      transfer q units of YESj from the caller to the non-redeemable burn address
+18: end for
+19: for all i ∈ N do                                        ▷ YES positions created above
+20:      transfer q units of YESi from the Adapter to the non-redeemable burn address
+21: end for
+22: collect and wrap (|N | − 1)q collateral from the caller
+23: for all i ∈ N do                                         ▷ NO positions created above
+24:      transfer qout units of NOi from the Adapter to the caller
+25:      transfer qfee units of NOi from the Adapter to the fee vault
+26: end for
+
+
+
+B.1    Native Composition on Hyperliquid
+
+Hyperliquid does not expose a direct YES-to-NO operation, but the reverse
+realization path can be composed from its native outcome operations. The com-
+position temporarily requires q additional units of quote collateral, which are
+restored when the resulting complete YES set is merged. Its net collateral con-
+sumption is therefore (|N | − 1)q.
+Algorithm 3 Hyperliquid Composition for YES-to-NO Realization
+Require: Active outcome set Q
+Require: Caller-supplied q > 0 units of each YESj for a nonempty input set Y ⊆ Q
+ 1: N ← Q \ Y
+ 2: if N = ∅ then
+ 3:    Call mergeQuestion(Q, q) using the complete YES set
+ 4:    return q units of quote collateral
+ 5: end if
+ 6: Add (|N | − 1)q units of quote collateral                  ▷ required net top-up
+ 7: Temporarily add q units of quote collateral                  ▷ working collateral
+ 8: for all i ∈ N do
+ 9:    Call splitOutcome(i, q)                           ▷ receive q YESi and q NOi
+10: end for
+11: Call mergeQuestion(Q, q) using all supplied and created YES shares
+12: Withdraw the returned q quote units                  ▷ restore working collateral
+13: return q units of each NOi for i ∈ N
+
+
+
+C    Conversion Gas Benchmarks
+
+
+
+        Outcomes         NO-to-YES          YES-to-NO       Additional
+                       convertPositions convertYESPositions    gas
+                 5            638,077               701,171           63,094
+                32          3,943,631             4,006,726           63,095
+                64          8,172,226             8,235,320           63,094
+                96         12,215,519            12,278,614           63,095
+               128         16,438,894            16,501,989           63,095
+               196         25,253,599            25,316,694           63,095
+Table 2: Gas usage for existing NO-to-YES and proposed YES-to-NO conversion
+paths.
+
+
+
+
+D    Conversion Diagnostics
+
+Anomalous conversion cluster exclusion. The main realized-profit analysis ex-
+cludes a single address-date cluster of conversion transactions. The exclusion is
+restricted to 75 conversions executed between 22:07 and 22:14 UTC on 2025-12-
+12 by three stakeholder addresses: 0x8E9E...38e4, 0x5F39...a78c, and 0xcd91...32b8.
+    These transactions are structurally distinct from the remainder of the high-
+profit conversion sample. They exhibit unusually low capital deployment, ex-
+treme return-on-cost ratios, and realized profits that are almost entirely ex-
+plained by the core conversion component. In addition, midpoint prices before
+and after the conversions remain close to 50 cents, suggesting that thin or empty
+                      100
+
+All-taker share (%)    80
+
+
+                       60
+
+
+                       40
+
+
+                       20
+
+
+                        0
+           20 -01
+
+           20 -02
+
+           20 -03
+
+           20 -04
+
+           20 -05
+
+           20 -06
+
+           20 -07
+
+           20 -08
+
+           20 -09
+
+           20 -10
+
+           20 -11
+
+           20 -12
+
+           20 -01
+
+             25 2
+           20 -03
+
+           20 -04
+
+           20 -05
+
+           20 -06
+
+           20 -07
+
+           20 -08
+
+           20 -09
+
+           20 -10
+
+           20 -11
+
+                   2
+           20 -0
+
+
+
+
+                -1
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             24
+
+             25
+
+             25
+
+
+
+             25
+
+             25
+
+             25
+
+             25
+
+             25
+
+             25
+
+             25
+
+             25
+
+             25
+20
+
+
+
+
+Fig. 5: Weekly share of analyzed conversions executed entirely through taker fills.
+The complementary share consists of maker-assisted conversions.
+
+
+order books were temporarily populated with artificial orders and then consumed
+to create mechanically profitable conversion sequences.
+    We therefore interpret this cluster as non-representative conversion activity,
+plausibly reflecting value transfer between related addresses rather than com-
+petitive arbitrage. The exclusion affects only this address-date cluster and does
+not materially affect the qualitative conclusions of the paper. All main results
+are robust to replacing the address-date filter with purely diagnostic thresholds
+based on extreme return-on-cost ratios and atypical core-to-total profit decom-
+positions.
+
+
+E                       Weekly Maker–Taker Composition
+Figure 5 reports the weekly execution mix of the analyzed conversions. The
+decline in the all-taker share indicates the increasing prevalence of maker-assisted
+conversion strategies.
+
+
+F                       Weekly Converter Profit per Trade
+Figure 6 shows how the distribution of realized converter-enabled profit per trade
+evolves over time.
+
+
+G                           Settlement-Based Arbitrage Over Time
+Figure 7 complements the aggregate settlement-based results by showing when
+complete baskets were formed.
+                                                                                            Formation profit (USDC)                                                                                                                   Profit (USDC)
+
+
+
+
+                                                                                            1k
+                                                                                                  2k
+                                                                                                        3k
+                                                                                                              4k
+                                                                                                                      5k
+                                                                                                                                                                                                             20
+
+
+
+
+                                                                                                                                                                                                                         -10
+                                                                                                                                                                                                                               -1
+                                                                                                                                                                                                                                    -0.1
+                                                                                                                                                                                                                                           -0.01
+                                                                                                                                                                                                                                                   0
+                                                                                                                                                                                                                                                       0.01
+                                                                                                                                                                                                                                                              0.1
+                                                                                                                                                                                                                                                                    1
+                                                                                                                                                                                                                                                                        10
+                                                                                 20                                                                                                                            24
+                                                                                   24                                                                                                                        20 -02
+                                                                                      -0
+                                                                                 20     2                                                                                                                      24
+                                                                                   24                                                                                                                        20 -03
+
+
+
+
+                                                                                                                   NO
+                                                                                                                   YES
+                                                                                      -0                                                                                                                       24
+                                                                                 20     3                                                                                                                    20 -04
+                                                                                   24                                                                                                                          24
+                                                                                      -0
+                                                                                 20     4                                                                                                                    20 -05
+
+
+
+
+                                                                                                                           90th percentiles.
+                                                                                   24                                                                                                                          24
+                                                                                      -0                                                                                                                     20 -06
+                                                                                 20     5                                                                                                                      24
+                                                                                   24
+                                                                                      -0                                                                                                                     20 -07
+                                                                                 20     6                                                                                                                      24
+                                                                                   24                                                                                                                        20 -08
+                                                                                      -0                                                                                                                       24
+                                                                                 20     7
+                                                                                   24                                                                                                                        20 -09
+                                                                                      -0                                                                                                                       24
+                                                                                 20     8                                                                                                                    20 -10
+                                                                                   24                                                                                                                          24
+                                                                                      -0
+                                                                                 20     9                                                                                                                    20 -11
+                                                                                                                                                                                                               24
+                                                                                   24
+                                                                                      -1                                                                                                                     20 -12
+                                                                                 20     0                                                                                                                      25
+                                                                                   24                                                                                                                        20 -01
+                                                                                      -1
+                                                                                 20     1                                                                                                                      25
+                                                                                   24                                                                                                                        20 -02
+
+
+
+
+month, February 2024 to October 2025.
+                                                                                      -1                                                                                                                       25
+                                                                                 20     2                                                                                                                    20 -03
+                                                                                   25                                                                                                                          25
+                                                                                      -0
+                                                                                 20     1                                                                                                                    20 -04
+                                                                                   25                                                                                                                          25
+                                                                                      -0                                                                                                                     20 -05
+                                                                                 20     2                                                                                                                      25
+                                                                                   25                                                                                                                        20 -06
+                                                                                      -0
+                                                                                 20     3                                                                                                                      25
+                                                                                   25                                                                                                                        20 -07
+                                                                                      -0                                                                                                                       25
+                                                                                 20     4                                                                                                                    20 -08
+                                                                                   25                                                                                                                          25
+                                                                                      -0
+                                                                                 20     5                                                                                                                    20 -09
+                                                                                   25                                                                                                                          25
+                                                                                      -0                                                                                                                     20 -10
+                                                                                 20     6                                                                                                                      25
+                                                                                   25
+                                                                                      -0                                                                                                                     20 -11
+                                                                                 20     7                                                                                                                      25
+                                                                                   25                                                                                                                        20 -12
+                                                                                      -0                                                                                                                       26
+                                                                                 20     8
+                                                                                   25                                                                                                                        20 -01
+                                                                                      -0                                                                                                                       26
+                                                                                 20     9                                                                                                                    20 -02
+                                                                                   25                                                                                                                          26
+                                                                                      -1                                                                                                                     20 -03
+                                                                                        0                                                                                                                      26
+                                                                                                                                                                                                                  -0
+                                                                                                                                                                                                                     4
+                                                                                                                                                                                                                         Median
+                                                                                                                                                                                                                         P25-P75
+                                                                                                                                                                                                                         P10–P90
+
+
+
+
+Fig. 7: Monthly settlement-based arbitrage profit by complete-basket formation
+                                                                                                                           line shows the median, and the shaded bands show the 25th–75th and 10th–
+                                                                                                                           Fig. 6: Weekly distribution of realized converter-enabled profit per trade. The
+

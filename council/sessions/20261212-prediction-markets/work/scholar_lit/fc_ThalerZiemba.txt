@@ -1,0 +1,61 @@
+total newer(2024+): 87
+W7239776119 2026 The Impact of Small Win Probabilities on Favorite-Longshot Bias
+W7225790188 2026 Reconciling District Prediction Markets and Seat-Count Buckets in U.S. Midterm Elections
+W7225775513 2026 Teoria da informação aplicada a apostas esportivas
+W7233740030 2026 Gambling for Goals
+W7224865029 2026 Crowds Believe in You: Online Prediction Markets Overestimate How Often People Achieve Their Own Goals
+W4405311690 2026 Competition and Diversity in Generative AI
+W7221151475 2026 The economics of free bets
+W7221542175 2026 Time-Varying Favorite-Longshot Bias in Polymarket Weather Markets
+W7214374770 2026 The Conversation Turns First: Crowd Discussion and Price Reversals in Prediction Markets
+W7213402064 2026 Underreaction, salience, and hot-hand beliefs in sports prediction markets: Evidence from Kalshi NBA and NFL event contr
+W7213608223 2026 Who Aggregates Information? Screening, Rent, and the Coexistence of CLOB and AMM Prediction Markets
+W7213145329 2026 The Favorite-Longshot Bias in Prediction Markets: Evidence from Polymarket
+W7211953290 2026 The Profit-Bias Identity in Sports Betting: Bookmaker Profit as the Public's Prediction Error
+W7169599708 2026 Prices, Probabilities, and Parlays: Systematic Bias in Sports Prediction Markets
+W7202130159 2026 Winning by Peeking: Unenforced Budgets and Test-Set Selection Inflate Short-Budget AutoML Comparisons
+W2283925514 2026 Skewness seeking in a dynamic portfolio choice experiment
+W7204017894 2026 Kanavointiparadoksi: panosrajoittaminen, verotus ja kokeneiden vedonlyöjien poissulkeminen Suomen 2027 rahapeliuudistuks
+W4415037136 2026 Do Betting Markets Sense a Goal Coming? Evidence From the German Bundesliga
+W7171351768 2026 Retail Betting Markets
+W7166562853 2026 ‘It’s so difficult that you have to be fully in control of your emotions, you have to be fully understanding of what you
+W7165674487 2026 Exploiting Wicket-Driven Mispricings in Cricket Prediction Markets
+W7165391546 2026 Do Prediction Markets Match Option Prices? Bitcoin Threshold Evidence from Binance and Polymarket
+W7204793487 2026 Prediction Markets as Financial Markets: Herding or Wisdom of the Crowds
+W7164005579 2026 When Do Markets Fully Process Public Information? Evidence from Real-Time Prediction Markets
+W7162768426 2026 Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football
+W7161753469 2026 Contract choice, parlay adoption, and sportsbook margins
+W7161271838 2026 Folk beliefs and fast thinking: an empirical test of the coffin trap in greyhound racing
+W7157211656 2026 The Anatomy of a Decentralized Prediction Market: Microstructure Evidence from the Polymarket Order Book
+W7150803811 2026 Fear of the Draw, Consumption and Mistaken Heuristics: Profit Opportunities in the Football Betting Market
+W7137855967 2026 The reaction of stock prices of Italian football teams to the surprise factor in match outcomes
+W7131402232 2026 Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+W4414015174 2026 The Illusion of Victory: How Gambling Affinity Influences Extended-Warranty Decisions
+W7122809970 2026 Physiological Evidence Supporting the Emotional Motivation Account of the Ending Effect: Pupil Diameters Increase Toward
+W7125775217 2026 Market Expectations of Narrative Disclosure: Initial Evidence from Prediction Markets
+W7151220999 2026 The Same Mistake Twice: Informational Herding and the Limits of Cross-Platform Efficiency in Latin American Election Mar
+W7151433698 2026 Who Wins and Who Loses In Prediction Markets? Evidence from Polymarket
+W7155484987 2026 Prediction Market Accuracy: Crowd Wisdom or Informed Minority?
+W7163617885 2026 Trading Volume and Forecast Accuracy in Kalshi Prediction Markets
+W7164286261 2026 Giocare per il denaro o giocare con il denaro? Una rassegna della letteratura economica sul valore edonistico delle scom
+W7167979163 2026 The Favorite-Longshot Bias in CPI Prediction Markets: Evidence from the Full Sample and Across Fed Rate Cycles
+W7201960646 2026 Vetting the Betting When High Stakes Replace Propaganda: A Prospect-Theoretic Model of Electoral Influence Through Predi
+W7203757152 2026 Elo Ratings, Implied Volatility and Kelly Betting in Sports Prediction Markets
+W7212895312 2026 Political Bias in Decentralized Prediction Markets: Evidence from Trump-Related Contracts on Polymarket
+W7220719459 2026 Touch Must Dominate Digital: A Model-Free Bound Violated on Executable Quotes in a Permissionless Derivatives Market ⋆
+W7220894402 2026 How Much Money does it Take? Trading Volume and Forecast Reliability on Polymarket
+W7236898550 2025 Small Leagues, Complex Betting, Big Opportunities?
+W4417145181 2025 Public Information, Relative Overconfidence, and Capital Flows
+W4416942469 2025 Racial Discrimination in Asset Prices: Evidence From Horse Betting
+W4415310249 2025 Non-transitive patterns in sports match outcomes: a profitable anomaly
+W4415882651 2025 SoK: Market Microstructure for Decentralized Prediction Markets (DePMs)
+W4415121664 2025 Binary option market manipulation by influencing belief dynamics
+W4417081715 2025 Are Final Market Prices Sufficient for Information Aggregation? Evidence from Last-Minute Dynamics in Parimutuel Betting
+W4413820616 2025 Market structure and prices in online betting markets: theory and evidence
+W4412690321 2025 Betting on momentum in contests
+W4411202291 2025 Does investor sentiment influence the MAX effect in cryptocurrency?
+W4411217027 2025 How Does Inside Information Affect Sports Betting Odds?
+W4411176119 2025 How Market Prices React to Information: Evidence from Binary Options Markets
+W4410707282 2025 Estimating expected loss rates in betting markets: theory and evidence
+W4410171062 2025 Black–Litterman asset allocation under hidden truncation distribution
+W4408140690 2025 Investor Memory

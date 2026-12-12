@@ -1,0 +1,305 @@
+                                                      Time-Varying Favorite–Longshot Bias in
+                                                           Polymarket Weather Markets
+                                                                    Shouchen Qiu                                           Huaijun Qiu
+                                                                 High School Student                             Department of Computer Science
+                                                                  Grade 11, Class 6                               Shenyang Aerospace University
+                                                                Northeast Yucai School                                  Shenyang, China
+                                                                  Shenyang, China                                  20220071@email.sau.edu.cn
+
+
+
+                                           Abstract—Prediction-market prices combine traders’ judg-         therefore follows both ranges from 48 hours to 1 hour before
+arXiv:2610.13593v1 [cs.DB] 9 Oct 2026
+
+
+
+
+                                        ments about future outcomes, but their errors may be con-           the daily temperature peak. Event-level scores then connect
+                                        centrated in particular price ranges and change as settlement       local bias to the quality of the full temperature distribution; a
+                                        approaches. Prior cross-category evidence shows that Polymarket
+                                        weather markets have larger pricing bias than other major           B-spline test examines whether the observed nonlinearity can
+                                        categories, without separating low-price longshots from high-       be corrected by a simple smooth function; and Buy-NO tests
+                                        price favorites. This study compares the two ranges at different    examine whether overpricing has an economically consistent
+                                        horizons in daily maximum-temperature markets. Event-level          direction.
+                                        probability scores, cubic B-spline recalibration, and Buy-NO           The main contributions are:
+                                        tests are used to examine the form and effect of the bias.
+                                        Longshot overpricing mainly occurs at distant horizons, whereas        • A time-based comparison separates favorite and longshot
+                                        favorite overpricing becomes much stronger during the final 1–12         bias and identifies the horizons at which each error is
+                                        hours and is nearly one order of magnitude larger. Event-level           strongest.
+                                        scores improve toward the daily temperature peak, while simple
+                                                                                                               • Range bias, full-distribution scores, and smooth recali-
+                                        recalibration yields no statistically significant gains. The Buy-
+                                        NO results in the corresponding time windows also show that              bration connect local mispricing with the overall quality
+                                        the main pricing error is concentrated at the favorite end.              of the temperature probability distribution.
+                                           Index Terms—prediction markets, favorite–longshot bias,             • Buy-NO tests in the two strongest bias windows compare
+                                        probability calibration.                                                 the economic effects of favorite and longshot overpricing.
+                                                              I. I NTRODUCTION                                                   II. R ELATED W ORK
+                                           Prediction markets turn dispersed information into prices. A
+                                                                                                            A. Favorite–Longshot Bias and Time
+                                        binary contract priced at 0.30 is often read as a 30% chance
+                                        of success; such an interpretation is calibrated when about            Prediction-market accuracy and probability calibration ad-
+                                        30% of contracts at that price eventually win [1]. Beliefs, risk    dress related but different questions. Wolfers and Zitzewitz
+                                        preferences, and trading behavior can still create systematic       describe how markets collect dispersed beliefs, while noting
+                                        errors. The favorite–longshot bias is one such error: low-price     that the probability meaning of a price depends on market
+                                        and high-price outcomes are mispriced in different directions       conditions [1]. Page and Clemen find that calibration changes
+                                        or by different amounts, and the pattern may change as              with both price and time to settlement [2], and Manski shows
+                                        settlement approaches [2].                                          that prices do not uniquely identify average belief when traders
+                                           Weather markets provide a useful case for studying this          differ in beliefs or risk preferences [4]. Strong forecasting
+                                        bias. Cross-category evidence from Polymarket shows that            performance therefore does not guarantee calibration in ev-
+                                        weather contracts have larger calibration errors than other         ery price range. Berg et al., for example, find that election
+                                        major categories [3]. That result identifies an unusual market      prediction markets outperform polls over long horizons [5];
+                                        category but does not show whether the error comes from             their aggregate accuracy result does not remove the need to
+                                        low-price longshots, high-price favorites, or different stages      inspect errors near the probability tails.
+                                        before settlement. This distinction matters because the two            The favorite–longshot literature explains why errors often
+                                        cases imply different behavior: traders may overvalue cheap         concentrate near the tails. Ali estimates subjective and ob-
+                                        outcomes when uncertainty is high, or become too confident          jective probabilities from more than 20,000 horse races and
+                                        in expensive outcomes when the result appears nearly known.         finds exaggerated low winning probabilities and depressed
+                                           The central question is how favorite and longshot bias           high winning probabilities [6]. Racetrack and lottery evidence
+                                        changes with time and which side accounts for the main error        also shows demand for low-probability, high-payoff longshots
+                                        in weather markets. An average across all prices can hide           [7]. Snowberg and Wolfers distinguish risk preference from
+                                        opposite movements at the two ends, while one observation           probability misperception as competing explanations [8]. Ot-
+                                        horizon cannot show when the bias forms. The analysis               taviani and Sørensen instead link the direction and size of the
+bias to the balance between private information and noise [9].                                   TABLE I
+Because this balance changes as information arrives, time to           DATASET SUMMARY FROM D ECEMBER 5, 2025 TO J ULY 31, 2026.
+                                                                         E VENTS ARE CITY- DATE MAXIMUM - TEMPERATURE MARKETS ,
+settlement can change the bias itself.                                 C ONTRACTS ARE MUTUALLY EXCLUSIVE TEMPERATURE - BUCKET
+   The existing evidence leaves a setting gap. Racetrack work           CONTRACTS , AND T RADES ARE TAKER TRANSACTIONS USED TO
+focuses on parimutuel returns, while broad prediction-market                         CONSTRUCT THE HORIZON PRICES .
+
+studies combine events with different information processes.
+                                                                                City          Events   Contracts      Trades
+Daily temperature markets contain mutually exclusive and
+                                                                                Atlanta         246       2,366      685,156
+ordered outcomes, and public weather information changes                        Chicago         201       2,055      581,655
+continuously before the peak. Their two price tails and time                    London          249       2,395    1,505,627
+paths therefore require joint analysis under one price defini-                  Miami           201       2,055      692,431
+                                                                                New York        246       2,362    1,222,144
+tion.                                                                           Seattle         245       2,359      620,928
+                                                                                Seoul           248       2,380    1,227,963
+B. Domain Differences on Polymarket                                             Shanghai        151       1,655      852,606
+   Calibration on Polymarket differs by event category. Akey                    Tokyo           154       1,682      547,984
+                                                                                Toronto         248       2,388      608,238
+et al. compare trading outcomes, order types, and price quality
+                                                                                Total          2,189     21,697    8,544,732
+and find especially large bias in weather markets [3]. Le
+studies Polymarket and Kalshi jointly and finds stable domain
+and time patterns in calibration [10]. These results show that a    May 31 form the training set, 294 June events form the
+single all-market calibration curve can hide differences across     validation set, and 310 July events form the test set. This
+both categories and horizons.                                       chronological design limits leakage across nearby periods [12];
+   Cardozo and Rivero-Wildemauwe study favorite–longshot            model choices are completed before the final time-out-of-
+returns and price accuracy across Polymarket categories, in-        sample evaluation [13].
+cluding Weather, and show that aggregation choices affect the
+measured bias [11]. Our study complements this evidence by                       IV. E XPERIMENTS AND R ESULTS
+examining how longshot and favorite calibration changes over        A. Reliability Analysis
+time in daily maximum-temperature markets.                             Figures 1 and 2 use only the training sample (December 5,
+   Cross-category evidence identifies weather as an unusual         2025–May 31, 2026).
+domain but does not locate the error within a temperature              At horizon h, the price p of one bucket is the mean of all
+event. Aggregating cheap tail buckets, high-price central buck-     taker trade prices in the h ± 0.5 hour window before the daily
+ets, and intermediate outcomes can hide opposite movements          temperature peak. Smaller h is closer to the peak. The same
+at the two ends. Pooling horizons can also mix distant longshot     definition is used throughout all analyses.
+beliefs with near-term favorite confidence. Separating price
+                                                                       For each price bin, Fig. 1 compares the mean price p̄ with
+range from time to the daily peak links the category-level result
+                                                                    the observed win rate ȳ. A point below the diagonal indicates
+to individual temperature buckets.
+                                                                    overpricing. Most middle- and low-price bins remain near
+                             III. DATA                              the diagonal. The favorite end shows a clearer error: during
+                                                                    the final 1–12 hours, several bins between 0.75 and 0.95 lie
+A. Markets and Sample
+                                                                    below the diagonal. Although more weather information is
+  Each daily maximum-temperature event covers one city              available near the peak, traders remain too confident in high-
+and date and contains mutually exclusive temperature buckets        price buckets.
+ordered from low to high. A YES share pays one dollar
+when its temperature bucket wins and zero otherwise. The            B. Favorite–Longshot Range Bias
+buckets therefore describe a probability distribution over the         The reliability curves become crowded at the two ends, so
+possible daily maximum temperature rather than unrelated            range bias is used for direct comparison. For horizon h and
+binary outcomes. The data span December 5, 2025 to July 31,         price range [a, b],
+2026 and cover ten cities. Table I summarizes 2,189 events,
+21,697 bucket contracts, and 8,544,732 taker trades.                          Dh (a, b) = mean(y − p),             a ≤ p ≤ b.      (1)
+  Data were obtained through the Polymarket API. The anal-
+ysis code is available on GitHub1 .                                 A negative value means that the market price exceeds the
+                                                                    observed win rate. Longshots are defined by 0 < p ≤ 0.10, a
+B. Event Structure and Time Split                                   cutoff specified in the research plan. Favorites are defined by
+  For an event with n buckets, yk ∈ {0, 1} P
+                                           is the outcome           0.75 ≤ p ≤ 0.95. The lower favorite bound isolates clearly
+of bucket k. Exactly one bucket wins, so
+                                             n                      high-price outcomes while retaining observations at distant
+                                             k=1 yk = 1.
+The observed events usually contain 7–11 buckets. Data are          horizons. Horizons are 1, 3, 6, 9, 12, 18, 24, 30, 36, 42, and
+split by event date: 1,585 events from December 5 through           48 hours.
+                                                                      Two weighting schemes control differences in event and city
+  1 https://github.com/ShouchenQiu/PolyWeatherData                  sample sizes. For event weighting (event-wtd), all qualifying
+Fig. 1. Reliability of market prices from 48 to 1 hour before the daily temperature peak. The horizontal axis is the mean quoted price in each bin, and the
+vertical axis is the realized win rate. Horizons are identified in the legend; darker blue curves indicate shorter horizons. The dashed red diagonal indicates
+perfect calibration; points below it indicate overpricing. Deviations are largest in the 0.75–0.95 range during the final 1–12 hours.
+
+buckets are first averaged within each event, and the result-                   The Brier score measures squared error over the full probabil-
+ing event values receive equal weight. For station weighting                    ity distribution [14]:
+(station-eq), event-wtd bias is first calculated within each city,                                                n
+                                                                                                                  X
+after which the ten city values receive equal weight. Their                                               BS =          (qk − yk )2 .                     (3)
+close agreement in Fig. 2 shows that the pattern is not driven                                                    k=1
+mainly by cities with more events.                                              A uniform forecast over n buckets has a Brier score of 1−1/n,
+   Longshot overpricing is concentrated at 30–48 hours. It                      ranging from 0.8571 to 0.9091 for 7–11 buckets.
+shrinks as the peak approaches and changes to slight under-                        Log Loss focuses on the probability assigned to the winning
+pricing around 3–9 hours. Traders appear more willing to be-                    bucket and strongly penalizes very low probability on the
+lieve cheap temperature buckets at distant horizons, but reduce                 realized outcome:
+that belief once the likely range becomes clearer. Favorites
+follow the opposite time pattern. Overpricing between 0.75                                            LogLoss = − log(qwinner ).                          (4)
+and 0.95 is strongest during the final 1–12 hours and is nearly                 Ranked probability score (RPS) also uses the order of the
+one order of magnitude larger than the longshot error (Fig. 2).                 temperature buckets [15]. With
+For example, the event-weighted favorite bias is approximately
+                                                                                                           k                      k
+−0.10 at 6 hours, compared with approximately −0.009 for                                                   X                      X
+longshots at 48 hours. Excess confidence in high-price buckets                                     Fk =          qj ,      Ok =          yj ,             (5)
+                                                                                                           j=1                    j=1
+near the peak is therefore the main source of bias.
+   The heatmap shows a similar pattern to Fig. 2: low-                          it is defined as
+price bins exhibit mild overpricing at distant horizons, while                                                     n−1
+                                                                                                                   X
+stronger near-term overpricing is concentrated in the 70–90%                                            RPS =            (Fk − Ok )2 .                    (6)
+bin (Fig. 3). The latter reaches −11.2 percentage points at                                                        k=1
+6 hours. The heatmap also shows that the errors vary across                     RPS gives a larger penalty when probability is placed far from
+price bins and horizons rather than shifting uniformly across                   the realized temperature bucket. Together, the three proper
+the distribution.                                                               scores measure overall allocation, confidence in the winning
+                                                                                bucket, and error along the temperature order [16]; lower
+C. Event-Level Probability Scores                                               values are better.
+   Range bias uses raw prices to assess the calibration of traded                  Figure 4 uses the training sample, consistent with Figures 1–
+prices, while normalized probabilities are used for event-level                 3.
+scores over all buckets. For event-level scoring, p1 , . . . , pn are              To compare their time paths on one scale, each score
+normalized as                                                                   is divided by its value at 48 hours: RelativeScoreh =
+                 n                                 n
+                                                                                Scoreh / Score48h . All three scores generally fall as the peak
+                 X                      pk         X                            approaches (Fig. 4). Improvement is gradual at 30–48 hours
+           S=          pk ,      qk =      ,             qk = 1.         (2)
+                                        S                                       and becomes much faster inside 12 hours; each score is
+                 k=1                               k=1
+Fig. 2. Range bias by horizon before the daily temperature peak. Longshots (0 < p ≤ 0.10) use the left axis; favorites (0.75 ≤ p ≤ 0.95) use the right.
+Solid curves weight events equally; dashed curves also weight the ten cities equally. Negative values indicate overpricing.
+
+                                                                                                                TABLE II
+                                                                                    E VENT- LEVEL SCORES FOR ALL TEN CITIES IN THE J ULY TEST DATA .
+                                                                                   L OWER IS BETTER . ∆ IS R AW MINUS C ALIBRATED ; 95% CONFIDENCE
+                                                                                              INTERVALS ARE FOR THE SCORE DIFFERENCES .
+
+
+                                                                                      Metric      Raw Calibrated         ∆         ∆ 95% CI
+                                                                                      Brier    0.7045      0.7044 +0.00008 [−0.00052, +0.00069]
+                                                                                      Log Loss 1.4450      1.4445 +0.00056 [−0.00408, +0.00483]
+                                                                                      RPS      0.5705      0.5700 +0.00055 [−0.00019, +0.00127]
+
+
+                                                                                  regions. A single intercept or slope cannot adjust these re-
+                                                                                  gions separately. A cubic B-spline gives a smooth nonlinear
+                                                                                  correction, while two internal knots provide separate local
+Fig. 3. Calibration error by price bin and horizon in the training sample. Cell   adjustments without allowing excessive changes in curvature.
+values are realized win rates minus mean prices, in percentage points. Blue       For z = logit(p),
+indicates overpricing and red underpricing. Asterisks mark errors exceeding
+two standard errors across events in absolute value.                                                                  6
+                                                                                                                      X
+                                                                                                   logit(p̂) = w0 +         wj Bj (z),             (7)
+                                                                                                                      j=1
+
+                                                                                  where Bj are cubic B-spline basis functions and w0 , . . . , w6
+                                                                                  are fitted on the training data. The knots are the 0.35 and 0.65
+                                                                                  quantiles of training logit prices, giving separate adjustment
+                                                                                  space to the three price regions. Corrected probabilities are
+                                                                                  normalized before scoring.
+                                                                                     Table II gives results for all ten cities in July. Point estimates
+                                                                                  improve slightly, but all 95% confidence intervals for ∆ in-
+Fig. 4. Event-level Brier score, Log Loss, and RPS normalized to their
+48-hour values. Error bars are 95% confidence intervals from event-level          clude zero, providing no clear evidence of improvement. Most
+bootstrap resampling. All three scores improve toward the daily temperature       middle- and low-price bins are already close to calibration,
+peak, with a sharper decline inside 12 hours; RPS shows the largest relative      while the main error is localized in the smaller high-price
+decrease.
+                                                                                  subset. Adjusting that subset has limited effect on scores that
+lowest at 1 hour. The faster late decline is consistent with                      aggregate every bucket in an event. Table II reports mean
+updated forecasts and observations narrowing the plausible                        event-level scores over the same events for raw and calibrated
+temperature range. RPS falls most, indicating that late prices                    forecasts, without adjustment for differences in bucket count.
+concentrate not only on the winning bucket but also around
+                                                                                  E. Buy-NO Test
+nearby temperature buckets. The remaining favorite bias is
+therefore a local error within a distribution that is becoming                       A negative range bias means that YES is overpriced, so
+more accurate overall.                                                            buying NO takes the opposite side of the error. The tests
+                                                                                  use the windows in which each error is strongest: 1–12 hours
+D. B-Spline Recalibration                                                         for favorites and 30–48 hours for longshots. The favorite rule
+  Reliability errors differ across low, middle, and high prices,                  selects YES prices from 0.75 to 0.95, and the longshot rule
+with changes in both direction and slope across the three                         selects prices from 0 to 0.10. The Buy-NO tests use the July
+                            TABLE III                                      price range, horizon, and payoff structure reveals behavior that
+B UY-NO DIAGNOSTICS IN THE TWO STRONGEST OVERPRICING WINDOWS .             an overall calibration average can hide.
+ E ACH TRADE USES TEN DOLLARS OF NOTIONAL . T HE 95% CONFIDENCE
+    INTERVALS USE EVENT- LEVEL BOOTSTRAP RESAMPLING AND ARE                   The close event-wtd and station-eq curves further indicate
+           REPORTED IN CENTS PER DOLLAR OF NOTIONAL .                      that near-term favorite overpricing is shared across the sample
+                                                                           rather than created by one heavily represented city.
+ Metric                              Favorite                  Longshot       The evidence is limited to daily maximum-temperature
+ Window                               1–12 h                    30–48 h
+                                                                           markets on Polymarket, ten cities, and a one-month test period.
+ Total notional           $1,840 (184 trades)   $119,240 (11,924 trades)
+ Pre-fee PnL / ROI        +$1,011 / +54.96%            −$153 / −0.13%
+                                                                           Event counts, liquidity, and weather-information quality also
+ Post-fee PnL / ROI         +$933 / +50.71%            −$276 / −0.23%      differ across cities. Longer samples and other weather contract
+ Post-fee PnL per trade               +$5.07                    −$0.02     types are needed to test whether near-term favorite overpricing
+ NO-share win rate                    20.7%                      97.8%
+ 95% CI (c/$1)                [1.76, 102.98]              [−0.47, 0.03]
+                                                                           remains stable. The present results assess market calibration
+                                                                           and do not establish an advantage over public weather fore-
+test sample, with price ranges and horizon windows fixed from              casts. Future work will compare market probabilities with pub-
+the training analysis. Each trade uses $10 notional. Fees are              lic probabilistic weather forecasts using matched information
+calculated as F = Cf r(1 − r), where r = 1 − p is the NO                   times and temperature buckets.
+price, C = 10/r is the number of shares, and f = 0.05 is                                         AUTHOR C ONTRIBUTIONS
+the fee rate. The tests diagnose the economic direction of
+                                                                             Shouchen Qiu collected and cleaned the data, conducted all
+mispricing using mean taker prices. The Buy-NO calculations
+                                                                           experiments, and analyzed and interpreted the results. Huaijun
+exclude order-book depth, bid–ask spreads, and slippage, so
+                                                                           Qiu contributed to the research design and framework and
+the reported returns do not establish executable trading profits.
+                                                                           drafted the manuscript.
+Win rate is the proportion of purchased NO shares that win.
+   Table III shows a 20.7% NO win rate for the favorite rule.
+                                                                                                          R EFERENCES
+NO is cheap in this range, so relatively few wins produce
+large payoffs that offset the losing trades and fees, yielding a            [1] J. Wolfers and E. Zitzewitz, “Prediction markets,” Journal of Economic
+                                                                                Perspectives, vol. 18, no. 2, pp. 107–126, 2004.
+50.71% post-fee ROI in this sample, with a wide confidence                  [2] L. Page and R. T. Clemen, “Do prediction markets produce well-
+interval. The longshot rule has a 97.8% NO win rate, but NO                     calibrated probability forecasts?” The Economic Journal, vol. 123, no.
+costs nearly one dollar: most wins yield small gains, while rare                568, pp. 491–513, 2013.
+                                                                            [3] P. Akey, V. Grégoire, N. Harvie, and C. Martineau, “Who wins and
+YES wins cause large losses. Its pre-fee ROI is already near                    who loses in prediction markets? Evidence from Polymarket,” CEPR,
+zero (−0.13%), and fees reduce it to −0.23%; the confidence                     no. 21615, Jun. 2026.
+interval includes zero. This contrast shows why a high win                  [4] C. F. Manski, “Interpreting the predictions of prediction markets,”
+                                                                                Economics Letters, vol. 91, no. 3, pp. 425–429, 2006.
+rate need not imply profit and why the favorite bias has the                [5] J. E. Berg, F. D. Nelson, and T. A. Rietz, “Prediction market accuracy
+larger economic effect in this sample.                                          in the long run,” International Journal of Forecasting, vol. 24, no. 2,
+                                                                                pp. 285–300, 2008.
+               V. D ISCUSSION AND C ONCLUSION                               [6] M. M. Ali, “Probability and utility estimates for racetrack bettors,”
+                                                                                Journal of Political Economy, vol. 85, no. 4, pp. 803–815, 1977.
+    The favorite–longshot bias in weather markets is strongly               [7] R. H. Thaler and W. T. Ziemba, “Anomalies: Parimutuel betting markets:
+time-asymmetric. Longshots are mildly overpriced at distant                     Racetracks and lotteries,” Journal of Economic Perspectives, vol. 2, no.
+horizons, and the error fades as weather information arrives.                   2, pp. 161–174, 1988.
+                                                                            [8] E. Snowberg and J. Wolfers, “Explaining the favorite–long shot bias: Is
+Favorites become much more overpriced during the final 1–12                     it risk-love or misperceptions?” Journal of Political Economy, vol. 118,
+hours. One possible behavioral interpretation is a two-stage                    no. 4, pp. 723–746, 2010.
+process. Under high uncertainty, attention is spread across                 [9] M. Ottaviani and P. N. Sørensen, “Noise, information, and the favorite-
+                                                                                longshot bias in parimutuel predictions,” American Economic Journal:
+many cheap outcomes, including unlikely temperature buckets.                    Microeconomics, vol. 2, no. 1, pp. 58–85, 2010.
+Near the peak, most unlikely buckets have been removed, but                [10] N. A. Le, “Decomposing crowd wisdom: Domain-specific calibration
+confidence in the remaining high-price bucket rises beyond its                  dynamics in prediction markets,” arXiv preprint arXiv:2602.19520v2,
+                                                                                Aug. 2026.
+observed win rate. The main weather-market error is therefore              [11] M. Cardozo and J. I. Rivero-Wildemauwe, “The favorite-longshot
+concentrated at the favorite end. Trader-level analysis would                   bias in prediction markets: Evidence from Polymarket,” arXiv preprint
+be needed to test this interpretation.                                          arXiv:2609.12878, 2026.
+                                                                           [12] L. J. Tashman, “Out-of-sample tests of forecasting accuracy: An analysis
+    Full-distribution accuracy still improves as the peak ap-                   and review,” International Journal of Forecasting, vol. 16, no. 4, pp.
+proaches. This result does not conflict with the local favorite                 437–450, 2000.
+error: most middle- and low-price buckets are near calibration,            [13] H. White, “A reality check for data snooping,” Econometrica, vol. 68,
+                                                                                no. 5, pp. 1097–1126, 2000.
+so a strong error in a smaller high-price group has limited                [14] G. W. Brier, “Verification of forecasts expressed in terms of probability,”
+influence on aggregate event scores. B-spline point estimates                   Monthly Weather Review, vol. 78, no. 1, pp. 1–3, 1950.
+improve only slightly, with all ∆ confidence intervals spanning            [15] E. S. Epstein, “A scoring system for probability forecasts of ranked
+                                                                                categories,” Journal of Applied Meteorology, vol. 8, no. 6, pp. 985–987,
+zero. The Buy-NO contrast adds an economic view: the                            1969.
+inexpensive NO side of an overpriced favorite can offset a                 [16] T. Gneiting and A. E. Raftery, “Strictly proper scoring rules, prediction,
+low win rate, while the expensive NO side of a longshot leaves                  and estimation,” Journal of the American Statistical Association, vol.
+little gain after fees despite winning often. Joint analysis of                 102, no. 477, pp. 359–378, 2007.
+

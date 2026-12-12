@@ -1,0 +1,63 @@
+== 1. buy NO at YES-price p: expected net per $ staked = (p - f - s - fee)/(1-p+s); breakeven f*; needed n_eff for 80% power, 5% two-sided
+p     s     fee      f*(breakeven)  rel.miscal  sd(win)  n_eff(for edge=1/2 of p-f*... )
+0.01 0.005 0.0003  0.0047          0.53    0.068         363
+0.01 0.010 0.0000  0.0000           nan    nan         nan
+0.02 0.005 0.0010  0.0140          0.30    0.117        1081
+0.02 0.010 0.0007  0.0093          0.53    0.096         724
+0.05 0.005 0.0030  0.0420          0.16    0.201        3157
+0.05 0.010 0.0027  0.0373          0.25    0.190        2819
+0.10 0.005 0.0060  0.0890          0.11    0.285        6363
+0.10 0.010 0.0057  0.0843          0.16    0.278        6057
+0.20 0.005 0.0110  0.1840          0.08    0.387       11785
+0.20 0.010 0.0108  0.1792          0.10    0.384       11546
+0.50 0.005 0.0175  0.4775          0.04    0.499       19582
+0.50 0.010 0.0175  0.4725          0.05    0.499       19563
+0.80 0.005 0.0114  0.7836          0.02    0.412       13310
+0.80 0.010 0.0116  0.7784          0.03    0.415       13539
+0.95 0.005 0.0036  0.9414          0.01    0.235        4333
+0.95 0.010 0.0039  0.9361          0.01    0.245        4698
+
+== 2. log-score gain vs profit: D(f||p) (nats/market) vs first-order profit (p-f), longshots
+p=0.05 f=0.04: D(f||p)=0.00113  approx (f-p)^2/(2p(1-p))=0.00105  profit/contract(NO, no cost)=0.010
+p=0.05 f=0.03: D(f||p)=0.00488  approx (f-p)^2/(2p(1-p))=0.00421  profit/contract(NO, no cost)=0.020
+p=0.1 f=0.08: D(f||p)=0.00237  approx (f-p)^2/(2p(1-p))=0.00222  profit/contract(NO, no cost)=0.020
+p=0.02 f=0.01: D(f||p)=0.00312  approx (f-p)^2/(2p(1-p))=0.00255  profit/contract(NO, no cost)=0.010
+p=0.5 f=0.48: D(f||p)=0.00080  approx (f-p)^2/(2p(1-p))=0.00080  profit/contract(NO, no cost)=0.020
+
+== 3. look-ahead artifact: 'by date' markets, event arrives Poisson(rate lam) on horizon H=60d; market quotes the fair price 1-exp(-lam*remaining) (PERFECTLY calibrated)
+ex-post lead=7d  p in [0.0,0.05): n=  52172 mean p=0.0302 freq y=0.0193  NO-edge per contract=+0.0109
+ex-post lead=7d  p in [0.05,0.1): n=  61448 mean p=0.0735 freq y=0.0716  NO-edge per contract=+0.0019
+ex-post lead=7d  p in [0.1,0.3): n=  83885 mean p=0.1730 freq y=0.4305  NO-edge per contract=-0.2576
+ex-post lead=7d  p in [0.3,1): n= 151984 mean p=0.6218 freq y=0.9974  NO-edge per contract=-0.3757
+calendar t=H-7 alive   p in [0.0,0.05): n=  52695 mean p=0.0302 freq y=0.0290  NO-edge=+0.0012
+calendar t=H-7 alive   p in [0.05,0.1): n=  61583 mean p=0.0734 freq y=0.0736  NO-edge=-0.0002
+calendar t=H-7 alive   p in [0.1,0.3): n=  56150 mean p=0.1488 freq y=0.1492  NO-edge=-0.0004
+calendar t=H-7 alive   p in [0.3,1): n=    583 mean p=0.3317 freq y=0.3225  NO-edge=+0.0092
+(perfect calibration is destroyed by conditioning on the ex-post end: fake NO edge of the order of the whole price)
+
+== 4. winner's curse: K rules each with true edge 0, estimated from n_eff markets of sd 0.2; E[max t] and E[max edge est]
+K=    10 n_eff=  500: E[max estimate]=0.0135  bound sigma*sqrt(2lnK)=0.0192
+K=    10 n_eff= 5000: E[max estimate]=0.0044  bound sigma*sqrt(2lnK)=0.0061
+K=   100 n_eff=  500: E[max estimate]=0.0224  bound sigma*sqrt(2lnK)=0.0271
+K=   100 n_eff= 5000: E[max estimate]=0.0071  bound sigma*sqrt(2lnK)=0.0086
+K=  1000 n_eff=  500: E[max estimate]=0.0289  bound sigma*sqrt(2lnK)=0.0332
+K=  1000 n_eff= 5000: E[max estimate]=0.0092  bound sigma*sqrt(2lnK)=0.0105
+K= 10000 n_eff=  500: E[max estimate]=0.0345  bound sigma*sqrt(2lnK)=0.0384
+K= 10000 n_eff= 5000: E[max estimate]=0.0109  bound sigma*sqrt(2lnK)=0.0121
+
+== 5. neg-risk identity: sum_i(y_i - p_i) = 1 - sum_i p_i ; hedged 'buy NO on all' profit = sum p - 1 deterministic; fee break-even
+m=  3 overround=0.01: gross profit=0.010  cost=1.990 fees=0.0469 net=-0.0369
+m=  3 overround=0.03: gross profit=0.030  cost=1.970 fees=0.0473 net=-0.0173
+m=  3 overround=0.10: gross profit=0.100  cost=1.900 fees=0.0488 net=+0.0512
+m=  5 overround=0.01: gross profit=0.010  cost=3.990 fees=0.0564 net=-0.0464
+m=  5 overround=0.03: gross profit=0.030  cost=3.970 fees=0.0572 net=-0.0272
+m=  5 overround=0.10: gross profit=0.100  cost=3.900 fees=0.0601 net=+0.0399
+m= 10 overround=0.01: gross profit=0.010  cost=8.990 fees=0.0636 net=-0.0536
+m= 10 overround=0.03: gross profit=0.030  cost=8.970 fees=0.0647 net=-0.0347
+m= 10 overround=0.10: gross profit=0.100  cost=8.900 fees=0.0685 net=+0.0315
+m= 50 overround=0.01: gross profit=0.010  cost=48.990 fees=0.0693 net=-0.0593
+m= 50 overround=0.03: gross profit=0.030  cost=48.970 fees=0.0706 net=-0.0406
+m= 50 overround=0.10: gross profit=0.100  cost=48.900 fees=0.0753 net=+0.0247
+m=100 overround=0.01: gross profit=0.010  cost=98.990 fees=0.0700 net=-0.0600
+m=100 overround=0.03: gross profit=0.030  cost=98.970 fees=0.0714 net=-0.0414
+m=100 overround=0.10: gross profit=0.100  cost=98.900 fees=0.0762 net=+0.0238
