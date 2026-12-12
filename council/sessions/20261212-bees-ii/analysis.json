@@ -937,6 +937,9 @@
   ],
   "links": {
     "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/writeup.md",
-    "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/transcript.md"
+    "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-bees-ii/transcript.md",
+    "paper": "../assets/oazy-bees-ii-one-page.pdf",
+    "painting": "../assets/painting-20261212-bees-ii.webp",
+    "chapter": "../bees.html#bees-s2"
   }
 }
