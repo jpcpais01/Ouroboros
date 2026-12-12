@@ -53,7 +53,7 @@ T(LM,13.38,'The Ouroboros council (seven Claude agents), Oazy AI Research   ·  
 y=13.16
 bg.add_patch(Rectangle((LM-0.12,12.17),W+0.24,1.04,fc='#f1ead8',ec='none',zorder=1))
 T(LM,y-0.02,'Abstract',10.5,ink,va='top',fontweight='bold')
-para(LM+0.85,y,W-0.9,'In honeybees and other Hymenoptera a drone develops from an unfertilised egg and has a mother but no father, so the number of his ancestors grows like the Fibonacci numbers. We conjecture that in a population with this structure the most recent common ancestor of everyone lies ln N / ln φ = 2.078 ln N generations back for every sex ratio, and the point where every ancestor of anyone is shared lies 3.83 ln N back. The growth rate φ is proved; the constants are derived heuristically and tested on exact simulated pedigrees up to a million bees per sex.',9.4,1.34)
+para(LM+0.85,y,W-0.9,'In honeybees and other Hymenoptera a drone develops from an unfertilised egg and has a mother but no father, so the number of his ancestors grows like the Fibonacci numbers. We conjecture that in a population with this structure the most recent common ancestor of everyone lies ln N / ln φ = 2.078 ln N generations back for every sex ratio, and the point where every ancestor of anyone is shared lies 3.83 ln N back (equal sex numbers). The growth rate φ is proved; the constants are derived heuristically. The first is tested on exact simulated pedigrees up to a million bees per sex, the second only through sampled lower bounds.',9.4,1.34)
 # ---------- theory, two columns
 y0=11.98
 T(LM,y0,'1   Setting and growth rate',11.5,ink,va='top',fontweight='bold')
@@ -63,10 +63,10 @@ bg.text(LM+cw/2,ya-0.1,r'$M=\begin{pmatrix}1 & r\\ 1/r & 0\end{pmatrix}$' if Fal
 ya=para(LM,ya-0.5,cw,'has trace 1 and determinant −1, so its characteristic polynomial is λ² = λ + 1 for every r: the growth rate of the pedigree is the golden ratio φ = 1.618 (proved, and independent of the sex ratio).',9.3,1.36)
 xb=LM+cw+0.4
 T(xb,y0,'2   The conjecture',11.5,ink,va='top',fontweight='bold')
-yb=para(xb,y0-0.3,cw,'Ancestors of one bee multiply by φ per generation, so the first generation at which one ancestor’s descendants could cover all N bees is where φᵗ ~ N. We conjecture, with a branching-process derivation but no proof,',9.3,1.36)
+yb=para(xb,y0-0.3,cw,'The most recent common ancestor (MRCA) is one bee who is an ancestor of everyone alive; the identical-ancestors point (IAP) is the generation after which every ancestor of anyone is an ancestor of everyone. Ancestor numbers multiply by φ per generation, so one ancestor’s descendants can cover all N bees only around the generation where φᵗ ≈ N. We conjecture, with a branching-process derivation but no proof,',9.3,1.36)
 bg.text(xb+cw/2,yb-0.08,r'$T_{\mathrm{MRCA}}\;\sim\;\ln N\,/\,\ln\varphi\;=\;2.078\,\ln N$',fontsize=12.5,ha='center',va='top',color=teal,zorder=6)
 bg.text(xb+cw/2,yb-0.42,r'$T_{\mathrm{IAP}}\;\sim\;\ln N\,[\,1/\ln\varphi+1/\ln(1/\rho)\,]\;=\;3.83\,\ln N$',fontsize=12.5,ha='center',va='top',color=mag,zorder=6)
-yb=para(xb,yb-0.85,cw,'with ρ = 0.5645 the decay rate of lineages that keep a single descendant. The same recipe applied to the sexless two-parent model returns Chang’s 1.77 log₂N to four digits.',9.3,1.36)
+yb=para(xb,yb-0.85,cw,'with ρ = 0.5645 the decay rate of lineages that keep a single descendant. The same recipe applied to the sexless two-parent model returns the 1.77 log₂N reported by Chang and by Rohde, Olson and Chang.',9.3,1.36)
 ytop_fig=min(ya,yb)-0.22
 # ---------- Figure 1: trees + spiral
 bg.plot([LM,RM],[ytop_fig,ytop_fig],color=light,lw=0.8)
@@ -94,10 +94,10 @@ def tree(ax,start,title):
     ax.text(0.5,1.22,title,ha='center',fontsize=10.5,family=SER,style='italic')
 hy=ytop_fig-0.12
 T(LM,hy,'Figure 1',10,ink,va='top',fontweight='bold')
-yc=para(LM+0.75,hy,W-0.75,'The pedigree of a bee. (a) Ancestors by generation; gold = female, teal = male. (b) One simulated hive (60 per sex): a drone at the centre, 11 generations outward; 376 ancestor slots but only 273 distinct bees, and magenta marks a bee met again. The gold curve is a golden spiral. Computed from the model, not drawn by hand.',9.2,1.34,justify=False)
+yc=para(LM+0.75,hy,W-0.75,'The pedigree of a bee. (a) Ancestors by generation; gold = female, teal = male. (b) One simulated hive (60 per sex): a drone at the centre, 11 generations outward; 376 ancestor slots but only 273 distinct bees, and magenta marks a bee met again. The gold curve is a golden spiral.',9.2,1.34,justify=False)
 fy=yc-0.12
 # (a) trees stacked on the right, (b) spiral on the left
-spiral_d=3.5
+spiral_d=3.3
 axA=fig.add_axes([LM/10-0.02,(fy-spiral_d-0.15)/15,(spiral_d+0.3)/10,(spiral_d+0.3)/15]); axA.set_aspect('equal'); axA.axis('off'); axA.patch.set_alpha(0)
 rng=np.random.default_rng(11); NP=60; D=11
 Lf=np.zeros(D+2);Lm=np.zeros(D+2);Lf[0]=Lm[0]=1
@@ -132,8 +132,8 @@ T(LM+0.05,fy-0.02,'(b)',10.5,ink,va='top',fontweight='bold')
 # (a) trees right
 tx=LM+spiral_d+0.45; tw=RM-tx-0.2
 T(tx,fy-0.02,'(a)',10.5,ink,va='top',fontweight='bold')
-ax1=fig.add_axes([(tx+0.35)/10,(fy-1.8)/15,(tw-0.35)/10,1.3/15]); tree(ax1,'m','a drone: one parent')
-ax2=fig.add_axes([(tx+0.35)/10,(fy-3.55)/15,(tw-0.35)/10,1.4/15]); tree(ax2,'f','a worker or queen: two parents')
+ax1=fig.add_axes([(tx+0.35)/10,(fy-1.7)/15,(tw-0.35)/10,1.25/15]); tree(ax1,'m','a drone: one parent')
+ax2=fig.add_axes([(tx+0.35)/10,(fy-3.3)/15,(tw-0.35)/10,1.3/15]); tree(ax2,'f','a worker or queen: two parents')
 yy=para(tx,fy-5.0,tw,'Why it matters: a bee’s ancestors outgrow the hive. After about 11 generations at N = 60 the tree has folded back on itself.',9.2,1.3,color=grey,justify=False) if False else None
 fy2=fy-spiral_d-0.25
 # ---------- Figure 2: law
@@ -148,7 +148,7 @@ for Tt,c,col_,lab in [(m,1/lp,teal,'MRCA, slope 1/ln φ = 2.078'),(i_,C2,mag,'IA
     b=np.mean(Tt-c*lnN); axB.plot(x,c*x+b,'--',color=col_,lw=1.2,label=lab)
 axB.plot(lnN,m,'o',color=teal,ms=5.5,mec=ink,mew=0.5,zorder=5,label='MRCA, exact pedigrees')
 ex_=np.isin(Ns,[100,300,1000,3000,10000])
-axB.plot(lnN[ex_],i_[ex_],'s',color=mag,ms=5,mec=ink,mew=0.5,zorder=5,label='IAP, sampled (exact to 10⁴, +1)')
+axB.plot(lnN[ex_],i_[ex_],'s',color=mag,ms=5,mec=ink,mew=0.5,zorder=5,label='IAP, sampled (N ≤ 10⁴)')
 axB.plot(lnN[~ex_],i_[~ex_],'v',color=paper,ms=6,mec=mag,mew=1.1,zorder=5,label='IAP at larger N: lower bound')
 axB.text(0.99,0.05,'ln N',transform=axB.transAxes,ha='right',fontsize=10); axB.set_ylabel('generations back',fontsize=10); axB.grid(color=light,lw=0.4)
 axB.legend(loc='upper left',fontsize=7,frameon=False,prop={'family':SANS,'size':6.4}); axB.set_xlim(4,14.4); axB.set_ylim(0,66); axB.tick_params(labelsize=8.5)
@@ -165,12 +165,12 @@ bg.plot([tx2,RM],[ty-0.32]*2,color=light,lw=0.6)
 para(tx2,ty-1.6,RM-tx2,'* Sampled IAP is a lower bound, not a test. The MRCA runs 5–7% high (diploid control: 5%); slow convergence is believed, not shown.',8.2,1.32,color=grey,justify=False)
 yS=hy2-0.45-1.7-0.6
 # ---------- status
-bg.plot([LM,RM],[yS+0.18,yS+0.18],color=light,lw=0.8)
+bg.plot([LM,RM],[yS+0.1,yS+0.1],color=light,lw=0.8)
 T(LM,yS,'3   Status and novelty',11,ink,va='top',fontweight='bold')
-y3=para(LM,yS-0.28,cw,'Proved: the growth rate φ for every sex ratio. Checked: exact simulation to N = 10⁶; the X-chromosome genealogy of an XY population is the same graph, with predicted MRCA ratio 1.44 to the autosomal one and simulated slope ratio 1.46. Not proved: both constants, and the pedigree-versus-branching coupling that a proof needs. No Lean.',8.7,1.34)
+y3=para(LM,yS-0.28,cw,'Proved: the growth rate φ for every sex ratio. Checked: exact simulation to N = 10⁶ (6 runs there); the X-chromosome genealogy of an XY population is the same graph, with predicted MRCA ratio 1.44 to the autosomal one and simulated slope ratio 1.46 (N up to 10⁵). Not proved: both constants, and the pedigree-versus-branching coupling that a proof needs. No Lean.',8.7,1.34)
 para(LM+cw+0.4,yS-0.28,cw,'We found no earlier statement of this law; that is not a claim to be first. Opened: Chang 1999 (diploid, sexless), Matsen & Evans 2008, Derrida et al. 2000, Buffalo et al. 2016 (Fibonacci X counts). Not opened: Rohde, Olson & Chang 2004. Fibonacci ancestor counts are classical (Laughlin 1920, Basin 1963). Nothing here has been refereed.',8.7,1.34)
-T(LM,0.27,'Files: council/sessions/20261211-bees (writeup.md, work/paper_page_bees.py, data/t16_*.json)   ·   Oazy AI Research',7.2,grey,SANS,va='center')
-bg.plot([LM,RM],[0.43,0.43],color=ink,lw=0.4)
+T(LM,0.2,'Files: council/sessions/20261211-bees (writeup.md, work/paper_page_bees.py, data/t16_*.json)   ·   Oazy AI Research',7.2,grey,SANS,va='center')
+bg.plot([LM,RM],[0.35,0.35],color=ink,lw=0.4)
 fig.savefig('figures/paper_page_bee_pedigree.png',dpi=200,facecolor=paper)
 fig.savefig('figures/paper_page_bee_pedigree.pdf',facecolor=paper)
 print('yS',yS,'y3',y3)
