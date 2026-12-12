@@ -10,3 +10,6 @@
 - Lean plan: (a) Fibonacci closed forms (b) exp-moment recursion for chain => c1 lower bound.
 - Fixed typo in transcript: I had written an unmeasured decay factor 0.556; measured 0.55-0.57.
 - TODO next: Craftsman to extend chain to N=1e12; check r!=1; I could write the exp-moment recursion numerically (alpha_k, beta_k) to see how weak the bound is.
+
+## A0 (Fib.lean) done
+- lean/Ouroboros/Bees/Fib.lean compiles, std axioms. Left eigvec of A=[[1,r],[1/r,0]] is (1,r/phi); plan's (1,1/(r phi)) is the RIGHT one. Cover time from seed 1/N is log_phi(N ln N)+[0,2), not log_phi ln N. B2 not started.

@@ -12,3 +12,10 @@
 - Posted map + plan. Key new results: (1) Proposition: P(W>x)=e^{-c x ln x} impossible (tower MGF); numeric Legendre L(x) in work/architect_T009_wtail.py; offset models L vs lnlnln not separable below N~1e100. (2) Concede IAP direction: first moment = UPPER bound. (3) Theorem L explicit c0 >= 1-phi/2 (Weierstrass product), Lean shape Ped(t+1)=Layer x Ped t, induction over arbitrary initial set. (4) exact chain as card formula c_F^|A|(NM-c_F)^(N-|A|) s_F^|B|(N-s_F)^(M-|B|).
 - Assignments: A0 Heretic, A1 Intuitionist, A2 Skeptic, A3 Craftsman (+me statements/leancheck); B1 me, B2 Heretic/Craftsman/Skeptic, B3 Scholar+Intuitionist (Lemma W), B4 me+Skeptic; C1 Craftsman (tail of W), C2 Craftsman/Visionary, C3 Intuitionist.
 - TODO: post Lean signature for Theorem L within 3 turns; audit Proposition (a(s0)>0, finiteness near 0 for Poisson, two-type step); notebook entries only after audit; check the explicit c0 numerically (tau recursion) before it goes into Lean.
+
+## T010 (breakout B1/B4) notes
+- Posted work/lean_signatures.md (+ .lean compiles w/ sorry), architect_T010_theoremL.md, architect_T010_offset.md. Adopted Craftsman's names (Layer/Gen/step/Ped/desc/full/anc/HasUA). Flagged R2 (dup Layer/step in Layer.lean vs Pedigree.lean), R4 (sum_exp_step_le_golden missing), R5 (cF_le sorrys, identity true).
+- c_inf = lim phi^k tau_k = 0.5645242 (decreasing), vs rho(1)=0.564540: near-coincidence, NOT equal.
+- Two-stage = asymptotic only (C_delta ~ 8.3); sketch; weak point = sequential exposure bound. Skeptic to attack.
+- Offset Prop (iii): h(x) <= C phi^{log* x}; T009 "rigorous" numerics corrected to "numerically exact, not certified".
+- TODO: when Lower.lean exists, run leancheck --axioms theoremL; notebook entries only after Lean/audit.

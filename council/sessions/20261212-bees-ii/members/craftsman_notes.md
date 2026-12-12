@@ -9,3 +9,9 @@
 - TODO next: Lean the MGF theorem (finite prob space) + Fibonacci/u-recursion closed forms; check offset ln ln ln N; r != 1 hybrid; w tail exponent kappa=ln(1/rho)/ln phi check; log-periodicity.
 - Files: work/craftsman_T002_{chain,hybrid,iap,mgf}.py + logs, craftsman_T002_turn.md.
 - Others' T002 files exist in work/ (not read yet).
+
+## T010 (A3 + C1) done
+- Lean: lean/Ouroboros/Bees/Pedigree.lean (defs, M1 HasUA.cons) and Lower.lean (step_mgf, ped_mgf, tau_lower c0=phi^-2, theoremL, theoremL_cor, probUA_tendsto_zero, probUA_mono): all compile, standard axioms. Scratch: work/craftsman_T010_step.lean. Did NOT touch Ouroboros.lean, did NOT commit.
+- Theorem L bound closed form gives t<=4,8,13,17,21,35 for N=1e2..1e6,1e9 (r=1) vs optimised 7,12,16,20,25 vs sim 10.9..31.3.
+- C1: exact pmf iteration (work/craftsman_T010_wtail*.py, K=2500,k<=10), reliable x<=20; burst mechanism 3.5x too expensive at x=20; local slope increments shrink; Chernoff L(x)/ln x flat 0.31 for x 10..80. Not decisive between lnlnln and log_phi L.
+- TODO: HasBad first moment (IAP upper), Lean for two-stage improvement, C2 (t1(N) to 1e100 in log space), notebook entries V for Lean results after Skeptic audit.

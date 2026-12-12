@@ -10,3 +10,8 @@
 - Lean proposal: L1 ell-linearisation (Nat.fib), L2 one-step binomial law + mean Fibonacci bound by double counting, L3 second-moment lower bound c1>=1/(2 ln phi).
 - X-chromosome raw ratio 1.5 explained by lottery (1.68..1.52 for N=1e2..1e6).
 - TODO next: exact one-founder chain T_1(N) (N*P(full)=1) beyond pedigree sizes; audit anyone's Lean statements; verify E Z_t^m <= C_m phi^{mt} proof.
+
+## T010 notes
+- Audited Architect T009: tower Proposition OK (soft: "k>=6"), card formula OK, Theorem L constants OK (c0 can be 0.405 = prod(1-phi^-j/2); true limit 0.56432 != rho 0.56454). MC check of functional equation at s=0.5 OK (work/skeptic_T010_audit2.py); lone MC outlier 30.5 at s=1 not reproduced.
+- Lean A2 DONE: lean/Ouroboros/Bees/Layer.lean (card_layers_step, sum_exp_step, sum_exp_step_le, sum_exp_step_le_golden, sum_exp_goldenZ_step_le). Verified standard axioms.
+- Still to do: attack Phases I and III of Theorem U (B2); audit A3 statements when posted; offset: tail lower bound P(W>x)>=e^{-xL(x)(1+o(1))} unproved.

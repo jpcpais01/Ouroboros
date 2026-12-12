@@ -15,3 +15,9 @@
 - Lower-bound proof: MGF map G(a,b)=(e^a-1+r(e^b-1),(e^a-1)/r), s0=c phi^-t, checked bounded numerically (mgf.py). Claim P(T<=t)<=(1+r)N C exp(-c N phi^-t). Proposed Lean target.
 - Flagged: Architect 1.6 IAP direction (first moment on thin chains = IAP UPPER bound).
 - TODO next turn: write out P-lower proof carefully (invariant for G^t), check W tail constant; read Skeptic/Scholar replies on Chang's exact statement; maybe Lean skeleton of M1/M2 and Cayley-Hamilton.
+
+## T010 (A1 + C3, appended)
+- lean/Ouroboros/Bees/Tilt.lean done, standard axioms: exp_mul_sub_one_le, prod_one_add_mul_le_exp, pow_one_add_mul_le_exp, tau/tauG, tau_le, tau_ge (1-phi/2), tau_bounds. Tip: `φ` abbrev unfolds to sqrt 5, so prove on general g (hg1, hg2, g^2=g+1). prod_le_prod₀ is the ordered-semiring name now.
+- C3: work/intuitionist_T010_thmL_check.py/.out, _tight.py/.out: kernel = brute force; E2 exact ok; Theorem L per-individual 0 violations N<=200 r in {.25,1,4}; window nonvacuous only t<t_v≈log_phi(c0 S); exact first moment vacuous 3-4 gens later.
+- Offered: Lean Chernoff induction step (sum over omega of e^{theta S_t}) given layer ineq as hypothesis.
+- Still owed from before: Lemma W (thin-lineage small ball) for IAP upper bound.
