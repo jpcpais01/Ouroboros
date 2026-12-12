@@ -1,0 +1,27 @@
+/home/user/Ouroboros/council/sessions/20261212-prediction-markets/work/heretic_T022_frame_volume.py:5: DtypeWarning: Columns (0: category) have mixed types. Specify dtype option on import or set low_memory=False.
+  d = pd.read_csv('/home/user/pmdata/discovery/polymarket.csv.gz')
+n 6222 gross per contract 0.0453 per $ 0.1072
+volume quantiles [20015.0, 25750.0, 38393.0, 83321.0, 254783.0, 748091.0, 6593554.0]
+                                   n  gain_c  per_d    se
+vb                                                       
+(20014.766, 30864.423]        1037.0    7.24  16.57  1.45
+(30864.423, 48752.633]        1037.0    3.69   8.35  1.47
+(48752.633, 83321.038]        1037.0    4.35  10.03  1.45
+(83321.038, 167559.555]       1037.0    1.78   4.24  1.48
+(167559.555, 432853.329]      1037.0    2.87   7.04  1.49
+(432853.329, 1531479284.504]  1037.0    7.27  18.24  1.49
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.1741      0.028     -6.175      0.000      -0.229      -0.119
+x1             0.8737      0.040     21.910      0.000       0.796       0.952
+x2            -0.0003      0.021     -0.013      0.990      -0.041       0.040
+==============================================================================
+gain_c on log volume: intercept 0.037 slope 0.0007 se 0.0046
+extrap gain at volume 5000.0 4.31 c
+extrap gain at volume 10000.0 4.36 c
+extrap gain at volume 20000.0 4.41 c
+extrap gain at volume 50000.0 4.47 c
+extrap gain at volume 100000.0 4.52 c
+extrap gain at volume 300000.0 4.6 c
+standalone: slope 0.0149 se 0.0069 extrap at 5k,10k,20k,100k [np.float64(1.82), np.float64(2.85), np.float64(3.88), np.float64(6.28)]

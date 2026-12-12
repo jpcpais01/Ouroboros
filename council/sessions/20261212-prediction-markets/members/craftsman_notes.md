@@ -29,3 +29,7 @@
 - Final specs (work/pm_specs_final/, old in superseded_T016/): F1 f0742588389c9aa4, F2 0c5cd3e2a282b449, C1 e852e8060ef8ff1a. Names changed (no 'young'). Registration = transcript T018.
 - Deviation flagged: two decision fields (event key not in the rule); ask Skeptic.
 - Pending: Skeptic re-test; builder structural audit; spread snapshot; do not run `run` on real data.
+
+## Stand-behind round (after T021) -- done
+- Re-checked writeup vs holdout_log.jsonl/work: sealed numbers all OK. Sent 11 edits (gate tests 38 not 40; ledger p-value rows 379 not 375; 0.25c BE belongs to S3 not K2/K3; 4.8c is no-fee; discovery net halves also fell; 1.6-2.4 clustering ratio is S1/S2; spread snapshot n; C1 79% legs is discovery; slopes 0.92-1.14 scheduled clock only; crypto beta label; singleton 56% of events not markets).
+- Turn file: work/craftsman_standbehind_turn.md. Own errors to remember: T009 "56% of markets singleton" (it is events), T016/T018 "40 gate tests" (38), T009 "375 p-values" (379).

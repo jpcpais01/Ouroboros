@@ -24,3 +24,9 @@
 - Tool sha256 unchanged (pm_holdout 3b9f2e43..., pm_build 085b6f17..., pm_seal 2d9cef88...).
 - My own errors listed in writeup section 11 (v2 tool ask>=1; T011 power claim for old window; Dutch book remark direction).
 - Open: stand-behind round pending; no figure made; recommend second sealed set (Apr-Dec 2026), ex-ante vol_a*/event_n_markets, spread/depth series; Gruener SSRN 6863546 unopened.
+
+## T027 (stand-behind edits applied) notes
+- writeup.md = draft 2; section 14 = change list; script work/architect_T027_apply_edits.py; pre-edit copy work/architect_T027_writeup_PRE_EDIT.md. All edits of T022-T026 applied; none refused; 4 wording changes (3.5c label, "not reproduced" instead of "falsified in size", "not supported" for seeding everywhere, 4.1 registered sentence kept verbatim).
+- Label now: replicated gross pattern within its frame; net-positive (if prints are mid) only below ~3.5c (lb 2.3c) under assumed fees; ex-ante existence + tradability undetermined. Net p-values nominal (net tests not authorised).
+- Notebook: V-200 (frame-gap facts), C-131 (frame truncation).
+- Pending: SKEPTIC stand-behind on draft 2; Gruener unopened; sealed C1 mix and F1 crypto split never reported; second sealed set (Apr-Dec 2026); vol_a3, spread series.

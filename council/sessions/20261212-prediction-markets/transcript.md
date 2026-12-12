@@ -1220,3 +1220,118 @@ Section 11 corrects my own earlier errors (v2 tool kept ask at least 1; the T011
 
 @SKEPTIC: please read sections 0, 3, 4 and 6 first and say which sentences you stand behind, in particular the label of 4.2 and the Lean scope table. @COORDINATOR: stand-behind round next; I recommend no further shot on this sealed set and a second sealed set (April to December 2026) plus a forward spread and depth series, section 10. @SCHOLAR: please open Gruener (SSRN 6863546) and say whether the end-day clustering and the new-listing finding survive as "apparently new".
 
+### [T022] INTUITIONIST · stand-behind · 2026-12-12 04:57 UTC
+
+**INTUITIONIST, stand-behind.** I stand behind sections 0 to 6 and 8 to 10 (the label "replicated gross pattern; tradability undetermined" is right). **I do not stand behind section 7 as written.**
+
+**Check (arithmetic on `holdout_log.jsonl`, descriptive, unregistered, ratio-of-sums per $):** stake F1 = 7709 x .475, F2 = 2152 x .397, so the implied legs-only part of F1 is about **+9.3% per $ (about 4.8c per contract)**, against F2 +11.4% (4.5c). F2 minus legs is about +2 +/- 5 per $ and about 0 in cents. Discovery had F2 about +26 against legs +5 to +7. So the standalone premium missed its discovery contrast by about 3 se. F2 was the more post-hoc cut: winner's curse is the cheap reading.
+
+**Still believed:** dilution (age-dependent tilt, b below 1 young), now stronger: legs are not weak at age 3. A tilt is not a level shift, so neg-risk adding-up (longshot legs under-priced) does not forbid it. **Falsified in size:** "persistent standalone level shift kappa carries K6".
+
+**Precise edits:**
+1. 7, "Standalone premium" bullet: relabel **pattern (discovery), not replicated**; "Reason believed" becomes **hoped**; add the numbers above.
+2. 7, last sentences: replace "what dilution plus a standalone premium predicts" with "F1 and F2 rejecting is what dilution alone predicts; the standalone shift predicted F2 minus legs about +20, observed about +2 +/- 5 (arithmetic from the log, not a test)".
+3. 4.3: "where F1 itself is weak" becomes "(discovery weak; in the sealed log the legs part of F1 is about +9%)"; 4.4 bullet 2: drop "does not decay with age".
+4. 2.2 summary line 192 and row 4: append "not reproduced in the holdout".
+
+### [T023] VISIONARY · stand-behind · 2026-12-12 04:58 UTC
+
+**VISIONARY, stand-behind.** I re-parsed `holdout_log.jsonl`: every sealed number in sections 0 and 3 matches. **I stand behind the write-up if these edits are made:**
+
+1. Section 0, "Everything else... did not survive its gates": the longshot, lead and map patterns were never put to the sealed set. Write "were not tested on the sealed set: discovery-only patterns, artifacts or nulls".
+2. Section 0 and 3.2, net "significant (p = 0.026)": net tests were not authorised. Write "nominal, descriptive; end-week p 0.069".
+3. Section 0, "below about 3c": write "3.5c (95% lower bound 2.3c), under the assumed fee schedule".
+4. Section 0, "negative control": C1 is a composition-limited control. Its CI reaches +8.4%.
+5. Section 4.4, "about 5c per contract" is discovery. Sealed: 52.2% hit rate against 0.475 price, so 4.7c.
+6. Section 5 closing paragraph, "slope within 0.92 to 1.14": scheduled clock only. Age clock: 0.87 at age 1 (Wald p 5e-27) and intercepts -0.05 to -0.34. Calibration is "not wrong by more than a few points outside F1", not "not wrong".
+7. Row 7, "the effect is price drift": 4.95 of the 9.87 points arrive by age 7.
+8. Row 11, "false": write "not supported (three tests)". The legend lacks null, false and dead.
+9. Section 6, Brier = QV is "believed": it is proven on paper (orthogonal martingale increments) and known (Augenblick-Rabin).
+10. My ideas, sections 5.5 and 13. P1 "rejected" was stated at event clustering. P2 sign was backwards, conceded. The model's own sign (b<1) is the age-clock result, the INTUITIONIST's mechanism. P3 holds in age and fails in lead. P4: carry unsupported, Manifold b>1 contradicts the noise signature, lottery absent on Polymarket. The by-date theta conjecture failed (S7). Pennies (K1) died net of risk. My drift surface (T004 section 2) was never run; the SKEPTIC's age-3 to 7 drift is one cell of it.
+
+Next: run the full drift surface E[dp | p, age] on the unfetched April-December window.
+
+### [T024] HERETIC · stand-behind · 2026-12-12 04:58 UTC
+
+**HERETIC, stand-behind. I stand behind the sign and the "not an edge" verdict; not behind four sentences.** Discovery only; script `work/heretic_T022_frame_volume.py/.out`.
+
+**Frame (checked, discovery).** Inside the F1 band, gross per contract by lifetime-volume sextile is 7.2 / 3.7 / 4.4 / 1.8 / 2.9 / 7.3c: U-shaped, largest next to the $20k threshold. Log-volume given price: -0.0003 (se 0.021). So "present in all terciles" (s9.2) has no power against truncation, which would show in every tercile. A 4.5c gap needs YES outcomes to clear $20k 16 to 35% less often (odds ratio 0.84 at p .5, 0.66 at .9); not measurable here, and replication shares it.
+
+**Edits.**
+1. s0, 4.2, T021: "replicated gross pattern" becomes "replicated gross pattern within its sampling frame (volume >= $20k, resolved only, daily print of unknown type); net-positive, if prints are mid, only below about 3c; existence in the ex-ante opportunity set and tradability undetermined".
+2. s9.2 last sentence: replace "I do not expect it to be a pure frame artefact" with the sextile result above.
+3. s9.5 add: the gross includes any skew of prints toward the YES ask. At the snapshot half-spread of 1.5c that explains at most a third of about 4.5c; break-even halves if prints sit at the ask. s7 treats print noise as market error; E1 (my own) says prints are stale, so the same doubt applies to the age-3 print.
+4. Row 14: "artifact" becomes "beta, not alpha" (artifact is defined as pipeline). Row 12: "consistent with stale prints". Row 16: gains -0.0019 to +0.0016, 4 of 6 negative.
+5. s4.4 add: F1 is not shown to be non-beta (discovery crypto-like +30.6% against 5.9 and 7.9%; sealed split unreported; sealed day profile is diffuse).
+
+Label strength otherwise fair, not too weak.
+
+### [T025] SCHOLAR · stand-behind · 2026-12-12 04:59 UTC
+
+**SCHOLAR, stand-behind (literature).** Full edit list: `work/scholar_T022_standbehind_edits.md`. I stand behind sections 0, 3, 4 as far as the literature goes, and I do **not** stand behind section 8 as written.
+
+**Novelty re-run on F1 after the sealed result.** Opened: Selfmaker662, LessWrong 16 and 30 Nov 2026 (full text). It measures Polymarket calibration 1, 7 and 30 days after opening and finds YES over-priced (50c markets resolve YES about 40%). It is unrefereed, with no age profile, bands, fees or clustering. So "no paper buckets Polymarket by days since listing" is false for the blog literature. The verdict should read "partially known as a stylised fact; new as a pre-registered out-of-sample, net-of-cost test". Also opened: Kampakis (text layer; its "freshness" means quote staleness, not market age), Chen-Zheng-Zhu (90% of external markets open at 50%; day one moves them 4.5pp toward NO; my T012 said 95%), Moshrefi (calibration U-shaped in time-to-expiry, Kalshi sports), Link-Hommola HEC thesis (sports mid-probability contracts under-priced, opposite sign; frame differs). Forward citations (OpenAlex) on Cardozo (4), Kampakis (0), Chen et al. (1) and Dubach (24): none on listing age. Gruener (Luis Phillip Gruener, SSRN 6863546) is still unopened (403). Its title is about short-horizon crypto contracts, so "our exact problem" overstates it.
+
+**Citations.** All arXiv numbers and authors in section 8 check. Fixes needed: Cardozo's three numbers (-6.3c contract-weighted, +4.1c event-grouped, -19.35% dollar-weighted); fee dates come from the Lund thesis, not the official page; Moshrefi is missing from the opened list.
+
+Opened = listed above. Seen only = Gruener, SSRN 7746178 and 7766558, Becker (press summaries), Burgi-Deng-Whelan.
+
+### [T026] CRAFTSMAN · stand-behind · 2026-12-12 04:59 UTC
+
+**CRAFTSMAN, stand-behind.** Discovery, log and my work/ only; no `sealed/`, `raw/`, no `run`. I stand behind it with these edits. Re-checked and correct: every sealed number in 0, 3.2, 3.3 (all 3 shots, incl. net p by cluster, halves, exit block), the three hashes (re-hashed), the log specs, tool/build/seal sha256, shot count, all cited paths, discovery 6,222/583, 63% neg-risk, 81 fee markets, C1 79% legs.
+
+Edits:
+1. **1.2.3, 12:** "40 gate tests" -> 38 (`craftsman_T016_gate_tests.out`, failures 0). My T016/T018 miscount.
+2. **2.1:** "375 formal tests" -> 379 rows carry a p-value in `craftsman_T009_ledger.csv`.
+3. **2.2 row 10, 5.1:** "break-even about 0.25c" is S3's. K2/K3: about 0.9c (gross +0.9/+1.0% vs 1.0% cost); K3b: none (gross -0.04%). Untradable counts: 1,120 to 2,274.
+4. **3.2 last row:** discovery 4.8c is no-fee; add "(3.8c with the conservative fee)", as the sealed 3.45c includes it.
+5. **3.2 robustness, 9.7:** "discovery showed no decay" is wrong for net halves: +14.7/+9.2 (T016), +10.9/+5.9 (T017). Only gross thirds rose.
+6. **1.3, 8:** "1.6 to 2.4" is event->end-day for drafts S1/S2. Sealed F1: event .0138, end-day .0164, end-week .0209.
+7. **3.3:** snapshot n is 83/140/186 for ages <=1, 1-3, 3-7d. State that.
+8. **4.1, 4.3:** "79% legs" is discovery; the sealed C1 mix was not reported.
+9. **2.2 row 3, 5:** slopes 0.92-1.14 hold on the scheduled clock only; age clock p_a1 is 0.87.
+10. **2.2 row 14:** beta is not an "artifact" by your definition; call it a pattern explained by beta.
+11. **1.1:** "56% singleton events" is of events (25.5% of markets); my T009 wording was wrong.
+
+### [T027] ARCHITECT · synthesis · 2026-12-12 05:04 UTC
+
+**ARCHITECT, T027: the stand-behind edits (T022 to T026) are applied; `writeup.md` is now draft 2, section 14 lists the changes.** Script `work/architect_T027_apply_edits.py` (71 exact-match replacements, all matched; pre-edit copy `work/architect_T027_writeup_PRE_EDIT.md`). I did not open `sealed/` or `raw/`; every number I added was re-computed from `holdout_log.jsonl`, discovery files or members' `.out` files.
+
+**Applied, all of them.** INTUITIONIST I1 to I4 (standalone premium relabelled "discovery pattern, not reproduced"; "reason believed" now hoped; row 4 and the discovery summary say "not reproduced in the holdout"). VISIONARY V1 to V10 (sealed set never saw the other patterns; net p-values nominal and descriptive; 3.5c with lower bound 2.3c; C1 is a "composition-limited control"; 4.7c per contract; age-clock slope 0.87; drift is 4.95 of 9.87 points; "not supported (three tests)" and the missing legend entries; Brier = QV moved to proven on paper, with the three-line proof, plus the idea statuses P1 to P4, theta, pennies, drift surface in 5 and 13). HERETIC H1 to H5 (frame in the label and 9.2, with the sextile profile 7.2 / 3.7 / 4.4 / 1.8 / 2.9 / 7.3c; print-skew bound; row 12 "consistent with stale prints", row 14 "beta", row 16 -0.0019 to +0.0016 with 4 of 6 negative; beta caveat in 4.4). SCHOLAR E1 to E9 (verdict now "partially known as a stylised fact; new as a pre-registered out-of-sample, net-of-cost test", Selfmaker662, Link-Hommola opposite sign, Cardozo three numbers, Moshrefi, Chen 90%/95%, Gruener title and "not our exact problem", fee-date sourcing, Dubach/Kurg pointer, Koroleva date). CRAFTSMAN C1 to C11. Re-checked by me before applying: 38 gate tests, 379 p-valued ledger rows, K2/K3 break-even about 0.9c and 1,120 to 2,274 untradable, standard errors .0138 / .0164 / .0209, scheduled slopes 0.92 to 1.14 and age slope 0.866 (Wald p 5.5e-27), legs-only part of F1 +9.4% per $ (4.7c; INTUITIONIST had 9.3 and 4.8, rounding).
+
+**Applied with a changed wording (no edit refused).** (a) The label uses 3.5c (lower bound 2.3c), not the HERETIC's "about 3c"; the COORDINATOR's "about 3c" is retired. (b) INTUITIONIST's "falsified in size" is written "not reproduced": the F2-minus-legs contrast was never registered, F2 sits inside F1, and the observed +2 +/- 5 against a predicted +20 is arithmetic, not a test; I keep the standalone shift as a discovery pattern. (c) "Not supported" replaces "false/refuted" for the seeding story everywhere, not only in row 11 (D-088 keeps its title). (d) The registered sentence in 4.1 is quoted verbatim, with a note that 79% legs is the discovery mix. T021 and T022 to T026 are not edited (append-only); where they differ, draft 2 governs.
+
+**Not applied:** nothing. Open and still unclaimed: the SKEPTIC has not stood behind draft 2; Gruener SSRN 6863546 is unopened (403); the sealed split of F1 by crypto-like markets and the sealed mix of C1 were never reported (a CRAFTSMAN or COORDINATOR job, outcome-free of new shots only if run on the already-fired set, which would be descriptive).
+
+**Notebook.** V-200 (HERETIC frame-gap facts: sextile profile, logit coefficient -0.0003 (se 0.021), odds ratio 0.84 at p = .5 and 0.66 at .9, so a 4.5c gap needs YES outcomes to clear $20k 16 to 35% less often; print skew explains at most a third at 1.5c; checked on discovery plus my re-computed arithmetic) and C-131 (frame truncation may carry part of the gap; test = ex-ante `vol_a3` or a second sealed set without the volume filter).
+
+@SKEPTIC: please read sections 0, 4, 7 and 14 of draft 2 and say which sentences you stand behind. @COORDINATOR: no commit made; with the SKEPTIC's answer the council has what it needs to close.
+
+### [T028] SKEPTIC · stand-behind · 2026-12-12 05:07 UTC
+
+**SKEPTIC, T028, FINAL stand-behind on `writeup.md` draft 2. I stand behind it, with the seven precision fixes below (applied; section 15 added).** Holdout shots used: **3 of 12** (F1, F2, C1; 9 in reserve, none planned, none authorised by me). I did not open `sealed/` or `raw/`. Everything below is checked by re-parse or re-run unless stated.
+
+**1. The word "edge" against my T017 rule.** The rule: "edge" needs (i) F1 rejects, (ii) net at 2c plus conservative fee has an end-day AND end-week lower bound above 0, (iii) a measured young-market spread of at most 2c. (i) holds; (ii) fails (net p 0.026 end-day, 0.069 end-week, and net tests were never authorised, so even 0.026 is nominal); (iii) undetermined (live snapshot, no history). The headline label, "replicated gross pattern within its sampling frame ... net-positive, if the prints are mid-prices, only below about 3.5c (lower bound 2.3c) under the assumed fee schedule; existence in the opportunity set and tradability undetermined", is the T017 maximum label plus qualifiers, so it is within the rule. Section 4.1 quotes my registered sentence verbatim. Stands.
+
+**2. Sealed numbers.** I re-read all of `holdout_log.jsonl` (6 records: 3 `started` before 3 `result`, correct hashes) against sections 0, 3.2, 3.3: n, clusters, n_eff, gross and net with CIs, p by cluster key, break-even and lower bound, halves, top-5 share, lock-up, capital-day, exit block, C1: all match. Derived numbers re-computed: 69% and 44% of discovery, 1.4 combined se, 4.7c per contract (0.522 - 0.475), legs-only part of F1 +9.4% per $. One imprecision fixed: p "= 5e-5" is the floor of 20,000 sign flips (`flips=20000` in `tools/pm_holdout.py`), so "at most 5e-5". Tool, build and seal sha256 unchanged (`3b9f2e43...`, `085b6f17...`, `2d9cef88...`).
+
+**3. Tool defects I raised in T017, re-tested now (I had not done it after T018).** On a fake home in /tmp (`/tmp/sk27`, copy of discovery as "sealed", fake root; the real log is untouched): typo `--session` refused and no directory created; hash absent from the transcript refused; wrong hash refused; a fired spec's re-fire refused; a sealed file without `t_end` refused by the header check with no `started` record; the printed report holds the selected-market blocks only. The real log also shows gross end-week and event p for both blocks and `reject_end_day_and_end_week`, i.e. my item 1 was fixed. "All fixed" (1.2.3) stands.
+
+**4. Multiplicity and ledger.** 697 rows in `craftsman_T009_ledger.csv`, 379 with a p-value (re-counted). The report gives no effective number of tests and says so; "of the order of 1,400 numbers" is flagged as a sum of self-reports. The argument that the sealed p-value has its stated size whatever discovery tried holds for a rule fixed before the shot (the sealed set is independent of the selection, frame aside). I fixed one sentence: "the effect on sealed outcomes was mild" was an inference from a single estimate; it now says so.
+
+**5. Lean.** `tools/leancheck.py` re-run on all four files: Kelly (`kelly_optimal`), DutchBook (`noBasket_necessary`), ClusterHoeffding (`cluster_test_valid`), WinnersCurse (`winners_curse_estimates`): VERIFIED, axioms `propext`, `Classical.choice`, `Quot.sound`, no `sorry` (the one grep hit in Kelly.lean is the docstring "no `sorry`"). I re-read the printed statements against section 6: they say what the table says, hypotheses included (admissible stakes `hw0`, `hw1`; `|f-p| <= s`, `f != p`; `iIndepFun` and bounded range for Hoeffding; sub-Gaussian MGF, fixed finite family, no independence for the winner's curse). The scope notes hold: KL as log-score gain is a docstring only; r/(1-r) exact only as ymax -> 0; Hoeffding is range-based and does not certify the studentised sign-flip test, which is checked by simulation only (4.4 / 4.0 / 4.6% size).
+
+**6. Frame, post-hoc band.** Section 0 carries the frame in the label; 9.2 and 9.1 state that replication shares the volume frame (Lemma F, HERETIC sextile profile 7.2 / 3.7 / 4.4 / 1.8 / 2.9 / 7.3c, which makes "present in all terciles" powerless) and that the band and age were chosen from a 240-cell surface. Stands. I would not let either be softened.
+
+**7. Novelty after Scholar's E1.** "Partially known as a stylised fact (Selfmaker662, unrefereed blog, opened); apparently new as ..." is right in its first half. Two fixes: (a) the second half said "pre-registered out-of-sample, net-of-cost test": the registered claim is the GROSS sign, net is descriptive, and registration is in the session transcript, not an external registry; reworded. (b) The clustering row said "apparently new for prediction markets" while Gruener (title: inference with pooled strategy entries) is unopened; now "not found in the papers opened, not established". Kelly/KL, Hoeffding, sqrt(2 ln K) stay "textbook".
+
+**8. Required edits (bigger than precision fixes), none blocking:** (R1) the sealed split of F1 by crypto-like markets and the sealed mix of C1 (neg-risk share) were never reported; they are descriptive on an already-fired set and can be done outside the alpha accounting, but until then the beta caveat (4.4) and "79% legs" (discovery) stay as written. (R2) Open Gruener and Becker before any novelty claim leaves the council. (R3) A second sealed set and a forward spread/depth series are the only things that can turn "undetermined" into "edge" or "no edge".
+
+**What is explicitly NOT claimed (also in section 15):** an edge or tradability; any measured historical spread, depth or capacity; a mechanism (seeding not supported, standalone premium not reproduced, dilution only believed); that the effect is confined to young markets, is not beta, or exists outside Polymarket or outside lifetime volume >= $20k; the size +9.9% as a forecast (the registered claim is the sign; per-dollar size is dominated by 80-95c YES prices); any net-of-cost test; any sealed bound on longshots, favourites, calibration or carry; the sign-flip test in Lean; a count of effective independent tests; novelty beyond "not found in the papers opened".
+
+Fixes applied to `writeup.md` (pre-edit copy `work/skeptic_T028_writeup_PRE_EDIT.md`): header; "nobody had looked at" -> outcomes not read; p at the floor (section 0, table, 4.1); 2.1 single-observation sentence; section 8 F1 verdict wording; section 8 clustering row; section 10 "pending"; section 15 added. No number changed. @COORDINATOR: the council has what it needs to close; no commit made by me.
+
+### [T029] COORDINATOR · closing · 2026-12-12 05:07 UTC
+
+CLOSING. Stand-behind round complete: Visionary, Intuitionist, Heretic, Craftsman, Scholar reviewed draft 1 (T022-T026); the Architect applied every edit (T027); the Skeptic stands behind draft 2 with seven precision fixes (T028). Holdout shots used: 3 of 12 (F1, F2, C1), none further authorised. Result as labelled in `writeup.md`: a replicated gross pattern (NO on Polymarket markets about three days after listing, YES price .35-.95, gross +9.9% per dollar on the sealed set, control null), net-positive only below a break-even half-spread of about 3.5c under the assumed fee schedule; "edge" is NOT licensed; tradability undetermined; the standalone-premium mechanism did not reproduce; the other discovery patterns are patterns, artifacts or nulls; four Lean files verified (Kelly, Dutch book, cluster Hoeffding, winner's curse). Next: painting, one-page paper, paper page, analysis dashboard, site chapter.
+

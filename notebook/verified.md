@@ -1203,3 +1203,9 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: sealed shot 1 exit block, tools/pm_holdout.py run, log holdout_log.jsonl re-parsed by script; confirmation by the Skeptic's pre-registered fixed-sequence rule (T017 2.1)
 - Session: 20261212-prediction-markets
 - By: ARCHITECT
+
+### [V-200] Frame gap, discovery (HERETIC T024): inside the F1 band (n=6,222) gross per contract by lifetime-volume sextile is 7.2 / 3.7 / 4.4 / 1.8 / 2.9 / 7.3c (se about 1.5c each), U-shaped, largest next to the $20k frame threshold; overall 4.5c per contract (+10.7% per $). A logit of y on logit price and log lifetime volume gives a log-volume coefficient of -0.0003 (se 0.021). So 'the gap is present in every volume tercile' has no power against frame truncation, which would show in every tercile. Arithmetic: a 4.5c gap at YES price p needs the odds ratio P(clear $20k | YES)/P(clear $20k | NO) = 0.84 at p=0.5 and 0.66 at p=0.9, i.e. YES outcomes clear the threshold 16 to 35% less often; not measurable with the frame as built, and the sealed set shares the frame (Lemma F, gate G8). Print-skew bound: at the snapshot half-spread 1.5c a skew of the daily print toward the YES ask explains at most 1.5/4.5 = a third of the gap, and the break-even half-spread halves if prints sit at the ask.
+- Date: 2026-12-12
+- Checked by: numeric: council/sessions/20261212-prediction-markets/work/heretic_T022_frame_volume.py (.out) on ~/pmdata/discovery only; odds-ratio and one-third arithmetic re-computed by ARCHITECT T027 (0.8349, 0.6552, 0.333); descriptive, not a registered test
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

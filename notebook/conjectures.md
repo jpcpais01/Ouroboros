@@ -913,3 +913,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261212-prediction-markets
 - By: ARCHITECT
+
+### [C-131] Frame truncation (Lemma F) could produce part of the F1/F2 gross gap: if lifetime volume at least $20k is correlated with the outcome given price, the frame-conditional calibration differs from the ex-ante one. Discovery cannot exclude it (needs YES outcomes to clear $20k 16 to 35% less often than NO outcomes at equal price; the sextile profile of the gap is U-shaped, not monotone), and the sealed holdout shares the frame, so replication cannot test it. Test: ex-ante cumulative volume at age 3 (vol_a3, builder to add from raw metadata) as the frame, or a second sealed set without the volume filter.
+- Date: 2026-12-12
+- Evidence: V-200 (HERETIC T024 sextile table and logit regression, discovery); no test of truncation itself exists; ARCHITECT T027
+- Status: open
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

@@ -16,3 +16,10 @@
 - Fees: formula fee=C*rate*p(1-p); fees began Jan 2026 (15m crypto), Feb 2026 (sports, NCAAB/Serie A after 18 Feb), V2 on 30 Mar 2026; fees only apply to markets deployed after activation; current official rates 0.05/0.01 vs secondary 0.07/0.03/0.04/0.05. Kalshi 0.07 (maker 0.0175, 129 series), ceil per order.
 - TODO next: open Gruener SSRN 6863546 and SSRN 7151878 (403 / HTML challenge; try authors' pages), Bürgi-Deng-Whelan full text, Kalshi fee PDF (blocked, 429), overround.pro methodology. A Bash call with a spoofed User-Agent to kalshi.com was denied by the permission classifier: use plain WebFetch only.
 - Memory-worthy for main session: none about the user.
+
+## T025 (stand-behind) - done
+- Appended T025; edits in work/scholar_T022_standbehind_edits.md (E1-E9). Verdict: stand behind sections 0, 3, 4; not section 8 as written.
+- Key find: LessWrong Selfmaker662 posts (16 Nov, 30 Nov 2026) measure Polymarket calibration at 1/7/30 days after opening: YES over-priced (50c -> ~40% YES). K6 no longer "apparently new" as a stylised fact. Link-Hommola HEC thesis: sports mid-probability UNDER-priced (opposite sign).
+- Gruener SSRN 6863546 still unopened (403; OpenAlex no abstract); title = short-horizon crypto, not clearly our problem. Kampakis "freshness" = quote staleness.
+- Manifold 2610.40324: 90% external / 95% self markets open at 50%; day-one external -4.5pp (my T012 said 95%).
+- Still to try: Dubach arXiv 2604.24366 full text for spread by age; Becker original; Jornell-Perez copy not kept.

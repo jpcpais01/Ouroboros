@@ -26,3 +26,7 @@
 - Tool defects (asked Craftsman): also_cluster NET only and only tested block (need gross, both blocks, reject_all_clusters); same hash can be fired twice; --session typo creates new dir, count resets; schema crash burns shot (header precheck); hypothesis strings carry unsupported mechanism -> re-word + re-hash. Verified OK: wrong hash refused, started logged before print, report has no baseline, leak gate, concurrency.
 - Build freeze asked: same pm_build/frame/sampling fraction, outcome-free exclusions, purge straddling events, end_sched < 2026-11-01, pooled one file, structural audit without y, spread snapshot, fee preset conservative frozen.
 - Next turn: re-run fake-home tests on fixed tool; verify registration hashes/sha256; check structural audit; never open sealed.
+
+## T028 (FINAL stand-behind on writeup draft 2)
+- Shots 3/12, none authorised further. Stood behind draft 2 + 7 precision fixes (writeup section 15; pre-edit copy work/skeptic_T028_writeup_PRE_EDIT.md). Leancheck re-run VERIFIED on 4 files. Fake-home retest (/tmp/sk27) of T017 tool defects: all fixed. p=5e-5 is MC floor (20000 flips).
+- Open: R1 sealed crypto split / C1 mix not reported; R2 Gruener+Becker unopened; R3 second sealed set + forward spread series.

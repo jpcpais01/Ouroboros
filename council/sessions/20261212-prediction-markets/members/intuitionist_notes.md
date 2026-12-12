@@ -15,3 +15,6 @@
 - DEAD: listing-seed anchoring (z0 coeff ~0, seeds at 0.5 no worse). One-exponential relaxation fit unidentified (tau->570d): noise scale-free.
 - No map beats raw price out of time (best +0.0002 log-loss, CI covers 0). Explanation only.
 - TODO next: P5 neg-risk overround on complete events; test whether neg_risk proxies for something; check if age law is eroding (D2 halves).
+
+## T022 stand-behind (posted)
+- Stand behind all but section 7. Implied legs-only in sealed F1 ~ +9.3% per $ (4.8c/contract) vs F2 +11.4% (4.5c): standalone-shift kappa not reproduced (~3 se vs discovery contrast ~+20); dilution tilt survives. Edits listed in work/intuitionist_T022_turn.md. Lesson: F2 was a post-hoc cut; level-shift story over-fit.
