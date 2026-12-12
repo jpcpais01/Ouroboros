@@ -1155,3 +1155,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: mpmath 40 digits, direct iteration (and findroot for q, eigenvalues of J(q)), ARCHITECT at T022; float64 iteration reproduces 0.56432 at k=59; council/sessions/20261212-bees-ii/work/architect_T022_cinf.py (+ .out). Not a Lean theorem: Lean uses the weaker constant phi^-2 (tau_lower).
 - Session: 20261212-bees-ii
 - By: ARCHITECT
+
+### [V-192] Kelly growth g(x)=f ln(1+x(1-c)/c)+(1-f)ln(1-x) is <= KL(Ber f||Ber c) for every admissible stake with equality at x*=(f-c)/(1-c); no-trade band (f<=c implies g<=0 for x in [0,1)); KL>0 iff f!=c; KL <= (f-c)^2/(c(1-c)); calibration-not-profit corollary (|f-p|<=s: KL(f||p)>0 but both growths <=0)
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/PredictionMarkets/Kelly.lean (VERIFIED, axioms propext/Classical.choice/Quot.sound); statements to be read by SKEPTIC
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [V-193] Neg-risk Dutch book with fees: NO basket pays m-1 for certain; profit>0 iff S-1>sum phi(1-y_i); quadratic fee r p(1-p): profit=(S-1)-r(S-sum y^2); sandwich (1-r)S-1<=profit<=S(1-r(1-ymax))-1, so break-even overround for small legs is r/(1-r); rounding fees up only lowers profit
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/PredictionMarkets/DutchBook.lean (VERIFIED, standard axioms); statements to be read by SKEPTIC
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [V-194] Clustered Hoeffding: for independent cluster sums X_g in [a_g,b_g], P(sum(X_g-EX_g)>=eps)<=exp(-2eps^2/sum w_g^2); valid one-sided test of no net edge; N_eff=(sum w)^2/sum w^2<=#clusters (independence of clusters is a hypothesis)
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/PredictionMarkets/ClusterHoeffding.lean (VERIFIED, standard axioms; uses Mathlib hasSubgaussianMGF_of_mem_Icc, measure_sum_ge_le_of_iIndepFun)
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [V-195] Winner's curse: K rules with c-sub-Gaussian errors (no independence): E max_k eps_k <= sqrt(2 c ln K); hence E max muhat <= max mu + sqrt(2 c ln K)
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/PredictionMarkets/WinnersCurse.lean (VERIFIED, standard axioms; Jensen + union bound on MGFs)
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

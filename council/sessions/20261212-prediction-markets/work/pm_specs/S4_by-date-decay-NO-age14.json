@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "by-date-decay-NO-age14",
+ "hypothesis": "'by <date>' markets: the price decays more slowly than a constant hazard implies; buy NO at 5-50c two weeks after listing.",
+ "price_col": "p_a14",
+ "query": "question.str.contains(' by ', case=False, na=False) and p_a14 >= 0.05 and p_a14 < 0.5 and life_sched_days > 30",
+ "side": "no",
+ "half_spread": 0.015,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 0,
+ "hold_days": 16,
+ "cluster": "end_day",
+ "alpha": 0.01
+}

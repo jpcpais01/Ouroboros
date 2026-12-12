@@ -1,0 +1,10 @@
+all                p_a1  p in [.35,.95): n= 7011 mean p=0.573 freq y=0.516 gap=-0.057 (se 0.006, z0 -7.4)
+all                p_a3  p in [.35,.95): n= 6222 mean p=0.577 freq y=0.532 gap=-0.045 (se 0.006, z0 -5.8)
+all                p_a7  p in [.35,.95): n= 3999 mean p=0.558 freq y=0.528 gap=-0.030 (se 0.007, z0 -3.2)
+sched life>=14d    p_a1  p in [.35,.95): n= 3052 mean p=0.566 freq y=0.502 gap=-0.064 (se 0.009, z0 -5.3)
+sched life>=14d    p_a3  p in [.35,.95): n= 2844 mean p=0.567 freq y=0.514 gap=-0.053 (se 0.009, z0 -4.3)
+sched life>=14d    p_a7  p in [.35,.95): n= 2585 mean p=0.565 freq y=0.525 gap=-0.040 (se 0.009, z0 -3.2)
+sched life 3-14d   p_a1  p in [.35,.95): n= 3940 mean p=0.579 freq y=0.528 gap=-0.052 (se 0.008, z0 -5.3)
+sched life 3-14d   p_a3  p in [.35,.95): n= 3375 mean p=0.585 freq y=0.547 gap=-0.038 (se 0.008, z0 -3.9)
+sched life 3-14d   p_a7  p in [.35,.95): n= 1411 mean p=0.545 freq y=0.534 gap=-0.010 (se 0.012, z0 -0.7)
+share scheduled life<3d: 0.002; realised life<=3d: 0.020; realised life < sched life - 1d: 0.204

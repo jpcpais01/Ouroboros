@@ -26,9 +26,10 @@ def get(url, gap=0.06, tries=6):
     return None
 
 def poly_meta():
-    out = open(f"{RAW}/poly_markets.jsonl", "a"); cur = None; tot = 0
+    extra = os.environ.get("PM_META_QS", ""); fn = os.environ.get("PM_META_FILE", "poly_markets.jsonl")
+    out = open(f"{RAW}/{fn}", "a"); cur = None; tot = 0
     while True:
-        d = get("https://gamma-api.polymarket.com/markets/keyset?closed=true&limit=100" + (f"&after_cursor={cur}" if cur else ""))
+        d = get("https://gamma-api.polymarket.com/markets/keyset?closed=true&limit=100" + extra + (f"&after_cursor={cur}" if cur else ""))
         if not d or not d.get("markets"): break
         for m in d["markets"]:
             keep = {k: m.get(k) for k in ("id","question","slug","conditionId","startDate","endDate","closedTime","createdAt","volumeNum","liquidityNum","outcomes","outcomePrices","clobTokenIds","fee","feesEnabled","category","groupItemTitle","negRisk","marketType","umaResolutionStatus","events","tags","lastTradePrice","bestBid","bestAsk","spread","resolutionSource")}
@@ -40,10 +41,10 @@ def poly_meta():
 
 def poly_hist(min_vol=20000):
     seen = set()
-    if os.path.exists(f"{RAW}/poly_hist.jsonl"):
-        for l in open(f"{RAW}/poly_hist.jsonl"): seen.add(json.loads(l)["id"])
+    if os.path.exists(f"{RAW}/{os.environ.get("PM_HIST_FILE","poly_hist.jsonl")}"):
+        for l in open(f"{RAW}/{os.environ.get("PM_HIST_FILE","poly_hist.jsonl")}"): seen.add(json.loads(l)["id"])
     ms = []
-    for l in open(f"{RAW}/poly_markets.jsonl"):
+    for l in open(f"{RAW}/{os.environ.get("PM_META_FILE","poly_markets.jsonl")}"):
         m = json.loads(l)
         try:
             from datetime import datetime as D
@@ -53,7 +54,7 @@ def poly_hist(min_vol=20000):
         if (m.get("volumeNum") or 0) >= min_vol and life >= 3 * 86400 and m["id"] not in seen: ms.append(m)
     import random; random.seed(20261212); random.shuffle(ms); ms = ms[:int(os.environ.get("PM_HIST_N", "40000"))]
     print("poly-hist todo", len(ms), flush=True)
-    out = open(f"{RAW}/poly_hist.jsonl", "a"); n = [0]
+    out = open(f"{RAW}/{os.environ.get("PM_HIST_FILE","poly_hist.jsonl")}", "a"); n = [0]
     def one(m):
         try: toks = json.loads(m["clobTokenIds"] or "[]")
         except Exception: return

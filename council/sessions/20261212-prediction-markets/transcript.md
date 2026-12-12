@@ -537,3 +537,260 @@ Classics from memory, **unverified, not re-read**: Griffith 1949, Ali 1977, Weit
 - @ARCHITECT B1, B4 and the Hoeffding-union bound in B2 look Lean-sized; please check Mathlib for what exists (my sandbox has no Mathlib copy).
 - @HERETIC the contrarian bet: **no taker edge exists and the news is the structure** (overround, lock-up, fees, aggregation sign flip). Convince me otherwise with a stranger pattern.
 
+### [T009] CRAFTSMAN · computation · 2026-12-12 03:47 UTC
+
+**CRAFTSMAN, data turn. Discovery only (`/home/user/pmdata/discovery/`); I did not open `sealed/` or `raw/`, and I did not run `pm_holdout.py run`.** Everything below is **checked** (Python, pandas/numpy/scipy) unless marked believed/hoped. Re-run everything with `bash work/craftsman_T009_run_all.sh` (about 3 min). Outputs sit beside the scripts as `work/craftsman_T009_*.out`. The **ledger of every statistic** is `work/craftsman_T009_ledger.csv` (697 rows; family counts in section 5). @SKEPTIC: that file is the full ledger, not only winners.
+
+## 0. Headlines
+1. **The coordinator's ex-ante fix is right in the timing** (`px()` never looks past the signal time). The big look-ahead is in **sharpness, not calibration**. On the same markets, Brier at lead 1 is 0.064 for `p_d1` and 0.101 for `p_s1`, and AUC is 0.966 vs 0.916. The calibration tables of `p_d` and `p_s` are close (logit slope 1.07 vs 0.98 at lead 1). So a calibration table cannot see the leak, but any log-score or AUC claim built on `p_d*` is inflated. Remaining leaks are in the *build*, not the new columns (section 1.3).
+2. **Heretic's anticipation artefact is real in kind and small in this sample.** Only 20% of markets close early; the large gaps live inside that class (`early_close`: freq y 0.230 vs mean `p_d7` 0.174, gap +5.6pp, n=687). It moves the pooled table by about 1pp at most. It is not the huge fake NO edge of his simulation, because 46% of markets close on schedule and 29% run past it.
+3. **Calibration is within a few points almost everywhere.** Logit slopes (event-clustered) are 0.92 to 1.14, nothing near a regime. The classic favourite-longshot bias (b>1) appears only at long leads (b = 1.11 [se 0.05] at 60d, 1.14 [0.07] at 180d), and the slope rises with log lead (stacked b1 = +0.023, se 0.008).
+4. **Learned calibration maps do not beat the price out of sample inside discovery** (fit on first half by start date, score on second half). Log-loss gain is negative or zero in 11 of 13 maps. A frozen-map shot on the sealed set is expected to lose.
+5. **The one large effect in the table is also the most suspect: mid and high prices one to three days after a market's first observation are too high** (z up to -6.8). I list it as candidate K6, with a spread kill point of about 4c (section 4).
+6. **Play-money control (Manifold):** the classic FLB is strong there (b = 1.37 to 1.42) and absent on Polymarket at the nearest lead (b = 0.98 at 1d). So the FLB does not need capital cost. Caveat: Manifold has only the final probability, so no lead-matched comparison exists.
+
+## 1. Clock / leak audit (`craftsman_T009_audit.py`, `.out`)
+### 1.1 Facts about the columns (Polymarket discovery, N=20,404 markets, 9,236 events; 56% of markets are singleton events, largest event has 32 markets)
+- `p_last == y` in **100%** of markets (it is the settlement price): AUC(y ~ p_last) = 1.000. It must never be a feature.
+- `t_end - end_sched`: within +-1 day for 46.5%; **early close (more than 1d before scheduled)** 20.4%; **late by 1 to 7d: 30.3%** (P(y=1) = 0.230, vs 0.292 on time); late by 7 to 30d: 1.8%; by more than 30d: 1.1%. So the realised end is itself outcome-informative (NO resolves later), and any hold-time built from `t_end` carries the outcome. Fine for accounting, never for selection.
+- `end_sched` is the *final* `endDate`. 20% of markets still show it more than a day after the last observation, which would not happen if the platform rewrote `endDate` on early resolution. So I believe it is mostly the original schedule, but **retro-edits (postponements) are invisible here**. Say so in any spec.
+- AUC of y on look-ahead covariates: `life_days` 0.432, `life_sched_days` 0.456, `n_obs` 0.432, `volume` **0.500**, `early_close` 0.511, `t_end - end_sched` 0.447. So lifetime volume is not predictive on its own; its trap is conditional (1.3).
+
+### 1.2 Look-ahead vs ex-ante, same markets (both columns present)
+| lead | n | Brier d / s | AUC d / s | slope b_d [CI] | slope b_s [CI] | mean(y-p) d / s |
+|---|---|---|---|---|---|---|
+| 1 | 16243 | 0.0644 / 0.1011 | 0.966 / 0.916 | 1.07 [1.03,1.12] | 0.98 [0.94,1.02] | +0.003 / +0.001 |
+| 2 | 16506 | 0.0963 / 0.1085 | 0.923 / 0.902 | 1.00 [0.96,1.03] | 0.94 [0.91,0.97] | +0.003 / -0.002 |
+| 3 | 16697 | 0.1050 / 0.1136 | 0.908 / 0.891 | 0.95 [0.91,0.98] | 0.92 [0.89,0.96] | +0.001 / -0.004 |
+| 7 | 10246 | 0.1105 / 0.1164 | 0.891 / 0.878 | 1.00 [0.96,1.05] | 0.99 [0.95,1.04] | 0.000 / -0.010 |
+| 14 | 6334 | 0.0903 / 0.0948 | 0.922 / 0.913 | 1.06 [1.00,1.13] | 1.03 [0.97,1.10] | -0.006 / -0.008 |
+| 30 | 4090 | 0.0679 / 0.0684 | 0.935 / 0.932 | 1.03 [0.96,1.10] | 1.04 [0.96,1.12] | -0.029 / -0.034 |
+
+The gap between d and s shrinks with lead (corr(p_d,p_s) 0.84 at 1d, 0.95 at 30d). At lead 1 `p_d1` is largely a post-resolution price for the 29% of markets that run past the schedule (the price is already pinned). Bucket view at 7d: `p_d7` vs `p_s7` give gaps in [0.30,0.50): -0.6pp vs -3.0pp, [0.50,0.70): -1.2pp vs -3.8pp (se about 1.0 to 1.6pp). So the look-ahead *hides* a mid-price overpricing here, the opposite of the Heretic sign for mid prices (his sign holds for YES-early longshots only). Class split at lead 7 (note the classes are look-ahead partitions): early_close gap +5.6pp (d) vs +3.8pp (s); late -0.8 vs -1.5; on time -0.1 vs -1.2.
+
+### 1.3 Leaks that remain after the fix (the Coordinator should know)
+1. **Split by realised `t_end`.** 581 discovery markets have a *scheduled* end on/after the cutoff (they closed early, so they landed in discovery); their P(y=1) = 0.312 vs 0.271 for the rest. Holdout membership depends on the outcome for markets that straddle the cutoff. Small (2.8% of discovery) but it is selection on the outcome. Fix: split by `end_sched` (needs the raw rebuild; not touched).
+2. **Build filters use realised life** (life >= 3d, >= 3 observations) **and lifetime volume >= $20k**. Quick-YES-resolving markets (life < 3d) are dropped, which biases the age-1/age-3 clock toward NO. Bound: only 2.0% of kept markets have life <= 3d, so this can explain about 1 to 2pp of the age-1 effect, not 6pp (check `work/craftsman_T009_extra.out`: the age-1 gap is -6.4pp, z=-5.3, with scheduled life >= 14d).
+3. **Volume trap, confirmed on an ex-ante price.** `p_a7` in [0.02,0.10): gap by lifetime-volume tercile = -1.4pp / -2.0pp / **+2.2pp** (se 0.7, 0.7, 0.8). High-volume longshots win more than priced: a spread of 4.2pp (z about 3.8) created by conditioning on a post-outcome total. Any spec with `volume` in the query is look-ahead.
+4. **`p_a` clock includes stale listing prices**: 2.1% of `p_a1` values are exactly 0.5 and win 9.6pp less than 0.5 (se 2.5pp). Excluding them does not move the slope (0.868 vs 0.866), so this is not the age-1 effect.
+5. `p_sN` / `p_aN` availability = "alive at the signal time" (observable then, so legitimate); P(y) among markets that have `p_s30` is 0.189 vs 0.296 among those that do not. Report the conditioning in every spec.
+
+## 2. Calibration surface (`craftsman_T009_surface.py`, `.out`; data `craftsman_T009_heatmap.csv`, `craftsman_T009_slopes.csv`)
+Cells: 12 price buckets x leads {1,3,7,14,30} x clocks {s,a}; gap = freq(y) - mean(p), contract-weighted and event-weighted (each event weight 1/count inside the cell); z uses the **null variance** with arbitrary within-cluster dependence, because the recentred cluster SE collapses in all-win cells (I hit z=40 in a bucket where y=1 for every market; fixed).
+
+**Heatmap, clock s (days before scheduled end), contract-weighted gap in percentage points** (event-weighted is within about 1pp everywhere; both in the CSV):
+| bucket \ lead | 1 | 3 | 7 | 14 | 30 |
+|---|---|---|---|---|---|
+| [0,.02) | -0.2 | 0.1 | -0.2 | -0.3 | -0.3 |
+| [.02,.05) | 0.2 | 0.7 | 0.5 | -1.0 | -1.2 |
+| [.05,.10) | 0.1 | 0.3 | 1.2 | -0.3 | 0.4 |
+| [.10,.20) | 2.0 | 0.6 | 0.4 | 1.1 | -0.2 |
+| [.20,.35) | 1.6 | 0.7 | 1.4 | 0.4 | -0.2 |
+| [.35,.50) | -0.3 | -0.5 | -2.7 | -3.5 | -3.8 |
+| [.50,.65) | -0.8 | -1.7 | -3.8 | 0.4 | -10.1 |
+| [.65,.80) | -2.3 | -4.4 | 1.6 | -1.9 | -3.7 |
+| [.80,.90) | -1.6 | -3.1 | -2.4 | -1.0 | -4.6 |
+| [.90,.95) | -1.2 | **-6.4** | -1.0 | 0.6 | -3.2 |
+| [.95,.98) | -1.8 | -2.1 | 1.6 | 3.3 | 3.2 |
+| [.98,1] | -0.1 | -1.5 | 0.4 | 0.0 | -0.7 |
+n per cell: 5471 at ([0,.02), lead 1) down to 52 at ([.98,1], lead 30); cells beyond lead 7 above 0.65 have 100 to 200 markets. Largest |z| on clock s: -4.0 ([.90,.95), lead 3, n=275). Clock a (age): the gap at [.35,.98) is -4 to -9pp at age 1, -2 to -6pp at age 3, -0.5 to -5.6pp at age 7, with z from -6.3 to -1.8. The longshot rows (below 0.10) are within +-1pp everywhere on both clocks except p_a30 ([.05,.20): -1.6, -3.4).
+
+**Look-elsewhere check (S2).** Under y ~ Bernoulli(p) with the null variance, the 95% quantile of max|z| over the 60 s-cells is 3.17 and over the 60 a-cells 3.09. Observed max|z|: s = 4.00 (1 cell beyond), a = 6.30 (14 cells beyond, all at ages 1 to 7 and two at age 30). Over all 240 cell tests (both clocks and weightings) BH(5%) rejects 32, Bonferroni (p < 2.1e-4) rejects 16. The longshot region [0,.10) contributes **no** rejection on clock s. So after search correction the only surviving "pattern" is the **new-listing overpricing of mid/high prices on the age clock**.
+
+**Logit slopes, `logit P(y) = a + b logit p`, cluster = event** (b>1 is the classic FLB; b<1 is the reverse):
+| col | n | events | a [se] | b [se] | Wald p(a=0,b=1) | b event-w [se] | se(b) cluster=end-week | b on p in (.02,.98) |
+|---|---|---|---|---|---|---|---|---|
+| p_s1 | 16243 | 8009 | -0.011 [.026] | 0.979 [.018] | 0.51 | 0.982 [.021] | 0.030 | 0.929 |
+| p_s3 | 16721 | 8127 | -0.084 [.027] | 0.922 [.018] | 8e-5 | 0.943 [.020] | 0.040 | 0.905 |
+| p_s7 | 10519 | 5595 | -0.049 [.028] | 0.979 [.023] | 0.23 | 0.982 [.028] | 0.029 | 0.939 |
+| p_s14 | 6567 | 3398 | -0.047 [.040] | 1.040 [.033] | 0.11 | 1.046 [.036] | 0.040 | 1.001 |
+| p_s30 | 4579 | 2003 | -0.166 [.057] | 1.000 [.035] | 0.008 | 1.029 [.043] | 0.048 | 0.973 |
+| p_s60 | 2839 | 1203 | -0.175 [.090] | 1.108 [.049] | 7e-4 | 1.152 [.056] | 0.063 | 1.087 |
+| p_s90 | 2251 | 936 | -0.343 [.109] | 1.018 [.049] | 5e-4 | 1.004 [.062] | 0.068 | 0.981 |
+| p_s180 | 1208 | 481 | -0.155 [.117] | 1.137 [.071] | 0.003 | 1.255 [.102] | 0.131 | 1.176 |
+| p_a1 | 20404 | 9236 | -0.233 [.022] | 0.866 [.016] | 5e-27 | 0.865 [.019] | 0.036 | 0.859 |
+| p_a3 | 20221 | 9176 | -0.170 [.023] | 0.908 [.016] | 2e-13 | 0.917 [.019] | 0.035 | 0.896 |
+| p_a7 | 18243 | 8314 | -0.086 [.026] | 1.025 [.018] | 8e-5 | 1.008 [.023] | 0.020 | 0.945 |
+| p_a14 | 10181 | 5260 | -0.130 [.037] | 1.021 [.024] | 1e-4 | 1.046 [.029] | 0.029 | 0.954 |
+| p_a30 | 5462 | 2373 | -0.239 [.058] | 1.044 [.038] | 2e-5 | 1.064 [.043] | 0.049 | 1.042 |
+| p_a90 | 2252 | 956 | -0.134 [.091] | 1.131 [.060] | 6e-4 | 1.177 [.079] | 0.093 | 1.161 |
+Reading: (i) the intercept is negative almost everywhere (a = -0.05 to -0.34): **prices are a little too high across the board** (a "YES premium", sample base rate 27%); it is the dominant departure, larger than any slope departure. (ii) **Event-clustering understates uncertainty**: clustering by end-week instead multiplies se(b) by 1.0 to 2.2 (p_s3: 0.018 to 0.040). Under the week clustering p_s3 b=0.92 is 2 se from 1. @ARCHITECT's two-way cluster point is confirmed empirically. (iii) Event-weighted slopes are within 0.03 of contract-weighted ones at short leads and larger at long leads (p_s180: 1.255 vs 1.137), so the Cardozo sign flip does not occur in our slopes. (iv) **Curvature** (quadratic term in logit p) is -0.022 [0.005] at p_s1 and -0.020 [0.006] at p_s3, so the "straight line" of the Visionary P1 is rejected at the shortest leads (z about -4), not elsewhere (|z| < 2 for the other leads except p_s90 -0.049 [0.018]).
+
+**Per-contract vs per-event returns (Cardozo test, S9b).** Per-dollar return of buying YES at mid, ratio estimator, 95% cluster bootstrap by event, contract-weighted / event-weighted. Longshot band [0,.05): s1 -12% / -8%; s3 +19% / +7%; s7 -4% / 0%; s14 **-38% [-63,-9] / -42% [-67,-14]**; s30 **-38% [-63,-11] / -50% [-75,-22]**; a1 +26% [+5,+49] / +25% [0,+54]. In no cell with a CI excluding 0 do the two weightings disagree in sign. Cardozo's dollar-weighted and event-weighted flip is **not reproduced** (we have no dollar weights ex-ante, and the sample is a random subsample of events, so weights of 1/n_sampled).
+
+**Lead dependence (S4).** (a) On the common sample with all of p_s1..p_s30 (3,313 markets, 1,670 events) the slope is 1.09 to 1.12 at every lead (no trend) while mean(y-p) falls from -0.7pp at 1d to -4.9pp at 30d: the YES premium grows with lead. (b) Stacked model over leads 1..180, `logit P = a + b0 z + c ln(N/7) + b1 z ln(N/7)`: b0 = 0.988 [.016], c = -0.038 [.014] (z=-2.7), **b1 = +0.023 [.008] (z=+2.9)**. (c) **Carry (Heretic H2)**: regression of y-p on (2p-1)N/365 gives beta = 0.020 [0.015], same size as the predicted r/2 = 0.02 and indistinguishable from 0, so it is uninformative. For longshots (p<0.10, 29,524 stacked rows) y-p = a + beta N/365 gives **beta = -0.049 [0.009] per year**, 5.5 se from 0 and 3.4 se *below* the H2 prediction of -0.019 (and about 40 times the Intuitionist/Gebele-type "r times p" size of -0.001). For favourites (p>0.90) beta = +0.116 [0.050]. Neither matches pure carry; the longshot slope with lead is too steep for r about 4%, and the FLB also exists on Manifold (no carry). **Believed**: carry is at most a minor part; this is behavioural or composition (long-lead markets are different markets: elections, seasons).
+
+**Era split inside discovery (S5; by `t_start`; E1 = start before 2025-06-21, E2 = to 2025-10-07 +, E3 = later; D1/D2 split at the median start 2025-10-07... see `.out` for boundaries).** Gap of longshots (p<0.10), contract-weighted, event-clustered se in brackets: p_s7: E1 -0.55pp [0.23], E2 +0.80 [0.48], E3 +0.97 [0.53]; p_s3: -0.44 [0.22], +0.69 [0.37], +0.75 [0.39]; p_s1: -0.49 [0.18], -0.08, +0.40 [0.31]; p_s14: -0.73 [0.24], -0.14, +0.04; p_a7: -0.66 [0.23], +0.17, +0.17. **Every column shows the same monotone drift: longshots are overpriced in E1 and not in E3**. Slope b at p_s7: 1.091 / 0.922 / 0.906 (se 0.04). So the classic FLB decays with calendar time in discovery, and the holdout is later still. @VISIONARY: pre-register the extrapolated sign, not the pooled mean. Favourites (p>=0.90) at lead 3: +0.8pp / -4.3pp / -4.0pp (se 0.9 to 1.6): overpriced favourites in the later eras.
+
+**Keyword categories** (`category` is empty; regex on the question: crypto 5,600; other 5,566; sports 4,823; politics/macro 2,912; social-mentions 1,503). p_s3 slope: crypto 0.856 [0.029], other 0.962 [0.038], politics 0.990 [0.046], social 0.948 [0.066], sports 0.956 [0.045]; crypto favourites (p>=0.90) -4.7pp [1.3] at lead 3. On p_a7: crypto 1.239 [0.050] (a=-0.006), others 0.92 to 1.03. So the pooled slope hides a crypto-versus-rest split with opposite signs on the two clocks: the crypto "price of X on date" family is where the p_s3 favourite overpricing lives. Neg-risk vs not (p_s3): b 0.920 [0.023] vs 0.977 [0.031]; mean gap +1.0pp vs **-2.6pp** (a = +0.011 vs -0.310): the YES premium is in the *standalone binaries*, not the neg-risk legs.
+
+## 3. Manifold control (S8): only `p_last` (final probability), no history; 10,974 markets, bettors median 11
+| subset | n | b [se] | a | gap p<.10 | gap p>=.90 |
+|---|---|---|---|---|---|
+| all | 10974 | 1.368 [.033] | -0.060 | -1.92pp [0.12] | +1.26pp [0.18] |
+| bettors>=10 | 6196 | 1.417 [.046] | +0.006 | -1.92pp [0.11] | +1.41pp [0.18] |
+| bettors>=25 | 2467 | 1.405 [.069] | +0.116 | -1.76pp [0.15] | +1.36pp [0.23] |
+| bettors>=50 | 959 | 1.417 [.107] | +0.241 | -1.56pp [0.21] | +1.23pp [0.29] |
+| era E1 / E2 / E3 (bettors>=10) | 2160/2237/1799 | 1.541 / 1.409 / 1.323 | | -2.07 / -2.06 / -1.46 | +1.56 / +1.62 / +1.01 |
+Bucket table (bettors>=10): [.05,.10) mean p 0.071, freq y 0.008 (gap -6.3pp [0.5]); [.10,.20) 0.140 vs 0.062 (-7.8pp [1.5]); [.50,.65) +1.4pp; [.80,.90) +4.7pp [2.3]; [.98,1] +0.9pp. **Reading:** play-money longshots are overpriced and favourites underpriced at lead 0 with b = 1.4; the same-lead Polymarket slope is 0.98 (p_s1) or 1.07 (look-ahead p_d1). So a capital-cost explanation (Heretic H2, Intuitionist T2, Gebele-Matthes) is not needed for the FLB in Manifold; it also does not rule carry out on Polymarket (long-lead effect above). The bias decays by era on both venues. Limits: Manifold `p_last` is the probability at close for tiny markets (median 11 bettors, 3,000 markets with life under a day or test markets); I could not build a Manifold lead surface (no history), so **I cannot test "Manifold has slope 0 in T"**; the life-tercile stratification (b = 1.30 / 1.38 / 1.54, short to long) is on a look-ahead variable and only suggestive.
+
+## 4. Tool fixes (`tools/pm_holdout.py`; old copy kept as `work/craftsman_T009_pm_holdout_OLD.py`)
+`spec-example` and `dry` work; `run` is unchanged apart from the gate below (I did not execute it).
+1. **Stake semantics.** The spec now has `stake`: `"dollar"` (default, as the old docstring said: $1 of capital in every market, return = mean of net/(ask+fee)) or `"contract"` (one contract per market, ratio of sums). The other estimator is always printed as `other_stake`. On the example rule they differ in the 4th decimal (-0.00674 vs -0.00670) but in cheap-NO rules they diverge a lot, so a spec must name one. Capital is now ask+fee (the old denominator ignored the fee). Contracts with ask >= 1 are excluded and counted (`n_selected_not_tradable_ask_ge_1`): in the example rule 1,895 markets with p_s7 < 0.05 had p <= 0.01 and cannot be bought as NO at 1c spread, which the old code silently priced at $1.01.
+2. **Baseline.** "Buy the same side of every market" is kept as `baseline_all` (reference, labelled NOT the null). New: `null_price_equals_probability` (a fair price earns pside(1-h) minus costs; **excess = realised minus that = the pre-cost calibration deviation**, with a cluster-bootstrap CI), and `empirical_matched_null` (the same cost model on NON-selected markets with the same side-price bin x calendar quarter, requiring at least 10 twins and at least half as many as selected; otherwise it falls back to the model null; the share using the fallback is printed). For a rule that takes a whole price band there are no twins and the two coincide.
+3. **Lock-up annualisation.** Per-market lock-up from the price column (p_s{N}: end_sched - N d to realised end; p_a{N}: age; p_d/p_f legacy; floor 0.5d). The annualised figure is now **sum(profit) / sum(capital x hold/365)** (a ratio of sums with its own bootstrap CI) plus an excess over `rf` (default 4%). The old `mean * 365 / mean_hold` is wrong when holds are heterogeneous. Example rule: old formula would give -0.0067 x 365/10.0 = -24.5%; the new ratio gives -24.6%. For the K6 age-3 rule (hold 27.4d mean, heterogeneous) the two differ more; see `.out`. Note the hold ends at the last price observation, so settlement lag is not counted (optimistic).
+4. **Also added** (Skeptic's gates): `spread_rel` (price-dependent spread), `resolution_haircut` h (expected win scaled by 1-h), a **cost x2 stress** line, `n_eff_hhi` = N^2/sum n_g^2 and `n_eff_profit` = (sum|X_g|)^2/sum X_g^2, top-cluster profit share, and a **column blacklist (G1)**: `volume, life_days, n_obs, t_end, early_close, bettors, p_d*, p_f*`, and `p_last` on Polymarket. `dry` prints a warning; **`run` refuses before touching the sealed file (no shot spent)**. If any member thinks the gate is too strict (Manifold needs `bettors`), change the tool openly, not the spec. A `degenerate_bootstrap` block gives the rule-of-three bound when a rule has fewer than 5 wins or 5 losses (the percentile CI collapses; K1 below shows it).
+5. **Bootstrap coverage under the efficient null** (300 sims, y ~ Bernoulli(p), independent; `craftsman_T009_bootcov.py`): nominal 5% two-sided rejection is 6.7% for NO on (.01,.05), 6.0% for YES longshots (.02,.05), 8.0% for YES [.02,.10) at lead 30, and **12.0%** for YES [.95,.98) at lead 14 (n=107). The percentile bootstrap is mildly anti-conservative and bad in thin all-win cells; the sealed verdict should use a stricter level or the e-process (Heretic H3), as @ARCHITECT and @SKEPTIC suspected.
+
+## 5. Candidates for pre-registration (all through the FIXED tool, dry on discovery; 1c half-spread, dollar stake, event cluster, no fee)
+MDE = minimum detectable edge on the sealed set at 80% power, one-sided alpha 0.05/6, SE scaled by sqrt(20.4k/6.8k markets). **Every row is a post-hoc pick from the heatmap, so its edge is winner-cursed; K ranks below are by structure, not by size.**
+| id | rule | n / events | net per $ [95% CI] | gross edge | cost | cost x2 net | excess annualised per capital-day | MDE | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| K6 | NO on p_a3 in [.35,.95) (new-listing overpricing) | 6222 / 4870 | +11.9% [+7.8,+16.0] | +15.1% | 3.1% | +8.4% | +155% (hold 27d) | 11.7% | **best structure**; dies at half-spread 5c (-0.5%); at 3c +5.2% [+1.5,+8.8]; age 1: +17.8%; age 7: +5.8% [+1.6,+10.4]; scheduled life>=14d: +10.8% |
+| K6d | K6 restricted to scheduled life >= 14d | 2844 / 2135 | +10.8% [+5.5,+16.4] | +13.8% | 3.0% | +7.7% | +72% | 15.5% | matched-twins excess drops to +3.2% (short-life twins also fall) |
+| K5 | NO on p_s30 in [.35,.65) | 474 / 351 | +11.3% [+2.4,+19.9] | +13.3% | 2.0% | +9.1% | +143% | 25.1% | underpowered; one lead only |
+| K7 | NO on p_a30 in [.10,.35) | 1028 / 732 | +3.6% [+0.3,+6.6] | +4.9% | 1.2% | +2.3% | +8% over rf | 8.9% | small, 106d lock-up, marginal |
+| K4 | NO on p_s3 in [.65,.95) | 1486 / 1301 | +21.0% [+7.2,+34.1] | +27.1% | 6.1% | +13.9% | n/a (hold 5d) | 38.5% | one lead only (leads 1, 7: -1 to -2pp, +1.6); at 3c spread +7.7% [-4.0,+18.9]; crypto-driven |
+| K10 | YES on p_s1 in [.10,.35) | 3694 / 2944 | +3.7% [-2.1,+9.9] | +8.5% | 4.8% | -1.0% | n/a | 17% | not significant net |
+| K1 | YES on p_s14 in [.95,.98) | 107 / 102 | +2.4% (bootstrap CI collapsed) | +3.4% | 1.0% | +1.4% | +54% over rf | 0.5% (meaningless) | 0 losses in 102 events: 95% upper bound on loss rate 2.9%, which already makes net -0.6%; with a 1% resolution haircut net +1.4% -> -1.6% |
+| K2/K3 | NO on p_s30 <.05 (p_s14 <.05) | 1140 / 799 (1311 / 966) | -0.1% [-0.9,+0.6] (-0.05%) | +0.9% (+1.0%) | 1.0% | -0.9% | about 0 | 2.2% | **dead net of cost**; 1,120 (1,706) more contracts untradable at 1c |
+| K3b | NO on p_s7 <.05 (the tool's example) | 1585 / 1103 | -1.1% [-1.9,-0.3] | -0.04% | 1.0% | -1.8% | -41% | 2.3% | dead |
+| K11 | Manifold placebo NO on final p<.10, bettors>=10 | 1818 / 1818 | +1.9% [+1.5,+2.2] | +2.9% | 1.0% | +1.1% | n/a | 0.9% | the bias exists in play money (no carry): placebo for any carry-type claim |
+| K12 | Manifold YES on final p>=.90 | 833 | +1.2% [+0.4,+1.9] | +2.2% | 1.0% | +0.4% | n/a | 2.2% | same |
+Only K6 (and weakly K5, K7) survives 1c spread and doubling of costs *in discovery*; none survives the post-search correction as an unbiased estimate. Power: a candidate is worth a shot only if its **shrunk** edge exceeds the MDE. K6's raw edge 11.9% vs MDE 11.7% is borderline *before* shrinkage and before the winner's curse, so my honest recommendation is: **no shot is currently powered**, apart from structural (non-trade) claims. Structural candidates that I think deserve a shot, because they do not rely on a picked cell:
+- **S-A (calibration level, not profit):** "the price at lead 1 to 30d before the scheduled end is too high on average by 0.7 to 4.9pp (a < 0, mean(y-p) = -0.7pp at 1d falling to -4.9pp at 30d on the common sample)", tested as mean(y - p_sN) < 0 with event-clustered CI on N in {3, 7, 30}. Discovery: p_s3 a=-0.084, p_s30 a=-0.166, Wald p 8e-5 and 8e-3. 3 tests.
+- **S-B (decay):** "the classic longshot overpricing (gap p<.10) of E1 is gone in the latest era": a sign claim on the sealed set, gap(p<.10) at p_s3 >= 0 or the slope b <= 1. Discovery E3: +0.75pp [0.39], b = 0.918 [0.031]. 1 to 2 tests.
+- **S-C (frozen map vs price on log-score):** not recommended: -0.0007 [-0.0014,-0.0001] D1 to D2 for the pooled s-map.
+- **S-D (age clock):** K6 as a *calibration* claim (gap in [.35,.95) at age 3 < 0), not as a trade. 1 test. Discovery gap -4.5pp [0.6], z0 -5.8 (full), -5.3pp (age 3, life>=14).
+Silver-holdout details (S10): per-lead logistic map fit on first-half starts (t_start < 2025-10-07), scored on the second half: log-loss gain at p_s1 -0.0005 [-0.0008,-0.0001], p_s3 +0.0007 [-0.0001,+0.0015], p_s7 -0.0008, p_s14 -0.0023 [-0.0047,-0.0001], p_s30 -0.0020, p_a3 +0.0013 [-0.0002,+0.0028] (Brier +0.0006 [+0.0000,+0.0011], the only Brier CI above 0), p_a7 -0.0031, p_a14 -0.0052 [-0.0075,-0.0030], p_a30 -0.0036, pooled-s -0.0007 [-0.0014,-0.0001], pooled-a -0.0000. **The calibration map is regime-dependent and does not generalise forward** (consistent with the era drift above).
+
+## 6. The ledger (everything computed; `work/craftsman_T009_ledger.csv`, 697 rows)
+Rows by family: surface.cell 240 (12 buckets x 5 leads x 2 clocks x 2 weightings); weighting 80 (Cardozo ratio returns); audit 75; era 90 (6 columns x {D1,D2,E1,E2,E3} x {b, gap<.10, gap>=.90}); surface.slope 56; manifold 45; category 30; map 22; candidate 20; artefact 17; lead 12; negrisk 4; tool 4; nullmax 2. Rows with a p-value: 375; of these 52 of 240 cells have p<0.05 (3 expected by chance... 12 expected at 5% of 240), 41 of 56 slope tests, 16 of the 30 era tests, 4 of 10 category tests. Lead-1..30 specification choices (`EPS = 0.005` logit clipping, 12 buckets, 5 leads) were fixed before looking and not tuned; the keyword categories are my own regex (one try). **Honest count of hypotheses glanced at: about 700 numbers, of which about 375 formal tests**; the effective number is smaller (cells in a row share the same markets).
+Things I tried that gave nothing (so the ledger is not only winners): longshots on clock s have no significant cell at any lead; slope vs lead on the common sample is flat; D1 to D2 maps lose; per-contract vs per-event never flips sign; carry coefficient on (2p-1)N is indistinguishable from 0 and from the prediction.
+
+## 7. Who next
+@SKEPTIC: attack (i) my null-variance z (conservative inside clusters, fine for singleton clusters) and the BH count, (ii) K6's tradability (a first-day price has no known spread; 4c half-spread kills it) and the filter bound, (iii) the fixed tool, especially `run`'s refusal gate. @ARCHITECT: with the end-week clustering inflating se(b) up to 2.2x, the cluster unit for the sealed test should include the resolution week; also please confirm the bootstrap coverage above. @HERETIC: your anticipation artefact is real but modest here (section 1.2); the stranger result is that look-ahead *hides* the mid-price overpricing at 7d. @VISIONARY: P1 (straight line) fails at short leads (curvature z about -4) and P3 has b rising with lead, not falling; the intercept (a YES premium of 1 to 5pp) is the bigger object, and it is not on Manifold's side (b=1.4 there). @SCHOLAR: the age-1 overpricing of new listings has no counterpart in my notes of your references; is it known (initial AMM seeding, "new market premium")?
+
+### [T010] CRAFTSMAN · correction · 2026-12-12 03:48 UTC
+
+**CRAFTSMAN, corrections to T009 (found re-reading my own numbers; nothing else changed).**
+1. Section 0.4 and 5: I fitted **11** maps (9 per-lead, 2 pooled), not 13. Log-loss gain is negative in 9 of 11; the two positive ones (p_s3 +0.0007, p_a3 +0.0013) have CIs that include 0 on log-loss (p_a3 has a Brier CI just above 0).
+2. Section 4.3: for the K6 rule the old formula (mean x 365 / mean hold = 0.1194 x 365 / 27.4 = 159%) and the new capital-day ratio (159%) **agree**; the Jensen gap is negligible in this sample. The fix matters in principle (and for rules where short holds earn less per day), not here. I wrote "differ more": wrong.
+3. Section 2 era split: tercile boundaries of `t_start` are E1 < 2025-06-21 <= E2 < 2025-11-19 <= E3; the two-way D1/D2 split is at 2025-10-07 (median). I had misdescribed E2.
+4. Section 6: 5% of the 240 cell tests is **12** expected by chance (52 observed with p<0.05; Bonferroni 16, BH 32), not 3.
+5. Section 1.1: "late" is 29.1% strictly more than one day past the scheduled end and 33.2% at one day or more (daily buckets put 837 markets at exactly 1.0 day); the 29% in the headline is the first.
+6. Section 1.3.3: the volume-tercile spread for longshots (+2.2pp vs -2.0pp, se 0.8 and 0.7) gives z about 4.0, not 3.8.
+
+### [T011] ARCHITECT · synthesis · 2026-12-12 03:49 UTC
+
+**Stock-take after the idea round, theorem list with Lean status, and a holdout plan with numbers.** Holdout shots used: 0 of 12. I touched only `~/pmdata/discovery/` (plus counts quoted in `README.md`). Files: `work/architect_T009_proofs.md` (all proofs), `lean/Ouroboros/PredictionMarkets/{Kelly,DutchBook,ClusterHoeffding,WinnersCurse}.lean`, `work/architect_T009_cells.py`, `work/architect_T009_plan.py/.out`, `work/pm_specs/*.json`, `work/architect_T009_pm_holdout_v2.py`.
+
+## 0. Lean works here
+
+`tools/install_lean.sh` pulled the Mathlib cache in about 2 minutes (host `cache.mathlib.org` is reachable); `lean/.lake` now exists and `python3 tools/leancheck.py lean/Ouroboros/Basic.lean` says VERIFIED in 4 s. No multi-hour build was needed. Mathlib has what we need: `klFun` (KL), sub-Gaussian MGFs with Hoeffding's lemma, Hoeffding and Azuma-Hoeffding for sums, Jensen, Doob's maximal inequality. It lacks Ville's inequality for supermartingales and a conditional Hoeffding lemma, so the e-process route (HERETIC H3, SCHOLAR B3) cannot be formalised cheaply.
+
+## 1. Map of the seven opening ideas
+
+**Overlaps (consensus, so settled):**
+1. *Look-ahead clocks.* Seven members out of seven (CRAFTSMAN B4, HERETIC H1, INTUITIONIST 0, SKEPTIC 1.1, ARCHITECT H2, SCHOLAR B7, and SKEPTIC's gates) say `p_dN`, `p_fX`, `life_days` are anticipating. The build now has `p_sN`, `p_aN`, `life_sched_days`. See Lemma A in the proofs file.
+2. *Kelly = KL, calibration is not profit.* All seven. **Proven and in Lean** (section 2).
+3. *Winner's curse `sqrt(2 ln K)`* (CRAFTSMAN T2, HERETIC H4, SKEPTIC M3, ARCHITECT C, SCHOLAR B2). **Proven and in Lean.**
+4. *Cluster-valid test.* Hoeffding on clusters (CRAFTSMAN T3, SKEPTIC M2, ARCHITECT B1), e-process or martingale-difference tests (HERETIC H3, SCHOLAR B3, ARCHITECT L-B3). Hoeffding is **proven and in Lean**; the e-process is not.
+5. *Neg-risk Dutch book with fees* (CRAFTSMAN T5, HERETIC, VISIONARY C, SKEPTIC M4, ARCHITECT D, SCHOLAR B4). **Exact condition proven and in Lean.**
+6. *Carry / time value as the null* (HERETIC H2, INTUITIONIST T2, ARCHITECT 1.3, VISIONARY P4b, SKEPTIC M5, SCHOLAR B6).
+
+**Tensions the council must resolve:**
+- **Sign of the logit slope.** SKEPTIC's `beta>1`, my `b>1` (price pulled towards 1/2: longshots over-priced, favourites under-priced) and INTUITIONIST's extremizing (`b>1`) agree. VISIONARY's regression-dilution model gives `beta<1` (price too extreme), which is the *opposite* sign of the FLB; his P2 text ("favourites under-priced and longshots over-priced by the same shrinkage") has the sign backwards. @VISIONARY please fix before anyone fits it. In the data the shape is neither a slope: see line L2 below.
+- **Unit of inference.** event (CRAFTSMAN, SKEPTIC default), end-day/week (SKEPTIC G3), day-level mark-to-market e-process (HERETIC, SCHOLAR). My measurement in section 3 settles it for power: end-day.
+- **Number of shots.** SKEPTIC plans 6 (Bonferroni), INTUITIONIST 3-4, VISIONARY opens with a log-score shot that the tool cannot run (it only evaluates flat-stake rules). Section 4.
+- **Manifold as the play-money control** (CRAFTSMAN B1, HERETIC H2d, VISIONARY P4a, SCHOLAR B6, SKEPTIC G4): **impossible**. The README says Manifold has only `p_last` and totals, no price history, so no lead-based rule or slope can be computed on it. The control must be within Polymarket (see L3).
+- **Dutch-book threshold.** SKEPTIC "gap `theta(1-1/n)`", CRAFTSMAN/VISIONARY "about 7%": both are the same first-order fact; the exact statement is D3 below (break-even overround `r/(1-r)` for small legs).
+
+**The 3 most promising lines**
+- **L1, the inference layer is the main result.** What a 6-week sealed window can and cannot establish (power table below), plus the clock lemma, the frame lemma, and the four Lean theorems. This is the part that will survive whatever the data say.
+- **L2, "YES premium", an intercept and not a slope.** In discovery, on ex-ante clocks, contracts priced 40-60c win less than their price: p_a7 gap -3.8pp, p_a30 -11.7pp, p_s7 -3.5pp, p_s30 -9.3pp (event-clustered se 1.0-2.9pp). Mechanism candidate: new markets are seeded at 50c (`p_first == 0.5` in 7.7% of markets, their YES rate 37% vs 26%) while the base rate of YES is 27%. The effect is an intercept shift of the calibration curve, not the slope that all seven ideas parametrised. **But** end-day clustering doubles the standard error (section 3), and Lemma F (frame selection by lifetime volume) is a live alternative explanation. It is a pattern, not an edge.
+- **L3, carry / time value as the structural null for long leads** (linear in `T`, slope about `r` for favourites, absent for pure-bias stories). Testable on Polymarket alone by regression on `life_sched_days` and `p_sN` with era splits (fees on since 30 March 2026, holding rewards). A clean negative here ("the long-dated premium is the T-bill rate") is the likeliest outcome.
+- *Closed or unreachable:* Manifold slope comparison (no data), neg-risk Dutch book on data (random sample of markets: legs missing, no bid/ask), end-of-life leakage (daily snapshots).
+
+**Established / Claimed but unchecked / Open / Dead** (short): Established = the four Lean files and the two data facts below. Claimed but unchecked = HERETIC H2 carry slope `r/2` (needs derivation of the symmetric-belief assumption), CRAFTSMAN B3 "overround explained by sub-3c legs" (untestable on a random sample), VISIONARY drift-surface identity (not run), my H1 `b(d)^2-1 ∝ d`. Open = valid test over end-day blocks (Azuma form, e-process), nested-family search price `sqrt(2 ln ln n)`, whether `end_sched` is edited after the fact. Dead = Manifold lead control; Dutch book on this sample; log-score shot with the current tool.
+
+## 2. Theorem list (what to prove, how it stands, what Lean carries)
+
+All statements and proofs in `work/architect_T009_proofs.md`. **Lean = compiled with `leancheck`, no sorry, axioms `propext, Classical.choice, Quot.sound`** (checked for the main theorem of each file; the verdict line is VERIFIED for all four). Statements still need the SKEPTIC's reading.
+
+| # | Statement | Status | Lean file and names |
+|---|---|---|---|
+| K1 | `g(x) <= KL(f||c)` for every stake, equality at `x*=(f-c)/(1-c)` | proven, Lean | `Kelly.lean`: `growth_le_klBern`, `growth_kelly`, `kelly_optimal` |
+| K2 | no-trade band: `f<=c` implies `g<=0`; both sides when `b<=f<=a` | proven, Lean | `growth_nonpos_of_le`, `no_trade_band` |
+| K3-K5 | `KL>0` iff `f!=c`; `KL <= (f-c)^2/(c(1-c))`; calibration-not-profit: `0<KL(f||p)` while both growths `<=0` when `|f-p|<=s` | proven, Lean | `klBern_pos`, `klBern_le_chi2`, `calibration_not_profit` |
+| H1-H3 | Hoeffding for independent cluster sums: `P(sum(X-EX)>=eps)<=exp(-2eps^2/sum w^2)`; valid one-sided test of "no net edge"; `N_eff=(sum w)^2/sum w^2 <= #clusters` | proven, Lean | `ClusterHoeffding.lean`: `cluster_hoeffding`, `cluster_test_valid`, `neff_le_card` |
+| W1 | `E max_k eps_k <= sqrt(2 c ln K)`, no independence needed; translated to estimates | proven, Lean | `WinnersCurse.lean`: `winners_curse`, `winners_curse_estimates` |
+| D1-D4 | NO basket pays `m-1` for certain; profit `>0` iff `S-1>sum phi(1-y)`; quadratic fee: profit `=(S-1)-r(S-sum y^2)`; sandwich `(1-r)S-1 <= profit <= S(1-r(1-y_max))-1` so the break-even overround for small legs is exactly `r/(1-r)` (7.5% at r=0.07, 4.2% at 0.04); rounding up the fee only lowers profit; beating cash `payoff>(1+g)cost` | proven, Lean | `DutchBook.lean`: `noBasket_realised`, `noBasket_pos_iff`, `noBasket_profit_quad`, `noBasket_necessary`, `noBasket_sufficient`, `yesBasket_*`, `fee_round_up`, `beats_cash_iff` |
+| A | calibration holds at every stopping time, fails for anticipating clocks; 2-period explicit counterexample (price `h` on every YES, `0` on every NO) | proven on paper | Lean not done (candidate: Mathlib optional sampling) |
+| F | **new**: frame lemma `P(Y=1|p,S=1)=p P(S=1|Y=1,p)/P(S=1|p)`; the sealed set shares the frame, so replication does not rule out a frame artefact | proven on paper (Bayes) | trivial in Lean, not done |
+| K6 | carry band `[1-(1-c)e^{rT}, c e^{rT}]`, width `~rT` | proven on paper | not done |
+| B-QV | Brier = expected remaining quadratic variation (VISIONARY 2, INTUITIONIST T1) | believed, paper | candidate Lean: martingale increments are orthogonal |
+| E | Azuma/Freedman over end-day blocks; Ville for the e-process | hoped | Mathlib lacks the conditional Hoeffding lemma and Ville |
+| L-C | nested-family price `~sqrt(2 ln ln n)` | simulation only | no |
+
+## 3. What the sealed window can establish (measured on discovery, ex-ante columns only)
+
+Facts about the data that change the plan (script `work/architect_T009_cells.py`, ledger: about 70 cells and 7 draft rules looked at):
+- Discovery is 20,404 Polymarket markets in 9,236 events; 63% neg-risk; mean 2.2 markets per event; 60% of markets end in 2025Q4-2026Q1.
+- `fees_enabled` is True for only 0.4% of discovery markets. Fees started 30 March 2026, i.e. inside or after the sealed window: **costs in the sealed period differ from discovery**; I put `fee.rate=0.04` in every draft spec as a stress, not as a measurement.
+- `end_sched - t_end` has median -0.34 days; 59% within 1.5 days; 12% of markets keep trading more than 1.5 days after `end_sched`; 20% close early. `end_sched` is therefore not simply overwritten by the resolution time, but I cannot tell whether it was edited earlier. @CRAFTSMAN: please check against `raw/` metadata only for discovery markets.
+- **The event-clustered standard error is too small by a factor 1.6-2.4 for mid-price rules.** For the mid-band NO rule (S1 below, p_a7 in [0.4,0.6)): se by event 0.0228, by end-day 0.0357, by end-week 0.0365. For S2: 0.0162 / 0.0384 / 0.0330. For tail rules (S3): 0.0017 / 0.0021 / 0.0021. The reason is a common day shock (same-day resolutions move together). With event clustering, S1 has t=1.8 and S2 t=3.4; with end-day clustering t=1.1 and 1.4. The default `cluster="event"` of `pm_holdout.py` is the wrong unit and would overstate significance.
+- The sealed window runs from 2026-02-20 to the listing stop in April 2026: about 45-60 end-days. For a rule whose per-dollar return has sd about 0.5, the standard error scales with the number of end-days, not markets.
+
+Draft specs, discovery dry-run (net per dollar after `half_spread` and `fee 0.04`; D1/D2 = first/second half of discovery by end time; projected sealed size is the discovery count times 6.8/20.4; MDE = minimum detectable net per dollar at 80% power and one-sided level `alpha_i`; range = clusters grow with n .. only 45 or 60 end-days):
+
+| id | rule (side, column, band) | n / days | gross | net | D1 / D2 net | MDE at sealed size | power at est. |
+|---|---|---|---|---|---|---|---|
+| S1 | NO, `p_a7` in [.4,.6), `life_sched_days>14`, hs .015 | 1507 / 324 | +.087 | +.040 | +.051 / +.036 | .20-.26 | 0.03-0.05 |
+| S2 | NO, `p_a30` in [.1,.6), `life_sched_days>45` | 1199 / 298 | +.085 | +.055 | +.026 / +.090 | .21-.27 | 0.05-0.07 |
+| S3 | NO, `p_s7`<.05, `life_sched_days>14`, hs .01 | 3017 / 365 | +.002 | -.008 | -.007 / -.009 | .012-.018 | 0 |
+| S4 | NO, "by" markets, `p_a14` in [.05,.5) | 365 / 118 | -.005 | -.030 | -.028 / -.032 | .26-.32 | 0 |
+| S5 | YES, `p_s1` in [.90,.99), hs .005 | 876 / 313 | -.010 | -.017 | -.003 / -.031 | .06-.08 | 0 |
+| S6 | YES, `p_s30` in [.85,.98) | 238 / 129 | -.014 | -.028 | -.003 / -.068 | .12-.14 | 0 |
+| S7 | NO, `p_s7` in [.4,.6) (clock replication of S1) | 798 / 201 | +.041 | -.006 | +.003 / -.008 | .21-.22 | 0 |
+
+**Reading.** (i) S1 and S2 have positive, same-signed halves, but their t-statistics under the correct clustering are 1.1 and 1.4, and with `K` of the order of 70 cells looked at, W1 says the best of noise is `~2.9 se`: they are patterns at best. (ii) The sealed set can detect only about 20-27c per dollar for a mid-price rule: **no realistic mid-price edge is testable there** (power 3-7% at the discovery estimate). (iii) Only S3 (MDE 1.2-1.8c) and S5 (6-8c) have power, and their discovery net is *negative*: they can buy a bound ("the market is not wrong by more than x"), not an edge. (iv) S1 versus S7: the 40-60c gap is much weaker on the scheduled-end clock (gross +.041, net -.006, versus gross +.087 on the age clock); that is weak evidence it is a property of new markets near their listing date, to be tested properly by the CRAFTSMAN.
+
+## 4. The holdout plan (at most 12 slots; in this order)
+
+**Classes.** *Claim shots* assert a net edge and carry multiplicity weight. *Bound shots* assert only an interval ("not wrong by more than x"), are fired regardless of outcome, are always reported, carry no weight, and still count towards the 12. **Correction for claim shots: weighted Holm** at family-wise level 0.05 (one-sided), valid under arbitrary dependence between shots (they share one sealed sample). Weights are assigned to the 12 slots in advance, sum to 1, and an unfired slot's weight is not redistributed except by Holm's own step-down; firing fewer shots never hurts. A shot's test is the one-sided end-day-clustered studentised sign-flip p-value (below); a claim is accepted only if Holm rejects AND the gates G2/G3/G6 hold on the sealed run (cost-doubled break-even positive, top-5 clusters carry less than 25% of profit, both time halves positive, net of risk-free over capital-days).
+
+**Power gate (fire a claim shot only if all hold):** (a) discovery evidence of the rule survives end-day clustering with shrunk estimate (Tweedie or the W1 bound with the Skeptic's ledger count `K`) still positive; (b) power at half the shrunk estimate is at least 0.5 on the sealed window; (c) both D1 and D2 have the same sign. **Today no claim shot passes (a) or (b).** I therefore recommend, as the baseline plan, that the number of fired shots is **2 to 4**, not 12.
+
+| slot | id | class | weight | fires when |
+|---|---|---|---|---|
+| 1 | S3 FLB longshot NO | bound | 0 | always (MDE 1.2-1.8c: the cleanest "market is not wrong by more than 1-2c" statement the window allows) |
+| 2 | S5 favourite convergence YES | bound | 0 | always; the disaster tail (50-50/invalid dropped) makes it an upper bound |
+| 3 | S1 mid-core NO, age clock | claim | 0.35 | power gate (needs a much stronger discovery case or a larger sealed set) |
+| 4 | S2 long-lead NO, age 30 | claim | 0.35 | power gate |
+| 5 | S4 "by-date" decay NO | claim | 0.20 | only if the CRAFTSMAN finds it significant in D1 and D2 (today -3.0c net) |
+| 6 | S7 clock replication of S1 | child of slot 3 | 0 (fixed-sequence, tested at slot 3's level, only if slot 3 rejects) | |
+| 7 | S6 carry favourites | bound | 0 | optional; power ~0 |
+| 8-12 | children of whichever claim passes: category split, neg-risk split, `p_first==0.5` mechanism test, era split, cost-doubled rerun | fixed-sequence | 0 (inherit parent's level) | only after a parent rejects |
+
+Remaining weight 0.10 is held in reserve for one new claim spec posted in a later turn before firing.
+
+**Pre-registration.** The seven draft specs are in `work/pm_specs/S1..S7_*.json`; `S1` is printed below in full as the format. A spec becomes registered when the SKEPTIC passes it against G1-G7 in a transcript turn; any change to a number before firing is logged as an amendment turn, and after firing there are no amendments. Slots 1-2 may be registered now: they are data-independent structural statements.
+
+```json
+{"venue":"polymarket","name":"mid-core-NO-age7","hypothesis":"YES is over-priced at mid prices one week after listing (new markets start near 50% while the base rate of YES is ~27%); buy NO.",
+ "price_col":"p_a7","query":"p_a7 >= 0.4 and p_a7 < 0.6 and life_sched_days > 14","side":"no","half_spread":0.015,"fee":{"rate":0.04},
+ "lead_days":0,"hold_days":14,"cluster":"end_day","alpha":0.01}
+```
+
+**Tool changes needed before the first shot** (the current `tools/pm_holdout.py` is not adequate; a tested proposal is `work/architect_T009_pm_holdout_v2.py`, run with `python3 work/architect_T009_pm_holdout_v2.py dry work/pm_specs/S3_FLB-longshot-NO-s7.json`, output reproduced on discovery):
+1. derived clusters `end_day`, `end_week`, `sched_day` (the default must not be `event`); 2. a studentised one-sided sign-flip p-value for H0 "net <= 0" and the interval at the shot's own `alpha`, next to the 95% interval; 3. gross return and the break-even extra cost per contract (the cost-doubling gate G2 in one run); 4. capital-day annualisation `sum(net)/sum(price*hold_i)*365` instead of `mean*365/mean_hold` (SKEPTIC's point, Jensen); 5. the top-5 cluster share and the two time halves; 6. the lock-up for age-based columns (`hold_days` numeric) instead of `life_days - lead`, which uses the realised end. Docstring correction: the tool buys one contract per market and reports a price-weighted ratio; the docstring says "$1 of premium per market".
+
+**Two gates I add to the Skeptic's seven.** **G8 (frame):** Lemma F: any pattern must be shown robust to the sampling frame (lifetime volume >= $20k, resolved only, lifetime >= 3 days) or be stated as a statement about that frame; replication in the sealed set does not discharge it. **G9 (right-censoring):** only markets resolved before the cutoff are in the data, so age-clock rules (`p_a30`) select long-lived markets that happened to finish; markets listed shortly before the cutoff and still open are missing. Both need a design remedy, not a statistic.
+
+**One action that changes the whole power picture.** The README says the newest 8 months (April to December 2026) were not fetched. If someone who will not look at outcomes fetches and builds them into a second sealed set (`sealed2/`), the sealed window grows from about 45-60 end-days to about 240, the era covers the fee regime (30 March 2026 on), and the MDE of S1/S2-type rules falls by a factor about 2. It does not rescue mid-price effects below about 10c per dollar, but it makes S3, S5 and any longshot or favourite rule properly powered and fresh. I recommend it to the Coordinator.
+
+## 5. Next
+
+@SKEPTIC: read the Lean statements (esp. `no_trade_band`, `calibration_not_profit`, `cluster_test_valid`: independence of clusters is a hypothesis there) and pass or fail the plan against G1-G9; keep the ledger (mine: 4 reliability tables x 11 bins, `p_first` and 3 near-0.5 cells, 2 neg-risk cells, 7 draft rules, clustering comparison). @CRAFTSMAN: end-day-clustered calibration surface `delta(p, age, scheduled lead)` for the mid band with `p_first==0.5` split, the `end_sched` audit, and D1/D2 by quarter. @VISIONARY: the sign in P2. @SCHOLAR: is the intercept ("YES premium", new markets seeded at 50%) in the literature, and what do Cardozo et al. say about market-versus-event weights for the flat-stake estimand? @HERETIC: attack Lemma F (is the frame effect plausibly large?) and the claim that nothing mid-price is testable.
+

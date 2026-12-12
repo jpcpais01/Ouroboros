@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "favourite-convergence-YES-s1",
+ "hypothesis": "One day before the scheduled end, 90-99c favourites are under-priced by more than costs (convergence); buy YES. Disaster tail (50-50/invalid dropped from data) makes this an UPPER bound.",
+ "price_col": "p_s1",
+ "query": "p_s1 >= 0.90 and p_s1 < 0.99",
+ "side": "yes",
+ "half_spread": 0.005,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 1,
+ "hold_days": 1,
+ "cluster": "end_day",
+ "alpha": 0.01
+}

@@ -1,0 +1,43 @@
+TOTAL ledger rows: 697
+family
+artefact            17
+audit               75
+candidate           20
+category            30
+era                 90
+lead                12
+manifold            45
+map                 22
+negrisk              4
+surface.cell       240
+surface.nullmax      2
+surface.slope       56
+tool                 4
+weighting           80
+
+rows with a p-value: 375
+  audit            12 tests,   8 with p<0.05,   6 with p<0.05/12 (Bonferroni within family)
+  category         10 tests,   4 with p<0.05,   3 with p<0.05/10 (Bonferroni within family)
+  era              30 tests,  16 with p<0.05,   8 with p<0.05/30 (Bonferroni within family)
+  lead             12 tests,  11 with p<0.05,   8 with p<0.05/12 (Bonferroni within family)
+  manifold         11 tests,  11 with p<0.05,  11 with p<0.05/11 (Bonferroni within family)
+  negrisk           4 tests,   4 with p<0.05,   3 with p<0.05/4 (Bonferroni within family)
+  surface.cell    240 tests,  52 with p<0.05,  16 with p<0.05/240 (Bonferroni within family)
+  surface.slope    56 tests,  41 with p<0.05,  24 with p<0.05/56 (Bonferroni within family)
+
+heatmap cells (both clocks, both weightings = 240 tests): BH(5%) rejects 32; Bonferroni (p<2.08e-04) rejects 16
+
+smallest 12 p-values among heatmap cells:
+                        id     n  estimate      stat        pvalue
+214   S1.p_a1.[0.9,0.95).e   376 -0.095701 -6.776468  1.231497e-11
+213   S1.p_a1.[0.9,0.95).c   376 -0.093999 -6.301615  2.945597e-10
+216  S1.p_a1.[0.95,0.98).e   284 -0.064898 -5.683715  1.318001e-08
+211    S1.p_a1.[0.8,0.9).c   625 -0.082794 -5.423249  5.852545e-08
+212    S1.p_a1.[0.8,0.9).e   625 -0.078121 -5.302211  1.144084e-07
+215  S1.p_a1.[0.95,0.98).c   284 -0.060588 -5.123020  3.006806e-07
+210   S1.p_a1.[0.65,0.8).e   995 -0.070890 -4.840751  1.293492e-06
+209   S1.p_a1.[0.65,0.8).c   995 -0.066371 -4.396639  1.099398e-05
+118   S1.p_s3.[0.9,0.95).e   275 -0.067942 -4.259551  2.048380e-05
+207   S1.p_a1.[0.5,0.65).c  1820 -0.057931 -4.226044  2.378351e-05
+205   S1.p_a1.[0.35,0.5).c  3195 -0.043964 -4.138767  3.491769e-05
+117   S1.p_s3.[0.9,0.95).c   275 -0.064444 -4.000595  6.318334e-05

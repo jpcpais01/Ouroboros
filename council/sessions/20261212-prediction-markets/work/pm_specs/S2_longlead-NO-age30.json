@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "longlead-NO-age30",
+ "hypothesis": "Same mechanism at long lead: YES over-priced at 10-60c thirty days after listing; buy NO.",
+ "price_col": "p_a30",
+ "query": "p_a30 >= 0.1 and p_a30 < 0.6 and life_sched_days > 45",
+ "side": "no",
+ "half_spread": 0.015,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 0,
+ "hold_days": 30,
+ "cluster": "end_day",
+ "alpha": 0.01
+}

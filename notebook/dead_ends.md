@@ -591,3 +591,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: As written it is wrong: k_N sequential trials cost about 2 k_N log_phi ln N, giving log_phi N + O(k_N ln ln N). Not needed once Proposition III.1 (parallel boosting) and the A2 repair are used (Skeptic T021 A1-A2); see C-124.
 - Session: 20261212-bees-ii
 - By: ARCHITECT
+
+### [D-087] Manifold as a play-money control for lead-time/slope/carry predictions
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: README: Manifold table has only p_last and totals, no price history, so no p_s/p_a column and no lead-based rule exists; the control must be within Polymarket
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

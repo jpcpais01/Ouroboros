@@ -1,0 +1,698 @@
+family,id,desc,n,n_clusters,estimate,se,lo95,hi95,stat,pvalue,note
+audit,A0.splitleak,n discovery mkts with end_sched>=cutoff,581,,0.31153184165232356,,,,,,
+audit,A1.auc.p_last,AUC of column for y,20404,,1.0,,,,,,
+audit,A1.auc.life_days,AUC of column for y,20404,,0.43245034463069454,,,,,,
+audit,A1.auc.life_sched_days,AUC of column for y,20404,,0.4564573525584629,,,,,,
+audit,A1.auc.volume,AUC of column for y,20404,,0.49975576520832243,,,,,,
+audit,A1.auc.n_obs,AUC of column for y,20404,,0.43233666335533766,,,,,,
+audit,A1.auc.early_close,AUC of column for y,20404,,0.5113976478882266,,,,,,
+audit,A1.auc.late_d,AUC of column for y,20404,,0.44742076237281486,,,,,,
+audit,A2.vol.low,gap y-p_a7 by lifetime volume tercile,6081,,-0.017199638217398457,0.003813756192318664,,,,,
+audit,A2.vol.mid,gap y-p_a7 by lifetime volume tercile,6081,,-0.004670120046045057,0.003629233429482724,,,,,
+audit,A2.vol.high,gap y-p_a7 by lifetime volume tercile,6081,,-0.0023047196184838,0.003801749946909602,,,,,
+audit,A2.vol.0.02-0.1.low,gap y-p_a7 in price band by lifetime volume tercile,684,,-0.01445175438596491,0.007349762242665425,,,,,
+audit,A2.vol.0.02-0.1.mid,gap y-p_a7 in price band by lifetime volume tercile,764,,-0.020168193717277492,0.007329812048870701,,,,,
+audit,A2.vol.0.02-0.1.high,gap y-p_a7 in price band by lifetime volume tercile,975,,0.021518461538461535,0.008228529852485369,,,,,
+audit,A2.vol.0.1-0.3.low,gap y-p_a7 in price band by lifetime volume tercile,939,,-0.022268370607028756,0.012654290368212522,,,,,
+audit,A2.vol.0.1-0.3.mid,gap y-p_a7 in price band by lifetime volume tercile,1032,,0.00211918604651163,0.012080000147511845,,,,,
+audit,A2.vol.0.1-0.3.high,gap y-p_a7 in price band by lifetime volume tercile,1022,,0.014793052837573387,0.012167586400408159,,,,,
+audit,A3.d1.slope,"logit slope b, p_d1, common sample",16243,9232,1.074503949804542,0.02148493203745106,1.0323934830111379,1.116614416597946,12.355981173574296,0.0020745923824549636,
+audit,A3.d1.gap,"mean(y-p), p_d1, common sample",16243,,0.00258523671735517,0.001743704263693245,,,,,
+audit,A3.s1.slope,"logit slope b, p_s1, common sample",16243,9232,0.9791939173228644,0.01845404685158994,0.9430239854937481,1.0153638491519807,1.3283848617284362,0.5146890068764544,
+audit,A3.s1.gap,"mean(y-p), p_s1, common sample",16243,,0.0007423505510065897,0.0021881173831394805,,,,,
+audit,A3.d2.slope,"logit slope b, p_d2, common sample",16506,9232,0.9968195312323782,0.01894338837727178,0.9596904900129255,1.033948572451831,1.140667125008501,0.5653368320757848,
+audit,A3.d2.gap,"mean(y-p), p_d2, common sample",16506,,0.0028635041802980753,0.0021317757171398087,,,,,
+audit,A3.s2.slope,"logit slope b, p_s2, common sample",16506,9232,0.9393259785438961,0.017463289749373015,0.905097930635125,0.9735540264526672,12.175973618806024,0.002269974208601318,
+audit,A3.s2.gap,"mean(y-p), p_s2, common sample",16506,,-0.0017149521386162587,0.002324169035317475,,,,,
+audit,A3.d3.slope,"logit slope b, p_d3, common sample",16697,9232,0.9458866297650107,0.01773825501542596,0.9111196499347758,0.9806536095952456,9.93284644951785,0.006968026580692234,
+audit,A3.d3.gap,"mean(y-p), p_d3, common sample",16697,,0.0012097981673354506,0.0023037977925812986,,,,,
+audit,A3.s3.slope,"logit slope b, p_s3, common sample",16697,9232,0.9228640138421242,0.018214286693211665,0.8871640119234294,0.9585640157608191,18.650335532857866,8.915200119267552e-05,
+audit,A3.s3.gap,"mean(y-p), p_s3, common sample",16697,,-0.003728334431334969,0.002443704148684192,,,,,
+audit,A3.d7.slope,"logit slope b, p_d7, common sample",10246,9199,1.0048295229620146,0.024960620884221976,0.9559067060289395,1.0537523398950897,0.08493426115284397,0.958421967780839,
+audit,A3.d7.gap,"mean(y-p), p_d7, common sample",10246,,-0.00014620339644739352,0.002869926894339579,,,,,
+audit,A3.s7.slope,"logit slope b, p_s7, common sample",10246,9199,0.9924116258679532,0.023731403302029896,0.9458980753959746,1.0389251763399319,12.53249453985021,0.0018993429471171385,
+audit,A3.s7.gap,"mean(y-p), p_s7, common sample",10246,,-0.010090279133320319,0.0029531773604040226,,,,,
+audit,A3.d14.slope,"logit slope b, p_d14, common sample",6334,9079,1.0621390942120956,0.03272161620517392,0.9980047264499547,1.1262734619742365,5.831356916833248,0.05416726832429893,
+audit,A3.d14.gap,"mean(y-p), p_d14, common sample",6334,,-0.00576247237132933,0.0035849889938233737,,,,,
+audit,A3.s14.slope,"logit slope b, p_s14, common sample",6334,9079,1.0316602270772637,0.03316489353371549,0.9666570357511813,1.0966634184033461,6.087498609594914,0.047655877708107745,
+audit,A3.s14.gap,"mean(y-p), p_s14, common sample",6334,,-0.008259077991790336,0.0035923376297064746,,,,,
+audit,A3.d30.slope,"logit slope b, p_d30, common sample",4090,8404,1.0303064543772562,0.03760791736675569,0.9565949363384151,1.1040179724160974,41.92720791877995,7.863619294932446e-10,
+audit,A3.d30.gap,"mean(y-p), p_d30, common sample",4090,,-0.028912836185819066,0.004337147551710166,,,,,
+audit,A3.s30.slope,"logit slope b, p_s30, common sample",4090,8404,1.0404731347060487,0.04154755123281019,0.9590399342897408,1.1219063351223566,53.89219244946858,1.9836228423991456e-12,
+audit,A3.s30.gap,"mean(y-p), p_s30, common sample",4090,,-0.033585452322738386,0.004394230832756284,,,,,
+audit,A3b.p_d7.0,"gap y-p in bucket [0,0.05) p_d7, common sample",4021,,0.0007199701566774447,0.0017208174357443398,,,,,
+audit,A3b.p_s7.0,"gap y-p in bucket [0,0.05) p_s7, common sample",3741,,-0.0019190056134723331,0.0016564408356065598,,,,,
+audit,A3b.p_d7.0.05,"gap y-p in bucket [0.05,0.1) p_d7, common sample",677,,0.0053257016248153604,0.010376724653707252,,,,,
+audit,A3b.p_s7.0.05,"gap y-p in bucket [0.05,0.1) p_s7, common sample",759,,0.004996047430830042,0.009193914110945476,,,,,
+audit,A3b.p_d7.0.1,"gap y-p in bucket [0.1,0.2) p_d7, common sample",947,,-0.021391763463569174,0.010633488332398895,,,,,
+audit,A3b.p_s7.0.1,"gap y-p in bucket [0.1,0.2) p_s7, common sample",935,,-0.007236363636363641,0.01092803354055629,,,,,
+audit,A3b.p_d7.0.2,"gap y-p in bucket [0.2,0.3) p_d7, common sample",1101,,0.0301716621253406,0.01305439742159396,,,,,
+audit,A3b.p_s7.0.2,"gap y-p in bucket [0.2,0.3) p_s7, common sample",1020,,0.01251470588235294,0.013476152745039213,,,,,
+audit,A3b.p_d7.0.3,"gap y-p in bucket [0.3,0.5) p_d7, common sample",1702,,-0.005933607520564044,0.010911137581888013,,,,,
+audit,A3b.p_s7.0.3,"gap y-p in bucket [0.3,0.5) p_s7, common sample",1947,,-0.030317925012840263,0.01004437431269876,,,,,
+audit,A3b.p_d7.0.5,"gap y-p in bucket [0.5,0.7) p_d7, common sample",921,,-0.011574918566775252,0.016333185321341988,,,,,
+audit,A3b.p_s7.0.5,"gap y-p in bucket [0.5,0.7) p_s7, common sample",1025,,-0.03827658536585366,0.015858852582278447,,,,,
+audit,A3b.p_d7.0.7,"gap y-p in bucket [0.7,0.9) p_d7, common sample",435,,0.002295402298850585,0.01924470700785871,,,,,
+audit,A3b.p_s7.0.7,"gap y-p in bucket [0.7,0.9) p_s7, common sample",418,,-0.020846889952153107,0.02121894938246914,,,,,
+audit,A3b.p_d7.0.9,"gap y-p in bucket [0.9,1.0001) p_d7, common sample",442,,-0.002711538461538475,0.008736588712905308,,,,,
+audit,A3b.p_s7.0.9,"gap y-p in bucket [0.9,1.0001) p_s7, common sample",401,,0.0024426433915211857,0.008711678926962362,,,,,
+audit,A4.early_close.p_d7,gap by class,687,,0.05568922852983988,0.014410631924008196,,,,,
+audit,A4.early_close.p_s7,gap by class,687,,0.03760844250363901,0.009804423344816291,,,,,
+audit,A4.late(>1d past sched).p_d7,gap by class,4860,,-0.007567592592592591,0.003435336301957538,,,,,
+audit,A4.late(>1d past sched).p_s7,gap by class,4860,,-0.014727983539094647,0.003680906325268196,,,,,
+audit,A4.on_time.p_d7,gap by class,4699,,-0.0006337518620983192,0.004794668745779054,,,,,
+audit,A4.on_time.p_s7,gap by class,4699,,-0.012267290912960202,0.005046401028363706,,,,,
+audit,A6.p_d1,brier/logloss/auc common sample,16243,,0.06443076511420304,,,,0.1994904565705355,,auc=0.9660
+audit,A6.p_s1,brier/logloss/auc common sample,16243,,0.10108285507603276,,,,0.3108769952183939,,auc=0.9155
+audit,A6.p_d2,brier/logloss/auc common sample,16506,,0.09625788890403489,,,,0.2966576837527613,,auc=0.9235
+audit,A6.p_s2,brier/logloss/auc common sample,16506,,0.10845730048164304,,,,0.3348927847925039,,auc=0.9017
+audit,A6.p_d3,brier/logloss/auc common sample,16697,,0.10504084323531174,,,,0.32529614926545636,,auc=0.9080
+audit,A6.p_s3,brier/logloss/auc common sample,16697,,0.1136341462388453,,,,0.3526728538688988,,auc=0.8912
+audit,A6.p_d7,brier/logloss/auc common sample,10246,,0.11054766850478236,,,,0.3382320852494813,,auc=0.8908
+audit,A6.p_s7,brier/logloss/auc common sample,10246,,0.11637955455787624,,,,0.35368158663697763,,auc=0.8780
+audit,A6.p_d14,brier/logloss/auc common sample,6334,,0.09027003753552257,,,,0.27858064774450325,,auc=0.9216
+audit,A6.p_s14,brier/logloss/auc common sample,6334,,0.09475547663403852,,,,0.29201536467281974,,auc=0.9128
+audit,A6.p_d30,brier/logloss/auc common sample,4090,,0.0679365880806846,,,,0.22313400967871683,,auc=0.9348
+audit,A6.p_s30,brier/logloss/auc common sample,4090,,0.06843322286063569,,,,0.22714218239970613,,auc=0.9324
+surface.cell,"S1.p_s1.[0,0.02).c","gap y-p, p_s1, bucket, contract-weighted",5471,2969,-0.0017756351672454764,0.0007953319718623705,-0.0033344858320957225,-0.00021678450239523027,-1.214447567487846,0.2245768604339199,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0,0.02).e","gap y-p, p_s1, bucket, event-weighted",5471,2969,-0.00199340735398541,0.0010712362543098938,-0.004093030412432802,0.00010621570446198202,-1.4205725230748927,0.155441071150217,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.02,0.05).c","gap y-p, p_s1, bucket, contract-weighted",1168,1025,0.0016802226027397263,0.00524157390363084,-0.00859326224837672,0.011953707453856172,0.2879041392680703,0.7734201183339686,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.02,0.05).e","gap y-p, p_s1, bucket, event-weighted",1168,1025,0.002256130081300814,0.005483823320391973,-0.008492163626667453,0.01300442378926908,0.4133537170448374,0.6793474789427023,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.05,0.1).c","gap y-p, p_s1, bucket, contract-weighted",946,848,0.0007452431289640607,0.008345806953887605,-0.015612538500655644,0.017103024758583767,0.08012970331883365,0.9361340988651126,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.05,0.1).e","gap y-p, p_s1, bucket, event-weighted",946,848,0.0020686910377358514,0.008741716321277532,-0.015065072951968113,0.019202455027439815,0.23475493807817865,0.8143989445765621,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.1,0.2).c","gap y-p, p_s1, bucket, contract-weighted",1426,1274,0.01957924263674614,0.009492726399417934,0.0009734988938869885,0.03818498637960529,1.8693719362293109,0.06157108618550327,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.1,0.2).e","gap y-p, p_s1, bucket, event-weighted",1426,1274,0.016009942438513863,0.009938304257762778,-0.003469133906701182,0.03548901878372891,1.6109797690686156,0.10718413201548281,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.2,0.35).c","gap y-p, p_s1, bucket, contract-weighted",2268,1964,0.016120590828924166,0.009044479660322373,-0.001606589305307684,0.03384777096315601,1.5386684741721852,0.12388525250146769,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.2,0.35).e","gap y-p, p_s1, bucket, event-weighted",2268,1964,0.02115873217922607,0.009721968530641178,0.0021036738591693645,0.04021379049928278,2.1255464832117696,0.033541039729777414,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.35,0.5).c","gap y-p, p_s1, bucket, contract-weighted",1482,1401,-0.0034008097165991896,0.012498626981120945,-0.027898118599596244,0.021096499166397862,-0.25232294516916914,0.800791454102558,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.35,0.5).e","gap y-p, p_s1, bucket, event-weighted",1482,1401,-0.0024199381394242204,0.012924955784329457,-0.027752851476709958,0.022912975197861514,-0.18424380759830927,0.8538221941893773,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.5,0.65).c","gap y-p, p_s1, bucket, contract-weighted",1052,1032,-0.008312737642585555,0.015355368383795068,-0.03840925967482389,0.02178378438965278,-0.5311689629290428,0.5953016985601822,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.5,0.65).e","gap y-p, p_s1, bucket, event-weighted",1052,1032,-0.011320655684754528,0.01540251048279668,-0.04150957623103602,0.018868264861526964,-0.7365058713963709,0.4614228957241995,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.65,0.8).c","gap y-p, p_s1, bucket, contract-weighted",674,656,-0.022744807121661725,0.017704458596508085,-0.057445545970817566,0.01195593172749412,-1.2846525742241313,0.1989137179693553,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.65,0.8).e","gap y-p, p_s1, bucket, event-weighted",674,656,-0.02081935975609757,0.017754392008154977,-0.055617968092081325,0.013979248579886187,-1.1946292858934064,0.23223190185577802,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.8,0.9).c","gap y-p, p_s1, bucket, contract-weighted",424,417,-0.015688679245283013,0.018229701603426247,-0.05141889438799846,0.020041535897432433,-0.8842200818684974,0.37657741977800774,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.8,0.9).e","gap y-p, p_s1, bucket, event-weighted",424,417,-0.013028976818545158,0.018091359951304765,-0.0484880423231025,0.02243008868601218,-0.744323569644105,0.45668074540251624,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.9,0.95).c","gap y-p, p_s1, bucket, contract-weighted",278,274,-0.011904676258992827,0.01755219519729573,-0.04630697884569246,0.02249762632770681,-0.7473090144506993,0.4548770523453074,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.9,0.95).e","gap y-p, p_s1, bucket, event-weighted",278,274,-0.00948448905109491,0.016813517272507024,-0.04243898290520868,0.023470004803018855,-0.5990386886021208,0.5491470854182177,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.95,0.98).c","gap y-p, p_s1, bucket, contract-weighted",312,303,-0.017806089743589736,0.012482029349303923,-0.042270867268225425,0.0066586877810459535,-1.7089558829169698,0.0874591217999997,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.95,0.98).e","gap y-p, p_s1, bucket, event-weighted",312,303,-0.019206270627062698,0.01282676268654049,-0.04434672549268206,0.005934184238556663,-1.8579413000947496,0.06317735060641658,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.98,1.0001).c","gap y-p, p_s1, bucket, contract-weighted",742,559,-0.001003369272237219,0.0035503205162404536,-0.007961997484068508,0.005955258939594071,-0.23836056294545538,0.8116014521876243,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s1.[0.98,1.0001).e","gap y-p, p_s1, bucket, event-weighted",742,559,-0.0030434704830053895,0.004436367224597727,-0.011738750243216935,0.005651809277206155,-0.786730698440408,0.43143952948368536,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0,0.02).c","gap y-p, p_s3, bucket, contract-weighted",4256,2366,0.0009588815789473692,0.001333849015170507,-0.0016554624907868247,0.003573225648681563,0.5226500129933858,0.6012178298979207,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0,0.02).e","gap y-p, p_s3, bucket, event-weighted",4256,2366,0.0005028190333663711,0.0016186379904587986,-0.002669711427932874,0.0036753494946656163,0.28886787092787597,0.7726824913444493,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.02,0.05).c","gap y-p, p_s3, bucket, contract-weighted",1559,1270,0.006615779345734445,0.00479921181358478,-0.002790675808891724,0.016022234500360614,1.2288745055206887,0.21911886148511062,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.02,0.05).e","gap y-p, p_s3, bucket, event-weighted",1559,1270,0.006277578740157479,0.005090795336566028,-0.0037003801195119347,0.016255537599826893,1.2773736964977418,0.20147034654469853,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.05,0.1).c","gap y-p, p_s3, bucket, contract-weighted",1299,1132,0.0030638953040800607,0.007211603101698344,-0.011070846775248694,0.017198637383408814,0.3783679400393624,0.7051572811356095,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.05,0.1).e","gap y-p, p_s3, bucket, event-weighted",1299,1132,0.0046217093639575975,0.00760505262076074,-0.010284193772733454,0.019527612500648647,0.6068866623174347,0.543926130116611,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.1,0.2).c","gap y-p, p_s3, bucket, contract-weighted",1993,1589,0.006498494731560451,0.007662056704733739,-0.008519136409717677,0.02151612587283858,0.663888233517854,0.506761847704581,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.1,0.2).e","gap y-p, p_s3, bucket, event-weighted",1993,1589,0.007543921753723512,0.008506650059900662,-0.009129112363681784,0.02421695587112881,0.850299356578249,0.3951586742121622,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.2,0.35).c","gap y-p, p_s3, bucket, contract-weighted",2460,2132,0.007084349593495936,0.008534727759011339,-0.009643716814166287,0.02381241600115816,0.7075628099307634,0.47921679475573364,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.2,0.35).e","gap y-p, p_s3, bucket, event-weighted",2460,2132,0.008389657598499063,0.009152215897969083,-0.00954868556152034,0.026328000758518467,0.8802290470835828,0.3787352408530855,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.35,0.5).c","gap y-p, p_s3, bucket, contract-weighted",1624,1526,-0.0047807881773399,0.012145234083409607,-0.02858544698082273,0.019023870626142927,-0.36452721400349186,0.7154643558360656,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.35,0.5).e","gap y-p, p_s3, bucket, event-weighted",1624,1526,0.0009814173375772373,0.012443685891242876,-0.0234082070092588,0.025371041684413276,0.07789717625775648,0.9379098456072653,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.5,0.65).c","gap y-p, p_s3, bucket, contract-weighted",1180,1133,-0.01676101694915255,0.01441612166864433,-0.045016615419695434,0.011494581521390337,-1.1017333631614903,0.2705776079384048,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.5,0.65).e","gap y-p, p_s3, bucket, event-weighted",1180,1133,-0.014733009708737869,0.01453862023442695,-0.04322870536821469,0.013762685950738953,-1.0038187555713745,0.31546598238306467,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.65,0.8).c","gap y-p, p_s3, bucket, contract-weighted",740,727,-0.044398648648648655,0.017203345061289937,-0.07811720496877693,-0.01068009232852038,-2.6600964385859753,0.007811828035406022,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.65,0.8).e","gap y-p, p_s3, bucket, event-weighted",740,727,-0.046107290233837694,0.017288396446026668,-0.07999254726804997,-0.012222033199625428,-2.785912063308476,0.005337734978665691,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.8,0.9).c","gap y-p, p_s3, bucket, contract-weighted",471,456,-0.03087791932059447,0.017590908193933975,-0.06535609938070507,0.003600260739516123,-1.8055406323651624,0.07099012318503221,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.8,0.9).e","gap y-p, p_s3, bucket, event-weighted",471,456,-0.030825109649122797,0.01787849975093936,-0.06586696916096393,0.0042167498627183435,-1.8419791594383095,0.06547819836713038,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.9,0.95).c","gap y-p, p_s3, bucket, contract-weighted",275,268,-0.06444363636363637,0.02082160632118744,-0.10525398475316375,-0.023633287974108984,-4.000595295148532,6.318333626194832e-05,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.9,0.95).e","gap y-p, p_s3, bucket, event-weighted",275,268,-0.0679421641791045,0.021240357474159016,-0.10957326482845617,-0.026311063529752828,-4.2595509351452625,2.048380186737416e-05,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.95,0.98).c","gap y-p, p_s3, bucket, contract-weighted",389,348,-0.02111439588688946,0.01192019811297268,-0.04447798418831591,0.002249192414536992,-2.1433458321535768,0.03208533917423739,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.95,0.98).e","gap y-p, p_s3, bucket, event-weighted",389,348,-0.021327825670498082,0.011955518894200944,-0.04476064270313193,0.0021049913621357663,-2.2224681452385724,0.026251684484149718,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.98,1.0001).c","gap y-p, p_s3, bucket, contract-weighted",475,393,-0.015025263157894755,0.007706193884976269,-0.030129403172448242,7.887685665873209e-05,-2.7534229250194606,0.005897565504329594,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s3.[0.98,1.0001).e","gap y-p, p_s3, bucket, event-weighted",475,393,-0.012744274809160322,0.007085719931382005,-0.02663228587466905,0.0011437362563484089,-2.5301978786897075,0.011399821457197493,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0,0.02).c","gap y-p, p_s7, bucket, contract-weighted",2949,1519,-0.0021041030857917933,0.0011684945152319376,-0.0043943523356463916,0.00018614616406280446,-0.849913738684584,0.3953730466874712,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0,0.02).e","gap y-p, p_s7, bucket, event-weighted",2949,1519,-0.002792994415978287,0.0015574392729221069,-0.0058455753909056165,0.00025958655894904245,-1.2981256574768902,0.19424415896770653,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.02,0.05).c","gap y-p, p_s7, bucket, contract-weighted",910,700,0.0047857142857142855,0.006278995725646098,-0.0075211173365520665,0.017092545907980636,0.6044097508163176,0.5455712545620037,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.02,0.05).e","gap y-p, p_s7, bucket, event-weighted",910,700,0.008161951298701299,0.007106322913829932,-0.005766441612405367,0.022090344209807964,1.2225868040200585,0.2214857997265155,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.05,0.1).c","gap y-p, p_s7, bucket, contract-weighted",769,591,0.011801690507152143,0.009491664220275517,-0.006801971364587871,0.030405352378892157,0.9240702861550608,0.3554497225769375,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.05,0.1).e","gap y-p, p_s7, bucket, event-weighted",769,591,0.012381814519377973,0.010722940641075596,-0.008635149137130194,0.03339877817588614,1.1742110909066938,0.24031048471165795,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.1,0.2).c","gap y-p, p_s7, bucket, contract-weighted",957,798,0.004015673981191219,0.011177640326551405,-0.017892501058849535,0.025923849021231973,0.2992676494847918,0.7647358360686902,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.1,0.2).e","gap y-p, p_s7, bucket, event-weighted",957,798,0.0038013784461152773,0.01202134264101472,-0.01976045313027357,0.027363210022504126,0.3049306790972386,0.7604189492581592,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.2,0.35).c","gap y-p, p_s7, bucket, contract-weighted",1444,1228,0.014483033240997232,0.011239783704144647,-0.007546942819126275,0.03651300930112074,1.0855483120649123,0.27767887828904914,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.2,0.35).e","gap y-p, p_s7, bucket, event-weighted",1444,1228,0.019084826275787187,0.012192654884540926,-0.004812777297913025,0.0429824298494874,1.5140901081045934,0.13000298717248143,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.35,0.5).c","gap y-p, p_s7, bucket, contract-weighted",1578,1377,-0.026788973384030416,0.011554400923974422,-0.04943559919502029,-0.004142347573040547,-1.8973034787822436,0.05778789612931927,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.35,0.5).e","gap y-p, p_s7, bucket, event-weighted",1578,1377,-0.020375393367223427,0.012572377254593693,-0.04501725278622706,0.004266466051780209,-1.5296389894731164,0.1261061129489085,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.5,0.65).c","gap y-p, p_s7, bucket, contract-weighted",900,827,-0.03768333333333334,0.01700050490224604,-0.07100432294173559,-0.004362343724931099,-2.0241057338620094,0.0429592737854953,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.5,0.65).e","gap y-p, p_s7, bucket, event-weighted",900,827,-0.0236285771866183,0.01700560292717037,-0.05695955892387222,0.009702404550635629,-1.372330753816245,0.16996049598207152,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.65,0.8).c","gap y-p, p_s7, bucket, contract-weighted",403,390,0.01565508684863523,0.022143029678210406,-0.027745251320657166,0.059055425017927626,0.6799345948611515,0.496545875434245,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.65,0.8).e","gap y-p, p_s7, bucket, event-weighted",403,390,0.021464743589743582,0.022099460924292186,-0.0218501998218691,0.06477968700135626,0.9441220780861815,0.34510726832575533,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.8,0.9).c","gap y-p, p_s7, bucket, contract-weighted",191,187,-0.023505235602094235,0.028590447937484238,-0.07954251355956335,0.03253204235537487,-0.8848798807418713,0.3762214202660443,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.8,0.9).e","gap y-p, p_s7, bucket, event-weighted",191,187,-0.01905347593582887,0.02789505341625568,-0.07372778063169,0.035620828760032267,-0.7229223641395432,0.46972758278361026,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.9,0.95).c","gap y-p, p_s7, bucket, contract-weighted",119,117,-0.010033613445378172,0.02551342627925062,-0.06003992895270939,0.03997270206195304,-0.41172216507962733,0.6805430769283705,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.9,0.95).e","gap y-p, p_s7, bucket, event-weighted",119,117,-0.01150641025641028,0.025885843082019275,-0.062242662697168064,0.039229842184347496,-0.47628349615369064,0.6338724215260894,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.95,0.98).c","gap y-p, p_s7, bucket, contract-weighted",120,113,0.016458333333333335,0.01175508368867107,-0.006581630696461959,0.039498297363128626,0.9327216352337849,0.35096371126161074,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.95,0.98).e","gap y-p, p_s7, bucket, event-weighted",120,113,0.015329646017699117,0.012454793517872475,-0.00908174927733093,0.03974104131272917,0.9130283522413689,0.36122763027057214,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.98,1.0001).c","gap y-p, p_s7, bucket, contract-weighted",179,160,0.003960893854748587,0.0056184470979009134,-0.007051262457137203,0.014973050166634378,0.5087619269370207,0.6109191093465338,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s7.[0.98,1.0001).e","gap y-p, p_s7, bucket, event-weighted",179,160,0.0037664062499999833,0.006279805808218788,-0.00854201313410884,0.016074825634108808,0.479504884472767,0.6315794942063846,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0,0.02).c","gap y-p, p_s14, bucket, contract-weighted",2259,1182,-0.00329592740150509,0.0011768979116001464,-0.005602647308241377,-0.0009892074947688034,-1.1993834709978919,0.2303788716935008,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0,0.02).e","gap y-p, p_s14, bucket, event-weighted",2259,1182,-0.0030768601777405704,0.0019229722572113193,-0.006845885801874756,0.0006921654463936154,-1.2140223861677413,0.2247391757882934,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.02,0.05).c","gap y-p, p_s14, bucket, contract-weighted",758,612,-0.009769788918205805,0.005684024526804486,-0.020910476990742596,0.0013708991543309873,-1.163776806844982,0.24451447361197842,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.02,0.05).e","gap y-p, p_s14, bucket, event-weighted",758,612,-0.011061300151373682,0.005484359076707846,-0.02181064394172106,-0.0003119563610263047,-1.5537663774792196,0.12024015332902875,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.05,0.1).c","gap y-p, p_s14, bucket, contract-weighted",505,443,-0.0032851485148514864,0.011265896684016192,-0.025366306015523223,0.01879600898582025,-0.25184265261399585,0.8011626875777239,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.05,0.1).e","gap y-p, p_s14, bucket, event-weighted",505,443,-0.006089070729872087,0.011139292764958298,-0.027922084549190353,0.015743943089446176,-0.5024660314212249,0.6153397409635537,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.1,0.2).c","gap y-p, p_s14, bucket, contract-weighted",566,471,0.010872791519434625,0.014936751013893482,-0.0184032404677966,0.04014882350666585,0.6253642734847159,0.5317320046373593,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.1,0.2).e","gap y-p, p_s14, bucket, event-weighted",566,471,0.01126636588818117,0.015805372871237563,-0.01971216493944445,0.04224489671580679,0.7020894532617364,0.4826233792004012,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.2,0.35).c","gap y-p, p_s14, bucket, contract-weighted",496,436,0.003962701612903232,0.018963080190978886,-0.033204935561415384,0.04113033878722185,0.1768933357903373,0.8595921733435327,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.2,0.35).e","gap y-p, p_s14, bucket, event-weighted",496,436,-0.0005267584097859342,0.02009631560974223,-0.03991553700488071,0.038862020185308835,-0.02487873908713105,0.9801516857357595,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.35,0.5).c","gap y-p, p_s14, bucket, contract-weighted",948,765,-0.03461286919831223,0.014376818171823536,-0.06279143281508637,-0.006434305581538104,-1.780114781344374,0.0750571780116218,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.35,0.5).e","gap y-p, p_s14, bucket, event-weighted",948,765,-0.019375490196078437,0.016540440337017175,-0.0517947532566321,0.013043772864475226,-1.0800042457298387,0.2801402895286661,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.5,0.65).c","gap y-p, p_s14, bucket, contract-weighted",373,350,0.00418364611260053,0.025318035093279793,-0.04543970267022786,0.05380699489542892,0.15239146386322078,0.8788781892976711,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.5,0.65).e","gap y-p, p_s14, bucket, event-weighted",373,350,0.010280000000000008,0.026111214651508636,-0.04089798071695691,0.061457980716956934,0.38807609997254167,0.6979597181043253,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.65,0.8).c","gap y-p, p_s14, bucket, contract-weighted",205,193,-0.018607317073170735,0.03256288873750594,-0.08243057899868238,0.045215944852340914,-0.5635745093202265,0.5730437388006078,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.65,0.8).e","gap y-p, p_s14, bucket, event-weighted",205,193,0.0017081174438687288,0.03176262681111432,-0.06054663110591533,0.06396286599365279,0.053100929865453596,0.9576514905744544,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.8,0.9).c","gap y-p, p_s14, bucket, contract-weighted",148,137,-0.009925675675675667,0.029841363397641145,-0.06841474793505231,0.04856339658370097,-0.3077275631388135,0.7582896444570386,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.8,0.9).e","gap y-p, p_s14, bucket, event-weighted",148,137,0.0003156934306569441,0.02968683955786956,-0.05787051210276739,0.058501898964081284,0.010315515203263223,0.991769555649578,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.9,0.95).c","gap y-p, p_s14, bucket, contract-weighted",101,100,0.006227722772277207,0.025673162234262137,-0.04409167520687658,0.05654712075143099,0.2349262622864447,0.8142659655649058,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.9,0.95).e","gap y-p, p_s14, bucket, event-weighted",101,100,0.005539999999999982,0.02590215045087566,-0.045228214883716304,0.05630821488371627,0.20994804820069726,0.8337082207916884,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.95,0.98).c","gap y-p, p_s14, bucket, contract-weighted",107,102,0.033383177570093465,0.0008163885442179645,0.03178305602342626,0.03498329911676067,1.8267782279851053,0.06773312069076895,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.95,0.98).e","gap y-p, p_s14, bucket, event-weighted",107,102,0.03335702614379086,0.0008283976475683281,0.03173336675455694,0.03498068553302478,1.8785790467324004,0.060301994401178956,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.98,1.0001).c","gap y-p, p_s14, bucket, contract-weighted",101,94,-4.4554455445567125e-05,0.009908207745835822,-0.019464641637283776,0.019375532726392645,-0.004356591317822821,0.9965239540456119,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s14.[0.98,1.0001).e","gap y-p, p_s14, bucket, event-weighted",101,94,-0.00041312056737590836,0.010640637845108367,-0.021268770743788308,0.02044252960903649,-0.039913995834489305,0.9681616929328563,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0,0.02).c","gap y-p, p_s30, bucket, contract-weighted",1553,685,-0.002532517707662589,0.0015582476565565056,-0.00558668311451334,0.0005216476991881619,-0.6852138389568158,0.4932089923261841,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0,0.02).e","gap y-p, p_s30, bucket, event-weighted",1553,685,-0.004020634779859232,0.002262287100262595,-0.008454717496373918,0.00041344793665545367,-1.1532002392199385,0.24882820536541272,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.02,0.05).c","gap y-p, p_s30, bucket, contract-weighted",707,544,-0.01188896746817539,0.005220484644191611,-0.022121117370790946,-0.001656817565559833,-1.2651376252448823,0.20582199732377693,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.02,0.05).e","gap y-p, p_s30, bucket, event-weighted",707,544,-0.013954522476604277,0.005206991275118292,-0.02416022537583613,-0.0037488195773724246,-1.8581775223088415,0.06314380891407854,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.05,0.1).c","gap y-p, p_s30, bucket, contract-weighted",468,392,0.003699786324786326,0.012252930246293963,-0.02031595695794984,0.027715529607522493,0.2573286783138376,0.7969250555838792,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.05,0.1).e","gap y-p, p_s30, bucket, event-weighted",468,392,-0.0023976403061224507,0.011998886058855062,-0.02591545698147837,0.02112017636923347,-0.18487166062698182,0.8533296993603197,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.1,0.2).c","gap y-p, p_s30, bucket, contract-weighted",456,381,-0.002356359649122814,0.016722074546075473,-0.03513162575943074,0.030418906461185113,-0.12033250028578782,0.9042197596510891,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.1,0.2).e","gap y-p, p_s30, bucket, event-weighted",456,381,-0.005656364829396329,0.016802046619830743,-0.038588376204264585,0.02727564654547193,-0.31685091358365897,0.7513567295712734,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.2,0.35).c","gap y-p, p_s30, bucket, contract-weighted",380,329,-0.002239473684210523,0.021647133442039664,-0.04466785523060826,0.04018890786218722,-0.08513890632093224,0.932150959809589,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.2,0.35).e","gap y-p, p_s30, bucket, event-weighted",380,329,-0.015231003039513675,0.022510364041441428,-0.05935131656073887,0.02888931048171152,-0.6308428774988518,0.5281432646375667,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.35,0.5).c","gap y-p, p_s30, bucket, contract-weighted",244,215,-0.03764344262295082,0.030441643810397077,-0.09730906449132909,0.022022179245427445,-1.0477309698223647,0.2947625745966741,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.35,0.5).e","gap y-p, p_s30, bucket, event-weighted",244,215,-0.03021666666666667,0.03216109601464168,-0.09325241485536435,0.032819081522031016,-0.9006736272376576,0.3677618748231486,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.5,0.65).c","gap y-p, p_s30, bucket, contract-weighted",230,183,-0.10064565217391307,0.033497920207653624,-0.16630157578091417,-0.03498972856691196,-2.4054480350897722,0.01615264900616022,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.5,0.65).e","gap y-p, p_s30, bucket, event-weighted",230,183,-0.07766939890710385,0.034900937758412895,-0.14607523691359314,-0.009263560900614573,-2.1302037005423364,0.03315479968969693,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.65,0.8).c","gap y-p, p_s30, bucket, contract-weighted",192,173,-0.036755208333333345,0.032643514185783325,-0.10073649613746866,0.027226079470801967,-1.039014401590702,0.29879803846515873,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.65,0.8).e","gap y-p, p_s30, bucket, event-weighted",192,173,-0.03464065510597303,0.033905150117347765,-0.10109474933597465,0.03181343912402859,-1.0232217605838914,0.3062030064777055,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.8,0.9).c","gap y-p, p_s30, bucket, contract-weighted",128,118,-0.045871093749999994,0.03504765397911979,-0.11456449554907479,0.0228223080490748,-1.3289539060781879,0.18386317754678427,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.8,0.9).e","gap y-p, p_s30, bucket, event-weighted",128,118,-0.03738559322033897,0.03539827226954549,-0.10676620686864813,0.03199502042797019,-1.1424239355227057,0.25327784677573384,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.9,0.95).c","gap y-p, p_s30, bucket, contract-weighted",83,80,-0.03171084337349399,0.03387767591571648,-0.09811108816829828,0.0346894014213103,-1.0485416376601464,0.29438912905314196,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.9,0.95).e","gap y-p, p_s30, bucket, event-weighted",83,80,-0.029684375000000013,0.034037802056304536,-0.0963984670303569,0.03702971703035687,-1.000207091093663,0.31721029827629477,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.95,0.98).c","gap y-p, p_s30, bucket, contract-weighted",86,78,0.03230813953488372,0.0009288731687713274,0.030487548124091917,0.03412873094567552,1.5082408915894254,0.13149288510583038,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.95,0.98).e","gap y-p, p_s30, bucket, event-weighted",86,78,0.03234081196581197,0.0009750350022338061,0.030429743361433708,0.03425188057019023,1.6170285726635028,0.10587211342240312,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.98,1.0001).c","gap y-p, p_s30, bucket, contract-weighted",52,49,-0.007413461538461553,0.01939846795844532,-0.04543445873701438,0.030607535660091268,-0.46613930336231996,0.6411157919268947,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_s30.[0.98,1.0001).e","gap y-p, p_s30, bucket, event-weighted",52,49,-0.008532312925170085,0.020547663422629543,-0.04880573323352399,0.031741107383183816,-0.5526085501180958,0.5805314859881541,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0,0.02).c","gap y-p, p_a1, bucket, contract-weighted",2325,1090,0.0031621505376344086,0.002346124451139052,-0.0014362533865981335,0.00776055446186695,0.8246962516563888,0.40954406029161416,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0,0.02).e","gap y-p, p_a1, bucket, event-weighted",2325,1090,0.0036790246463526285,0.0031900828806106503,-0.002573537799644246,0.009931587092349503,1.2022122285429013,0.22928131267281715,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.02,0.05).c","gap y-p, p_a1, bucket, contract-weighted",2182,1473,0.0074163611365719515,0.004167245592273289,-0.0007514402242836948,0.015584162497427598,1.2581712609555213,0.2083298260839329,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.02,0.05).e","gap y-p, p_a1, bucket, event-weighted",2182,1473,0.00948492020633059,0.0048313237230651375,1.5525709122920714e-05,0.018954314703538262,2.0509179256848213,0.04027494015566853,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.05,0.1).c","gap y-p, p_a1, bucket, contract-weighted",2324,1707,0.0024053356282271966,0.005940360457916281,-0.009237770869288713,0.014048442125743108,0.3177878425387799,0.7506458732864397,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.05,0.1).e","gap y-p, p_a1, bucket, event-weighted",2324,1707,0.006960303702351151,0.00616771372015987,-0.0051284151891621945,0.019049022593864498,1.115959956807267,0.2644392754078704,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.1,0.2).c","gap y-p, p_a1, bucket, contract-weighted",3173,2294,-0.0019719508351717678,0.005861756825390364,-0.01346099421293688,0.009517092542593347,-0.23790887506269823,0.8119517718236707,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.1,0.2).e","gap y-p, p_a1, bucket, event-weighted",3173,2294,-0.0008017424682747328,0.006675081912702913,-0.013884903017172441,0.012281418080622976,-0.10970828496086638,0.9126407296337019,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.2,0.35).c","gap y-p, p_a1, bucket, contract-weighted",2905,2408,-0.0137512908777969,0.007876709954828571,-0.0291896423892609,0.0016870606336670986,-1.363076050823313,0.17285854370105402,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.2,0.35).e","gap y-p, p_a1, bucket, event-weighted",2905,2408,-0.006720529781680113,0.00846279409330411,-0.02330760620455617,0.009866546641195944,-0.7492416492752667,0.4537115702015655,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.35,0.5).c","gap y-p, p_a1, bucket, contract-weighted",3195,2679,-0.04396369327073552,0.00827896738345104,-0.06019046934229956,-0.027736917199171485,-4.138767264186022,3.491769421653157e-05,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.35,0.5).e","gap y-p, p_a1, bucket, event-weighted",3195,2679,-0.033954524427088816,0.008923217864953105,-0.0514440314423969,-0.01646501741178073,-3.552566794777795,0.00038149215132351707,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.5,0.65).c","gap y-p, p_a1, bucket, contract-weighted",1820,1606,-0.057931043956043954,0.011923522640176603,-0.0813011483307901,-0.034560939581297814,-4.226044337972008,2.378351493021776e-05,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.5,0.65).e","gap y-p, p_a1, bucket, event-weighted",1820,1606,-0.04687806143628062,0.012093192327350968,-0.07058071839788851,-0.023175404474672725,-3.794394614266666,0.00014800412720117684,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.65,0.8).c","gap y-p, p_a1, bucket, contract-weighted",995,933,-0.0663713567839196,0.0152456373273368,-0.09625280594549973,-0.036489907622339474,-4.396639366158363,1.0993978120248224e-05,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.65,0.8).e","gap y-p, p_a1, bucket, event-weighted",995,933,-0.07088951411218292,0.01543891970047754,-0.1011497967251189,-0.04062923149924694,-4.840751218874521,1.2934922250517821e-06,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.8,0.9).c","gap y-p, p_a1, bucket, contract-weighted",625,590,-0.08279439999999999,0.017517692136109722,-0.11712907658677504,-0.04845972341322494,-5.4232487779254726,5.8525448733446464e-08,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.8,0.9).e","gap y-p, p_a1, bucket, event-weighted",625,590,-0.07812090395480226,0.017134196915935523,-0.11170392991003589,-0.04453787799956863,-5.302211197109237,1.1440837244304238e-07,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.9,0.95).c","gap y-p, p_a1, bucket, contract-weighted",376,352,-0.09399867021276598,0.01983314354023358,-0.1328716315516238,-0.05512570887390816,-6.3016152335574525,2.9455966228403484e-10,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.9,0.95).e","gap y-p, p_a1, bucket, event-weighted",376,352,-0.09570052083333334,0.01998796036337624,-0.13487692314555078,-0.05652411852111591,-6.776467501689614,1.2314974606591154e-11,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.95,0.98).c","gap y-p, p_a1, bucket, contract-weighted",284,256,-0.06058802816901406,0.018105511812061534,-0.09607483132065467,-0.025101225017373455,-5.1230198784700285,3.006806359525528e-07,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.95,0.98).e","gap y-p, p_a1, bucket, event-weighted",284,256,-0.06489794921874999,0.018623182304563973,-0.10139938653569537,-0.028396511901804602,-5.683714709471569,1.3180007162207971e-08,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.98,1.0001).c","gap y-p, p_a1, bucket, contract-weighted",200,171,-0.002262500000000017,0.008587279413001404,-0.01909356764948277,0.014568567649482733,-0.24897419147813846,0.8033807451234739,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a1.[0.98,1.0001).e","gap y-p, p_a1, bucket, event-weighted",200,171,-0.0019220272904483626,0.008721411001360998,-0.01901599285311592,0.015171938272219194,-0.22485136219513163,0.8220949077238817,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0,0.02).c","gap y-p, p_a3, bucket, contract-weighted",3377,1612,-0.0005497482973053001,0.0015959063181163564,-0.0036777246808133587,0.002578228086202758,-0.19263448062191002,0.8472452390257539,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0,0.02).e","gap y-p, p_a3, bucket, event-weighted",3377,1612,-0.0016941414481074519,0.0018208024994130203,-0.0052629143469569714,0.0018746314507420677,-0.7197864393947422,0.4716564954702266,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.02,0.05).c","gap y-p, p_a3, bucket, contract-weighted",2152,1550,0.0024024163568773225,0.0039018810148762515,-0.00524527043228013,0.010050103146034776,0.4387436605986667,0.6608472872702373,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.02,0.05).e","gap y-p, p_a3, bucket, event-weighted",2152,1550,0.003433173910766652,0.004403110895684267,-0.0051969234447745115,0.012063271266307816,0.7627291248854713,0.4456249572767993,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.05,0.1).c","gap y-p, p_a3, bucket, contract-weighted",2155,1649,-0.00072552204176334,0.005721008484975403,-0.01193869867231513,0.01048765458878845,-0.09516362434035752,0.9241848623921264,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.05,0.1).e","gap y-p, p_a3, bucket, event-weighted",2155,1649,-0.0004131385543908269,0.005973808225169869,-0.01212180267572377,0.011295525566942115,-0.06531865790853239,0.9479202872036142,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.1,0.2).c","gap y-p, p_a3, bucket, contract-weighted",2685,2110,0.010579143389199254,0.006689548200457243,-0.002532371083696942,0.023690657862095447,1.242811777216438,0.2139372015869715,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.1,0.2).e","gap y-p, p_a3, bucket, event-weighted",2685,2110,0.01247907977883096,0.007435209514073531,-0.0020939308687531605,0.02705209042641508,1.6315210477963933,0.1027804223527686,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.2,0.35).c","gap y-p, p_a3, bucket, contract-weighted",2855,2408,-0.007216987740805605,0.008192773733405727,-0.02327482425828083,0.00884084877666962,-0.7348156884212237,0.4624517511976517,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.2,0.35).e","gap y-p, p_a3, bucket, event-weighted",2855,2408,-0.006174545496493167,0.008457927242610592,-0.022752082892009924,0.010402991899023592,-0.6887410921133054,0.4909862120701012,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.35,0.5).c","gap y-p, p_a3, bucket, contract-weighted",2791,2416,-0.035886420637764246,0.00869471073829761,-0.05292805368482756,-0.01884478759070093,-3.306477338191606,0.0009447699223337073,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.35,0.5).e","gap y-p, p_a3, bucket, event-weighted",2791,2416,-0.02664074572295806,0.009495077435070163,-0.04525109749569558,-0.008030393950220538,-2.6492572701062658,0.008066889668284135,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.5,0.65).c","gap y-p, p_a3, bucket, contract-weighted",1592,1423,-0.057803077889447226,0.013172579211167818,-0.08362133314333614,-0.0319848226355583,-3.8393631518702382,0.00012335386174458182,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.5,0.65).e","gap y-p, p_a3, bucket, event-weighted",1592,1423,-0.042063656594050126,0.012895156643378097,-0.0673381636150712,-0.016789149573029058,-3.208726034866849,0.0013332446563916877,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.65,0.8).c","gap y-p, p_a3, bucket, contract-weighted",920,869,-0.04275923913043479,0.01556720574417646,-0.07327096238902066,-0.01224751587184893,-2.725360818425459,0.006423125082212089,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.65,0.8).e","gap y-p, p_a3, bucket, event-weighted",920,869,-0.041941215957038744,0.01562838244985263,-0.0725728455587499,-0.01130958635532759,-2.777635850626223,0.0054755945325599435,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.8,0.9).c","gap y-p, p_a3, bucket, contract-weighted",579,552,-0.05793868739205526,0.01704754949177226,-0.0913518843959289,-0.02452549038818163,-3.68515745315433,0.0002285612974172722,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.8,0.9).e","gap y-p, p_a3, bucket, event-weighted",579,552,-0.05704725241545893,0.01709271719297678,-0.09054897811369342,-0.023545526717224444,-3.757904350963367,0.0001713423484352996,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.9,0.95).c","gap y-p, p_a3, bucket, contract-weighted",340,326,-0.049923529411764714,0.018330321154971088,-0.08585095887550805,-0.013996099948021382,-3.2914834127185286,0.000996604937842497,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.9,0.95).e","gap y-p, p_a3, bucket, event-weighted",340,326,-0.04977875766871167,0.018326895349916588,-0.08569947255454818,-0.013858042782875155,-3.3816385109044056,0.0007205489634176132,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.95,0.98).c","gap y-p, p_a3, bucket, contract-weighted",342,298,-0.021928362573099408,0.012962822880247029,-0.04733549541838358,0.003478770272184767,-2.0173411000761363,0.043659929315165324,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.95,0.98).e","gap y-p, p_a3, bucket, event-weighted",342,298,-0.02295078299776286,0.013172381111160869,-0.048768649975638165,0.002867083980112442,-2.1872321487017077,0.028725581103682035,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.98,1.0001).c","gap y-p, p_a3, bucket, contract-weighted",433,358,-0.01692263279445729,0.008119489065688315,-0.03283683136320639,-0.0010084342257081942,-3.2101243908897037,0.0013267754278654786,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a3.[0.98,1.0001).e","gap y-p, p_a3, bucket, event-weighted",433,358,-0.01422008845437618,0.007257811419905162,-0.0284453988373903,5.2219286379388136e-06,-3.0165218053413976,0.002556928268153691,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0,0.02).c","gap y-p, p_a7, bucket, contract-weighted",6521,2745,-0.0009574451771200735,0.0005234019377560848,-0.0019833129751219997,6.84226208818525e-05,-0.7609517090918173,0.4466859114745376,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0,0.02).e","gap y-p, p_a7, bucket, event-weighted",6521,2745,-0.0014475263812791135,0.000689028615632817,-0.002798022467919435,-9.703029463879222e-05,-1.355259736891163,0.17533481817325258,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.02,0.05).c","gap y-p, p_a7, bucket, contract-weighted",1135,837,0.0046096916299559485,0.005488841764605261,-0.006148438228670364,0.015367821488582262,0.6478570889101144,0.5170773871236596,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.02,0.05).e","gap y-p, p_a7, bucket, event-weighted",1135,837,0.003898884906411789,0.006019192507734369,-0.007898732408747573,0.01569650222157115,0.635346864354036,0.5252022149463628,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.05,0.1).c","gap y-p, p_a7, bucket, contract-weighted",1288,977,-0.007410714285714284,0.007495049528729211,-0.022101011362023536,0.007279582790594968,-0.727824231219675,0.46672118945151375,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.05,0.1).e","gap y-p, p_a7, bucket, event-weighted",1288,977,-0.011792772401600446,0.0070925804173984225,-0.025694230019701354,0.0021086852165004624,-1.4287053983804499,0.15308892556208803,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.1,0.2).c","gap y-p, p_a7, bucket, contract-weighted",1547,1261,-0.004100193923723338,0.008712268875306427,-0.021176240919323935,0.012975853071877258,-0.37389469321337604,0.7084826647896457,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.1,0.2).e","gap y-p, p_a7, bucket, event-weighted",1547,1261,-0.005110265221605435,0.00928535357098327,-0.023309558220732645,0.013089027777521776,-0.517427078066784,0.6048580613452853,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.2,0.35).c","gap y-p, p_a7, bucket, contract-weighted",1927,1604,-0.005280747275557861,0.009991613227646029,-0.024864309201744077,0.014302814650628357,-0.41873399517343,0.6754105479871341,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.2,0.35).e","gap y-p, p_a7, bucket, event-weighted",1927,1604,0.0027833151496259386,0.010493122468487838,-0.017783204888610224,0.0233498351878621,0.2532119730458123,0.8001044147896175,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.35,0.5).c","gap y-p, p_a7, bucket, contract-weighted",1924,1680,-0.019009615384615385,0.010462293392517053,-0.03951571043394881,0.0014964796647180395,-1.4801520782222666,0.13883266602622565,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.35,0.5).e","gap y-p, p_a7, bucket, event-weighted",1924,1680,-0.010771081349206348,0.011464434181557208,-0.03324137234505847,0.011699209646645779,-0.8937712806717585,0.37144427819850134,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.5,0.65).c","gap y-p, p_a7, bucket, contract-weighted",1084,992,-0.05588883763837638,0.015745375068292516,-0.08674977277222971,-0.025027902504523053,-3.1719345667043712,0.0015142712148272048,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.5,0.65).e","gap y-p, p_a7, bucket, event-weighted",1084,992,-0.04177755376344086,0.01547048156572669,-0.07209969763226518,-0.011455409894616547,-2.66040541687196,0.007804664438795036,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.65,0.8).c","gap y-p, p_a7, bucket, contract-weighted",537,513,-0.013633147113594046,0.019615563989117624,-0.052079652532264584,0.024813358305076496,-0.6744840775472705,0.5000036052766919,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.65,0.8).e","gap y-p, p_a7, bucket, event-weighted",537,513,-0.009913092917478883,0.019858245564302886,-0.048835254223512536,0.02900906838855477,-0.5028205557989891,0.6150904400603814,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.8,0.9).c","gap y-p, p_a7, bucket, contract-weighted",297,285,-0.04862121212121212,0.023016564099519198,-0.09373367775626976,-0.0035087464861544918,-2.238714452254709,0.025174501571491748,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.8,0.9).e","gap y-p, p_a7, bucket, event-weighted",297,285,-0.046073976608187135,0.023234026743782492,-0.09161266902600082,-0.0005352841903734501,-2.185217731795591,0.028872886005043598,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.9,0.95).c","gap y-p, p_a7, bucket, contract-weighted",157,147,-0.004742038216560535,0.0220201408259011,-0.047901514235326695,0.03841743780220562,-0.20445706491076057,0.8379963404998834,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.9,0.95).e","gap y-p, p_a7, bucket, event-weighted",157,147,-0.004565476190476218,0.02284450260294724,-0.049340701292252806,0.04020974891130037,-0.20575976268321342,0.8369785733361095,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.95,0.98).c","gap y-p, p_a7, bucket, contract-weighted",106,105,-0.0041273584905660325,0.018562449134041686,-0.040509758793287734,0.032255041812155674,-0.2342271986784775,0.814808600750001,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.95,0.98).e","gap y-p, p_a7, bucket, event-weighted",106,105,-0.0044309523809523774,0.01873176051050142,-0.04114520298153516,0.032283298219630406,-0.25201927406711205,0.8010261659836633,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.98,1.0001).c","gap y-p, p_a7, bucket, contract-weighted",1720,1202,9.999999999999538e-05,0.000583615485672511,-0.001043886351918126,0.001243886351918117,0.14707350748507422,0.8830740004246611,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a7.[0.98,1.0001).e","gap y-p, p_a7, bucket, event-weighted",1720,1202,6.974486966166888e-05,0.0008337382636002756,-0.0015643821269948712,0.001703871866318209,0.08109252434826537,0.9353683708149808,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0,0.02).c","gap y-p, p_a14, bucket, contract-weighted",3376,1951,-0.0023650770142180097,0.000720190689247601,-0.0037766507651433075,-0.0009535032632927117,-1.154614695427954,0.24824824609111884,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0,0.02).e","gap y-p, p_a14, bucket, event-weighted",3376,1951,-0.0028775388037769506,0.00043873054113098607,-0.003737450664393683,-0.002017626943160218,-2.094804475992169,0.03618837706949873,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.02,0.05).c","gap y-p, p_a14, bucket, contract-weighted",920,671,0.006291847826086957,0.0061791490574553895,-0.005819284326525606,0.01840297997869952,0.692650455497613,0.48852893825103416,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.02,0.05).e","gap y-p, p_a14, bucket, event-weighted",920,671,0.008301238098973216,0.007283919205539371,-0.005975243543883952,0.022577719741830385,1.2101847904925775,0.22620799295015126,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.05,0.1).c","gap y-p, p_a14, bucket, contract-weighted",972,754,-0.010219135802469132,0.007923518424133469,-0.02574923191377073,0.0053109603088324665,-0.9163614009903414,0.3594773732632659,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.05,0.1).e","gap y-p, p_a14, bucket, event-weighted",972,754,-0.015098832489349734,0.00785417453080984,-0.03049301456973702,0.0002953495910375543,-1.6172283232053395,0.10582900468335484,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.1,0.2).c","gap y-p, p_a14, bucket, contract-weighted",921,776,-0.010574918566775244,0.011270181783906666,-0.032664474863232304,0.01151463772968182,-0.7794554451919781,0.43571147367634366,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.1,0.2).e","gap y-p, p_a14, bucket, event-weighted",921,776,-0.010043073453608251,0.011667749593373663,-0.03291186265662063,0.012825715749404127,-0.8037907875489441,0.42151781109894226,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.2,0.35).c","gap y-p, p_a14, bucket, contract-weighted",820,694,-0.02010548780487805,0.01517229804096114,-0.04984319196516189,0.009632216355405784,-1.0516647272502486,0.2929533995174328,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.2,0.35).e","gap y-p, p_a14, bucket, event-weighted",820,694,-0.017505832823916396,0.01562584557570297,-0.04813249015229422,0.013120824504461427,-1.049821492366994,0.29380019187689255,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.35,0.5).c","gap y-p, p_a14, bucket, contract-weighted",1033,888,-0.03097095837366893,0.014414310727796392,-0.05922300740014986,-0.002718909347187999,-1.7523302780019119,0.07971703258058466,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.35,0.5).e","gap y-p, p_a14, bucket, event-weighted",1033,888,-0.015849474474474472,0.015737184492301676,-0.046694356079385754,0.014995407130436813,-0.956341788743256,0.3388995838543277,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.5,0.65).c","gap y-p, p_a14, bucket, contract-weighted",508,469,-0.03921948818897639,0.021936317544657972,-0.08221467057650601,0.0037756941985532394,-1.6276144054808122,0.10360667265212874,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.5,0.65).e","gap y-p, p_a14, bucket, event-weighted",508,469,-0.039843994314143566,0.022498573715576998,-0.08394119879667447,0.004253210168387346,-1.743792846252949,0.08119521835630984,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.65,0.8).c","gap y-p, p_a14, bucket, contract-weighted",379,357,-0.048943271767810034,0.025483291392044916,-0.09889052289621807,0.001003979360597998,-1.9936480338341975,0.04619053213143335,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.65,0.8).e","gap y-p, p_a14, bucket, event-weighted",379,357,-0.03548179271708683,0.024363743357516468,-0.08323472969781912,0.012271144263645443,-1.4979457277798038,0.13414735165599412,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.8,0.9).c","gap y-p, p_a14, bucket, contract-weighted",205,194,-0.041846341463414635,0.026626260420334502,-0.09403381188727025,0.010341128960440989,-1.555731265593555,0.11977200859459351,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.8,0.9).e","gap y-p, p_a14, bucket, event-weighted",205,194,-0.037874140893470784,0.027495442953494643,-0.09176520908232028,0.016016927295378715,-1.4712713562553286,0.14121774643365215,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.9,0.95).c","gap y-p, p_a14, bucket, contract-weighted",141,134,0.012953900709219835,0.020756568988820723,-0.027728974508868784,0.05363677592730845,0.5402823344462638,0.5890023392768812,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.9,0.95).e","gap y-p, p_a14, bucket, event-weighted",141,134,0.009892412935323357,0.021705461407389087,-0.032650291423159256,0.05243511729380597,0.4300166923352434,0.6671834987757932,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.95,0.98).c","gap y-p, p_a14, bucket, contract-weighted",73,69,-0.04722602739726027,0.032374447085072595,-0.11067994368400255,0.01622788888948201,-2.070839085375177,0.038373836287692746,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.95,0.98).e","gap y-p, p_a14, bucket, event-weighted",73,69,-0.05181280193236716,0.03396715344680069,-0.1183884226880965,0.014762818823362181,-2.3403768639527818,0.019264289795225292,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.98,1.0001).c","gap y-p, p_a14, bucket, contract-weighted",833,825,0.0010348139255702128,0.00011442029198678588,0.0008105501532761124,0.0012590776978643132,0.8660402066020172,0.3864681132911034,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a14.[0.98,1.0001).e","gap y-p, p_a14, bucket, event-weighted",833,825,0.0009828282828282678,0.00010640665374515034,0.0007742712414877731,0.0011913853241687625,0.9057514526114123,0.36506742214130605,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0,0.02).c","gap y-p, p_a30, bucket, contract-weighted",2052,904,-0.0006810428849902535,0.0015307075567445756,-0.003681229696209622,0.0023191439262291147,-0.22118634910066515,0.8249473378839711,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0,0.02).e","gap y-p, p_a30, bucket, event-weighted",2052,904,0.0008993294442928022,0.002738255635770874,-0.004467651601818111,0.006266310490403716,0.3348495500847261,0.7377385804005099,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.02,0.05).c","gap y-p, p_a30, bucket, contract-weighted",658,495,-0.004066869300911854,0.006678709152391001,-0.017157139239598218,0.009023400637774508,-0.40492323570080546,0.685533938148579,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.02,0.05).e","gap y-p, p_a30, bucket, event-weighted",658,495,-0.009919815678149013,0.006111221649564548,-0.021897810111295525,0.002058178754997501,-1.2400638694625092,0.21495177139517518,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.05,0.1).c","gap y-p, p_a30, bucket, contract-weighted",626,477,-0.015564696485623001,0.009179663858421101,-0.033556837648128356,0.002427444676882355,-1.1053531521870377,0.2690065949145738,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.05,0.1).e","gap y-p, p_a30, bucket, event-weighted",626,477,-0.019182185285015477,0.009545599977547631,-0.037891561241008835,-0.0004728093290221197,-1.6216153513874279,0.10488573358145517,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.1,0.2).c","gap y-p, p_a30, bucket, contract-weighted",566,463,-0.034239399293286225,0.01444986422305882,-0.06256113317048151,-0.0059176654160909385,-1.9304977462238189,0.05354519419951332,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.1,0.2).e","gap y-p, p_a30, bucket, event-weighted",566,463,-0.03671454283657308,0.013726644055524873,-0.06361876518540183,-0.009810320487744328,-2.2723891197819848,0.023063018286167504,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.2,0.35).c","gap y-p, p_a30, bucket, contract-weighted",462,378,-0.04335822510822512,0.020355325986089468,-0.08325466404096046,-0.003461786175489763,-1.5864135385821605,0.11264553125592143,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.2,0.35).e","gap y-p, p_a30, bucket, event-weighted",462,378,-0.025196200096200095,0.02141217068116764,-0.06716405463128867,0.01677165443888848,-1.1172172129823104,0.26390146256913916,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.35,0.5).c","gap y-p, p_a30, bucket, contract-weighted",257,241,-0.10335214007782101,0.0285368450127213,-0.15928435630275475,-0.04741992385288726,-3.1758730906758124,0.0014938628866683539,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.35,0.5).e","gap y-p, p_a30, bucket, event-weighted",257,241,-0.10471265560165974,0.029262619457991624,-0.16206738973932333,-0.04735792146399616,-3.3049509759407307,0.0009499301419327239,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.5,0.65).c","gap y-p, p_a30, bucket, contract-weighted",234,207,-0.11808974358974358,0.03199068277586069,-0.18079148183043053,-0.055388005349056635,-3.2169722543887667,0.001295511266269337,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.5,0.65).e","gap y-p, p_a30, bucket, event-weighted",234,207,-0.12766304347826085,0.033324482243530934,-0.19297902867558148,-0.062347058280940226,-3.7174220185472016,0.00020126608256098346,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.65,0.8).c","gap y-p, p_a30, bucket, contract-weighted",202,191,0.00514851485148514,0.03194047396143631,-0.05745481411293002,0.0677518438159003,0.15392480169393685,0.8776690282225871,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.65,0.8).e","gap y-p, p_a30, bucket, event-weighted",202,191,0.011448516579406624,0.031717930070308854,-0.05071862635839873,0.07361565951721198,0.35304017437121854,0.724058322435355,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.8,0.9).c","gap y-p, p_a30, bucket, contract-weighted",139,130,-0.003557553956834529,0.030269437398572577,-0.06288565125803679,0.05577054334436773,-0.10961799344506065,0.9127123399499553,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.8,0.9).e","gap y-p, p_a30, bucket, event-weighted",139,130,0.008057051282051291,0.029474361393516255,-0.04971269704924057,0.06582679961334315,0.2606729430893988,0.7943447331280027,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.9,0.95).c","gap y-p, p_a30, bucket, contract-weighted",99,93,0.02743939393939392,0.02226801243178357,-0.016205910426901875,0.07108469830568971,0.9368035222896341,0.34885963315819846,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.9,0.95).e","gap y-p, p_a30, bucket, event-weighted",99,93,0.02457750896057346,0.023575987998575392,-0.021631427516634306,0.07078644543778123,0.8835066153389948,0.3769626098703317,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.95,0.98).c","gap y-p, p_a30, bucket, contract-weighted",69,68,-0.021608695652173895,0.02828103645674117,-0.0770395271073866,0.0338221358030388,-0.9439742884182859,0.3451827873998371,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.95,0.98).e","gap y-p, p_a30, bucket, event-weighted",69,68,-0.022555147058823517,0.028649140202630593,-0.07870746185597947,0.03359716773833245,-0.9958225372194502,0.3193363779203111,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.98,1.0001).c","gap y-p, p_a30, bucket, contract-weighted",98,84,0.006928571428571413,0.0008261874127287235,0.005309244099623115,0.008547898757519712,0.6632908863859198,0.5071442722978043,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.cell,"S1.p_a30.[0.98,1.0001).e","gap y-p, p_a30, bucket, event-weighted",98,84,0.006604166666666653,0.0007734223704913862,0.005088258820503537,0.00812007451282977,0.7522311392646053,0.4519120704351405,"z from null-imposed SE; CI from recentred SE (unreliable if freq_y in {0,1})"
+surface.nullmax,S2.s,95% quantile of max|z| under efficient null (indep. Bernoulli),60,,3.17384027465858,,,,4.000595295148532,,
+surface.nullmax,S2.a,95% quantile of max|z| under efficient null (indep. Bernoulli),60,,3.094362538718107,,,,6.3016152335574525,,
+surface.slope,S3.p_s1.b,"logit slope, contract",16243,8009,0.9791939173228644,0.01845419949091038,0.9430236863206801,1.0153641483250488,1.3283628870094433,0.5146946619806694,
+surface.slope,S3.p_s1.b_e,"logit slope, event-weighted",16243,8009,0.9824210782199791,0.021382194808473396,0.9405119763953713,1.024330180044587,8.9683931002936,0.01128595157513264,
+surface.slope,S3.p_s1.b_trim,"logit slope, trimmed .02-.98",16243,6135,0.9288898895511077,0.022290464302164702,0.8852005795188649,0.9725791995833506,11.220614930959627,0.0036599438783162025,
+surface.slope,S3.p_s1.curv,quadratic term in logit p (straight-line test),16243,,-0.02222401591646837,0.005082020753909847,,,-4.373066737157723,1.2251325179919672e-05,
+surface.slope,S3.p_s3.b,"logit slope, contract",16721,8127,0.9224488651920323,0.018178608814122126,0.8868187919163529,0.9580789384677116,18.779779657369243,8.356466215898375e-05,
+surface.slope,S3.p_s3.b_e,"logit slope, event-weighted",16721,8127,0.943166011267677,0.020240242904333346,0.9034951351751837,0.9828368873601703,13.92403889448646,0.0009471818580650232,
+surface.slope,S3.p_s3.b_trim,"logit slope, trimmed .02-.98",16721,6702,0.9050080585815007,0.020350891292770713,0.8651203116476701,0.9448958055153313,22.146139907683985,1.5524828858043343e-05,
+surface.slope,S3.p_s3.curv,quadratic term in logit p (straight-line test),16721,,-0.01987735598402441,0.005943540267784318,,,-3.344362970293201,0.0008247175970488138,
+surface.slope,S3.p_s7.b,"logit slope, contract",10519,5595,0.9794902940832667,0.023046693908125162,0.9343187740233414,1.024661814143192,2.9390261977728094,0.2300374634204563,
+surface.slope,S3.p_s7.b_e,"logit slope, event-weighted",10519,5595,0.9821896237449694,0.028420144026308138,0.9264861414534055,1.0378931060365333,1.727387250207726,0.42160196324868415,
+surface.slope,S3.p_s7.b_trim,"logit slope, trimmed .02-.98",10519,4584,0.939003362985675,0.02705975070581628,0.885966251602275,0.9920404743690749,6.454484355625145,0.039666741903541754,
+surface.slope,S3.p_s7.curv,quadratic term in logit p (straight-line test),10519,,-0.008880925940628837,0.007357413302429498,,,-1.2070717758503873,0.22740450328390716,
+surface.slope,S3.p_s14.b,"logit slope, contract",6567,3398,1.0403827519188378,0.03258776468716398,0.9765107331319964,1.1042547707056791,4.42923606720866,0.10919521518654775,
+surface.slope,S3.p_s14.b_e,"logit slope, event-weighted",6567,3398,1.0456394222253285,0.036322585409943285,0.9744471548218396,1.1168316896288173,1.5838918120328325,0.4529625146606817,
+surface.slope,S3.p_s14.b_trim,"logit slope, trimmed .02-.98",6567,2671,1.00138861753837,0.03659446791298982,0.9296634604289099,1.07311377464783,2.075259963134205,0.3542933695301435,
+surface.slope,S3.p_s14.curv,quadratic term in logit p (straight-line test),6567,,-0.013367229841170027,0.010111076194393095,,,-1.3220382859524458,0.18615540227933636,
+surface.slope,S3.p_s30.b,"logit slope, contract",4579,2003,1.0004519007960493,0.034616633496665515,0.9326032991425849,1.0683005024495138,9.740005775568218,0.007673343128905144,
+surface.slope,S3.p_s30.b_e,"logit slope, event-weighted",4579,2003,1.029460333014732,0.04301569120010771,0.945149578262521,1.1137710877669431,6.82711146108951,0.032923923396706745,
+surface.slope,S3.p_s30.b_trim,"logit slope, trimmed .02-.98",4579,1665,0.9726362893656288,0.03888890450295958,0.8964140365398281,1.0488585421914296,9.000695577291845,0.011105133627155959,
+surface.slope,S3.p_s30.curv,quadratic term in logit p (straight-line test),4579,,-0.016347697423745484,0.01150105680794917,,,-1.4214082841888467,0.1551980995325478,
+surface.slope,S3.p_s60.b,"logit slope, contract",2839,1203,1.1083138564104207,0.04908902197452327,1.0120993733403552,1.2045283394804862,14.527933589332086,0.0007003244749580035,
+surface.slope,S3.p_s60.b_e,"logit slope, event-weighted",2839,1203,1.151712717078789,0.05644128857385528,1.0410877914740326,1.2623376426835455,14.57819286962945,0.0006829448592502555,
+surface.slope,S3.p_s60.b_trim,"logit slope, trimmed .02-.98",2839,1075,1.0874420279666381,0.052472211565832226,0.984596493297607,1.1902875626356693,10.77668180550016,0.004569548375276666,
+surface.slope,S3.p_s60.curv,quadratic term in logit p (straight-line test),2839,,-0.01856854521460481,0.016668677639722303,,,-1.1139783020552887,0.2652884952670692,
+surface.slope,S3.p_s90.b,"logit slope, contract",2251,936,1.0179270257917774,0.04907689236787735,0.9217363167507377,1.114117734832817,15.096972097577583,0.0005269072354195301,
+surface.slope,S3.p_s90.b_e,"logit slope, event-weighted",2251,936,1.004102285268558,0.061927806864034846,0.8827237838150497,1.1254807867220662,16.122188341157273,0.00031558131653248376,
+surface.slope,S3.p_s90.b_trim,"logit slope, trimmed .02-.98",2251,857,0.9812325684038176,0.05384593735206686,0.8756945311937665,1.0867706056138686,12.683209446990167,0.001761473290028239,
+surface.slope,S3.p_s90.curv,quadratic term in logit p (straight-line test),2251,,-0.04938631409553211,0.01780519847658056,,,-2.7737019702695624,0.005542242570370822,
+surface.slope,S3.p_s180.b,"logit slope, contract",1208,481,1.1367288664015822,0.07094318332411559,0.9976802270863157,1.2757775057168488,11.780539171028751,0.002766230860616595,
+surface.slope,S3.p_s180.b_e,"logit slope, event-weighted",1208,481,1.255497508180498,0.10242204422916878,1.054750301491327,1.4562447148696689,16.387798550564757,0.00027633427734894404,
+surface.slope,S3.p_s180.b_trim,"logit slope, trimmed .02-.98",1208,452,1.175515779487746,0.0797418275209648,1.0192217975466549,1.3318097614288371,12.090934527652502,0.0023685738314979552,
+surface.slope,S3.p_s180.curv,quadratic term in logit p (straight-line test),1208,,0.03260148995697353,0.0360913409538798,,,0.9033050337097239,0.36636402571915716,
+surface.slope,S3.p_a1.b,"logit slope, contract",20404,9236,0.8661696998933205,0.01594300493935567,0.8349214102121834,0.8974179895744576,120.91562635972903,5.539943659680498e-27,
+surface.slope,S3.p_a1.b_e,"logit slope, event-weighted",20404,9236,0.8654972416420165,0.018702072192112534,0.8288411801454759,0.902153303138557,60.52779668328042,7.18713742961956e-14,
+surface.slope,S3.p_a1.b_trim,"logit slope, trimmed .02-.98",20404,8994,0.8588490741394607,0.017300097696266094,0.8249408826547792,0.8927572656241421,120.22537156491192,7.823341212908257e-27,
+surface.slope,S3.p_a1.curv,quadratic term in logit p (straight-line test),20404,,-0.01615531842111383,0.006634304664750195,,,-2.4351185598923855,0.014886911043801248,
+surface.slope,S3.p_a3.b,"logit slope, contract",20221,9176,0.908337565986497,0.016201226171339723,0.876583162690671,0.9400919692823229,58.63967599017545,1.847379620812113e-13,
+surface.slope,S3.p_a3.b_e,"logit slope, event-weighted",20221,9176,0.916803171839545,0.018850427157863666,0.8798563346101321,0.9537500090689578,22.840187080382638,1.0972772946446724e-05,
+surface.slope,S3.p_a3.b_trim,"logit slope, trimmed .02-.98",20221,8683,0.8956091055684305,0.017481300246079523,0.8613457570861147,0.9298724540507464,61.80319778013459,3.7984474286991474e-14,
+surface.slope,S3.p_a3.curv,quadratic term in logit p (straight-line test),20221,,-0.016010918335238336,0.0059361145274983915,,,-2.697205092838006,0.00699241896303957,
+surface.slope,S3.p_a7.b,"logit slope, contract",18243,8314,1.0245273488328266,0.01843712872564356,0.9883905765305652,1.060664121135088,18.937076540371212,7.724423520217313e-05,
+surface.slope,S3.p_a7.b_e,"logit slope, event-weighted",18243,8314,1.0081398988361725,0.023041978392015453,0.9629776211878223,1.0533021764845227,4.042629570169521,0.13248116626107478,
+surface.slope,S3.p_a7.b_trim,"logit slope, trimmed .02-.98",18243,5892,0.9451124109026441,0.024370642575488655,0.8973459514546863,0.9928788703506018,19.89281391249645,4.7899429864023795e-05,
+surface.slope,S3.p_a7.curv,quadratic term in logit p (straight-line test),18243,,-0.0078085270826258706,0.003555291871213129,,,-2.196311123103787,0.0280696821300196,
+surface.slope,S3.p_a14.b,"logit slope, contract",10181,5260,1.0213454254336534,0.024019136346183946,0.9742679181951328,1.068422932672174,17.70732536949772,0.0001428575347560504,
+surface.slope,S3.p_a14.b_e,"logit slope, event-weighted",10181,5260,1.0456866361988533,0.028647904590030956,0.9895367432023926,1.1018365291953138,10.342627642522734,0.005677105215837198,
+surface.slope,S3.p_a14.b_trim,"logit slope, trimmed .02-.98",10181,3511,0.9536767643114918,0.029760767488513327,0.8953456600340057,1.012007868588978,17.94362213016962,0.00012693809070996363,
+surface.slope,S3.p_a14.curv,quadratic term in logit p (straight-line test),10181,,-0.004007048029563597,0.005162249676309726,,,-0.7762212757651944,0.43761834598809,
+surface.slope,S3.p_a30.b,"logit slope, contract",5462,2373,1.0436244692791194,0.03773307546821515,0.9696676413614178,1.117581297196821,21.7709298912353,1.8728484727328152e-05,
+surface.slope,S3.p_a30.b_e,"logit slope, event-weighted",5462,2373,1.0636117248623622,0.04324844767596007,0.9788447674174805,1.148378682307244,19.704622270136387,5.262542789001186e-05,
+surface.slope,S3.p_a30.b_trim,"logit slope, trimmed .02-.98",5462,1848,1.0415067411211238,0.042119949147122665,0.9589516407927634,1.1240618414494843,21.81083061271809,1.8358547164825357e-05,
+surface.slope,S3.p_a30.curv,quadratic term in logit p (straight-line test),5462,,0.015545950547620648,0.011317775153843182,,,1.3735871526252845,0.16956988763749414,
+surface.slope,S3.p_a90.b,"logit slope, contract",2252,956,1.1306869748229051,0.0596844982801833,1.0137053581937459,1.2476685914520644,14.872512196258775,0.0005894880567669597,
+surface.slope,S3.p_a90.b_e,"logit slope, event-weighted",2252,956,1.1768796980344758,0.07856938993739075,1.02288369375719,1.3308757023117617,14.171292130013601,0.0008370338342895428,
+surface.slope,S3.p_a90.b_trim,"logit slope, trimmed .02-.98",2252,780,1.160691097202764,0.06568585238925878,1.0319468265198168,1.2894353678857111,13.729154469290615,0.0010441237786280788,
+surface.slope,S3.p_a90.curv,quadratic term in logit p (straight-line test),2252,,-0.003680882147836212,0.02926468577308943,,,-0.12577897389286152,0.899906885977587,
+lead,S4a.p_s1,slope on common-all-leads sample,3313,1670,1.1060504466190269,0.055891512607115064,,,,0.0047631032890329645,
+lead,S4a.p_s3,slope on common-all-leads sample,3313,1670,1.0909688674615605,0.04964131713739893,,,,0.0011073591358394751,
+lead,S4a.p_s7,slope on common-all-leads sample,3313,1670,1.1108375768664065,0.049690671479114705,,,,6.650290609202543e-05,
+lead,S4a.p_s14,slope on common-all-leads sample,3313,1670,1.1220199929920274,0.04835271346124982,,,,8.57548128733306e-09,
+lead,S4a.p_s30,slope on common-all-leads sample,3313,1670,1.0837834687086925,0.04601265145187103,,,,1.1627326502616476e-22,
+lead,S4b.a,stacked-lead logistic model coefficient,60927,,-0.08504753175488425,0.024230007904863453,,,-3.5100084196758963,0.0004480925049329681,
+lead,S4b.b0,stacked-lead logistic model coefficient,60927,,0.9883577006457892,0.01590888845988597,,,62.126131761996994,0.0,
+lead,S4b.c,stacked-lead logistic model coefficient,60927,,-0.03770610913038266,0.013750200988060674,,,-2.7422223982851555,0.0061025007969637175,
+lead,S4b.b1,stacked-lead logistic model coefficient,60927,,0.023444178943377504,0.008021896601510406,,,2.9225232021768153,0.0034720775102094225,
+lead,S4c.carry_all,"beta in y-p=a+beta*(2p-1)*N/365, stacked leads",60927,,0.019895777669347324,0.015046092434171302,,,1.3223219089204759,0.1860609802579234,
+lead,S4c.p<0.10,"slope of (y-p) on N/365, p<0.10",29524,,-0.04879346398175176,0.008835460315385924,,,-5.522458620156285,3.342885437395913e-08,
+lead,S4c.p>0.90,"slope of (y-p) on N/365, p>0.90",3621,,0.11604946802052996,0.05011980811789708,,,2.3154411873953347,0.020588799672685638,
+era,S5.p_s1.era2.D1.b,logit slope by era,7675,4048,0.9902983097288183,0.02757375025801554,,,,0.6653102020509976,
+era,S5.p_s1.era2.D1.gap_long,gap p<.10 by era,4248,,-0.0020460216572504705,0.00173501962399,,,,,
+era,S5.p_s1.era2.D1.gap_fav,gap p>=.90 by era,554,,-0.00330324909747294,0.009110673871128672,,,,,
+era,S5.p_s1.era2.D2.b,logit slope by era,8568,3977,0.9681164616069092,0.02492908360083464,,,,0.2628686179622646,
+era,S5.p_s1.era2.D2.gap_long,gap p<.10 by era,3337,,0.0004928079112975732,0.002361089136124172,,,,,
+era,S5.p_s1.era2.D2.gap_fav,gap p>=.90 by era,778,,-0.009999357326478163,0.006983530608442558,,,,,
+era,S5.p_s1.era3.E1.b,logit slope by era,4900,2629,1.0664777789746174,0.036852066183156285,,,,0.04276988859228321,
+era,S5.p_s1.era3.E1.gap_long,gap p<.10 by era,2916,,-0.004854252400548696,0.0017977633489908208,,,,,
+era,S5.p_s1.era3.E1.gap_fav,gap p>=.90 by era,321,,0.012080996884735188,0.0076686982249791185,,,,,
+era,S5.p_s1.era3.E2.b,logit slope by era,5574,2778,0.9434496240263516,0.03076391254008545,,,,0.18060669018372774,
+era,S5.p_s1.era3.E2.gap_long,gap p<.10 by era,2443,,-0.000761768317642242,0.0026033750685085545,,,,,
+era,S5.p_s1.era3.E2.gap_fav,gap p>=.90 by era,453,,-0.013835540838852113,0.011637312794940248,,,,,
+era,S5.p_s1.era3.E3.b,logit slope by era,5769,2631,0.9492499033333581,0.029803629577562538,,,,0.048826903492758325,
+era,S5.p_s1.era3.E3.gap_long,gap p<.10 by era,2226,,0.004029200359389039,0.003118014021028246,,,,,
+era,S5.p_s1.era3.E3.gap_fav,gap p>=.90 by era,558,,-0.012939068100358437,0.00820080081641261,,,,,
+era,S5.p_s3.era2.D1.b,logit slope by era,7936,4128,0.9374469066531553,0.026694482201102453,,,,0.03815047654678914,
+era,S5.p_s3.era2.D1.gap_long,gap p<.10 by era,4052,,0.0003421767028627838,0.0022355313616721907,,,,,
+era,S5.p_s3.era2.D1.gap_fav,gap p>=.90 by era,456,,-0.018935307017543875,0.012187276065423226,,,,,
+era,S5.p_s3.era2.D2.b,logit slope by era,8785,4016,0.9089613787864514,0.024825849043986506,,,,0.0011988817136475943,
+era,S5.p_s3.era2.D2.gap_long,gap p<.10 by era,3062,,0.005548171129980404,0.0031083999061815885,,,,,
+era,S5.p_s3.era2.D2.gap_fav,gap p>=.90 by era,683,,-0.03578038067349928,0.011166568952446249,,,,,
+era,S5.p_s3.era3.E1.b,logit slope by era,5064,2690,1.0510432258099474,0.03627664331704986,,,,0.04367832916493975,
+era,S5.p_s3.era3.E1.gap_long,gap p<.10 by era,2827,,-0.00436257516802264,0.002162680505897127,,,,,
+era,S5.p_s3.era3.E1.gap_fav,gap p>=.90 by era,279,,0.007862007168458774,0.009461025894397868,,,,,
+era,S5.p_s3.era3.E2.b,logit slope by era,5756,2819,0.8419380946474637,0.02855936151435755,,,,2.104405099758436e-07,
+era,S5.p_s3.era3.E2.gap_long,gap p<.10 by era,2248,,0.006885453736654806,0.0037348459846762738,,,,,
+era,S5.p_s3.era3.E2.gap_fav,gap p>=.90 by era,388,,-0.04264819587628867,0.016310167363814753,,,,,
+era,S5.p_s3.era3.E3.b,logit slope by era,5901,2649,0.917654184957768,0.03099493222104724,,,,0.016021228908839676,
+era,S5.p_s3.era3.E3.gap_long,gap p<.10 by era,2039,,0.00746910250122609,0.0039360800420293225,,,,,
+era,S5.p_s3.era3.E3.gap_fav,gap p>=.90 by era,472,,-0.03965783898305086,0.013587785885726048,,,,,
+era,S5.p_s7.era2.D1.b,logit slope by era,5448,2852,1.0242067032224447,0.03299214789462064,,,,0.1740359018057294,
+era,S5.p_s7.era2.D1.gap_long,gap p<.10 by era,3121,,-0.0025459788529317525,0.002350461994162391,,,,,
+era,S5.p_s7.era2.D1.gap_fav,gap p>=.90 by era,307,,0.007314332247556991,0.008976168296930796,,,,,
+era,S5.p_s7.era2.D2.b,logit slope by era,5071,2761,0.9198159774985575,0.03312873939109312,,,,0.05086632312042956,
+era,S5.p_s7.era2.D2.gap_long,gap p<.10 by era,1507,,0.010067352355673525,0.00428813123069178,,,,,
+era,S5.p_s7.era2.D2.gap_fav,gap p>=.90 by era,111,,-0.006806306306306321,0.019457051853250175,,,,,
+era,S5.p_s7.era3.E1.b,logit slope by era,3802,2015,1.0911843268001296,0.04222053349952046,,,,0.06004792332064562,
+era,S5.p_s7.era3.E1.gap_long,gap p<.10 by era,2339,,-0.00545575032064985,0.002311425719687571,,,,,
+era,S5.p_s7.era3.E1.gap_fav,gap p>=.90 by era,230,,0.016941304347826074,0.008687732019803118,,,,,
+era,S5.p_s7.era3.E2.b,logit slope by era,3361,1826,0.9223948367183482,0.03956668410311322,,,,0.11811811984705581,
+era,S5.p_s7.era3.E2.gap_long,gap p<.10 by era,1327,,0.008034287867370008,0.004768594895457483,,,,,
+era,S5.p_s7.era3.E2.gap_fav,gap p>=.90 by era,119,,-0.0027394957983193405,0.01607397239325645,,,,,
+era,S5.p_s7.era3.E3.b,logit slope by era,3356,1783,0.9060045843769793,0.04110454898099484,,,,0.05092720544804228,
+era,S5.p_s7.era3.E3.gap_long,gap p<.10 by era,962,,0.009693347193347196,0.005296703071887991,,,,,
+era,S5.p_s7.era3.E3.gap_fav,gap p>=.90 by era,69,,-0.03015217391304349,0.03110988975999079,,,,,
+era,S5.p_s14.era2.D1.b,logit slope by era,4234,2113,1.0945624074537368,0.03823885028982546,,,,0.0059604657149329035,
+era,S5.p_s14.era2.D1.gap_long,gap p<.10 by era,2740,,-0.006893795620437956,0.002206745668281807,,,,,
+era,S5.p_s14.era2.D1.gap_fav,gap p>=.90 by era,242,,0.018471074380165278,0.009239195890943668,,,,,
+era,S5.p_s14.era2.D2.b,logit slope by era,2333,1300,0.9189228810387827,0.05648564325460613,,,,0.262081645300032,
+era,S5.p_s14.era2.D2.gap_long,gap p<.10 by era,782,,0.0030421994884910503,0.006309719935929987,,,,,
+era,S5.p_s14.era2.D2.gap_fav,gap p>=.90 by era,67,,-0.004082089552238824,0.02496901816877604,,,,,
+era,S5.p_s14.era3.E1.b,logit slope by era,3216,1626,1.12983176249145,0.04579142558199806,,,,0.003291311737173795,
+era,S5.p_s14.era3.E1.gap_long,gap p<.10 by era,2110,,-0.007280331753554501,0.0023745948636510507,,,,,
+era,S5.p_s14.era3.E1.gap_fav,gap p>=.90 by era,185,,0.022978378378378364,0.009468491663585292,,,,,
+era,S5.p_s14.era3.E2.b,logit slope by era,1968,1055,0.9812074788139341,0.06624684762841151,,,,0.9396607368608815,
+era,S5.p_s14.era3.E2.gap_long,gap p<.10 by era,966,,-0.0013612836438923377,0.006220102981578033,,,,,
+era,S5.p_s14.era3.E2.gap_fav,gap p>=.90 by era,83,,0.014596385542168662,0.01694558663574027,,,,,
+era,S5.p_s14.era3.E3.b,logit slope by era,1383,744,0.9182530458283507,0.06192304206778678,,,,0.0773818104694758,
+era,S5.p_s14.era3.E3.gap_long,gap p<.10 by era,446,,0.0003733183856502267,0.007133165501390068,,,,,
+era,S5.p_s14.era3.E3.gap_fav,gap p>=.90 by era,41,,-0.030878048780487815,0.040196836028437724,,,,,
+era,S5.p_a3.era2.D1.b,logit slope by era,10147,4827,0.8929790667504361,0.022136082305131605,,,,1.490950149088549e-08,
+era,S5.p_a3.era2.D1.gap_long,gap p<.10 by era,4212,,0.0015708689458689468,0.0028403720340793885,,,,,
+era,S5.p_a3.era2.D1.gap_fav,gap p>=.90 by era,387,,-0.024777777777777787,0.014773374495678672,,,,,
+era,S5.p_a3.era2.D2.b,logit slope by era,10074,4379,0.923384513491263,0.023542162533426576,,,,4.81580944343067e-06,
+era,S5.p_a3.era2.D2.gap_long,gap p<.10 by era,3472,,-0.001401641705069125,0.0028595164655851333,,,,,
+era,S5.p_a3.era2.D2.gap_fav,gap p>=.90 by era,728,,-0.030510989010989014,0.010551962723824717,,,,,
+era,S5.p_a3.era3.E1.b,logit slope by era,6741,3202,0.9592568919356215,0.027093940879842997,,,,9.355880064924353e-07,
+era,S5.p_a3.era3.E1.gap_long,gap p<.10 by era,2986,,-0.005899028801071669,0.002875652973360907,,,,,
+era,S5.p_a3.era3.E1.gap_fav,gap p>=.90 by era,231,,0.005625541125541113,0.013157006794833876,,,,,
+era,S5.p_a3.era3.E2.b,logit slope by era,6765,3135,0.8344935894974046,0.027334083285599928,,,,1.2520859532133743e-09,
+era,S5.p_a3.era3.E2.gap_long,gap p<.10 by era,2383,,0.00825744859420898,0.0046443286506823115,,,,,
+era,S5.p_a3.era3.E2.gap_fav,gap p>=.90 by era,368,,-0.05040353260869566,0.01770390423955658,,,,,
+era,S5.p_a3.era3.E3.b,logit slope by era,6715,2892,0.9351841597837891,0.02914787228596301,,,,0.00806535552365502,
+era,S5.p_a3.era3.E3.gap_long,gap p<.10 by era,2315,,-0.00013520518358531422,0.0033755256725860926,,,,,
+era,S5.p_a3.era3.E3.gap_fav,gap p>=.90 by era,516,,-0.028201550387596912,0.012093541753151407,,,,,
+era,S5.p_a7.era2.D1.b,logit slope by era,8980,4267,0.9992957078126974,0.023706090618495393,,,,6.714607650438637e-06,
+era,S5.p_a7.era2.D1.gap_long,gap p<.10 by era,4634,,-0.004017263703064307,0.0019477444522094968,,,,,
+era,S5.p_a7.era2.D1.gap_fav,gap p>=.90 by era,770,,0.002555194805194795,0.004021759512755051,,,,,
+era,S5.p_a7.era2.D2.b,logit slope by era,9263,4074,1.0477067102565933,0.02769441860467529,,,,0.13146023664565748,
+era,S5.p_a7.era2.D2.gap_long,gap p<.10 by era,4310,,0.0018699535962877034,0.0016855507385201004,,,,,
+era,S5.p_a7.era2.D2.gap_fav,gap p>=.90 by era,1213,,-0.002454657873042048,0.0022057442891700394,,,,,
+era,S5.p_a7.era3.E1.b,logit slope by era,5992,2854,0.9996512268488291,0.029079432160653406,,,,5.198870175695517e-07,
+era,S5.p_a7.era3.E1.gap_long,gap p<.10 by era,3092,,-0.006610446313065977,0.0023103334073276923,,,,,
+era,S5.p_a7.era3.E1.gap_fav,gap p>=.90 by era,393,,0.0021030534351144897,0.007455861828075455,,,,,
+era,S5.p_a7.era3.E2.b,logit slope by era,6140,2829,1.0143454663586986,0.03430078198721906,,,,0.5339851902909677,
+era,S5.p_a7.era3.E2.gap_long,gap p<.10 by era,3077,,0.0017071823204419898,0.002802548850619609,,,,,
+era,S5.p_a7.era3.E2.gap_fav,gap p>=.90 by era,731,,0.0009507523939808432,0.0022856929734272418,,,,,
+era,S5.p_a7.era3.E3.b,logit slope by era,6111,2679,1.0549059274790356,0.03248686649797666,,,,0.1739065009193649,
+era,S5.p_a7.era3.E3.gap_long,gap p<.10 by era,2775,,0.0016684684684684693,0.001785650664285337,,,,,
+era,S5.p_a7.era3.E3.gap_fav,gap p>=.90 by era,859,,-0.0029470314318975586,0.0027056800396435404,,,,,
+category,S6.p_s3.crypto.b,logit slope by keyword category,5316,1778,0.855997906838839,0.028565944348200856,,,,1.4647321477591363e-08,
+category,S6.p_s3.crypto.gap_long,gap p<.10,2358,,0.003289228159457167,0.003694500672633635,,,,,
+category,S6.p_s3.crypto.gap_fav,gap p>=.90,618,,-0.04677184466019419,0.01338826071126804,,,,,
+category,S6.p_s3.other.b,logit slope by keyword category,3627,1998,0.961616995896573,0.03751393319092324,,,,0.05993934281763464,
+category,S6.p_s3.other.gap_long,gap p<.10,2138,,0.0012916276894293732,0.003025233568539534,,,,,
+category,S6.p_s3.other.gap_fav,gap p>=.90,268,,-0.0068432835820895635,0.012042526141718461,,,,,
+category,S6.p_s3.politics/macro.b,logit slope by keyword category,2167,1219,0.9897502995109169,0.04612418646772169,,,,0.3883110929024496,
+category,S6.p_s3.politics/macro.gap_long,gap p<.10,1427,,-0.0019548002803083386,0.003269665176881039,,,,,
+category,S6.p_s3.politics/macro.gap_fav,gap p>=.90,190,,-0.009668421052631588,0.013375457091059955,,,,,
+category,S6.p_s3.social/mentions.b,logit slope by keyword category,1259,242,0.9484909135300136,0.06649385103395121,,,,0.7079832792511122,
+category,S6.p_s3.social/mentions.gap_long,gap p<.10,787,,0.012621346886912327,0.005607011342452005,,,,,
+category,S6.p_s3.social/mentions.gap_fav,gap p>=.90,20,,0.03474999999999999,0.006067618972875607,,,,,
+category,S6.p_s3.sports.b,logit slope by keyword category,4352,2959,0.956308720990053,0.04492970064565888,,,,0.01739653123629173,
+category,S6.p_s3.sports.gap_long,gap p<.10,404,,0.0017673267326732672,0.008984075843770176,,,,,
+category,S6.p_s3.sports.gap_fav,gap p>=.90,43,,-0.027709302325581407,0.038029080481839894,,,,,
+category,S6.p_a7.crypto.b,logit slope by keyword category,5322,1790,1.2394850321246336,0.04990740213707947,,,,7.606931289244667e-06,
+category,S6.p_a7.crypto.gap_long,gap p<.10,3608,,-0.0004530210643015518,0.0009089832343579129,,,,,
+category,S6.p_a7.crypto.gap_fav,gap p>=.90,1323,,0.0009172335600907022,0.00019219521211916705,,,,,
+category,S6.p_a7.other.b,logit slope by keyword category,4773,2284,0.9234480780517099,0.031406970366316914,,,,2.5988787117180847e-05,
+category,S6.p_a7.other.gap_long,gap p<.10,2442,,-0.00018652743652743535,0.0036336505407984425,,,,,
+category,S6.p_a7.other.gap_fav,gap p>=.90,318,,-0.009588050314465421,0.009885281329416691,,,,,
+category,S6.p_a7.politics/macro.b,logit slope by keyword category,2616,1366,0.9996772241164813,0.042948278015578184,,,,0.1897700261480345,
+category,S6.p_a7.politics/macro.gap_long,gap p<.10,1375,,-0.00478690909090909,0.003989666165341317,,,,,
+category,S6.p_a7.politics/macro.gap_fav,gap p>=.90,157,,-0.006015923566878997,0.016447689535909558,,,,,
+category,S6.p_a7.social/mentions.b,logit slope by keyword category,1055,178,1.031119159949701,0.07522183956664028,,,,0.192426562478734,
+category,S6.p_a7.social/mentions.gap_long,gap p<.10,783,,0.0011526181353767571,0.003794422117877697,,,,,
+category,S6.p_a7.social/mentions.gap_fav,gap p>=.90,59,,0.011203389830508474,0.003398876020701856,,,,,
+category,S6.p_a7.sports.b,logit slope by keyword category,4477,2786,1.023066409675851,0.04429085357319251,,,,0.588217902238044,
+category,S6.p_a7.sports.gap_long,gap p<.10,736,,-0.003786684782608695,0.004897959403193969,,,,,
+category,S6.p_a7.sports.gap_fav,gap p>=.90,126,,0.008801587301587274,0.00208556687648196,,,,,
+negrisk,S7.p_s3.False,logit slope by neg_risk flag,6195,,0.9769849373111494,0.03054277125286762,,,,3.5837690834041e-08,
+negrisk,S7.p_s3.True,logit slope by neg_risk flag,10526,,0.9199847809362386,0.023295115954339706,,,,2.935382650840079e-06,
+negrisk,S7.p_a7.False,logit slope by neg_risk flag,6782,,1.0065365227506404,0.02888428112020266,,,,5.600671981039257e-05,
+negrisk,S7.p_a7.True,logit slope by neg_risk flag,11461,,1.0532147742460938,0.024807081055646222,,,,0.02609511145949897,
+manifold,S8.all,Manifold p_last logit slope,10974,,1.3681550032073344,0.032768082126333496,1.3039295622397207,1.4323804441749481,,1.454878338779123e-30,
+manifold,S8.gl.all,gap p<.10,4488,,-0.01917804723783861,0.0011794455831008526,,,,,
+manifold,S8.gh.all,gap p>=.90,2890,,0.012591045712181784,0.0017671487894293724,,,,,
+manifold,S8.bettors>=10,Manifold p_last logit slope,6196,,1.4165967585984243,0.046221836196277406,1.3260019596537205,1.507191557543128,,3.6219904978558743e-19,
+manifold,S8.gl.bettors>=10,gap p<.10,3123,,-0.019190605388637136,0.0011117523738818208,,,,,
+manifold,S8.gh.bettors>=10,gap p>=.90,1778,,0.014072646848188678,0.0018407058910160873,,,,,
+manifold,S8.bettors>=25,Manifold p_last logit slope,2467,,1.4046716940766808,0.06872045079452639,1.269979610519409,1.5393637776339526,,2.9454969310194538e-08,
+manifold,S8.gl.bettors>=25,gap p<.10,1241,,-0.01757133068182882,0.0014743241004985185,,,,,
+manifold,S8.gh.bettors>=25,gap p>=.90,735,,0.01360890584157974,0.0022949353921881484,,,,,
+manifold,S8.bettors>=50,Manifold p_last logit slope,959,,1.4167175874020663,0.10678400585433956,1.2074209359275607,1.626014238876572,,0.00048803281694116923,
+manifold,S8.gl.bettors>=50,gap p<.10,486,,-0.015555165211660532,0.0021170233761246987,,,,,
+manifold,S8.gh.bettors>=50,gap p>=.90,338,,0.012320378594518448,0.002918442710205173,,,,,
+manifold,S8.volume>=1000 mana,Manifold p_last logit slope,6524,,1.4185093571226455,0.0487156903746042,1.3230266039884213,1.5139921102568696,,7.562087476098896e-17,
+manifold,S8.gl.volume>=1000 mana,gap p<.10,3291,,-0.016561880000337294,0.001134750509924324,,,,,
+manifold,S8.gh.volume>=1000 mana,gap p>=.90,2121,,0.01363786712472037,0.0014861529271388316,,,,,
+manifold,"S8.bettors>=10, life tercile short (look-ahead!)",Manifold p_last logit slope,1542,,1.301944564742471,0.08497837099085524,1.1353869576003948,1.4685021718845472,,0.0018086962035111151,
+manifold,"S8.gl.bettors>=10, life tercile short (look-ahead!)",gap p<.10,468,,-0.01890217321097437,0.0023668894431365245,,,,,
+manifold,"S8.gh.bettors>=10, life tercile short (look-ahead!)",gap p>=.90,518,,0.009866255162975554,0.004259178752947588,,,,,
+manifold,"S8.bettors>=10, life tercile mid (look-ahead!)",Manifold p_last logit slope,2285,,1.3757287339496398,0.06899231722206758,1.2405037921943873,1.5109536757048923,,3.615408156764809e-07,
+manifold,"S8.gl.bettors>=10, life tercile mid (look-ahead!)",gap p<.10,1130,,-0.015331429748984814,0.002199152534675413,,,,,
+manifold,"S8.gh.bettors>=10, life tercile mid (look-ahead!)",gap p>=.90,709,,0.014511155731975832,0.002734812661833115,,,,,
+manifold,"S8.bettors>=10, life tercile long (look-ahead!)",Manifold p_last logit slope,2369,,1.5430973041802767,0.0930089748476186,1.3607997134789442,1.7253948948816091,,4.248471957451132e-10,
+manifold,"S8.gl.bettors>=10, life tercile long (look-ahead!)",gap p<.10,1525,,-0.02213870685221306,0.0014109028705885213,,,,,
+manifold,"S8.gh.bettors>=10, life tercile long (look-ahead!)",gap p>=.90,551,,0.017462861175475988,0.002617876813635022,,,,,
+manifold,"S8.bettors>=10, era E1",Manifold p_last logit slope,2160,,1.5406577113960687,0.08892420431367237,1.3663662709412707,1.7149491518508666,,2.358574825567283e-09,
+manifold,"S8.gl.bettors>=10, era E1",gap p<.10,1189,,-0.02074017643852306,0.0010304452608920595,,,,,
+manifold,"S8.gh.bettors>=10, era E1",gap p>=.90,638,,0.015563463627861518,0.0021847751808075884,,,,,
+manifold,"S8.bettors>=10, era E2",Manifold p_last logit slope,2237,,1.4093180635245766,0.07316912177515021,1.2659065848452822,1.552729542203871,,3.313820803524362e-08,
+manifold,"S8.gl.bettors>=10, era E2",gap p<.10,1171,,-0.020595332104050876,0.0015661984041623167,,,,,
+manifold,"S8.gh.bettors>=10, era E2",gap p>=.90,589,,0.016218645817657536,0.0030252723574154088,,,,,
+manifold,"S8.bettors>=10, era E3",Manifold p_last logit slope,1799,,1.3230390271672736,0.08091025300115016,1.1644549312850192,1.481623123049528,,0.00033877591959189935,
+manifold,"S8.gl.bettors>=10, era E3",gap p<.10,763,,-0.014619996001921723,0.003511532303244938,,,,,
+manifold,"S8.gh.bettors>=10, era E3",gap p>=.90,551,,0.010052439047011861,0.004291935888947807,,,,,
+manifold,"S8.cell.[0,0.02)","gap, bettors>=10",2049,,-0.009168932987347247,0.0008480814508740432,,,,,
+manifold,"S8.cell.[0.02,0.05)","gap, bettors>=10",691,,-0.024454510196498854,0.003250473601073716,,,,,
+manifold,"S8.cell.[0.05,0.1)","gap, bettors>=10",383,,-0.06330822556621032,0.004546914714562877,,,,,
+manifold,"S8.cell.[0.1,0.2)","gap, bettors>=10",258,,-0.07828776053733297,0.014941400843597073,,,,,
+manifold,"S8.cell.[0.2,0.35)","gap, bettors>=10",176,,-0.03346815368744718,0.03190320394628846,,,,,
+manifold,"S8.cell.[0.35,0.5)","gap, bettors>=10",204,,0.051701209528542076,0.03490423581631487,,,,,
+manifold,"S8.cell.[0.5,0.65)","gap, bettors>=10",313,,0.014077337989335926,0.02808456456449769,,,,,
+manifold,"S8.cell.[0.65,0.8)","gap, bettors>=10",177,,0.04559502272426757,0.031557412066195153,,,,,
+manifold,"S8.cell.[0.8,0.9)","gap, bettors>=10",167,,0.04716679458808996,0.022965199745439487,,,,,
+manifold,"S8.cell.[0.9,0.95)","gap, bettors>=10",198,,0.029885492187034263,0.013938249169249359,,,,,
+manifold,"S8.cell.[0.95,0.98)","gap, bettors>=10",279,,0.02546785121986956,0.005075713020832526,,,,,
+manifold,"S8.cell.[0.98,1.0001)","gap, bettors>=10",1301,,0.009222373676174542,0.0007737593094008417,,,,,
+artefact,S9a.p_a1,gap at p==0.5 exactly (stale listing price),426,,-0.09624413145539906,0.02510215373587822,,,,,
+artefact,S9a.p_a1.b,slope b excluding p==0.5,19978,,0.8681425438104039,0.016086879895999752,,,,2.1261824793858015e-24,
+artefact,S9a.p_a3,gap at p==0.5 exactly (stale listing price),293,,-0.06655290102389079,0.037801647623639203,,,,,
+artefact,S9a.p_a3.b,slope b excluding p==0.5,19928,,0.9092780826080824,0.016283511031278786,,,,9.995863760069176e-13,
+artefact,S9a.p_a7,gap at p==0.5 exactly (stale listing price),180,,-0.1111111111111111,0.043472328438368034,,,,,
+artefact,S9a.p_a7.b,slope b excluding p==0.5,18063,,1.0282057512027505,0.018582288282735674,,,,0.00033812414628243346,
+artefact,S9a.p_a14,gap at p==0.5 exactly (stale listing price),76,,0.02631578947368421,0.05220881972072391,,,,,
+artefact,S9a.p_a14.b,slope b excluding p==0.5,10105,,1.01975817445645,0.024000993504851898,,,,9.797058460469901e-05,
+weighting,"S9b.p_s1.[0,0.05).c",per-dollar YES return at mid,6639,3503,-0.11789755444701311,,-0.3338446554247635,0.12336292814522554,,,
+weighting,"S9b.p_s1.[0,0.05).e",per-dollar YES return at mid,6639,3503,-0.08202945944648199,,-0.3486215818264543,0.205668755869719,,,
+weighting,"S9b.p_s1.[0.05,0.1).c",per-dollar YES return at mid,946,848,0.010476261237833295,,-0.20541261617404816,0.23813741368598085,,,
+weighting,"S9b.p_s1.[0.05,0.1).e",per-dollar YES return at mid,946,848,0.02907801516405173,,-0.20904447011002247,0.27038454496902253,,,
+weighting,"S9b.p_s1.[0.1,0.2).c",per-dollar YES return at mid,1426,1274,0.1316484345529989,,0.004503671338648152,0.24867175087242233,,,
+weighting,"S9b.p_s1.[0.1,0.2).e",per-dollar YES return at mid,1426,1274,0.10752820440726807,,-0.018956029749965242,0.22873331518943085,,,
+weighting,"S9b.p_s1.[0.9,0.98).c",per-dollar YES return at mid,590,544,-0.015862507045529828,,-0.03840385825786352,0.005406376628021681,,,
+weighting,"S9b.p_s1.[0.9,0.98).e",per-dollar YES return at mid,590,544,-0.014928762689060182,,-0.03681392844559073,0.005707613383106658,,,
+weighting,"S9b.p_s3.[0,0.05).c",per-dollar YES return at mid,5815,3140,0.18791201618693298,,-0.05124423837384118,0.4258886562315862,,,
+weighting,"S9b.p_s3.[0,0.05).e",per-dollar YES return at mid,5815,3140,0.06753438106667597,,-0.1797100893686916,0.32879107989465184,,,
+weighting,"S9b.p_s3.[0.05,0.1).c",per-dollar YES return at mid,1299,1132,0.04325146707237537,,-0.14494155955029586,0.25220303938649735,,,
+weighting,"S9b.p_s3.[0.05,0.1).e",per-dollar YES return at mid,1299,1132,0.06517865568847436,,-0.13147563997836365,0.2801037715115684,,,
+weighting,"S9b.p_s3.[0.1,0.2).c",per-dollar YES return at mid,1993,1589,0.04419575599260872,,-0.052790256715019246,0.14758703742985224,,,
+weighting,"S9b.p_s3.[0.1,0.2).e",per-dollar YES return at mid,1993,1589,0.05102146680842501,,-0.05844479920389001,0.16331194052301523,,,
+weighting,"S9b.p_s3.[0.9,0.98).c",per-dollar YES return at mid,664,563,-0.04110642054536484,,-0.06497038751476525,-0.016191627940764675,,,
+weighting,"S9b.p_s3.[0.9,0.98).e",per-dollar YES return at mid,664,563,-0.0423331023363438,,-0.0653441789010093,-0.018271816548932396,,,
+weighting,"S9b.p_s7.[0,0.05).c",per-dollar YES return at mid,3859,1947,-0.03866248693834906,,-0.3038696885340617,0.2609730938047967,,,
+weighting,"S9b.p_s7.[0,0.05).e",per-dollar YES return at mid,3859,1947,0.002343202034924108,,-0.3377231820954456,0.3440724248617615,,,
+weighting,"S9b.p_s7.[0.05,0.1).c",per-dollar YES return at mid,769,591,0.1652359147557103,,-0.0882786612425559,0.4421895153153559,,,
+weighting,"S9b.p_s7.[0.05,0.1).e",per-dollar YES return at mid,769,591,0.17436240914718248,,-0.10525521985159036,0.4818531447731431,,,
+weighting,"S9b.p_s7.[0.1,0.2).c",per-dollar YES return at mid,957,798,0.027616289514720727,,-0.11877623048235242,0.18878521702100226,,,
+weighting,"S9b.p_s7.[0.1,0.2).e",per-dollar YES return at mid,957,798,0.02598290647095869,,-0.1298787155347052,0.1971860870222666,,,
+weighting,"S9b.p_s7.[0.9,0.98).c",per-dollar YES return at mid,239,226,0.003452406738602809,,-0.029554746288515843,0.03099280569341656,,,
+weighting,"S9b.p_s7.[0.9,0.98).e",per-dollar YES return at mid,239,226,0.0007911238245186247,,-0.03342736161764315,0.029774395643452634,,,
+weighting,"S9b.p_s14.[0,0.05).c",per-dollar YES return at mid,3017,1570,-0.38225528300429845,,-0.6263619534435771,-0.08754935166518263,,,
+weighting,"S9b.p_s14.[0,0.05).e",per-dollar YES return at mid,3017,1570,-0.4207037988964669,,-0.669329853773498,-0.1388849211333124,,,
+weighting,"S9b.p_s14.[0.05,0.1).c",per-dollar YES return at mid,505,443,-0.046524019181693466,,-0.34724996053303325,0.2296067118961187,,,
+weighting,"S9b.p_s14.[0.05,0.1).e",per-dollar YES return at mid,505,443,-0.08669561921903102,,-0.3807302788146485,0.195030472289615,,,
+weighting,"S9b.p_s14.[0.1,0.2).c",per-dollar YES return at mid,566,471,0.07612003067560535,,-0.12569229880956856,0.2778256416650202,,,
+weighting,"S9b.p_s14.[0.1,0.2).e",per-dollar YES return at mid,566,471,0.07907080703693237,,-0.1358836204752525,0.2995496748685438,,,
+weighting,"S9b.p_s14.[0.9,0.98).c",per-dollar YES return at mid,208,194,0.02134665318421325,,-0.008983842188739266,0.04638068831262965,,,
+weighting,"S9b.p_s14.[0.9,0.98).e",per-dollar YES return at mid,208,194,0.019161508032028207,,-0.012943359364126938,0.04592770152600334,,,
+weighting,"S9b.p_s30.[0,0.05).c",per-dollar YES return at mid,2260,1059,-0.38154212471203064,,-0.6319100258572,-0.11406594369541578,,,
+weighting,"S9b.p_s30.[0,0.05).e",per-dollar YES return at mid,2260,1059,-0.49782225455509166,,-0.7509874560427907,-0.22309530888924245,,,
+weighting,"S9b.p_s30.[0.05,0.1).c",per-dollar YES return at mid,468,392,0.05204622991718888,,-0.2885818833424154,0.3953716744675375,,,
+weighting,"S9b.p_s30.[0.05,0.1).e",per-dollar YES return at mid,468,392,-0.03363919845740193,,-0.35551976903361593,0.31391283530573433,,,
+weighting,"S9b.p_s30.[0.1,0.2).c",per-dollar YES return at mid,456,381,-0.01651184411712725,,-0.22751327921519449,0.2038094231926273,,,
+weighting,"S9b.p_s30.[0.1,0.2).e",per-dollar YES return at mid,456,381,-0.03964809173752415,,-0.24554439720909582,0.1957386161177166,,,
+weighting,"S9b.p_s30.[0.9,0.98).c",per-dollar YES return at mid,169,152,0.0009164641374759253,,-0.034563808832455245,0.03249623794305778,,,
+weighting,"S9b.p_s30.[0.9,0.98).e",per-dollar YES return at mid,169,152,0.0021832864478199543,,-0.03421569056070217,0.03396769398146171,,,
+weighting,"S9b.p_a1.[0,0.05).c",per-dollar YES return at mid,4507,2082,0.25452195683795575,,0.0476765420399079,0.4862281115076663,,,
+weighting,"S9b.p_a1.[0,0.05).e",per-dollar YES return at mid,4507,2082,0.25231703471693057,,-0.004158263024047759,0.5384968446282972,,,
+weighting,"S9b.p_a1.[0.05,0.1).c",per-dollar YES return at mid,2324,1707,0.03359173126614978,,-0.11178281809862767,0.20547117260705727,,,
+weighting,"S9b.p_a1.[0.05,0.1).e",per-dollar YES return at mid,2324,1707,0.09690234827336597,,-0.06032100247506533,0.28390230952664397,,,
+weighting,"S9b.p_a1.[0.1,0.2).c",per-dollar YES return at mid,3173,2294,-0.01377414106992303,,-0.09536596803995212,0.06485344538925308,,,
+weighting,"S9b.p_a1.[0.1,0.2).e",per-dollar YES return at mid,3173,2294,-0.005560121452667155,,-0.09375553560169869,0.08843221759264419,,,
+weighting,"S9b.p_a1.[0.9,0.98).c",per-dollar YES return at mid,660,547,-0.08454743419883026,,-0.11480649028491774,-0.05550321749404108,,,
+weighting,"S9b.p_a1.[0.9,0.98).e",per-dollar YES return at mid,660,547,-0.08663195192138917,,-0.1166445131747803,-0.057237329273046145,,,
+weighting,"S9b.p_a3.[0,0.05).c",per-dollar YES return at mid,5529,2547,0.0339197330234986,,-0.1643573074443283,0.2398156083409,,,
+weighting,"S9b.p_a3.[0,0.05).e",per-dollar YES return at mid,5529,2547,0.0018883471303692279,,-0.21516064152831305,0.2314410130857114,,,
+weighting,"S9b.p_a3.[0.05,0.1).c",per-dollar YES return at mid,2155,1649,-0.010181455879815227,,-0.15676274935863532,0.17116409075874084,,,
+weighting,"S9b.p_a3.[0.05,0.1).e",per-dollar YES return at mid,2155,1649,-0.005794231462042054,,-0.16278864585820596,0.1737954273267941,,,
+weighting,"S9b.p_a3.[0.1,0.2).c",per-dollar YES return at mid,2685,2110,0.07309666876825482,,-0.01581375547484043,0.16318661108113997,,,
+weighting,"S9b.p_a3.[0.1,0.2).e",per-dollar YES return at mid,2685,2110,0.08578154756150203,,-0.0102625943436494,0.1841578219620068,,,
+weighting,"S9b.p_a3.[0.9,0.98).c",per-dollar YES return at mid,682,570,-0.037974408567613804,,-0.06351463735370155,-0.014733849731563664,,,
+weighting,"S9b.p_a3.[0.9,0.98).e",per-dollar YES return at mid,682,570,-0.036775866423207626,,-0.061039818486431696,-0.013080882904965896,,,
+weighting,"S9b.p_a7.[0,0.05).c",per-dollar YES return at mid,7656,3233,-0.01838706452287253,,-0.2592007106572175,0.2538204268887123,,,
+weighting,"S9b.p_a7.[0,0.05).e",per-dollar YES return at mid,7656,3233,-0.10462540382874785,,-0.3705638129422092,0.21698372111775965,,,
+weighting,"S9b.p_a7.[0.05,0.1).c",per-dollar YES return at mid,1288,977,-0.10313901345291476,,-0.30743947956056084,0.10021449039222685,,,
+weighting,"S9b.p_a7.[0.05,0.1).e",per-dollar YES return at mid,1288,977,-0.16379091035965498,,-0.36142361424922187,0.028565309490970137,,,
+weighting,"S9b.p_a7.[0.1,0.2).c",per-dollar YES return at mid,1547,1261,-0.028527995034698717,,-0.14425734193608375,0.0852778372970957,,,
+weighting,"S9b.p_a7.[0.1,0.2).e",per-dollar YES return at mid,1547,1261,-0.03528198504389002,,-0.15748016321733893,0.08212835372732186,,,
+weighting,"S9b.p_a7.[0.9,0.98).c",per-dollar YES return at mid,263,242,-0.004781901594776428,,-0.035680764740537274,0.025395335182357037,,,
+weighting,"S9b.p_a7.[0.9,0.98).e",per-dollar YES return at mid,263,242,-0.005122975411513742,,-0.037315715883574296,0.026339018712161044,,,
+weighting,"S9b.p_a14.[0,0.05).c",per-dollar YES return at mid,4296,2366,-0.04968775454792296,,-0.3085149933820114,0.22649222021690463,,,
+weighting,"S9b.p_a14.[0,0.05).e",per-dollar YES return at mid,4296,2366,-0.11028287054808406,,-0.4167597017302169,0.22281687904722847,,,
+weighting,"S9b.p_a14.[0.05,0.1).c",per-dollar YES return at mid,972,754,-0.14409644147215417,,-0.3561659845255768,0.0736520897847841,,,
+weighting,"S9b.p_a14.[0.05,0.1).e",per-dollar YES return at mid,972,754,-0.21261342008976036,,-0.4123572086360864,0.009781828138661686,,,
+weighting,"S9b.p_a14.[0.1,0.2).c",per-dollar YES return at mid,921,776,-0.07449546617510405,,-0.22208902453676038,0.07899112371916184,,,
+weighting,"S9b.p_a14.[0.1,0.2).e",per-dollar YES return at mid,921,776,-0.07060748220621005,,-0.2185360451070214,0.08431884394629474,,,
+weighting,"S9b.p_a14.[0.9,0.98).c",per-dollar YES return at mid,214,190,-0.00807991187363255,,-0.04464370027418452,0.026769690153729098,,,
+weighting,"S9b.p_a14.[0.9,0.98).e",per-dollar YES return at mid,214,190,-0.009640436263923746,,-0.04914964189419313,0.02848762202771038,,,
+weighting,"S9b.p_a30.[0,0.05).c",per-dollar YES return at mid,2710,1205,-0.12316507173416791,,-0.4394923705517265,0.2069253878667372,,,
+weighting,"S9b.p_a30.[0,0.05).e",per-dollar YES return at mid,2710,1205,-0.16936979835534083,,-0.5213816015402459,0.21312819388248228,,,
+weighting,"S9b.p_a30.[0.05,0.1).c",per-dollar YES return at mid,626,477,-0.21776347402415985,,-0.467044079099158,0.04511212372518947,,,
+weighting,"S9b.p_a30.[0.05,0.1).e",per-dollar YES return at mid,626,477,-0.26572879925880033,,-0.5272278910061536,0.0030365096743472098,,,
+weighting,"S9b.p_a30.[0.1,0.2).c",per-dollar YES return at mid,566,463,-0.2411000317245069,,-0.4358103581443692,-0.04067921377417116,,,
+weighting,"S9b.p_a30.[0.1,0.2).e",per-dollar YES return at mid,566,463,-0.2588700814481476,,-0.4474998644839838,-0.05977756128713774,,,
+weighting,"S9b.p_a30.[0.9,0.98).c",per-dollar YES return at mid,168,155,0.007767414886436175,,-0.031685138468907414,0.04135791964842306,,,
+weighting,"S9b.p_a30.[0.9,0.98).e",per-dollar YES return at mid,168,155,0.008644650355702721,,-0.03312971353633021,0.044088314317986654,,,
+map,S10.p_s1.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,8683,,-0.0004884390498847216,,-0.0007954247825714672,-5.5670706001957085e-05,,,
+map,S10.p_s1.brier,D1->D2 Brier gain,8683,,-5.826193299351689e-05,,-0.0001461990311826718,3.358079440212883e-05,,,
+map,S10.p_s3.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,8901,,0.0006527887989478546,,-0.00011816004421530105,0.0014531392535662242,,,
+map,S10.p_s3.brier,D1->D2 Brier gain,8901,,0.0001943941278466222,,-3.6941301945753635e-05,0.0004360204159002531,,,
+map,S10.p_s7.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,5101,,-0.0008318196478075539,,-0.0015908874344772125,-6.727783968009824e-05,,,
+map,S10.p_s7.brier,D1->D2 Brier gain,5101,,-7.540711908161663e-05,,-0.0003588166442318886,0.00021551680280496214,,,
+map,S10.p_s14.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,2348,,-0.002309765091213761,,-0.004689034886031676,-0.00014377974173023547,,,
+map,S10.p_s14.brier,D1->D2 Brier gain,2348,,-0.0003833512916458128,,-0.0008911575161635329,0.00010629942914820888,,,
+map,S10.p_s30.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,1126,,-0.002002062128157216,,-0.00651019237375365,0.0017684673200196147,,,
+map,S10.p_s30.brier,D1->D2 Brier gain,1126,,7.233037005033088e-05,,-0.0011599405663154324,0.0012874950508460251,,,
+map,S10.p_a3.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,10203,,0.0012890016795721467,,-0.00019422195465727642,0.0028224471199644525,,,
+map,S10.p_a3.brier,D1->D2 Brier gain,10203,,0.0005719682216564237,,1.920356151952989e-05,0.001108769998852559,,,
+map,S10.p_a7.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,9341,,-0.003122220327333342,,-0.004063409599647868,-0.002173073797123424,,,
+map,S10.p_a7.brier,D1->D2 Brier gain,9341,,-0.0003827818645606708,,-0.0007940244512782867,4.036805220431579e-06,,,
+map,S10.p_a14.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,4227,,-0.005193715299478254,,-0.0074924834323973405,-0.002946506927988816,,,
+map,S10.p_a14.brier,D1->D2 Brier gain,4227,,-0.0011703597282415,,-0.0021086540655905085,-0.00023153778994293843,,,
+map,S10.p_a30.ll,D1->D2 logloss gain of per-lead logistic map vs raw price,1144,,-0.0035917330977820253,,-0.010449569224145602,0.002541856673203812,,,
+map,S10.p_a30.brier,D1->D2 Brier gain,1144,,-0.0006887478768698695,,-0.0027503844041050674,0.001166362774382663,,,
+map,S10.pooled_s.ll,D1->D2 logloss gain pooled map,26615,,-0.0007440391384571013,,-0.0013983867697071543,-0.00011613904980015023,,,
+map,S10.pooled_s.brier,D1->D2 Brier gain,26615,,-0.00010356599564775015,,-0.00034586944470290157,0.00014130493121944192,,,
+map,S10.pooled_a.ll,D1->D2 logloss gain pooled map,35227,,-3.818686525127695e-05,,-0.0015023679932912235,0.0013413055846799977,,,
+map,S10.pooled_a.brier,D1->D2 Brier gain,35227,,0.0002835147238035449,,-0.00027276834293954775,0.0008442177591956626,,,
+artefact,X1.all.p_a1,age-clock mid/high gap by scheduled-life stratum,7011,,-0.056914562829838825,0.005970692279933801,,,-7.43267230861216,,
+artefact,X1.all.p_a3,age-clock mid/high gap by scheduled-life stratum,6222,,-0.045329556412729025,0.006129333601937266,,,-5.841534553487842,,
+artefact,X1.all.p_a7,age-clock mid/high gap by scheduled-life stratum,3999,,-0.02992348087021756,0.007421037849192479,,,-3.1979622533852523,,
+artefact,X1.sched life>=14d.p_a1,age-clock mid/high gap by scheduled-life stratum,3052,,-0.06437139580602884,0.008896852935149673,,,-5.256493096744962,,
+artefact,X1.sched life>=14d.p_a3,age-clock mid/high gap by scheduled-life stratum,2844,,-0.05301494374120956,0.008948692508417852,,,-4.292073082729524,,
+artefact,X1.sched life>=14d.p_a7,age-clock mid/high gap by scheduled-life stratum,2585,,-0.04009787234042553,0.009204623332996337,,,-3.2488883729426465,,
+artefact,X1.sched life 3-14d.p_a1,age-clock mid/high gap by scheduled-life stratum,3940,,-0.051533248730964466,0.008049169867660326,,,-5.319531813539331,,
+artefact,X1.sched life 3-14d.p_a3,age-clock mid/high gap by scheduled-life stratum,3375,,-0.03844918518518519,0.008385512945320531,,,-3.9457778423032113,,
+artefact,X1.sched life 3-14d.p_a7,age-clock mid/high gap by scheduled-life stratum,1411,,-0.010284195605953226,0.012497986138879605,,,-0.7475003603389069,,
+tool,"T.bootcov.NO p_s7 (.01,.05)",rejection rate of pm_holdout cluster bootstrap under null,1517,1073,0.06666666666666667,,,,,,
+tool,"T.bootcov.YES p_s7 (.02,.05) longshot",rejection rate of pm_holdout cluster bootstrap under null,910,700,0.06,,,,,,
+tool,"T.bootcov.YES p_s14 [.95,.98)",rejection rate of pm_holdout cluster bootstrap under null,107,102,0.12,,,,,,
+tool,"T.bootcov.YES p_s30 [.02,.10)",rejection rate of pm_holdout cluster bootstrap under null,1175,841,0.08,,,,,,
+candidate,K.K1 fav-long-lead YES,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",107,102,0.024020586051560096,,0.022415699828162893,0.025645964636945663,40.731827471070275,,"gross 0.0343; excess_over_null 0.0343 [0.0326,0.0359]; cost x2 net 0.0136; MDE 0.0046"
+candidate,"K.K1h same, 1% resolution haircut","pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",107,102,0.013780380191044488,,0.012191542829881254,0.015389504990576194,40.731827471070346,,"gross 0.0240; excess_over_null 0.0339 [0.0322,0.0355]; cost x2 net 0.0035; MDE 0.0046"
+candidate,K.K1b fav-long-lead YES p_s30,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",86,78,0.02289673373030853,,0.021107826211211888,0.02474020626985298,32.89275606301383,,"gross 0.0331; excess_over_null 0.0331 [0.0312,0.0352]; cost x2 net 0.0125; MDE 0.0052"
+candidate,K.K2 longshot-NO lead30,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1140,799,-0.0013965705487273086,,-0.009309893012649593,0.005896784329504876,2.3782957771647526,,"gross 0.0088; excess_over_null 0.0088 [0.0013,0.0158]; cost x2 net -0.0094; MDE 0.0217"
+candidate,K.K3 longshot-NO lead14,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1311,966,-0.0005364049668433164,,-0.008176575522322583,0.005876031173703765,2.5964578119079627,,"gross 0.0096; excess_over_null 0.0096 [0.0020,0.0165]; cost x2 net -0.0082; MDE 0.0201"
+candidate,K.K3b longshot-NO lead7 (example),"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1585,1103,-0.010548229203781257,,-0.018914856041165887,-0.002870677326050916,-0.09612610962496151,,"gross -0.0004; excess_over_null -0.0004 [-0.0087,0.0075]; cost x2 net -0.0182; MDE 0.0229"
+candidate,K.K4 fav-overpriced lead3 NO,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1486,1301,0.21015723562646713,,0.07176478648852812,0.34121133412705656,3.892231963050543,,"gross 0.2709; excess_over_null 0.2709 [0.1406,0.4134]; cost x2 net 0.1387; MDE 0.3845"
+candidate,K.K5 mid-price NO lead30,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",474,351,0.11273810342878358,,0.023548710571674535,0.19943855478396144,2.988564271699732,,"gross 0.1325; excess_over_null 0.1325 [0.0464,0.2202]; cost x2 net 0.0912; MDE 0.2510"
+candidate,K.K6 new-listing overpricing NO age3,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",6222,4870,0.11938889971695875,,0.07838099105516147,0.16021430160506592,6.907390229307994,,"gross 0.1508; excess_over_null 0.1508 [0.1086,0.1941]; cost x2 net 0.0837; MDE 0.1168"
+candidate,K.K6b same age1,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",7011,5173,0.1777219812716445,,0.13559618691787778,0.2226609566161515,9.064743440079283,,"gross 0.2087; excess_over_null 0.2087 [0.1637,0.2539]; cost x2 net 0.1382; MDE 0.1243"
+candidate,K.K6c same age7,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",3999,3325,0.0582186830351272,,0.015786412027039492,0.10414138709927173,3.9051375362376155,,"gross 0.0868; excess_over_null 0.0868 [0.0443,0.1315]; cost x2 net 0.0284; MDE 0.1261"
+candidate,"K.K6d age3, scheduled life>=14d","pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",2844,2135,0.10778630935796919,,0.05506126198360384,0.16397418274525194,4.86249673755691,,"gross 0.1375; excess_over_null 0.1375 [0.0832,0.1940]; cost x2 net 0.0765; MDE 0.1554"
+candidate,"K.K6e age3, half-spread 3c","pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",6222,4870,0.051453151229423635,,0.015174810511005282,0.08818124068450091,7.014240084531548,,"gross 0.1371; excess_over_null 0.1371 [0.0989,0.1756]; cost x2 net -0.0307; MDE 0.1042"
+candidate,"K.K6f age3, half-spread 5c","pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",6222,4870,-0.005347821295532013,,-0.03887446926640453,0.02717719438902891,7.135737644069026,,"gross 0.1265; excess_over_null 0.1265 [0.0918,0.1613]; cost x2 net -0.1172; MDE 0.0943"
+candidate,"K.K4e fav-overpriced lead3 NO, 3c","pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1486,1301,0.07704163801017316,,-0.04034624293721327,0.18872528794951307,3.9316512247723927,,"gross 0.2347; excess_over_null 0.2347 [0.1241,0.3582]; cost x2 net -0.0680; MDE 0.3269"
+candidate,K.K4f crypto-style fav lead3 NO p>=.90,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",275,268,0.59356169303463,,0.13432439056728285,1.0852212285720397,2.8688719868094044,,"gross 0.7165; excess_over_null 0.7165 [0.2549,1.2339]; cost x2 net 0.4253; MDE 1.3571"
+candidate,K.K7 age30 10-35c NO,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1028,732,0.03608188098525428,,0.003308922388547252,0.06596263753159386,3.0377247259162923,,"gross 0.0485; excess_over_null 0.0485 [0.0158,0.0783]; cost x2 net 0.0234; MDE 0.0894"
+candidate,K.K10 reverse-FLB: YES 10-35c lead1,"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",3694,2944,0.03731686009471955,,-0.020498567803329266,0.09883372753476621,2.868333839772513,,"gross 0.0851; excess_over_null 0.0851 [0.0281,0.1443]; cost x2 net -0.0098; MDE 0.1703"
+candidate,K.K11 Manifold placebo: NO p<0.10 (final prob),"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",1818,1818,0.01896283543477397,,0.015433716207112041,0.021994628467423696,17.036428169033616,,"gross 0.0292; excess_over_null 0.0292 [0.0255,0.0322]; cost x2 net 0.0114; MDE 0.0094"
+candidate,K.K12 Manifold: YES p>=0.90 (final prob),"pm_holdout dry: net return per $ (dollar stake, 1c half-spread)",833,833,0.011693698833876828,,0.003503967928670852,0.01903675535690398,5.5356861373036965,,"gross 0.0219; excess_over_null 0.0219 [0.0135,0.0290]; cost x2 net 0.0044; MDE 0.0222"

@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "FLB-longshot-NO-s7",
+ "hypothesis": "Classic favourite-longshot bias: YES below 5c one week before the scheduled end is over-priced by more than costs; buy NO. (Expected: NOT an edge; shot buys an equivalence bound.)",
+ "price_col": "p_s7",
+ "query": "p_s7 < 0.05 and life_sched_days > 14",
+ "side": "no",
+ "half_spread": 0.01,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 7,
+ "hold_days": 7,
+ "cluster": "end_day",
+ "alpha": 0.01
+}

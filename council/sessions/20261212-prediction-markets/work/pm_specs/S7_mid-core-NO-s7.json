@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "mid-core-NO-s7",
+ "hypothesis": "Scheduled-end clock version of S1 (p_s7 in 40-60c); only fired if S1 passes (fixed sequence).",
+ "price_col": "p_s7",
+ "query": "p_s7 >= 0.4 and p_s7 < 0.6 and life_sched_days > 14",
+ "side": "no",
+ "half_spread": 0.015,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 7,
+ "hold_days": 7,
+ "cluster": "end_day",
+ "alpha": 0.01
+}

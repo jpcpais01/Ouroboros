@@ -1,0 +1,90 @@
+N markets 20404 events 9236 y mean 0.2717
+
+== A0. basic leak facts ==
+p_last == y exactly: 1.0000 of markets (p_last is the settlement price, pure outcome)
+early_close (last obs > 1d before scheduled end): 0.204 ; P(y=1|early)=0.294 vs on-time-or-late 0.266
+  t_end - end_sched in [-1e+09,-7) days: n= 3006 (14.7%)  P(y=1)=0.295
+  t_end - end_sched in [-7,-1) days: n= 1149 (5.6%)  P(y=1)=0.292
+  t_end - end_sched in [-1,1) days: n= 9478 (46.5%)  P(y=1)=0.292
+  t_end - end_sched in [1,7) days: n= 6185 (30.3%)  P(y=1)=0.230
+  t_end - end_sched in [7,30) days: n=  366 (1.8%)  P(y=1)=0.210
+  t_end - end_sched in [30,1e+09) days: n=  220 (1.1%)  P(y=1)=0.250
+life_sched_days <=0: 3 markets ; life_sched_days vs life_days corr 0.760
+discovery markets whose SCHEDULED end is on/after the cutoff (they closed early, so they are here): n=581, P(y=1)=0.312 vs 0.271 for the rest
+
+== A1. outcome predicted by look-ahead-only variables (AUC of y) ==
+  AUC(y ~ p_last          ) = 1.000
+  AUC(y ~ life_days       ) = 0.432
+  AUC(y ~ life_sched_days ) = 0.456
+  AUC(y ~ volume          ) = 0.500
+  AUC(y ~ n_obs           ) = 0.432
+  AUC(y ~ early_close     ) = 0.511
+  AUC(y ~ late_d          ) = 0.447
+  AUC(y ~ p_d7            ) = 0.883   (n=18243)
+  AUC(y ~ p_s7            ) = 0.878   (n=10519)
+  AUC(y ~ p_a7            ) = 0.934   (n=18243)
+  AUC(y ~ p_s1            ) = 0.916   (n=16243)
+  AUC(y ~ p_d1            ) = 0.972   (n=20404)
+  AUC(y ~ p_a1            ) = 0.836   (n=20404)
+  (life_days is end-minus-start of the REALISED history: AUC far from 0.5 means the clock itself carries the outcome)
+
+== A2. volume trap: mean(y) - mean(p_a7) by LIFETIME volume tercile (volume is a post-outcome total) ==
+  vol low  n= 6081  mean p_a7=0.269  freq y=0.252  gap=-0.017 (se 0.004)
+  vol mid  n= 6081  mean p_a7=0.278  freq y=0.273  gap=-0.005 (se 0.004)
+  vol high n= 6081  mean p_a7=0.265  freq y=0.262  gap=-0.002 (se 0.004)
+     p_a7 in [0.02,0.10) vol low  n=  684  freq y=0.038 vs p=0.052 gap=-0.014 (se 0.007)
+     p_a7 in [0.02,0.10) vol mid  n=  764  freq y=0.035 vs p=0.056 gap=-0.020 (se 0.007)
+     p_a7 in [0.02,0.10) vol high n=  975  freq y=0.074 vs p=0.052 gap=+0.022 (se 0.008)
+     p_a7 in [0.10,0.30) vol low  n=  939  freq y=0.177 vs p=0.199 gap=-0.022 (se 0.013)
+     p_a7 in [0.10,0.30) vol mid  n= 1032  freq y=0.201 vs p=0.198 gap=+0.002 (se 0.012)
+     p_a7 in [0.10,0.30) vol high n= 1022  freq y=0.200 vs p=0.185 gap=+0.015 (se 0.012)
+
+== A3. look-ahead (p_dN, realised end) vs ex-ante (p_sN, scheduled end) at the SAME markets ==
+lead | n(common) | mean y | mean p_d | mean p_s | gap_d  gap_s | logit-slope b_d [CI] | b_s [CI] | Wald p(a=0,b=1) d / s
+  1 | 16243 | 0.266 | 0.264 | 0.265 | +0.003 +0.001 | 1.07 [1.03,1.12] | 0.98 [0.94,1.02] | 2.1e-03 / 5.1e-01
+  2 | 16506 | 0.265 | 0.263 | 0.267 | +0.003 -0.002 | 1.00 [0.96,1.03] | 0.94 [0.91,0.97] | 5.7e-01 / 2.3e-03
+  3 | 16697 | 0.266 | 0.264 | 0.269 | +0.001 -0.004 | 0.95 [0.91,0.98] | 0.92 [0.89,0.96] | 7.0e-03 / 8.9e-05
+  7 | 10246 | 0.244 | 0.244 | 0.254 | -0.000 -0.010 | 1.00 [0.96,1.05] | 0.99 [0.95,1.04] | 9.6e-01 / 1.9e-03
+ 14 |  6334 | 0.218 | 0.224 | 0.226 | -0.006 -0.008 | 1.06 [1.00,1.13] | 1.03 [0.97,1.10] | 5.4e-02 / 4.8e-02
+ 30 |  4090 | 0.157 | 0.186 | 0.190 | -0.029 -0.034 | 1.03 [0.96,1.10] | 1.04 [0.96,1.12] | 7.9e-10 / 2.0e-12
+
+  calibration by price bucket at lead 7d, the same 'common' markets (freq y by bucket; look-ahead d vs ex-ante s):
+   bucket      |  d: n   mean p  freq y  gap   |  s: n   mean p  freq y  gap
+   [0.00,0.05) |   4021  0.012  0.012  +0.001(0.002) |   3741  0.013  0.011  -0.002(0.002) |
+   [0.05,0.10) |    677  0.071  0.077  +0.005(0.010) |    759  0.071  0.076  +0.005(0.009) |
+   [0.10,0.20) |    947  0.146  0.125  -0.021(0.011) |    935  0.145  0.138  -0.007(0.011) |
+   [0.20,0.30) |   1101  0.250  0.280  +0.030(0.013) |   1020  0.249  0.262  +0.013(0.013) |
+   [0.30,0.50) |   1702  0.405  0.400  -0.006(0.011) |   1947  0.417  0.386  -0.030(0.010) |
+   [0.50,0.70) |    921  0.575  0.564  -0.012(0.016) |   1025  0.568  0.530  -0.038(0.016) |
+   [0.70,0.90) |    435  0.791  0.793  +0.002(0.019) |    418  0.789  0.768  -0.021(0.021) |
+   [0.90,1.00) |    442  0.967  0.964  -0.003(0.009) |    401  0.965  0.968  +0.002(0.009) |
+
+== A4. decomposition of the look-ahead artefact by realised-vs-scheduled class (p_d7 vs p_s7, markets having both) ==
+   early_close            p_d7  n=  687  mean p=0.174 freq y=0.230 gap=+0.056 (se 0.014)
+   early_close            p_s7  n=  687  mean p=0.192 freq y=0.230 gap=+0.038 (se 0.010)
+   late(>1d past sched)   p_d7  n= 4860  mean p=0.212 freq y=0.204 gap=-0.008 (se 0.003)
+   late(>1d past sched)   p_s7  n= 4860  mean p=0.219 freq y=0.204 gap=-0.015 (se 0.004)
+   on_time                p_d7  n= 4699  mean p=0.288 freq y=0.287 gap=-0.001 (se 0.005)
+   on_time                p_s7  n= 4699  mean p=0.299 freq y=0.287 gap=-0.012 (se 0.005)
+   (NB: classes are themselves look-ahead partitions, so a gap inside early_close is expected even for ex-ante p_s; the point is the SIZE contrast p_d vs p_s on the same markets and the aggregate.)
+
+== A5. what is ex-ante but still selected? availability of p_sN / p_aN and the min-life filter (README: life>=3d, >=3 obs) ==
+   p_s1   available for 16243 markets; P(y)=0.266 among available vs 0.293 among NaN  
+   p_s3   available for 16721 markets; P(y)=0.266 among available vs 0.298 among NaN  
+   p_s7   available for 10519 markets; P(y)=0.250 among available vs 0.294 among NaN  
+   p_s30  available for  4579 markets; P(y)=0.189 among available vs 0.296 among NaN  
+   p_a1   available for 20404 markets; P(y)=0.272 among available vs nan among NaN  
+   p_a7   available for 18243 markets; P(y)=0.262 among available vs 0.350 among NaN  
+   p_a30  available for  5462 markets; P(y)=0.171 among available vs 0.309 among NaN  
+   life_days<=3 share 0.020 ; among markets with scheduled life>=7d and realised life<14 (ended early by >=? days)...
+   scheduled life>=7d but ended >3d early: n=3579 P(y=1)=0.298  -> those with realised life <3d are DROPPED by the build: p_a1/p_a3 over-represents NO (see T009 text)
+   p_a1 gap y-p over all: -0.0213 (se 0.0027);  p_a14 (alive>=14d): -0.0116 (se 0.0029)
+
+== A6. sharpness reveals the clock: Brier, log loss, AUC of d vs s on the SAME markets (calibration tables cannot see look-ahead; sharpness can) ==
+lead | n | Brier d / s | logloss d / s | AUC d / s | corr(p_d,p_s)
+  1 | 16243 | 0.0644 / 0.1011 | 0.1995 / 0.3109 | 0.966 / 0.916 | 0.843
+  2 | 16506 | 0.0963 / 0.1085 | 0.2967 / 0.3349 | 0.923 / 0.902 | 0.928
+  3 | 16697 | 0.1050 / 0.1136 | 0.3253 / 0.3527 | 0.908 / 0.891 | 0.931
+  7 | 10246 | 0.1105 / 0.1164 | 0.3382 / 0.3537 | 0.891 / 0.878 | 0.930
+ 14 |  6334 | 0.0903 / 0.0948 | 0.2786 / 0.2920 | 0.922 / 0.913 | 0.942
+ 30 |  4090 | 0.0679 / 0.0684 | 0.2231 / 0.2271 | 0.935 / 0.932 | 0.951

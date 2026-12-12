@@ -1,0 +1,4 @@
+NO p_s7 (.01,.05)              n= 1517 G= 1073  nominal 5% two-sided; empirical rejection rate under the null = 0.067 (300 sims)
+YES p_s7 (.02,.05) longshot    n=  910 G=  700  nominal 5% two-sided; empirical rejection rate under the null = 0.060 (300 sims)
+YES p_s14 [.95,.98)            n=  107 G=  102  nominal 5% two-sided; empirical rejection rate under the null = 0.120 (300 sims)
+YES p_s30 [.02,.10)            n= 1175 G=  841  nominal 5% two-sided; empirical rejection rate under the null = 0.080 (300 sims)

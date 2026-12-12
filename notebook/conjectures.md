@@ -899,3 +899,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261212-bees-ii
 - By: ARCHITECT
+
+### [C-129] Pattern 'YES premium' (intercept shift, not slope): on Polymarket discovery, contracts priced 40-60c on ex-ante clocks win less than their price (p_a7 -3.8pp, p_a30 -11.7pp, p_s7 -3.5pp, p_s30 -9.3pp); mechanism candidate: new markets seeded at 50c vs base rate of YES 27%
+- Date: 2026-12-12
+- Evidence: event-clustered se 1.0-2.9pp but end-day-clustered se is 1.6-2.4x larger (t=1.1 for p_a7 band NO rule, 1.4 for p_a30 band); weaker on scheduled-end clock; alternative explanation: sampling frame (lifetime volume>=20k, Lemma F). work/architect_T009_cells.py, architect_T009_plan.out. NOT an edge; not testable in the sealed window (MDE 20-27c per dollar).
+- Status: open
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

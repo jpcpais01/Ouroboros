@@ -1,0 +1,16 @@
+{
+ "venue": "polymarket",
+ "name": "mid-core-NO-age7",
+ "hypothesis": "YES is over-priced at mid prices one week after listing (new markets start near 50% while the base rate of YES is ~27%); buy NO.",
+ "price_col": "p_a7",
+ "query": "p_a7 >= 0.4 and p_a7 < 0.6 and life_sched_days > 14",
+ "side": "no",
+ "half_spread": 0.015,
+ "fee": {
+  "rate": 0.04
+ },
+ "lead_days": 0,
+ "hold_days": 14,
+ "cluster": "end_day",
+ "alpha": 0.01
+}
