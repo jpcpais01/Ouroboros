@@ -1,0 +1,10 @@
+qF,qM,rho 0.3003041487766187 0.49673636257505216 0.564540341563681 c2 3.8271231865383752
+N=1e2  T_IAP_pred(first moment)=23   c2*lnN=17.62  c1*lnN=9.57
+N=1e3  T_IAP_pred(first moment)=32   c2*lnN=26.44  c1*lnN=14.35
+N=1e4  T_IAP_pred(first moment)=42   c2*lnN=35.25  c1*lnN=19.14
+N=1e5  T_IAP_pred(first moment)=51   c2*lnN=44.06  c1*lnN=23.92
+N=1e6  T_IAP_pred(first moment)=60   c2*lnN=52.87  c1*lnN=28.71
+N=1e8  T_IAP_pred(first moment)=78   c2*lnN=70.50  c1*lnN=38.28
+N=1e10  T_IAP_pred(first moment)=96   c2*lnN=88.12  c1*lnN=47.85
+N=1e15  T_IAP_pred(first moment)=138   c2*lnN=132.18  c1*lnN=71.77
+N=1e20  T_IAP_pred(first moment)=164   c2*lnN=176.25  c1*lnN=95.70

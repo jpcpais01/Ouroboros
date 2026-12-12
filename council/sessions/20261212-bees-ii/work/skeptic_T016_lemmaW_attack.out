@@ -1,0 +1,32 @@
+=== (A) step 2: expansion phase
+r=0.05 b=1e+01: exit u=0 (log_phi b=4.8, u-log_phi b=-4.78)  min step ratio=10.0000  y_(u+2)=(0.129,0.851)
+r=0.05 b=1e+03: exit u=9 (log_phi b=14.4, u-log_phi b=-5.35)  min step ratio=1.4741  y_(u+2)=(0.0921,0.736)
+r=0.05 b=1e+06: exit u=23 (log_phi b=28.7, u-log_phi b=-5.71)  min step ratio=1.4920  y_(u+2)=(0.0825,0.69)
+r=0.05 b=1e+12: exit u=52 (log_phi b=57.4, u-log_phi b=-5.42)  min step ratio=1.4777  y_(u+2)=(0.0902,0.727)
+r=0.05 b=1e+24: exit u=110 (log_phi b=114.8, u-log_phi b=-4.84)  min step ratio=1.4458  y_(u+2)=(0.107,0.794)
+r=1.0 b=1e+01: exit u=0 (log_phi b=4.8, u-log_phi b=-4.78)  min step ratio=10.0000  y_(u+2)=(0.232,0.159)
+r=1.0 b=1e+03: exit u=8 (log_phi b=14.4, u-log_phi b=-6.35)  min step ratio=1.5803  y_(u+2)=(0.122,0.0772)
+r=1.0 b=1e+06: exit u=22 (log_phi b=28.7, u-log_phi b=-6.71)  min step ratio=1.5860  y_(u+2)=(0.106,0.0664)
+r=1.0 b=1e+12: exit u=51 (log_phi b=57.4, u-log_phi b=-6.42)  min step ratio=1.5815  y_(u+2)=(0.119,0.0751)
+r=1.0 b=1e+24: exit u=108 (log_phi b=114.8, u-log_phi b=-6.84)  min step ratio=1.5879  y_(u+2)=(0.1,0.0628)
+r=20.0 b=1e+01: exit u=0 (log_phi b=4.8, u-log_phi b=-4.78)  min step ratio=10.0000  y_(u+2)=(0.617,0.0423)
+r=20.0 b=1e+03: exit u=3 (log_phi b=14.4, u-log_phi b=-11.35)  min step ratio=1.5922  y_(u+2)=(0.0973,0.00305)
+r=20.0 b=1e+06: exit u=18 (log_phi b=28.7, u-log_phi b=-10.71)  min step ratio=1.5865  y_(u+2)=(0.126,0.00411)
+r=20.0 b=1e+12: exit u=46 (log_phi b=57.4, u-log_phi b=-11.42)  min step ratio=1.5953  y_(u+2)=(0.0935,0.003)
+r=20.0 b=1e+24: exit u=104 (log_phi b=114.8, u-log_phi b=-10.84)  min step ratio=1.5883  y_(u+2)=(0.12,0.00388)
+=== (B) final bound  B/(rho^s b^kappa), B=e*(f^s_i(e^-1/b)-f^s_i(0))
+r=0.05 rho=0.720066 kappa=0.68247
+   sup ratio over b in {2,3,5,10,1e2,1e4,1e8}, s<=120, both types: 0.7330 at (b,s,type)=(2, 1, 0)
+   ratio at s=120, b=1e6*phi^(j/8), j=0..8: ['0.33182', '0.33182', '0.33182', '0.33182', '0.33181', '0.33181', '0.33181', '0.33181', '0.33181']   (j=8 is one full period of log_phi b)
+r=0.25 rho=0.576063 kappa=1.14615
+   sup ratio over b in {2,3,5,10,1e2,1e4,1e8}, s<=120, both types: 0.8451 at (b,s,type)=(100000000, 120, 0)
+   ratio at s=120, b=1e6*phi^(j/8), j=0..8: ['0.84510', '0.84510', '0.84510', '0.84510', '0.84510', '0.84510', '0.84510', '0.84510', '0.84510']   (j=8 is one full period of log_phi b)
+r=1.0 rho=0.564540 kappa=1.18813
+   sup ratio over b in {2,3,5,10,1e2,1e4,1e8}, s<=120, both types: 1.0381 at (b,s,type)=(100000000, 120, 0)
+   ratio at s=120, b=1e6*phi^(j/8), j=0..8: ['1.03810', '1.03810', '1.03810', '1.03810', '1.03810', '1.03810', '1.03810', '1.03810', '1.03810']   (j=8 is one full period of log_phi b)
+r=4.0 rho=0.565029 kappa=1.18634
+   sup ratio over b in {2,3,5,10,1e2,1e4,1e8}, s<=120, both types: 0.5162 at (b,s,type)=(2, 2, 0)
+   ratio at s=120, b=1e6*phi^(j/8), j=0..8: ['0.51365', '0.51365', '0.51365', '0.51365', '0.51365', '0.51365', '0.51365', '0.51365', '0.51365']   (j=8 is one full period of log_phi b)
+r=20.0 rho=0.564061 kappa=1.18990
+   sup ratio over b in {2,3,5,10,1e2,1e4,1e8}, s<=120, both types: 0.4139 at (b,s,type)=(2, 2, 0)
+   ratio at s=120, b=1e6*phi^(j/8), j=0..8: ['0.10945', '0.10945', '0.10945', '0.10945', '0.10945', '0.10945', '0.10945', '0.10945', '0.10945']   (j=8 is one full period of log_phi b)

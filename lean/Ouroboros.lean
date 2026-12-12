@@ -27,3 +27,4 @@ import Ouroboros.Collatz.Fakes
 import Ouroboros.ThreeBody
 import Ouroboros.NoThreeInLine
 import Ouroboros.TSP
+import Ouroboros.Bees

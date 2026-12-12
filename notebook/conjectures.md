@@ -864,3 +864,38 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Date: 2026-12-12
 - Evidence: heuristic branching derivation; recipe reproduces Chang 1.77 log2N (diploid); exact pedigrees to N=1e6: MRCA slope 2.19-2.23 (5-7% high, same drift in diploid), IAP 3.68+-0.07 (lower bound). work/craftsman_T016_pedigree.py
 - Status: open
+
+### [C-124] Upper window for T_MRCA (haplodiploid pedigree, fixed r): P(T_MRCA > log_phi N + log_phi ln N + C(r)) -> 0, hence with V-188 T_MRCA/ln N -> 1/ln(phi) in probability for every fixed sex ratio (Heretic's Theorem U, writeup section 3.1).
+- Date: 2026-12-12
+- Evidence: Paper proof (Heretic T017, Skeptic audit T021 section A: Proposition III.1 and Lemma D sound, Lemma D checked on 2400 random starts, 0 violations; assembly gap A2 repaired via the lower chain S-hat). Not formalised; C(r) not explicit; textbook Chernoff cited; audited by one member only. Numerics: identity E[X'|S] = phi X - s_F s_M/M to 6e-14, K-candidate shared-layer simulation matches q^K. council/sessions/20261212-bees-ii/work/heretic_T016_upper.md, skeptic_T017_checks.py
+- Status: open
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [C-125] Upper bound for T_IAP: for fixed r and every eps > 0, P(T_IAP > (c2+eps) ln N) <= N^(-eta), c2 = 1/ln(phi) + 1/ln(1/rho(r)) (3.8271 at r=1), via Lemma W: P_i(1 <= |Y_s| <= b) <= C rho^s b^kappa for the two-type Poisson process, kappa = ln(1/rho)/ln(phi) (writeup section 3.2, 3.3).
+- Date: 2026-12-12
+- Evidence: Paper proof (Intuitionist T016/T018, Lemma W Scholar T010/T020), audited once by the Skeptic (T016, T021) with Repairs 1-2 and the step-6 slip; step 6 (G(a)-(d)) is still a sketch and must be rewritten with Heretic's II-a..II-d, three-step end game, shift (2 eta, eta). Lemma W numerics: B/(rho^s b^kappa) <= 1.04 for r in {0.05,...,20}. council/sessions/20261212-bees-ii/work/intuitionist_T016_iap.md, scholar_T020_lemmaW.md, scholar_T010_lemmaW.py. Not formalised.
+- Status: open
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [C-126] Lower bound for T_IAP, hence T_IAP/ln N -> c2 = 1/ln(phi) + 1/ln(1/rho(r)) as a law: needs a thin lineage (second moment in the style of Chang's Lemma 19) plus Theorem L (V-188).
+- Date: 2026-12-12
+- Evidence: Believed, not proved; nobody wrote the second moment. First moment t2 (E#bad = 1) = 22.01, 26.72, 31.71, 36.25, 41.17, 50.42 for N = 10^2..10^5 versus exact T_IAP means 23.06, 27.74, 32.69, 37.14, 42.05 (N <= 10^4): offset about 1.0; tail ratio of E#bad per generation 0.55-0.57 versus rho = 0.5645. council/sessions/20261212-bees-ii/work/intuitionist_T016_*, data/
+- Status: open
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [C-127] Sharp finite-size offset of T_MRCA: T_MRCA = log_phi N + log_phi L(ln N) + O(1) with L(x) ~ phi^(log* x) (log*-type, from the tower MGF of the Kesten-Stigum limit W), replacing the refuted ln ln ln N; the lower bound P(W > x) >= e^(-x L(x)(1+o(1))) (split-deviation mechanism) is not proved.
+- Date: 2026-12-12
+- Evidence: Proved on paper (re-derived by the Skeptic T012): a_F(phi s) >= e^(a_F(s)) - 1, so no tail bound e^(-c x ln x) or e^(-x (ln x)^beta) holds (see D entry). Numerics: exact first-moment offset t1 - log_phi N = 1.45 (10^3) ... 2.54 (10^100); constant rejected on [10^20,10^100], ln ln N, ln ln ln N, log_phi s*(N), -1/ln N, sqrt(ln N) not separable; exact DP t1 = 10.554, 12.988, 14.147 at N = 100, 300, 500. council/sessions/20261212-bees-ii/work/architect_T010_offset.md, craftsman_T016_fits.out
+- Status: open
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [C-128] IAP second-order term: t2 = c2 ln N + log_phi ln N + O(1) (first-moment threshold; offset 1.21, 1.27, 1.26, 1.28, 1.31, 1.28 for N = 10^2..10^5); bad founders are thin then typical, with no best-of-N gain.
+- Date: 2026-12-12
+- Evidence: Numerical only, exact chain Monte Carlo 3e7-4e7 samples per sex and exact pedigrees to N = 10^4; N = 10^6 by splitting not run; no source in print. council/sessions/20261212-bees-ii/work/intuitionist_T016_*
+- Status: open
+- Session: 20261212-bees-ii
+- By: ARCHITECT

@@ -1,0 +1,541 @@
+      Modeling the recent common ancestry of all living humans
+                    Supplementary Methods B:
+           Further Details of the Computational Model
+                             Douglas L. T. Rohde, Steve Olson, Joseph T. Chang
+
+
+   This supplement provides additional details about the        produces an average life span of 51.8 for those who reach
+implementation and analysis of the computational model          maturity.
+of human mating and migration introduced in the main
+paper. The model simulates the lives of individual peo-
+ple, known as sims, over the course of thousands of years,      2 Mating
+including such events as the sims’ birth and death, pos-
+sible migrations, mate choices, and offspring production.       Another important component of the model is the system
+As the model runs, it records this information in a series      by which mates are chosen and children are produced. In
+of large computer files. A second program, discussed in         this respect, the model was implemented from the per-
+Section 6, traces ancestral lines through this data to iden-    spective of the mother. It first determines the years in
+tify the common ancestors.                                      which the mother will give birth, and then a father is cho-
+                                                                sen for each child. The assumption is made that women
+                                                                give birth between the ages of 16 and 40, inclusive, with
+1 Lifespan                                                      an equal probability of producing a child in each of these
+                                                                years. Of course, some women may produce many chil-
+The model does not assume discrete, uniform generations.
+                                                                dren and others will produce none, and some may die be-
+Each sim is born in a certain year and has a particular life
+                                                                fore age 40. After taking this latter factor into account, we
+span. The maximum age of any sim is 100, as it was pre-
+                                                                can control population growth by adjusting the average
+sumably quite rare, prior to modern medicine, for some-
+                                                                number of children (who reach adulthood) per woman. A
+one to live, let alone father children, beyond that age. The
+                                                                value of exactly 2 children per woman results in a stable
+age of sexual maturity is taken to be 16 years for both
+                                                                population size.
+men and women. Anyone who would have died before
+                                                                   Once it has been determined that a woman will give
+that age could not have produced offspring and is thus not
+                                                                birth in a certain year, the father is chosen. If possible,
+a factor for the purposes of this study. Therefore, only the
+                                                                the father is always selected from the town in which the
+lives of those destined to at least reach adulthood are actu-
+                                                                mother lives. It sometimes happens, especially early in the
+ally simulated. As a result, the population sizes discussed
+                                                                simulation when populations are low or when a new area
+throughout this paper are effectively somewhat larger than
+                                                                is first colonized, that there are no suitable fathers living
+stated because they do not include any children.
+                                                                in the same town as a woman who is to have a child. In
+   Otherwise, the probability that an individual dies at age
+                                                                this case, fathers are sought in the other towns within the
+s, conditional on not having died before age s, is assumed
+                                                                same country.
+to follow a discrete Gompertz-Makeham form (Pletcher,
+                                                                   The father of a woman’s first child is selected at ran-
+1999):
+                                                                dom from the men who are at least as old as the woman.
+         p(s) = α + (1 − α) exp{(s − 100)/β}                    The prohibition against younger husbands was primarily
+                                                                for computational reasons, but it seems to be a fairly rea-
+   In this equation, β is the death rate. A higher death rate   sonable, if not entirely valid, assumption. There is an ad-
+results in shorter life spans on average, although the effect   ditional bias such that men are twice as likely to be cho-
+is not linear. The α parameter is the accident rate, which      sen if they are not already married, in the sense that they
+can be adjusted to reflect the probability that an individ-     have already produced a child with another woman. This
+ual of any age dies of unnatural causes. With an accident       tends to make mate selection more equitable. After the
+rate of 0.01 and a death rate of 10.5, this formula quite       first child, there is an 80% chance that the father of the
+closely models the life span data for the U.S. between          previous child will also father the next one, thus simulat-
+1900 and 1930 (U.S. National Office of Vital Statistics,        ing marriage. There is a fundamental asymmetry in the
+1956). To account for historically shorter life spans due       sexes, in that a woman can only be “married” to one man,
+to poor nutrition, medicine, and so forth, the death rate,      although a man could be married to more than one wife, or
+β, was raised to 12.5 for the purposes of the model. This       at least fathering children by more than one woman; but
+ROHDE , O LSON , & C HANG                  R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+there is a bias towards monogamous relationships. Also         travel widely, potentially fathering children far from their
+note that women cannot bear children past the age of 40,       place of birth. And, occasionally, large groups have con-
+while men can father children throughout their adult lives.    quered or colonized new areas.
+   As a result of these assumptions, the distribution of          The model uses a simplified migration system, in which
+children per woman is essentially binomial, with 19%           each person can move only once in his or her life. A sim
+producing no (adult) children and only 2.8% producing          is born in the town in which his or her parents, or at least
+more than 5 children. The distribution for men has greater     mother, lives, but then has a chance to migrate to a differ-
+variance, with nearly 36% of men producing no children         ent continent, country, or town prior to adulthood. Hence-
+and 8.6% producing more than 5 children. Thus, there           forth, that person can produce children only with other
+is a higher percentage of men than women that have no          inhabitants of his or her new town, provided it contains
+children or many children, but relatively fewer men with       some potential mates.
+a moderate number of children. The average age of a par-          As is the case in human mating patterns (Fix, 1979), the
+ent when a child is born is approximately 30 years, so this    rate of exogamy decreases substantially with larger group
+will be taken as the length of a generation.                   size in the model. Adams and Kasakoff (1976) found that,
+                                                               across a variety of human societies, there was a recogniz-
+                                                               able threshold in group size at around a 20% exogamy
+3 Migration Overview                                           rate, although the sizes of these groups differed as a func-
+                                                               tion of population density. This “natural” group size is
+The model is organized into three structural levels: con- taken here to be that of the town. The ChangeTownProb
+tinents, countries, and towns. The continents, depicted in parameter controls the percentage of sims who leave the
+Supplementary Figure 1, represent physically separated town of their birth for another town within the same coun-
+land masses that are likely to have very low rates of inter- try. It typically ranges from 20% down to 1%.
+migration, which we will carefully control. The mod-              There is a much lower chance that a sim will leave his
+els’ 12 continents are divided into countries, arranged or her home country for another country on the same con-
+in a grid. These reflect major tribal, ethnic, or lan- tinent. The probability that this occurs is governed in
+guage groups, with both geographic and cultural barriers the model by the ChangeCountryProb parameter, which
+to intermarriage. Each country represents approximately ranges from 0.1% to 0.001% (1 in 100,000), and is there-
+119,000 square miles, with the exception of Oceania, in fore a fixed fraction of the individuals who reach adult-
+which the countries are intended to resemble the major hood. The countries within a continent are arranged in
+island groups and are typically much smaller in terms of a grid and locality plays a role in inter-country migration.
+both area and population. The distances shown between The probability of reaching any other country in the conti-
+the continents in Supplementary Figure 1 are arbitrary, nent is proportional to the inverse square of the Euclidean
+the only important factor being the number and migration distance to the new country. Thus, the probability of trav-
+rate of the ports connecting them, which we will discuss eling a distance of 2 countries is 1/4 that of traveling to a
+shortly.                                                       neighboring country, and the probability of traveling from
+   The countries are divided into towns. These do not nec- a country at the northern tip of South America to one at
+essarily represent towns per se, but the relevant social unit the southern tip is less than 1% that of traveling to a neigh-
+from within which most people find mates. Thus, a town boring country.
+may actually reflect a clan, a rural county, or even a partic-    It is important to keep in mind that migration between
+ular social class within a larger group. The towns within countries is quite rare in the model. In the year 1500
+each country are assumed to be in relatively frequent con- AD, there will be about 191,000 people in each country
+tact with one another and are not in any particular geo- in Eurasia, which translates to 111,000 born every gen-
+graphic arrangement.                                           eration. If the ChangeCountryProb is set to 0.05%, as in
+   Not all humans confine themselves to a single location the first (more conservative) simulation reported in the pa-
+throughout their lives and a critical factor in the model is per, we can expect only 55.3 sims to leave each country
+the rate at which people migrate to different places in the per generation, or 1.8 each year. Because most of these
+world. Although it seems likely that many people, and migrants will go to neighboring countries, truly long-
+perhaps the vast majority historically, live out their lives distance migrations only occur a few times per century.
+close to where they were born, various forms of migration In other continents and during earlier time periods, pop-
+lead to the gradual spread of ancestral lineages over long ulation density, and therefore the number of inter-country
+distances. When men and women from different groups migrants, is even lower. In the same year, Africa and
+marry, one of them, often the wife but sometimes the hus- Oceania have about 30.0 migrants per generation leaving
+band, moves to the other’s community. Merchants, sol- each country, while South America has 22.1, North Amer-
+diers, and bureaucrats, who are typically male, sometimes ica has 17.6, and Australia has only 0.98. Thus, even the
+
+                                                              2
+ROHDE , O LSON , & C HANG                                               R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+                              10 (2500 BC)
+                                                                                                                                                                    10 (12000 BC)
+                                         Greenland
+                                                                       Iceland
+
+
+                                                 100 (1000−1400 AD)
+
+
+
+
+                                                                      100        100                                         Taiwan                                                   Hawaii
+                                                                                       500
+                                   10
+                                    (11000 BC)                                                                           10
+                      50                                                                                                 (3000 BC)
+                 (11000 BC)                                                                  50                    100               10
+                                                                                                                               (1600 BC)                                                            1 (500 AD)
+
+                                                                                                                                      10 (1600 BC)
+
+
+                                                                                                                                                      10                                            Marquesas Is.
+                                                                                                                                                     (1600 BC)                                           (300 AD)
+                                                                                                                                                                                                            1
+                                                                                                                         5            5
+                                                                                                      1 (400 AD)                                                                      Society Is.
+                                                                                                                                                                                                       Easter Is.
+
+                                                                                                                                                                        1 (1000 AD)
+
+                                                                Towns Per Country in Each Continent
+                                                        Africa        25 Greenland 5 Hawaii             23
+                                                                                                                                                                    1 (1400 AD)
+                                                        Eurasia       46 Indonesia 26 Easter Island      2
+                                                        North America 28 Australia    4 New Zealand     11                                            New Zealand           Chatham Is.
+                                                        South America 21 Oceania      8 Chatham Islands 4
+
+
+
+Supplementary Figure 1: Geography and migration routes of the simulated model. Arrows denote ports and the
+adjacent numbers are their steady migration rates, in individuals per generation. If given, the date in parentheses
+indicates when the port opens. Upon opening, there is usually a first-wave migration burst at a higher rate, lasting one
+generation.
+
+
+more liberal model reported in the paper, which has five                                         advance, and, because the rate of migration to new coun-
+times this rate of inter-country migration, is still quite con-                                  tries is typically very low, individual migrants will usually
+servative in this respect.                                                                       find themselves isolated and unable to reproduce. There-
+   Intercontinental migration takes place through ports.                                         fore, the pioneers would tend to die off and it could take
+Ports lead from a source country in one continent to a des-                                      quite some time for them to gain a foothold. The result
+tination country in another. The rate of migration through                                       is that the earliest migrants into the Americas and Ocea-
+a port can be regulated and monitored and is expressed                                           nia would not spread out evenly but would tend to cluster
+in terms of migrants per generation. In most of the sim-                                         around the port countries, only advancing once the pop-
+ulations, the majority of the sims using a port are born                                         ulation there reached sufficient density. It may take cen-
+locally, in its source country, while a proportion of port                                       turies before a sustainable population could take hold on
+users, governed by the NonLocalPortProb parameter, are                                           a remote island.
+drawn from random countries within the continent, in-                                               Therefore, in order to avoid this problem, any sim who
+cluding the source country. These typically account for                                          reaches an uninhabited town is essentially cloned and five
+5% to 20% of the port users.                                                                     more sims, of random sex, are created to join him or her.
+                                                                                                 These new sims are given the same parents so the rate of
+   It is often the case in modern times, and presumably
+                                                                                                 lineage spread is minimally affected. This may be a rea-
+throughout history, that immigrants to a new continent
+                                                                                                 sonable assumption, given that most organized pioneer-
+will gravitate towards a sub-community of fellow immi-
+                                                                                                 ing groups were probably quite closely related. With any
+grants who share the same cultural or linguistic back-
+                                                                                                 luck, this new colony will be a sustainable, albeit incestu-
+ground. The result is a delay in the exchange of lineages
+                                                                                                 ous, breeding population. Additionally, newly colonized
+between the immigrants and hosts. This is simulated in
+                                                                                                 countries will usually have considerably higher than aver-
+the model by having new immigrants initially choose from
+                                                                                                 age population growth rates, as discussed in Section 5
+one of five towns, out of up to 46, in the destination coun-
+try. This set of towns is dependent on the source country
+from which the migrant came. As a result, immigrants 4 Migration Details
+with similar origin will tend to cluster together, though
+they will not be entirely segregated.                        The simulations typically begin in the year 20000 BC,
+   The migration choices of individual sims in the model at which point the populated areas only include Africa,
+are independent. However, there is a problem when a port Eurasia, Indonesia (including New Guinea), and Aus-
+opens to a previously uninhabited continent. Pioneers to tralia. Some of the inter-continental ports are already open
+this new territory cannot organize a sustainable colony in at the start of the model and remain at a fixed migration
+
+                                                                                             3
+ROHDE , O LSON , & C HANG                  R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+rate, in terms of the expected number of sims per gen-              diffused throughout North America and into South Amer-
+eration traveling in each direction. The ports are shown            ica over the span of one or two thousand years. Much
+as arrows in Supplementary Figure 1, labeled with these             later, in 2500 BC, an additional port opens between Baf-
+migration rates. Between Africa and Eurasia, there are              fin Island and Greenland, to simulate the advance of Pre-
+ports connecting modern-day Morocco and Spain (100                  Dorset or Independence I Inuit, whose earliest northern
+sims/generation), Tunisia and Italy (100 s/g), Egypt and            Greenland sites have been dated to 2400 BC (Arutiunov
+Israel (500 s/g), and between Ethiopia and Yemen (50                & Fitzhugh, 1988; Grønnow & Pind, 1996).
+s/g), providing several points of contact. Other static ports           The Polynesian colonization of the Pacific islands is be-
+include a pair between Thailand and Malaysia (100 s/g),             lieved to have had its source in the expansion of the Ta-
+and from the tip of Indonesia (Timor) to Arnhem Land and            p’en-k’eng culture from Taiwan into the Philippines and
+from New Guinea to Cape York, both with rates of just 5             later into Indonesia. This was followed, around 1600 BC,
+s/g. Aside from those already mentioned, the remainder              by the fairly rapid spread of the Lapita culture to Microne-
+of the ports in the model only open at particular points in         sia and Melasia and then eastward throughout Polyne-
+time, indicated in Supplementary Figure 1 by the dates in           sia (Diamond, 1997; Cavalli-Sforza, Menozzi, & Piazza,
+parentheses.                                                        1994). This is simulated in the model by the opening of
+   The migration rates used in this model are not based on          a direct port between Taiwan and the Philippines in 3000
+firm historical data, because such information is, for the          BC, with an initial burst of 1000 migrants, settling to an
+most part, unknown (Jorde, 1980). They are based almost             exchange of 10 s/g. In 1600 BC, three more ports open,
+entirely on estimates, loosely taking into account prox-            from the Philippines to the Mariana islands and Microne-
+imity, population density, and available seafaring technol-         sia, and from New Guinea to the Solomons.
+ogy. Without a firm basis in fact, an attempt was made                  Most of the other inhabitable Pacific islands are then
+to err on the side of conservatism. Some of the migration           colonized via the standard inter-country migration mecha-
+rates may be considerably smaller than they should be,              nism. At this early stage, assuming a ChangeCountryProb
+and many routes are undoubtedly missing. Some readers               of 0.05%, the most populous of the islands produce about
+will disagree with particular details of the timing, loca-          3 emigrants per generation, most of whom settle in neigh-
+tion, and migration rate of these routes. Greater accuracy          boring islands. At this rate, it takes about 600 years for
+will certainly improve the quality of the results generated         the majority of the island groups to be reached. Note that
+by the model and our confidence in them. However, expe-             the inter-country migration mechanism does not only sup-
+rience suggests that its results are quite stable and insen-        port the initial population spread but also the continuous
+sitive to all but the most significant changes.                     exchange of people between neighboring islands. This is
+   The port between the eastern tip of Siberia (Chukotka)           consistent with the recent view that early Polynesian soci-
+and Alaska opens in the year 12000 BC. There contin-                eties were not entirely isolated (Terrell, Hunt, & Gosden,
+ues to be scientific debate over the date of the first human        1997), and yet the rate of long-distance migration is so
+arrival in North America, but this seems to fall at about           low that it would not seem to contradict the views of crit-
+the median of suggested dates. As with most other new               ics who argue that such contacts were probably very rare.
+ports, this one begins at a higher rate to create an ini-               Some of the more remote islands are not colonized un-
+tial wave of migrants. In the first generation, there are           til much later, including Easter Island (Rapa Nui), Hawaii,
+about 100 migrants from Chukotka to Alaska, with 10 in              New Zealand, and the Chatham Islands, which are treated
+the reverse direction. Subsequently, the port rate remains          in the model as separate continents. Easter Island is
+at 10 s/g in both directions. A continuous, low rate of             reached from the Marquesas Islands in 300 AD, with an
+contact between Siberia and Alaska following the close              initial wave of 50 migrants followed by a steady exchange
+of the Bering land bridge is supported by the available             of just 1 per generation. Hawaii is reached from the Mar-
+archaeological evidence. “It would appear. . . that Bering          quesas in 500 AD, with an initial wave of 200 migrants,
+Strait was never a hindrance to the passage of materials            although there is some question as to whether the first
+and ideas among local populations living along both its             colonizers might have come from Tahiti or the Cook Is-
+shores,” (Arutiunov & Fitzhugh, 1988, pg. 129). It seems            lands. Meanwhile, in 400 AD, migrants begin traveling
+reasonable to assume that this exchange of technology               from Borneo to Madagascar, with an initial wave of 100.
+and culture was accompanied by, and perhaps driven by, a            Although there is also some question about the source and
+gradual exchange of people between the two continents.              date of the first inhabitation of New Zealand, it is settled
+   One thousand years after the first migrants enter North          in the model from the Society Islands in 1000 AD with an
+America, ports open between Panama and Columbia (50                 initial wave of 200 migrants. The last place to be popu-
+s/g) and between the Caribbean islands and Venezuela (10            lated is the Chatham Islands, reached from New Zealand
+s/g). These do not have an initial migration burst, as it is        in 1400 AD by a wave of 100 migrants.
+assumed that the earliest inhabitants would have gradually              Southern Greenland is known to have been colonized
+
+                                                                4
+ROHDE , O LSON , & C HANG                  R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+by Vikings from Iceland in 985 AD. They were visited               distance, with higher density populations because of the
+regularly for several hundred years and are thought to             greater number of migrants. It is important, therefore, that
+have died out or been assimilated by the Inuit sometime            the model take into account differing population density
+before 1500. In the model, a port opens from Iceland to            throughout the world.
+Greenland in the year 1000, with 1000 initial inhabitants             The roman numbers in Supplementary Table 1 give the
+followed by 100 more per generation until 1400. There is           population estimates in each of the modeled “continents”
+no migration in the reverse direction because of the likeli-       at various points in time. These numbers are based pri-
+hood that no Inuit reached Iceland or other parts of Europe        marily on Table 2.1.2 of Cavalli-Sforza, Menozzi, and
+during the time period in question.                                Piazza (1994), which was itself adopted from Biraben
+   After 1500 AD, several additional large ports, not              (1980), as well as on other estimated populations found
+shown in Supplementary Figure 1, are opened to simulate            throughout their book. Other values were taken from var-
+colonization of the Americas and elsewhere. These in-              ious sources or were interpolated or extrapolated as nec-
+clude migration routes between Spain and Peru, Mexico,             essary. The earliest values were set to achieve the desired
+and the Caribbean, and between Portugal and Brazil. In             overall world population with a gradually increasing pro-
+1600, ports open from England to the eastern U.S., from            portion of inhabitants in Eurasia relative to Africa.1
+France to eastern Canada, from Spain, France and west                 Due to computational constraints, it was not possible to
+Africa to the southern U.S., and from west Africa to the           simulate world populations much larger than 60 million
+Caribbean and Brazil. In 1700, a port opens from Den-              sims. Therefore, natural-size populations were used until
+mark to Greenland and in 1800 many more ports open,                the population reached 50 million, which occurs around
+including various ones from Europe and China to the U.S.,          the year 1000 BC. Reduced populations were used there-
+from England to South Africa, Australia, India, and New            after to achieve a maximum world population of 55 mil-
+Zealand, and from the western U.S., China, and Japan to            lion. If the population is reduced after the death of the
+Hawaii. Most of these ports are quite substantial, with            MRCA, it should have little effect on the results because
+rates between 1,000 and 5,000 immigrants per generation            this growth will not necessarily alter the percentage of the
+in the primary direction of colonization, with 100 to 200          population descending from that ancestor, which is the
+in the opposite direction. As discussed in Section 5, the          primary determinant of the rate of spread of his or her lin-
+first European migrations to North and South America are           eage. If anything, smaller populations may result in less
+coincident with a significant decline in the size of the na-       recent MRCAs because of the reduced intra-continental
+tive populations due to disease.                                   migration. So it is hoped that the population cap in this
+   In order to model generally increased mobility, the             model will not lead to overly recent estimates.
+NonLocalPortProb was gradually increased towards the                  A straightforward approach to limiting the world popu-
+end of the simulation. A higher NonLocalPortProb per-              lation would be to scale the population in every continent
+mits more sims from outside of the source country to use a         by the same factor. In the year 1970, this would require
+port, increasing the overall frequency of long-distance mi-        scaling the population by a factor of 1/68, from 3.75 bil-
+gration. In most of the simulations, this parameter starts         lion to 55 million. However, this may have a serious im-
+at 5%, but increases to 20% in the year 1500 AD, 50%               pact on the small continents. The population of the aver-
+in 1600, 75% in 1700, 85% in 1800, and 90% in 1900.                age Greenland town would be reduced from 5,600 to 82,
+Smaller increases are used for the more conservative mod-          while the population of the Chatham Islands would be re-
+els. The ChangeTownProb also increases in recent cen-              duced from 1,000 to 15. These changes would force such
+turies from an initial value of 5% to 10% in 1700 and 20%          populations below the lowest sustainable level of a few
+in 1900, with greater increases for the simulations with a         hundred sims and would have a serious impact on the ef-
+baseline of 10%. The ChangeCountryProb likewise in-                fective migration rates out of the small countries. With a
+creases to simulate greater mobility, doubling in the years        ChangeCountryProb of 0.01%, a country of 200,000 peo-
+1500, 1750, and 1900.                                              ple can expect a sim to emigrate every 2.6 years. If the
+                                                                   population is reduced by a factor of 10, the expected delay
+                                                                   between sims would increase to 26 years, a significant but
+5 Population                                                       not necessarily detrimental change. However, if a coun-
+                                                                   try’s population is scaled from 20,000 to 2,000, the ex-
+Human population density differs throughout the world.             pected delay between emigrants would increase from 26
+Historically, this can be attributed to such factors as cli-
+                                                                       1 The final numbers in Supplementary Table 1 are based on data from
+mate, disease, and the methods and success of food pro-
+                                                                   1970. However, in the model, these were used to determine the year
+duction. These differing densities are likely to have a            2000 population targets. The approximate doubling of the world pop-
+significant impact on the distribution of common ances-            ulation between 1970 and 2000 should have little or no effect on the
+try. Lineage will tend to spread faster, as a function of          outcome.
+
+
+                                                               5
+ROHDE , O LSON , & C HANG                 R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+
+Supplementary Table 1: Continental populations, in thousands, at various points in time. The roman numbers are
+estimates of the true populations. The italic numbers below them are the rescaled values used in the simulations to
+achieve a maximum world population of 55 million.
+  Continent   20K BC 15K BC 10K BC 5K BC 2K BC 1K BC 500 BC 1 AD 500 AD     1000   1250   1500   1750    1970
+  Eurasia        1230   2030   2850 3350 18700 38800 125000 217000 158000 193000 323000 320000 629000 2722000
+                 1230   2030   2850 3350 18700 38800 43979 44288 40251 38814 38513 34170 41655          37307
+  Africa          670    870     950 1100 3220 5290 17000 26000 31000 39000 58000 87000 104000 353000
+                  670    870     950 1100 3220 5290    6735   6371   8474   8434   7737   9474   7880    6192
+  S. America        0       0     50   200 1500 3000   4000   5000   8000 12000 23000 40000 15000 283000
+                    0       0   50.0   200 1500 3000   1882   1679   2556   2925   3271   4435   1876    4234
+  N. America        0       0     50   200 1000 1500   2000   3000   5000 10000 20000 35000      5000 228000
+                    0       0   50.0   200 1000 1500   1348   1581   2293   3195   3755   4862   1733    4639
+  Indonesia        50     50      50   100   500 1000  1000   2000   3000   5000   8000 12000 16000 119000
+                 50.0    50.0   50.0   100  500 1000     545    689   995   1227   1215   1462   1340    1788
+  Australia        50     50      50    50    70  100    100    100    100    100    200    250    250  20000
+                 50.0    50.0   50.0  50.0 70.0   100   66.1   59.5   61.6   59.2   81.2   88.2   83.0    317
+  Oceania           0       0      0     0     0  300  1000   1000   1000   1000   2000   3000   3000   19000
+                    0       0      0     0     0  300    439    329    364    324    381    449    366     430
+  New Zeal.         0       0      0     0     0    0       0      0      0      2     50   100    150   3000
+                    0       0      0     0     0    0       0      0      0    1.9  18.6   24.9   26.3    53.8
+  Hawaii            0       0      0     0     0    0       0      0      0     20     50   100    200     800
+                    0       0      0     0     0    0       0      0      0  12.3   19.1   25.5   30.3    30.7
+  Greenland         0       0      0     0    10   10     10      10    10     15      15    20     25      56
+                    0       0      0     0  10.0 10.0     6.5    5.9    6.1    7.5   6.9     7.8    8.1    9.0
+  Chatham Is.       0       0      0     0     0    0       0      0      0      0      0      2      2       1
+                    0       0      0     0     0    0       0      0      0      0      0    1.4    1.4     0.8
+  Easter Is.        0       0      0     0     0    0       0      0      2      5     10     10      2       0
+                    0       0      0     0     0    0       0      0    1.2    2.0    2.5    2.4    1.1       0
+  Total          2000   3000   4000 5000 25000 50000 150110 254110 206112 260142 434325 497482 772629 3747860
+                 2000   3000   4000 5000 25000 50000 55000 55002 55001 55001 55000 55002 55000          55001
+
+
+
+
+to 260 years. This is likely to have a much more profound     are only scaled down from 1000 to 800 sims.
+effect on the resulting rate of lineage spread.                  The scaled population values cannot be strictly en-
+   Thus, a uniform scaling of population sizes will tend to   forced in the model, but merely serve as targets, which
+have a greater impact on the small towns, countries, and      the simulator attempts to achieve by making small ad-
+continents. To avoid this problem, the estimated conti-       justments to the birth rate in each continent. However,
+nental population sizes were scaled in the model in such      the growth rate of the population is not always the same
+a way that more of the impact falls on the more densely       throughout the continent. Diamond (1997) has noted that
+populated continents. The actual scaling was done with        colonists to virgin lands are likely to experience higher
+the following formula:                                        than average population growth rates, presumably due to
+                                                              a lack of competition for resources. This is simulated
+                            K PTnn + 1000                     in the model using a population balancing mechanism by
+                  Sn = P n P n
+                                                              which smaller towns will have higher than average growth
+                              Tn + 1000
+                                                              rates. The formula for the average number of children per
+Pn is the full estimated population of continent n, Sn is woman, Cc , in country c is:
+its scaled down population, and Tn is the number of towns                                           
+                                                                                      Cn        P Cn
+in the continent. Therefore, PTnn is the average town popu-                    Cc =         1+
+lation, a measure of population density. K is the scaling                              2         Pc
+factor, which is adjusted until the overall scaled popula- Cn is the desired number of children per woman for the
+tion of the world reaches the desired level of 55 million. continent as a whole, which is determined by the popula-
+The italicized values in Supplementary Table 1 give the tion growth targets. P Cn is the average current popula-
+scaled populations that were actually used in the model. tion per inhabited country in the continent, while Pc is the
+As a result of this formula, the year 1970 population of population of country c. As a result of this formula, the
+Eurasia is scaled by a factor of 73, from 2.7 billion to 37.3 overall weighted average number of children per woman
+million. The population of the smaller continents are re- is still equal to Cn , but the birth rate will be higher in the
+duced to a lesser extent: North America by a factor of 49 less densely populated countries, up to a maximum bound
+and Hawaii by a factor of 26, while the Chatham islands of 4 children per woman.
+
+                                                              6
+ROHDE , O LSON , & C HANG                   R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+   In order to simulate the dramatic reduction in native             6 Finding common ancestors
+American populations as a result of European-introduced
+diseases (Stannard, 1992), the populations of these conti-           A simulation with a maximum population of 50 million
+nents were scaled back starting in the year 1400. The pop-           sims will involve a total of approximately 1.2 billion sims
+ulation targets shown for North and South America under              over its course. As the model runs, it generates files con-
+the year 1500 in Supplementary Table 1 were actually the             taining the vital statistics of each sim, including his or her
+targets used for 1400. At that point, the birth rate was re-         parents, sex, birth and death years, and place of birth, typ-
+duced, causing the loss of much of the native population.            ically totaling about 60 gigabytes of compressed data per
+The rate of this decline reached its peak around the year            trial. Although running the simulation is relatively easy,
+1500, as Europeans began to arrive. The net effect of this           analyzing this genealogical data to identify the common
+was somewhat greater than intended, resulting in the loss            ancestors presents a significant computational problem.
+of 97% of North Americans and 93% of South Americans                    Let us refer to all of the sims alive in the year 2000,
+before the populations began to recover in 1570. Diamond             when the simulations end, as living sims. A true com-
+estimates that the actual decline may have been as large as          mon ancestor (CA) is someone who is an ancestor of all
+95%. It is unlikely that the more severe decline in North            living sims. A straightforward search for common ances-
+America will have a noticeable effect on the results of the          tors would start with the living sims and work backwards
+simulation.                                                          in time, tracking for every other sim which of the living
+   Because the population density varies between conti-              sims are his or her descendants. These descendants are the
+nents, the number of towns per country was adjusted to               union of all descendants of his or her children. Tracking
+produce towns of reasonable average size. These counts               these descendants would be fairly simple, except that it
+are given in Supplementary Figure 1. In the year 1500                requires memory proportional to the square of the number
+AD, the primarily agricultural continents have approxi-              of living sims. With a maximum population of 50 mil-
+mately 4,000 inhabitants per town. The primarily non-                lion, this would involve the computation and storage of
+agricultural continents, including North America, Aus-               over 300 terabytes of information.
+tralia, Greenland, and Easter Island had approximately                  Therefore, finding the common ancestors is not
+2,000 inhabitants per town, while the Chatham Islands                tractable using a straightforward approach. However, a
+had 500. Overall, the model contains 497 countries and               method was developed to zero in on the common ances-
+15,059 towns.                                                        tors using an initial approximation followed by a series
+                                                                     of refinements. This process begins by tracking the an-
+                                                                     cestry not of all living sims, but of a small, randomly se-
+5.1 Initialization                                                   lected subset of them. Depending on the available com-
+                                                                     puter memory, there are typically between 192 and 512 of
+There is one remaining aspect of the model to be de-                 these individuals, who are known as tracers. By working
+scribed, which is its method of initialization. Some initial         backwards through the records, the ancestry of these trac-
+sims are needed in order to get things going. A simple ap-           ers is determined. This is done by computing, for every
+proach might be to create all of the initial sims in the same        other sim, a bit vector in which the ith bit is turned on if
+year. However, in that case, their children would form a             that sim is an ancestor of the ith tracer. Aside from the
+baby boom and it would take some time for the age dis-               fact that the ith tracer automatically has his or her own bit
+tribution within the population to stabilize. Unless that            turned on, a parent’s bit vector will be the bit-wise dis-
+stable age distribution is known in advance, there will al-          junction of his or her children’s vectors. These bit vectors
+ways be some instability introduced by the creation of the           still present a heavy memory burden, but can be handled
+initial people.                                                      more efficiently by storing only the unique vectors.
+   Therefore, the simulation actually begins 100 years be-              If a sim is not an ancestor of every one of the tracers,
+fore the desired start date. An initial set of sims is gen-          that sim could not possibly be a common ancestor (CA).
+erated, each in a random town and each born at a random              However, if a sim is a common ancestor of all of the trac-
+time within a 40-year window. The model is then run as               ers, there is a high probability that the sim is an ancestor
+usual, with the initial sims starting to produce offspring.          of a large proportion of the living sims. Such ancestors are
+Although the population does not have a natural age pro-             referred to as potential common ancestors (PCAs). Unfor-
+file initially, as there are no old people, it quickly settles       tunately, it is generally the case that the most recent PCAs
+into a near-normal distribution within the first 100 years.          that are found in this first backward phase are not actu-
+The population will roughly double during these first 100            ally true CAs. Therefore, this superset of the CAs must
+years as fewer people die of old age than are born. Thus,            be refined.
+the size of the initial population is adjusted to achieve the           The next step is to start with a set of the most re-
+desired level at the end of the 100-year period.                     cent PCAs and trace their lineage forward through time.
+
+                                                                 7
+ROHDE , O LSON , & C HANG                    R ECENT COMMON ANCESTRY OF ALL LIVING HUMANS , S UPPLEMENT B
+
+
+This is done in much the same way that descendancy was                in which the MRCA is found is nearly always the correct
+traced in the backward phase—a sim’s ancestors are the                one, or quite close to it. This can be verified with addi-
+disjunction of his or her parents’ ancestors. In this case,           tional refinement steps, which generally lead to no further
+we eventually determine which of the most recent PCAs                 change in the IA point.
+is an ancestor of each of the living sims. If one of the                 The models were simulated and analyzed on 2.7 GHz
+PCAs was an ancestor of all of the living sims, then we               Pentium 4 workstations with 1 to 2 GB of RAM. Actually
+are guaranteed to have found the true MRCA. Otherwise,                running the simulation requires about three hours, while
+a new set of tracers is chosen and a second backward pass             the process of finding the common ancestors requires five
+is performed to refine the set of PCAs.                               to ten hours.
+   Selecting the new set of tracers randomly would help
+a little bit, but not much. A more effective approach is
+to try to find the sims who are difficult to reach, meaning           References
+that they descend from the fewest number of the PCAs.                 Adams, J. W., & Kasakoff, A. B. (1976). Factors underlying
+We also need to find a diverse set of tracers. If they are all             endogamous group size. In C. A. Smith (Ed.), Regional
+difficult to reach because they live in the same place, the                analysis, vol. 2, social systems (pp. 149–173). New York:
+use of more than one as a tracer would be redundant. In                    Academic.
+order to satisfy these constraints, the tracers are selected          Arutiunov, S. A., & Fitzhugh, W. W. (1988). Prehistory
+sequentially, with the next tracer chosen being the living                  of Siberia and the Bering Sea. In W. W. Fitzhugh &
+sim with the highest score, defined as follows:                             A. Crowell (Eds.), Crossroads of continents: Cultures of
+                        X − x P x                                          Siberia and Alaska (pp. 117–129). Washington, D.C.:
+               scorei =     2    p,i
+                                       t∈T
+                                            p,t
+                                                                            Smithsonian Institution Press.
+                        p∈P
+                                                                      Biraben, J.-N. (1980). An essay concerning mankind’s evolu-
+   In this equation, i is the sim being considered as a pos-                tion, population. Selected papers.
+sible tracer. P is the set of PCAs whose descendants were             Cavalli-Sforza, L. L., Menozzi, P., & Piazza, A. (1994). The his-
+tracked. The indicator variable xp,i is 1 if sim i is not a de-              tory and geography of human genes (abridged). Prince-
+scendant of PCA p, and 0 otherwise. T is the set of tracers                  ton, New Jersey: Princeton University Press.
+that have been selected thus far. This method essentially             Diamond, J. (1997). Guns, germs, and steel: The fates of human
+balances the number of new tracers that are not descended                  societies. New York: W. W. Norton & Company.
+from each of the PCAs, thus increasing the diversity of the           Fix, A. G. (1979). Anthropological genetics of small popula-
+new tracers.                                                                tions. Annual Review of Anthropology, 8, 207–230.
+   Once these tracers have been chosen, their ancestors are
+                                                                      Grønnow, B., & Pind, J. (1996). The Paleo-Eskimo cultures of
+found as in the first step. In this case, sims are only identi-
+                                                                           Greenland: New perspectives in Greenlandic archaeol-
+fied as PCAs if they are ancestors of all of the new tracers               ogy, Papers from a symposium at the Institute of Archae-
+and all of the original tracers. For this purpose, the prior               ology and Ethnology, University of Copenhagen, 21-24
+PCA-status of every sim is stored using a compressed run-                  may, 1992. Danish Polar Center Publications No. 1.
+length encoding. The most recent PCAs are once again
+                                                                      Jorde, L. B. (1980). The genetic structure of subdivided popula-
+selected and their lineages traced forward through time. It                  tions: A review. In J. H. Mielke & M. H. Crawford (Eds.),
+is usually the case that one of these new PCAs is actually                   Current developments in anthropological genetics: Vol. 1
+a CA, which means we have found the true MRCA. Oc-                           (pp. 135–208). New York: Plenum Press.
+casionally, an additional set of difficult tracers is required,
+                                                                      Pletcher, S. (1999). Model fitting and hypothesis testing for age-
+with one more backward and forward phase.                                    specific mortality data. Journal of Evolutionary Biology,
+   Working backwards in time from the date of the                            12, 430–439.
+MRCA, the proportion of CAs in the population increases
+                                                                      Stannard, D. E. (1992). American holocaust: Columbus and the
+gradually until, eventually, everyone is either a CA of all
+                                                                            conquest of the new world. New York: Oxford University
+of the living sims or is the ancestor of none of them, and                  Press.
+is therefore extinct. Thus, a point will be reached at which
+                                                                      Terrell, J. E., Hunt, T. L., & Gosden, C. (1997). The dimensions
+100% of the non-extinct sims are CAs. In other words,
+                                                                             of social life in the pacific: Human diversity and the myth
+everyone living at the end of the similation will share the
+                                                                             of the primitive isolate. Current Anthropology, 38, 155–
+same set of ancestors who lived at that point. This is what                  195.
+we refer to as the identical ancestors, or IA, point. Al-
+                                                                      U.S. National Office of Vital Statistics. (1956). Death rates
+though this successive refinement approach does find the
+                                                                            by age, race, and sex, United States, 1900–1953, Vital
+true MRCA, it does not necessarily find the true IA point,
+                                                                            Statistics—Special reports vol 43, no 1. Washington,
+only the point at which everyone is a potential CA. How-                    D.C.: U.S. Government Printing Office.
+ever, the IA point that appears in the same backward phase
+
+                                                                  8
+

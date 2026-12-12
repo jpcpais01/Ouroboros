@@ -1,0 +1,5 @@
+N 100 reps 2000 T_IAP mean 23.06 +- 0.05  median 23.0  min 19 max 38  (2s)
+N 300 reps 1000 T_IAP mean 27.74 +- 0.07  median 27.0  min 23 max 47  (3s)
+N 1000 reps 600 T_IAP mean 32.69 +- 0.09  median 32.0  min 29 max 43  (10s)
+N 3000 reps 300 T_IAP mean 37.14 +- 0.12  median 37.0  min 33 max 44  (63s)
+N 10000 reps 120 T_IAP mean 42.05 +- 0.20  median 42.0  min 39 max 50  (531s)

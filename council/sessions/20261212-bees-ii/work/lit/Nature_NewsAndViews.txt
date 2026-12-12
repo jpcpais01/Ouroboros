@@ -1,0 +1,173 @@
+30.9 n&v 515 MH     24/9/04     5:41 pm      Page 518
+
+
+
+
+        news and views
+        Human evolution                                                                                        in around 3,000 BC, the first person you
+                                                                                                               would have met would probably have been
+        Pedigrees for all humanity                                                                             your ancestor! A considerably more detailed
+                                                                                                               model, which describes population density
+        Jotun Hein                                                                                             within continents, the opening of ports and
+                                                                                                               more,does not change these estimates much.
+        Simulations based on a model of human population history and                                               The main weakness in the models comes
+        geography find that an individual that is the genealogical ancestor                                    from migration. As the authors point out, if
+        of all living humans existed just a few thousand years ago.                                            one region is totally isolated (something that
+                                                                                                               they do not simulate), with no migrants con-
+                   riting on page 562 of this issue,      because of the simplicity of the underlying
+
+        W
+                                                                                                               necting it to other subpopulations, then the
+                   Rohde, Olson and Chang1 address        models. Key missing factors are geography            universal ancestor must logically have lived
+                   a simple but fascinating question:     (which influences population structure) and          before the period of isolation began. Only
+        how far back in time must we go to find           history (which affects population growth),           after that period ends would the dates for
+        an individual who was the ancestor of all         and these are the ingredients that Rohde et al.      the universal ancestor become less distant.
+        present-day humans? After a little considera-     have taken seriously to arrive at more credi-        Because of the effects of isolation, had we
+        tion, the existence of such an individual (the    ble estimates of the time back to the universal      been living in 1700, say, and tried to work out
+        ‘universal ancestor’ or, as the authors put it,   and identical ancestors.                             when our universal and identical ancestors
+        our ‘most recent common ancestor’) should             The authors carried out simulations              lived, the answers would have been further
+        not surprise: I have two parents, four grand-     based on several scenarios,incorporating dif-        back in time than the answers we obtain now.
+        parents, and the growth in the population of      ferent degrees of population growth and dif-         Tasmania, for instance, was conceivably
+        my ancestors is close to exponential as I trace   ferent degrees of isolation of subpopulations,       completely isolated at the time, and probably
+        them back in time. This is true for anybody’s     with occasional migration linking these sub-         had been for millennia; this would therefore
+        ancestors, and there must soon be an overlap      populations. The authors’ first model is rela-       have pushed back the dates for universal and
+        between the ancestors of two or more ran-         tively simple and includes up to ten large sub-      identical ancestry. So uncertainties about
+        domly chosen individuals (Fig.1).                 populations, which exchange just one pair of         population structure introduce uncertainty
+            In simplified models, which assume ran-       migrants per generation. In one set of esti-         into the proposed dates.
+        dom mating, the average number of genera-         mates based on this model, the mean time                 The genealogical questions addressed by
+        tions back to a universal common ancestor         back to the universal ancestor is 2,300 years        Rohde et al. are distinct from questions
+        has been estimated2–4 to be around log2n,         (76 generations, assuming a generation time          about the history of our genetic material. In
+        where n is the population size. So if, for        of a bit less than 30 years) and to the identical    models that trace genetic material back in
+        instance, the present-day population were to      ancestors it is 5,000 years (169 generations)        time, any given nucleotide position in our
+        consist of 1,000 people, the average number       — the time of Aristotle and the first pyra-          genomes can eventually be found in a single
+        of generations back to the universal ancestor     mids, respectively. The latter date is especially    individual and on a single chromosome.
+        would be log2(1,000) — about 10 genera-           startling:had you entered any village on Earth       Thus, being in the pedigree of all of humanity
+        tions. For populations of size 106, or the
+        present human population of size 6109, it
+        would be 20 or 33 generations, correspon-
+                                                                                          11
+        ding to 500 or a bit more than 800 years,
+        respectively (assuming a generation time of                                       10
+        25 years). This is surprisingly recent.                                            9
+            And an even more surprising conclusion                                         8
+                                                                  Number of generations
+
+
+
+
+        from such models is that, only a little farther
+                                                                                           7
+        back in time, a large fraction of the popula-
+        tion will be the ancestors of everybody alive                                      6
+        today. The remaining individuals back then                                         5
+        will be the ancestors of no one. As Rohde et                                       4
+        al.1 describe it, “When genealogical ancestry
+                                                                                           3
+        is traced back beyond the [universal ances-
+        tor],more and more people in earlier genera-                                       2
+        tions become ancestors of the [whole] pre-                                         1
+        sent-day population”. At a certain point in              Now 0
+        history (the ‘identical ancestors’ point),
+        people can be divided into two groups: either
+        they are common ancestors of all present-
+        day humans, or their lineages have died           Figure 1 Searching for our universal common ancestor. The figure shows how the number of
+        out. Being the ancestor of only some living       ancestors of two people alive today builds up in a manner that is close to exponential. Because the
+        humans is not an option. At this point,           human population has a finite size, however, we do not need to go back many generations before we
+        Rohde et al. say, “everyone alive now had         find an ancestor that is common to both people. The same applies in searching for the ancestor of all
+        exactly the same ancestors”. In the simplest      living humans (universal ancestors are represented as grey balls). In simplified models, the expected
+        model, the fraction of ‘ancestors-of-all’ is      time back to this universal ancestor is log2n, where n is the population size. If we were to trace not
+        about 80%, and in most estimates so far, the      both parents of each individual, but only one random parent for each (thick lines), we would in
+        time back to the ‘identical ancestors’ point is   effect be tracing the history of gene variants (alleles). In standard models, the number of generations
+        a bit less than twice the number of genera-       back to the common ancestor of a particular allele will be of the order 2n, which is much longer ago.
+        tions back to the first universal ancestor.       If we trace the history of genomes, not genes, recombination would complicate matters; this genetic
+            These estimates are not only astonishing,     ‘shuffling’ ensures that each child does not inherit exactly the same genomic information as its
+        however; they are also unrealistically low,       siblings, and means that the genealogical relationship of different genome segments can be different.
+
+        518                                                                                             NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+                                                                   ©2004 Nature Publishing Group
+30.9 n&v 515 MH     24/9/04        5:41 pm        Page 519
+
+
+
+
+                                                                                                                                          news and views
+
+
+
+
+                                                                                                                                                                                                  NASA/GSFC/LARC/JPL, MISR TEAM
+         Global change
+
+         Glacial pace picks up
+         When a huge chunk of Antarctic ice         shelves might affect glacier flow        reflected in their thickness: higher
+         shelf broke up in 2002, it provided        from the continental interior.           flow rates stretch and thin the ice, in
+         dramatic pictures (see right) for the           Two groups now report their         these cases yielding estimated rates
+         world’s press and a control experiment     results of satellite-tracking glacier    of thinning of tens of metres per year.
+         for researchers. The ice shelf,            behaviour in the region (E. Rignot et         The main implication is that ice
+         Larsen B, is a floating extension          al. and T. A. Scambos et al. Geophys.    shelves act as a restraint on glacier
+         of the ice of the Antarctic peninsula.     Res. Lett. 10.1029/2004GL020697;         flow. This conclusion was by no
+         The collapse of a substantial part of      10.1029/2004GL020670). They              means obvious. Earlier, theoretical
+         it — more than 3,000 km2 — was             found that five glaciers flowing into    studies gave conflicting results; and            a worrying one as far as larger ice
+         attributed to increasing temperatures      the area formerly buttressed by the      there are also possible confounding              shelves and glaciers are concerned
+         and released shoals of icebergs into       ice shelf all accelerated at various     factors, such as water, produced by              — is that a feedback system could
+         the Weddell Sea. But a southerly           times, whereas two farther south,        seasonal melting of surface ice, acting          kick in, accelerating glacier melting
+         remnant remained in place, enabling        which ran into the remnant ice shelf,    as a lubricant at the glacier base.              and producing significant rises in
+         ideas to be tested about how ice           did not. Speed of glacier flow is also        A prospect for the future — and             sea level.                  Tim Lincoln
+
+
+
+        does not imply that an individual makes                  exploring properties of population models7.              Jotun Hein is in the Department of Statistics,
+        a significant genetic contribution to the                Many interesting questions lie ahead. For                University of Oxford, 1 South Parks Road,
+        present population. In fact, that individual             instance, how much genetic material (if any)             Oxford OX1 3TG, UK.
+        might have contributed nothing. This dis-                did the universal ancestor pass on to the                e-mail: hein@stats.ox.ac.uk
+        tinction is also illustrated by ‘mitochondrial           present population? What about that for a                1. Rohde, D. L. T., Olson, S. & Chang, J. T. Nature 431, 562–566
+        Eve’ — the woman who purportedly lived                   non-universal ancestor from the same time?                  (2004).
+                                                                                                                          2. Kammerle, K. J. Appl. Prob. 27, 880–885 (1989).
+        hundreds of thousands of years ago and                   In the idealized models, how far back would              3. Chang, J. Adv. Appl. Prob. 31, 1002–1026 (1999).
+        carried mitochondrial genes that are ances-              one have to go to find a single couple                   4. Derrida, B., Manrubia, S. C. & Zanette, D. H. J. Theor. Biol. 203,
+        tral to all present mitochondrial genes. In              who are the lone ancestors of everybody?                    303–315 (2000).
+                                                                                                                          5. Griffiths, R. C. Theor. Popul. Biol. 19, 169–186 (1981).
+        Fig. 1 you would reach this Eve by tracing               And how much could be known about
+                                                                                                                          6. Hudson, R. R. Theor. Popul. Biol. 23, 183–201 (1983).
+        only female lineages backwards (rather than              humanity’s pedigree if we knew the genome                7. Hein, J. J., Schierup, M. H. & Wiuf, C. H. Gene Genealogies,
+        both lineages).                                          of everybody?                             ■                 Variation and Evolution (Oxford Univ. Press, 2004).
+            Universal common ancestry (in the pedi-
+        gree sense) and genetic common ancestry
+        thus occur on different timescales. The for-             Cosmology
+        mer is proportional to log2n, and if you were
+        to double the current population size, the
+        expected time back to the universal ancestor             What is dark energy?
+        would move back by only one generation in                Lawrence M. Krauss
+        the simple model. But the time back to the
+        genetic common ancestor is typically pro-                It seems that the rate of expansion of the Universe is accelerating,
+        portional to the population size, and so dou-            driven by the so-called dark energy. Is Einstein’s cosmological constant
+        bling the population size would double the               behind it? There might be a way to find out.
+        time back to that kind of ancestor. The fact
+        that the number of ancestors in a pedigree
+
+                                                                 T
+                                                                        he nature of the ‘dark energy’ that is            currently has no explanation of why the
+        increases exponentially, whereas the number                     causing the apparent accelerated                  energy of empty space should be precisely
+        of genetic ancestors increases much more                        expansion of the Universe is, without             zero (quantum-mechanical effects com-
+        slowly, has the consequence that not many                doubt, the biggest mystery in physics and                bined with relativity in fact predict quite the
+        generations ago (about six), members of our              astronomy. Although it was astrophysical                 opposite). But it also gives no explanation
+        pedigree existed that did not contribute to              observations of the acceleration that led to             of why that energy should not instead be
+        us genetically. So being somebody’s great-               the discovery of dark energy, there are pre-             so huge that it would dwarf all of the energy
+        great-great-great grandparent is no guaran-              cious few tests that can be performed to work            in anything else (making galaxy formation
+        tee of genetic relatedness.To properly under-            out what dark energy is — whether it is sim-             impossible). Yet arguments based on a host
+        stand genetic ancestry, we need the concept              ply the rebirth of Einstein’s cosmological               of different cosmological observations —
+        of the ancestral recombination graph5,6 — a              constant, or whether it might stem from                  even before the direct observation of the
+        generalization of traditional phylogeny that             something even weirder. All the evidence                 accelerated expansion — implied that the
+        traces genetic material back in time in the              so far is consistent with the existence of a             energy in empty space could not be more
+        presence of genetic recombination.                       cosmological constant, which, in modern                  than three to four times greater than the
+            The increased ease of obtaining genome-              language, is understood to be the quantum-               energy contained in the matter and radiation
+        sequence data from individuals, and the                  mechanical energy associated with other-                 of the Universe. To decide on what physics
+        number of large-scale projects cataloguing               wise empty space.In Physical Review D,Kunz               might be associated with dark energy, we
+        variation in the human population, will                  et al.1 suggest, however, that by comparing              have to rely on experiments and observa-
+        increase our ability to test hypotheses about            data on a range of astrophysical phenomena,              tions. No laboratory experiment we can
+        human history. Combining pedigree and                    it might be possible to rule out a cosmologi-            imagine would be sensitive enough to do the
+        genetic ancestry will become more and more               cal constant as the origin of dark energy.               job, so we are left with astrophysical probes.
+        important, both for data analysis and in                     Dark energy is perplexing.Physical theory            Which is where Kunz et al.1 come in.
+        NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature                                                                                                                     519
+                                                                          ©2004 Nature Publishing Group
+

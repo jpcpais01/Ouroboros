@@ -1,0 +1,24 @@
+r= 1.0 max over theta of g-components check: [(0.01, -1.1867257040699963e-05), (1.0, -0.20667961362470155)]
+  N=1e2  rigorous: P(T_MRCA<=5)<=0.5 fails first at tau=6  => P(T<=5)<=0.5;  log_phi N=9.57  log_phi(N/lnN)=6.40
+  N=1e3  rigorous: P(T_MRCA<=10)<=0.5 fails first at tau=11  => P(T<=10)<=0.5;  log_phi N=14.35  log_phi(N/lnN)=10.34
+  N=1e4  rigorous: P(T_MRCA<=14)<=0.5 fails first at tau=15  => P(T<=14)<=0.5;  log_phi N=19.14  log_phi(N/lnN)=14.53
+  N=1e5  rigorous: P(T_MRCA<=19)<=0.5 fails first at tau=20  => P(T<=19)<=0.5;  log_phi N=23.92  log_phi(N/lnN)=18.85
+  N=1e6  rigorous: P(T_MRCA<=23)<=0.5 fails first at tau=24  => P(T<=23)<=0.5;  log_phi N=28.71  log_phi(N/lnN)=23.25
+  N=1e8  rigorous: P(T_MRCA<=32)<=0.5 fails first at tau=33  => P(T<=32)<=0.5;  log_phi N=38.28  log_phi(N/lnN)=32.23
+  N=1e10  rigorous: P(T_MRCA<=42)<=0.5 fails first at tau=43  => P(T<=42)<=0.5;  log_phi N=47.85  log_phi(N/lnN)=41.33
+r= 0.5 max over theta of g-components check: [(0.01, 7.349504175933885e-06), (1.0, 0.1590697243435657)]
+  N=1e2  rigorous: P(T_MRCA<=5)<=0.5 fails first at tau=6  => P(T<=5)<=0.5;  log_phi N=9.57  log_phi(N/lnN)=6.40
+  N=1e3  rigorous: P(T_MRCA<=10)<=0.5 fails first at tau=11  => P(T<=10)<=0.5;  log_phi N=14.35  log_phi(N/lnN)=10.34
+  N=1e4  rigorous: P(T_MRCA<=14)<=0.5 fails first at tau=15  => P(T<=14)<=0.5;  log_phi N=19.14  log_phi(N/lnN)=14.53
+  N=1e5  rigorous: P(T_MRCA<=19)<=0.5 fails first at tau=20  => P(T<=19)<=0.5;  log_phi N=23.92  log_phi(N/lnN)=18.85
+  N=1e6  rigorous: P(T_MRCA<=23)<=0.5 fails first at tau=24  => P(T<=23)<=0.5;  log_phi N=28.71  log_phi(N/lnN)=23.25
+  N=1e8  rigorous: P(T_MRCA<=32)<=0.5 fails first at tau=33  => P(T<=32)<=0.5;  log_phi N=38.28  log_phi(N/lnN)=32.23
+  N=1e10  rigorous: P(T_MRCA<=41)<=0.5 fails first at tau=42  => P(T<=41)<=0.5;  log_phi N=47.85  log_phi(N/lnN)=41.33
+r= 2.0 max over theta of g-components check: [(0.01, -2.144596908158075e-05), (1.0, -0.3377855360415323)]
+  N=1e2  rigorous: P(T_MRCA<=5)<=0.5 fails first at tau=6  => P(T<=5)<=0.5;  log_phi N=9.57  log_phi(N/lnN)=6.40
+  N=1e3  rigorous: P(T_MRCA<=10)<=0.5 fails first at tau=11  => P(T<=10)<=0.5;  log_phi N=14.35  log_phi(N/lnN)=10.34
+  N=1e4  rigorous: P(T_MRCA<=14)<=0.5 fails first at tau=15  => P(T<=14)<=0.5;  log_phi N=19.14  log_phi(N/lnN)=14.53
+  N=1e5  rigorous: P(T_MRCA<=19)<=0.5 fails first at tau=20  => P(T<=19)<=0.5;  log_phi N=23.92  log_phi(N/lnN)=18.85
+  N=1e6  rigorous: P(T_MRCA<=23)<=0.5 fails first at tau=24  => P(T<=23)<=0.5;  log_phi N=28.71  log_phi(N/lnN)=23.25
+  N=1e8  rigorous: P(T_MRCA<=32)<=0.5 fails first at tau=33  => P(T<=32)<=0.5;  log_phi N=38.28  log_phi(N/lnN)=32.23
+  N=1e10  rigorous: P(T_MRCA<=42)<=0.5 fails first at tau=43  => P(T<=42)<=0.5;  log_phi N=47.85  log_phi(N/lnN)=41.33

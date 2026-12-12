@@ -1,0 +1,362 @@
+letters to nature
+   The ages for MJG-I, MJG-II and MJG-III are considerably older                                               Acknowledgements We thank R. J. Enkin for providing palaeomagnetic software. This work was
+than previous age estimates of Palaeolithic sites in northern China1                                           supported by the National Natural Science Foundation of China and Chinese Academy of
+                                                                                                               Sciences. R.P. was supported by the US National Science Foundation and the Smithsonian
+and indicate that humans might have reached northeast Asia earlier                                             Human Origins Program. K.A.H. also received support from the US National Science
+than previously thought. Along with estimated ages for the sites of                                            Foundation.
+Gongwangling (1.15 Myr)14 and Xihoudu (1.27 Myr)15 in the
+southern Loess Plateau and for Xiaochangliang (1.36 Myr)1 and                                                  Competing interests statement The authors declare that they have no competing financial
+                                                                                                               interests.
+Donggutuo (1.1 Myr)16 sites in the Nihewan basin, our new results
+imply an expansion and lengthy flourishing of human groups from                                                Correspondence and requests for materials should be addressed to R.X.Z. (rxzhucn@yahoo.com
+northern to north-central China during the early Pleistocene.                                                  and rxzhu@mail.igcas.ac.cn) or R.P. (potts.rick@nmnh.si.edu).
+   The estimated age of 1.66 Myr for the MJG-III artefact layer pre-
+dates the previous oldest age of unambiguous human presence at
+408 N in East Asia by about 0.3 Myr. Our findings, particularly for
+the MJG-III layer, document the oldest coexistence of stone tools
+and man-made bone modifications in East Asia, indicating possible                                              ..............................................................
+continuity with the oldest stone tools and artificial bone modifi-
+cations reported in eastern Africa17,18. Archaeological evidence at                                            Modelling the recent common
+MJG indicates the oldest known use of animal tissues, especially
+marrow processing, by early humans in Asia. The earliest archae-                                               ancestry of all living humans
+ological level in the Nihewan basin is slightly younger than the
+1.75 Myr estimated age for early humans at the Dmanisi site at 408 N                                           Douglas L. T. Rohde1, Steve Olson2 & Joseph T. Chang3
+latitude in western Eurasia2,3. Our estimated ages also fall within the                                        1
+                                                                                                                 Department of Brain and Cognitive Sciences, Massachusetts Institute of
+1.66–1.51-Myr range for the earliest known human fossils in south-                                             Technology, Cambridge, Massachusetts 02139, USA
+east Asia19,20. The combined evidence suggests that, near the start of                                         2
+                                                                                                                 7609 Sebago Road, Bethesda, Maryland 20817, USA
+                                                                                                               3
+the Pleistocene, early human populations spread relatively rapidly                                               Department of Statistics, Yale University, New Haven, Connecticut 06520, USA
+across Asia, presumably from an African origin, and reached at least                                           .............................................................................................................................................................................
+
+408 N latitude. Our findings further establish that the earliest                                               If a common ancestor of all living humans is defined as an
+populations to reach northeast Asia were able to survive for at                                                individual who is a genealogical ancestor of all present-day
+least 500 kyr before the mid-Pleistocene onset of high-amplitude                                               people, the most recent common ancestor (MRCA) for a ran-
+climate oscillation21–23.                                            A                                         domly mating population would have lived in the very recent
+                                                                                                               past1–3. However, the random mating model ignores essential
+Received 19 February; accepted 8 July 2004; doi:10.1038/nature02829.                                           aspects of population substructure, such as the tendency of
+1. Zhu, R. X. et al. Earliest presence of humans in northeast Asia. Nature 413, 413–417 (2001).                individuals to choose mates from the same social group, and
+2. Gabunia, L. et al. Earliest Pleistocene hominid cranial remains from Dmanisi, Republic of Georgia:          the relative isolation of geographically separated groups. Here we
+    Taxonomy, geological setting, and age. Science 288, 1019–1025 (2000).                                      show that recent common ancestors also emerge from two
+3. Vekua, A. et al. A new skull of early Homo from Dmanisi, Georgia. Science 297, 85–89 (2002).
+                                                                                                               models incorporating substantial population substructure. One
+4. Wei, Q. Banshan Paleolithic site from the lower Pleistocene in the Nihewan Basin in northern China.
+    Acta Anthropol. Sinica 13, 223–238 (1994).
+                                                                                                               model, designed for simplicity and theoretical insight, yields
+5. HPICR, Papers on Archaeology in Hebei Province 30–45 (East, Beijing, 1998).                                 explicit mathematical results through a probabilistic analysis. A
+6. Potts, R. Early Hominid Activities at Olduvai (Aldine de Gruyter, New York, 1988).                          more elaborate second model, designed to capture historical
+7. Potts, R., Behrensmeyer, A. K. & Ditchfield, P. Paleolandscape variation and Early Pleistocene hominid      population dynamics in a more realistic way, is analysed compu-
+    activities: Members 1 and 7, Olorgesailie Formation, Kenya. J. Hum. Evol. 37, 747–788 (1999).
+                                                                                                               tationally through Monte Carlo simulations. These analyses
+8. Tang, Y. J., Li, Y. & Chen, W. Y. Mammalian fossils and the age of Xiaochangliang paleolithic site of
+    Yangyuan, Hebei. Vertebrata Palasiatica 33, 74–83 (1995).
+                                                                                                               suggest that the genealogies of all living humans overlap in
+9. Berggren, W. A., et al. in Geochronology, Timescales, and Stratigraphic Correlation (eds Berggren, W. A.,   remarkable ways in the recent past. In particular, the MRCA of
+    Kent, D. V., Aubry, M. & Hardenbol, J.) 129–212 (SEPM Spec. Publ. 54, Tulsa, Oklahoma, 1995).              all present-day humans lived just a few thousand years ago in
+10. Wei, Q., et al. in Evidence for Evolution—Essays in Honor of Prof. Chungchien Yong on the Hundredth        these models. Moreover, among all individuals living more than
+    Anniversary of His Birth (ed. Tong, Y.) 193–207 (Ocean, Beijing, 1997).                                    just a few thousand years earlier than the MRCA, each present-
+11. Huang, W. P. & Fang, Q. R. Wushan Hominid Site 105–109 (Ocean, Beijing, 1991).
+12. Qiu, Z. X. Nihewan fauna and Q/N boundary in China. Quat. Sci. 20, 142–154 (2000).
+                                                                                                               day human has exactly the same set of genealogical ancestors.
+13. Singer, B. S. et al. Dating transitionally magnetized lavas of the late Matuyama chron: Toward a new          In investigations of the common ancestors of all living humans,
+    40
+       Ar/39Ar timescale of reversals and events. J. Geophys. Res. 104, 679–693 (1999).                        much attention has focused on descent through either exclusively
+14. An, Z. S. & Ho, C. K. New magnetostratigraphic dates of Lantian Homo erectus. Quat. Res. 32, 213–221       maternal or exclusively paternal lines, as occurs with mitochondrial
+    (1989).                                                                                                    DNA and most of the Y chromosome4,5. But according to the more
+15. Zhu, R., An, Z., Potts, R. & Hoffman, K. A. Magnetostratigraphic dating of early humans in China.
+                                                                                                               common genealogical usage of the term ‘ancestor’, ancestry encom-
+    Earth Sci. Rev. 61, 341–359 (2003).
+16. Quaternary Research Association of China, Li, H. M. & Wang, J. D. Quaternary Geology and
+                                                                                                               passes all lines of descent through both males and females, so that
+    Environment of China 33–38 (Ocean, Beijing, 1982).                                                         the ancestors of an individual include all of that person’s parents,
+17. Semaw, S. et al. 2.5-million-year-old stone tools from Gona, Ethiopia. Nature 385, 333–336 (1995).         grandparents, and so on.
+18. de Heinzelin, J. et al. Environment and behavior of 2.5-million-year-old Bouri hominids. Science 284,         For a population of size n, assuming random mating (and so
+    625–629 (1999).
+                                                                                                               ignoring population substructure), probabilistic analysis2 has
+19. Swisher, C. C. III et al. Age of the earliest known hominids in Java, Indonesia. Science 263, 1118–1121
+    (1994).
+                                                                                                               proved that the number of generations back to the MRCA, T n,
+20. Larick, R. et al. Early Pleistocene 40Ar/39Ar ages for Bapang Formation hominins, Central Java,            has a distribution that is sharply concentrated around log2n. We
+    Indonesia. Proc. Natl Acad. Sci. USA 98, 4866–4871 (2001).                                                 express this using the notation T n , log2n, meaning that the
+21. Potts, R. in Human Roots: Africa and Asia in the Middle Pleistocene (eds Barham, L. & Robson-Brown,        quotient T n/log2n converges in probability to 1 as n ! 1. In
+    K.) 5–21 (Western Academic & Specialist Press, Bristol, 2001).
+                                                                                                               contrast, the mean time to the MRCA along exclusively matrilineal
+22. Clark, P. U., Alley, R. B. & Pollard, D. Northern Hemisphere ice-sheet influences on global climate
+    change. Science 286, 1104–1111 (1999).
+                                                                                                               or patrilineal lines is approximately n generations6, and the distri-
+23. Tian, J., Wang, P., Cheng, X. & Li, Q. Astronomically tuned Plio-Pleistocene benthic d18O record from      bution is not sharply concentrated. For example, in a panmictic
+    South China Sea and Atlantic–Pacific comparison. Earth Planet. Sci. Lett. 203, 1015–1029 (2002).           population of one million people, the genealogical MRCA
+                                                                                                               would have lived about 20 generations ago, or around the year
+Supplementary Information accompanies the paper on www.nature.com/nature.                                      AD 1400, assuming a generation time of 30 years. The MRCA along
+
+562                                                                                     ©2004 Nature Publishing Group                                          NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+                                                                                                                                                                                                                                                                           letters to nature
+  Box 1                                                                                                                                                                              T n , ðR þ DÞ log2 n: Furthermore, if we let D denote the diameter of
+  Graph-theoretical definitions                                                                                                                                                      the graph, then the number of generations, U n, since the IA point
+                                                                                                                                                                                     satisfies U n , ðD þ 1:77Þ log2 n:
+  The length of a path in a graph, G, is the number of edges in the path.                                                                                                               Computer simulations accord with these theoretical predictions.
+  For each pair of nodes i and j in G, the distance d(i, j) is defined to be                                                                                                         Tables 1 and 2 give distributions of T n and U n for small populations
+  the length of a shortest path joining i and j. The radius of G is                                                                                                                  of varying sizes in graphs with one node, three connected nodes, five
+                                                              R ¼ min{max dði; kÞ}                                                                                                   fully connected nodes and for a ten-node graph loosely based on
+                                                                         i[G         k[G
+                                                                                                                                                                                     world geography as shown in Fig. 1. In these simulations, neigh-
+  and a node i is called a centre of G if maxk[G d(i, k) ¼ R. Assume                                                                                                                 bouring subpopulations exchange one pair of migrants per genera-
+  R $ 1; the case R ¼ 0 (G has one node) was treated previously2. For                                                                                                                tion. Each mean is calculated from 100 model runs. Although
+  each centre node i, let S i be a set of minimal size that consists of                                                                                                              guaranteed to be accurate only for sufficiently large n, the theoreti-
+  neighbours of node i and satisfies min {d( j, k): j [ {i} < Si } # R 2 1 for                                                                                                       cal predictions describe the simulations quite well even for models
+  all k [ G. H i is defined as the number of nodes in S i, H is the minimum                                                                                                          with just a few thousand individuals. Whenever n is doubled, T n is
+  of H i over all centres i, and D ¼ 1 2 H1 : The diameter of G is                                                                                                                   expected to increase by R þ D, and U n is expected to increase by
+  D ¼ maxi,k[G d(i, k).                                                                                                                                                              D þ 1.77. These predicted increases, which are listed in the last
+                                                                                                                                                                                     columns of Tables 1 and 2, agree closely with the simulation results.
+                                                                                                                                                                                        To hazard a rough first guess about human recent common
+                                                                                                                                                                                     ancestors, we could extrapolate the results for the graph of Fig. 1 to a
+exclusively maternal lines would have lived something like 50,000                                                                                                                    growing population with a final size of 250 million. When applying
+times earlier—in the order of one million generations ago.                                                                                                                           this model to a growing population, the fixed population size that
+   As genealogical ancestry is traced back beyond the MRCA, a                                                                                                                        provides the best approximation is the size at the time that the
+growing percentage of people in earlier generations are revealed to                                                                                                                  MRCA lived. We take this effective population size to be 250 million,
+be common ancestors of the present-day population. Tracing                                                                                                                           which is approximately the global population in the year AD 1.
+further back in time, there was a threshold, let us say U n generations                                                                                                              Starting from n ¼ 16,000, a population of 250 million is reached
+ago, before which ancestry of the present-day population was an all                                                                                                                  by doubling 14 times. Approximating the increases in T n and U n
+or nothing affair. That is, each individual living at least U n                                                                                                                      beyond the values seen in Tables 1 and 2 by their theoretical
+generations ago was either a common ancestor of all of today’s                                                                                                                       predictions for each doubling of n, we arrive at T n < 34 þ 14 £ 3 ¼
+humans or an ancestor of no human alive today. Thus, among all                                                                                                                       76 generations (about 2,300 years) and U n < 74 þ 14 £ 6:77 ¼ 169
+individuals living at least U n generations ago, each present-day                                                                                                                    generations (about 5,000 years). These estimates would suggest,
+human has exactly the same set of ancestors. We refer to this point in                                                                                                               with the exchange of just one pair of migrants per generation
+time as the identical ancestors (IA) point. As with the MRCA point,                                                                                                                  between large panmictic populations of realistic size, that the
+the IA point is also quite recent in a randomly mating population:                                                                                                                   MRCA appears in about the year 300 BC , and all modern individuals
+U n , 1.77 log2n generations ago2.                                                                                                                                                   have identical ancestors by about 3,000 BC . Such estimates are
+   The major problem in applying these results to human popu-                                                                                                                        extremely tentative, and the model contains several obvious sources
+lations is that mating is not random in the real world. Mating                                                                                                                       of error, as it was motivated more by considerations of theoretical
+patterns are structured by geography, proximity, culture, language                                                                                                                   insight and tractability than by realism. Its main message is that
+and social class. Nevertheless, even in populations with considerable                                                                                                                substantial forms of population subdivision can still be compatible
+internal structure, the time to the MRCA can be remarkably brief.                                                                                                                    with very recent common ancestors.
+To demonstrate this in a tractable mathematical model, consider a                                                                                                                       The dynamics of human subpopulations are much more complex
+population of size n divided into randomly mating subpopulations                                                                                                                     than those in the simple graph model discussed above. Although
+that are linked by occasional migrants. The population is rep-                                                                                                                       these complexities make theoretical analysis difficult, a computer
+resented by a graph, G, with a node for each subpopulation.                                                                                                                          model incorporating more complicated forms of population sub-
+Edges indicate pairs of nodes that exchange a small number (for                                                                                                                      structure and migration allows the demographic history of human
+example, one pair) of migrants per generation. Let R denote                                                                                                                          populations to be simulated. The Supplementary Information
+the radius of G, and let D be a quantity ranging between 0 and 1                                                                                                                     contains more details on the model and computations; here we
+that depends on the structure of G (see Box 1). A probabilistic                                                                                                                      briefly outline some of the main points.
+analysis (see Supplementary Information) shows that as n ! 1,                                                                                                                           This model is based on a simplified projection of the world’s
+
+
+Table 1 Simulations of T n
+Graph                                                                                       n ¼ 1,000                                        n ¼ 2,000                                         n ¼ 4,000                                         n ¼ 8,000                                         n ¼ 16,000                                          RþD
+...................................................................................................................................................................................................................................................................................................................................................................
+One node                                                                                    10.8 (0.4)                                        11.8 (0.4)                                        12.8 (0.4)                                        13.9 (0.3)                                         14.8 (0.4)                                          1.00
+Three fully connected nodes                                                                 14.0 (0.7)                                        15.6 (0.7)                                        17.1 (0.9)                                        18.9 (0.8)                                         20.3 (1.0)                                          1.50
+Five fully connected nodes                                                                  14.0 (0.5)                                        15.8 (0.5)                                        17.8 (0.5)                                        19.6 (0.5)                                         21.5 (0.6)                                          1.75
+Ten-node graph shown in Fig. 1                                                              21.1 (1.3)                                        24.3 (1.5)                                        27.6 (1.5)                                        30.5 (1.5)                                         33.8 (1.7)                                          3.00
+...................................................................................................................................................................................................................................................................................................................................................................
+Means (standard deviations in parentheses) of T n (the number of generations back to the MRCA) for graph-structured populations exchanging a single pair of migrants per edge per generation. The
+last column shows R þ D, the expected asymptotic increase in T n per doubling of n.
+
+
+
+
+Table 2 Simulations of U n
+Graph                                                                                      n ¼ 1,000                                       n ¼ 2,000                                        n ¼ 4,000                                        n ¼ 8,000                                        n ¼ 16,000                                         D þ 1.77
+...................................................................................................................................................................................................................................................................................................................................................................
+One node                                                                                   20.8 (1.6)                                       22.6 (1.5)                                       24.6 (1.5)                                       26.5 (1.6)                                        28.3 (1.4)                                            1.77
+Three fully connected nodes                                                                27.4 (1.5)                                       30.3 (1.4)                                       33.4 (1.5)                                       36.2 (1.7)                                        38.9 (1.5)                                            2.77
+Five fully connected nodes                                                                 25.9 (1.3)                                       28.9 (1.4)                                       32.1 (1.7)                                       35.3 (1.5)                                        37.9 (1.4)                                            2.77
+Ten-node graph shown in Fig. 1                                                             46.3 (2.7)                                       53.0 (2.7)                                       59.8 (2.7)                                       66.8 (2.9)                                        73.6 (2.7)                                            6.77
+...................................................................................................................................................................................................................................................................................................................................................................
+Means (standard deviations in parentheses) of U n (the number of generations back to the IA point) for graph-structured populations exchanging a single pair of migrants per edge per generation. The
+last column shows D þ 1.77, the expected asymptotic increase in U n per doubling of n.
+
+NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+                                                                                                                                          ©2004 Nature Publishing Group                                                                                                                                                                                  563
+letters to nature
+
+
+
+
+Figure 1 World map viewed as a ten-node graph. This graph has radius 3 and diameter 5.
+
+
+actual inhabited land masses and has three levels of substructure:                             port come from the country in which the port is located, with the
+continents, ‘countries’ and ‘towns.’ Figure 2 depicts the model’s                              remainder drawn from other countries in the continent in pro-
+geography and migration routes used before AD 1500, with the                                   portion to their inverse squared distance. The value next to a port in
+countries shown as squares and the number of towns per country                                 Fig. 2 is its migration rate, in people per generation, and the date in
+differing from continent to continent. Towns and countries rep-                                parentheses indicates when the port opens, if it is more recent than
+resent both the local geographical areas and the relevant social and                           the start of the simulation in 20,000 BC . When a port opens, there is
+ethnic groups from which most people find mates.                                               usually a single generation of migration at a higher rate than the
+   The model uses a simplified migration system in which each                                  steady-state rate shown in the figure. After the year AD 1500,
+person has a single opportunity to migrate from his or her town of                             additional large ports, which are not shown, begin to open to
+birth. The probabilities of leaving a town or a country are set at                             simulate colonization of the Americas, Australia and elsewhere.
+various levels to reflect different migration patterns. Migrants who                           Immediately before this, the native population of the Americas is
+move between towns can travel to any other town within the                                     markedly reduced to simulate the effects of European-introduced
+country. A migrant who leaves a country for another country within                             diseases7.
+the same continent chooses the destination with a probability that                                Generations overlap in this model and we explicitly simulated the
+diminishes as the inverse square of the geographical distance.                                 lifespan and the times at which mating and reproduction events
+   Each continent has a number of port countries from which                                    occur for each individual8,9, as described in more detail in Sup-
+migrants can travel to another continent. A fixed, large percentage                            plementary Information. The birth rate of each continent or island
+(for example, 95% in some simulations) of the migrants through a                               was individually adjusted so that the populations match historical
+
+
+
+
+Figure 2 Geography and migration routes of the simulated model. Arrows denote ports            given, the date in parentheses indicates when the port opens. Upon opening, there is
+and the adjacent numbers are their steady migration rates, in individuals per generation. If   usually a first-wave migration burst at a higher rate, lasting one generation.
+564                                                                        ©2004 Nature Publishing Group              NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+                                                                                                                                     letters to nature
+estimates, and growth rates were higher in under-populated areas.               from that predicted by the model. Examples of such factors include
+Full-sized populations were used until the world population                     the existence of more diverse intercontinental migration routes, the
+reached 50 million in 1,000 BC . Subsequently, birth rates were                 large-scale movement and mixing of populations documented in
+reduced to achieve a worldwide level of 55 million, carried out in              the historical record17, marked individual differences in fertility18,
+such a way that sparsely populated areas were less affected. This               and the population increase of the past two millennia, which would
+limit was a computational necessity, but simulations show that                  result in more migrants.
+population growth has little effect, especially if it occurs after the             Actual migration rates among populations are very poorly known
+MRCA has died.                                                                  and undoubtedly have varied considerably in different times and
+   With 5% of individuals migrating out of their home town, 0.05%               places. Studies of hunter-gatherer groups and subsistence agricul-
+migrating out of their home country, and 95% of port users born in              tural communities have found that anywhere from 1% (ref. 19) to as
+the country from which the port emanates, the simulations produce               much as 30% (ref. 20) of mates are from outside the group. The
+a mean MRCA date of 1,415 BC and a mean IA date of 5,353 BC .                   tendency of most human groups to marry out with surrounding
+Interestingly, the MRCAs are nearly always found in eastern Asia.               groups, at least to a limited extent, links networks of ancestry within
+This is due to the proximity of this region to both Eurasia and either          specific regions (see http://www.compapp.dcu.ie/,humphrys/
+the remote Pacific islands or the Americas, allowing the MRCA’s                 FamTree/Royal/Famous.descents.html).
+descendants to reach a few major world regions in a relatively short               Given the remaining uncertainties about migration rates and
+time.                                                                           real-world mating patterns, the date of the MRCA for everyone
+   Arguably, this simulation is far too conservative, especially given          living today cannot be identified with great precision. Nevertheless,
+its prediction that, even in densely populated Eurasia, only 55.3               our results suggest that the most recent common ancestor for the
+people will leave each country per generation in AD 1500. If the                world’s current population lived in the relatively recent past—
+migration rate among towns is increased to 20%, the local port users            perhaps within the last few thousand years. And a few thousand
+are reduced to 80%, and the migration rates between countries and               years before that, although we have received genetic material in
+continents are scaled up by factors of 5 and 10, respectively, the              markedly different proportions from the people alive at the time,
+mean MRCA date is as recent as AD 55 and the mean IA date is 2,158              the ancestors of everyone on the Earth today were exactly the same.
+BC . The predictions of the simple ten-node graph model sketched                   Further work is needed to determine the effect of this common
+earlier fall somewhere between these dates and those of the more                ancestry on patterns of genetic variation in structured popu-
+conservative computational model.                                               lations21–24. But to the extent that ancestry is considered in genea-
+   The model also can be used to calculate the percentage of ancestry           logical rather than genetic terms, our findings suggest a remarkable
+that current individuals receive from different parts of the world. In          proposition: no matter the languages we speak or the colour of our
+generations sufficiently far removed from the present, some ances-              skin, we share ancestors who planted rice on the banks of the
+tors appear much more often than do others on any current                       Yangtze, who first domesticated horses on the steppes of the
+individual’s family tree, and can therefore be expected to contribute           Ukraine, who hunted giant sloths in the forests of North and
+proportionately more to his or her genetic inheritance1,10,11. For              South America, and who laboured to build the Great Pyramid of
+example, a present-day Norwegian generally owes the majority of                 Khufu.                                                               A
+his or her ancestry to people living in northern Europe at the IA
+                                                                                Received 30 December 2003; accepted 14 July 2004; doi:10.1038/nature02842.
+point, and a very small portion to people living throughout the rest
+of the world. Furthermore, because DNA is inherited in relatively               1. Wachter, K. W. in Genealogical Demography (eds Dyke, B. & Morrill, W. T.) 85–93 (Academic, New
+                                                                                    York, 1980).
+large segments from ancestors, an individual will receive little or no          2. Chang, J. T. Recent common ancestors of all present-day individuals. Adv. Appl. Probab. 31,
+actual genetic inheritance from the vast majority of the ancestors                  1002–1026, 1027–1038 (1999).
+living at the IA point12.                                                       3. Derrida, B., Manrubia, S. C. & Zanette, D. H. On the genealogy of a population of biparental
+   Several factors could cause the time to the true MRCA or IA point                individuals. J. Theor. Biol. 203, 303–315 (2000).
+                                                                                4. Ingman, M., Kaessmann, H., Pääbo, S. & Gyllensten, U. Mitochondrial genome variation and the
+to depart from the predictions of our model. If a group of humans                   origin of modern humans. Nature 408, 708–713 (2000).
+were completely isolated, then no mixing could occur between that               5. Thomson, R., Pritchard, J. K., Shen, P., Oefner, P. J. & Feldman, M. W. Recent common ancestry of
+group and others, and the MRCA would have to have lived before                      human Y chromosomes: Evidence from DNA sequence data. Proc. Natl Acad. Sci. USA 97, 7360–7365
+the start of the isolation. A more recent MRCA would not arise until                (2000).
+                                                                                6. Hudson, R. R. in Oxford Surveys of Evolutionary Biology (eds Harvey, P. H. & Partridge, L.) 1–44
+the groups were once again well integrated. In the case of Tasmania,                (Oxford Univ. Press, New York, 1990).
+which may have been completely isolated from mainland Australia                 7. Stannard, D. E. American Holocaust: Columbus and the Conquest of the New World (Oxford Univ. Press,
+between the flooding of the Bass Strait, 9,000–12,000 years ago, and                New York, 1992).
+the European colonization of the island, starting in 1803 (ref. 13),            8. US National Office of Vital Statistics, Death Rates by Age, Race, and Sex, United States, 1900–1953,
+                                                                                    Vital Statistics—Special Reports Vol. 43 (US Government Printing Office, Washington DC, 1956).
+the IA date for all living humans must fall before the start of                 9. Pletcher, S. D. Model fitting and hypothesis testing for age-specific mortality data. J. Evol. Biol. 12,
+isolation. However, the MRCA date would be unaffected, because                      430–439 (1999).
+today there are no remaining native Tasmanians without some                     10. Ohno, S. The Malthusian parameter of ascents: What prevents the exponential increase of one’s
+                                                                                    ancestors? Proc. Natl Acad. Sci. USA 93, 15276–15278 (1996).
+European or mainland Australian ancestry.
+                                                                                11. Derrida, B., Manrubia, S. C. & Zanette, D. H. Distribution of repetitions of ancestors in genealogical
+   No large group is known to have maintained complete repro-                       trees. Physica A 281, 1–16 (2000).
+ductive isolation for extended periods. The populations on either               12. Wiuf, C. & Hein, J. On the number of ancestors to a DNA sequence. Genetics 147, 1459–1468 (1997).
+side of the Bering Strait appear to have exchanged mates throughout             13. Jones, R. Tasmanian archaeology: Establishing the sequences. Ann. Rev. Anthropol. 24, 423–446 (1995).
+                                                                                14. Fitzhugh, W. W. & Chausonnet, V. (eds) Crossroads of Continents: Cultures of Siberia and Alaska
+the period documented in the archaeological record14. Religious
+                                                                                    (Smithsonian Institution Press, Washington DC, 1988).
+isolates such as the Samaritans occasionally have absorbed migrants             15. Bonné-Tamir, B. et al. Maternal and paternal lineages of the Samaritan isolate: Mutation rates and
+from outside the group15. Even populations on isolated Pacific                      time to most recent common male ancestor. Ann. Hum. Genet. 67, 153–164 (2003).
+islands have experienced occasional infusions of newcomers16.                   16. Morton, N. E., Harris, D. E., Yee, S. & Lew, R. Pingelap and Mokil atolls: Migration. Am. J. Hum. Genet.
+                                                                                    23, 339–349 (1971).
+Even if rates of migration between some adjoining populations                   17. Hoerder, D. Cultures in Contact: World Migrations in the Second Millennium (Duke Univ. Press,
+are very low, the time to the MRCA tends not to change substan-                     Durham, North Carolina, 2002).
+tially. For example, with a migration rate across the Bering Strait of          18. Zerjal, T. et al. The genetic legacy of the Mongols. Am. J. Hum. Genet. 72, 717–721 (2003).
+just one person in each direction every ten generations, rather than            19. Weiss, K. M. & Maruyama, T. Archeology, population genetics and studies of human racial ancestry.
+                                                                                    Am. J. Phys. Anthropol. 44, 31–50 (1976).
+the ten per generation in the more conservative simulation                      20. Ward, R. H. & Neel, J. V. Gene frequencies and microdifferentiation among the Makiritare indians. IV.
+described earlier, T n only increases from 3,415 years to 3,668 years.              A comparison of a genetic network with ethnohistory and migration matrices; a new index of genetic
+   Conversely, other factors could reduce the time to the MRCA                      isolation. Am. J. Hum. Genet. 22, 538–561 (1970).
+
+NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+                                                               ©2004 Nature Publishing Group                                                                                         565
+letters to nature
+21. Jorde, L. B. in Current Developments in Anthropological Genetics (eds Mielke, J. H. & Crawford, M. H.)                                                                      responses9–12, but have been limited to fewer than ten generations.
+    135–208 (Plenum, New York, 1980).
+22. Notohara, M. The coalescent and the genealogical process in geographically structured populations.
+                                                                                                                                                                                The long-term response to selection and the properties of popu-
+    J. Math. Biol. 29, 59–75 (1990).                                                                                                                                            lations adapted to elevated CO2 remain unknown, and constitute an
+23. Wilkinson-Herbots, H. M. Genealogy and subpopulation differentiation under various models of                                                                                important limit on our ability to predict future plant productivity.
+    population structure. J. Math. Biol. 37, 535–585 (1998).                                                                                                                       We used a microbial model system in which large population size
+24. Hey, J. & Machado, C. A. The study of structured populations—new hope for a difficult and divided
+    science. Nature Rev. Genet. 4, 535–543 (2003).
+                                                                                                                                                                                and short generation time make it possible to evaluate evolutionary
+                                                                                                                                                                                change caused by the spread of novel mutations over hundreds of
+Supplementary Information accompanies the paper on www.nature.com/nature.                                                                                                       generations. Chlamydomonas reinhardtii is a unicellular green alga
+                                                                                                                                                                                that has been extensively used to study the physiology and genetics
+Acknowledgements The research of D.L.T.R. was supported by the National Institutes of Health.                                                                                   of photosynthesis13. It possesses a carbon-concentrating mechanism
+                                                                                                                                                                                (CCM), which increases the concentration of CO2 near the active
+Competing interests statement The authors declare that they have no competing financial                                                                                         site of ribulose 1,5-bisphosphate carboxylase–oxygenase (Rubisco),
+interests.                                                                                                                                                                      in common with most other eukaryotic microalgae that have been
+Correspondence and requests for materials should be addressed to D.L.T.R. (dr@tedlab.mit.edu).
+                                                                                                                                                                                studied14. We set up ten isogenic selection lines from each of two
+                                                                                                                                                                                ancestral genotypes, half being grown at ambient CO2 (ambient
+                                                                                                                                                                                lines) and half at a concentration that increased from ambient to
+                                                                                                                                                                                1,050 p.p.m. over about 600 generations and was then maintained at
+                                                                                                                                                                                this level for a further 400 generations (high lines). At least 105 cells
+..............................................................                                                                                                                  per line were transferred for 125 transfers in a buffered, nutrient-
+                                                                                                                                                                                rich medium. The history of these lines thus emulates the con-
+Phenotypic consequences of 1,000                                                                                                                                                ditions that photosynthetic organisms are likely to experience
+                                                                                                                                                                                during the next century or so, with respect to CO2 levels alone.
+generations of selection at                                                                                                                                                        The physiological effect of elevated CO2 concentration is
+                                                                                                                                                                                expected to be an increase in photosynthesis, causing an increase
+elevated CO2 in a green alga                                                                                                                                                    in growth. Net photosynthesis in the ambient lines increased by
+                                                                                                                                                                                about 30% when they were grown at high CO2 (Fig. 1a). The
+Sinéad Collins & Graham Bell                                                                                                                                                   ambient lines diverged through time so that by the end of the
+                                                                                                                                                                                experiment they varied significantly in the rate of photosynthesis
+Biology Department, McGill University, Montreal, Quebec H3A 1B1, Canada                                                                                                         (one-way analysis of variance (ANOVA): F 9,18 ¼ 9.0, P , 0.001)
+.............................................................................................................................................................................
+                                                                                                                                                                                when grown at ambient CO2 concentrations. The high lines had
+Estimates of the effect of increasing atmospheric CO2 concen-                                                                                                                   normal rates of photosynthesis at ambient CO2, which increased by
+trations on future global plant production rely on the physio-                                                                                                                  more than 50% as an average over all lines at high CO2. However,
+logical response of individual plants or plant communities when                                                                                                                 this effect was very inconsistent: one group of high lines had low
+exposed to high CO2 (refs 1–6). Plant populations may adapt to                                                                                                                  rates whereas a second group had very high rates of photosynthesis
+the changing atmosphere, however, such that the evolved plant                                                                                                                   at high CO2 concentration (Fig. 1a). This distinction was not related
+communities of the next century are likely to be genetically                                                                                                                    to the identity of the ancestor, and represented significantly more
+different from contemporary communities7–12. The properties                                                                                                                     divergence in photosynthetic rates than was seen in the ambient
+of these future communities are unknown, introducing a bias                                                                                                                     lines (F 1,16 ¼ 10.5, P ¼ 0.005).
+of unknown sign and magnitude into projections of global                                                                                                                           The growth rate of cultures grown at elevated CO2 was correlated
+carbon pool dynamics. Here we report a long-term selection                                                                                                                      with their photosynthetic rate among the ambient lines, but not
+experiment to investigate the phenotypic consequences of selec-                                                                                                                 among the high lines (Fig. 1b). The physiological effect of CO2 on
+tion for growth at elevated CO2 concentrations. After about 1,000                                                                                                               photosynthesis was reflected by growth in pure culture, where the
+generations, selection lines of the unicellular green alga Chlamy-                                                                                                              maximal rate of increase (Fig. 1c) and the limiting density (Fig. 1d)
+domonas failed to evolve specific adaptation to a CO2 concen-                                                                                                                   of both the ambient and the high lines are enhanced substantially by
+tration of 1,050 parts per million. Some lines, however, evolved a                                                                                                              high CO2. However, there was no indication of a parallel evolution-
+syndrome involving high rates of photosynthesis and respiration,                                                                                                                ary response: by the end of the selection experiment, the high lines
+combined with higher chlorophyll content and reduced cell size.                                                                                                                 had not become specifically adapted to growth at high CO2; their
+These lines also grew poorly at ambient concentrations of CO2.                                                                                                                  growth at high CO2 being no greater than, and perhaps even less
+We tentatively attribute this outcome to the accumulation of                                                                                                                    than, the growth of the ambient lines. There was nevertheless an
+conditionally neutral mutations in genes affecting the carbon                                                                                                                   indirect response: the growth of some high lines was markedly
+concentration mechanism.                                                                                                                                                        impaired at ambient CO2 concentrations where two of the lines
+   Plant growth depends on CO2 concentration1,2, which is expected                                                                                                              could scarcely be propagated. This result was supported by the
+to rise from current levels of about 400 parts per million (p.p.m.) to                                                                                                          outcome of competition assays in which the selection lines were
+between 700 and 1,000 p.p.m. during the next century3. In response,                                                                                                             mixed with standard genetically marked strains and the change in
+global plant productivity in forests4, grasslands5, agroecosystems6                                                                                                             frequency during growth in culture recorded (Table 1). The high
+and other ecosystems is expected to increase. Projections of future                                                                                                             lines had considerably lower competitive ability at ambient CO2,
+net primary productivity are complicated by synchronous changes                                                                                                                 where three of them (including the two with strongly reduced growth
+in temperature and other factors, but most models predict increases                                                                                                             in pure culture) were such weak competitors that they were consist-
+in the land–atmosphere and ocean–atmosphere fluxes from current                                                                                                                 ently eliminated by the tester strains within 10–15 generations. They
+values of .22 petagrams (Pg) C per year to about 25 Pg C per                                                                                                                    were, however, no more successful than the ambient lines at high
+year3. This process is likely to be complicated by shifts in the species                                                                                                        CO2. In short, 1,000 generations of selection at high CO2 concen-
+composition of plant communities7, and more fundamentally by                                                                                                                    trations had caused no increase in growth at high CO2, whereas
+evolutionary changes within plant populations. In the very long term,                                                                                                           growth at ambient CO2 was often considerably reduced.
+this may involve the extinction of some groups and the radiation of                                                                                                                Photosynthesis is linearly related to respiration in the dark
+others8, but within a few hundred generations most plant popu-                                                                                                                  among lines at ambient CO2; this relationship is the same for
+lations may adapt to the increased supply of inorganic carbon.                                                                                                                  ambient and high lines (Fig. 2a). It has been shown in Chlamydo-
+Selection experiments with plants have demonstrated a variety of                                                                                                                monas that post-illumination rates of O2 consumption provide a
+566                                                                                                                                           ©2004 Nature Publishing Group                         NATURE | VOL 431 | 30 SEPTEMBER 2004 | www.nature.com/nature
+

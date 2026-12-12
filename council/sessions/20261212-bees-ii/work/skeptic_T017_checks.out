@@ -1,0 +1,5 @@
+LemmaD: violations 0 max(k - (k1bound+1)) = 0
+r 0.25 min c1(b)=0.0048 max(n*-log_{phi-d} b)=-1.541
+r 1 min c1(b)=0.0224 max(n*-log_{phi-d} b)=-1.541
+r 4 min c1(b)=0.0041 max(n*-log_{phi-d} b)=-1.541
+shift (eta,eta) obeys unperturbed recursion: False ; shift (2eta,eta): True
