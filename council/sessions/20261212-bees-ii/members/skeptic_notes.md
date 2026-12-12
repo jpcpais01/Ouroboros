@@ -21,3 +21,9 @@
 - Lemma W steps 2-3: OK with repairs (u+2 steps for componentwise floor since L has a zero entry; f^s(0)>=f^{s-u}(0)); kappa depends on r (0.68 at r=0.05). Open: transfer Poisson Y -> finite pedigree.
 - Layer.lean now imports Pedigree (step_eq_parentPairs); Bees.lean root; Ouroboros.lean imports it; lake build Ouroboros green. Nothing committed.
 - Todo: attack Architect's two-stage exposure step (sec 7(i) of architect_T010_theoremL.md); verified.md entries pending Architect/Coordinator.
+
+## T020 notes (attack on Heretic T016_upper, Intuitionist T016_iap)
+- Heretic III.1 SOUND (conditional product law + threshold coupling). Real gap only in assembly: layers in [tau,m) conditioned by earlier failures -> run II-a on lower chain \hat S. Lemma D sound (checked numerically, work/skeptic_T017_checks.py). Fallback "omega_N" claim wrong (costs k_N lnln N).
+- Intuitionist: E1/E2 sound, Lemma W step 2 c_1 independent of lambda (checked), transience sound (geometric visits). Slip in G(c): shift must be (2eta,eta), eta=eps3/4; floor -> import Heretic Lemma D. G(d) E[U_F2 U_M2] not product.
+- Labels given: Thm U proved on paper (modulo Chernoff, qualitative constants, repair); U2 new parts proved, G(c,d) sketch; lower bound IAP believed. Not attacked: Craftsman T019 (only note: DP rows are the certified first-moment rows).
+- TODO: audit Lean Lemma D if posted; check T019 items (W_infty vs finite N).

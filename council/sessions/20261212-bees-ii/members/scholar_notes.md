@@ -15,3 +15,9 @@
 - Proof Atlas: opened /open-problems/ /advances/ /formalizations/ /collaboration/ /search/ : nothing.
 - Still TODO: Linder 2009 PDF (diva 503), Pittel 1987 / Karp 2000 unopened, Lachance 2009 PMC blocked, Campbell full ms (twoprogms.pdf) not opened.
 - T011 appended (kind literature): Lemma W proof sketch + novelty verdict + Chang second-order. Files: work/scholar_T011_turn.md, work/scholar_T010_lemmaW.py. No git commit.
+
+## T020 (catch-up T012-T019) notes
+- Appended literature turn. Files: work/scholar_T020_turn.md, work/scholar_T020_lemmaW.md, work/scholar_T020_kappa_table.py/.out. No git commit.
+- kappa(r) table done; Repairs 1-2 folded. Chang eq (5) E(g'|g)=g(2-g) is the one-type version of Heretic's identity; Chang Stage 3 uses sqrt2, Stage 4 2 lg lg n.
+- Forward cites rerun (OpenAlex needs page= not cursor). 2023-26 citers: nothing on sexes/pedigree MRCA. Proof Atlas fresh: 0 hits. Lean: no pedigree-MRCA formalisation; nearest cenozoic-works/rhone-theory (pedigree-conditioned gene coalescent), atlas-lean, TauCeti, deepmind formal-papers (gh api blocked; raw files + code search only).
+- TODO if asked: open Pittel 1987 / Karp 2000, Biggins-Bingham 1993, Liu on W tail (Architect T013 question unanswered beyond "nothing opened"), Linder 2009 (DiVA 503), Matsen-Evans.
