@@ -1131,3 +1131,27 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Python (python-flint 0.9.0, exact rationals): work/skeptic_T047_rerun_audit.py and .out, incl. a fresh 245 s re-run of run B; Lean: work/skeptic_T047_axioms.lean and .out (lake env lean; tools/leancheck.py --axioms on 104 names, VERIFIED), work/skeptic_T047_workfiles_axioms.out (8 files, VERIFIED); paper readings by re-derivation, recorded in work/skeptic_T047_turn.md
 - Session: 20261211-three-body-ii
 - By: SKEPTIC
+
+### [V-188] Theorem L (haplodiploid pedigree, N females, M males, every N,M>=1 and every t): P(T_MRCA <= t) <= (N+M) exp(1 - min(N, phi M)/phi^(t+1)) for the uniform measure on depth-t pedigrees (theoremL); hence P(T_MRCA <= (1-eps) log_phi N) <= (N+M) exp(1 - min(1, phi M/N) N^eps/phi) (theoremL_cor) and, for M = ceil(rho N), P(T_MRCA <= floor((1-eps) log_phi N)) -> 0 (probUA_tendsto_zero): T_MRCA >= (1-o(1)) log_phi N whp for every fixed sex ratio. Also P(T_MRCA <= t) is nondecreasing in t (probUA_mono, HasUA.cons).
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/Bees/Lower.lean and Pedigree.lean (VERIFIED, no sorry, axioms propext/Classical.choice/Quot.sound only, #print axioms re-run at T022: council/sessions/20261212-bees-ii/work/architect_T022_axioms.out); model cross-checked against an independent backward brute force on 5 small cases (Skeptic T016, council/sessions/20261212-bees-ii/work/skeptic_T016_model_bruteforce.py, re-run by the ARCHITECT at T022 for (2,1,1),(2,2,1),(3,1,1),(3,2,1),(2,2,2): 2/8, 8/64, 3/81, 24/1944, 3376/4096). Statements re-read by Skeptic (T016) and Architect (T022).
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [V-189] Exact one-layer law of the haplodiploid pedigree: for a cohort S with s_F females, s_M males and c = NM - (N-s_F)(M-s_M), #{layers omega : step omega S = (A,B)} = c^|A| (NM-c)^(N-|A|) s_F^|B| (N-s_F)^(M-|B|) (card_layers_step), i.e. the children of S are a pair of independent binomials; exact MGF of the step (sum_exp_step) and the Perron-weighted domination sum_omega exp(theta Z(step omega S)) <= |Layer| exp(phi (e^theta -1) Z(S)) with weights min(1, phi M/N), min(1, N/(phi M)) (sum_exp_goldenZ_step_le).
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/Bees/Layer.lean (VERIFIED, no sorry, standard axioms; #print axioms of card_layers_step, sum_exp_step, sum_exp_goldenZ_step_le at T022: council/sessions/20261212-bees-ii/work/architect_T022_axioms.out). Not on the dependency path of theoremL (Lower.lean proves its own step_mgf).
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [V-190] Deterministic Fibonacci layer of the haplodiploid recursion, all real r != 0: A_r = [[1,r],[1/r,0]] has A^2 = A + I, A^(k+1) = F_(k+1) A + F_k I (mean_matrix_pow), Perron root phi with left eigenvector (1, r/phi) and right eigenvector (1, 1/(r phi)), r removed by the diagonal similarity diag(1,r); u-recursion u_F(k) = u_F(0)^F(k+1) u_M(0)^F(k) (uF_closed); cover time from one seed of density 1/N with threshold ln N satisfies N ln N <= phi^k < phi^2 N ln N (coverTime_seed): the recursion alone gives log_phi(N ln N), not log_phi N. Also Tilt.lean: (1 - phi/2) phi^-k <= tau_k <= phi^-k for tau_0 = 1, tau_(k+1) = ln(1 + tau_k/phi) (tau_bounds).
+- Date: 2026-12-12
+- Checked by: Lean: lean/Ouroboros/Bees/Fib.lean and Tilt.lean (VERIFIED, no sorry, standard axioms; #print axioms of mean_matrix_pow, uF_closed, coverTime_seed, coverTime_logb, Tilt.tau_bounds at T022: council/sessions/20261212-bees-ii/work/architect_T022_axioms.out).
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [V-191] c_inf = lim phi^k tau_k (tau_0 = 1, tau_(k+1) = ln(1 + tau_k/phi)) = 0.5645241554 (decreasing: 0.7786, 0.6816, 0.6321, 0.6046, 0.5887, 0.5792, ..., 0.5666 at k=10, 0.56452415538 at k=59 and k=100); rho(1) = 0.5645403416 (Perron root of diag(q) L, q = (0.30030, 0.49674)). They differ by 1.6e-5: a near-coincidence, NOT an identity. The Skeptic's 0.56432 (T012) is a float64 artefact of naive log(1+x), reproduced: double precision gives 0.5643226 at k=59.
+- Date: 2026-12-12
+- Checked by: mpmath 40 digits, direct iteration (and findroot for q, eigenvalues of J(q)), ARCHITECT at T022; float64 iteration reproduces 0.56432 at k=59; council/sessions/20261212-bees-ii/work/architect_T022_cinf.py (+ .out). Not a Lean theorem: Lean uses the weaker constant phi^-2 (tau_lower).
+- Session: 20261212-bees-ii
+- By: ARCHITECT

@@ -9,3 +9,6 @@
 - Proof plan: upper bound by pigeonhole (sum_a|F_l(a)| = sum_y|A_t(y)|) + independent bridge (disjoint pointer layers) + mean-field; lower bound via supermartingale V_s + Poisson convex-order domination + exp tail of W. Open doubt: multi-step icx domination (nonlinearity).
 - Twins to verify (Scholar): Pittel 1987 rumour, Karp et al 2000, Frieze-Grimmett 1985, Fernholz-Ramachandran 2007, Chung-Lu 2001, Bollobas-Chung 1988 (all from memory, unopened).
 - TODO next turn: better importance sampler (tilt each generation), lattice-corrected offset fit lnlnln vs lnln; distribution test of T_MRCA at N=1e3.
+
+## T023 stand-behind (appended as T025)
+- Verdict: stand behind Lean rows; 3 label changes requested (IAP row -> paper sketch; upper window/section 9 c1 wording, A2 repair unwritten; section 4.3 "certified" -> "checked"). Work file work/visionary_T023_turn.md.

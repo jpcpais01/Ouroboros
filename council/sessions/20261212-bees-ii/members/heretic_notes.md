@@ -18,3 +18,5 @@
 - Wrote work/heretic_T016_upper.md (Theorem U: T <= log_phi N + log_phi ln N + C(r) whp). Key: exact E X' = phi X - sF sM/M with X = sF + sM/(r phi) (X_full = phi N). Phases: I (LR coupling + L2 martingale), III (parallel K candidates, conditional-domination lemma: NEW, unaudited; fallback = Chang sequential trials, +omega_N), II-a growth, II-d Fibonacci potential V = phi a_F + a_M, II-e 2-step endgame (males need u_F=0 first).
 - Checks: heretic_T016_checks.py (identity, LR const, dense-phase const ~5.8, shared-layer K-candidate sim), heretic_T016_decomp.py (T_rem - log_phi(N lnN/b) = 1.6 flat).
 - Open: explicit C; Lean for Lemma D / lower-tail step_mgf; IAP needs N^-A endgame; ask Skeptic to attack Prop III.1.
+
+## T023 stand-behind: said NO on 4 labels (A2 repair unwritten -> I owe two paragraphs lower-chain II-a; IAP row label; DP "certified"; section 9). 

@@ -556,3 +556,38 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Date: 2026-12-11
 - Kind: the CLAIM is false
 - Why: Craftsman T011: gamma collapses on rho=k/M, residuals at simple rho <=2%, same as seed scatter; only lattice-seeded minima, resolution a few percent; small cusp not excluded
+
+### [D-082] One-generation-burst tail for the Kesten-Stigum limit W of the haplodiploid two-type Poisson process, P(W > x) = e^(-c x ln x), the mechanism behind the council's idea-round consensus T_MRCA = [ln N + ln ln ln N]/ln(phi) + O(1) (T002-T008).
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: Proved (T009 Proposition, re-derived by the Skeptic T012): the exact functional equation a_F(phi s) = (e^(a_F(s)) - 1) + r (e^(a_M(s)) - 1) >= e^(a_F(s)) - 1 gives a tower of height log_phi s, so any bound P(W > x) <= e^(-x h(x)) with h non-decreasing forces h(x) <= C phi^(log* x); no e^(-c x ln x) nor e^(-x (ln x)^beta) holds. Exact tail is 3.5 times cheaper than the best burst at x = 20 and the gap grows. The CLAIM ln ln ln N is not proved false, only its mechanism; kept: the window of width 2 log_phi ln N + O(1). Lesson: six agreeing members were not a proof; the data could not discriminate. Writeup 7.1; see C-127.
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [D-083] Session I's proof route for the IAP: 'the first moment gives the IAP LOWER bound' (section 1.6 (ii)).
+- Date: 2026-12-12
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: Direction reversed. T_IAP > t means some individual at depth t is bad, so P(T_IAP > t) <= (N+M) P(founder bad): the first moment gives the UPPER bound (C-125); the lower bound needs a thin lineage (second moment, C-126). Raised by Intuitionist T002, Skeptic T003, Heretic T004, Craftsman T008; conceded T009.
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [D-084] Session I's 'decisive test': run the u-recursion to N = 10^50 and read off the offset.
+- Date: 2026-12-12
+- Kind: abandoned (not refuted)
+- Why: Ill-posed: from one seed the recursion gives log_phi(N ln N) + [0,2) (Lean coverTime_seed, V-190), the typical founder, which cannot discriminate offset models (the lottery over N founders is not in the recursion). Use the first-moment curve t1 (writeup section 4, items 3-4) instead.
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [D-085] Identity c_inf = lim phi^k tau_k = rho(1) (near-coincidence 0.5645242 vs 0.5645403), and the value 0.56432 for the limit.
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: Not equal: differ by 1.6e-5 (V-191, mpmath 40 digits). The value 0.56432 reported at T012 is a float64 artefact of naive log(1+x) at k about 59 (reproduced: 0.5643226); use log1p or mpmath. Lean uses the weaker phi^-2 anyway.
+- Session: 20261212-bees-ii
+- By: ARCHITECT
+
+### [D-086] Heretic's 'fallback' for Phase III of the MRCA upper window: k_N sequential trials (any omega_N -> infinity) instead of K = Theta(ln N) parallel candidates.
+- Date: 2026-12-12
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: As written it is wrong: k_N sequential trials cost about 2 k_N log_phi ln N, giving log_phi N + O(k_N ln ln N). Not needed once Proposition III.1 (parallel boosting) and the A2 repair are used (Skeptic T021 A1-A2); see C-124.
+- Session: 20261212-bees-ii
+- By: ARCHITECT

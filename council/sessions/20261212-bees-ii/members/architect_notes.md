@@ -19,3 +19,8 @@
 - Two-stage = asymptotic only (C_delta ~ 8.3); sketch; weak point = sequential exposure bound. Skeptic to attack.
 - Offset Prop (iii): h(x) <= C phi^{log* x}; T009 "rigorous" numerics corrected to "numerically exact, not certified".
 - TODO: when Lower.lean exists, run leancheck --axioms theoremL; notebook entries only after Lean/audit.
+
+## T023 (stand-behind) notes
+- Stand behind writeup.md as progress report. Fixed: 0.56432 = float64 artefact (log(1+x) cancellation, k~59); (3,2,1)=24/1944 not 18/288 (that is (2,3,1)); gap 6-10 gens not 4-6; Lean list matches files.
+- Notebook: V-188..191, C-124..128, D-082..086, cited in writeup header. Not committed.
+- Weak: U2 step 6 unwritten; 3.1/3.2 audited by one member only.

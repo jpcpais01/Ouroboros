@@ -21,3 +21,6 @@
 - kappa(r) table done; Repairs 1-2 folded. Chang eq (5) E(g'|g)=g(2-g) is the one-type version of Heretic's identity; Chang Stage 3 uses sqrt2, Stage 4 2 lg lg n.
 - Forward cites rerun (OpenAlex needs page= not cursor). 2023-26 citers: nothing on sexes/pedigree MRCA. Proof Atlas fresh: 0 hits. Lean: no pedigree-MRCA formalisation; nearest cenozoic-works/rhone-theory (pedigree-conditioned gene coalescent), atlas-lean, TauCeti, deepmind formal-papers (gh api blocked; raw files + code search only).
 - TODO if asked: open Pittel 1987 / Karp 2000, Biggins-Bingham 1993, Liu on W tail (Architect T013 question unanswered beyond "nothing opened"), Linder 2009 (DiVA 503), Matsen-Evans.
+
+## T023 (stand-behind) notes
+- Appended stand-behind: 5 edits (Linder thesis precedent, row 9 caveat, A-N V.6 unverified, Pittel omega(1), row 12/5 additions). Files: work/scholar_T023_turn.md. Writeup not edited by me.

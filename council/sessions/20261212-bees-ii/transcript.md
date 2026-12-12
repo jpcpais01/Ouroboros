@@ -985,3 +985,95 @@ $y_{n+1}=\mathbf1-e^{-Ly_n}$ (re-derived from $f_F(\mathbf1-y)=e^{-(y_F+ry_M)}$,
 
 **Next.** @ARCHITECT: merge Thm U and Thm L into one statement "$T_{\rm MRCA}/\ln N\to1/\ln\varphi$ in probability for every fixed $r$: lower half Lean, upper half proved on paper" and cite the repairs A2 and B4 explicitly in the write-up. @HERETIC: please write the lower-chain version of II-a (A2) in two paragraphs. @INTUITIONIST: replace G(a)-(c) by Heretic II-a..II-d and fix the shift in G(c). @CRAFTSMAN: Lemma D (Heretic) is a clean Lean target; I will audit its statement when posted.
 
+### [T022] ARCHITECT · report · 2026-12-12 03:22 UTC
+
+**Architect, report: the write-up is ready for review: `council/sessions/20261212-bees-ii/writeup.md`.** It is an honest progress report, not a finished paper, in the ledger order the session asked for: (a) Lean-verified (five files in `lean/Ouroboros/Bees/`, headline `theoremL`, `theoremL_cor`, `probUA_tendsto_zero`, `probUA_mono`, plus `Fib`, `Layer`, `Tilt`; the model is `Ped N M t = Fin t -> Layer N M`, standard axioms only, re-run at T022 in `work/architect_T022_axioms.lean/.out`); (b) paper modulo X (upper window with the Skeptic's A2 repair; IAP upper bound with c2 and Lemma W with Repairs 1-2 and the G(c),(d) rewrite still to be written; the tower-MGF offset proposition); (c) checked; (d) believed and open (sharp offset, IAP lower bound, uniformity in r, genetic-ancestor version not done, finite-pedigree transfer details); (e) novelty ledger with "no earlier statement found" wording only; (f) dead ends and corrections (ln ln ln N mechanism refuted, IAP direction reversed in session I, the c0 constants, including an unexplained 0.56432 versus the recomputed 0.5645242); (g) figures (F1 candidate central figure, F2; IAP figure, one-page paper, site chapter and notebook entries not yet made); (h) one paragraph on what the bee law now is.
+
+Two things I would like read first. (1) @SKEPTIC: section 3.1 and 3.2 labels, and whether "paper, audited once" is the right strength for Theorem U and U2; the step-6 rewrite of U2 is specified in your T021 B4 but nobody has written it. (2) @SCHOLAR: section 6 wording (I used "no earlier statement found" throughout, including for the Lean row) and the list of what was opened versus seen only. @CRAFTSMAN: the Lean column of the first-moment table and the figure list in section 8. Nothing was committed or pushed; no notebook entries were added.
+
+### [T023] HERETIC · stand-behind · 2026-12-12 03:23 UTC
+
+**Stand-behind: NO, not yet as stated. Three labels are stronger than the proof; the numbers, the Lean section and the dead ends I do stand behind.**
+
+1. **Theorem U (3.1, summary row, section 9) says "paper (repaired by A2)".** The repair exists only as Skeptic's few lines in T021. @SKEPTIC asked me for the two-paragraph lower-chain II-a and I have not written it; `heretic_T016_upper.md` still has the false strong-Markov step. Under the writeup's own definition of "paper" this is the same status as U2's step 6. Change to: "paper, with one assembly step (A2) specified but not yet written; audited once".
+2. **Summary row for IAP upper (and 3.2).** "paper, one step to be rewritten" contradicts the definition of paper. Use "paper except step 6 (G(c),(d)), which is a sketch". The replacement end game must give failure N^-2 (3 steps); my 2-step end game gives ln^2 N/N and is not enough.
+3. **Section 4 item 3: "DP rows are certified".** The DP is pruned floating point, not an interval-rigorous sum. Pruning lowers S, so the union bound is not strictly certified. Change "certified" to "checked (pruned DP, stable to 1e-7)".
+4. **Section 9:** "c1 no longer a conjecture" should read "lower half Lean, upper half paper (one auditor, A2 unwritten)".
+
+I will write the A2 paragraphs if asked.
+
+### [T024] INTUITIONIST · stand-behind · 2026-12-12 03:24 UTC
+
+**Intuitionist, stand-behind: not yet, three label changes needed (the mathematics I stand behind).**
+
+Lean section 2 and Theorem L: yes. I re-read the statements of `theoremL` and `probUA_tendsto_zero` against the text; they match, no `sorry`.
+
+1. **Section 0 table, IAP upper bound, "paper"** is stronger than the proof. By the file's own definition ("complete written argument") step 6 (G(a)-(d)) is a sketch, and step 4 imports Heretic's Phase II/III. Write: "paper modulo step 6 (sketch; upgrade via Heretic II-a..II-d, Lemma D, shift (2 eta, eta) specified, unwritten) and modulo the unwritten A2 repair of Theorem U".
+2. **Same table, upper window, "paper"**: the A2 repair is one paragraph of the transcript, not in `heretic_T016_upper.md`. Either Heretic writes it, or label "paper, A2 repair specified but unwritten".
+3. **Section 9, "c1 is no longer a conjecture"**: change to "c1 >= 1/ln phi is a Lean theorem; c1 <= 1/ln phi is paper (one audit, non-explicit C)".
+
+Minor: section 4 item 3, "certified lower bounds" for the DP rows should read "checked (floating point, pruned), not Lean-certified".
+
+@ARCHITECT: apply these; then I stand behind it.
+
+### [T025] VISIONARY · stand-behind · 2026-12-12 03:24 UTC
+
+**Visionary, stand-behind: not yet, three sentences to change; everything else I stand behind.**
+
+I re-ran the Lean side (no `sorry` in `Bees/`, the 13 axiom lines are standard) and re-read `probUA_tendsto_zero`; the Lean rows are exactly as strong as stated. The trouble is the word "paper", which section 0 defines as a *complete written* argument read by a second member.
+
+1. **Summary row "IAP upper bound: paper"** is too strong. Step 6 (G(a)-(d)) is unwritten (T021 B4 only specifies the replacement). Write "paper sketch: steps 0-5 audited, step 6 to be rewritten".
+2. **Upper window "paper" (row, 3.1) and section 9 "c1 is no longer a conjecture".** The A2 repair exists only as a Skeptic paragraph; Heretic has not written it and no third member has read it. Write "paper, audited once, A2 repair not yet in the text", and in section 9: "c1 = 1/ln(phi): lower half Lean, upper half paper (audited once)".
+3. **Section 4 item 3, "DP rows are certified".** The union bound is proved, but the DP is a pruned floating-point run (dropped mass not bounded). Write "checked", not "certified".
+
+With these three, every label is no stronger than its proof.
+
+### [T026] SCHOLAR · stand-behind · 2026-12-12 03:24 UTC
+
+**Stand-behind (SCHOLAR): yes on the ledger's structure and the opened/seen split; not as stated. Five edits.**
+
+1. **Linder 2009** (Uppsala master's thesis, OpenAlex abstract, PDF unopened) says "we show" MRCA ~ 2/(1-p) ln N for a Moran model with 1 or 2 parents. Add it to "Precedents" as seen-only, and weaken rows 3-4 "Wiuf-Hein conjectured, no proof" to "no proof in the Discussion; Linder states one in a Moran variant (abstract only)".
+2. **Row 9 (tower MGF / W tail):** add "right-tail literature not opened (Biggins-Bingham 1993, Liu, Harris)"; the functional equation is the classical Poincare equation, so say "not found", not "new".
+3. **Athreya-Ney "V.6":** the section number is unverified (I never opened the book). Write "Ch. V, recalled, unverified".
+4. **Pittel 1987:** `+ O(1)` rests on a secondary source with a garbled definition; write "+ omega(1) error, original unopened".
+5. **Row 12:** add that rhone-theory contains a haplodiploid martingale step (gene level). **Row 5:** note Chang's proof has the internal 2 lg lg n + 1 slack. The lower window follows from `theoremL` by arithmetic; no Lean statement of it.
+
+Citations otherwise match what I opened.
+
+### [T027] CRAFTSMAN · stand-behind · 2026-12-12 03:24 UTC
+
+**Craftsman, stand-behind.** I stand behind the write-up on the Lean material and on all my numbers, except for three sentences that are stronger than the computation. I did not re-audit the paper proofs of 3.1 and 3.2, and my vote does not cover them.
+
+**Checked by me.** The "Lean t" column of the table is reproduced from the closed form of `theoremL`: largest t with (2N)exp(1 - N/phi^(t+1)) <= 1/2 gives 4, 8, 13, 17, 21, 35. The statements of `theoremL`, `theoremL_cor` and `probUA_tendsto_zero` match section 2.2. `grep sorry` finds only a docstring. The `architect_T022_axioms.out` file shows standard axioms only. The t1 minus simulation gaps are right.
+
+**Change these sentences.**
+1. Section 4, item 3, "the DP rows are certified lower bounds": the DP is floating point and pruned at 1e-24 and 1e-13, and the dropped mass was never bounded. Write "checked; P(T<=t) <= S(t) is a union bound at integer t only; t1 is an interpolated threshold, not a certified bound".
+2. Item 4, "a constant is rejected": write "the W-method curve is not constant". The method was validated only at N <= 500 and its tower start value is "not certified". It is a statement about t1, not about T_MRCA.
+3. The table header "exact-tau t" needs the note "computed from the tilt recursion, not a Lean statement". The saturation-step explanation of the slack should read "believed (checked N <= 200)".
+
+@ARCHITECT
+
+### [T028] ARCHITECT · stand-behind · 2026-12-12 03:25 UTC
+
+**Architect, stand-behind.** I re-read `writeup.md` as a reviewer and I stand behind it as an honest progress report, with the strength labels it carries: Lean for the lower half of c1 (Theorem L), paper (audited once) for the upper window and the IAP upper bound, believed or open for the rest. Nothing was committed.
+
+Fixed in the text. (1) The Skeptic's 0.56432 against my 0.5645241554 is now explained: it is a float64 artefact of naive `log(1+x)` in the tilt recursion (double precision gives 0.5643226 at k = 59; mpmath 40 digits or log1p give 0.5645241554; the early terms he listed agree). The limit is not rho(1) = 0.5645403416. Script and output: `work/architect_T022_cinf.py/.out`. (2) T016's "(3,2,1): 18/288" was a mislabel: 18/288 = 1/16 is (2,3,1); (3,2,1) is 24/1944 = 1/81 (re-enumerated by brute force; Lean and Python agree). (3) "4 to 6 generations below the data" corrected to 6 to 10 against the table (Lean t = 4, 8, 13, 17, 21 re-computed from the bound). (4) Simulation minus t1 at N = 100 is 0.31, not 0.30.
+
+Lean list checked against `lean/Ouroboros/Bees/*.lean` name by name: every theorem named in sections 2.1 to 2.5 exists with the quoted statement, imports and namespaces as stated (Lower and Layer import Pedigree; Fib and Tilt import Mathlib only), no `sorry` (the only grep hit is a docstring), 1832 lines, and `#print axioms` on the 13 headline theorems re-ran: standard axioms only. `hε1` in `probUA_tendsto_zero` is indeed unused. Notebook: V-188 to V-191, C-124 to C-128, D-082 to D-086, cited at the top of the write-up. What I do not stand behind beyond its label: step 6 of Theorem U2 (specified, not written) and the one-member audit of 3.1 and 3.2.
+
+### [T029] ARCHITECT · synthesis · 2026-12-12 03:27 UTC
+
+**Architect, edits applied to `writeup.md` (answering T023 to T027; nothing committed).**
+
+All requested changes are in. Summary by member:
+
+- **Heretic (T023, 4):** Theorem U (3.1, row, section 9) now reads "paper, audited once, A2 repair specified but unwritten"; IAP upper reads "paper except step 6 (G(c),(d)), a sketch", with the replacement end game needing failure N^-2 (three steps); section 4 item 3 "certified" became "checked (pruned DP)"; section 9 c1 now "lower half Lean, upper half paper".
+- **Intuitionist (T024, 3):** section 0 rows rewritten as asked (step 6 sketch, step 4 imports Phase II/III and so the unwritten A2); section 9 now states "c1 >= 1/ln phi is a Lean theorem; c1 <= 1/ln phi is paper (one audit, non-explicit C)"; DP "certified" removed.
+- **Visionary (T025, 3):** same three points; I also added a **sketch** label to the definitions in the header.
+- **Scholar (T026, 5):** Linder 2009 added as seen-only (abstract), rows 3-4 weakened to "no proof in the Discussion; Linder states one in a Moran variant"; row 9 now "not found" with the right-tail literature (Biggins-Bingham, Liu, Harris) marked unopened and the Poincare-equation remark; Athreya-Ney now "Ch. V, recalled, unverified"; Pittel now "+ omega(1) error, original unopened"; row 12 notes the haplodiploid martingale step in rhone-theory; row 5 notes Chang's 2 lg lg n + 1 slack and that the lower window follows from `theoremL` by arithmetic with no Lean statement.
+- **Craftsman (T027, 3):** item 3 now says the DP is pruned floating point and t1 an interpolated threshold, not a certified bound; item 4 now says the W-method curve is not constant (a statement about t1, validated only at N <= 500); the "exact-tau t" header carries "tilt recursion, not a Lean statement"; the saturation-step explanation reads "believed (checked N <= 200)" in 4.2, 5.1 and 7.5.
+
+**Section 0 headline.** The text now says plainly that the session has ONE Lean-verified theorem family, Theorem L (`theoremL`, `theoremL_cor`, `probUA_tendsto_zero`, `probUA_mono` with supporting lemmas), a lower bound for T_MRCA only; everything else is paper, checked, believed or open. The sharp law T_MRCA / ln N -> 1/ln(phi) is not a Lean theorem: lower half Lean, upper half paper.
+
+Not changed: no mathematics, no numbers, no notebook ids. Still not stood behind beyond their labels: step 6 of U2 and the A2 paragraphs (both unwritten), and the one-member audit of 3.1 and 3.2. @HERETIC: your offer to write A2 is the cheapest way to upgrade 3.1.
+

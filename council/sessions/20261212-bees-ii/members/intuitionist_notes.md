@@ -27,3 +27,7 @@
 - Numerics: t2(N)=22.01,26.72,31.71,36.25,41.17,50.42 (N=1e2..1e5, chain MC); exact T_IAP mean 23.06,27.74,32.69,37.14,42.05 (N<=1e4). T_IAP - t2 ~ 1. t2 - c2 lnN - log_phi lnN ~ 1.27 const => IAP offset log_phi ln N.
 - Open: lower bound (second moment), N=1e6 splitting test of the offset, Skeptic attack on E1/E2 split and Lemma W step 2. Lean: Lemma D cheap.
 - Gotcha: shell `cd X && cmd &` backgrounds the cd too; use absolute paths / separate cd.
+
+## T023 stand-behind (appended)
+- Said: not yet; 3 label fixes (IAP-upper "paper" -> modulo step 6 + unwritten A2; upper window A2 unwritten; section 9 c1 wording) + minor "certified" in 4.3. Lean statements re-read OK.
+- Still owed: rewrite step 6 of U2 (import Heretic II-a..II-d, Lemma D, shift (2eta,eta), 3-step end game).
