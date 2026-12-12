@@ -64,14 +64,14 @@ axB.plot(lnN[~ex_],i_[~ex_],'v',color=mag,ms=9,mec=ink,mew=0.6,mfc='none',zorder
 axB.set_xlabel('ln N'); axB.set_ylabel('generations back'); axB.grid(color='#e3d7b8',lw=0.5)
 axB.legend(loc='upper left',fontsize=9,frameon=False); axB.set_xlim(4,14.4); axB.set_ylim(0,66)
 axB.set_title('Simulated haplodiploid pedigrees, N = 10² … 10⁶ per sex',fontsize=11,color=grey,loc='left')
-axB.annotate('MRCA constant is the golden ratio,\nindependent of the sex ratio (proved)',xy=(11,25),xytext=(7.3,14),fontsize=9.5,color=teal,arrowprops=dict(arrowstyle='->',color=teal,lw=0.8))
+axB.annotate('MRCA slope conjectured 1/ln φ, sex-ratio free\n(Perron root φ proved; MRCA law not)',xy=(11,25),xytext=(7.3,14),fontsize=9.5,color=teal,arrowprops=dict(arrowstyle='->',color=teal,lw=0.8))
 # C: status box
 axC=fig.add_axes([0.56,0.06,0.41,0.24]); axC.axis('off'); axC.patch.set_alpha(0)
 axC.add_patch(plt.Rectangle((0,0),1,1,transform=axC.transAxes,fc='#fffaf0',ec=gold,lw=1.2))
 txt=('What is established\n'
  '• proved:  mean matrix [[1,r],[1/r,0]] has λ²=λ+1, so φ for every sex ratio; Fibonacci slots\n'
  '• derived (branching heuristic):  T_MRCA ≈ ln N/lnφ,   T_IAP ≈ 3.83 ln N;  the same recipe\n    gives Chang–Rohde’s 1.77 log₂N in the diploid case\n'
- '• checked:  MRCA slope 2.19±0.01 (5–7% above 2.078, same excess as proved diploid case);\n    IAP data are lower bounds, consistent with, not a test of, 3.83\n'
+ '• checked:  MRCA slope 2.19±0.01 (5–7% above 2.078, same excess as diploid case);\n    IAP data are lower bounds, consistent with, not a test of, 3.83\n'
  '• not proved.  Novel only as: “no earlier statement found”')
 axC.text(0.03,0.93,txt,va='top',fontsize=9.6,color=ink,linespacing=1.5)
 fig.text(0.97,0.02,'Ouroboros council, session 20261211-bees  ·  work/craftsman_T022_headline.py',ha='right',fontsize=8,color=grey)

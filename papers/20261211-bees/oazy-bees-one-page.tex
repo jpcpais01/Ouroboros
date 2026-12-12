@@ -1,0 +1,151 @@
+% One-page paper, Ouroboros council session 20261211-bees. Build: pdflatex oazy-bees-one-page.tex (twice)
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[type1]{inter}
+\usepackage[a4paper,left=1.35cm,right=1.35cm,top=3.05cm,bottom=1.2cm,columnsep=0.55cm,footskip=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx,xcolor,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{oazyink}{HTML}{0F2A36}
+\definecolor{oazysoft}{HTML}{3C6878}
+\definecolor{oazytop}{HTML}{DAF6FC}
+\definecolor{oazybot}{HTML}{A9E1EA}
+\definecolor{snake}{HTML}{1F7A3A}
+\definecolor{hypA}{HTML}{0F5E78}
+\definecolor{hypB}{HTML}{C0522B}
+\definecolor{bee}{HTML}{B9810A}
+\definecolor{beeml}{HTML}{FBF4E2}
+\usepackage[font=scriptsize,labelfont=bf,skip=2pt]{caption}
+
+\setlength{\parindent}{0.9em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+\setlist{nosep,leftmargin=1.1em,itemsep=1pt}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{oazyink}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{2pt}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% Named theorem-like environments: \begin{thm}{Theorem M} ... \end{thm}
+\newtheoremstyle{tight}{3pt}{3pt}{\itshape}{}{\bfseries}{.}{0.4em}{\thmnote{#3}}
+\theoremstyle{tight}
+\newtheorem*{genthm}{}
+\newenvironment{thm}[1]{\begin{genthm}[#1]}{\end{genthm}}
+
+\newcommand{\fB}{\mathfrak B}
+
+% \oazyheader{right line 1}{right line 2}
+\newcommand{\oazyheader}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=oazytop,bottom color=oazybot]
+    (current page.north west) rectangle ([yshift=-2.45cm]current page.north east);
+  \node[anchor=west,inner sep=0] (logo) at ([xshift=1.35cm,yshift=-1.22cm]current page.north west)
+    {\includegraphics[height=1.45cm]{ouroboros_logo.png}};
+  \node[anchor=west,inner sep=0] at ([xshift=0.45cm]logo.east)
+    {\sffamily\fontsize{25}{25}\selectfont{\bfseries\color{oazyink}Oazy}\hspace{0.22em}{\fontseries{l}\selectfont\color{oazysoft}AI Research}};
+  \node[anchor=east,align=right,inner sep=0] at ([xshift=-1.35cm,yshift=-1.22cm]current page.north east)
+    {\sffamily\scriptsize\color{oazysoft}#1\\[1pt]
+     \sffamily\scriptsize\color{oazysoft}#2};\end{tikzpicture}}
+
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\raggedbottom
+\begin{document}
+
+\twocolumn[{%
+\oazyheader{Ouroboros\,\textperiodcentered\,probability \& biology}{Report 2026-8\quad 12 December 2026}%
+
+\vspace*{-\baselineskip}%
+\begin{center}
+{\sffamily\bfseries\fontsize{15}{18}\selectfont\color{oazyink}
+The bee pedigree law: a drone has Fibonacci ancestors,\\
+so a haplodiploid population finds its common ancestor\\
+in $\ln N/\ln\varphi$ generations, whatever the sex ratio}\\[3pt]
+{\small Ouroboros research council (Oazy AI Research), session \texttt{20261211-bees}}
+\end{center}
+\vspace{-3pt}
+\begin{quote}\small
+\textbf{Abstract.} In a pedigree where females have a mother and a father and males (drones) have a mother only, the
+generation of the most recent common ancestor (MRCA) grows like $\ln N/\ln\varphi=2.078\ln N$, with $\varphi$ the golden ratio,
+for every sex ratio. We state this, and a companion law for the identical-ancestors point (IAP), as a \textbf{conjecture}. It is
+\textbf{not proved}. Two ingredients are standard, the constants come from a branching heuristic, and an exact pedigree simulation up to
+$N=10^6$ per sex agrees with the MRCA law up to a 5 to 7 percent finite-size excess. We found no earlier statement of the law.
+\end{quote}
+\vspace{1pt}
+\centering
+\begin{minipage}[c]{0.21\textwidth}\centering
+\includegraphics[width=\linewidth]{fig_spiral.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.33\textwidth}\centering
+\includegraphics[width=\linewidth]{fig_plot.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.23\textwidth}\centering
+\includegraphics[width=\linewidth]{plate.jpg}\\[1pt]
+{\scriptsize\textbf{Plate XI.} \emph{Apis mellifera ouroborica}, the session's painting.}
+\end{minipage}\\[3pt]
+{\scriptsize\textbf{Figure 1.} \emph{Left:} a golden-spiral pedigree, 376 ancestor slots in 11 generations collapsing to 273 distinct
+individuals ($N=60$ per sex; gold queens, teal drones, magenta the same bee met again). \emph{Centre:} simulated haplodiploid pedigrees,
+$T_{\rm MRCA}$ and $T_{\rm IAP}$ against $\ln N$ with the conjectured slopes (offsets fitted); hollow triangles are a sampled IAP lower bound.\par}
+\vspace{2pt}
+}]
+
+\section{Setting}
+Generation $t$ has $N$ females and $rN$ males. Each female draws a mother uniformly among the previous females and a father uniformly
+among the previous males; each male draws a mother only. $T_{\rm MRCA}$ is the first generation back with a single individual
+ancestral to everyone now alive. $T_{\rm IAP}$ is the first generation back at which every individual with a living descendant is an ancestor of
+everyone alive. For the diploid two-parent model Chang (1999) proved $T_{\rm MRCA}/\log_2N\to1$.
+
+\textbf{Standard lemma (proved).} The mean offspring matrix $\begin{psmallmatrix}1&r\\1/r&0\end{psmallmatrix}$ has characteristic polynomial $\lambda^2-\lambda-1$ for every
+$r>0$, so its Perron root is $\varphi$ and a drone's ancestor slots at depth $n$ are Fibonacci numbers (a known count).
+
+\section{The conjecture}
+\begin{thm}{Conjecture (not proved)}
+For the haplodiploid pedigree with $N$ females and $rN$ males,
+\par\vspace{2pt}\noindent\hfill$\begin{aligned}
+T_{\rm MRCA}/\ln N&\to 1/\ln\varphi=2.078,\\
+T_{\rm IAP}/\ln N&\to 1/\ln\varphi+1/\ln(1/\rho)=3.827\ \ (r=1),
+\end{aligned}$\hfill\null\par\vspace{2pt}\noindent
+with $\rho(1)=0.56454$ the thin-lineage rate of the branching process. The first constant does not depend on $r$.
+\end{thm}
+\noindent\textbf{Why believed.} Uncovered fractions obey $u_F'=u_Fu_M$, $u_M'=u_F$, with no $r$ in them, so covering $N$ individuals takes
+$\ln N/\ln\varphi$ plus lower-order terms. The IAP adds a width-one chain of $\ln N/\ln(1/\rho)$ generations. The same recipe on the diploid model gives
+$1.7698\log_2N$, matching the $1.77$ reported by Chang and Rohde--Olson--Chang. For $0.5\le r\le10$ the IAP constant stays within 3.825 to 3.831.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.56\linewidth]{fig_dance.png}\\[1pt]
+{\scriptsize\textbf{Figure 2.} Within-dance angular scatter of waggle runs against run duration (Sussex data, 3120 dances): slope $-0.20$, 95\% CI $[-0.36,-0.08]$. The knee law (crimson) loses to a free power law (teal).\par}
+\end{minipage}\end{center}
+
+\section{Simulation and a corollary}
+Exact pedigrees to $N=10^6$ per sex: $T_{\rm MRCA}=10.9,\,16.0,\,21.0,\,26.0,\,31.3$ at $N=10^2\ldots10^6$ (the last from 6 runs).
+The fitted slope is $2.19\pm0.01$ against $2.078$, 7 percent high; the diploid control, where the theorem is proved, is 5 percent high.
+The excess is real; we believe it is slow convergence, but this is not shown. IAP data are a biased lower bound, not a test.
+
+\textbf{X chromosome.} A diploid XY population with equal sex numbers has exactly the haplodiploid graph (an identity, proved), so the
+X genealogical MRCA should lie $1.44$ times further back than the autosomal one. Simulation to $N=10^5$ gives $1.46$ by slopes and $1.50$ by raw times.
+
+\textbf{Dance noise (small, model-conditional).} With a log price for precision, the optimal lateral landing width is a constant
+fraction of the patch tolerance. A design principle, not optimality of real bees, not a knee law.
+
+\textbf{Comb seam (mostly known).} The 5--7 pair count at a worker/drone seam is Smith et al.\ (2023). A staircase of cusps was refuted in our Voronoi model.
+
+\section{Status and novelty}
+\textbf{Proved:} the Perron root $\varphi$ for every $r$; the X identity; the dance proposition within its model.
+\textbf{Standard, not re-proved:} the thin-lineage decay $\rho^j$ (the pedigree is not covered, and the step to the IAP is heuristic).
+\textbf{Heuristic:} both constants. \textbf{Checked:} simulation to $10^6$; diploid control; X ratio 1.46 to 1.50.
+\textbf{Believed:} that the excess vanishes slowly; that wider bottlenecks do not dominate. \textbf{Hoped:} a coupling proof in Chang's style, which is the hard part.
+\textbf{Not claimed:} ``first'', a theorem, bee optimality, a knee law, IAP confirmation, comb novelty.
+
+\emph{Known}: Fibonacci ancestor counts for drones and the X (Laughlin 1920; Basin 1963; Buffalo--Mount--Coop 2016); Chang 1999 and the diploid constants;
+Smith et al.\ 2023 for the comb seam. \emph{Apparently new}, with only moderate strength: the haplodiploid MRCA/IAP law and its sex-ratio
+independence, and the X-chromosome constants. We found \textbf{no earlier statement} of this law; three papers were seen by abstract or title only
+(Rohde--Olson--Chang 2004, Pollak 2006, the published Chang), so we do not say ``first''. Nothing here has been refereed.%
+\footnote[2]{\scriptsize\textbf{How this was checked.} 22 council turns; record in \texttt{council/sessions/20261211-bees/}. The Architect set the
+conjecture; the Craftsman ran the simulations, the Skeptic audited them (a truncation bug was found and fixed); the Scholar searched the literature. No Lean was attempted.}
+
+\end{document}
