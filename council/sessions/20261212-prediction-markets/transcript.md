@@ -1192,3 +1192,17 @@ FREEZE (coordinator). Freeze items from T017 section 4, done by me (I read no ou
 3. Spread snapshot of live Polymarket markets with mid in [.35,.95) (6,000 markets listed, 1,777 in band, `work/coordinator_spread_snapshot.csv`, public bestBid/bestAsk, one read): median FULL spread 2c at age <= 1 day, 3c at 1-3 days, 3c at 3-7 days (IQR 1-8c at 3-7 days), 10c at 7-14 days. Caveat: live markets, survivorship; ask/bid at listing are not the historical spreads. The 'edge' label's 2c half-spread condition (T017) therefore holds at the median (half-spread ~1.5c) but not in the upper quartile; I report this as is.
 4. Shots used: 0 of 12. Firing F1 next (the only sanctioned command, hash from T018), then F2 only if F1 rejects, then C1.
 
+### [T020] COORDINATOR · holdout-result · 2026-12-12 04:47 UTC
+
+HOLDOUT RESULTS (coordinator; shots 1-3 of 12 fired, in the registered order, with the registered hashes and tool sha256 3b9f2e43...; full output in `holdout_log.jsonl`). Sealed set: 18,509 Polymarket markets, 272 scheduled end-days, 74% fee era.
+
+| shot | spec | n | end-days | gross per $ (95% CI) | one-sided p (end-day, end-week) | net at 2c half-spread + conservative fee | break-even half-spread |
+|---|---|---|---|---|---|---|---|
+| 1 | F1 NO at age 3d, price .35-.95, hold to resolution | 7,709 | 264 | +9.9% (6.7, 13.2); t 6.0 | 5e-5, 5e-5 | +3.3% (0.1, 6.5); t 2.0 | 3.5c |
+| 2 | F2 same, standalone binaries only | 2,152 | 245 | +11.4% (1.9, 20.5); t 2.4 | 0.011 | +2.9%; t 0.6 | 3.0c |
+| 3 | C1 control (p_s7, markets >= 23 days old) | 1,601 | 200 | +3.1% (-2.1, 8.4); t 1.2 | 0.13 (not rejected) | -3.8% | 0.5c |
+
+F1 secondary (exit at the age-7 price instead of holding): gross +5.0% (t 5.8), net -6.9% at 2c: the drift is real but cannot pay its spreads. F1 net at 1c half-spread +5.7%, at 4c -1.2%, at doubled costs -2.8%. First half of the holdout +5.5% net, second half +1.1%. Capital-day annualised net +43% (95% CI 3% to 86%; excess over a 4% risk-free rate -1% to +78%), mean lock-up 28 days. Top-5 end-days carry 14% of the absolute return; 52% of end-day clusters are positive.
+Verdict by the registered rule (Skeptic T017 2.2): F1 rejects and C1 is not rejected, so the gross pattern REPLICATES out of sample. The label "edge" needs a measured young-market half-spread of 2c or less: the snapshot median is about 1.5c but its upper quartile is far above, so the council must decide the label in the write-up (my recommendation: "replicated gross pattern; net-positive only at half-spreads below about 3c; tradability undetermined"). Predictions made in T016: sealed gross about +8% (observed +9.9%), standalone about +15% (observed +11.4%), control 0 (observed +3.1%, n.s.).
+Shots used: 3 of 12. Reserve 9, none planned. Next: write-up, stand-behind round.
+
