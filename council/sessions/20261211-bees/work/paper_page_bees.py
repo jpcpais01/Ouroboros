@@ -58,7 +58,7 @@ para(LM+0.85,y,W-0.9,'In honeybees and other Hymenoptera a drone develops from a
 y0=11.98
 T(LM,y0,'1   Setting and growth rate',11.5,ink,va='top',fontweight='bold')
 cw=(W-0.4)/2
-ya=para(LM,y0-0.3,cw,'Each generation has N females and rN males. A female chooses a mother among the females and a father among the males; a male, grown from an unfertilised egg, chooses a mother only. Followed backwards from one drone, the ancestor counts per generation are 1, 1, 2, 3, 5, 8, …, and from a worker or queen 1, 2, 3, 5, 8, 13, … (Fig. 1a): Fibonacci, not 2ⁿ. For large N a female has Poisson(1) daughters and Poisson(r) sons, a male Poisson(1/r) daughters. The mean offspring matrix',9.3,1.36)
+ya=para(LM,y0-0.3,cw,'Each generation has N females and rN males. Every bee has its parents drawn at random from the previous generation: a female has a mother (one of the females) and a father (one of the males); a male, grown from an unfertilised egg, has a mother only. Followed backwards from one drone, the ancestor counts per generation are 1, 1, 2, 3, 5, 8, …, and from a worker or queen 1, 2, 3, 5, 8, 13, … (Fig. 1a): Fibonacci, not 2ⁿ. For large N a female has Poisson(1) daughters and Poisson(r) sons, a male Poisson(1/r) daughters. The mean offspring matrix',9.3,1.36)
 bg.text(LM+cw/2,ya-0.1,r'$M=\begin{pmatrix}1 & r\\ 1/r & 0\end{pmatrix}$' if False else r'$M\;=\;[\,[\,1,\;r\,],\;[\,1/r,\;0\,]\,]$',fontsize=12.5,ha='center',va='top',color=ink,zorder=6)
 ya=para(LM,ya-0.5,cw,'has trace 1 and determinant −1, so its characteristic polynomial is λ² = λ + 1 for every r: the growth rate of the pedigree is the golden ratio φ = 1.618 (proved, and independent of the sex ratio).',9.3,1.36)
 xb=LM+cw+0.4
