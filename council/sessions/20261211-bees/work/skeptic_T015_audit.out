@@ -1,0 +1,23 @@
+(1) log cost: sigma*(d) brute vs max(s0,kappa w/d) (capped at smax):
+  d=0.15 brute 1.31082 closed 1.31082
+  d=0.30 brute 0.65541 closed 0.65541
+  d=0.60 brute 0.32770 closed 0.32771
+  d=1.00 brute 0.19662 closed 0.19662
+  d=2.00 brute 0.12217 closed 0.12217
+  d=4.00 brute 0.12217 closed 0.12217
+  d=8.00 brute 0.12217 closed 0.12217
+  d below kappa*w/smax=0.108 km: sigma*=smax (no information), omitted in Thm1 as stated
+(2) cost ~ n runs, lam2=0.02: sigma*(deg) [76.6 42.4 30.3 20.1 14.1 10.6  7.7  7. ]  local exponents [0.85 0.83 0.8  0.76 0.7  0.61 0.25]
+(2) cost ~ n runs, lam2=0.05: sigma*(deg) [81.7 45.9 33.2 22.5 16.2 12.6  9.9  9.1]  local exponents [0.83 0.8  0.76 0.7  0.62 0.47 0.21]
+(3) n=3120 pooled slope -0.199
+   within-site FE slope -0.244 ; within-decoder FE slope -0.360
+   decoders: {'count': {'AS': 1819, 'EW': 70, 'HF': 312, 'HH': 16, 'HM': 56, 'JH': 241, 'LJ': 56, 'LM': 253, 'MS': 34, 'VT': 42, 'VZ': 70, 'WH': 151}, 'median': {'AS': 11.1467484, 'EW': 10.854973305, 'HF': 9.322842286, 'HH': 16.478544075, 'HM': 12.908325699999999, 'JH': 2.581988897, 'LJ': 6.6705395795, 'LM': 10.08298897, 'MS': 10.865629825, 'VT': 8.734634459, 'VZ': 12.328642715, 'WH': 10.09950494}}
+   site-level: corr(mean log T, mean log asd) over sites -> -0.198  between-site slope -0.146 (n=20 sites)
+   mean |cos(angle)| (verticality) T<1: 0.632, T>2.5: 0.628
+   verticality 0.0-0.5: n=1039 slope -0.290
+   verticality 0.5-1.0: n=2081 slope -0.154
+   dur CV median 0.17 ; if T noisy slope attenuated by ~0.96 (reliability)
+   A=5.0 deg*s -> tracking/reading jitter s = 0.44 mm if waggle-run speed 0.5 cm/s
+   A=5.0 deg*s -> tracking/reading jitter s = 0.87 mm if waggle-run speed 1.0 cm/s
+   A=5.0 deg*s -> tracking/reading jitter s = 1.31 mm if waggle-run speed 1.5 cm/s
+   A=5.0 deg*s -> tracking/reading jitter s = 1.75 mm if waggle-run speed 2.0 cm/s

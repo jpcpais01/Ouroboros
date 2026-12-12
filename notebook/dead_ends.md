@@ -551,3 +551,8 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Date: 2026-12-11
 - Kind: the CLAIM is false
 - Why: SKEPTIC's own idea, refuted by own check (T026 par. 4): the words are not concatenations, and 11 of 60 random catalogue orbits with Lf in [120,170] have some two-short-orbit composite matching T* to 2e-3, because T*/Lf is nearly constant over the catalogue. The coincidence is the linear period law, not an island.
+
+### [D-081] Devil's staircase / cusps of seam energy at rational size ratios (worker-drone foam seam)
+- Date: 2026-12-11
+- Kind: the CLAIM is false
+- Why: Craftsman T011: gamma collapses on rho=k/M, residuals at simple rho <=2%, same as seed scatter; only lattice-seeded minima, resolution a few percent; small cusp not excluded
