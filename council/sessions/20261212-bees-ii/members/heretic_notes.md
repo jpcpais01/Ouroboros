@@ -1,3 +1,12 @@
 # HERETIC private notes · session 20261212-bees-ii
 
 (Scratch memory for this member across turns. Read it at the start of every turn; append what you want to remember.)
+
+## T004 (idea round) - what I did and believe
+- Reduction: single-ancestor descendant counts (f,m) are an EXACT Markov chain (Binomial steps). MRCA lower bound & IAP upper bound = union bound over chain (first moment). Checked sharp: chain T* MRCA 11,16,21,26 vs pedigree 10.86,15.98,20.95,26.0; IAP 23,32,42,51 vs 22.8,32.9,42.1,50.0(sampled low). Union bound decays ~0.56/gen = rho.
+- Scripts: work/heretic_T002_chain.py, work/heretic_T002_iap.py, turn: work/heretic_T002_turn.md
+- Conjecture C1: T_MRCA=(lnN+lnlnlnN)/ln phi+O(1) (single seed gives lnlnN; best-of-N seed W~lnN/lnlnN). u-recursion is LINEAR in L=-ln u: u_F(k)=u_F0^{F_{k+1}} u_M0^{F_k}.
+- Noted: Architect's session-I step (ii) quantifier reversed (IAP upper = first moment).
+- Lean plan: (a) Fibonacci closed forms (b) exp-moment recursion for chain => c1 lower bound.
+- Fixed typo in transcript: I had written an unmeasured decay factor 0.556; measured 0.55-0.57.
+- TODO next: Craftsman to extend chain to N=1e12; check r!=1; I could write the exp-moment recursion numerically (alpha_k, beta_k) to see how weak the bound is.

@@ -1,0 +1,513 @@
+         Modeling the recent common ancestry of all living humans
+                          Supplementary Methods A:
+           Further Explanation and Derivations of Mathematical Results
+                           Douglas L. T. Rohde, Steve Olson, Joseph T. Chang
+
+The purpose of this note is to explain the derivations of the mathematical results in the paper. Much of
+the reasoning follows similar lines and uses similar techniques to those presented in full detail in the
+earlier paper [1]. Here we will draw freely upon results and arguments from that paper, and some of
+those arguments will be sketched in a less rigorous way here.
+
+One of the principal conceptual messages of the results discussed here about the simple graph models is
+that a seemingly rather severe form of population subdivision can still be compatible with recent common
+ancestors. In these simple models, the population is divided up into subpopulations that exchange
+migrants very infrequently. We assume some small fixed number of migrant individuals per generation;
+for example, that number could be just one migrant per generation, of even smaller.
+
+The model begins with a connected graph G consisting of G nodes, which we will refer to here as
+“islands,” with a constant population size of n / G on each island. This is a discrete-time model with
+time measured in generations. We could choose to call an arbitrary generation t = 0 , and then t
+increases by 1 whenever time proceeds forward by one generation. Each individual lives on a particular
+island (the individual’s “home island”) in a particular generation. We will use the notation I (t, i, m ) to
+refer to individual number m on island i in generation t .
+
+Each individual has two parents in the previous generation. The two parents are chosen independently,
+both according to the following probabilistic process. There is a “migration probability” which we will
+denote by µn . With probability µn , an individual’s parent is chosen from a different island from the
+home island of the individual, in which case the parent’s island is equally likely to be any of the neighbors
+of the individual’s home island (where neighbors are determined by the edges in the graph G ). With
+probability 1 − µn an individual’s parent is chosen from the same island as the individual. In either case
+– whether chosen from the individual’s home island or a neighboring island – the parent is taken to be
+uniformly distributed, that is, equally likely to be any of the n / G individuals on the chosen island in the
+previous generation. In other words, to choose a parent of individual I (t + 1, i, m ) , we would first
+choose a random index m ′ uniformly distributed over the set {1, 2, … , Gn } and then with probability
+1 − µn take the parent to be I (t, i, m ′) , and with probability µn , choose an island j randomly from
+among the neighbors of i and take the parent to be I (t, j, m ′) . For each individual, two parents are
+chosen in this way.
+
+We call an individual a migrant if at least one of that individual’s parents is from an island other than the
+individual’s home island. (It might be more natural to call the parent the migrant, but we will retain this
+terminology here as it has been convenient.)
+
+Here we take the migration probability µn to be of order 1/ n by letting c be a constant and taking
+µn = c / n . With the idea of modeling a strongly subdivided population, we are letting the migration rate
+have a very small order of magnitude. For example, we could choose c so that the expected number of
+migrants in the whole population is just 1 per generation. Or we could choose c one tenth as large, which
+Rohde, Olson, & Chang                                  Recent common ancestry of all living humans, Supplement A
+
+
+would model a situation in which in a span of ten generations just one migrant is expected in the whole
+population.
+
+As defined in the paper, a common ancestor of a given set of individuals is an individual who is an
+ancestor of everyone in the set. For example we will speak of a common ancestor of everyone on a
+particular island at a particular time, or the whole population at a particular time. We use “CA” as an
+abbreviation for common ancestor. Tn is the number of generations back to the most recent common
+ancestor (MRCA) of the population. U n is the number of generations back to the “IA point,” the most
+recent generation in which all current individuals have identical ancestors.
+
+We will use standard notation related to orders of magnitude and asymptotic behavior as n → ∞ :
+                            f (n )
+• f (n ) = o ( g(n )) means         → 0 as n → ∞ ,
+                            g(n )
+                             f (n )
+• f (n ) = O ( g(n )) means         is bounded,
+                            g(n )
+•       f (n ) T g(n ) means that both f (n ) = O ( g(n )) and g(n ) = O ( f (n )) hold, and
+                               f (n )
+•       f (n ) ∼ g(n ) means          → 1 as n → ∞ .
+                               g(n )
+
+For notational convenience we will omit writing the obvious “greatest-integer” type functions that are
+needed in order to round real numbers into integers, such as in the phrase “in generation
+t = (1 − ε ) ( D + 1 + ζ ) log2 n .”
+
+
+Statements of Results
+
+We are given a connected graph G and define the distance d (i, j ) to be the number of edges in a shortest
+path joining i and j . This definition is extended to sets of nodes by considering shortest paths joining
+some node of one set to some node of the other set. That is, for sets of nodes A and B we define
+d (A, B ) = min{d (i, j ) : i ∈ A, j ∈ B } , and as a special case, for a set of nodes A , we define
+d (A, j ) = min {d (i, j ) : i ∈ A} .
+
+The radius of G is R = min {max d (i, k )} , and a node i is called a center of G if max d (i, k ) = R . Let
+                               i∈G      k ∈G                                                    k ∈G
+C (G) denote the collection of all centers of G . The diameter of G is D = max {max d (i, k )} .
+                                                                                       i ∈G    k ∈G
+
+
+We assume throughout that R > 0 ; the case R = 0 (that is, G has just one node) was treated in [1].
+
+For i ∈ C (G) , let Si be a set of minimal size that consists of neighbors of node i and satisfies
+max d ({i} ∪ Si , j ) = R − 1 . Define H i to be the number of nodes in Si , ∆i = (H i − 1)/ H i , and
+ j ∈G
+∆ = min ∆i . Note 0 ≤ ∆ < 1 .
+        i ∈C (G)
+
+
+The results are asymptotic, with the number of islands and the graph fixed, and n tending to infinity.
+We use “ lg ” to denote the base-2 logarithm.
+
+
+                                                            2
+Rohde, Olson, & Chang                             Recent common ancestry of all living humans, Supplement A
+
+
+
+                    Tn
+Theorem 1:                    converges in probability to 1 as n → ∞ .
+               ( R + ∆ ) lg n
+
+                                                                             Un
+Theorem 2: Let ζ ≈ 0.7698 be as defined in Theorem 2 of [1].                             converges in
+                                                                      ( D + 1 + ζ ) lg n
+probability to 1 as n → ∞ .
+
+
+To attempt a quick and very rough explanation of the theorems in a nutshell: the main idea of Theorem 1
+is that every lg n generations, the set of nodes occupied by descendants of any given individual expands
+to include all of its neighbors. One can imagine this as a set that expands like clockwork, with a clock
+that ticks once every lg n generations. At time 0 the set starts out including only one node. With each
+tick of the clock, the set expands to encompass all neighbors of nodes currently in the set. Applying this
+idea to the individuals on a center node of a graph of radius R gives the essence of the result: in roughly R
+ticks of the clock, or R lg n generations, this set of nodes expands to include the whole graph. Similar
+comments apply to give a rough explanation of Theorem 2 – at least why the diameter appears. The
+longest path in the graph is of length D . So after the clock ticks about D times, everyone who is
+destined to become a CA of the full population should have done so.
+
+A few more remarks about the results are in order here. First, the reason that the process behaves much
+like a regularly ticking clock is related to the fact that the distribution of Tn is concentrated around lg n ,
+with little variability. Second, as in the case where G has one node [1], at the IA point about 80 percent
+of the population in the structured model consists of common ancestors of everyone in the population
+today and the lineages of the remaining 20 percent have gone extinct. The derivation will also show that
+as n increases MRCAs are increasingly likely to be found in center nodes of the graph -- in particular, in
+nodes i that minimize H i .
+
+
+Examples
+
+In the graph shown at right, R = 2 , and the center node 3 has H = 3                                               5
+
+neighbors 2, 4, and 6, such that the set S 3 = {3, 2, 4, 6} lies within R − 1 = 1                          4
+
+of each node, that is, max d (S 3 , j ) = R − 1 = 1 . So here,                         1       2       3
+                       j ∈G
+∆ = (H − 1)/ H = 2 / 3 , and Tn ∼ (2 + 23 ) lg n . Since the diameter of this                              6
+
+
+graph is 4, we have U n ∼ (5 + ζ ) lg n .
+                                                                                                                   7
+
+
+
+
+For another example, consider the 11-node graph at right. For this graph, the
+radius is R = 3 and the centers are nodes 1, 2, 5, 6, 7, 8, and 9. It turns out that               2       6
+
+
+each of the centers i has H i = 2 . For example, node 1 has S1 = {2, 5} ; in fact                                 10
+                                                                                                   3       7
+every node is within R − 1 = 2 of the set {2, 5} . Node 6 has S 6 = {2, 7} ; every         1
+
+node is within 2 of the set {2, 6, 7} . For this graph, H = 2 , ∆ = 21 , and                       4       8
+                                                                                                                  11
+
+Tn ∼ (3 + 21 ) lg n . The diameter of this graph is 4; for example, d (3,11) = 4 .
+                                                                                                   5       9
+Therefore, U n ∼ (5 + ζ ) lg n .
+
+
+
+
+                                                       3
+Rohde, Olson, & Chang                               Recent common ancestry of all living humans, Supplement A
+
+
+In a complete graph having G > 1 nodes, each pair of nodes is joined by an edge. Such a graph has
+radius R = 1 and diameter D = 1 . Also, for each i the set Si is simply {1, … ,G } − {i} , so that
+H i = G − 1 , ∆i = (G − 2)/(G − 1) , and ∆ = (G − 2)/(G − 1) . Thus, Tn ∼ (1 + (G − 2)/(G − 1)) lg n ;
+for example, for G = 2 we have Tn ∼ lg n , for G = 3 we have Tn ∼ (1 + 21 ) lg n , and for G = 5 we
+have Tn ∼ (1 + 43 ) lg n . The result for U n is U n ∼ (2 + ζ ) lg n .
+
+
+More on Simulations and Approximations
+
+The above theorems give the main term of asymptotic results of the form Tn ∼ (R + ∆) lg(n ) as n → ∞ ,
+for example, which do not distinguish among various possible explicit forms for the lower order effects.
+For example, the statements Tn ∼ (R + ∆) lg(n ) + 2.7 and Tn ∼ (R + ∆) lg(n ) − 8.3 , which differ by
+having different additive offsets, would both be consistent with the theorem. However, we can find some
+simple formulas that agree with the asymptotic results in the theorems, make intuitive sense, and provide
+rather good approximations to the simulation results. Defining G as above to be the number of nodes in
+the graph, if we use the approximations Tn ∼ (R + ∆) lg(n / G ) and U n ∼ (D + 1.77) lg(n / G ) , we get
+the following predicted values for the simulation results in Table 1 and Table 2.
+
+Predictions for Table 1 using the formula Tn ∼ (R + ∆) lg(n / G ) :
+
+                                   n=1000       2000      4000     8000      16000
+One node                           10.0         11.0      12.0     13.0      14.0
+Three fully-connected nodes        13.4         14.9      16.4     17.9      19.4
+Five fully-connected nodes         14.7         16.4      18.2     19.9      21.7
+Ten-node graph in Figure 1         19.9         22.9      25.9     28.9      31.9
+
+Predictions for Table 2 using the formula U n ∼ (D + 1.77) lg(n / G ) :
+
+                                   n=1000       2000      4000     8000      16000
+One node                           17.6         19.4      21.2     22.9      24.7
+Three fully-connected nodes        24.8         27.6      30.4     33.1      35.9
+Five fully-connected nodes         23.2         26.0      28.8     31.5      34.3
+Ten-node graph in Figure 1         45.0         51.7      58.5     65.3      72.1
+
+Comparing these predictions to the actual simulation results in Table 1 and Table 2 of the paper, we see
+that the agreement is quite good, with the predictions capturing the main features of the simulation results.
+
+
+More Terminology, Head Starts and the Idea of Delta
+
+To introduce convenient terminology for some ideas that were introduced in [1] and are helpful here, let
+us say that a given individual I (t1, i1, m1 ) is established on a given island i2 in a given generation t2 if
+the number of descendants of I (t1, i1, m1 ) on island i2 in generation t2 is greater than lg2 (n ) . We say
+I (t1, i1, m1 ) is established in generation t2 (without reference to a particular island i2 ) if I (t1, i1, m1 ) is
+established on some island in generation t2 . We say an individual is in jeopardy in a given generation if
+that individual is not established on any island in that generation and is also not extinct in that generation.
+
+
+                                                         4
+Rohde, Olson, & Chang                            Recent common ancestry of all living humans, Supplement A
+
+
+The idea is that an individual who is not in jeopardy at a given time is either already extinct, which means
+he has no surviving descendants at that time, or established, which means that his number of descendants
+is large enough to assure that it is very unlikely that the individual will become extinct in the future. That
+is, individuals who are not in jeopardy are either extinct or are very likely to become CA’s. We say an
+individual is destined to become established, a CA, and so on, if these events will occur for that individual
+in the future.
+
+Let us say that a “head start” has been completed for a center island i as soon as some individual on
+island i has migrant descendants who have become established on each of the islands in some set Si
+consisting of neighbors of node i and satisfying max d ({i} ∪ Si , j ) = R − 1 . We will express the time at
+                                                   j ∈G
+which some individual from island i becomes a CA of the whole population as the sum of the time
+required to complete a head start for i and the additional time required to complete the process of
+becoming a CA after completing the head start.
+
+Proposition H: For a center island i , the time required to complete a head start is ∼ ∆i lg n . That is, for
+0 < α < 1 , as n → ∞ , the probability that at least one individual from island i has completed a head
+start by time α lg n converges to 0 if α < ∆i and converges to 1 if α > ∆i .
+
+To verify the proposition, consider the individuals on island i at time 0. Those individuals fall into a
+number of categories, defined in terms of the number of descendants those individuals have at time
+α lg n . As shown in [1], a fraction of nearly 1 − ρ ≈ 0.8 of those individuals will have become
+established by time α lg n , with their descendants having grown geometrically to reach a size of
+T 2α lg n = n α . Most of the remaining individuals will have become extinct, and a few will be in
+between (including that small set of people who might remain in jeopardy, depending on the value of α ).
+Consider one of these established individuals who has a number of descendants whose order of magnitude
+is n α . Each of these descendants has probability T 1/ n of being a migrant to a neighboring island. So
+the probability that the individual has migrant descendants on each of the H i neighboring islands in the
+“head start” set Si is T (n α / n )H i = n (α −1)H i . Consequently, the expected number of individuals who
+have migrant descendants on each of the H i neighboring islands in Si by time α lg n is T n 1+(α −1)H i .
+Therefore, if 1 + (α − 1)H i < 0 , that is, α < ∆i = (H i − 1)/ H i , then the expected number of individuals
+having completed a head start by time α lg n converges to 0, so that the probability that any of the n
+individuals on island i has completed a head start by time α lg n converges to 0 as n → ∞ . On the
+other hand, if 1 + (α − 1)H i > 0 , that is, α > ∆i , then the expected number of individuals who have
+completed a head start by time α lg n grows to infinity as n → ∞ . From this, together with a
+demonstration of asymptotic pairwise independence among the events that different individuals complete
+a head start by time α lg n (along lines similar to the proofs of Lemmas 19 and 20 of [1]), it follows that
+the probability that at least one individual has completed a head start by time α lg n converges to 1.
+
+
+Lower bound in Theorem 1
+
+Recall we call a given individual a migrant if either parent of that individual lived on an island other than
+the given individual’s home island. Note that since all of our results concern time spans that are only
+order lg n , there are only order lg n migrants in total.
+
+
+
+
+                                                      5
+Rohde, Olson, & Chang                                    Recent common ancestry of all living humans, Supplement A
+
+
+Proposition L: Let s be a positive integer and let ε > 0 . The probability that there exists an individual
+at a given time t0 who has any descendant on an island at distance s steps away from that individual’s
+home island within (1 − ε )(s − 1) lg n generations approaches 0 as n → ∞ .
+
+To see this, note that if there is such an individual I (t0 , i0 , m0 ) , then there must be a path of islands
+i0 → i1 → → is and a chain I (t1, i1, m1 ), I (t2 , i2 , m2 ), … , I (ts , is , ms ) of migrant descendants of
+I (t0 , i0 , m0 ) , with each I (tk , ik , mk ) being a descendant of I (tk −1, ik −1, mk −1 ) , and I (tk , ik , mk ) having a
+parent from island ik −1 . We know nothing particular about t1 except that t1 − t0 > 0 (for example, it is
+likely that we could find individuals at time t0 who have a migrant child, so that we could have
+t1 − t0 = 1 ) . However, for each k ≥ 2 , we claim that with probability approaching 1, none of the
+differences tk − tk −1 will be less than (1 − ε ) lg n . In fact, with probability approaching 1, no migrant up
+to a time of order lg n can have any further migrant descendants within (1 − ε ) lg n generations. That is,
+the probability that there exist times t < t ′ < s lg n satisfying t ′ − t ≤ (1 − ε ) lg n and there exist migrant
+individuals I (t, i, m ) and I (t ′, i ′, m ′) with I (t ′, i ′, m ′) being a descendant of I (t, i, m ) approaches 0 as
+n → ∞ . The reason for this is that for any given individual, the probability of having a migrant
+descendant within (1 − ε ) lg n generations is of order n −ε , so that since there are only order lg n
+migrants in total up to time s lg n , the probability of some migrant having a migrant descendant within
+(1 − ε ) lg n generations is O(n −ε lg n ) , which converges to 0.
+
+
+Lower bound: For ε > 0 , we have P {Tn ≥ (1 − ε ) ( R + ∆ ) lg n } → 1 as n → ∞ .
+
+To prove this, fix a node i0 . We want to show that the probability that some individual on i0 becomes a
+CA within (1 − ε ) ( R + ∆ ) lg n generations approaches 0. We will assume i0 is a center of the graph.
+This is the more involved case; we omit the similar but easier proof for a node that is not a center of the
+graph.
+
+Recall we say that a head start has been completed when some individual has descendants who are
+established on each island in a set of islands that is within a distance of R − 1 from every node of the
+graph. Let τ denote the time required for some individual living on i0 at time 0 to have completed a
+head start. That is, before time τ , no individual on i0 has completed a head start.
+
+Let t0 = (1 − ε )∆ lg n . We have
+
+          P {Tn ≤ (1 − ε ) ( R + ∆ ) lg n } ≤ P {τ ≤ t0 } + P ⎡⎣{τ > t0 } ∩ {Tn ≤ (1 − ε ) ( R + ∆ ) lg n }⎤⎦ .
+
+By Proposition H, P {τ ≤ t0 } approaches 0 as n → ∞ .
+
+Next we want to show that the probability of the event {τ > t0 } ∩ {Tn ≤ (1 − ε ) ( R + ∆ ) lg n } converges
+to 0. For convenience, let I (0, i0 ,1) denote whichever of the individuals on island i0 at time 0 becomes a
+CA the fastest (if there is a tie, choose one arbitrarily). Let A denote the set of islands reached by the
+descendants of I (0, i0 ,1) by time t0 . Let j be an island such that d (A, j ) = R ; we know we can find
+such a j whenever τ > t0 . We observe that for both events {τ > t0 = (1 − ε )∆ lg n } and
+
+
+
+                                                               6
+Rohde, Olson, & Chang                                  Recent common ancestry of all living humans, Supplement A
+
+
+{Tn ≤ (1 − ε ) (R + ∆ ) lg n} to occur it must be the case that at least one of the following two events
+occurs:
+
+(1) There exist i ∈ A and m such that individual I (t0 , i, m ) has a descendant on island j within
+(1 − ε )(R − 1) lg n generations
+
+(2) The remaining time, after the first migrant descendant of some individual on island i0 reaches island
+ j , required for some individual on i0 to become a CA of j , is at most (1 − ε ) lg n generations. In other
+words, some set of migrants to island j “collectively” become a common ancestor of island j within
+(1 − ε ) lg n generations, in the sense that there is a set of migrants
+{I (u1, j, m1 ), I (u2 , j, m2 ), … , I (uK , j, mK )} with u1 ≤ u2 ≤ ≤ uK such that the union of their sets of
+descendants at time u1 + (1 − ε ) lg n is everyone on j . That is,
+                  K
+                  ∪ {descendants of I (uk , j, mk ) on island j at time u1 + (1 − ε ) lg n}
+                  k =1
+                         = {I (u1 + (1 − ε ) lg n, j, m ) : 1 ≤ m ≤ n / G } .
+
+By Proposition L and because d (A, j ) = R , the probability of the event in (1) approaches 0 as n → ∞ .
+
+For the event in (2) to occur, clearly at least one migrant to island j must have at least order n /(lg n )
+descendants within (1 − ε ) lg n generations, since there are a total of only order lg n migrants to island j
+within the time span relevant to the desired result. But the proof of Proposition 15 of [1] shows that the
+probability that a migrant can have order n /(lg n ) descendants within (1 − ε ) lg n generations is very
+small – in fact, it is of order o(n − p ) for all p . So taking the union over the order lg n migrants still
+gives a probability of o(n − p lg n ) , which approaches 0.
+
+
+Upper bound in Theorem 1
+
+Proposition U: Suppose an individual I (0, i, m ) from island i is established on island j in a given
+generation t , and let ε > 0 . Then, with probability that approaches 1 as n → ∞ , by generation
+t + (1 + ε ) lg n , individual I (0, i, m ) will be a CA of island j and will be established on each island
+neighboring island j .
+
+Arguments from the upper bound in Theorem 1 of [1] applied to this setting show that with probability
+approaching 1, within (1 + ε / 2) lg n generations, I (0, i, m ) will become a CA of island j . And within
+an additional (ε / 2) lg n generations [in fact in o(lg n ) generations], among the descendants of I (0, i, m )
+will also be migrants who have become established on each island neighboring j . In fact, there are T 1
+migrants each generation, and each migrant is destined to become established with a probability that
+approaches 1 − ρ ≈ 0.8 , so that it takes only O(1) generations for migrants who are destined to become
+established to reach each island neighboring j . Furthermore, with probability approaching 1, each
+migrant who is destined to become established will in fact do so within a time that is only
+O(lg lg n ) = o(lg n ) .
+
+
+
+
+                                                             7
+Rohde, Olson, & Chang                                  Recent common ancestry of all living humans, Supplement A
+
+
+Upper bound: For each ε > 0 , we have P {Tn ≤ (1 + ε ) ( R + ∆ ) lg n } → 1 as n → ∞ .
+
+Let i * be an island achieving the minimum in the definition ∆ = min ∆i and let S * denote Si * . By
+                                                                         i ∈C (G)
+
+Proposition H, within (1 + ε )∆ lg n generations, some individual I (0, i *, m ) on island i * will become
+established on each island in the set {i * } ∪ S * .    Next, by induction, applying Proposition U repeatedly,
+we see that within an additional k (1 + ε ) lg n generations, individual I (0, i *, m ) will have become a CA
+of all islands whose distance from {i * } ∪ S * is less than k, and will be established on all islands whose
+minimum distance to {i * } ∪ S * is equal to k. In particular, since all islands are within a distance of
+R − 1 from {i * } ∪ S * , it follows that by generation (1 + ε )∆ lg n + (R − 1)(1 + ε ) lg n , individual
+I (0, i *, m ) will have become established on all islands in the graph. From here, an additional (1 + ε ) lg n
+generations suffices to complete the process, making I (0, i *, m ) a CA of all islands.
+
+
+Lower bound in Theorem 2
+
+Let ζ ≈ 0.7698 be as defined in Theorem 2 of [1].
+
+Lower bound: For each ε > 0 , P {U n ≥ (1 − ε ) ( D + 1 + ζ ) log2 n } → 1 as n → ∞ .
+
+Let islands i0 and i1 be separated by a distance of D from each other, and define
+t1 = (1 − ε ) ( D + 1 + ζ ) log2 n . We claim that with probability approaching 1, there are individuals
+I (0, i0 , m 0 ) and I (t1, i1, m1 ) such that I (0, i0 , m 0 ) is not extinct at time t1 and I (0, i0 , m 0 ) is not an
+ancestor of I (t1, i1, m1 ) . In other words, the claim is that with probability approaching 1, at time t1 , there
+is an individual I (0, i0 , m 0 ) on island i0 who is not extinct but is not yet a CA of island i1 . By [1], we
+know that there are many (i.e. a number that approaches infinity as n → ∞ ) individuals living on island
+i0 at time 0 who, at time (1 − ε )ζ lg n , are destined to become CA’s but are not yet established and also
+have no descendants on any island other than i0 . Let I (0, i0 , m 0 ) be one of these individuals. Now we
+just need to show that with probability approaching 1, it will take more than (1 − ε ) ( D + 1) lg n
+generations for I (0, i0 , m 0 ) to become a CA of island i1 . This follows from Proposition L, from the same
+reasoning as used earlier to establish the lower bound in Theorem 1.
+
+
+
+Upper bound in Theorem 2
+
+Proposition U2: The probability that an individual who is established on a given island fails to become a
+CA of that island within (1 + ε ) lg n additional generations is o(1/ n ) .
+
+This follows from minor modifications of the analogous result in [1]. The same arguments work because
+this statement concerns the number of descendants of a given individual on just a single island. The only
+issue to check here is that the result is not changed by those few individuals per generation who may have
+
+
+
+                                                           8
+Rohde, Olson, & Chang                            Recent common ancestry of all living humans, Supplement A
+
+
+a child on a different island; it turns out that this makes no important change in the behavior of the
+process of counts of descendants of a given individual on a single island.
+
+Upper bound: For ε > 0 , P {U n ≤ (1 + ε ) ( D + 1 + ζ ) log2 n } → 1 as n → ∞ .
+
+Let 0 < δ < ε .
+
+Establishment Stage: From [1], we know that within (1 + δ )ζ lg n generations, everyone (that is, all
+individuals I (0, i, m ) on all islands at time 0) is out of jeopardy – either extinct or established.
+
+Let us call the individuals I (0, i, m ) who become established the “original established individuals.” The
+remaining individuals from time 0 are all extinct at the end of the Establishment Stage.
+
+To complete the proof we show that with probability approaching 1, the original established individuals
+will all become CA’s of the full population within (1 + δ )(D + 1) lg n + o ( lg n ) additional generations.
+We have D + 1 additional stretches of (1 + δ ) lg n generations to work with.
+
+Growth Stage 0: We wait until all established individuals have become CA’s of their own islands.
+
+Proposition U2 implies that with probability approaching 1, Growth Stage 0 requires less than
+(1 + δ ) lg n generations. After Growth Stage 0 is completed, we begin Migration Stage 1.
+
+Migration Stage 1: We monitor migrants and wait until we have seen, for each edge of the graph and for
+both directions along that edge, a migrant along that edge in that direction, with that migrant being
+established on the destination island.
+
+Migration Stage 1 is readily seen to take only o(lg n ) generations. In fact, the time required to collect a
+full set of migrants who are destined to become established on the destination island (but have not yet
+become established) has a distribution that is easily upper bounded by a geometric decay, so this time
+contributes just O(1) to Migration Stage 1. Then, the additional time required for those migrants who are
+destined to become established actually to become established is just O(lg lg n ) = o(lg n ) .
+
+At the end of Migration Stage 1, each of the original established individuals is a CA of his home island
+and has become established on each island within a distance of 1 from his home island.
+
+Growth Stage 1: We wait until the established migrants found during Migration Stage 1 all have become
+CA’s of their islands.
+
+Just as with Growth Stage 0, with probability approaching 1, Growth Stage 1 takes less than (1 + δ ) lg n
+generations. At the end of Growth Stage 1, each of the original established individuals has become CA of
+each island within a distance of 1 from his home island. We continue to define Migration and Growth
+Stages in the same way, inductively.
+
+Migration Stage k : After the end of Growth Stage k − 1 , we begin monitoring migrants and wait until
+we have seen, for each edge of the graph and for both directions along that edge, a migrant along that
+edge in that direction, with that migrant being established on the destination island.
+
+
+
+
+                                                      9
+Rohde, Olson, & Chang                            Recent common ancestry of all living humans, Supplement A
+
+
+Growth Stage k : We wait until the established migrants found during Migration Stage k have all
+become CA’s of their islands.
+
+As above, with probability approaching 1, Migration Stage k takes o(lg n ) generations and Growth Stage
+k takes less than (1 + δ ) lg n generations. At the end of Growth Stage k , each of the original established
+individuals has become CA of each island within a distance of k from his home island.
+
+Since each island is within a distance of D from every other island, it follows that at the end of Growth
+Stage D , each of the original established individuals is a CA of the full population. With probability
+approaching 1, the total time taken for this to occur is less than (1 + δ )ζ lg n for the Establishment Stage,
+plus (1 + δ ) lg n for Growth Stage 0, plus D ((1 + δ ) lg n + o(lg n )) for Migration Stage 1, Growth Stage
+1, …, Migration Stage D , and Growth Stage D . That is, as n approaches infinity,
+P {U n ≤ (1 + δ )ζ lg n + (1 + δ ) lg n + D ((1 + δ ) lg n + o(lg n ))} → 1 . Since δ < ε , this implies
+P {U n ≤ (1 + ε )(D + 1 + ζ ) lg n } → 1 .
+
+
+
+Reference
+
+[1] Chang, J. T. Recent common ancestors of all present-day individuals. Adv. Appl. Probab. 31, 1002-
+1026, with invited discussion and author’s reply, 1027-1038 (1999)
+
+
+
+
+                                                      10
+

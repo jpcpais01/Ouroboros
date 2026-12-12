@@ -1,0 +1,6 @@
+N=1e+06 mean T_MRCA=30.99  logphiN=28.71 offset=2.28  window: []
+N=1e+08 mean T_MRCA=40.69  logphiN=38.28 offset=2.41  window: [(np.int64(40), 0.693)]
+N=1e+10 mean T_MRCA=50.00  logphiN=47.85 offset=2.15  window: []
+N=1e+13 mean T_MRCA=65.00  logphiN=62.20 offset=2.80  window: []
+N=1e+16 mean T_MRCA=79.11  logphiN=76.56 offset=2.55  window: [(np.int64(79), 0.109)]
+N=1e+18 mean T_MRCA=0.00  logphiN=86.13 offset=-86.13  window: []

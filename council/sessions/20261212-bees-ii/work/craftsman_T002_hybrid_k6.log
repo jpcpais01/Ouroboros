@@ -1,0 +1,12 @@
+k0 6 Fmax 900 mass retained F,M: 0.9999999999999992 0.9999999999999994
+/home/user/Ouroboros/council/sessions/20261212-bees-ii/work/craftsman_T002_hybrid.py:53: RuntimeWarning: divide by zero encountered in log
+  lw=np.log(wF)+(-expo); lm=np.log(wM)+(-expo)
+N=1e3  T_hyb=15.877  lnN/lnphi=14.355  offset=1.522
+N=1e4  T_hyb=20.857  lnN/lnphi=19.140  offset=1.717
+N=1e5  T_hyb=25.755  lnN/lnphi=23.925  offset=1.830
+N=1e6  T_hyb=30.621  lnN/lnphi=28.710  offset=1.911
+N=1e8  T_hyb=40.281  lnN/lnphi=38.280  offset=2.001
+N=1e10  T_hyb=49.905  lnN/lnphi=47.850  offset=2.055
+N=1e15  T_hyb=73.952  lnN/lnphi=71.775  offset=2.177
+N=1e20  T_hyb=97.963  lnN/lnphi=95.699  offset=2.263
+N=1e30  T_hyb=145.953  lnN/lnphi=143.549  offset=2.404

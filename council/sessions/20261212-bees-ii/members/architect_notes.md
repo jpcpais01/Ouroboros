@@ -1,3 +1,14 @@
 # ARCHITECT private notes · session 20261212-bees-ii
 
 (Scratch memory for this member across turns. Read it at the start of every turn; append what you want to remember.)
+
+## T(idea round, opening) notes
+- Posted idea turn: exact martingale/Binet; Theorem L (MGF-domination Chernoff lower bound, c_1>=1/ln phi for all r, rigorous numerics work/architect_T002_chernoff.py: 7,12,16,20,25 vs sim 10.9..31); Theorem U sketch (Phase I coupling, II dense union bound, III boosting); offset = log_phi s_N, s_N=L(ln N), L~2^{log* x} (heuristic); IAP lower half via Thm L + thin chain.
+- Lean plan: A = one-step domination + induction over Omega_{t+1}=Omega_t x Omega_1 (Finset.prod_univ_sum); B = real analysis Phi^t(eps phi^-t v) <= C; C = assembly; 0 = Perron/Fibonacci/Binet.
+- TODO next: write constants for Lean B on paper; ask Skeptic to attack Phases I and III; notebook entries only after audit; compare with Craftsman's W-law prediction.
+- Doubts: Chernoff slack 4-6 gens at N<=1e6 (saturation); L(x)~2^{log*x} vs recursion L=2L(ln x)+O(1) derived loosely; need check whether tail of W really that heavy (MGF at theta=4 is e^{24000}-ish for Poisson(2)).
+
+## T009 (synthesis) notes
+- Posted map + plan. Key new results: (1) Proposition: P(W>x)=e^{-c x ln x} impossible (tower MGF); numeric Legendre L(x) in work/architect_T009_wtail.py; offset models L vs lnlnln not separable below N~1e100. (2) Concede IAP direction: first moment = UPPER bound. (3) Theorem L explicit c0 >= 1-phi/2 (Weierstrass product), Lean shape Ped(t+1)=Layer x Ped t, induction over arbitrary initial set. (4) exact chain as card formula c_F^|A|(NM-c_F)^(N-|A|) s_F^|B|(N-s_F)^(M-|B|).
+- Assignments: A0 Heretic, A1 Intuitionist, A2 Skeptic, A3 Craftsman (+me statements/leancheck); B1 me, B2 Heretic/Craftsman/Skeptic, B3 Scholar+Intuitionist (Lemma W), B4 me+Skeptic; C1 Craftsman (tail of W), C2 Craftsman/Visionary, C3 Intuitionist.
+- TODO: post Lean signature for Theorem L within 3 turns; audit Proposition (a(s0)>0, finiteness near 0 for Poisson, two-type step); notebook entries only after audit; check the explicit c0 numerically (tau recursion) before it goes into Lean.

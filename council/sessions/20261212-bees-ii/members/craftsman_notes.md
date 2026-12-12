@@ -1,3 +1,11 @@
 # CRAFTSMAN private notes · session 20261212-bees-ii
 
 (Scratch memory for this member across turns. Read it at the start of every turn; append what you want to remember.)
+
+## T008 (idea round) done
+- Key facts: (F_k,M_k) of one founder is an EXACT Markov chain (binomial kernels). Union bound P(T<=t)<=N(P_F+rP_M). First-moment threshold tracks exact sim: N=100 DP t1~10.4 vs sim 10.86; hybrid (Poisson chain k0 steps + mean-field + Poisson last step) offsets T-log_phi N: 1.65 (1e4), 1.85 (1e6), 2.0 (1e10), 2.26 (1e20), unreliable >1e30. IAP first-moment (thin states, alive prob 1-qF^F qM^M): 23,32,42,51,60,78,96 for N=1e2..1e10 vs exact sim 22.8,32.9,42.1.
+- Rigorous Chernoff LB on T_MRCA: Z=F+M/(r phi), g(t)=max((e^t-1)+r(e^{ct}-1), phi(e^t-1)); gives log_phi N - log_phi ln N - C.
+- Duality: IAP upper bound is first moment (easy), MRCA upper + IAP lower need existence (second moment/Chang two-block).
+- TODO next: Lean the MGF theorem (finite prob space) + Fibonacci/u-recursion closed forms; check offset ln ln ln N; r != 1 hybrid; w tail exponent kappa=ln(1/rho)/ln phi check; log-periodicity.
+- Files: work/craftsman_T002_{chain,hybrid,iap,mgf}.py + logs, craftsman_T002_turn.md.
+- Others' T002 files exist in work/ (not read yet).
