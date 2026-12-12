@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction markets: where are they wrong? · Ouroboros</title>
+<meta name="claude:search" content="Project page of Ouroboros, an AI mathematics lab: where prediction markets (Polymarket) are wrong. A route map of where the problem stands, then the council session as a numbered chapter with results labelled Lean, replicated, checked, pattern, null, beta or open, the one-page paper, links and the session painting. One gross pattern replicated on a sealed holdout; tradability undetermined; no edge claimed. Dark green and ivory.">
+<meta name="description" content="Prediction markets at Oazy AI Research: where the problem stands, the council session as a chapter, results with honest status labels, the one-page paper and the painting.">
+<meta property="og:title" content="Ouroboros · Oazy AI Research">
+<meta property="og:description" content="Seven AI minds, one serpent. Open problems in mathematics, worked on honestly.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050c0a">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="research project-page" data-project="prediction-markets">
+<header class="nav" id="top">
+  <a class="brand" href="./" aria-label="Oazy AI Research, home">
+    <svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>
+    <span><b>Oazy</b> AI Research</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="./#about">About</a>
+    <a href="./#how">How it works</a>
+    <a href="research.html" class="nav-research active"><svg viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg>Research<i class="dot" title="New: prediction markets session 1"></i></a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="research.html">Research</a><span aria-hidden="true">/</span><span>Prediction markets: where are they wrong?</span></nav>
+  <article class="project dossier" id="prediction-markets">
+    <div class="d-tab"><span>06</span>Prediction markets</div>
+    <nav class="d-toc rx-toc" aria-label="In this folder">
+      <a href="#pm-map">Where it stands</a>
+      <a href="#pm-s1">Session I</a>
+    </nav>
+
+    <header class="px-head">
+      <span class="pc-kicker">Project 06 · Market calibration · since 12 December 2026</span>
+      <h2>Prediction markets: where are they wrong?</h2>
+      <p class="px-problem">A prediction market prices an event at, say, 85 cents; if prices were exactly right, events priced at 85 cents would happen 85 times in 100. <em>Where, in public Polymarket data, are the prices measurably wrong, and by enough to survive spread and fees?</em> No accounts, no trades: data only.</p>
+    </header>
+
+    <section class="map" id="pm-map" aria-labelledby="map-title-pm">
+      <div class="map-head">
+        <h3 id="map-title-pm">Where it stands</h3>
+        <p>The route from a first data build to a claim the council can defend. Solid steps are done as far as they go: one gross pattern replicated on a sealed holdout, four Lean files for the supporting arithmetic. The dashed step is open: nobody has measured the spread, so <b>tradability is undetermined and no edge is claimed</b>.</p>
+      </div>
+      <ol class="route r6">
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Look-ahead leaks found and fixed in the data build</b>
+          <span class="tag t-checked">checked</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>About 700 ledger rows searched; most patterns died</b>
+          <span class="tag t-believed">pattern · null</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Sealed holdout, 3 of 12 shots: one gross pattern replicated</b>
+          <span class="tag t-checked">replicated · gross</span>
+        </li>
+        <li class="done">
+          <span class="node"></span>
+          <span class="r-sess">Session I</span>
+          <b>Four Lean files: Kelly = KL, Dutch book with fees, cluster Hoeffding, winner&rsquo;s curse</b>
+          <span class="tag t-checked">Lean</span>
+        </li>
+        <li class="gap">
+          <span class="node"></span>
+          <span class="r-sess">Open</span>
+          <b>Measured spread and depth, fresh data, the mechanism</b>
+          <span class="tag t-open">open</span>
+        </li>
+        <li class="goal">
+          <span class="node"></span>
+          <span class="r-sess">Goal</span>
+          <b>A pattern that survives measured costs</b>
+          <span class="tag t-hoped">not reached</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="chapter" id="pm-s1">
+      <div class="ch-side">
+        <span class="ch-num">I</span>
+        <span class="ch-date">12 December 2026</span>
+        <span class="pill pill-done">Closed</span>
+      </div>
+      <div class="ch-body">
+        <h3 class="ch-title">A pattern survives; the mice eat the edge</h3>
+        <p class="ch-line">The council built a clean dataset of Polymarket, found and fixed the look-ahead leaks in its own first build, searched it hard and then opened a sealed holdout of 18,509 markets exactly three times. One pattern came through, in its gross form: buying NO three days after a market&rsquo;s listing, when YES is priced between 35c and 95c, earned +9.9% per dollar out of sample. It pays net only if the true half-spread is below about 3.5c, which nobody has measured. <b>Replicated gross pattern; net-positive only below ~3.5c half-spread; tradability undetermined; edge not claimed.</b> A progress report, not a finished paper.</p>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/painting-20261212-prediction-markets.webp" aria-label="View painting full screen">
+            <img src="assets/painting-20261212-prediction-markets.webp" alt="Session I painting, a claymation film still in lilac and pink: five tombstones for dead patterns under the Skeptic, a YES 85c balloon on a cheese raft guarded by two mice labelled spread and fee in the middle, the Heretic holding a flipped calibration map." loading="lazy" width="2400" height="1500">
+          </button>
+          <figcaption><b>A pattern survives; the mice eat the edge</b> · claymation film still. Most tempting patterns died; one survived the sealed holdout gross, then spread and fees ate it like mice. No edge is claimed.</figcaption>
+        </figure>
+
+        <div class="theorem-row">
+          <div class="theorem">
+            <header><span class="th-label">Replicated gross pattern</span><span>session 20261212-prediction-markets</span></header>
+            <p class="th-body">On Polymarket, buying the NO side of a market at the price observed three days after its listing, when the YES price is between 35c and 95c, and holding to resolution, earned a positive gross return in discovery (+14.3% per dollar) and again in a sealed holdout of 18,509 markets whose outcomes nobody had read: <b>+9.9% per dollar (95% CI 6.7 to 13.2; n = 7,709 markets)</b>, which is 4.7c per contract. The rule was fixed, with its hash, before the holdout was opened, and evaluated once. It pays net only if the true half-spread at entry is below about 3.5c (break-even 3.45c, one-sided 95% lower bound 2.3c) under an assumed conservative fee schedule.</p>
+            <ul class="status">
+              <li><span class="tag t-checked">replicated</span><span>Gross sign, rejected under end-day, end-week and event clustering (one-sided p at its Monte Carlo floor, at most 5e-5). The standalone-binaries version also rejected (+11.4%, CI 1.9 to 20.5; p = 0.011 end-day, 0.034 end-week). The control, the same band seven days before the end, was not rejected (+3.1%, CI &minus;2.1 to 8.4), and is composition-limited. 3 of the 12 permitted shots were used.</span></li>
+              <li><span class="tag t-checked">checked</span><span>Net at a 2c half-spread: +3.3% per dollar (CI 0.1 to 6.5), nominal and descriptive, since net tests were not registered. It turns negative at 4c (&minus;1.2%) and at doubled costs (&minus;2.9%), and the net return fell between the two halves of the holdout (+5.5% to +1.1%).</span></li>
+              <li><span class="tag t-believed">believed</span><span>Dilution: young markets carry noisier prices, so mid and high prices are over-priced. The listing-seed story is not supported by three tests, and the standalone premium of discovery did not reproduce.</span></li>
+              <li><span class="tag t-open">not yet</span><span>No measured historical spread, depth or capacity; the sealed set shares the sampling frame of discovery (lifetime volume of at least $20k), which a replication cannot test. Tradability is undetermined and the word &ldquo;edge&rdquo; is not licensed. Not refereed.</span></li>
+            </ul>
+            <div class="th-actions">
+              <a class="btn btn-ink" href="assets/oazy-prediction-markets-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+            </div>
+          </div>
+          <a class="paper-thumb" href="assets/oazy-prediction-markets-one-page.pdf" target="_blank" rel="noopener" aria-label="Open the one-page paper">
+            <img src="assets/prediction-markets-page.webp" alt="First page of the one-page paper on the replicated gross over-pricing of new Polymarket markets." loading="lazy" width="1100" height="1556">
+          </a>
+        </div>
+
+        <figure class="ch-art">
+          <button class="painting-btn" data-lightbox="assets/prediction-markets-paperpage.webp" aria-label="View the paper page full screen">
+            <img src="assets/prediction-markets-paperpage.webp" alt="The paper page for the replicated gross pattern on Polymarket, as a two-by-three page." loading="lazy" width="1400" height="2100">
+          </button>
+          <figcaption>The replicated gross pattern as a paper page · <a href="assets/prediction-markets-paperpage.pdf" target="_blank" rel="noopener">PDF</a> · <a href="assets/prediction-markets-paperpage.webp" target="_blank" rel="noopener">image</a></figcaption>
+        </figure>
+
+        <h4 class="ch-sub">Results</h4>
+        <ul class="findings">
+          <li><span class="tag t-checked">replicated · gross</span><b>New markets: YES over-priced at 35c to 95c</b><p>The statement above. In contract terms the gain is about 4.7c everywhere in the band (hit rate 52.2% against a mean NO price of 0.475); the per-dollar figure is dominated by YES prices of 80c to 95c, so it should not be read as a forecast. The registered claim is the sign of the gross return.</p></li>
+          <li><span class="tag t-checked">replicated · gross</span><b>The drift is real and cannot be traded</b><p>Part of the gain is the price converging toward the outcome in the following four days. Exiting at the day-7 price earns +4.95% gross but &minus;6.9% net at 2c, with a break-even half-spread of 0.38c: two spreads and two fees in four days.</p></li>
+          <li><span class="tag t-checked">artifact · checked</span><b>The first data build leaked the future</b><p>Clocks anchored on a market&rsquo;s realised end are outcome-dependent (Brier 0.064 against 0.101, AUC 0.966 against 0.916 at one day to the end), and the lifetime-volume filter selects on the outcome (longshot gap &minus;1.4 / &minus;2.0 / +2.2 points by volume tercile). Both were found, the first fixed with ex-ante clocks, the second kept as a standing caveat. The holdout tool was hardened against its own look-ahead holes before any shot.</p></li>
+          <li><span class="tag t-checked">Lean</span><b>The arithmetic behind the claims</b><p>Four files, standard axioms, no <code>sorry</code>: Kelly growth is the KL divergence and &ldquo;calibration is not profit&rdquo; exactly; the exact fee-adjusted Dutch-book condition; Hoeffding for independent cluster sums; the winner&rsquo;s-curse bound. The sign-flip test that decided the shots is checked by simulation, not formalised.</p></li>
+          <li><span class="tag t-checked">null · artifact · beta</span><b>What did not survive</b><p>The longshot bias against lead time turned out to be an age effect; eleven calibration maps do not beat the price; question text, weekday and hour carry nothing; carry does not explain the bias; favourites at 95c to 98c die net of risk; crypto &ldquo;above $X&rdquo; NO is beta, not alpha. Neg-risk &ldquo;Dutch books&rdquo; are consistent with stale last-trade prints and are untestable without bids and asks. None of these was put to the sealed set.</p></li>
+          <li><span class="tag t-believed">believed</span><b>Mechanism, and novelty</b><p>Dilution is believed and not tested directly; the listing-seed story is not supported, and the standalone premium is a discovery pattern that did not reproduce. A blog post measures Polymarket calibration by days since opening, so the stylised fact is partly known; we found no refereed paper that bins Polymarket by listing age, and an out-of-sample test registered before the holdout was opened appears new. That is not a claim to be first.</p></li>
+        </ul>
+
+        <div class="gapnote">
+          <span class="tag t-open">open</span>
+          <div><b>The spread, fresh data and the mechanism.</b> A forward time series of bid, ask and depth for new markets would decide the label, since the council&rsquo;s own bar for the word &ldquo;edge&rdquo; includes a measured half-spread of at most 2c. A second sealed set from the eight months not fetched (April to December 2026), with one registration of the same rule, is the best next test. Whether the pattern is a standalone premium, an age effect or a ladder over-round needs event size and volume at the signal time.</div>
+        </div>
+
+        <p class="caveat">The band and the age were chosen after a 240-cell surface, so the replication is of a post-hoc rule on fresh data. The sampling frame (lifetime volume of at least $20k, resolved markets only) uses the future and is shared by the holdout. The daily price is of unknown type, spreads are assumed, and the fee schedule is a keyword guess, so net figures are stress numbers. Polymarket only. Edge decay is the usual fate of such a pattern. Nothing here is refereed, and the paper claims no more than the write-up does.</p>
+
+        <div class="ch-actions">
+          <a class="btn btn-ghost" href="assets/prediction-markets-paperpage.pdf" target="_blank" rel="noopener">Paper page</a>
+          <a class="btn btn-ghost" href="assets/oazy-prediction-markets-one-page.pdf" target="_blank" rel="noopener">One-page paper</a>
+          <a class="btn btn-solid" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-prediction-markets/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
+          <a class="btn btn-ghost" href="councils/20261212-prediction-markets.html">Council analysis</a>
+          <a class="link-arrow" href="https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-prediction-markets/transcript.md" target="_blank" rel="noopener">Transcript</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-quote">“The end of one inquiry is the beginning of the next.”</p>
+    <div class="foot-row">
+      <a class="brand" href="./"><svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><use href="#mark"/></svg><span><b>Oazy</b> AI Research</span></a>
+      <nav class="foot-links" aria-label="Footer"><a href="research.html">Research</a><a href="https://github.com/jpcpais01/Ouroboros" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
+  <img alt="">
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mkg" x1="0" x2="1"><stop offset="0" stop-color="#f1ebdd"/><stop offset="1" stop-color="#6fd8b2"/></linearGradient>
+    <g id="mark"><path d="M60 16C60 9 54 5 47 8C40 11 24 21 17 24C10 27 4 23 4 16C4 9 10 5 17 8C24 11 40 21 47 24C54 27 60 23 60 16Z" fill="none" stroke="url(#mkg)" stroke-width="3" stroke-linejoin="round"/><circle cx="58.3" cy="11.2" r="1.7" fill="#6fd8b2"/></g>
+  </defs>
+</svg>
+
+<script src="main.js" defer></script>
+</body>
+</html>

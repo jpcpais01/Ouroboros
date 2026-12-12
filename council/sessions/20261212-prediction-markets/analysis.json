@@ -1,0 +1,1081 @@
+{
+  "schema": "ouroboros-council-analysis/1",
+  "title": "Where are prediction markets wrong? One out-of-sample replication of a gross over-pricing on Polymarket (not shown to be tradable), and a long list of what did not survive",
+  "project": "Prediction markets",
+  "label": "Prediction markets · Session I",
+  "question": "Where are prediction markets wrong? Find a statistical pattern in public prediction-market data that survives strict out-of-sample testing on a sealed holdout, net of costs, and say plainly what does not.",
+  "read_by": "Claude (the dashboard writer), from the whole transcript T001-T029, the seven member notes, notebook entries V-192..V-200, C-129..C-131 and D-087..D-092, the work/ folder, holdout_log.jsonl and writeup.md (draft 2, with the SKEPTIC's T028 precision fixes); every label below follows the write-up",
+  "verdict": {
+    "kind": "progress-report",
+    "headline": "One gross pattern replicated on the sealed holdout (NO on Polymarket mid and high-priced markets three days after listing, +9.9% per dollar, CI 6.7 to 13.2); nothing is shown to be an edge or tradable.",
+    "summary": "The council fixed a look-ahead in the first data build, searched discovery (about 700 ledger rows) and registered three specs (F1, F2, C1) before opening a sealed set of 18,509 markets. F1 and F2 rejected at the registered rule and the control C1 was not rejected, so the gross pattern replicates; it pays net only if the true half-spread is below about 3.5c (one-sided lower bound 2.3c) under an assumed fee schedule, and nobody measured the historical spread, depth or capacity. The mechanism is open (the listing-seed story is not supported, the standalone premium did not reproduce), the sealed set shares the lifetime-volume frame, and every other discovery pattern was a null, an artifact, beta or untested on the sealed set. Four Lean files prove the supporting arithmetic (Kelly = KL, fee-adjusted Dutch book, cluster Hoeffding, winner's curse); the sign-flip test that decided the shots is checked by simulation only. The word 'edge' is not licensed.",
+    "stood_behind": 7
+  },
+  "phases": [
+    {
+      "name": "Opening and idea round",
+      "from": 1,
+      "to": 8,
+      "summary": "Seven independent idea turns, written before any data existed. Six members flag the realised-end clock in the build as a look-ahead; the others arrive at Kelly = KL, the winner's curse and the cluster problem. The Skeptic lists ten ways an edge is fake in this dataset and the Seven Gates; the Scholar maps what the literature already says."
+    },
+    {
+      "name": "Discovery: leak audit, ledger, mechanism",
+      "from": 9,
+      "to": 14,
+      "summary": "The Craftsman audits the fixed columns, builds the 240-cell surface and the 697-row ledger and finds one search-surviving pattern (K6, new listings). The Architect proves and compiles four Lean files and plans the shots, the Scholar checks novelty and fees, the Heretic's six attacks all fail (stale prints, beta), and the Intuitionist separates an age law from a standalone premium and kills the seeding story."
+    },
+    {
+      "name": "Audit, tool merge, registration",
+      "from": 15,
+      "to": 18,
+      "summary": "The Skeptic audits the Lean statements and the holdout tool, proposes the drift test and writes the decision rule and the wording of every outcome before any number exists. The Craftsman merges the tools and registers F1, F2 and C1 with hashes."
+    },
+    {
+      "name": "Freeze and sealed shots",
+      "from": 19,
+      "to": 20,
+      "summary": "The Coordinator rebuilds the sealed set without reading outcomes, snapshots live spreads and fires the three registered shots: F1 and F2 reject, C1 does not."
+    },
+    {
+      "name": "Write-up and stand-behind round",
+      "from": 21,
+      "to": 29,
+      "summary": "The Architect writes the report; five members each ask for edits (label qualifiers, frame, mechanism downgrade, novelty downgrade, recounted numbers); the Architect applies all of them and the Skeptic stands behind draft 2 with seven precision fixes. The Coordinator closes."
+    }
+  ],
+  "pivots": [
+    {
+      "turn": 3,
+      "by": "HERETIC",
+      "what": "A simulation shows that a perfectly efficient world, run through the p_dN pipeline, looks like a large favourite and mid-price edge. Six members raise the same look-ahead and the build gains ex-ante columns (p_sN, p_aN, end_sched) before any discovery claim."
+    },
+    {
+      "turn": 9,
+      "by": "CRAFTSMAN",
+      "what": "With ex-ante clocks, calibration is within a few points almost everywhere and the leak lives in sharpness; after a search correction the only surviving pattern is the over-pricing of mid and high prices one to three days after listing (K6)."
+    },
+    {
+      "turn": 11,
+      "by": "ARCHITECT",
+      "what": "Four Lean files compile; the Frame lemma says the sampling frame is look-ahead and replication cannot discharge it; mid-price rules look unpowered on the old window, and a larger sealed window is recommended."
+    },
+    {
+      "turn": 14,
+      "by": "INTUITIONIST",
+      "what": "The slope depends on market age, not lead; the YES premium is a standalone-binary effect; listing-price anchoring is dead. Three coordinates replace one."
+    },
+    {
+      "turn": 15,
+      "by": "SKEPTIC",
+      "what": "The K6 claim is recast as a price-drift test that needs no outcomes, the holdout tool's gate holes are found, and with the Coordinator's larger holdout the plan shifts to one primary claim tested on its gross sign."
+    },
+    {
+      "turn": 17,
+      "by": "SKEPTIC",
+      "what": "The weighted-Holm plan is replaced by a fixed sequence (F1, then F2, then the drift) with rejection only under end-day AND end-week clustering, and the sentence for every outcome is written before the shot, including 'replicated pattern, not an edge'."
+    },
+    {
+      "turn": 20,
+      "by": "COORDINATOR",
+      "what": "The three shots return: F1 rejects (+9.9% gross), F2 rejects (+11.4%), C1 is not rejected (+3.1%). The council decides the label rather than the outcome."
+    },
+    {
+      "turn": 22,
+      "by": "INTUITIONIST",
+      "what": "Sealed arithmetic shows the standalone level shift did not reproduce (F2 minus legs about +2 against +20 predicted); the mechanism section is rewritten around dilution as the surviving story and the mechanism is left open."
+    },
+    {
+      "turn": 25,
+      "by": "SCHOLAR",
+      "what": "A blog post (Selfmaker662) already measures YES over-pricing at 1, 7 and 30 days after listing, so the novelty verdict falls from 'apparently new' to 'partly known as a stylised fact'."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "clock",
+      "name": "Anticipating clocks: p_dN, p_fX, life_days are anchored on the realised end",
+      "by": [
+        "CRAFTSMAN",
+        "HERETIC",
+        "INTUITIONIST",
+        "SKEPTIC",
+        "ARCHITECT",
+        "SCHOLAR"
+      ],
+      "turn": 2,
+      "area": "look-ahead",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Flagged in the idea round (the write-up says by all seven; T011 names six). Size measured at T009: the leak lives in sharpness, not calibration (Brier 0.064 vs 0.101, AUC 0.966 vs 0.916 at lead 1; logit slopes 1.07 vs 0.98). Fixed by ex-ante columns p_sN, p_aN, life_sched_days, end_sched before the discovery analysis. Known in spirit (Kampakis et al. clock audit, Augenblick-Rabin).",
+      "leads_to": [
+        "lemA",
+        "frame"
+      ]
+    },
+    {
+      "id": "lemA",
+      "name": "Lemma A: calibration holds at stopping times and fails at an anticipating clock",
+      "by": [
+        "HERETIC",
+        "ARCHITECT"
+      ],
+      "turn": 3,
+      "area": "look-ahead",
+      "fate": "proven-paper",
+      "novelty": "known",
+      "lean": false,
+      "note": "Optional sampling plus an explicit two-period counterexample (price h on every YES market, 0 on every NO market), architect_T009_proofs.md. Not in Lean. Textbook optional sampling; no prior statement for prediction-market calibration was found."
+    },
+    {
+      "id": "frame",
+      "name": "Lemma F: lifetime-volume frame filter selects on the outcome (volume trap)",
+      "by": [
+        "SKEPTIC",
+        "SCHOLAR",
+        "ARCHITECT"
+      ],
+      "turn": 6,
+      "area": "look-ahead",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Bayes identity P(Y=1|p,S=1)=p P(S=1|Y=1,p)/P(S=1|p). Confirmed on an ex-ante price at T009 (longshot gap by volume tercile -1.4/-2.0/+2.2pp). The sealed set uses the same frame, so replication does not discharge it. Known as the volume trap (Koroleva).",
+      "leads_to": [
+        "trunc"
+      ]
+    },
+    {
+      "id": "trunc",
+      "name": "Frame truncation could carry part of the F1/F2 gross gap",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 24,
+      "area": "look-ahead",
+      "fate": "hoped",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Untested alternative (C-131). A 4.5c gap would need YES outcomes to clear $20k 16 to 35% less often than NO outcomes at the same price; the volume-sextile profile is U-shaped (7.2/3.7/4.4/1.8/2.9/7.3c), so the tercile check has no power against truncation. Needs ex-ante volume or a second sealed set without the filter."
+    },
+    {
+      "id": "cluster",
+      "name": "End-day and end-week clustering for mid-price rules (event clusters are too fine)",
+      "by": [
+        "SKEPTIC",
+        "ARCHITECT",
+        "CRAFTSMAN"
+      ],
+      "turn": 6,
+      "area": "inference",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Event-clustered se understate by 1.6 to 2.4 for the draft rules S1/S2 (T011); sealed F1 se .0138/.0164/.0209 (event/end-day/end-week). Not found in the papers opened; novelty not established (Gruener's pooled-entries paper unopened; Cardozo shows the aggregation unit flips a sign)."
+    },
+    {
+      "id": "signflip",
+      "name": "Studentised one-sided sign-flip test, rejection only if end-day AND end-week p <= 0.05",
+      "by": [
+        "SKEPTIC",
+        "CRAFTSMAN"
+      ],
+      "turn": 17,
+      "area": "inference",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Size 4.4/4.0/4.6% at nominal 5% by resampling actual cluster sums (500 reps); with end-day alone the true size is believed about 8%. Decided the three shots. Not in Lean (Hoeffding does not certify it)."
+    },
+    {
+      "id": "hoeff",
+      "name": "Cluster Hoeffding: a valid one-sided test of 'no net edge' for independent cluster sums",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC",
+        "ARCHITECT"
+      ],
+      "turn": 2,
+      "area": "inference",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "ClusterHoeffding.lean (cluster_hoeffding, cluster_test_valid, neff_le_card). Range-based, so for K6-type rules the threshold would be about +22% per dollar and it was never fired; independence of clusters is a hypothesis the data contradict at event level."
+    },
+    {
+      "id": "eproc",
+      "name": "E-process / Ville test and mark-to-market martingale test valid under any dependence",
+      "by": [
+        "HERETIC",
+        "SCHOLAR"
+      ],
+      "turn": 3,
+      "area": "inference",
+      "fate": "abandoned",
+      "novelty": "known",
+      "lean": false,
+      "note": "Mathlib lacks Ville's inequality and a conditional Hoeffding lemma (T011), so it was not formalised and not used for the verdict; the sign-flip rule replaced it."
+    },
+    {
+      "id": "wcurse",
+      "name": "Winner's curse: E max of K sub-Gaussian errors <= sqrt(2 c ln K)",
+      "by": [
+        "CRAFTSMAN",
+        "HERETIC",
+        "SKEPTIC",
+        "ARCHITECT",
+        "SCHOLAR"
+      ],
+      "turn": 2,
+      "area": "inference",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "WinnersCurse.lean (winners_curse, winners_curse_estimates). Bounds the maximum against the best true edge of a fixed family, not the selected rule's own bias; our search was data-dependent (697-row ledger, 379 with a p-value)."
+    },
+    {
+      "id": "nested",
+      "name": "Nested one-parameter families pay about sqrt(2 ln ln n), not sqrt(2 ln K)",
+      "by": [
+        "ARCHITECT",
+        "VISIONARY"
+      ],
+      "turn": 7,
+      "area": "inference",
+      "fate": "believed",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Simulation only: 1.53 against 2.74 for the maximum of 200 independent normals."
+    },
+    {
+      "id": "kelly",
+      "name": "Kelly growth = KL; no-trade band; 'calibration is not profit' exactly",
+      "by": [
+        "CRAFTSMAN",
+        "VISIONARY",
+        "INTUITIONIST",
+        "SKEPTIC",
+        "ARCHITECT",
+        "SCHOLAR"
+      ],
+      "turn": 2,
+      "area": "theory",
+      "fate": "proven-lean",
+      "novelty": "known",
+      "lean": true,
+      "note": "Kelly.lean: growth_le_klBern, kelly_optimal, no_trade_band, klBern_le_chi2, calibration_not_profit. Textbook (Kelly 1956, Cover-Thomas). Scope: known f, one-shot expected log growth, fee folded into c; 'KL is the expected log-score gain' is a docstring, not formalised."
+    },
+    {
+      "id": "dutch_thm",
+      "name": "Fee-adjusted Dutch book: exact NO-basket profit, quadratic-fee identity and sandwich",
+      "by": [
+        "CRAFTSMAN",
+        "VISIONARY",
+        "SKEPTIC",
+        "SCHOLAR",
+        "ARCHITECT"
+      ],
+      "turn": 2,
+      "area": "theory",
+      "fate": "proven-lean",
+      "novelty": "new",
+      "lean": true,
+      "note": "DutchBook.lean (noBasket_realised, noBasket_pos_iff, noBasket_profit_quad, noBasket_necessary, noBasket_sufficient). Apparently new as stated, elementary (title/abstract searches only). Break-even overround r/(1-r) is exact only as ymax -> 0; YES basket needs exhaustiveness."
+    },
+    {
+      "id": "qv",
+      "name": "Brier score = expected remaining quadratic variation of a martingale price",
+      "by": [
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 4,
+      "area": "theory",
+      "fate": "proven-paper",
+      "novelty": "known",
+      "lean": false,
+      "note": "Orthogonal martingale increments (tower property), three-line proof added at T027. Known (Augenblick-Rabin 2021). Holds for prices that are conditional probabilities at stopping times, not as a statement about the data; Lean not done."
+    },
+    {
+      "id": "carryband",
+      "name": "Carry band: no-trade region against cash, width about rT",
+      "by": [
+        "INTUITIONIST",
+        "ARCHITECT"
+      ],
+      "turn": 5,
+      "area": "theory",
+      "fate": "proven-paper",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "[1-(1-c)e^{rT}, c e^{rT}], trivial algebra, not in Lean. Partly known (Page-Clemen, Gebele-Matthes)."
+    },
+    {
+      "id": "k6",
+      "name": "F1: mid and high-priced YES over-priced three days after listing (NO at p_a3 in [.35,.95))",
+      "by": [
+        "CRAFTSMAN",
+        "INTUITIONIST",
+        "ARCHITECT"
+      ],
+      "turn": 9,
+      "area": "new-listing over-pricing",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Surfaced in the 240-cell surface at T009 (z up to -6.8), band and age chosen post hoc. Replicated gross on the sealed set: +9.9% per dollar (CI 6.7 to 13.2, n 7,709, p at the 5e-5 floor under end-day, end-week and event clustering); discovery +14.3%. A replicated gross pattern within its sampling frame, not an edge. Partly known as a stylised fact (Selfmaker662, unrefereed blog); new as a registered out-of-sample test (registration is in this transcript, not an external registry).",
+      "leads_to": [
+        "f2",
+        "trade",
+        "drift"
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "F2: the same rule on standalone binaries only (neg_risk == False)",
+      "by": [
+        "CRAFTSMAN",
+        "INTUITIONIST"
+      ],
+      "turn": 16,
+      "area": "new-listing over-pricing",
+      "fate": "checked",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Sealed gross +11.4% (CI 1.9 to 20.5, n 2,152), p 0.011 end-day, 0.034 end-week: rejected. Discovery +25.7%; F2 minus F1 was predicted at 5 points or more and came out +1.5 (descriptive)."
+    },
+    {
+      "id": "c1",
+      "name": "C1 control: same band and side at the price 7 days before the scheduled end, markets at least 23 days old",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 16,
+      "area": "new-listing over-pricing",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Not rejected (+3.1%, CI -2.1 to 8.4, p 0.13), so the registered sentence applies. A composition-limited control (79% legs in discovery; sealed mix not reported), its CI reaches +8.4%; it guards against a regime where every mid-band NO pays and does not show the effect is confined to young markets."
+    },
+    {
+      "id": "drift",
+      "name": "Mark-to-market drift: the age-3 price converges to the age-7 price",
+      "by": [
+        "SKEPTIC"
+      ],
+      "turn": 15,
+      "area": "new-listing over-pricing",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Registered step 3 of the fixed sequence, confirmed. Sealed exit gross +4.95% per dollar (4.95 of the 9.87 points), net -6.91% at 2c, break-even half-spread 0.38c: real and not tradable. Execution lag of 4 days kills the pattern, 1 to 2 days survive (discovery)."
+    },
+    {
+      "id": "trade",
+      "name": "F1 is tradable net of costs",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC",
+        "COORDINATOR"
+      ],
+      "turn": 16,
+      "area": "new-listing over-pricing",
+      "fate": "hoped",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Nominal net +3.3% at 2c half-spread plus the assumed conservative fee (CI 0.1 to 6.5; end-day p 0.026, end-week 0.069, net tests not authorised); break-even half-spread 3.45c (one-sided lower bound 2.27c); -1.2% at 4c, -2.9% at doubled costs. No historical spread, depth or capacity was measured; live snapshot median half-spread 1.5c, upper quartile above 3c. The word 'edge' is not licensed."
+    },
+    {
+      "id": "spread",
+      "name": "Live spread snapshot of young markets with mid in [.35,.95)",
+      "by": [
+        "COORDINATOR"
+      ],
+      "turn": 19,
+      "area": "costs",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Median full spread 2c at age <= 1 day, 3c at 1 to 3 and 3 to 7 days (n 83/140/186 live markets), 10c at 7 to 14 days. Live markets, survivors, one read; not a historical spread."
+    },
+    {
+      "id": "secondset",
+      "name": "A second sealed set (April to December 2026) plus a forward spread and depth series",
+      "by": [
+        "ARCHITECT",
+        "HERETIC"
+      ],
+      "turn": 11,
+      "area": "next step",
+      "fate": "hoped",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "The only things that can turn 'undetermined' into 'edge' or 'no edge' (T028 R3). Not built."
+    },
+    {
+      "id": "dilution",
+      "name": "Regression dilution: price noise decays with listing age, slope b(age) below 1 for young markets",
+      "by": [
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 4,
+      "area": "mechanism",
+      "fate": "believed",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Visionary's model (b<1) and the Intuitionist's age law (slope 0.89 under 2 days to 1.17 above 64 days; ln-age +0.067 [0.014], lead 0.004; halves in D2). What dilution alone predicts matches both F1 and F2 rejecting; structure checked, micro-story not. The age-versus-scheduled-clock split was not found in anything opened."
+    },
+    {
+      "id": "yesprem",
+      "name": "'YES premium': prices a little too high across the board (intercept, not slope)",
+      "by": [
+        "CRAFTSMAN",
+        "ARCHITECT"
+      ],
+      "turn": 9,
+      "area": "mechanism",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Logit intercept -0.05 to -0.34; standalone -0.255 against legs about 0 (D1 +0.277, D2 +0.272, z 5.2). Discovery pattern (C-129), stable inside discovery, not reproduced in the holdout.",
+      "leads_to": [
+        "standalone"
+      ]
+    },
+    {
+      "id": "standalone",
+      "name": "Standalone-binary level shift kappa about 0.26 logit that does not decay with age",
+      "by": [
+        "INTUITIONIST"
+      ],
+      "turn": 14,
+      "area": "mechanism",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Predicted F2 minus legs of about +20 per dollar; the sealed log gives about +2 +/- 5 (legs-only part of F1 about +9.4%, 4.7c per contract against F2 4.5c), roughly 3 se below (arithmetic, not a test). Kept as a discovery pattern only; 'edge' wording and the neg-risk adding-up reason are now hoped. Mechanism question open (C-130)."
+    },
+    {
+      "id": "seed",
+      "name": "Listing-seed story: markets open at 50c and the base rate is 27%",
+      "by": [
+        "ARCHITECT",
+        "INTUITIONIST"
+      ],
+      "turn": 11,
+      "area": "mechanism",
+      "fate": "gap",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Not supported by three tests (seeds at 0.5 no worse; first-price coefficient +0.006 to -0.110; gap not a function of first price minus base rate, +0.035 [0.044]); D-088. Not shown false. Manifold first-day repricing (Chen-Zheng-Zhu) is the closest literature, on play money."
+    },
+    {
+      "id": "longshot",
+      "name": "Longshot over-pricing grows with lead time (the classic favourite-longshot bias)",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC",
+        "SCHOLAR"
+      ],
+      "turn": 2,
+      "area": "calibration",
+      "fate": "superseded",
+      "novelty": "known",
+      "lean": false,
+      "note": "Slope 1.11 at 60d and 1.14 at 180d, rising with ln(lead) (+0.023, t 2.9), but the INTUITIONIST showed it is an age effect; era decay of longshot over-pricing is 30 to 45% age composition. Longshot rows are within +/-1pp on the scheduled clock with no significant cell. No sealed bound was bought (D-089)."
+    },
+    {
+      "id": "leadgap",
+      "name": "At fixed age the K6 gap rises with the scheduled lead (+0.012 per ln-unit, t 2.4)",
+      "by": [
+        "CRAFTSMAN"
+      ],
+      "turn": 16,
+      "area": "mechanism",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Unexplained (carry or the standalone premium, not separated). Not tested out of sample."
+    },
+    {
+      "id": "maps",
+      "name": "A learned calibration map beats the price on log score out of sample",
+      "by": [
+        "VISIONARY",
+        "INTUITIONIST",
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 4,
+      "area": "calibration",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Eleven maps (T010 correction: 11, not 13): log-loss gain negative in nine; best structural map +0.00007 [-0.0013, +0.0012]. Unprofitable anyway by Lean calibration_not_profit. Discovery only, not put to the sealed set (D-089)."
+    },
+    {
+      "id": "dutchdata",
+      "name": "Neg-risk Dutch book on the sampled legs pays",
+      "by": [
+        "CRAFTSMAN",
+        "HERETIC",
+        "SKEPTIC",
+        "VISIONARY",
+        "SCHOLAR"
+      ],
+      "turn": 2,
+      "area": "neg-risk",
+      "fate": "gap",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Apparent +24% per dollar at entry (n=58) is consistent with stale last-trade prints: sum 1.40 at p_s7, 1.00 at p_s3, 0.94 at p_s1; entering at p_s1 loses 1.3% (D-090). Untestable here (random subset of legs, no bids or asks), not answered; complete-event overround (P5) never computed."
+    },
+    {
+      "id": "overround",
+      "name": "Overround of complete neg-risk events explains the longshot bias (P5, B5)",
+      "by": [
+        "INTUITIONIST",
+        "SCHOLAR"
+      ],
+      "turn": 5,
+      "area": "neg-risk",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Complete events are not in the sample; never computed."
+    },
+    {
+      "id": "carry",
+      "name": "Carry (time value of money) explains the favourite-longshot bias and the age-3 gap",
+      "by": [
+        "HERETIC",
+        "INTUITIONIST",
+        "ARCHITECT",
+        "SKEPTIC"
+      ],
+      "turn": 3,
+      "area": "mechanism",
+      "fate": "gap",
+      "novelty": "partly-known",
+      "lean": false,
+      "note": "Not supported, not refuted at long leads: slope on (2p-1)N/365 is 0.020 [0.015], uninformative; longshot slope -0.049 per year is 3.4 se below the pure-carry prediction; the bias exists on Manifold with no carry (D-091). About 30 times too large for r near 4% as an explanation of the level of the gap."
+    },
+    {
+      "id": "anchor",
+      "name": "Straight logit reliability line (P1), dilution crossing at the base rate, lottery signature (P2-P4)",
+      "by": [
+        "VISIONARY"
+      ],
+      "turn": 4,
+      "area": "mechanism",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "P1 rejected at the shortest leads (curvature -0.022 [0.005] at p_s1, event clustering only); P2 sign stated backwards and corrected; P3 holds in age and fails in lead; P4 (carry, noise against Manifold, lottery) not supported, the Manifold slope b=1.4 contradicts the noise signature."
+    },
+    {
+      "id": "theta",
+      "name": "'By date' time-decay NO strategy (theta)",
+      "by": [
+        "VISIONARY",
+        "CRAFTSMAN"
+      ],
+      "turn": 4,
+      "area": "time decay",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Dead in discovery: S4 net -2.7%, S7 net -0.5%. Not put to the sealed set."
+    },
+    {
+      "id": "pennies",
+      "name": "Favourites YES at 95 to 98c (pennies in front of a steamroller)",
+      "by": [
+        "VISIONARY",
+        "SKEPTIC"
+      ],
+      "turn": 4,
+      "area": "favourites",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "K1/S5: zero losses in 102 events, the 95% upper bound 2.9% already makes net -0.6%; a 1% resolution haircut -1.6%. Dead net of risk in discovery; 50-50 and invalid markets are absent from the frame."
+    },
+    {
+      "id": "longshotnet",
+      "name": "Longshot NO net of cost (K2/K3/S3)",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC",
+        "ARCHITECT"
+      ],
+      "turn": 2,
+      "area": "calibration",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Net -0.1% to -1.1%; break-even about 0.9c for K2/K3, none for K3b; 1,120 to 2,274 more contracts per rule untradable at a 1c spread. A clean null in discovery; the sealed set was not used to bound it (S3, S5, S6 never fired)."
+    },
+    {
+      "id": "text",
+      "name": "Question wording adds information beyond the price",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 13,
+      "area": "text",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Six fits, two directions: log-loss gain -0.0019 to +0.0016, four of six negative; the trades the model finds are the YES premium."
+    },
+    {
+      "id": "calendar",
+      "name": "Weekday, hour, round numbers, stale prints, one-day jumps then drift or reversal",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 13,
+      "area": "microstructure",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Omnibus permutation p 0.29 to 0.98; round 0.50 is the listing seed; jump slopes -0.007 to -0.095 (mild reversal, smaller than any spread). Discovery nulls, none put to the sealed set."
+    },
+    {
+      "id": "cryptoabove",
+      "name": "Crypto 'above $X' rungs: NO pays (volatility smile)",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 13,
+      "area": "beta",
+      "fate": "refuted",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Net +8.0c at p_s3 (t 2.7) but only 43% of 161 days profitable, median day -7.3c, top 5 days carry 49%; excluding them +4.3c (t 1.6). A short-crypto position in a falling market (beta, not alpha; D-092). F1 itself is not shown to be non-beta (discovery crypto-like +30.6% against 5.9% and 7.9%); the sealed split was not reported."
+    },
+    {
+      "id": "toplegs",
+      "name": "Favourite among sampled siblings of a neg-risk event is over-priced",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 13,
+      "area": "neg-risk",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Top leg at p_s3 net +4.2c (t 2.6, 349 end-days), about 0 to +2c at 4c spread; one cell of 22; sealed MDE about 8c, unfireable; frame-dependent."
+    },
+    {
+      "id": "midrules",
+      "name": "Draft mid-price rules S1, S2, S4, S7 (mid-core NO, long-lead NO)",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 11,
+      "area": "new-listing over-pricing",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Patterns without power: t 1.1 to 1.7 under end-day clustering, sealed MDE far above size (power 3 to 7% on the old window). Not fired; the single phenomenon was registered as F1/F2/C1 instead.",
+      "leads_to": [
+        "k6"
+      ]
+    },
+    {
+      "id": "manifold",
+      "name": "Manifold play-money control for slope, lead and carry",
+      "by": [
+        "CRAFTSMAN",
+        "HERETIC",
+        "VISIONARY",
+        "SKEPTIC"
+      ],
+      "turn": 2,
+      "area": "controls",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Manifold has only the final probability and no history, so no lead-matched control exists (D-087). Used for levels only (b about 1.4, longshot gap -1.9pp). Kalshi had no plain binaries in discovery and was not studied."
+    },
+    {
+      "id": "driftsurf",
+      "name": "Drift surface E[dp | p, age] and variance-budget signature plots R(h)",
+      "by": [
+        "VISIONARY",
+        "INTUITIONIST"
+      ],
+      "turn": 4,
+      "area": "theory",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Never run; the SKEPTIC's age-3 to age-7 drift is one cell of the surface. Proposed for the unfetched window."
+    },
+    {
+      "id": "betaneutral",
+      "name": "Beta-neutral test: pair NO on 'above' rungs with YES on 'below' rungs of one ladder",
+      "by": [
+        "HERETIC"
+      ],
+      "turn": 13,
+      "area": "beta",
+      "fate": "hoped",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Not run (214 'below' markets in discovery); suggested for a sealed window (C-H6)."
+    },
+    {
+      "id": "holm",
+      "name": "Weighted-Holm plan with 12 slots, bound shots S3/S5/S6 and claim shots S1/S2/S4",
+      "by": [
+        "ARCHITECT"
+      ],
+      "turn": 11,
+      "area": "protocol",
+      "fate": "superseded",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Replaced by the SKEPTIC's fixed sequence F1 -> F2 -> drift at 0.05 each, stopping at the first non-rejection (T017); correctly, since no mid-price rule was powered in the old window and the sealed set turned out larger."
+    },
+    {
+      "id": "protocol",
+      "name": "Registered protocol: whitelist gate, spec hash, 'started' record before the sealed read, three shots",
+      "by": [
+        "CRAFTSMAN",
+        "SKEPTIC"
+      ],
+      "turn": 16,
+      "area": "protocol",
+      "fate": "checked",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Merged tools/pm_holdout.py with 38 gate tests (failures 0; T016 and T018 said 40), required cluster key, untradable markets dropped, hash and session checks; re-tested on a fake home at T028. Hashes F1 f0742588389c9aa4, F2 0c5cd3e2a282b449, C1 e852e8060ef8ff1a; 3 of 12 shots used, 9 in reserve, none planned."
+    },
+    {
+      "id": "bounds",
+      "name": "Sealed bound shots S3, S5, S6 ('the market is not wrong by more than x' at the extremes)",
+      "by": [
+        "ARCHITECT",
+        "SKEPTIC"
+      ],
+      "turn": 11,
+      "area": "protocol",
+      "fate": "abandoned",
+      "novelty": "n/a",
+      "lean": false,
+      "note": "Never fired: the council chose not to spend shots before F1 and afterwards any further shot on this sealed set is a post-result hypothesis. So no sealed bound on longshots, favourites, calibration or carry exists."
+    }
+  ],
+  "corrections": [
+    {
+      "turn": 2,
+      "by": "CRAFTSMAN",
+      "target": "COORDINATOR",
+      "target_turn": 1,
+      "severity": "error",
+      "what": "The delivered tools/pm_build.py anchored p_dN, p_fX and life_days on the realised end, which is outcome-dependent for early-resolving 'by date' markets; synthetic markets with exactly fair prices show a fake NO edge of +1.1c and fake YES edges of 25 to 37c. Raised again by HERETIC (T3), INTUITIONIST (T5), SKEPTIC (T6), ARCHITECT (T7) and SCHOLAR (T8); the build gained ex-ante columns before T009."
+    },
+    {
+      "turn": 6,
+      "by": "SKEPTIC",
+      "target": "COORDINATOR",
+      "target_turn": 1,
+      "severity": "repair",
+      "what": "tools/pm_holdout.py buys one contract per market but the docstring says one dollar of premium; annualisation uses the mean lock-up (Jensen); the 'same side of every market' baseline is not the null; ~/pmdata/raw/ holds holdout-period markets and must be treated as sealed."
+    },
+    {
+      "turn": 9,
+      "by": "CRAFTSMAN",
+      "target": "HERETIC",
+      "target_turn": 3,
+      "severity": "precision",
+      "what": "The anticipation artifact is real in kind and small here: only 20% of markets close early; the look-ahead hides a mid-price over-pricing rather than creating the HERETIC's fake NO edge, whose sign holds for YES-early longshots only."
+    },
+    {
+      "turn": 9,
+      "by": "CRAFTSMAN",
+      "target": "COORDINATOR",
+      "target_turn": 1,
+      "severity": "repair",
+      "what": "Residual leaks after the fix: the split by realised t_end puts 581 markets with a scheduled end after the cutoff into discovery (P(y=1) 0.312 vs 0.271); the build filters (lifetime >= 3 days, volume >= $20k) use the future; 2.1% of p_a1 are the 50c listing seed."
+    },
+    {
+      "turn": 10,
+      "by": "CRAFTSMAN",
+      "target": "CRAFTSMAN",
+      "target_turn": 9,
+      "severity": "precision",
+      "what": "Eleven maps were fitted, not 13; the Jensen gap in the annualisation is negligible in this sample ('differ more' was wrong); era boundaries misdescribed; 12 (not 3) of 240 cell tests expected at 5%; 'late' is 29.1% strictly past one day; volume-tercile z about 4.0, not 3.8."
+    },
+    {
+      "turn": 11,
+      "by": "ARCHITECT",
+      "target": "VISIONARY",
+      "target_turn": 4,
+      "severity": "error",
+      "what": "The VISIONARY's P2 text stated the dilution sign backwards (a slope below 1 described as the favourite-longshot sign); his regression-dilution model gives b<1, the opposite of the classic bias. Conceded at T023; the model's own sign is what the age clock shows."
+    },
+    {
+      "turn": 14,
+      "by": "INTUITIONIST",
+      "target": "CRAFTSMAN",
+      "target_turn": 9,
+      "severity": "repair",
+      "what": "The stacked slope-rises-with-lead coefficient (b1 = +0.023) is the age effect in disguise: with ln-age in the model the lead term is 0.004. The YES premium growing with lead is mostly standalone-versus-legs composition."
+    },
+    {
+      "turn": 15,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 11,
+      "severity": "error",
+      "what": "The merged v2 tool (work/architect_T009_pm_holdout_v2.py) did not drop markets with ask >= 1: S3 had n = 3017 instead of 1122 and its minimum detectable effect was understated by about 1.6."
+    },
+    {
+      "turn": 15,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 11,
+      "severity": "error",
+      "what": "The Dutch-book remark that an unlisted 'other' outcome is the risk points the wrong way for the NO basket (an unlisted winner only helps it); the docstring 'break-even r/(1-r) exact' holds only as ymax -> 0 (5.2% against 7.5% at r=.07, ymax=.3)."
+    },
+    {
+      "turn": 15,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 11,
+      "severity": "precision",
+      "what": "Lean scope notes (V-196, V-197): 'KL is the expected log-score gain' is a docstring only; cluster independence is a hypothesis the data contradict at event level; Hoeffding is range-based and does not certify the studentised sign-flip test; the winner's-curse bound is against the best true edge of a fixed family."
+    },
+    {
+      "turn": 15,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 9,
+      "severity": "repair",
+      "what": "tools/pm_holdout.py ignored the cluster key (every spec clustered by market), had a later-price gate hole (a rule at p_s7 conditional on p_s1 < .05 showed a fake +26.4%, t 17.7), printed whole-holdout baselines and logged the shot after evaluation. Fixed in the merged tool of T016 and T018."
+    },
+    {
+      "turn": 17,
+      "by": "SKEPTIC",
+      "target": "CRAFTSMAN",
+      "target_turn": 16,
+      "severity": "repair",
+      "what": "Hypothesis strings of F1/F2/C1 carried unsupported mechanisms ('young' in F2's label; 'if C1 is clearly positive the dilution story is dead', which the design cannot carry because C1 is 79% legs); the same spec could be fired twice, a --session typo reset the count and a schema crash burned a shot. Re-worded and re-hashed at T018."
+    },
+    {
+      "turn": 17,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 11,
+      "severity": "repair",
+      "what": "The weighted-Holm 12-slot plan is replaced by a fixed sequence F1 -> F2 -> drift with end-day AND end-week rejection; the annualised +111% to +155% figures are not headlines (short, heterogeneous lock-up; capacity unknown)."
+    },
+    {
+      "turn": 21,
+      "by": "ARCHITECT",
+      "target": "ARCHITECT",
+      "target_turn": 11,
+      "severity": "precision",
+      "what": "T011's power statement ('no realistic mid-price edge testable in the sealed window', power 3 to 7%) was true of the old window of about 55 end-days and of S1/S2; the final window had 272 scheduled end-days and the registered F1 had MDE80 about 10.6%. The plan changed with the data."
+    },
+    {
+      "turn": 22,
+      "by": "INTUITIONIST",
+      "target": "INTUITIONIST",
+      "target_turn": 14,
+      "severity": "withdrawal",
+      "what": "Withdrew the 'persistent standalone level shift carries K6' reading after the sealed arithmetic (F2 minus legs about +2 +/- 5 against about +20 predicted); dilution kept. The ARCHITECT softened his 'falsified in size' to 'not reproduced' (T027) because the contrast was never registered."
+    },
+    {
+      "turn": 23,
+      "by": "VISIONARY",
+      "target": "ARCHITECT",
+      "target_turn": 21,
+      "severity": "repair",
+      "what": "Ten edits, all applied: the longshot, lead and map patterns were never put to the sealed set; net p-values are nominal and descriptive; break-even 3.5c (lower bound 2.3c), not 'about 3c'; C1 is a composition-limited control; 4.7c per contract is the sealed number; the age-clock slope is 0.87; only 4.95 of the 9.87 points arrive by age 7; 'false' becomes 'not supported (three tests)'; Brier = QV is proven on paper."
+    },
+    {
+      "turn": 23,
+      "by": "VISIONARY",
+      "target": "VISIONARY",
+      "target_turn": 4,
+      "severity": "withdrawal",
+      "what": "Own idea statuses: P1 'rejected' only at event clustering; P2 sign backwards (conceded); P3 holds in age, fails in lead; P4 not supported; by-date theta failed; pennies dead net of risk; the drift surface was never run."
+    },
+    {
+      "turn": 24,
+      "by": "HERETIC",
+      "target": "ARCHITECT",
+      "target_turn": 21,
+      "severity": "repair",
+      "what": "The label must carry the frame (volume >= $20k, resolved only, daily print of unknown type); 'present in all terciles' has no power against truncation (sextile profile U-shaped); print skew toward the YES ask could explain up to a third of 4.5c at a 1.5c half-spread; the crypto rule is beta, not an 'artifact'; F1 not shown to be non-beta."
+    },
+    {
+      "turn": 25,
+      "by": "SCHOLAR",
+      "target": "SCHOLAR",
+      "target_turn": 12,
+      "severity": "repair",
+      "what": "'No paper buckets Polymarket by days since listing' is false for the blog literature (Selfmaker662, LessWrong, opened); the verdict became 'partially known as a stylised fact'. Also: Chen-Zheng-Zhu is 90% external and 95% self markets open at 50% (T012 said 95%); fee activation dates come from the Lund thesis, not the official page; Moshrefi missing from the opened list; Gruener is about short-horizon crypto and still unopened."
+    },
+    {
+      "turn": 26,
+      "by": "CRAFTSMAN",
+      "target": "CRAFTSMAN",
+      "target_turn": 16,
+      "severity": "precision",
+      "what": "38 gate tests, not 40 (T016/T018 miscount); 379 ledger rows carry a p-value (not 375); the 0.25c break-even is S3's (K2/K3 about 0.9c, K3b none); '56% singleton' is of events (25.5% of markets); discovery net halves also fell (+14.7 to +9.2, +10.9 to +5.9), only gross thirds rose; discovery 4.8c break-even is no-fee (3.8c with the conservative fee)."
+    },
+    {
+      "turn": 27,
+      "by": "ARCHITECT",
+      "target": "COORDINATOR",
+      "target_turn": 20,
+      "severity": "repair",
+      "what": "The COORDINATOR's label 'net-positive only below about 3c' is retired for the measured break-even 3.45c (lower bound 2.27c) carrying the frame; T021's shorter wording is superseded."
+    },
+    {
+      "turn": 28,
+      "by": "SKEPTIC",
+      "target": "ARCHITECT",
+      "target_turn": 21,
+      "severity": "precision",
+      "what": "Seven precision fixes, no number changed: 'nobody had looked at' became 'whose outcomes nobody had read'; p = 5e-5 is the Monte Carlo floor of 20,000 sign flips (at most 5e-5); 'the effect on sealed outcomes was mild' rested on one observation; 'pre-registered net-of-cost test' overclaimed (the registered claim is the gross sign, registration is in the transcript); the clustering row 'apparently new' downgraded to 'not found in the papers opened'."
+    }
+  ],
+  "members": {
+    "VISIONARY": {
+      "role": "model builder",
+      "behaviour": "Two turns. Opened with regression dilution in logit space as a killable two-parameter law, the Brier = quadratic-variation identity and the drift surface, and wrote five numbered predictions (P1 to P4 plus the theta conjecture). At T023 he re-parsed holdout_log.jsonl against sections 0 and 3 and then audited his own record: P1 rejected only at event clustering, P2's sign backwards, P4 unsupported, theta failed, the drift surface never run.",
+      "signature": "dilution model (b<1 for young markets) · Brier = QV identity · pennies and rule of three · P1 to P4 and their honest scoring"
+    },
+    "INTUITIONIST": {
+      "role": "mechanism finder",
+      "behaviour": "Three turns. Flagged the realised-end clock from reading the build code, then in T014 separated three coordinates that the CRAFTSMAN had read as one: slope depends on age, not lead; the YES premium is a standalone-binary level shift; and listing-seed anchoring is dead. After the sealed result (T022) he computed that his own standalone shift missed its predicted contrast by about 3 se and asked for section 7 to be rewritten, keeping dilution.",
+      "signature": "age law (ln-age +0.067) · standalone premium and its non-reproduction · anchoring refuted · variance budget and carry band"
+    },
+    "HERETIC": {
+      "role": "attacker of the measurement",
+      "behaviour": "Three turns. Opened with a simulation showing a perfectly efficient world produces a huge fake favourite edge through the anticipating clock, then six unexpected attacks at T013 (197-row ledger): the sampled-leg Dutch book is a stale-print artifact, wording carries nothing, crypto 'above' NO is short-crypto beta, jumps and calendar are null. He added gate G10 (profit concentration by end-day) and at T024 the frame sextile profile that removed the 'present in all terciles' argument.",
+      "signature": "anticipation artifact · carry conjecture · stale-print Dutch book · beta diagnosis and G10 · frame truncation (C-131)"
+    },
+    "CRAFTSMAN": {
+      "role": "exact computer and tool builder",
+      "behaviour": "Six turns and the most words (11.7k). Delivered the leak audit, the 240-cell surface, the 697-row ledger of everything glanced at and the K6 candidate (T009); corrected his own T009 counts the next turn (T010); merged the three tools into the registered tools/pm_holdout.py with a whitelist gate (T016) and wrote the three specs and hashes (T018). At T026 he corrected his own gate-test and ledger counts.",
+      "signature": "leak audit and ex-ante columns · 697-row ledger · K6 age controls · merged tool and registration · F1/F2/C1 specs"
+    },
+    "SCHOLAR": {
+      "role": "literature and novelty",
+      "behaviour": "Three turns. Mapped the literature with opened versus seen-only separated and ran forward-citation lookups (T008), supplied fee schedules and activation dates and the Kampakis, Chen and Lund-thesis context (T012), and after the sealed result found the Selfmaker662 blog that anticipates F1 as a stylised fact and withdrew 'apparently new'. Kept Gruener (SSRN 403) listed as unopened rather than guessed.",
+      "signature": "literature map (opened versus seen) · fee schedule and dates · Selfmaker662 anticipation · novelty verdict downgrade"
+    },
+    "SKEPTIC": {
+      "role": "auditor and keeper of the shots",
+      "behaviour": "Four turns. Wrote the Seven Gates (later G1 to G10) and the tool flaws from reading the code (T006); audited the Lean statements and the tool and proposed the mark-to-market drift test (T015); wrote the fixed sequence, the exact wording of every outcome and the rejection rule before any number existed (T017); and re-ran the Lean checks and the tool tests, then stood behind draft 2 with seven precision fixes and a list of what is not claimed (T028).",
+      "signature": "Seven Gates · drift test · decision rule and fixed sequence · Lean scope notes (V-196, V-197) · what is not claimed"
+    },
+    "ARCHITECT": {
+      "role": "theorem writer and synthesiser",
+      "behaviour": "Four turns. Wrote the four Lean files, Lemma F and the weighted-Holm plan (T007, T011), the write-up (T021), and at T027 applied 71 exact-match stand-behind edits from five members without refusing any. Listed his own earlier errors in the write-up (v2 tool, power statement, Dutch-book remark, the superseded plan) and kept the word 'edge' out.",
+      "signature": "four Lean files · Lemmas A and F · plan and its supersession · registration structure · the write-up"
+    }
+  },
+  "lean": {
+    "files": [
+      "lean/Ouroboros/PredictionMarkets/Kelly.lean",
+      "lean/Ouroboros/PredictionMarkets/DutchBook.lean",
+      "lean/Ouroboros/PredictionMarkets/ClusterHoeffding.lean",
+      "lean/Ouroboros/PredictionMarkets/WinnersCurse.lean"
+    ],
+    "build": "tools/leancheck.py --axioms on the headline theorem of each file (kelly_optimal, noBasket_necessary, cluster_test_valid, winners_curse_estimates) gave VERIFIED at T021 and again at T028 (the SKEPTIC also checked seven main theorems at T015); no lake build of an aggregator is reported",
+    "axioms": "propext, Classical.choice, Quot.sound only; no sorry (the one grep hit in Kelly.lean is the docstring 'no sorry')",
+    "debts": [
+      "The studentised sign-flip test that decided the shots is not in Lean (checked by simulation: size 4.4/4.0/4.6%); the Hoeffding test is range-based and does not certify it",
+      "'KL(f||p) is the expected log-score gain' is a docstring in Kelly.lean, not formalised; Kelly's statements need the true f (an estimated f-hat is not covered)",
+      "Cluster independence is a hypothesis of cluster_test_valid that the data contradict at event level",
+      "The winner's-curse bound is against the best true edge of a fixed finite family, not the selected rule's own bias",
+      "The break-even overround r/(1-r) is exact only as ymax tends to 0; the YES basket needs exhaustiveness (built into yesProfit)",
+      "Lemma A (optional sampling), Lemma F (Bayes), the carry band and Brier = quadratic variation are proven on paper only",
+      "Ville's inequality and a conditional Hoeffding lemma are missing in Mathlib, so the e-process route was not formalised"
+    ]
+  },
+  "external_inputs": [
+    {
+      "name": "Polymarket, Kalshi, Manifold public data via tools/pm_fetch.py and pm_build.py (Polymarket listing stops April 2026)",
+      "trust": "collected by the Coordinator; resolved markets only; daily price of unknown type; no bid, ask or depth history; the newest eight months were not fetched"
+    },
+    {
+      "name": "Polymarket fee schedule (official docs fee page; secondary pages differ)",
+      "trust": "formula C x rate x p(1-p); activation dates from the Jornell-Perez thesis; the tool uses a 'conservative' per-class maximum and a keyword classifier (29% 'other'), so net numbers are stress numbers"
+    },
+    {
+      "name": "Cardozo and Rivero-Wildemauwe, arXiv 2609.12878",
+      "trust": "preprint; opened (abstract and tables); the longshot sign depends on the aggregation unit"
+    },
+    {
+      "name": "Kampakis, Sun and Firoozye, arXiv 2612.15568",
+      "trust": "preprint; opened in full; thin markets miscalibrated, clock audit; 'freshness' means quote staleness"
+    },
+    {
+      "name": "Koroleva, Zenodo 24114942 (volume trap)",
+      "trust": "blog-type report; opened"
+    },
+    {
+      "name": "Selfmaker662, LessWrong, 16 and 30 Nov 2026",
+      "trust": "unrefereed blog; opened in full; YES over-priced at 1, 7 and 30 days after opening, no bands, fees or clustering"
+    },
+    {
+      "name": "Chen, Zheng and Zhu, arXiv 2610.40324 (Manifold)",
+      "trust": "preprint; abstract, data and first-day sections opened"
+    },
+    {
+      "name": "Jornell-Perez, Lund MSc thesis (spread dynamics)",
+      "trust": "thesis; sections 3.5 and 7.1-7.2 opened; median spread 2 to 5c at 24 hours outside sports"
+    },
+    {
+      "name": "Augenblick and Rabin, QJE 2021",
+      "trust": "published; working-paper PDF opened (Prop. 1, Cor. 1)"
+    },
+    {
+      "name": "Link and Hommola (HEC Paris thesis), Moshrefi (arXiv 2607.14430), Gebele et al., Saguillo et al., Cheng et al., Qiu and Qiu",
+      "trust": "opened or partly opened; Link-Hommola finds the opposite sign in sports mid prices (frame differs)"
+    },
+    {
+      "name": "Page and Clemen 2013, Burgi-Deng-Whelan, Dubach (arXiv 2604.24366), Kurg (Zenodo 24164214), Becker press summaries",
+      "trust": "title or abstract only"
+    },
+    {
+      "name": "Gruener, SSRN 6863546",
+      "trust": "unopened (SSRN returned 403 twice); title concerns short-horizon crypto contracts and pooled strategy entries"
+    },
+    {
+      "name": "Kelly 1956, Hoeffding 1963, Cover-Thomas, Massart, Griffith, Thaler-Ziemba, Wolfers-Zitzewitz, Manski",
+      "trust": "classical; recalled, not re-opened"
+    }
+  ],
+  "open": [
+    "Does the pattern survive on fresh data in a new regime? A second sealed set (April to December 2026), built by someone who does not read outcomes, with one registered shot of the same F1",
+    "Standalone premium, age effect or ladder over-round? Needs event_n_markets and ex-ante volume vol_a1/a3/a7 in the build; the discriminating old-market spec (legs only) is not yet run",
+    "Is the gross gap partly frame truncation (lifetime volume >= $20k)? Untested; the sealed set shares the frame (C-131)",
+    "Spread, depth and capacity at age 3: no historical spread was ever measured, so the registered 'edge' condition (measured half-spread at most 2c) is a data question",
+    "Is F1 beta? The sealed split of F1 by crypto-like markets and the sealed mix of C1 were never reported; a beta-neutral ladder test was not run",
+    "The mechanism: dilution is believed only; the neg-risk adding-up argument for the standalone shift is hoped; the rise of the gap with scheduled lead at fixed age is unexplained",
+    "Gruener (SSRN 6863546) and the Becker data press summaries are unopened, so no novelty claim goes beyond 'not found in the papers opened'",
+    "No sealed bound exists on longshots, favourites, calibration or carry (S3, S5, S6 never fired); nine of twelve shots are in reserve and none is planned",
+    "Math: a proof or Lean statement of the studentised sign-flip test under end-day and end-week structure; a Bernstein-type cluster test; Lean for Lemmas A and F; a dependency-graph effective sample size",
+    "No 2:3 figure was produced (work/figures/ does not exist); the break-even half-spread against the measured spread would be its centre"
+  ],
+  "links": {
+    "writeup": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-prediction-markets/writeup.md",
+    "transcript": "https://github.com/jpcpais01/Ouroboros/blob/claude/project-thread-0tvbyb/council/sessions/20261212-prediction-markets/transcript.md",
+    "paper": "../assets/oazy-prediction-markets-one-page.pdf",
+    "painting": "../assets/painting-20261212-prediction-markets.webp",
+    "chapter": "../prediction-markets.html#pm-s1"
+  }
+}
