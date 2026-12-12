@@ -18,12 +18,12 @@ import numpy as np, pandas as pd
 HOME = os.environ.get("PM_HOME", "/home/user/pmdata"); RAW = HOME + "/raw"
 LEADS = [1, 2, 3, 7, 14, 30, 60, 90, 180]; FRACS = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9]
 
-def poly():
+def poly(mf="poly_markets.jsonl", hf="poly_hist.jsonl"):
     hist = {}
-    for l in open(f"{RAW}/poly_hist.jsonl"):
+    for l in open(f"{RAW}/{hf}"):
         d = json.loads(l); hist[d["id"]] = d["h"]
     rows = []
-    for l in open(f"{RAW}/poly_markets.jsonl"):
+    for l in open(f"{RAW}/{mf}"):
         m = json.loads(l); h = hist.get(m["id"])
         if not h or len(h) < 3: continue
         try: op = [float(x) for x in json.loads(m["outcomePrices"])]; outs = json.loads(m["outcomes"])
@@ -85,11 +85,17 @@ def kalshi():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--holdout-frac", type=float, default=0.25); a = ap.parse_args()
     P, M, K = poly(), manifold(), kalshi()
+    # part 2 of the holdout: Polymarket markets that ended 2026-02-15..Dec 2026 (same sampling rule), added to SEALED only
+    P2 = poly("poly_markets2.jsonl", "poly_hist2.jsonl") if os.path.exists(f"{RAW}/poly_hist2.jsonl") else None
     cut = float(np.quantile(P["t_end"], 1 - a.holdout_frac)); cut = math.floor(cut / 86400) * 86400
     os.makedirs(HOME + "/discovery", exist_ok=True); os.makedirs(HOME + "/sealed", exist_ok=True)
-    for name, df in (("polymarket", P), ("manifold", M), ("kalshi", K)):
+    for name, df in (("polymarket", P), ("manifold", M)):
         ho = df["t_end"] >= cut
-        df[~ho].to_csv(f"{HOME}/discovery/{name}.csv.gz", index=False); df[ho].to_csv(f"{HOME}/sealed/{name}.csv.gz", index=False)
-        print(name, "discovery", int((~ho).sum()), "sealed", int(ho.sum()))
+        hold = df[ho]
+        if name == "polymarket" and P2 is not None:
+            P2h = P2[(P2["t_end"] >= cut) & ~P2["id"].isin(set(P["id"]))]
+            hold = pd.concat([hold, P2h]); print("part-2 holdout markets added:", len(P2h))
+        df[~ho].to_csv(f"{HOME}/discovery/{name}.csv.gz", index=False); hold.to_csv(f"{HOME}/sealed/{name}.csv.gz", index=False)
+        print(name, "discovery", int((~ho).sum()), "sealed", len(hold))
     json.dump({"cutoff_unix": cut, "cutoff_utc": pd.Timestamp(cut, unit="s").isoformat(), "holdout_frac": a.holdout_frac}, open(HOME + "/split.json", "w"))
     print("cutoff", pd.Timestamp(cut, unit="s"))

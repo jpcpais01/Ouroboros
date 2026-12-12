@@ -1,0 +1,15 @@
+K6-all
+  third 1 (2022-06-17..2025-08-31): n=1703 days=386 gross=+11.8% se=5.1 t=+2.3 net@2c=+5.2%
+  third 2 (2025-08-31..2025-12-27): n=2350 days=118 gross=+14.6% se=4.7 t=+3.1 net@2c=+8.7%
+  third 3 (2025-12-27..2028-01-01): n=2180 days=81 gross=+16.3% se=4.3 t=+3.8 net@2c=+10.6%
+  full: gross 14.3% se 2.7% days 583
+K6-standalone
+  third 1 (2022-06-17..2025-08-31): n=935 days=260 gross=+15.2% se=7.0 t=+2.2 net@2c=+8.0%
+  third 2 (2025-08-31..2025-12-27): n=909 days=113 gross=+36.8% se=10.6 t=+3.5 net@2c=+28.6%
+  third 3 (2025-12-27..2028-01-01): n=987 days=69 gross=+25.8% se=8.1 t=+3.2 net@2c=+18.5%
+  full: gross 25.7% se 4.9% days 441
+
+Power projection (one-sided alpha=.05, z=1.645). sealed se ~ discovery se * sqrt(days_disc/240); shrink factors 1.0, 0.6, 0.4 of the discovery gross
+  K6-all gross                       disc gross  14.3% se_disc 2.7% -> sealed se 4.2%  power: {1.0: 0.96, 0.6: 0.65, 0.4: 0.38}  MDE80=10.6%
+  K6-standalone gross                disc gross  25.7% se_disc 4.9% -> sealed se 6.7%  power: {1.0: 0.99, 0.6: 0.74, 0.4: 0.46}  MDE80=16.7%
+  K6-all drift (exit p_a7) gross     disc gross   9.4% se_disc 2.0% -> sealed se 3.1%  power: {1.0: 0.92, 0.6: 0.58, 0.4: 0.34}  MDE80=7.6%

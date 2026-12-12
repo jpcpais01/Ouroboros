@@ -1,0 +1,32 @@
+{
+ "name": "F1-young-overpriced-NO-age3",
+ "venue": "polymarket",
+ "hypothesis": "PRIMARY. Gross claim: buying NO at the age-3-day price in [0.35,0.95) earns a positive PRE-COST return (YES over-priced by price dilution of young markets; no listing-seed mechanism claimed). Discovery (20.4k markets, 583 scheduled end-days): hold-to-resolution gross +14.3% per dollar (se 2.7, t 5.3) at hs 2c, thirds +11.8/+14.6/+16.3; predicted sealed sign: positive, size +8% (shrunk x0.6; MDE80 about 10.6%). Secondary (fixed sequence, only if the primary rejects): the exit-at-p_a7 DRIFT gross is positive, discovery +9.4% (se 2.0), predicted +5%. Break-even half-spread discovery 4.8c (hold) / 1.8c (exit); predicted sealed hold-to-resolution break-even about 2.5c: net positive only if the true half-spread at age 3 is below that.",
+ "price_col": "p_a3",
+ "query": "p_a3 >= 0.35 and p_a3 < 0.95",
+ "side": "no",
+ "half_spread": 0.02,
+ "exit_half_spread": 0.02,
+ "fee": {
+  "mode": "schedule",
+  "preset": "conservative",
+  "active": "flag_or_date:2026-03-30"
+ },
+ "exit": "p_a7",
+ "tested": {
+  "mode": "resolution",
+  "quantity": "gross"
+ },
+ "stake": "dollar",
+ "cluster": "end_day",
+ "also_cluster": [
+  "end_week",
+  "event"
+ ],
+ "alpha": 0.05,
+ "report_spreads": [
+  0.01,
+  0.02,
+  0.04
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "F2-NO-age3-band35-95-standalone",
+ "venue": "polymarket",
+ "hypothesis": "CHILD of F1 (fixed sequence step 2: tested at alpha 0.05 only if F1 rejects). Same rule restricted to standalone binaries (neg_risk == False): gross over-pricing of YES at 35-95c at age 3 days. No mechanism claimed. Discovery: gross +25.7% per dollar (se 4.9, t 5.2, 441 end-days); premium not decaying with age in discovery (p_a14 +22%, p_a30 +21%, standalone). Predicted sealed sign positive, size about +15% (shrunk x0.6; MDE80 16.7%). Descriptive only, not tested: gross(F2) exceeds gross(F1). Rejection = one-sided studentised sign-flip p of the GROSS return <= 0.05 under end_day AND end_week clustering.",
+ "price_col": "p_a3",
+ "query": "p_a3 >= 0.35 and p_a3 < 0.95 and neg_risk == False",
+ "side": "no",
+ "half_spread": 0.02,
+ "exit_half_spread": 0.02,
+ "fee": {
+  "mode": "schedule",
+  "preset": "conservative",
+  "active": "flag_or_date:2026-03-30"
+ },
+ "exit": "p_a7",
+ "tested": {
+  "mode": "resolution",
+  "quantity": "gross"
+ },
+ "stake": "dollar",
+ "cluster": "end_day",
+ "also_cluster": [
+  "end_week",
+  "event"
+ ],
+ "alpha": 0.05,
+ "report_spreads": [
+  0.01,
+  0.02,
+  0.04
+ ]
+}

@@ -1,0 +1,1 @@
+{"name":"leaky-later-price","hypothesis":"trade at p_s7 conditional on p_s1","venue":"polymarket","price_col":"p_s7","query":"p_s7 >= 0.1 and p_s7 < 0.5 and p_s1 < 0.05","side":"no","half_spread":0.01,"cluster":"end_day","alpha":0.05}

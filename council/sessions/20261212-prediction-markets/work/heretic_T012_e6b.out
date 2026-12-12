@@ -1,0 +1,9 @@
+p_s1 k>=3, p in [.15,.9): rank1    n= 828 meanp=0.435 gap(gross NO)=+0.0486 net=+0.0286 t=+1.74
+p_s1 k>=3, p in [.15,.9): rank>=2  n= 678 meanp=0.240 gap(gross NO)=-0.0196 net=-0.0396 t=-2.73
+   logit y = a + b logit p + c*1[rank1]:  a=+0.049  b=0.942  c=-0.314 (se 0.143, z=-2.19)  n=3488
+p_s3 k>=3, p in [.15,.9): rank1    n= 891 meanp=0.393 gap(gross NO)=+0.0559 net=+0.0359 t=+2.49
+p_s3 k>=3, p in [.15,.9): rank>=2  n= 748 meanp=0.232 gap(gross NO)=-0.0122 net=-0.0322 t=-2.29
+   logit y = a + b logit p + c*1[rank1]:  a=-0.102  b=0.871  c=-0.226 (se 0.134, z=-1.68)  n=4187
+p_s7 k>=3, p in [.15,.9): rank1    n= 444 meanp=0.483 gap(gross NO)=+0.0555 net=+0.0355 t=+1.63
+p_s7 k>=3, p in [.15,.9): rank>=2  n= 442 meanp=0.285 gap(gross NO)=+0.0139 net=-0.0061 t=-0.34
+   logit y = a + b logit p + c*1[rank1]:  a=-0.085  b=0.953  c=-0.191 (se 0.165, z=-1.16)  n=2384

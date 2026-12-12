@@ -1,0 +1,27 @@
+1 session transcript missing -> REFUSED: REFUSED (no shot spent): |   - session 'T': /tmp/cr18/fakeroot/council/sessions/T/transcript.md does not exist (typo in --session? nothing was created)
+   log exists: False | shots in log: 0
+2 hash not in transcript -> REFUSED: REFUSED (no shot spent): |   - spec hash f0742588389c9aa4 does not appear in the session transcript: register it in a turn first
+   log exists: False | shots in log: 0
+3 typo session NOSUCH -> REFUSED: REFUSED (no shot spent): |   - session 'NOSUCH': /tmp/cr18/fakeroot/council/sessions/NOSUCH/transcript.md does not exist (typo in --session? nothing was created)
+   log exists: False | shots in log: 0
+   NOSUCH dir created: False
+4 wrong hash -> REFUSED: REFUSED (no shot spent): --hash deadbeef does not match the spec hash f0742588389c9aa4; quote the registered hash
+   log exists: False | shots in log: 0
+5 sealed without t_end -> REFUSED: REFUSED (no shot spent): |   - sealed file lacks columns ['t_end'] (header-only check; no shot spent)
+   log exists: False | shots in log: 0
+6 sealed with null neg_risk -> REFUSED: REFUSED (no shot spent): |   - sealed file has nulls in structural columns {'neg_risk': 5} (discovery has none): the builder must fix this, no shot spent
+   log exists: False | shots in log: 0
+7 good shot: started logged before first print: True | keys: ['alpha', 'also_cluster', 'cluster_key', 'clusters', 'exit', 'headline', 'hold_to_resolution', 'largest_cluster_share_of_capital', 'mean_price_side', 'n', 'n_dropped_untradable', 'n_eff_by_cluster', 'n_selected', 'spec_hash']
+   headline: {'estimate': 0.1434429737805731, 'p_by_cluster_key': {'end_day': 4.999750012499375e-05, 'end_week': 9.99950002499875e-05, 'event': 4.999750012499375e-05}, 'reject_all_clusters': True, 'reject_end_day_and_end_week': True}
+   exit block gross p by key: {'end_day': 4.999750012499375e-05, 'end_week': 0.00014999250037498125, 'event': 4.999750012499375e-05} True
+8 re-fire same spec -> REFUSED: REFUSED (no shot spent): |   - spec hash f0742588389c9aa4 was already fired (shot 1, 2026-12-12 04:32:04): a spec is never re-fired
+   log exists: True | shots in log: 1
+9 modified (unregistered) spec -> REFUSED: REFUSED (no shot spent): |   - spec hash 1b1690a14f239c6c does not appear in the session transcript: register it in a turn first
+   log exists: True | shots in log: 1
+10 LEAKY_p_s7_given_p_s1_must_refuse.json -> REFUSED: REFUSED (no shot spent): |   - price column 'p_s1' is LATER than (or not comparable with) the trading price 'p_s7'
+   log exists: True | shots in log: 1
+10 LEAKY_t_end_filter_must_refuse.json -> REFUSED: REFUSED (no shot spent): |   - column 'life_days': look-ahead (realised end / outcome / lifetime total) or unknown to the gate |   - column 't_end': look-ahead (realised end / outcome / lifetime total
+   log exists: True | shots in log: 1
+11 real_end_day cluster -> REFUSED: REFUSED (no shot spent): |   - cluster key 'real_end_day' is a realised-end key: discovery-only (`dry`); `run` refuses it (allowed: ['end_day', 'end_week', 'event', 'id', 'sched_day', 'start_day'])
+   log exists: True | shots in log: 1
+12 three concurrent fires of F2: ['ran', 'refused', 'refused'] | log: [(1, 'started'), (1, 'result'), (2, 'started'), (2, 'result')]

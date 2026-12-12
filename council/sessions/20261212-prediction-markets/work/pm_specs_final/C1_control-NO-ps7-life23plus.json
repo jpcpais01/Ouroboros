@@ -1,0 +1,30 @@
+{
+ "name": "C1-control-NO-ps7-life23plus",
+ "venue": "polymarket",
+ "hypothesis": "CONTROL (outside the alpha family; no alpha spent; fired only if F1 rejects). Same price band and side, signal p_s7 (7 days before the scheduled end) for markets with life_sched_days >= 23. Composition: about 79% neg-risk legs (827 of 1052 in discovery), where F1 itself is weak, so the estimate is expected near zero for composition reasons whichever account of F1 is true. Discovery gross -0.5% per dollar (se about 4.5, n 1052, 233 end-days). It guards against a regime in which every mid-band NO pays (a data or era artefact); it is not a test of any mechanism. Passes if the 95% end-day CI of the gross return contains 0 and the estimate is below half of F1's.",
+ "price_col": "p_s7",
+ "query": "p_s7 >= 0.35 and p_s7 < 0.95 and life_sched_days >= 23",
+ "side": "no",
+ "half_spread": 0.02,
+ "fee": {
+  "mode": "schedule",
+  "preset": "conservative",
+  "active": "flag_or_date:2026-03-30"
+ },
+ "exit": "resolution",
+ "tested": {
+  "mode": "resolution",
+  "quantity": "gross"
+ },
+ "stake": "dollar",
+ "cluster": "end_day",
+ "also_cluster": [
+  "end_week"
+ ],
+ "alpha": 0.05,
+ "report_spreads": [
+  0.01,
+  0.02,
+  0.04
+ ]
+}

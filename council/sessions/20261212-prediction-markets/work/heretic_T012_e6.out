@@ -1,0 +1,22 @@
+p_s1  all k>=3                   NO top leg p in [0.2,0.9): n= 770 ncl=328 gross=+0.0532 net=+0.0332 se=0.0168 t=+1.97 h1=+0.039 h2=+0.028
+p_s1  non-crypto k>=3            NO top leg p in [0.2,0.9): n= 507 ncl=287 gross=+0.0500 net=+0.0300 se=0.0209 t=+1.44 h1=+0.026 h2=+0.035
+p_s1  crypto k>=3                NO top leg p in [0.2,0.9): n= 263 ncl=161 gross=+0.0592 net=+0.0392 se=0.0271 t=+1.45 h1=+0.084 h2=+0.018
+p_s1  sport(win on date) k>=3    NO top leg p in [0.2,0.9): n= 185 ncl=114 gross=+0.0679 net=+0.0479 se=0.0361 t=+1.32 h1=+0.011 h2=+0.065
+p_s1  non-crypto non-sport k>=3  NO top leg p in [0.2,0.9): n= 322 ncl=223 gross=+0.0398 net=+0.0198 se=0.0259 t=+0.76 h1=+0.030 h2=-0.000
+p_s1  k==2 top                   NO top leg p in [0.2,0.9): n= 996 ncl=337 gross=+0.0224 net=+0.0024 se=0.0144 t=+0.17 h1=+0.010 h2=-0.003
+p_s3  all k>=3                   NO top leg p in [0.2,0.9): n= 758 ncl=349 gross=+0.0615 net=+0.0415 se=0.0159 t=+2.62 h1=+0.053 h2=+0.030
+p_s3  non-crypto k>=3            NO top leg p in [0.2,0.9): n= 536 ncl=305 gross=+0.0571 net=+0.0371 se=0.0199 t=+1.87 h1=+0.037 h2=+0.037
+p_s3  crypto k>=3                NO top leg p in [0.2,0.9): n= 222 ncl=149 gross=+0.0723 net=+0.0523 se=0.0307 t=+1.70 h1=+0.112 h2=+0.019
+p_s3  sport(win on date) k>=3    NO top leg p in [0.2,0.9): n= 185 ncl=114 gross=+0.0571 net=+0.0371 se=0.0359 t=+1.03 h1=+0.009 h2=+0.050
+p_s3  non-crypto non-sport k>=3  NO top leg p in [0.2,0.9): n= 351 ncl=237 gross=+0.0570 net=+0.0370 se=0.0232 t=+1.60 h1=+0.044 h2=+0.022
+p_s3  k==2 top                   NO top leg p in [0.2,0.9): n=1001 ncl=335 gross=+0.0216 net=+0.0016 se=0.0143 t=+0.11 h1=+0.018 h2=-0.011
+p_s7  all k>=3                   NO top leg p in [0.2,0.9): n= 408 ncl=227 gross=+0.0623 net=+0.0423 se=0.0227 t=+1.86 h1=+0.011 h2=+0.075
+p_s7  non-crypto k>=3            NO top leg p in [0.2,0.9): n= 397 ncl=220 gross=+0.0513 net=+0.0313 se=0.0230 t=+1.36 h1=-0.013 h2=+0.075
+p_s7  sport(win on date) k>=3    NO top leg p in [0.2,0.9): n= 158 ncl= 90 gross=+0.0557 net=+0.0357 se=0.0393 t=+0.91 h1=-0.065 h2=+0.064
+p_s7  non-crypto non-sport k>=3  NO top leg p in [0.2,0.9): n= 239 ncl=161 gross=+0.0483 net=+0.0283 se=0.0286 t=+0.99 h1=-0.002 h2=+0.093
+p_s7  k==2 top                   NO top leg p in [0.2,0.9): n= 778 ncl=242 gross=+0.0235 net=+0.0035 se=0.0170 t=+0.21 h1=-0.006 h2=+0.008
+p_a7  all k>=3                   NO top leg p in [0.2,0.9): n= 607 ncl=293 gross=+0.0369 net=+0.0169 se=0.0195 t=+0.86 h1=+0.000 h2=+0.037
+p_a7  non-crypto k>=3            NO top leg p in [0.2,0.9): n= 602 ncl=291 gross=+0.0348 net=+0.0148 se=0.0197 t=+0.75 h1=-0.004 h2=+0.037
+p_a7  sport(win on date) k>=3    NO top leg p in [0.2,0.9): n= 159 ncl= 89 gross=+0.0519 net=+0.0319 se=0.0409 t=+0.78 h1=-0.039 h2=+0.052
+p_a7  non-crypto non-sport k>=3  NO top leg p in [0.2,0.9): n= 443 ncl=251 gross=+0.0287 net=+0.0087 se=0.0216 t=+0.40 h1=+0.000 h2=+0.024
+p_a7  k==2 top                   NO top leg p in [0.2,0.9): n= 850 ncl=262 gross=+0.0181 net=-0.0019 se=0.0158 t=-0.12 h1=-0.014 h2=+0.005

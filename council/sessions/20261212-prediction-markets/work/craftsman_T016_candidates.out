@@ -1,0 +1,32 @@
+--- negative-control candidates (expected near 0): K6 band at old age
+{'tag': 'NO band p_s3 in[.35,.95) age>=13', 'n': 945, 'days': 241, 'gross': -4.5, 't': -1.1, 'net2': -11.0, 'net4': -15.9, 'be': -1.4, 'h1': -10.9, 'h2': -11.2, 'top5': 14, 'lock': 6.6}
+{'tag': 'NO band p_s7 in[.35,.95) age>=9', 'n': 1052, 'days': 233, 'gross': -0.5, 't': -0.1, 'net2': -6.7, 'net4': -11.4, 'be': -0.3, 'h1': -11.4, 'h2': -1.9, 'top5': 15, 'lock': 10.1}
+{'tag': 'NO band p_s3 in[.35,.95) age>=27', 'n': 305, 'days': 123, 'gross': 3.1, 't': 0.3, 'net2': -5.6, 'net4': -12.2, 'be': 0.6, 'h1': -16.3, 'h2': 5.3, 'top5': 25, 'lock': 8.8}
+{'tag': 'NO band p_s7 in[.35,.95) age>=23', 'n': 292, 'days': 125, 'gross': -2.9, 't': -0.3, 'net2': -12.1, 'net4': -18.0, 'be': -0.9, 'h1': -15.6, 'h2': -8.5, 'top5': 25, 'lock': 12.6}
+{'tag': 'NO band p_s3 in[.35,.95) age>=42', 'n': 187, 'days': 85, 'gross': 7.1, 't': 0.5, 'net2': -2.6, 'net4': -9.9, 'be': 1.4, 'h1': -15.6, 'h2': 10.6, 'top5': 31, 'lock': 8.5}
+{'tag': 'NO band p_s7 in[.35,.95) age>=38', 'n': 213, 'days': 93, 'gross': -5.7, 't': -0.5, 'net2': -15.2, 'net4': -21.1, 'be': -1.5, 'h1': -24.2, 'h2': -6.2, 'top5': 29, 'lock': 12.2}
+{'tag': 'NO band p_a30 in[.35,.95)', 'n': 931, 'days': 223, 'gross': 8.4, 't': 1.2, 'net2': 0.8, 'net4': -5.2, 'be': 2.2, 'h1': 5.2, 'h2': -3.6, 'top5': 21, 'lock': 79.4}
+{'tag': 'NO band p_a14 in[.35,.95)', 'n': 2266, 'days': 355, 'gross': 8.2, 't': 2.1, 'net2': 2.2, 'net4': -3.2, 'be': 2.8, 'h1': 2.9, 'h2': 1.4, 'top5': 16, 'lock': 48.5}
+--- standalone vs legs at older ages (the 'persistent premium')
+{'tag': 'neg_risk=False p_s3 [.35,.95) life_sched>=10', 'n': 396, 'days': 163, 'gross': 15.2, 't': 2.1, 'net2': 7.3, 'net4': 0.1, 'be': 4.0, 'h1': 8.4, 'h2': 6.2, 'top5': 15, 'lock': 8.7}
+{'tag': 'neg_risk=False p_s7 [.35,.95) life_sched>=14', 'n': 303, 'days': 138, 'gross': 16.3, 't': 1.8, 'net2': 8.2, 'net4': 0.6, 'be': 4.2, 'h1': -2.9, 'h2': 19.5, 'top5': 18, 'lock': 12.9}
+{'tag': 'neg_risk=False p_s3 [.35,.95) life_sched>=19', 'n': 200, 'days': 87, 'gross': 5.3, 't': 0.6, 'net2': -3.1, 'net4': -9.3, 'be': 1.1, 'h1': -9.2, 'h2': 2.9, 'top5': 21, 'lock': 11.0}
+{'tag': 'neg_risk=False p_s7 [.35,.95) life_sched>=23', 'n': 225, 'days': 93, 'gross': 4.2, 't': 0.5, 'net2': -3.7, 'net4': -9.4, 'be': 0.9, 'h1': -8.5, 'h2': 1.2, 'top5': 22, 'lock': 12.4}
+{'tag': 'neg_risk=False p_s3 [.35,.95) life_sched>=33', 'n': 140, 'days': 58, 'gross': 12.6, 't': 1.3, 'net2': 4.0, 'net4': -3.2, 'be': 3.1, 'h1': -1.9, 'h2': 10.0, 'top5': 30, 'lock': 9.9}
+{'tag': 'neg_risk=False p_s7 [.35,.95) life_sched>=37', 'n': 122, 'days': 56, 'gross': 7.9, 't': 0.7, 'net2': -0.7, 'net4': -7.5, 'be': 1.8, 'h1': 0.3, 'h2': -1.8, 'top5': 31, 'lock': 13.5}
+{'tag': 'neg_risk=True p_s3 [.35,.95) life_sched>=10', 'n': 1826, 'days': 285, 'gross': -2.7, 't': -0.9, 'net2': -7.9, 'net4': -12.3, 'be': -0.9, 'h1': -6.8, 'h2': -9.0, 'top5': 11, 'lock': 4.5}
+{'tag': 'neg_risk=True p_s7 [.35,.95) life_sched>=14', 'n': 1125, 'days': 226, 'gross': -3.6, 't': -1.0, 'net2': -9.0, 'net4': -13.2, 'be': -1.4, 'h1': -11.8, 'h2': -6.1, 'top5': 14, 'lock': 9.1}
+{'tag': 'neg_risk=True p_s3 [.35,.95) life_sched>=19', 'n': 745, 'days': 190, 'gross': -7.1, 't': -1.5, 'net2': -13.2, 'net4': -17.7, 'be': nan, 'h1': -11.4, 'h2': -14.9, 'top5': 16, 'lock': 5.4}
+{'tag': 'neg_risk=True p_s7 [.35,.95) life_sched>=23', 'n': 827, 'days': 178, 'gross': -1.8, 't': -0.4, 'net2': -7.5, 'net4': -12.0, 'be': -0.7, 'h1': -14.6, 'h2': -0.4, 'top5': 16, 'lock': 9.4}
+{'tag': 'neg_risk=True p_s3 [.35,.95) life_sched>=33', 'n': 165, 'days': 78, 'gross': -4.9, 't': -0.4, 'net2': -13.8, 'net4': -19.8, 'be': -1.0, 'h1': -29.8, 'h2': 2.4, 'top5': 34, 'lock': 7.9}
+{'tag': 'neg_risk=True p_s7 [.35,.95) life_sched>=37', 'n': 170, 'days': 83, 'gross': -10.6, 't': -0.7, 'net2': -20.2, 'net4': -25.5, 'be': nan, 'h1': -29.4, 'h2': -11.0, 'top5': 33, 'lock': 11.9}
+--- standalone K6 variants
+{'tag': 'standalone p_a3 [.35,.95)', 'n': 2821, 'days': 441, 'gross': 25.7, 't': 5.2, 'net2': 18.1, 'net4': 9.7, 'be': 6.9, 'h1': 16.8, 'h2': 19.5, 'top5': 14, 'lock': 30.8}
+{'tag': 'standalone p_a3 [.5,.95)', 'n': 2099, 'days': 400, 'gross': 32.0, 't': 5.1, 'net2': 23.0, 'net4': 12.8, 'be': 7.3, 'h1': 22.3, 'h2': 23.7, 'top5': 14, 'lock': 29.9}
+{'tag': 'standalone p_a3 [.2,.95)', 'n': 3680, 'days': 472, 'gross': 19.8, 't': 5.0, 'net2': 13.4, 'net4': 6.3, 'be': 6.1, 'h1': 12.1, 'h2': 14.7, 'top5': 14, 'lock': 33.6}
+{'tag': 'all p_a3 [.2,.95)', 'n': 9077, 'days': 626, 'gross': 10.2, 't': 5.1, 'net2': 5.2, 'net4': 0.2, 'be': 4.1, 'h1': 6.2, 'h2': 4.2, 'top5': 11, 'lock': 28.8}
+{'tag': 'all p_a3 [.5,.95)', 'n': 3431, 'days': 515, 'gross': 20.7, 't': 4.7, 'net2': 12.7, 'net4': 4.3, 'be': 5.2, 'h1': 11.7, 'h2': 13.8, 'top5': 11, 'lock': 29.8}
+--- longshot bound (S3-type) and favourite
+{'tag': 'NO p_s7 < .05 life_sched>14 (S3)', 'n': 1122, 'days': 216, 'gross': 0.3, 't': 0.8, 'net2': -1.4, 'net4': -2.0, 'be': 0.3, 'h1': -0.4, 'h2': -0.9, 'top5': 31, 'lock': 10.0}
+{'tag': 'YES p_s1 [.9,.99) (S5)', 'n': 876, 'days': 312, 'gross': -1.0, 't': -1.0, 'net2': -2.9, 'net4': -3.9, 'be': -1.0, 'h1': -0.2, 'h2': -2.9, 'top5': 21, 'lock': 2.2}
+27 cells

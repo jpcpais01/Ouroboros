@@ -1,0 +1,19 @@
+life in [3,3.5): n=222  p_a3 notna=1.000  p_a1 notna=1.000  YES-rate=0.428  (p_a3 notna) YES-rate=0.428
+life in [3.5,4): n=0  p_a3 notna=nan  p_a1 notna=nan  YES-rate=nan  (p_a3 notna) YES-rate=nan
+life in [4,5): n=480  p_a3 notna=1.000  p_a1 notna=1.000  YES-rate=0.390  (p_a3 notna) YES-rate=0.390
+life in [5,6): n=623  p_a3 notna=1.000  p_a1 notna=1.000  YES-rate=0.316  (p_a3 notna) YES-rate=0.316
+life in [6,8): n=5731  p_a3 notna=1.000  p_a1 notna=1.000  YES-rate=0.297  (p_a3 notna) YES-rate=0.297
+overall life_days min 2.0  share life<4: 0.01984904920603803
+n with life_days>=3 but p_a3 NaN: 0  by life bucket:
+{'count': 0.0, 'mean': nan, 'std': nan, 'min': nan, '25%': nan, '50%': nan, '75%': nan, 'max': nan}
+p_a1 min life with value 2.0  share of markets with life>=N: 1.0  notna: 1.0
+p_a3 min life with value 3.0  share of markets with life>=N: 0.991  notna: 0.991
+p_a7 min life with value 7.0  share of markets with life>=N: 0.894  notna: 0.894
+p_a14 min life with value 14.0  share of markets with life>=N: 0.499  notna: 0.499
+p_a30 min life with value 30.0  share of markets with life>=N: 0.268  notna: 0.268
+life [3,4) n=222 y=0.428 mean p_first=0.328
+life [4,5) n=480 y=0.390 mean p_first=0.329
+life [5,7) n=1276 y=0.308 mean p_first=0.291
+life [7,14) n=8062 y=0.277 mean p_first=0.322
+life [14,30) n=4719 y=0.344 mean p_first=0.389
+life [30,1000000000.0) n=5462 y=0.171 mean p_first=0.283

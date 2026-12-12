@@ -1,0 +1,54 @@
+===== F1_young-markets-overpriced-all n 6222
+  res  gross cluster=end_day   G=  583 est=+0.1434 se=0.0272 t=5.27 p_flip=0.00005
+  res  gross cluster=end_week  G=  154 est=+0.1434 se=0.0327 t=4.38 p_flip=0.00015
+  res  gross cluster=event     G= 4870 est=+0.1434 se=0.0204 t=7.05 p_flip=0.00005
+  res  gross cluster=start_day G=  637 est=+0.1434 se=0.0264 t=5.42 p_flip=0.00005
+  exit gross cluster=end_day   G=  583 est=+0.0938 se=0.0196 t=4.78 p_flip=0.00005
+  exit gross cluster=end_week  G=  154 est=+0.0938 se=0.0255 t=3.67 p_flip=0.00055
+  exit gross cluster=event     G= 4870 est=+0.0938 se=0.0150 t=6.23 p_flip=0.00005
+  exit gross cluster=start_day G=  637 est=+0.0938 se=0.0202 t=4.65 p_flip=0.00005
+  third1: n=2075 gross res=+0.1205
+  third2: n=2039 gross res=+0.1390
+  third3: n=2108 gross res=+0.1703
+  YES band [0.35,0.5): n=2791 gross res=+0.0651   contract-stake mean(win-pside)=+0.0359
+  YES band [0.5,0.65): n=1592 gross res=+0.1251   contract-stake mean(win-pside)=+0.0578
+  YES band [0.65,0.8): n=920 gross res=+0.1605   contract-stake mean(win-pside)=+0.0428
+  YES band [0.8,0.95): n=919 gross res=+0.3960   contract-stake mean(win-pside)=+0.0550
+  contract-stake gross/premium (ratio of sums) +0.1072 se 0.0188 t 5.71
+  neg_risk values: {True: 3401, False: 2821}
+  mean life_sched_days 39.2  share lead<7d 0.275
+===== F2_young-standalone-overpriced n 2821
+  res  gross cluster=end_day   G=  441 est=+0.2569 se=0.0494 t=5.20 p_flip=0.00005
+  res  gross cluster=end_week  G=  142 est=+0.2569 se=0.0603 t=4.26 p_flip=0.00050
+  res  gross cluster=event     G= 1930 est=+0.2569 se=0.0386 t=6.65 p_flip=0.00005
+  res  gross cluster=start_day G=  546 est=+0.2569 se=0.0507 t=5.07 p_flip=0.00005
+  exit gross cluster=end_day   G=  441 est=+0.1480 se=0.0417 t=3.55 p_flip=0.00030
+  exit gross cluster=end_week  G=  142 est=+0.1480 se=0.0548 t=2.70 p_flip=0.00585
+  exit gross cluster=event     G= 1930 est=+0.1480 se=0.0307 t=4.82 p_flip=0.00005
+  exit gross cluster=start_day G=  546 est=+0.1480 se=0.0421 t=3.51 p_flip=0.00030
+  third1: n=940 gross res=+0.1514
+  third2: n=909 gross res=+0.3546
+  third3: n=972 gross res=+0.2677
+  YES band [0.35,0.5): n=722 gross res=+0.0726   contract-stake mean(win-pside)=+0.0425
+  YES band [0.5,0.65): n=767 gross res=+0.1783   contract-stake mean(win-pside)=+0.0758
+  YES band [0.65,0.8): n=616 gross res=+0.2677   contract-stake mean(win-pside)=+0.0747
+  YES band [0.8,0.95): n=716 gross res=+0.5178   contract-stake mean(win-pside)=+0.0727
+  contract-stake gross/premium (ratio of sums) +0.1854 se 0.0347 t 5.35
+  neg_risk values: {False: 2821}
+  mean life_sched_days 50.3  share lead<7d 0.402
+===== C1_old-market-placebo n 1052
+  res  gross cluster=end_day   G=  233 est=-0.0050 se=0.0424 t=-0.12 p_flip=0.54747
+  res  gross cluster=end_week  G=   95 est=-0.0050 se=0.0398 t=-0.13 p_flip=0.54497
+  res  gross cluster=event     G=  890 est=-0.0050 se=0.0385 t=-0.13 p_flip=0.54237
+  res  gross cluster=start_day G=  284 est=-0.0050 se=0.0398 t=-0.12 p_flip=0.55462
+  third1: n=350 gross res=-0.0969
+  third2: n=350 gross res=+0.0301
+  third3: n=352 gross res=+0.0516
+  YES band [0.35,0.5): n=517 gross res=+0.0559   contract-stake mean(win-pside)=+0.0301
+  YES band [0.5,0.65): n=218 gross res=-0.0291   contract-stake mean(win-pside)=-0.0125
+  YES band [0.65,0.8): n=155 gross res=-0.0019   contract-stake mean(win-pside)=+0.0038
+  YES band [0.8,0.95): n=162 gross res=-0.1695   contract-stake mean(win-pside)=-0.0244
+  contract-stake gross/premium (ratio of sums) +0.0213 se 0.0362 t 0.59
+  neg_risk values: {True: 827, False: 225}
+  mean life_sched_days 48.9  share lead<7d 0.0
+cols with p_a: ['p_a1', 'p_a3', 'p_a7', 'p_a14', 'p_a30', 'p_a90']

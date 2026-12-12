@@ -1,0 +1,8 @@
+leaky spec: REFUSED (no shot spent): | log exists: False
+wrong hash: REFUSED (no shot spent): --hash deadbeef does not match the spec hash  | log exists: False
+real_end_day cluster:   - cluster key 'real_end_day' is a realised-end key: discovery-only (`dry`); `r
+print events (started_count, result_count at print time): [('print', 1, 2), ('print', 1, 2)]
+keys of the printed report: ['alpha', 'also_cluster', 'cluster_key', 'clusters', 'exit', 'headline', 'hold_to_resolution', 'largest_cluster_share_of_capital', 'mean_price_side', 'n', 'n_dropped_untradable', 'n_eff_by_cluster', 'n_selected', 'spec_hash']
+any baseline/matched-null keys in run output: []
+log records: [(1, 'started'), (1, 'result')]
+after crash: [(1, 'started'), (1, 'result'), (2, 'started'), (2, 'crashed')] next shot = 3

@@ -1,0 +1,35 @@
+p_s7 train half1->test half2: n_test=5423 C=0.03 logloss gain vs recalibrated price +0.00002 (se 0.00089, t=+0.03); vs raw price -0.00023 (se 0.00078)
+     trade yes when model edge>0.03: n=523 net/contract=-0.0132 se=0.0188 t=-0.70 ncl=102 gross=+0.0068
+     trade no when model edge>0.03: n=309 net/contract=+0.0051 se=0.0235 t=+0.21 ncl=81 gross=+0.0251
+     trade yes when model edge>0.05: n=138 net/contract=-0.0277 se=0.0393 t=-0.71 ncl=66 gross=-0.0077
+     trade no when model edge>0.05: n=186 net/contract=+0.0277 se=0.0331 t=+0.84 ncl=65 gross=+0.0477
+     trade no when model edge>0.08: n=93 net/contract=+0.0984 se=0.0542 t=+1.81 ncl=43 gross=+0.1184
+     most negative words (price too high): [np.str_('of'), np.str_('reach'), np.str_('reach num'), np.str_('the price'), np.str_('price of'), np.str_('earnings'), np.str_('num in'), np.str_('tottenham'), np.str_('price'), np.str_('in num')]  most positive: [np.str_('everton'), np.str_('february'), np.str_('october num'), np.str_('win'), np.str_('trump'), np.str_('october'), np.str_('above'), np.str_('above num'), np.str_('num october'), np.str_('logit_p')]
+p_s7 train half2->test half1: n_test=5096 C=0.01 logloss gain vs recalibrated price -0.00192 (se 0.00078, t=-2.46); vs raw price -0.00238 (se 0.00117)
+     trade yes when model edge>0.03: n=191 net/contract=-0.0306 se=0.0278 t=-1.10 ncl=106 gross=-0.0106
+     trade no when model edge>0.03: n=664 net/contract=+0.0010 se=0.0214 t=+0.04 ncl=276 gross=+0.0210
+     trade no when model edge>0.05: n=279 net/contract=+0.0385 se=0.0317 t=+1.21 ncl=158 gross=+0.0585
+     trade no when model edge>0.08: n=43 net/contract=+0.1926 se=0.0739 t=+2.61 ncl=29 gross=+0.2126
+     most negative words (price too high): [np.str_('reach'), np.str_('reach num'), np.str_('num december'), np.str_('xrp'), np.str_('will xrp'), np.str_('calcio'), np.str_('earnings'), np.str_('as'), np.str_('sc win'), np.str_('sc')]  most positive: [np.str_('or'), np.str_('vs'), np.str_('fk'), np.str_('united'), np.str_('by january'), np.str_('be'), np.str_('will trump'), np.str_('afc'), np.str_('win'), np.str_('logit_p')]
+p_s3 train half1->test half2: n_test=8605 C=0.01 logloss gain vs recalibrated price +0.00157 (se 0.00107, t=+1.46); vs raw price +0.00244 (se 0.00164)
+     trade yes when model edge>0.03: n=352 net/contract=-0.0398 se=0.0199 t=-2.00 ncl=102 gross=-0.0198
+     trade no when model edge>0.03: n=1178 net/contract=+0.0535 se=0.0201 t=+2.66 ncl=107 gross=+0.0735
+     trade no when model edge>0.05: n=774 net/contract=+0.0633 se=0.0256 t=+2.47 ncl=106 gross=+0.0833
+     trade no when model edge>0.08: n=387 net/contract=+0.0707 se=0.0345 t=+2.05 ncl=105 gross=+0.0907
+p_s3 train half2->test half1: n_test=8116 C=0.03 logloss gain vs recalibrated price -0.00131 (se 0.00150, t=-0.87); vs raw price -0.00088 (se 0.00203)
+     trade yes when model edge>0.03: n=699 net/contract=-0.0229 se=0.0154 t=-1.48 ncl=287 gross=-0.0029
+     trade no when model edge>0.03: n=938 net/contract=+0.0262 se=0.0236 t=+1.11 ncl=216 gross=+0.0462
+     trade yes when model edge>0.05: n=369 net/contract=-0.0232 se=0.0217 t=-1.07 ncl=207 gross=-0.0032
+     trade no when model edge>0.05: n=607 net/contract=+0.0266 se=0.0326 t=+0.81 ncl=143 gross=+0.0466
+     trade yes when model edge>0.08: n=95 net/contract=-0.0650 se=0.0409 t=-1.59 ncl=75 gross=-0.0450
+     trade no when model edge>0.08: n=338 net/contract=+0.0510 se=0.0475 t=+1.07 ncl=90 gross=+0.0710
+p_a7 train half1->test half2: n_test=9415 C=0.01 logloss gain vs recalibrated price -0.00023 (se 0.00059, t=-0.40); vs raw price +0.00033 (se 0.00058)
+     trade yes when model edge>0.03: n=274 net/contract=-0.0282 se=0.0235 t=-1.20 ncl=85 gross=-0.0082
+     trade no when model edge>0.03: n=565 net/contract=+0.0400 se=0.0275 t=+1.45 ncl=102 gross=+0.0600
+     trade no when model edge>0.05: n=208 net/contract=+0.0488 se=0.0359 t=+1.36 ncl=68 gross=+0.0688
+     trade no when model edge>0.08: n=61 net/contract=+0.1249 se=0.0568 t=+2.20 ncl=30 gross=+0.1449
+p_a7 train half2->test half1: n_test=8828 C=0.01 logloss gain vs recalibrated price -0.00043 (se 0.00087, t=-0.49); vs raw price -0.00005 (se 0.00130)
+     trade yes when model edge>0.03: n=42 net/contract=-0.0401 se=0.1056 t=-0.38 ncl=16 gross=-0.0201
+     trade no when model edge>0.03: n=1459 net/contract=+0.0228 se=0.0207 t=+1.10 ncl=438 gross=+0.0428
+     trade no when model edge>0.05: n=797 net/contract=+0.0486 se=0.0282 t=+1.72 ncl=312 gross=+0.0686
+     trade no when model edge>0.08: n=205 net/contract=+0.0066 se=0.0530 t=+0.13 ncl=129 gross=+0.0266

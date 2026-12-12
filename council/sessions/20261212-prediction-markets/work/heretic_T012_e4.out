@@ -1,0 +1,56 @@
+
+== jump p_s14->p_s7  n=6020
+  big down  n=  240 meanp=0.190 gap y-p=+0.0268 (se 0.0273)  YES net=+0.0068 t=+0.25 | NO net=-0.0468 t=-1.71
+  down      n=  607 meanp=0.264 gap y-p=+0.0156 (se 0.0180)  YES net=-0.0044 t=-0.24 | NO net=-0.0356 t=-1.97
+  flat      n= 1653 meanp=0.348 gap y-p=-0.0058 (se 0.0092)  YES net=-0.0258 t=-2.80 | NO net=-0.0142 t=-1.55
+  up        n=  416 meanp=0.495 gap y-p=-0.0193 (se 0.0200)  YES net=-0.0393 t=-1.97 | NO net=-0.0007 t=-0.03
+  big up    n=  163 meanp=0.642 gap y-p=+0.0141 (se 0.0356)  YES net=-0.0059 t=-0.17 | NO net=-0.0341 t=-0.96
+  regression gap on jump: slope=-0.0627 se=0.0536 t=-1.17   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_s7->p_s3  n=9946
+  big down  n=  420 meanp=0.175 gap y-p=+0.0253 (se 0.0188)  YES net=+0.0053 t=+0.28 | NO net=-0.0453 t=-2.41
+  down      n=  804 meanp=0.289 gap y-p=+0.0398 (se 0.0143)  YES net=+0.0198 t=+1.39 | NO net=-0.0598 t=-4.18
+  flat      n= 3845 meanp=0.343 gap y-p=+0.0038 (se 0.0057)  YES net=-0.0162 t=-2.86 | NO net=-0.0238 t=-4.21
+  up        n=  667 meanp=0.473 gap y-p=-0.0369 (se 0.0160)  YES net=-0.0569 t=-3.57 | NO net=+0.0169 t=+1.06
+  big up    n=  225 meanp=0.673 gap y-p=+0.0603 (se 0.0282)  YES net=+0.0403 t=+1.43 | NO net=-0.0803 t=-2.84
+  regression gap on jump: slope=-0.0529 se=0.0415 t=-1.28   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_s3->p_s1  n=16203
+  big down  n=  545 meanp=0.217 gap y-p=-0.0152 (se 0.0213)  YES net=-0.0352 t=-1.65 | NO net=-0.0048 t=-0.23
+  down      n= 1082 meanp=0.266 gap y-p=+0.0044 (se 0.0130)  YES net=-0.0156 t=-1.21 | NO net=-0.0244 t=-1.88
+  flat      n= 5882 meanp=0.358 gap y-p=+0.0078 (se 0.0048)  YES net=-0.0122 t=-2.58 | NO net=-0.0278 t=-5.84
+  up        n= 1257 meanp=0.435 gap y-p=-0.0002 (se 0.0123)  YES net=-0.0202 t=-1.65 | NO net=-0.0198 t=-1.61
+  big up    n=  513 meanp=0.651 gap y-p=-0.0484 (se 0.0233)  YES net=-0.0684 t=-2.94 | NO net=+0.0284 t=+1.22
+  regression gap on jump: slope=-0.0435 se=0.0384 t=-1.13   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_s30->p_s14  n=3957
+  big down  n=  217 meanp=0.168 gap y-p=+0.0258 (se 0.0324)  YES net=+0.0058 t=+0.18 | NO net=-0.0458 t=-1.41
+  down      n=  369 meanp=0.214 gap y-p=-0.0353 (se 0.0207)  YES net=-0.0553 t=-2.67 | NO net=+0.0153 t=+0.74
+  flat      n=  656 meanp=0.280 gap y-p=-0.0073 (se 0.0122)  YES net=-0.0273 t=-2.24 | NO net=-0.0127 t=-1.05
+  up        n=  280 meanp=0.488 gap y-p=-0.0240 (se 0.0231)  YES net=-0.0440 t=-1.90 | NO net=+0.0040 t=+0.17
+  big up    n=  140 meanp=0.695 gap y-p=+0.0197 (se 0.0359)  YES net=-0.0003 t=-0.01 | NO net=-0.0397 t=-1.11
+  regression gap on jump: slope=-0.0067 se=0.0529 t=-0.13   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_a14->p_a30  n=5462
+  big down  n=  182 meanp=0.229 gap y-p=-0.0371 (se 0.0341)  YES net=-0.0571 t=-1.67 | NO net=+0.0171 t=+0.50
+  down      n=  508 meanp=0.257 gap y-p=-0.0152 (se 0.0344)  YES net=-0.0352 t=-1.02 | NO net=-0.0048 t=-0.14
+  flat      n= 1722 meanp=0.243 gap y-p=-0.0355 (se 0.0149)  YES net=-0.0555 t=-3.74 | NO net=+0.0155 t=+1.04
+  up        n=  432 meanp=0.457 gap y-p=-0.0475 (se 0.0291)  YES net=-0.0675 t=-2.32 | NO net=+0.0275 t=+0.94
+  big up    n=  169 meanp=0.673 gap y-p=-0.0461 (se 0.0357)  YES net=-0.0661 t=-1.85 | NO net=+0.0261 t=+0.73
+  regression gap on jump: slope=-0.0189 se=0.0512 t=-0.37   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_a7->p_a14  n=10181
+  big down  n=  315 meanp=0.207 gap y-p=+0.0281 (se 0.0298)  YES net=+0.0081 t=+0.27 | NO net=-0.0481 t=-1.62
+  down      n=  859 meanp=0.282 gap y-p=-0.0212 (se 0.0230)  YES net=-0.0412 t=-1.79 | NO net=+0.0012 t=+0.05
+  flat      n= 3401 meanp=0.288 gap y-p=-0.0214 (se 0.0138)  YES net=-0.0414 t=-2.99 | NO net=+0.0014 t=+0.10
+  up        n=  713 meanp=0.470 gap y-p=-0.0312 (se 0.0206)  YES net=-0.0512 t=-2.48 | NO net=+0.0112 t=+0.54
+  big up    n=  258 meanp=0.664 gap y-p=-0.0365 (se 0.0314)  YES net=-0.0565 t=-1.80 | NO net=+0.0165 t=+0.53
+  regression gap on jump: slope=-0.0953 se=0.0449 t=-2.12   (negative = reversal, positive = momentum/under-reaction)
+
+== jump p_a3->p_a7  n=18243
+  big down  n=  406 meanp=0.214 gap y-p=+0.0097 (se 0.0281)  YES net=-0.0103 t=-0.36 | NO net=-0.0297 t=-1.06
+  down      n= 1278 meanp=0.306 gap y-p=-0.0086 (se 0.0184)  YES net=-0.0286 t=-1.55 | NO net=-0.0114 t=-0.62
+  flat      n= 6405 meanp=0.312 gap y-p=-0.0139 (se 0.0085)  YES net=-0.0339 t=-3.98 | NO net=-0.0061 t=-0.71
+  up        n= 1044 meanp=0.450 gap y-p=-0.0232 (se 0.0198)  YES net=-0.0432 t=-2.18 | NO net=+0.0032 t=+0.16
+  big up    n=  305 meanp=0.641 gap y-p=-0.0741 (se 0.0282)  YES net=-0.0941 t=-3.33 | NO net=+0.0541 t=+1.92
+  regression gap on jump: slope=-0.0638 se=0.0417 t=-1.53   (negative = reversal, positive = momentum/under-reaction)

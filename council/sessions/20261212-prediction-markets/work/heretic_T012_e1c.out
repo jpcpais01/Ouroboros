@@ -1,0 +1,10 @@
+p_s14->p_s7: events 868; high-S (>1+k*hs) n=44: S_a=1.318 S_b=1.121  (0.55 still above)   mid-S n=322: S_a=0.974 S_b=0.928
+      realised basket profit if entered at p_s7 given selected at p_s14: +0.110 per event (+0.063 per $cap)
+p_s7->p_s3: events 1628; high-S (>1+k*hs) n=53: S_a=1.404 S_b=0.999  (0.13 still above)   mid-S n=491: S_a=0.978 S_b=0.928
+      realised basket profit if entered at p_s3 given selected at p_s7: +0.032 per event (+0.015 per $cap)
+p_s7->p_s1: events 1598; high-S (>1+k*hs) n=53: S_a=1.404 S_b=0.939  (0.02 still above)   mid-S n=484: S_a=0.978 S_b=0.920
+      realised basket profit if entered at p_s1 given selected at p_s7: -0.028 per event (-0.013 per $cap)
+p_s3->p_s1: events 2507; high-S (>1+k*hs) n=24: S_a=1.322 S_b=0.901  (0.08 still above)   mid-S n=542: S_a=0.985 S_b=0.968
+      realised basket profit if entered at p_s1 given selected at p_s3: +0.008 per event (+0.004 per $cap)
+p_a7->p_s3: events 2348; high-S (>1+k*hs) n=61: S_a=1.409 S_b=0.996  (0.11 still above)   mid-S n=793: S_a=0.989 S_b=0.772
+      realised basket profit if entered at p_s3 given selected at p_a7: -0.057 per event (-0.022 per $cap)

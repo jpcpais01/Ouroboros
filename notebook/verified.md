@@ -1179,3 +1179,15 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean: lean/Ouroboros/PredictionMarkets/WinnersCurse.lean (VERIFIED, standard axioms; Jensen + union bound on MGFs)
 - Session: 20261212-prediction-markets
 - By: ARCHITECT
+
+### [V-196] Kelly growth of a binary contract with all-in cost c and true win prob f is at most KL(f||c), with equality at x*=(f-c)/(1-c); if f<=c no stake x in [0,1) has growth>0 (no-trade band); calibration error smaller than the all-in half-spread gives KL(f||p)>0 and zero attainable growth. Scope: known f, one-shot expected log growth, long stakes on either side, fee folded into c; the log-score meaning of KL is not formalised.
+- Date: 2026-12-12
+- Checked by: Lean lean/Ouroboros/PredictionMarkets/Kelly.lean: leancheck VERIFIED for kelly_optimal and calibration_not_profit, axioms propext/Classical.choice/Quot.sound only; statements read by the Skeptic (T012)
+- Session: 20261212-prediction-markets
+- By: SKEPTIC
+
+### [V-197] Neg-risk NO-basket Dutch book with fee phi: riskless profit (m-1)-sum(n_i+phi(n_i)) when exactly one listed leg wins; for phi(p)=r p(1-p): profit=(S-1)-r(S-sum y_i^2), so profit>0 needs S(1-r(1-ymax))>1 and S>=1/(1-r) suffices. The break-even overround r/(1-r) is exact only as ymax->0 (necessary and sufficient thresholds differ for large legs). YES basket needs exhaustiveness (built into the definition yesProfit).
+- Date: 2026-12-12
+- Checked by: Lean lean/Ouroboros/PredictionMarkets/DutchBook.lean: leancheck VERIFIED for noBasket_necessary and noBasket_realised, standard axioms; statements read by the Skeptic (T012)
+- Session: 20261212-prediction-markets
+- By: SKEPTIC

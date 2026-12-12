@@ -1,0 +1,28 @@
+p_s1   all      events= 2513 lb>0: n=  8  mean realised profit/event=+0.095  ret per $cap=+0.030
+p_s1   anyseed  events=    8 lb>0: n=  0  mean realised profit/event=+nan  ret per $cap=+nan
+p_s1   noseed   events= 2505 lb>0: n=  8  mean realised profit/event=+0.095  ret per $cap=+0.030
+p_s3   all      events= 2553 lb>0: n= 26  mean realised profit/event=+0.397  ret per $cap=+0.236
+p_s3   anyseed  events=   19 lb>0: n=  5  mean realised profit/event=+0.749  ret per $cap=+0.454
+p_s3   noseed   events= 2534 lb>0: n= 21  mean realised profit/event=+0.313  ret per $cap=+0.185
+p_s7   all      events= 1680 lb>0: n= 58  mean realised profit/event=+0.421  ret per $cap=+0.243
+p_s7   anyseed  events=   38 lb>0: n=  9  mean realised profit/event=+0.991  ret per $cap=+0.522
+p_s7   noseed   events= 1642 lb>0: n= 49  mean realised profit/event=+0.317  ret per $cap=+0.186
+p_s14  all      events=  920 lb>0: n= 44  mean realised profit/event=+0.307  ret per $cap=+0.197
+p_s14  anyseed  events=   22 lb>0: n=  2  mean realised profit/event=+0.448  ret per $cap=+0.288
+p_s14  noseed   events=  898 lb>0: n= 42  mean realised profit/event=+0.301  ret per $cap=+0.193
+p_a3   all      events= 2910 lb>0: n=108  mean realised profit/event=+0.480  ret per $cap=+0.164
+p_a3   anyseed  events=   69 lb>0: n= 20  mean realised profit/event=+1.001  ret per $cap=+0.466
+p_a3   noseed   events= 2841 lb>0: n= 88  mean realised profit/event=+0.362  ret per $cap=+0.116
+p_a7   all      events= 2654 lb>0: n= 75  mean realised profit/event=+0.551  ret per $cap=+0.182
+p_a7   anyseed  events=   51 lb>0: n= 11  mean realised profit/event=+0.891  ret per $cap=+0.422
+p_a7   noseed   events= 2603 lb>0: n= 64  mean realised profit/event=+0.492  ret per $cap=+0.155
+p_a14  all      events= 1640 lb>0: n= 57  mean realised profit/event=+0.485  ret per $cap=+0.188
+p_a14  anyseed  events=   15 lb>0: n=  1  mean realised profit/event=+1.430  ret per $cap=+0.911
+p_a14  noseed   events= 1625 lb>0: n= 56  mean realised profit/event=+0.468  ret per $cap=+0.180
+p_s1 share at exactly 0.5: 0.0022 n= 44 y rate 0.5 neg_risk share 0.659
+p_s3 share at exactly 0.5: 0.0043 n= 87 y rate 0.391 neg_risk share 0.667
+p_s7 share at exactly 0.5: 0.009 n= 184 y rate 0.38 neg_risk share 0.576
+p_s14 share at exactly 0.5: 0.0049 n= 99 y rate 0.515 neg_risk share 0.939
+p_a1 share at exactly 0.5: 0.0209 n= 426 y rate 0.404 neg_risk share 0.742
+p_a3 share at exactly 0.5: 0.0144 n= 293 y rate 0.433 neg_risk share 0.758
+p_a7 share at exactly 0.5: 0.0088 n= 180 y rate 0.389 neg_risk share 0.75

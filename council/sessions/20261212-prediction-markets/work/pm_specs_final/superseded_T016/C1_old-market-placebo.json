@@ -1,0 +1,30 @@
+{
+ "name": "C1-negative-control-age16plus-NO",
+ "venue": "polymarket",
+ "hypothesis": "NEGATIVE CONTROL for F1 (read as a two-sided check; no alpha is spent on it). Same price band and side, but the signal is the price 7 days before the scheduled end for markets that are already at least 16 days old (life_sched_days >= 23): the age-dilution account predicts the gap is gone (discovery gross -0.5% per dollar, se about 4.5, n=1052, 233 end-days, halves both negative net; predicted sealed: |gross| < 5%, 95% CI contains 0). The control passes if the 95% CI of the gross return contains 0 and the estimate is below half of F1's. If it is clearly positive, the F1 effect is not an age effect and the dilution story is dead.",
+ "price_col": "p_s7",
+ "query": "p_s7 >= 0.35 and p_s7 < 0.95 and life_sched_days >= 23",
+ "side": "no",
+ "half_spread": 0.02,
+ "fee": {
+  "mode": "schedule",
+  "preset": "conservative",
+  "active": "flag_or_date:2026-03-30"
+ },
+ "exit": "resolution",
+ "tested": {
+  "mode": "resolution",
+  "quantity": "gross"
+ },
+ "stake": "dollar",
+ "cluster": "end_day",
+ "also_cluster": [
+  "end_week"
+ ],
+ "alpha": 0.05,
+ "report_spreads": [
+  0.01,
+  0.02,
+  0.04
+ ]
+}

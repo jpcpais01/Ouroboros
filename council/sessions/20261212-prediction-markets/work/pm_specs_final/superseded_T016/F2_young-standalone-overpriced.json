@@ -1,0 +1,32 @@
+{
+ "name": "F2-young-overpriced-NO-age3-standalone",
+ "venue": "polymarket",
+ "hypothesis": "CHILD of F1 (fixed sequence: tested at alpha 0.05 only if F1 rejects). Same rule restricted to standalone binaries (neg_risk == False): the premium is a standalone-binary phenomenon (Intuitionist T014: neg-risk legs +0.277 logit contrast in both discovery halves, stable). Discovery gross +25.7% per dollar (se 4.9, t 5.2, 441 end-days), thirds +15.2/+36.8/+25.8; predicted sealed sign positive, size +15% (shrunk x0.6; MDE80 16.7%). Contrast prediction: gross(F2) exceeds gross(F1) by at least 5 points; neg-risk legs alone are about +5% (t 2.1) in discovery.",
+ "price_col": "p_a3",
+ "query": "p_a3 >= 0.35 and p_a3 < 0.95 and neg_risk == False",
+ "side": "no",
+ "half_spread": 0.02,
+ "exit_half_spread": 0.02,
+ "fee": {
+  "mode": "schedule",
+  "preset": "conservative",
+  "active": "flag_or_date:2026-03-30"
+ },
+ "exit": "p_a7",
+ "tested": {
+  "mode": "resolution",
+  "quantity": "gross"
+ },
+ "stake": "dollar",
+ "cluster": "end_day",
+ "also_cluster": [
+  "end_week",
+  "event"
+ ],
+ "alpha": 0.05,
+ "report_spreads": [
+  0.01,
+  0.02,
+  0.04
+ ]
+}

@@ -1,0 +1,1 @@
+{"name":"leaky-realised-end","hypothesis":"filter on realised end","venue":"polymarket","price_col":"p_a3","query":"p_a3 >= 0.35 and `t_end` - end_sched < 86400 and life_days > 5","side":"no","half_spread":0.02,"cluster":"end_day","alpha":0.05}

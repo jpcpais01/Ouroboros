@@ -1,0 +1,37 @@
+stacked rows 39556 markets 8812
+
+(1) gap (pp, + = YES over-priced) by age bin, K6 price band, all clocks stacked; end-day-cluster se
+  age   [0.5, 2.0): n=  8016 gap= +5.36pp se=0.79 t=+6.8
+  age   [2.0, 4.0): n=  8606 gap= +4.82pp se=0.85 t=+5.7
+  age   [4.0, 8.0): n=  8739 gap= +3.05pp se=0.76 t=+4.0
+  age  [8.0, 16.0): n=  7284 gap= +1.76pp se=0.93 t=+1.9
+  age [16.0, 32.0): n=  4264 gap= +0.71pp se=1.27 t=+0.6
+  age [32.0, 64.0): n=  1049 gap= +3.19pp se=2.26 t=+1.4
+  age [64.0, 1000000000.0): n=  1598 gap= +1.57pp se=2.84 t=+0.6
+
+(2) regression gap ~ ln(1+age) [+ ln(1+lead)] [+ price-bin FE] [+ neg_risk]; cluster end-day
+  age only                     const=+0.0611(0.0102, t=+6.0)  ln_age=-0.0138(0.0043, t=-3.2)
+  age + lead                   const=+0.0310(0.0187, t=+1.7)  ln_age=-0.0132(0.0046, t=-2.9)  ln_lead=+0.0124(0.0051, t=+2.4)
+  age+lead+priceFE             const=+0.0240(0.0199, t=+1.2)  ln_age=-0.0136(0.0046, t=-2.9)  ln_lead=+0.0124(0.0052, t=+2.4)  b2=+0.0140(0.0113, t=+1.2)  b3=+0.0106(0.0133, t=+0.8)  b4=+0.0153(0.0134, t=+1.1)
+  age+lead+priceFE+neg_risk    const=+0.0572(0.0217, t=+2.6)  ln_age=-0.0103(0.0043, t=-2.4)  ln_lead=+0.0105(0.0049, t=+2.2)  neg_risk=-0.0457(0.0130, t=-3.5)  b2=+0.0052(0.0115, t=+0.5)  b3=-0.0041(0.0132, t=-0.3)  b4=-0.0053(0.0135, t=-0.4)
+  standalone                   const=+0.0268(0.0284, t=+0.9)  ln_age=+0.0005(0.0060, t=+0.1)  ln_lead=+0.0110(0.0067, t=+1.6)  b2=+0.0029(0.0177, t=+0.2)  b3=+0.0173(0.0170, t=+1.0)  b4=+0.0146(0.0183, t=+0.8)
+  neg-risk legs                const=+0.0289(0.0245, t=+1.2)  ln_age=-0.0163(0.0054, t=-3.0)  ln_lead=+0.0092(0.0066, t=+1.4)  b2=+0.0115(0.0155, t=+0.7)  b3=-0.0193(0.0203, t=-1.0)  b4=-0.0253(0.0198, t=-1.3)
+
+(3) same-market panel: markets alive at age 14 (p_a1, p_a3, p_a7, p_a14 all observed), each column restricted to the K6 band on its own price
+  panel markets 10181
+  p_a1   n= 3939 gap= +7.58pp se=1.08 t=+7.0
+  p_a3   n= 3710 gap= +5.87pp se=1.03 t=+5.7
+  p_a7   n= 3440 gap= +3.76pp se=0.97 t=+3.9
+  p_a14  n= 2266 gap= +3.41pp se=1.17 t=+2.9
+  ... same, markets alive at age 7 only (p_a1,p_a3,p_a7 observed)
+  p_a1   n= 6300 gap= +7.45pp se=0.88 t=+8.5
+  p_a3   n= 5704 gap= +5.65pp se=0.84 t=+6.7
+  p_a7   n= 3999 gap= +2.99pp se=0.86 t=+3.5
+
+(4) fixed price p_a3 band, split by the market's scheduled lifetime (scheduled lead at age 3 = life_sched-3): age is the same (3 d), lead varies
+  sched lead [   0,     4): n= 1708 gap= +5.25pp se=1.59 t=+3.3
+  sched lead [   4,     7): n=  340 gap= +0.09pp se=2.83 t=+0.0
+  sched lead [   7,    14): n= 1480 gap= +2.77pp se=1.14 t=+2.4
+  sched lead [  14,    30): n= 1403 gap= +3.76pp se=1.29 t=+2.9
+  sched lead [  30,    90): n=  623 gap= +7.86pp se=1.98 t=+4.0
+  sched lead [  90,100000.0): n=  665 gap= +7.21pp se=2.75 t=+2.6

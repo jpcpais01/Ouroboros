@@ -598,3 +598,10 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: README: Manifold table has only p_last and totals, no price history, so no p_s/p_a column and no lead-based rule exists; the control must be within Polymarket
 - Session: 20261212-prediction-markets
 - By: ARCHITECT
+
+### [D-088] S1/K6 stated mechanism 'new markets are seeded at 50c, so mid prices at age 3-7 are too high'
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: In discovery the K6 net edge is NOT concentrated where seeding applies: p_first==0.5 gives +9.0% (se 4.3) vs +12.5% otherwise; markets whose age-3 price equals the first price give +2.7% (se 5.4) vs +12.8% for moved prices. The edge sits in non-neg-risk (+23%) and crypto-like (+31%) markets and in two scheduled-life classes (about 5-7d and >=33d), neg-risk +2.6%. The pattern (a downward price drift of 2.8pp from age 3 to 7, t=-6.0) may be real but the seeding story is false; work/skeptic_T012_k6.py
+- Session: 20261212-prediction-markets
+- By: SKEPTIC
