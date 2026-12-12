@@ -1191,3 +1191,15 @@ Add entries with `python3 tools/notebook.py verified "..." --how "..."`.
 - Checked by: Lean lean/Ouroboros/PredictionMarkets/DutchBook.lean: leancheck VERIFIED for noBasket_necessary and noBasket_realised, standard axioms; statements read by the Skeptic (T012)
 - Session: 20261212-prediction-markets
 - By: SKEPTIC
+
+### [V-198] SEALED HOLDOUT (3 of 12 shots; registered F1/F2/C1, hashes f0742588389c9aa4, 0c5cd3e2a282b449, e852e8060ef8ff1a): gross over-pricing of YES at 35-95c, three days after listing, REPLICATES on Polymarket. F1 (NO at p_a3 in [.35,.95), hold to resolution): n 7709, 264 end-days, gross +9.9% per dollar (95% CI 6.7 to 13.2), one-sided studentised sign-flip p 5e-5 under end-day, end-week and event clustering. F2 (standalone binaries): n 2152, gross +11.4% (1.9 to 20.5), p 0.011 end-day, 0.034 end-week. C1 control (p_s7, age >= 23d): +3.1% (-2.1 to 8.4), p 0.13, not rejected. Label: replicated gross pattern, NOT an edge: net at 2c half-spread + conservative fee +3.3% (0.1 to 6.5), p 0.026 end-day but 0.069 end-week; break-even half-spread 3.45c (one-sided lower 2.3c; F2 3.0c); negative at 4c and at doubled costs; no historical spread measured; capacity unknown; same sampling frame (lifetime volume >= 20k) as discovery (Lemma F), so replication cannot discharge it
+- Date: 2026-12-12
+- Checked by: tools/pm_holdout.py run with the registered hashes (sha256 3b9f2e43...), log council/sessions/20261212-prediction-markets/holdout_log.jsonl (started+result records), parsed again by script in T021; verdict by the SKEPTIC's pre-registered rule T017 2.2; Craftsman registration T018, COORDINATOR firing T020
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [V-199] F1 drift (registered step 3, confirmed because F1 and F2 rejected): exit at the age-7 price instead of holding earns gross +5.0% per dollar (t 5.8; p 5e-5 end-day, 2e-4 end-week) but net -6.9% at 2c, break-even half-spread 0.38c: the price converges toward the outcome over four days and cannot pay two spreads and two fees
+- Date: 2026-12-12
+- Checked by: sealed shot 1 exit block, tools/pm_holdout.py run, log holdout_log.jsonl re-parsed by script; confirmation by the Skeptic's pre-registered fixed-sequence rule (T017 2.1)
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

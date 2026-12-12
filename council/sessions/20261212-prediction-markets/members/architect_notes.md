@@ -15,3 +15,12 @@
 - Ledger (mine): 4 reliability tables x 11 bins, p_first/near-.5 (3), neg_risk split (2), 7 draft rules, clustering comparison, end_sched gap stats.
 - Plan: bound shots S3,S5 (weight 0), claim shots S1,S2,S4 (weights .35,.35,.20, .10 reserve), weighted Holm; power gate says fire only 2-4. Tool v2 in work/architect_T009_pm_holdout_v2.py. Recommended second sealed set (Apr-Dec 2026 unfetched).
 - TODO next: Lean for Lemma A (optional sampling), Brier-QV identity, Lemma F; Azuma over end-day blocks; check Skeptic's reading of Lean statements; nested-family sqrt(2 ln ln n) proof attempt; derive HERETIC H2 carry slope r/2 properly.
+
+## T021 (write-up after holdout) notes
+- Wrote writeup.md (13 sections). Label adopted: "replicated gross pattern; net-positive only below ~3c half-spread (F1 break-even 3.45c, lower 2.27c; F2 3.0c); tradability undetermined". "Edge" NOT licensed: net end-week p .069, no measured historical spread (snapshot median half-spread 1.5c, upper quartile >3c).
+- Shots 3/12 (F1 +9.9% gross p 5e-5; F2 +11.4% p .011/.034; C1 +3.1% p .13 passes). Drift confirmed (+5.0% gross) but break-even 0.38c. F2-F1 = +1.5 (pred >=5), sealed net halves +5.5 -> +1.1.
+- Notebook added: V-198, V-199 (sealed result, drift), C-130 (mechanism open), D-089..D-092 (maps/longshot, neg-risk Dutch book stale prints, carry, crypto-above beta).
+- Lean re-run: leancheck VERIFIED on kelly_optimal, noBasket_necessary, cluster_test_valid, winners_curse_estimates (qualified names Ouroboros.PredictionMarkets.<thm>). Studentised sign-flip test is NOT in Lean (checked size only).
+- Tool sha256 unchanged (pm_holdout 3b9f2e43..., pm_build 085b6f17..., pm_seal 2d9cef88...).
+- My own errors listed in writeup section 11 (v2 tool ask>=1; T011 power claim for old window; Dutch book remark direction).
+- Open: stand-behind round pending; no figure made; recommend second sealed set (Apr-Dec 2026), ex-ante vol_a*/event_n_markets, spread/depth series; Gruener SSRN 6863546 unopened.

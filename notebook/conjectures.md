@@ -906,3 +906,10 @@ Open ideas and claims, with their current evidence and status. Promote to verifi
 - Status: open
 - Session: 20261212-prediction-markets
 - By: ARCHITECT
+
+### [C-130] Mechanism of the F1/F2 pattern is open: (a) regression dilution in logit space, price noise decaying with listing age (slope b(age): 0.89 under 2d to 1.17 above 64d), plus (b) a standalone-binary YES premium kappa about 0.26 logit that does not decay with age (neg-risk legs have about none, arbitraged by complete sets) possibly the price of supplying the NO side (a liquidity cost, not a trade), plus possibly (c) ladder/bracket over-round in events with several siblings. Seeding, carry and thin-market explanations are falsified or unsupported
+- Date: 2026-12-12
+- Evidence: Discovery only: INTUITIONIST T014 (work/intuitionist_T012_*.py), CRAFTSMAN T016 controls; sealed F2 minus F1 = +1.5 points against a predicted >= 5 (descriptive, untested); C1 is 79% legs and cannot discriminate. Needs ex-ante volume, event size and a spread/depth series
+- Status: open
+- Session: 20261212-prediction-markets
+- By: ARCHITECT

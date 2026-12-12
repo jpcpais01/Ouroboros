@@ -605,3 +605,31 @@ counterexample or the size of the mismatch) or the ARGUMENT had a gap (the idea 
 - Why: In discovery the K6 net edge is NOT concentrated where seeding applies: p_first==0.5 gives +9.0% (se 4.3) vs +12.5% otherwise; markets whose age-3 price equals the first price give +2.7% (se 5.4) vs +12.8% for moved prices. The edge sits in non-neg-risk (+23%) and crypto-like (+31%) markets and in two scheduled-life classes (about 5-7d and >=33d), neg-risk +2.6%. The pattern (a downward price drift of 2.8pp from age 3 to 7, t=-6.0) may be real but the seeding story is false; work/skeptic_T012_k6.py
 - Session: 20261212-prediction-markets
 - By: SKEPTIC
+
+### [D-089] Learned calibration maps (frozen per-lead logit maps, age-slope plus standalone map, text model) beat the price out of time, and the longshot bias against lead time as a tradable rule
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: CLAIM false in discovery: 11 maps fitted on the first half, scored on the second: log-loss gain negative in 9, pooled -0.0007 [-0.0014,-0.0001]; age+standalone map +0.00007 [-0.0013,+0.0012]; wording model +0.00002 to +0.0016 and one -0.0019. Lead dependence of the slope is an age effect and the longshot over-pricing decays by era (30-45% age composition). By Lean calibration_not_profit a gain inside the all-in half-spread cannot be traded. work/craftsman_T009_surface.out, intuitionist_T012_c.py, heretic_T012_e2*.py
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [D-090] Neg-risk Dutch book on the sampled legs (sum of YES prices above 1 plus costs) as an arbitrage
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: CLAIM false as a trade on this data: events with sum S > 1 + k*hs have mean S 1.40 at p_s7, 1.00 at p_s3, 0.94 at p_s1; profit +24% at entry becomes +1.5% (s3) and -1.3% (s1): the excess is a stale last-trade print. The sample keeps a random subset of legs and has no bid/ask, so the question is untestable here (the exact fee condition itself is proven in Lean DutchBook.lean). work/heretic_T012_e1*.py
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [D-091] Carry (time value of money) as the explanation of the favourite-longshot bias and of the age-3 over-pricing
+- Date: 2026-12-12
+- Kind: the ARGUMENT had a gap (idea may still be right)
+- Why: NOT SUPPORTED: slope on (2p-1)N/365 0.020 [0.015] (uninformative, predicted 0.02); longshot stacked slope -0.049/yr [0.009], 3.4 se below the pure-carry -0.019 and about 40x the size of r times p; the premium in standalone binaries is about 30x too large for r near 4%; the bias exists on Manifold (b 1.4) with no carry. Not refuted for long leads. work/craftsman_T009_surface.out, intuitionist_T012_*
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
+
+### [D-092] Crypto 'above $X' rungs: NO pays (volatility-smile mispricing)
+- Date: 2026-12-12
+- Kind: the CLAIM is false
+- Why: CLAIM false as a pricing error: positive in all 7 cells and both halves but by day only 43% of 161 days profitable, median day -7.3c, top 5 days carry 49% of profit, excluding them +4.3c (t 1.6); it is short crypto beta in a falling market. work/heretic_T012_e3*.py
+- Session: 20261212-prediction-markets
+- By: ARCHITECT
